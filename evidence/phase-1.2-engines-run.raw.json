@@ -1,0 +1,257 @@
+{
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "{\"executionId\":7,\"scriptExecutionId\":7,\"name\":\"main.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":980,\"resultReported\":false,\"console\":[{\"id\":211,\"time\":1798598901084,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/main.js]\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":212,\"time\":1798598901091,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"================================\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":213,\"time\":1798598901091,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"Bot.js Color Scaffold\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":214,\"time\":1798598901092,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"Phase 1.2 - Multi-Color Detection Test\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":215,\"time\":1798598901092,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"================================\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":216,\"time\":1798598901093,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[MAIN] 测试图片: /storage/emulated/0/botjs/mcp/phase-1.1-before-click.png\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":217,\"time\":1798598901185,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[MAIN] 图片尺寸: 720x1280\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":218,\"time\":1798598901211,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[MAIN] 正向测试: firstColor=0x55B435, colors=[[1,0,#55B435],[0,1,#55B435],[-1,0,#55B435],[0,-1,#55B435]], threshold=0\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":219,\"time\":1798598901212,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":220,\"time\":1798598901354,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 找到坐标: (262, 924)\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":221,\"time\":1798598901355,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[MAIN] 正向测试返回坐标: (262, 924)\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":222,\"time\":1798598901356,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[MAIN] 正向测试返回是否为 null: false\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":223,\"time\":1798598901357,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[MAIN] 反向测试: firstColor=0xFF00FF, colors=[[1,0,#FF00FF]], threshold=0\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":224,\"time\":1798598901358,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":225,\"time\":1798598901374,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 未找到，返回 null\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":226,\"time\":1798598901375,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[MAIN] 反向测试返回是否为 null: true\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":227,\"time\":1798598901377,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[MAIN] 已调用 img.recycle()\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":228,\"time\":1798598901379,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[MAIN] PHASE 1.2 MULTI-COLOR TEST SUCCESS\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7},{\"id\":229,\"time\":1798598901392,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"================================\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/main.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/main.js\",\"scriptExecutionId\":7}],\"consoleCount\":19,\"consoleTruncated\":false}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "executionId": 7,
+      "scriptExecutionId": 7,
+      "name": "main.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 980,
+      "resultReported": false,
+      "console": [
+        {
+          "id": 211,
+          "time": 1798598901084,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "开始运行[/storage/emulated/0/botjs/mcp/main.js]",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 212,
+          "time": 1798598901091,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "================================",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 213,
+          "time": 1798598901091,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "Bot.js Color Scaffold",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 214,
+          "time": 1798598901092,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "Phase 1.2 - Multi-Color Detection Test",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 215,
+          "time": 1798598901092,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "================================",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 216,
+          "time": 1798598901093,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[MAIN] 测试图片: /storage/emulated/0/botjs/mcp/phase-1.1-before-click.png",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 217,
+          "time": 1798598901185,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[MAIN] 图片尺寸: 720x1280",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 218,
+          "time": 1798598901211,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[MAIN] 正向测试: firstColor=0x55B435, colors=[[1,0,#55B435],[0,1,#55B435],[-1,0,#55B435],[0,-1,#55B435]], threshold=0",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 219,
+          "time": 1798598901212,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 多点找色开始",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 220,
+          "time": 1798598901354,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 找到坐标: (262, 924)",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 221,
+          "time": 1798598901355,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[MAIN] 正向测试返回坐标: (262, 924)",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 222,
+          "time": 1798598901356,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[MAIN] 正向测试返回是否为 null: false",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 223,
+          "time": 1798598901357,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[MAIN] 反向测试: firstColor=0xFF00FF, colors=[[1,0,#FF00FF]], threshold=0",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 224,
+          "time": 1798598901358,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 多点找色开始",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 225,
+          "time": 1798598901374,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 未找到，返回 null",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 226,
+          "time": 1798598901375,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[MAIN] 反向测试返回是否为 null: true",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 227,
+          "time": 1798598901377,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[MAIN] 已调用 img.recycle()",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 228,
+          "time": 1798598901379,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[MAIN] PHASE 1.2 MULTI-COLOR TEST SUCCESS",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 229,
+          "time": 1798598901392,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "================================",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/main.js]",
+          "source": "/storage/emulated/0/botjs/mcp/main.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/main.js",
+          "scriptExecutionId": 7
+        }
+      ],
+      "consoleCount": 19,
+      "consoleTruncated": false
+    }
+  },
+  "jsonrpc": "2.0"
+}
