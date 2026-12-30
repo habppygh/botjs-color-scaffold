@@ -1,77 +1,87 @@
 var dir = engines.myEngine().cwd();
 var IMAGE_PATH = dir + "/phase-1.1-before-click.png";
+var TEMPLATE_PATH = dir + "/phase-1.3-login-button-template.png";
+
 var EXPECTED_WIDTH = 720;
 var EXPECTED_HEIGHT = 1280;
 
+var CLIP_X = 256;
+var CLIP_Y = 889;
+var CLIP_W = 208;
+var CLIP_H = 74;
+
 log("================================");
 log("Bot.js Color Scaffold");
-log("Phase 1.2 - Multi-Color Detection Test");
+log("Phase 1.3 - Template Match Test");
 log("================================");
 
-log("[MAIN] 测试图片: " + IMAGE_PATH);
+log("[MAIN] 原始截图: " + IMAGE_PATH);
 
-// 1. 读取已有截图（不重新截图、不启动游戏、不点击）
+// 1. 读取原始图片
 var img = images.read(IMAGE_PATH);
 
 if (img == null) {
-    log("[MAIN] ERROR: 图片读取失败，停止测试");
+    log("[MAIN] ERROR: 原始图片读取失败，停止测试");
     exit();
 }
 
-log("[MAIN] 图片尺寸: " + img.getWidth() + "x" + img.getHeight());
+log("[MAIN] 原始图片尺寸: " + img.getWidth() + "x" + img.getHeight());
 
 if (img.getWidth() !== EXPECTED_WIDTH || img.getHeight() !== EXPECTED_HEIGHT) {
-    log("[MAIN] ERROR: 图片尺寸不是 720x1280，停止测试");
+    log("[MAIN] ERROR: 原始图片尺寸不是 720x1280，停止测试");
     img.recycle();
     exit();
 }
 
-var findMultiColors = require("image.js");
+// 2. 裁剪并保存模板（固定区域，不移动、不扩大）
+var template = images.clip(img, CLIP_X, CLIP_Y, CLIP_W, CLIP_H);
 
-// 2. 正向多点找色：按钮内部纯色点 #55B435 及上下左右相邻点
-var firstColor = 0x55B435;
-var colors = [
-    [1, 0, 0x55B435],
-    [0, 1, 0x55B435],
-    [-1, 0, 0x55B435],
-    [0, -1, 0x55B435]
-];
-var options = { threshold: 0 };
-
-log("[MAIN] 正向测试: firstColor=0x55B435, colors=[[1,0,#55B435],[0,1,#55B435],[-1,0,#55B435],[0,-1,#55B435]], threshold=0");
-
-var positiveResult = findMultiColors(img, firstColor, colors, options);
-var positiveFound = positiveResult != null;
-
-if (positiveResult != null) {
-    log("[MAIN] 正向测试返回坐标: (" + positiveResult.x + ", " + positiveResult.y + ")");
+if (template == null) {
+    log("[MAIN] ERROR: images.clip 返回 null，停止测试");
+    img.recycle();
+    exit();
 }
 
-log("[MAIN] 正向测试返回是否为 null: " + (positiveResult == null));
+log("[MAIN] 模板裁剪区域: x=" + CLIP_X + ", y=" + CLIP_Y + ", w=" + CLIP_W + ", h=" + CLIP_H);
+log("[MAIN] 模板尺寸: " + template.getWidth() + "x" + template.getHeight());
 
-// 3. 反向多点找色：预期不存在的颜色 #FF00FF
-var negativeFirstColor = 0xFF00FF;
-var negativeColors = [
-    [1, 0, 0xFF00FF]
-];
-var negativeOptions = { threshold: 0 };
+if (template.getWidth() !== CLIP_W || template.getHeight() !== CLIP_H) {
+    log("[MAIN] ERROR: 模板尺寸不是 208x74，停止测试");
+    template.recycle();
+    img.recycle();
+    exit();
+}
 
-log("[MAIN] 反向测试: firstColor=0xFF00FF, colors=[[1,0,#FF00FF]], threshold=0");
+template.saveTo(TEMPLATE_PATH);
+log("[MAIN] 模板已保存: " + TEMPLATE_PATH);
 
-var negativeResult = findMultiColors(img, negativeFirstColor, negativeColors, negativeOptions);
-var negativeIsNull = negativeResult == null;
+// 3. 模板匹配（只调用一次，threshold 固定 0.9）
+var imageTools = require("image.js");
+var options = { threshold: 0.9 };
 
-log("[MAIN] 反向测试返回是否为 null: " + negativeIsNull);
+log("[MAIN] 调用 image.findImage(img, template, {threshold:0.9})");
 
-// 4. 释放本地读取的图片
+var result = imageTools.findImage(img, template, options);
+
+if (result != null) {
+    log("[MAIN] 模板匹配返回坐标: (" + result.x + ", " + result.y + ")");
+    log("[MAIN] 模板匹配返回是否为 null: false");
+} else {
+    log("[MAIN] 模板匹配返回是否为 null: true");
+}
+
+// 4. 释放图片对象（先模板，后原图）
+template.recycle();
+log("[MAIN] 已调用 template.recycle()");
+
 img.recycle();
 log("[MAIN] 已调用 img.recycle()");
 
 // 5. 最终判定
-if (positiveFound && negativeIsNull) {
-    log("[MAIN] PHASE 1.2 MULTI-COLOR TEST SUCCESS");
+if (result != null) {
+    log("[MAIN] PHASE 1.3 TEMPLATE MATCH TEST SUCCESS");
 } else {
-    log("[MAIN] ERROR: PHASE 1.2 MULTI-COLOR TEST FAILED");
+    log("[MAIN] ERROR: PHASE 1.3 TEMPLATE MATCH TEST FAILED");
 }
 
 log("================================");
