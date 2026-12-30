@@ -1,0 +1,113 @@
+{
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "{\"executionId\":2,\"scriptExecutionId\":2,\"name\":\"input_let_test.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":30000,\"durationMs\":1497,\"resultReported\":false,\"console\":[{\"id\":56,\"time\":1798635953546,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/input_let_test.js]\",\"thread\":\"Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]\",\"threadName\":\"Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/input_let_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/input_let_test.js\",\"scriptExecutionId\":2},{\"id\":57,\"time\":1798635953564,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[INPUT] 点击坐标: (5, 1275)\",\"thread\":\"Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]\",\"threadName\":\"Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/input_let_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/input_let_test.js\",\"scriptExecutionId\":2},{\"id\":58,\"time\":1798635953721,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[INPUT] 点击结果: true\",\"thread\":\"Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]\",\"threadName\":\"Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/input_let_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/input_let_test.js\",\"scriptExecutionId\":2},{\"id\":59,\"time\":1798635953722,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[INPUT-TEST] beforePackage=app.lawnchair\",\"thread\":\"Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]\",\"threadName\":\"Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/input_let_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/input_let_test.js\",\"scriptExecutionId\":2},{\"id\":60,\"time\":1798635953723,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[INPUT-TEST] click result=true\",\"thread\":\"Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]\",\"threadName\":\"Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/input_let_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/input_let_test.js\",\"scriptExecutionId\":2},{\"id\":61,\"time\":1798635954732,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[INPUT-TEST] afterPackage=app.lawnchair\",\"thread\":\"Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]\",\"threadName\":\"Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/input_let_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/input_let_test.js\",\"scriptExecutionId\":2},{\"id\":62,\"time\":1798635954733,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[INPUT-TEST] LET INPUT TEST SUCCESS\",\"thread\":\"Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]\",\"threadName\":\"Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/input_let_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/input_let_test.js\",\"scriptExecutionId\":2}],\"consoleCount\":7,\"consoleTruncated\":false}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "executionId": 2,
+      "scriptExecutionId": 2,
+      "name": "input_let_test.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 30000,
+      "durationMs": 1497,
+      "resultReported": false,
+      "console": [
+        {
+          "id": 56,
+          "time": 1798635953546,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "开始运行[/storage/emulated/0/botjs/mcp/input_let_test.js]",
+          "thread": "Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]",
+          "threadName": "Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/input_let_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/input_let_test.js",
+          "scriptExecutionId": 2
+        },
+        {
+          "id": 57,
+          "time": 1798635953564,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[INPUT] 点击坐标: (5, 1275)",
+          "thread": "Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]",
+          "threadName": "Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/input_let_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/input_let_test.js",
+          "scriptExecutionId": 2
+        },
+        {
+          "id": 58,
+          "time": 1798635953721,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[INPUT] 点击结果: true",
+          "thread": "Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]",
+          "threadName": "Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/input_let_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/input_let_test.js",
+          "scriptExecutionId": 2
+        },
+        {
+          "id": 59,
+          "time": 1798635953722,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[INPUT-TEST] beforePackage=app.lawnchair",
+          "thread": "Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]",
+          "threadName": "Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/input_let_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/input_let_test.js",
+          "scriptExecutionId": 2
+        },
+        {
+          "id": 60,
+          "time": 1798635953723,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[INPUT-TEST] click result=true",
+          "thread": "Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]",
+          "threadName": "Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/input_let_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/input_let_test.js",
+          "scriptExecutionId": 2
+        },
+        {
+          "id": 61,
+          "time": 1798635954732,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[INPUT-TEST] afterPackage=app.lawnchair",
+          "thread": "Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]",
+          "threadName": "Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/input_let_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/input_let_test.js",
+          "scriptExecutionId": 2
+        },
+        {
+          "id": 62,
+          "time": 1798635954733,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[INPUT-TEST] LET INPUT TEST SUCCESS",
+          "thread": "Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]",
+          "threadName": "Script-2 Main [/storage/emulated/0/botjs/mcp/input_let_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/input_let_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/input_let_test.js",
+          "scriptExecutionId": 2
+        }
+      ],
+      "consoleCount": 7,
+      "consoleTruncated": false
+    }
+  },
+  "jsonrpc": "2.0"
+}

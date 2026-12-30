@@ -1,0 +1,245 @@
+{
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "{\"executionId\":0,\"scriptExecutionId\":0,\"name\":\"let_full_test.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":1690,\"resultReported\":false,\"console\":[{\"id\":1,\"time\":1798635883755,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0},{\"id\":2,\"time\":1798635883812,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] modules: function,function,function,function,function\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0},{\"id\":3,\"time\":1798635883840,\"level\":\"info\",\"levelName\":\"INFO\",\"text\":\"opencv initializing\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0},{\"id\":4,\"time\":1798635883848,\"level\":\"info\",\"levelName\":\"INFO\",\"text\":\"opencv initialized: version 4.5.1\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0},{\"id\":5,\"time\":1798635883853,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] image size: 720x1280\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0},{\"id\":6,\"time\":1798635883854,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] pixel(270,935)=#ff55b435\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0},{\"id\":7,\"time\":1798635883856,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] detectsColor=true\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0},{\"id\":8,\"time\":1798635883857,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0},{\"id\":9,\"time\":1798635883872,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色找到坐标: (262, 924)\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0},{\"id\":10,\"time\":1798635883872,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0},{\"id\":11,\"time\":1798635883877,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色未找到\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0},{\"id\":12,\"time\":1798635883878,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] multi positive=true (262,924)\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0},{\"id\":13,\"time\":1798635883880,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] multi negative null=true\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0},{\"id\":14,\"time\":1798635883883,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 模板找图开始\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0},{\"id\":15,\"time\":1798635883992,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 模板找到坐标: (256, 888)\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0},{\"id\":16,\"time\":1798635883992,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] findImage=true (256,888)\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0},{\"id\":17,\"time\":1798635883993,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] images recycled\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0},{\"id\":18,\"time\":1798635883994,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] LET FULL OFFLINE TEST SUCCESS\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/let_full_test.js\",\"scriptExecutionId\":0}],\"consoleCount\":18,\"consoleTruncated\":false}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "executionId": 0,
+      "scriptExecutionId": 0,
+      "name": "let_full_test.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 1690,
+      "resultReported": false,
+      "console": [
+        {
+          "id": 1,
+          "time": 1798635883755,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "开始运行[/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        },
+        {
+          "id": 2,
+          "time": 1798635883812,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] modules: function,function,function,function,function",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        },
+        {
+          "id": 3,
+          "time": 1798635883840,
+          "level": "info",
+          "levelName": "INFO",
+          "text": "opencv initializing",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        },
+        {
+          "id": 4,
+          "time": 1798635883848,
+          "level": "info",
+          "levelName": "INFO",
+          "text": "opencv initialized: version 4.5.1",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        },
+        {
+          "id": 5,
+          "time": 1798635883853,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] image size: 720x1280",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        },
+        {
+          "id": 6,
+          "time": 1798635883854,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] pixel(270,935)=#ff55b435",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        },
+        {
+          "id": 7,
+          "time": 1798635883856,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] detectsColor=true",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        },
+        {
+          "id": 8,
+          "time": 1798635883857,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 多点找色开始",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        },
+        {
+          "id": 9,
+          "time": 1798635883872,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 多点找色找到坐标: (262, 924)",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        },
+        {
+          "id": 10,
+          "time": 1798635883872,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 多点找色开始",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        },
+        {
+          "id": 11,
+          "time": 1798635883877,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 多点找色未找到",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        },
+        {
+          "id": 12,
+          "time": 1798635883878,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] multi positive=true (262,924)",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        },
+        {
+          "id": 13,
+          "time": 1798635883880,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] multi negative null=true",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        },
+        {
+          "id": 14,
+          "time": 1798635883883,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 模板找图开始",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        },
+        {
+          "id": 15,
+          "time": 1798635883992,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 模板找到坐标: (256, 888)",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        },
+        {
+          "id": 16,
+          "time": 1798635883992,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] findImage=true (256,888)",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        },
+        {
+          "id": 17,
+          "time": 1798635883993,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] images recycled",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        },
+        {
+          "id": 18,
+          "time": 1798635883994,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] LET FULL OFFLINE TEST SUCCESS",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/let_full_test.js]",
+          "source": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/let_full_test.js",
+          "scriptExecutionId": 0
+        }
+      ],
+      "consoleCount": 18,
+      "consoleTruncated": false
+    }
+  },
+  "jsonrpc": "2.0"
+}
