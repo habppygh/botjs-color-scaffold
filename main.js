@@ -1,6 +1,3 @@
-var TARGET_PACKAGE = "com.ninestudio.qycs.cn";
-var TARGET_ACTIVITY = "com.cocos.game.AppActivity";
-
 var dir = engines.myEngine().cwd();
 
 log("================================");
@@ -70,8 +67,7 @@ log("[MAIN] 已调用 img.recycle()");
 
 // 8. 最终成功或失败日志
 var finalSuccess = launchResult.success === true &&
-    finalPackage === TARGET_PACKAGE &&
-    finalActivity === TARGET_ACTIVITY &&
+    finalPackage === launchResult.packageName &&
     width > 0 && height > 0;
 
 if (finalSuccess) {
