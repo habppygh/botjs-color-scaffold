@@ -2,16 +2,17 @@
  * main.js
  * Bot.js Color Scaffold
  *
- * Phase 0.6 - App Launch Test
+ * Phase 0.6.1 - App Launch Render Wait Test
  */
 
 var TARGET_PACKAGE = "com.ninestudio.qycs.cn";
 var MAX_WAIT = 60;
+var RENDER_WAIT = 30000;
 var dir = engines.myEngine().cwd();
 
 log("================================");
 log("Bot.js Color Scaffold");
-log("Phase 0.6 - App Launch Test");
+log("Phase 0.6.1 - App Launch Render Wait Test");
 log("================================");
 
 // 1. 自动申请截图权限
@@ -27,8 +28,7 @@ sleep(500);
 
 // 2. 启动前截图
 log("[MAIN] 保存启动前桌面截图");
-
-captureScreen(dir + "/round-03-before-launch.png");
+captureScreen(dir + "/round-03-1-before-launch.png");
 
 // 3. 调用 App 启动封装
 var launchGame = require("app.js");
@@ -43,8 +43,7 @@ if (launchResult !== true) {
 sleep(500);
 
 log("[MAIN] 保存启动过程截图");
-
-captureScreen(dir + "/round-03-during-launch.png");
+captureScreen(dir + "/round-03-1-during-launch.png");
 
 // 5. 等待目标游戏进入前台
 var attempts = 0;
@@ -59,25 +58,40 @@ while (
     foregroundPackage = currentPackage();
 }
 
-// 6. 读取前台 Activity
 var foregroundActivity = currentActivity();
 
 log("[MAIN] Launch attempts: " + attempts);
 log("[MAIN] Foreground package: " + foregroundPackage);
 log("[MAIN] Foreground activity: " + foregroundActivity);
 
-// 7. 启动后截图
-sleep(500);
+if (foregroundPackage !== TARGET_PACKAGE) {
+    log("[MAIN] ERROR: 目标游戏未进入前台");
+    exit();
+}
 
+// 6. 等待游戏引擎完成初始渲染
+log("[MAIN] 等待游戏初始渲染 30 秒");
+sleep(RENDER_WAIT);
+
+// 7. 重新检查前台状态
+foregroundPackage = currentPackage();
+foregroundActivity = currentActivity();
+
+log("[MAIN] Final foreground package: " + foregroundPackage);
+log("[MAIN] Final foreground activity: " + foregroundActivity);
+
+// 8. 保存启动后截图
 log("[MAIN] 保存启动后截图");
+captureScreen(dir + "/round-03-1-after-launch.png");
 
-captureScreen(dir + "/round-03-after-launch.png");
-
-// 8. 最终验收
-if (foregroundPackage === TARGET_PACKAGE) {
-    log("[MAIN] APP LAUNCH TEST SUCCESS");
+// 9. 最终检查
+if (
+    foregroundPackage === TARGET_PACKAGE &&
+    foregroundActivity === "com.cocos.game.AppActivity"
+) {
+    log("[MAIN] APP LAUNCH RENDER WAIT TEST SUCCESS");
 } else {
-    log("[MAIN] ERROR: APP LAUNCH TEST FAILED");
+    log("[MAIN] ERROR: 最终前台状态不符合预期");
 }
 
 log("================================");
