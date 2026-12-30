@@ -6,7 +6,7 @@
 module.exports = function (x, y) {
     log("[INPUT] 点击坐标: (" + x + ", " + y + ")");
 
-    var result = click(x, y);
+    let result = click(x, y);
 
     log("[INPUT] 点击结果: " + result);
 

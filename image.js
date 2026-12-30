@@ -8,7 +8,7 @@
 function findMultiColors(img, firstColor, colors, options) {
     log("[IMAGE] 多点找色开始");
 
-    var point = images.findMultiColors(
+    let point = images.findMultiColors(
         img,
         firstColor,
         colors,
@@ -28,7 +28,7 @@ function findMultiColors(img, firstColor, colors, options) {
 function findImage(img, template, options) {
     log("[IMAGE] 模板找图开始");
 
-    var point = images.findImage(img, template, options);
+    let point = images.findImage(img, template, options);
 
     if (point != null) {
         log("[IMAGE] 模板找到坐标: (" + point.x + ", " + point.y + ")");

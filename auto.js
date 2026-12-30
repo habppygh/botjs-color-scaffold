@@ -18,11 +18,11 @@ module.exports = function () {
     });
 
     // 启动子线程，等待系统授权按钮
-    var worker = threads.start(function () {
+    let worker = threads.start(function () {
 
         log("[AUTO] 等待系统授权按钮");
 
-        var btn = textMatches(/允许|立即开始|统一/)
+        let btn = textMatches(/允许|立即开始|统一/)
             .findOne(10000);
 
         if (btn == null) {
@@ -33,7 +33,7 @@ module.exports = function () {
         log("[AUTO] 找到授权按钮");
 
         // 优先使用控件点击
-        var clicked = btn.click();
+        let clicked = btn.click();
 
         // click 失败时尝试点击控件中心
         if (!clicked) {
@@ -53,7 +53,7 @@ module.exports = function () {
     log("[AUTO] 请求截屏权限");
 
     // 主线程请求权限，等待系统授权弹窗处理
-    var granted = requestScreenCapture();
+    let granted = requestScreenCapture();
 
     // 等待授权点击线程结束
     worker.join(1500);

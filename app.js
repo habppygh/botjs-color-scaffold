@@ -7,23 +7,23 @@
  */
 
 // ==================== 用户配置区（换游戏改这里） ====================
-var APP_NAME = "光之觉醒";                      // 应用名（可只写一部分，如「光之觉醒」匹配「次神：光之觉醒」）
-var PACKAGE_NAME = "com.ninestudio.qycs.cn";     // 包名（用于查完整应用名，以及名称启动失败时降级启动）
-var LAUNCH_WAIT_MS = 20000;                      // 启动后等待画面加载的时间（毫秒），main.js 会读取使用
+let APP_NAME = "光之觉醒";                      // 应用名（可只写一部分，如「光之觉醒」匹配「次神：光之觉醒」）
+let PACKAGE_NAME = "com.ninestudio.qycs.cn";     // 包名（用于查完整应用名，以及名称启动失败时降级启动）
+let LAUNCH_WAIT_MS = 20000;                      // 启动后等待画面加载的时间（毫秒），main.js 会读取使用
 // ==================================================================
 
 // 内部参数：名称启动后等待进入前台的最长时间
-var NAME_START_CHECK_MS = 10000;
-var CHECK_INTERVAL_MS = 500;
+let NAME_START_CHECK_MS = 10000;
+let CHECK_INTERVAL_MS = 500;
 
 /**
  * 在限定时间内反复检查当前前台包名，是否已进入目标包。
  */
 function waitForTargetPackage(timeoutMs) {
-    var startTime = Date.now();
+    let startTime = Date.now();
 
     while (Date.now() - startTime < timeoutMs) {
-        var pkg = currentPackage();
+        let pkg = currentPackage();
         if (pkg === PACKAGE_NAME) {
             return true;
         }
@@ -57,7 +57,7 @@ module.exports = function () {
     log("[APP] 配置 LAUNCH_WAIT_MS: " + LAUNCH_WAIT_MS);
 
     // 步骤 1：用包名查完整应用名，并检查是否包含配置的部分名称
-    var fullAppName = null;
+    let fullAppName = null;
 
     try {
         fullAppName = app.getAppName(PACKAGE_NAME);
@@ -80,8 +80,8 @@ module.exports = function () {
     log("[APP] 部分名称匹配成功: " + APP_NAME + " -> " + fullAppName);
 
     // 步骤 2：优先按完整应用名启动
-    var nameLaunchResult = false;
-    var nameException = null;
+    let nameLaunchResult = false;
+    let nameException = null;
 
     log("[APP] 步骤 2: 按完整名称启动 app.launchApp(" + fullAppName + ")");
 
@@ -97,7 +97,7 @@ module.exports = function () {
     // 步骤 3：不能只看 launchApp 返回值，限定 10 秒检查前台包名
     if (nameLaunchResult === true && !nameException) {
         log("[APP] 步骤 3: 等待进入目标包名，最多 " + NAME_START_CHECK_MS + "ms");
-        var enteredByName = waitForTargetPackage(NAME_START_CHECK_MS);
+        let enteredByName = waitForTargetPackage(NAME_START_CHECK_MS);
 
         log("[APP] 名称启动进入目标包: " + enteredByName);
 
@@ -115,7 +115,7 @@ module.exports = function () {
     // 步骤 4：包名降级启动
     log("[APP] 步骤 4: 包名降级启动 app.launch(" + PACKAGE_NAME + ")");
 
-    var packageLaunchResult = false;
+    let packageLaunchResult = false;
 
     try {
         packageLaunchResult = app.launch(PACKAGE_NAME);
@@ -125,7 +125,7 @@ module.exports = function () {
 
     log("[APP] Package launch result: " + packageLaunchResult);
 
-    var enteredByPackage = false;
+    let enteredByPackage = false;
 
     if (packageLaunchResult === true) {
         enteredByPackage = waitForTargetPackage(NAME_START_CHECK_MS);

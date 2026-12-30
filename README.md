@@ -70,9 +70,9 @@
 只改 **`app.js` 最上面** 这三行：
 
 ```js
-var APP_NAME = "光之觉醒";                  // 应用名，可只写一部分
-var PACKAGE_NAME = "com.ninestudio.qycs.cn"; // 包名（用于查完整名和失败降级）
-var LAUNCH_WAIT_MS = 20000;                  // 启动后等多久（毫秒）
+let APP_NAME = "光之觉醒";                  // 应用名，可只写一部分
+let PACKAGE_NAME = "com.ninestudio.qycs.cn"; // 包名（用于查完整名和失败降级）
+let LAUNCH_WAIT_MS = 20000;                  // 启动后等多久（毫秒）
 ```
 
 说明：
@@ -94,7 +94,7 @@ var LAUNCH_WAIT_MS = 20000;                  // 启动后等多久（毫秒）
 
 ```js
 // 先自动处理截图权限
-var autoGrant = require("auto.js");
+let autoGrant = require("auto.js");
 if (!autoGrant()) {
     log("截图权限申请失败");
     exit();
@@ -102,52 +102,52 @@ if (!autoGrant()) {
 
 // 方式一：拿到内存里的 Image 对象（用来读像素、找色、找图都方便）
 // 注意：captureScreen() 返回的 Image 不要调用 recycle()
-var img = captureScreen();
+let img = captureScreen();
 
 // 方式二：直接保存成 PNG 文件（不需要再创建 Image，也不需要 recycle）
-var dir = engines.myEngine().cwd();
+let dir = engines.myEngine().cwd();
 captureScreen(dir + "/screen.png");
 ```
 
 ### 6.2 读取一个像素的颜色
 
 ```js
-var autoGrant = require("auto.js");
+let autoGrant = require("auto.js");
 if (!autoGrant()) exit();
 
-var img = captureScreen(); // 不要 recycle 它
+let img = captureScreen(); // 不要 recycle 它
 
-var color = images.pixel(img, 360, 640);
+let color = images.pixel(img, 360, 640);
 log("像素颜色: " + colors.toString(color));
 ```
 
 ### 6.3 判断某个坐标是不是指定颜色
 
 ```js
-var autoGrant = require("auto.js");
+let autoGrant = require("auto.js");
 if (!autoGrant()) exit();
 
-var img = captureScreen(); // 不要 recycle 它
+let img = captureScreen(); // 不要 recycle 它
 
 // images.detectsColor(图片, 目标颜色, x, y, 阈值, 匹配算法)
 // threshold=0 表示必须完全相等；"diff" 为差值匹配
-var matched = images.detectsColor(img, 0x55B435, 270, 935, 0, "diff");
+let matched = images.detectsColor(img, 0x55B435, 270, 935, 0, "diff");
 log("颜色是否匹配: " + matched);
 ```
 
 ### 6.4 多点找色
 
 ```js
-var autoGrant = require("auto.js");
+let autoGrant = require("auto.js");
 if (!autoGrant()) exit();
 
-var imageTools = require("image.js"); // 里面有 findMultiColors 和 findImage
+let imageTools = require("image.js"); // 里面有 findMultiColors 和 findImage
 
 // 先截图（captureScreen 返回的 Image 不需要 recycle）
-var img = captureScreen();
+let img = captureScreen();
 
 // 基准点颜色 #55B435，再检查它右边、下边、左边、上边是不是同样颜色
-var p = imageTools.findMultiColors(
+let p = imageTools.findMultiColors(
     img,
     0x55B435,
     [
@@ -174,22 +174,22 @@ if (p != null) {
 准备模板：把 `evidence/phase-1.3-login-button-template.png` 复制到手机脚本目录，改名为 `login-button.png`（或者你自己的截图裁剪后放同目录）。
 
 ```js
-var autoGrant = require("auto.js");
+let autoGrant = require("auto.js");
 if (!autoGrant()) exit();
 
-var imageTools = require("image.js");
-var dir = engines.myEngine().cwd();
+let imageTools = require("image.js");
+let dir = engines.myEngine().cwd();
 
-var img = captureScreen(); // 大图，不要 recycle
+let img = captureScreen(); // 大图，不要 recycle
 
 // 读取模板：images.read() 读的图片用完必须 recycle()
-var template = images.read(dir + "/login-button.png");
+let template = images.read(dir + "/login-button.png");
 if (template == null) {
     log("模板图片读取失败");
     exit();
 }
 
-var p = imageTools.findImage(img, template, { threshold: 0.9 });
+let p = imageTools.findImage(img, template, { threshold: 0.9 });
 
 if (p != null) {
     log("找到模板，左上角坐标: (" + p.x + ", " + p.y + ")");
@@ -203,10 +203,10 @@ template.recycle(); // 必须释放
 ### 6.6 点击一个坐标
 
 ```js
-var input = require("input.js");
+let input = require("input.js");
 
 // 点击屏幕坐标 (360, 925)，返回官方 click() 的结果（boolean）
-var ok = input(360, 925);
+let ok = input(360, 925);
 log("点击结果: " + ok);
 ```
 
@@ -215,25 +215,25 @@ log("点击结果: " + ok);
 模板找图返回的是模板**左上角**坐标，要点按钮中心，就加上模板宽高的一半：
 
 ```js
-var autoGrant = require("auto.js");
+let autoGrant = require("auto.js");
 if (!autoGrant()) exit();
 
-var imageTools = require("image.js");
-var input = require("input.js");
-var dir = engines.myEngine().cwd();
+let imageTools = require("image.js");
+let input = require("input.js");
+let dir = engines.myEngine().cwd();
 
-var img = captureScreen(); // 不要 recycle
-var template = images.read(dir + "/login-button.png");
+let img = captureScreen(); // 不要 recycle
+let template = images.read(dir + "/login-button.png");
 if (template == null) {
     log("模板读取失败");
     exit();
 }
 
-var p = imageTools.findImage(img, template, { threshold: 0.9 });
+let p = imageTools.findImage(img, template, { threshold: 0.9 });
 
 if (p != null) {
-    var centerX = p.x + template.getWidth() / 2;
-    var centerY = p.y + template.getHeight() / 2;
+    let centerX = p.x + template.getWidth() / 2;
+    let centerY = p.y + template.getHeight() / 2;
     log("找到按钮，点击中心: (" + centerX + ", " + centerY + ")");
     input(centerX, centerY); // 点击一次
 } else {
@@ -246,8 +246,8 @@ template.recycle(); // 必须释放
 ### 6.8 离线读一张已有图片（不重新截图）
 
 ```js
-var dir = engines.myEngine().cwd();
-var img = images.read(dir + "/screen.png"); // images.read 的图片必须 recycle
+let dir = engines.myEngine().cwd();
+let img = images.read(dir + "/screen.png"); // images.read 的图片必须 recycle
 
 if (img == null) {
     log("图片读取失败");
@@ -256,7 +256,7 @@ if (img == null) {
 
 log("图片尺寸: " + img.getWidth() + "x" + img.getHeight());
 
-var color = images.pixel(img, 270, 935);
+let color = images.pixel(img, 270, 935);
 log("像素颜色: " + colors.toString(color));
 
 img.recycle(); // 必须释放
@@ -285,7 +285,7 @@ img.recycle(); // 必须释放
 | `[APP] ERROR: 找不到包名对应的应用` | `PACKAGE_NAME` 写错或游戏没装 | 用 `adb shell pm list packages` 查正确包名 |
 | `[APP] ERROR: 完整应用名不包含配置的 APP_NAME` | `APP_NAME` 和真实应用名对不上 | 改成应用名里真实包含的字，如「光之觉醒」 |
 | 启动后截图是黑屏 | 等待时间不够，游戏还没渲染出来 | 把 `app.js` 的 `LAUNCH_WAIT_MS` 调大，比如 30000 |
-| 启动成功但前台包名不对 | 启动后被别的应用盖住或包名填错 | 看 `[MAIN] Final package` 日志，确认 `TARGET_PACKAGE` 和 `app.js` 一致 |
+| 启动成功但前台包名不对 | 启动后被别的应用盖住或包名填错 | 看 `[MAIN] Final package` 日志，确认 `app.js` 的 `PACKAGE_NAME` 和前台包名一致 |
 | `findImage` 返回 null | 模板截图和当前画面不一致（分辨率不同、按钮动画、被悬浮窗挡住、模板裁得太大或太小） | 用同一台设备重新截一张干净图裁剪模板；先确保模板区域没有会变化的东西；必要时把 `threshold` 从 0.9 略降（如 0.8）再试 |
 | `findMultiColors` 返回 null | 颜色写错、坐标偏移写错、颜色有轻微变化 | 先用 `images.pixel` 确认基准点实际颜色，再把阈值从 0 适当调大，比如 4 或 8 |
 | 像素颜色和预想不一样 | 截到的是别的画面，或坐标不对 | 先把截图保存下来用看图工具确认坐标（截图左上角是 0,0） |
@@ -299,7 +299,7 @@ img.recycle(); // 必须释放
 - 设备：MuMu 模拟器，Android 12 / SDK 32，720×1280，density 320，竖屏
 - 引擎：Bot.js Pro 1.0.4，第一代 Rhino（engine=rhino）
 - 已实测通过：自动截图授权、按名称/部分名称启动游戏、包名降级逻辑（静态审核）、截图保存、单点像素识别、坐标点击一次（真实触发「进入游戏」按钮）、多点找色正向/反向、模板找图匹配
-- 代码统一使用 ES5 `var` 写法，未使用 Node.js 第二代 API
+- 变量统一使用 `let`（已在 Bot.js Pro 1.0.4 默认 Rhino 引擎实测 `let` 的顶层、函数内、块级作用域、for 循环和重新赋值均正常；官方文档说明 Rhino 1.7.14 仅支持部分 ES6 特性，其他 ES6 语法未逐一验证），未使用 Node.js 第二代 API
 
 ---
 
