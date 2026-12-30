@@ -1,21 +1,11 @@
 var TARGET_PACKAGE = "com.ninestudio.qycs.cn";
 var TARGET_ACTIVITY = "com.cocos.game.AppActivity";
 
-var RENDER_WAIT = 30000;
-
-var BUTTON_X = 270;
-var BUTTON_Y = 935;
-var OUTSIDE_X = 490;
-var OUTSIDE_Y = 930;
-
-var EXPECTED_BUTTON_RGB = 0x55B435;
-var EXPECTED_OUTSIDE_RGB = 0x081D40;
-
 var dir = engines.myEngine().cwd();
 
 log("================================");
 log("Bot.js Color Scaffold");
-log("Phase 0.8 - Login Pixel Recognition Test");
+log("Phase 1.0 - Configurable App Launch Test");
 log("================================");
 
 // 1. 申请截图权限
@@ -31,97 +21,56 @@ sleep(500);
 
 // 2. 保存启动前截图
 log("[MAIN] 保存启动前桌面截图");
-captureScreen(dir + "/round-05-before-launch.png");
+captureScreen(dir + "/phase-1.0-before-launch.png");
 
-// 3. 启动游戏
+// 3. 调用 app.js 启动游戏
 var launchGame = require("app.js");
 var launchResult = launchGame();
 
-if (launchResult !== true) {
-    log("[MAIN] ERROR: app.launch 返回 false");
+log("[MAIN] launchResult: " + JSON.stringify(launchResult));
+
+if (!launchResult || typeof launchResult.waitMs !== "number") {
+    log("[MAIN] ERROR: app.js 未返回有效的 waitMs");
     exit();
 }
 
-// 4. 等待游戏进入前台
-var attempts = 0;
-var foregroundPackage = currentPackage();
+// 4. 使用 app.js 返回的等待时间（不在 main.js 写死固定值）
+var waitMs = launchResult.waitMs;
 
-while (foregroundPackage !== TARGET_PACKAGE && attempts < 60) {
-    sleep(500);
-    attempts++;
-    foregroundPackage = currentPackage();
-}
+log("[MAIN] 等待游戏加载 " + waitMs + " 毫秒（来自 app.js 的 LAUNCH_WAIT_MS）");
+sleep(waitMs);
 
-if (foregroundPackage !== TARGET_PACKAGE) {
-    log("[MAIN] ERROR: 游戏未进入前台");
-    log("[MAIN] Package: " + foregroundPackage);
-    exit();
-}
+// 5. 读取最终前台状态
+var finalPackage = currentPackage();
+var finalActivity = currentActivity();
 
-var foregroundActivity = currentActivity();
+log("[MAIN] Final package: " + finalPackage);
+log("[MAIN] Final activity: " + finalActivity);
 
-log("[MAIN] Foreground package: " + foregroundPackage);
-log("[MAIN] Foreground activity: " + foregroundActivity);
+// 6. 保存启动后截图
+log("[MAIN] 保存启动后截图");
+var afterImg = captureScreen();
 
-// 5. 等待游戏渲染
-log("[MAIN] 等待游戏初始渲染 30 秒");
-sleep(RENDER_WAIT);
-
-// 6. 再次检查前台状态
-foregroundPackage = currentPackage();
-foregroundActivity = currentActivity();
-
-log("[MAIN] Final package: " + foregroundPackage);
-log("[MAIN] Final activity: " + foregroundActivity);
-
-if (foregroundPackage !== TARGET_PACKAGE ||
-    foregroundActivity !== TARGET_ACTIVITY) {
-    log("[MAIN] ERROR: 最终前台状态不符合预期");
-    exit();
-}
-
-// 7. 获取真实截图并保存
-log("[MAIN] 获取游戏登录界面截图");
-
-var img = captureScreen();
-
-if (img == null) {
+if (afterImg == null) {
     log("[MAIN] ERROR: captureScreen 返回 null");
     exit();
 }
 
-var screenshotPath = dir + "/round-05-login-pixel-test.png";
-img.saveTo(screenshotPath);
+var afterPath = dir + "/phase-1.0-after-launch.png";
+afterImg.saveTo(afterPath);
 
-log("[MAIN] Screenshot saved: " + screenshotPath);
+log("[MAIN] Screenshot saved: " + afterPath);
+log("[MAIN] Screenshot size: " + afterImg.getWidth() + "x" + afterImg.getHeight());
 
-// 8. 读取按钮内部像素
-var buttonPixel = images.pixel(img, BUTTON_X, BUTTON_Y);
-var buttonRGB = buttonPixel & 0xFFFFFF;
+// 7. 最终成功或失败日志
+var finalSuccess = launchResult.success === true &&
+    finalPackage === TARGET_PACKAGE &&
+    finalActivity === TARGET_ACTIVITY;
 
-log("[MAIN] Button pixel ARGB: " + buttonPixel);
-log("[MAIN] Button pixel RGB: #" +
-    ("000000" + buttonRGB.toString(16)).slice(-6).toUpperCase());
-
-// 9. 读取按钮外部像素
-var outsidePixel = images.pixel(img, OUTSIDE_X, OUTSIDE_Y);
-var outsideRGB = outsidePixel & 0xFFFFFF;
-
-log("[MAIN] Outside pixel ARGB: " + outsidePixel);
-log("[MAIN] Outside pixel RGB: #" +
-    ("000000" + outsideRGB.toString(16)).slice(-6).toUpperCase());
-
-// 10. 正向与负向验证
-var buttonMatch = buttonRGB === EXPECTED_BUTTON_RGB;
-var outsideNegative = outsideRGB !== EXPECTED_BUTTON_RGB;
-
-log("[MAIN] Button positive match: " + buttonMatch);
-log("[MAIN] Outside negative check: " + outsideNegative);
-
-if (buttonMatch && outsideNegative) {
-    log("[MAIN] LOGIN BUTTON PIXEL TEST SUCCESS");
+if (finalSuccess) {
+    log("[MAIN] PHASE 1.0 APP LAUNCH TEST SUCCESS");
 } else {
-    log("[MAIN] ERROR: LOGIN BUTTON PIXEL TEST FAILED");
+    log("[MAIN] ERROR: PHASE 1.0 APP LAUNCH TEST FAILED");
 }
 
 log("================================");
