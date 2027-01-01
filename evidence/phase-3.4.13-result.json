@@ -1,0 +1,893 @@
+{
+  "schemaVersion": "phase-3.4.13-result.v1",
+  "phase": "3.4.13",
+  "taskName": "Helper 解析结果与 button.js 调用层隔离验证",
+  "executedAtLocal": "2027-01-01T12:05:24.990+08:00",
+  "baseline": {
+    "repository": "habppygh/botjs-color-scaffold",
+    "branch": "main",
+    "headAtStart": "8d0aa74ba22d2bfb2d4a822b5a793b4b2b0ecb3d",
+    "device": "Bot.js Pro 1.0.5 / Rhino 第一代 / Android 12 SDK32 / MuMu 720x1280"
+  },
+  "validationOutcome": "PASS_CONDITIONS_MET",
+  "summary": "parseHelperFormat 成功解析原始 Helper，完整结构与字段类型已记录；A（手写字面量直接 image.js）RETURN_NULL；B（解析配置对象直接 image.js）THREW 原始 JavaException illegal color: #92dd48（image.js:194 调用原生，__images__.js:444）；C（解析配置对象直接 button.js.find）THREW 包装后的同源异常；D（原始 Helper 字符串传入 button.js.find）THREW 包装后的同源异常。A 正常/B 异常对应任务书判读表：解析结果与手写字面量存在影响调用的差异。4 组各自独立 images.read() 且各自正常 recycle；未修改任何生产代码。",
+  "parsedHelper": {
+    "logRef": {
+      "consoleId": 121,
+      "timeLocal": "2027-01-01 12:05:24.616"
+    },
+    "summary": {
+      "parseOk": true,
+      "parseError": null,
+      "rawHelper": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}",
+      "rawJson": "{\"firstColor\":\"#55b335\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"region\":[240,870,240,110],\"threshold\":26,\"meta\":{\"format\":\"autojs\"}}",
+      "topLevelFields": {
+        "firstColor": {
+          "type": "string",
+          "value": "#55b335"
+        },
+        "colors": {
+          "type": "array",
+          "length": 8
+        },
+        "region": {
+          "type": "array",
+          "value": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "length": 4,
+          "itemTypes": [
+            "number",
+            "number",
+            "number",
+            "number"
+          ]
+        },
+        "threshold": {
+          "type": "number",
+          "value": 26
+        },
+        "meta": {
+          "type": "object",
+          "value": {
+            "format": "autojs"
+          }
+        }
+      },
+      "colorsLength": 8,
+      "offsetColors": [
+        {
+          "index": 0,
+          "itemType": "array",
+          "length": 3,
+          "dxType": "number",
+          "dyType": "number",
+          "colorType": "string",
+          "value": [
+            2,
+            -27,
+            "#92dd48"
+          ]
+        },
+        {
+          "index": 1,
+          "itemType": "array",
+          "length": 3,
+          "dxType": "number",
+          "dyType": "number",
+          "colorType": "string",
+          "value": [
+            -87,
+            -32,
+            "#caf069"
+          ]
+        },
+        {
+          "index": 2,
+          "itemType": "array",
+          "length": 3,
+          "dxType": "number",
+          "dyType": "number",
+          "colorType": "string",
+          "value": [
+            88,
+            22,
+            "#8fcf48"
+          ]
+        },
+        {
+          "index": 3,
+          "itemType": "array",
+          "length": 3,
+          "dxType": "number",
+          "dyType": "number",
+          "colorType": "string",
+          "value": [
+            -80,
+            36,
+            "#127410"
+          ]
+        },
+        {
+          "index": 4,
+          "itemType": "array",
+          "length": 3,
+          "dxType": "number",
+          "dyType": "number",
+          "colorType": "string",
+          "value": [
+            49,
+            0,
+            "#51ab32"
+          ]
+        },
+        {
+          "index": 5,
+          "itemType": "array",
+          "length": 3,
+          "dxType": "number",
+          "dyType": "number",
+          "colorType": "string",
+          "value": [
+            50,
+            72,
+            "#89323a"
+          ]
+        },
+        {
+          "index": 6,
+          "itemType": "array",
+          "length": 3,
+          "dxType": "number",
+          "dyType": "number",
+          "colorType": "string",
+          "value": [
+            -154,
+            35,
+            "#bfb361"
+          ]
+        },
+        {
+          "index": 7,
+          "itemType": "array",
+          "length": 3,
+          "dxType": "number",
+          "dyType": "number",
+          "colorType": "string",
+          "value": [
+            -112,
+            -43,
+            "#827542"
+          ]
+        }
+      ],
+      "meta": {
+        "format": "autojs"
+      },
+      "metaJson": "{\"format\":\"autojs\"}"
+    }
+  },
+  "productionBaseline": {
+    "image.js": {
+      "repoSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "deviceSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "modified": false
+    },
+    "button.js": {
+      "repoSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "deviceSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "modified": false
+    },
+    "auto.js": {
+      "repoSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "deviceSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "modified": false
+    },
+    "main.js": {
+      "repoSha256": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020",
+      "modified": false
+    }
+  },
+  "inputImage": {
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+    "bytes": 615829,
+    "sha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+    "repoEvidencePath": "evidence/phase-3.4.8-screen.png",
+    "matchesPhase348Evidence": true,
+    "preCheckMatched": true,
+    "postCheckMatched": true,
+    "overwritten": false,
+    "imagesReadCalls": 4,
+    "independentImagePerGroup": true
+  },
+  "probeScript": {
+    "local": {
+      "path": "tests/phase-3.4.13-helper-path-probe.js",
+      "bytes": 13764,
+      "md5": "0ca27992ba06a07b47a93126b0e68f74",
+      "sha256": "f6e57b010f8f0851f7e9d76c7870fef211e863698404e2407b972c7ec3a985d1",
+      "blob": "0985d0106b9eec055dd9678c1c27127b9c9f9eb2"
+    },
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+    "deviceBytes": 13764,
+    "deviceMd5": "0ca27992ba06a07b47a93126b0e68f74",
+    "deviceSha256": "f6e57b010f8f0851f7e9d76c7870fef211e863698404e2407b972c7ec3a985d1",
+    "deviceMatchesLocal": true,
+    "syntaxCheck": "node --check PASS",
+    "declarationCheck": "no const / var; let only"
+  },
+  "precheck": {
+    "enginesListBefore": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListBeforeCount": 0,
+    "deviceReadOnlyChecks": {
+      "phase348PngBytes": 615829,
+      "phase348PngSha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "imageJsSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "buttonJsSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "autoJsSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2"
+    },
+    "deployment": "ADB push tests/phase-3.4.13-helper-path-probe.js to /storage/emulated/0/botjs/mcp/; md5sum/sha256sum/ls verified equal to local; no production files pushed or modified"
+  },
+  "execution": {
+    "summary": {
+      "executionId": 6,
+      "scriptExecutionId": 6,
+      "name": "phase-3.4.13-helper-path-probe.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 1365,
+      "resultReported": false,
+      "consoleCount": 20,
+      "consoleTruncated": false,
+      "isError": false
+    },
+    "mcpSessionId": "ba9843ab-467d-4669-a32b-e98a8baa6072",
+    "rawRuntimeEvidence": "evidence/phase-3.4.13-helper-path.raw.json",
+    "rawSseBytes": 44247,
+    "consoleCount": 20,
+    "consoleTruncated": false,
+    "isError": false
+  },
+  "groups": [
+    {
+      "caseId": "A",
+      "seq": 1,
+      "path": "image.js.findMultiColors with handwritten literal config",
+      "inputMode": "handwrittenLiteral",
+      "passedParams": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "offsetColorTypes": [
+          {
+            "index": 0,
+            "itemType": "array",
+            "length": 3,
+            "dxType": "number",
+            "dyType": "number",
+            "colorType": "string",
+            "value": [
+              2,
+              -27,
+              "#92dd48"
+            ]
+          },
+          {
+            "index": 1,
+            "itemType": "array",
+            "length": 3,
+            "dxType": "number",
+            "dyType": "number",
+            "colorType": "string",
+            "value": [
+              -87,
+              -32,
+              "#caf069"
+            ]
+          },
+          {
+            "index": 2,
+            "itemType": "array",
+            "length": 3,
+            "dxType": "number",
+            "dyType": "number",
+            "colorType": "string",
+            "value": [
+              88,
+              22,
+              "#8fcf48"
+            ]
+          },
+          {
+            "index": 3,
+            "itemType": "array",
+            "length": 3,
+            "dxType": "number",
+            "dyType": "number",
+            "colorType": "string",
+            "value": [
+              -80,
+              36,
+              "#127410"
+            ]
+          },
+          {
+            "index": 4,
+            "itemType": "array",
+            "length": 3,
+            "dxType": "number",
+            "dyType": "number",
+            "colorType": "string",
+            "value": [
+              49,
+              0,
+              "#51ab32"
+            ]
+          },
+          {
+            "index": 5,
+            "itemType": "array",
+            "length": 3,
+            "dxType": "number",
+            "dyType": "number",
+            "colorType": "string",
+            "value": [
+              50,
+              72,
+              "#89323a"
+            ]
+          },
+          {
+            "index": 6,
+            "itemType": "array",
+            "length": 3,
+            "dxType": "number",
+            "dyType": "number",
+            "colorType": "string",
+            "value": [
+              -154,
+              35,
+              "#bfb361"
+            ]
+          },
+          {
+            "index": 7,
+            "itemType": "array",
+            "length": 3,
+            "dxType": "number",
+            "dyType": "number",
+            "colorType": "string",
+            "value": [
+              -112,
+              -43,
+              "#827542"
+            ]
+          }
+        ],
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        }
+      },
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "RETURN_NULL",
+      "caughtAt": "probe wrapper around imageTools.findMultiColors (A)",
+      "error": null,
+      "x": null,
+      "y": null,
+      "buttonResult": null,
+      "consoleId": 124,
+      "logTimeLocal": "2027-01-01 12:05:24.709"
+    },
+    {
+      "caseId": "B",
+      "seq": 2,
+      "path": "image.js.findMultiColors with parsed config",
+      "inputMode": "parsedConfig",
+      "passedParams": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "offsetColorTypes": [
+          {
+            "index": 0,
+            "itemType": "array",
+            "length": 3,
+            "dxType": "number",
+            "dyType": "number",
+            "colorType": "string",
+            "value": [
+              2,
+              -27,
+              "#92dd48"
+            ]
+          },
+          {
+            "index": 1,
+            "itemType": "array",
+            "length": 3,
+            "dxType": "number",
+            "dyType": "number",
+            "colorType": "string",
+            "value": [
+              -87,
+              -32,
+              "#caf069"
+            ]
+          },
+          {
+            "index": 2,
+            "itemType": "array",
+            "length": 3,
+            "dxType": "number",
+            "dyType": "number",
+            "colorType": "string",
+            "value": [
+              88,
+              22,
+              "#8fcf48"
+            ]
+          },
+          {
+            "index": 3,
+            "itemType": "array",
+            "length": 3,
+            "dxType": "number",
+            "dyType": "number",
+            "colorType": "string",
+            "value": [
+              -80,
+              36,
+              "#127410"
+            ]
+          },
+          {
+            "index": 4,
+            "itemType": "array",
+            "length": 3,
+            "dxType": "number",
+            "dyType": "number",
+            "colorType": "string",
+            "value": [
+              49,
+              0,
+              "#51ab32"
+            ]
+          },
+          {
+            "index": 5,
+            "itemType": "array",
+            "length": 3,
+            "dxType": "number",
+            "dyType": "number",
+            "colorType": "string",
+            "value": [
+              50,
+              72,
+              "#89323a"
+            ]
+          },
+          {
+            "index": 6,
+            "itemType": "array",
+            "length": 3,
+            "dxType": "number",
+            "dyType": "number",
+            "colorType": "string",
+            "value": [
+              -154,
+              35,
+              "#bfb361"
+            ]
+          },
+          {
+            "index": 7,
+            "itemType": "array",
+            "length": 3,
+            "dxType": "number",
+            "dyType": "number",
+            "colorType": "string",
+            "value": [
+              -112,
+              -43,
+              "#827542"
+            ]
+          }
+        ],
+        "regionFromParsed": [
+          240,
+          870,
+          240,
+          110
+        ],
+        "parsedThresholdValue": 26,
+        "actualOptions": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        },
+        "thresholdOverrideApplied": true
+      },
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "THREW",
+      "caughtAt": "image.js.findMultiColors (B)",
+      "error": {
+        "text": "JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "name": "JavaException",
+        "message": "java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "stack": "\tat file:///android_asset/modules/__images__.js:444\n\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:333\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:329\n"
+      },
+      "x": null,
+      "y": null,
+      "buttonResult": null,
+      "consoleId": 127,
+      "logTimeLocal": "2027-01-01 12:05:24.799"
+    },
+    {
+      "caseId": "C",
+      "seq": 3,
+      "path": "button.js.find with parsed config object",
+      "inputMode": "parsedConfigObject",
+      "passedParams": {
+        "passedConfig": {
+          "firstColor": "#55b335",
+          "colors": [
+            [
+              2,
+              -27,
+              "#92dd48"
+            ],
+            [
+              -87,
+              -32,
+              "#caf069"
+            ],
+            [
+              88,
+              22,
+              "#8fcf48"
+            ],
+            [
+              -80,
+              36,
+              "#127410"
+            ],
+            [
+              49,
+              0,
+              "#51ab32"
+            ],
+            [
+              50,
+              72,
+              "#89323a"
+            ],
+            [
+              -154,
+              35,
+              "#bfb361"
+            ],
+            [
+              -112,
+              -43,
+              "#827542"
+            ]
+          ],
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 26,
+          "meta": {
+            "format": "autojs"
+          }
+        },
+        "passedConfigJson": "{\"firstColor\":\"#55b335\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"region\":[240,870,240,110],\"threshold\":26,\"meta\":{\"format\":\"autojs\"}}",
+        "parsedThresholdValue": 26,
+        "actualOptions": {
+          "threshold": 50
+        },
+        "thresholdOverrideApplied": true
+      },
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "THREW",
+      "caughtAt": "button.js.find (C)",
+      "error": {
+        "text": "Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "name": "Error",
+        "message": "[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "stack": "\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\n\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:397\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:393\n"
+      },
+      "x": null,
+      "y": null,
+      "buttonResult": null,
+      "consoleId": 131,
+      "logTimeLocal": "2027-01-01 12:05:24.879"
+    },
+    {
+      "caseId": "D",
+      "seq": 4,
+      "path": "button.js.find with raw Helper string",
+      "inputMode": "rawHelperString",
+      "passedParams": {
+        "rawHelper": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}",
+        "actualOptions": {
+          "threshold": 50
+        },
+        "thresholdOverrideApplied": true
+      },
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "THREW",
+      "caughtAt": "button.js.find (D)",
+      "error": {
+        "text": "Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "name": "Error",
+        "message": "[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "stack": "\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\n\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:453\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:449\n"
+      },
+      "x": null,
+      "y": null,
+      "buttonResult": null,
+      "consoleId": 135,
+      "logTimeLocal": "2027-01-01 12:05:24.986"
+    }
+  ],
+  "groupSummary": {
+    "totalGroups": 4,
+    "statusesById": {
+      "A": "RETURN_NULL",
+      "B": "THREW",
+      "C": "THREW",
+      "D": "THREW"
+    },
+    "imageReadOkById": {
+      "A": true,
+      "B": true,
+      "C": true,
+      "D": true
+    },
+    "imageRecycleOkById": {
+      "A": true,
+      "B": true,
+      "C": true,
+      "D": true
+    },
+    "allGroupsHaveIndependentResult": true,
+    "allImagesReadOk": true,
+    "allImagesRecycledOk": true
+  },
+  "boundaryJudgement": {
+    "matchedCombination": "A 正常、B 异常",
+    "taskTableMeaning": "解析结果与手写字面量存在影响调用的差异",
+    "A_result": "RETURN_NULL",
+    "B_result": "THREW",
+    "C_result": "THREW",
+    "D_result": "THREW",
+    "supportedConclusions": [
+      "parseHelperFormat 成功返回：firstColor 为 string；colors 为长度 8 的 array，每一项为长度 3 的 array，dx/dy 为 number、颜色为 string，值与手写字面量一致；region 为长度 4 的 number array；threshold 为 number 26；meta 为 object {format: autojs}。",
+      "A（手写字面量直接传入 image.js.findMultiColors）返回 null，无异常。",
+      "B（仅将解析配置的 firstColor、colors、region 与 threshold 50 传入 imageTools.findMultiColors）抛出原生 JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48；异常在 image.js:194 调用原生 images.findMultiColors 处触发，栈包含 __images__.js:444。该组没有经过 button.js。",
+      "C（直接把解析配置对象传入 buttonTools.find + threshold 50 覆盖）与 D（原始 Helper 字符串传入 buttonTools.find）均抛出包装后的同源异常；与 Phase 3.4.12 C 的结果一致。",
+      "因此异常在解析配置对象直接进入 image.js.findMultiColors 时即可复现（B），不需要经过 button.js 的调用层；手写字面量与解析配置在 JSON 序列化与字段类型摘要上看似一致，但只有解析配置对象触发原生异常，支持将边界缩小到“解析产物与手写字面量存在影响原生调用的差异”。"
+    ],
+    "notYetProven": [
+      "尚未定位解析产物内部具体是哪一项隐藏差异影响原生调用（例如 Rhino 对解析产物数组/元素的内部表示、数组构造方式、对象包装或其他运行时差异）；JSON 序列化结果相同不足以说明运行时对象完全相同。",
+      "不能据此确定最小修复方案；本阶段未修改 image.js/button.js，也未把字符串颜色转换为数字。",
+      "所有 null 结果不代表颜色正确或匹配成功；本轮没有任何匹配点。"
+    ],
+    "buttonLayerInvolvement": "B 不使用 button.js 即抛出原始异常，因此 button.js 调用层不是触发异常所必需；D 抛出包装异常是因为其内部解析 Helper 后进入相同解析配置路径，与 B/C 的解析配置异常一致。此结论不等于已经证明 button.js 无任何作用；仅说明异常可由解析配置直接触发。"
+  },
+  "imageLifecycle": {
+    "imagesReadCalls": 4,
+    "imageRecycleCalls": 4,
+    "perGroup": {
+      "A": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      },
+      "B": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      },
+      "C": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      },
+      "D": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      }
+    },
+    "allRecycledExactlyOnce": true
+  },
+  "criteriaCheck": {
+    "fourGroupsHaveIndependentResults": true,
+    "parsedObjectFullyRecorded": true,
+    "boundaryNarrowedOrExplicitlyDocumented": true,
+    "everyImageRecycledNormally": true,
+    "onlyOneRunFileAndFinishedNormally": true,
+    "noResidualExecution": true,
+    "noInputOrProductionModification": true,
+    "allPassCriteriaMet": true
+  },
+  "postcheck": {
+    "enginesListAfter": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListAfterCount": 0,
+    "deviceHashesAfter": {
+      "phase-3.4.8-screen.png": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "phase-3.4.13-helper-path-probe.js": "f6e57b010f8f0851f7e9d76c7870fef211e863698404e2407b972c7ec3a985d1",
+      "image.js": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2"
+    },
+    "residualScripts": 0
+  },
+  "operationCounts": {
+    "enginesRunFileCalls": 1,
+    "enginesListCalls": 2,
+    "imagesReadCalls": 4,
+    "imageRecycleCalls": 4,
+    "parseHelperFormatCalls": 1,
+    "imageJsFindMultiColorsInvocations": 2,
+    "buttonJsFindInvocations": 2,
+    "nativeFindMultiColorsInvocations": 4,
+    "buttonJsClickInvocations": 0,
+    "inputJsInvocations": 0,
+    "captureScreenCalls": 0,
+    "requestScreenCaptureCalls": 0,
+    "autoJsInvocations": 0,
+    "mainJsRuns": 0,
+    "gameLaunchSwitchStop": 0,
+    "ocrCalls": 0,
+    "adbPushFiles": 1,
+    "adbInputCalls": 0,
+    "systemSettingsChanges": 0,
+    "botjsRestarts": 0,
+    "productionFilesModified": 0,
+    "zipCreated": false
+  },
+  "newFiles": [
+    "tests/phase-3.4.13-helper-path-probe.js",
+    "evidence/phase-3.4.13-helper-path.raw.json",
+    "evidence/phase-3.4.13-result.json",
+    "reports/phase-3.4.13-helper-path-analysis.md"
+  ],
+  "modifiedFiles": [],
+  "unresolvedItems": [
+    "解析配置对象与手写字面量的运行时差异尚未定位到具体字段/内部表示机制；需 ChatGPT 审核后决定是否/如何继续隔离（本阶段未改生产代码）。",
+    "未进行任何真实游戏按钮点击或完整 main.js；未修改 image.js/button.js/auto.js/main.js。"
+  ]
+}

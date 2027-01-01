@@ -1,0 +1,1320 @@
+{
+  "schemaVersion": "phase-3.4.13-helper-path.raw.v1",
+  "phase": "3.4.13",
+  "title": "Helper 解析结果与 button.js 调用层隔离验证 — 原始执行证据",
+  "generatedAtLocal": "2027-01-01T12:05:24.990+08:00",
+  "baselineHead": "8d0aa74ba22d2bfb2d4a822b5a793b4b2b0ecb3d",
+  "environment": {
+    "botjs": "Bot.js Pro 1.0.5 / Rhino 第一代",
+    "android": "Android 12 / SDK32",
+    "emulator": "MuMu 720x1280",
+    "accessibilityModified": false,
+    "botjsRestarted": false
+  },
+  "inputImage": {
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+    "bytes": 615829,
+    "sha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+    "repoEvidencePath": "evidence/phase-3.4.8-screen.png",
+    "matchesPhase348Evidence": true,
+    "preCheckMatched": true,
+    "postCheckMatched": true,
+    "overwritten": false,
+    "imagesReadCalls": 4,
+    "independentImagePerGroup": true
+  },
+  "probeScript": {
+    "local": {
+      "path": "tests/phase-3.4.13-helper-path-probe.js",
+      "bytes": 13764,
+      "md5": "0ca27992ba06a07b47a93126b0e68f74",
+      "sha256": "f6e57b010f8f0851f7e9d76c7870fef211e863698404e2407b972c7ec3a985d1",
+      "blob": "0985d0106b9eec055dd9678c1c27127b9c9f9eb2"
+    },
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+    "deviceBytes": 13764,
+    "deviceMd5": "0ca27992ba06a07b47a93126b0e68f74",
+    "deviceSha256": "f6e57b010f8f0851f7e9d76c7870fef211e863698404e2407b972c7ec3a985d1",
+    "deviceMatchesLocal": true,
+    "syntaxCheck": "node --check PASS",
+    "declarationCheck": "no const / var; let only"
+  },
+  "productionBaseline": {
+    "image.js": {
+      "repoSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "deviceSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "modified": false
+    },
+    "button.js": {
+      "repoSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "deviceSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "modified": false
+    },
+    "auto.js": {
+      "repoSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "deviceSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "modified": false
+    },
+    "main.js": {
+      "repoSha256": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020",
+      "modified": false
+    }
+  },
+  "precheck": {
+    "enginesListBefore": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListBeforeCount": 0,
+    "deviceReadOnlyChecks": {
+      "phase348PngBytes": 615829,
+      "phase348PngSha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "imageJsSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "buttonJsSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "autoJsSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2"
+    },
+    "deployment": "ADB push tests/phase-3.4.13-helper-path-probe.js to /storage/emulated/0/botjs/mcp/; md5sum/sha256sum/ls verified equal to local; no production files pushed or modified"
+  },
+  "execution": {
+    "mcpSessionId": "ba9843ab-467d-4669-a32b-e98a8baa6072",
+    "runFileRequest": {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "engines",
+        "arguments": {
+          "op": "run_file",
+          "path": "phase-3.4.13-helper-path-probe.js",
+          "timeoutMs": 60000
+        }
+      }
+    },
+    "rawSseResponse": ":\n\nid: 90\nevent: message\ndata: {\"id\":8,\"result\":{\"content\":[{\"text\":\"{\\\"executionId\\\":6,\\\"scriptExecutionId\\\":6,\\\"name\\\":\\\"phase-3.4.13-helper-path-probe.js\\\",\\\"engine\\\":\\\"rhino\\\",\\\"workingDirectory\\\":\\\"/storage/emulated/0/botjs/mcp\\\",\\\"status\\\":\\\"finished\\\",\\\"waited\\\":true,\\\"waitMs\\\":60000,\\\"durationMs\\\":1365,\\\"resultReported\\\":false,\\\"console\\\":[{\\\"id\\\":119,\\\"time\\\":1798776324423,\\\"level\\\":\\\"trace\\\",\\\"levelName\\\":\\\"TRACE\\\",\\\"text\\\":\\\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":120,\\\"time\\\":1798776324453,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3413] START\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":121,\\\"time\\\":1798776324616,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3413] PARSED_HELPER: {\\\\\\\"parseOk\\\\\\\":true,\\\\\\\"parseError\\\\\\\":null,\\\\\\\"rawHelper\\\\\\\":\\\\\\\"\\\\\\\\\\\\\\\"#55b335\\\\\\\\\\\\\\\",[[2,-27,\\\\\\\\\\\\\\\"#92dd48\\\\\\\\\\\\\\\"],[-87,-32,\\\\\\\\\\\\\\\"#caf069\\\\\\\\\\\\\\\"],[88,22,\\\\\\\\\\\\\\\"#8fcf48\\\\\\\\\\\\\\\"],[-80,36,\\\\\\\\\\\\\\\"#127410\\\\\\\\\\\\\\\"],[49,0,\\\\\\\\\\\\\\\"#51ab32\\\\\\\\\\\\\\\"],[50,72,\\\\\\\\\\\\\\\"#89323a\\\\\\\\\\\\\\\"],[-154,35,\\\\\\\\\\\\\\\"#bfb361\\\\\\\\\\\\\\\"],[-112,-43,\\\\\\\\\\\\\\\"#827542\\\\\\\\\\\\\\\"]],{region:[240,870,240,110],threshold:[26]}\\\\\\\",\\\\\\\"rawJson\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"firstColor\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"#55b335\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"colors\\\\\\\\\\\\\\\":[[2,-27,\\\\\\\\\\\\\\\"#92dd48\\\\\\\\\\\\\\\"],[-87,-32,\\\\\\\\\\\\\\\"#caf069\\\\\\\\\\\\\\\"],[88,22,\\\\\\\\\\\\\\\"#8fcf48\\\\\\\\\\\\\\\"],[-80,36,\\\\\\\\\\\\\\\"#127410\\\\\\\\\\\\\\\"],[49,0,\\\\\\\\\\\\\\\"#51ab32\\\\\\\\\\\\\\\"],[50,72,\\\\\\\\\\\\\\\"#89323a\\\\\\\\\\\\\\\"],[-154,35,\\\\\\\\\\\\\\\"#bfb361\\\\\\\\\\\\\\\"],[-112,-43,\\\\\\\\\\\\\\\"#827542\\\\\\\\\\\\\\\"]],\\\\\\\\\\\\\\\"region\\\\\\\\\\\\\\\":[240,870,240,110],\\\\\\\\\\\\\\\"threshold\\\\\\\\\\\\\\\":26,\\\\\\\\\\\\\\\"meta\\\\\\\\\\\\\\\":{\\\\\\\\\\\\\\\"format\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"autojs\\\\\\\\\\\\\\\"}}\\\\\\\",\\\\\\\"topLevelFields\\\\\\\":{\\\\\\\"firstColor\\\\\\\":{\\\\\\\"type\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":\\\\\\\"#55b335\\\\\\\"},\\\\\\\"colors\\\\\\\":{\\\\\\\"type\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":8},\\\\\\\"region\\\\\\\":{\\\\\\\"type\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"value\\\\\\\":[240,870,240,110],\\\\\\\"length\\\\\\\":4,\\\\\\\"itemTypes\\\\\\\":[\\\\\\\"number\\\\\\\",\\\\\\\"number\\\\\\\",\\\\\\\"number\\\\\\\",\\\\\\\"number\\\\\\\"]},\\\\\\\"threshold\\\\\\\":{\\\\\\\"type\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"value\\\\\\\":26},\\\\\\\"meta\\\\\\\":{\\\\\\\"type\\\\\\\":\\\\\\\"object\\\\\\\",\\\\\\\"value\\\\\\\":{\\\\\\\"format\\\\\\\":\\\\\\\"autojs\\\\\\\"}}},\\\\\\\"colorsLength\\\\\\\":8,\\\\\\\"offsetColors\\\\\\\":[{\\\\\\\"index\\\\\\\":0,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[2,-27,\\\\\\\"#92dd48\\\\\\\"]},{\\\\\\\"index\\\\\\\":1,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[-87,-32,\\\\\\\"#caf069\\\\\\\"]},{\\\\\\\"index\\\\\\\":2,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[88,22,\\\\\\\"#8fcf48\\\\\\\"]},{\\\\\\\"index\\\\\\\":3,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[-80,36,\\\\\\\"#127410\\\\\\\"]},{\\\\\\\"index\\\\\\\":4,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[49,0,\\\\\\\"#51ab32\\\\\\\"]},{\\\\\\\"index\\\\\\\":5,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[50,72,\\\\\\\"#89323a\\\\\\\"]},{\\\\\\\"index\\\\\\\":6,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[-154,35,\\\\\\\"#bfb361\\\\\\\"]},{\\\\\\\"index\\\\\\\":7,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[-112,-43,\\\\\\\"#827542\\\\\\\"]}],\\\\\\\"meta\\\\\\\":{\\\\\\\"format\\\\\\\":\\\\\\\"autojs\\\\\\\"},\\\\\\\"metaJson\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"format\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"autojs\\\\\\\\\\\\\\\"}\\\\\\\"}\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":122,\\\"time\\\":1798776324689,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色开始\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":123,\\\"time\\\":1798776324704,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色未找到\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":124,\\\"time\\\":1798776324709,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3413] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"A\\\\\\\",\\\\\\\"seq\\\\\\\":1,\\\\\\\"path\\\\\\\":\\\\\\\"image.js.findMultiColors with handwritten literal config\\\\\\\",\\\\\\\"inputMode\\\\\\\":\\\\\\\"handwrittenLiteral\\\\\\\",\\\\\\\"passedParams\\\\\\\":{\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"offsetColorTypes\\\\\\\":[{\\\\\\\"index\\\\\\\":0,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[2,-27,\\\\\\\"#92dd48\\\\\\\"]},{\\\\\\\"index\\\\\\\":1,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[-87,-32,\\\\\\\"#caf069\\\\\\\"]},{\\\\\\\"index\\\\\\\":2,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[88,22,\\\\\\\"#8fcf48\\\\\\\"]},{\\\\\\\"index\\\\\\\":3,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[-80,36,\\\\\\\"#127410\\\\\\\"]},{\\\\\\\"index\\\\\\\":4,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[49,0,\\\\\\\"#51ab32\\\\\\\"]},{\\\\\\\"index\\\\\\\":5,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[50,72,\\\\\\\"#89323a\\\\\\\"]},{\\\\\\\"index\\\\\\\":6,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[-154,35,\\\\\\\"#bfb361\\\\\\\"]},{\\\\\\\"index\\\\\\\":7,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[-112,-43,\\\\\\\"#827542\\\\\\\"]}],\\\\\\\"options\\\\\\\":{\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":50}},\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"imageReadOk\\\\\\\":true,\\\\\\\"imageReadError\\\\\\\":null,\\\\\\\"imageRecycleAttempted\\\\\\\":true,\\\\\\\"imageRecycleOk\\\\\\\":true,\\\\\\\"recycleError\\\\\\\":null,\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\",\\\\\\\"caughtAt\\\\\\\":\\\\\\\"probe wrapper around imageTools.findMultiColors (A)\\\\\\\",\\\\\\\"error\\\\\\\":null,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null,\\\\\\\"buttonResult\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":125,\\\"time\\\":1798776324778,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色开始\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":126,\\\"time\\\":1798776324783,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3413] CASE_EXCEPTION: caseId=B, caughtAt=image.js.findMultiColors (B), error=JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":127,\\\"time\\\":1798776324799,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3413] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"B\\\\\\\",\\\\\\\"seq\\\\\\\":2,\\\\\\\"path\\\\\\\":\\\\\\\"image.js.findMultiColors with parsed config\\\\\\\",\\\\\\\"inputMode\\\\\\\":\\\\\\\"parsedConfig\\\\\\\",\\\\\\\"passedParams\\\\\\\":{\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"offsetColorTypes\\\\\\\":[{\\\\\\\"index\\\\\\\":0,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[2,-27,\\\\\\\"#92dd48\\\\\\\"]},{\\\\\\\"index\\\\\\\":1,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[-87,-32,\\\\\\\"#caf069\\\\\\\"]},{\\\\\\\"index\\\\\\\":2,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[88,22,\\\\\\\"#8fcf48\\\\\\\"]},{\\\\\\\"index\\\\\\\":3,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[-80,36,\\\\\\\"#127410\\\\\\\"]},{\\\\\\\"index\\\\\\\":4,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[49,0,\\\\\\\"#51ab32\\\\\\\"]},{\\\\\\\"index\\\\\\\":5,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[50,72,\\\\\\\"#89323a\\\\\\\"]},{\\\\\\\"index\\\\\\\":6,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[-154,35,\\\\\\\"#bfb361\\\\\\\"]},{\\\\\\\"index\\\\\\\":7,\\\\\\\"itemType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"length\\\\\\\":3,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"value\\\\\\\":[-112,-43,\\\\\\\"#827542\\\\\\\"]}],\\\\\\\"regionFromParsed\\\\\\\":[240,870,240,110],\\\\\\\"parsedThresholdValue\\\\\\\":26,\\\\\\\"actualOptions\\\\\\\":{\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":50},\\\\\\\"thresholdOverrideApplied\\\\\\\":true},\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"imageReadOk\\\\\\\":true,\\\\\\\"imageReadError\\\\\\\":null,\\\\\\\"imageRecycleAttempted\\\\\\\":true,\\\\\\\"imageRecycleOk\\\\\\\":true,\\\\\\\"recycleError\\\\\\\":null,\\\\\\\"status\\\\\\\":\\\\\\\"THREW\\\\\\\",\\\\\\\"caughtAt\\\\\\\":\\\\\\\"image.js.findMultiColors (B)\\\\\\\",\\\\\\\"error\\\\\\\":{\\\\\\\"text\\\\\\\":\\\\\\\"JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"JavaException\\\\\\\",\\\\\\\"message\\\\\\\":\\\\\\\"java.lang.IllegalArgumentException: illegal color: #92dd48\\\\\\\",\\\\\\\"stack\\\\\\\":\\\\\\\"\\\\\\\\tat file:///android_asset/modules/__images__.js:444\\\\\\\\n\\\\\\\\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\\\\\\\\n\\\\\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:333\\\\\\\\n\\\\\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\\\\\\\\n\\\\\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:329\\\\\\\\n\\\\\\\"},\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null,\\\\\\\"buttonResult\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":128,\\\"time\\\":1798776324867,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[BUTTON] 原始 threshold: 26, 实际 threshold: 50\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":129,\\\"time\\\":1798776324869,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色开始\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":130,\\\"time\\\":1798776324873,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3413] CASE_EXCEPTION: caseId=C, caughtAt=button.js.find (C), error=Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":131,\\\"time\\\":1798776324879,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3413] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"C\\\\\\\",\\\\\\\"seq\\\\\\\":3,\\\\\\\"path\\\\\\\":\\\\\\\"button.js.find with parsed config object\\\\\\\",\\\\\\\"inputMode\\\\\\\":\\\\\\\"parsedConfigObject\\\\\\\",\\\\\\\"passedParams\\\\\\\":{\\\\\\\"passedConfig\\\\\\\":{\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":26,\\\\\\\"meta\\\\\\\":{\\\\\\\"format\\\\\\\":\\\\\\\"autojs\\\\\\\"}},\\\\\\\"passedConfigJson\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"firstColor\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"#55b335\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"colors\\\\\\\\\\\\\\\":[[2,-27,\\\\\\\\\\\\\\\"#92dd48\\\\\\\\\\\\\\\"],[-87,-32,\\\\\\\\\\\\\\\"#caf069\\\\\\\\\\\\\\\"],[88,22,\\\\\\\\\\\\\\\"#8fcf48\\\\\\\\\\\\\\\"],[-80,36,\\\\\\\\\\\\\\\"#127410\\\\\\\\\\\\\\\"],[49,0,\\\\\\\\\\\\\\\"#51ab32\\\\\\\\\\\\\\\"],[50,72,\\\\\\\\\\\\\\\"#89323a\\\\\\\\\\\\\\\"],[-154,35,\\\\\\\\\\\\\\\"#bfb361\\\\\\\\\\\\\\\"],[-112,-43,\\\\\\\\\\\\\\\"#827542\\\\\\\\\\\\\\\"]],\\\\\\\\\\\\\\\"region\\\\\\\\\\\\\\\":[240,870,240,110],\\\\\\\\\\\\\\\"threshold\\\\\\\\\\\\\\\":26,\\\\\\\\\\\\\\\"meta\\\\\\\\\\\\\\\":{\\\\\\\\\\\\\\\"format\\\\\\\\\\\\\\\":\\\\\\\\\\\\\\\"autojs\\\\\\\\\\\\\\\"}}\\\\\\\",\\\\\\\"parsedThresholdValue\\\\\\\":26,\\\\\\\"actualOptions\\\\\\\":{\\\\\\\"threshold\\\\\\\":50},\\\\\\\"thresholdOverrideApplied\\\\\\\":true},\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"imageReadOk\\\\\\\":true,\\\\\\\"imageReadError\\\\\\\":null,\\\\\\\"imageRecycleAttempted\\\\\\\":true,\\\\\\\"imageRecycleOk\\\\\\\":true,\\\\\\\"recycleError\\\\\\\":null,\\\\\\\"status\\\\\\\":\\\\\\\"THREW\\\\\\\",\\\\\\\"caughtAt\\\\\\\":\\\\\\\"button.js.find (C)\\\\\\\",\\\\\\\"error\\\\\\\":{\\\\\\\"text\\\\\\\":\\\\\\\"Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"Error\\\\\\\",\\\\\\\"message\\\\\\\":\\\\\\\"[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\\\\\",\\\\\\\"stack\\\\\\\":\\\\\\\"\\\\\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\\\\\\\\n\\\\\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\\\\\\\\n\\\\\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:397\\\\\\\\n\\\\\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\\\\\\\\n\\\\\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:393\\\\\\\\n\\\\\\\"},\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null,\\\\\\\"buttonResult\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":132,\\\"time\\\":1798776324978,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[BUTTON] 原始 threshold: 26, 实际 threshold: 50\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":133,\\\"time\\\":1798776324982,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色开始\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":134,\\\"time\\\":1798776324985,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3413] CASE_EXCEPTION: caseId=D, caughtAt=button.js.find (D), error=Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":135,\\\"time\\\":1798776324986,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3413] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"D\\\\\\\",\\\\\\\"seq\\\\\\\":4,\\\\\\\"path\\\\\\\":\\\\\\\"button.js.find with raw Helper string\\\\\\\",\\\\\\\"inputMode\\\\\\\":\\\\\\\"rawHelperString\\\\\\\",\\\\\\\"passedParams\\\\\\\":{\\\\\\\"rawHelper\\\\\\\":\\\\\\\"\\\\\\\\\\\\\\\"#55b335\\\\\\\\\\\\\\\",[[2,-27,\\\\\\\\\\\\\\\"#92dd48\\\\\\\\\\\\\\\"],[-87,-32,\\\\\\\\\\\\\\\"#caf069\\\\\\\\\\\\\\\"],[88,22,\\\\\\\\\\\\\\\"#8fcf48\\\\\\\\\\\\\\\"],[-80,36,\\\\\\\\\\\\\\\"#127410\\\\\\\\\\\\\\\"],[49,0,\\\\\\\\\\\\\\\"#51ab32\\\\\\\\\\\\\\\"],[50,72,\\\\\\\\\\\\\\\"#89323a\\\\\\\\\\\\\\\"],[-154,35,\\\\\\\\\\\\\\\"#bfb361\\\\\\\\\\\\\\\"],[-112,-43,\\\\\\\\\\\\\\\"#827542\\\\\\\\\\\\\\\"]],{region:[240,870,240,110],threshold:[26]}\\\\\\\",\\\\\\\"actualOptions\\\\\\\":{\\\\\\\"threshold\\\\\\\":50},\\\\\\\"thresholdOverrideApplied\\\\\\\":true},\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"imageReadOk\\\\\\\":true,\\\\\\\"imageReadError\\\\\\\":null,\\\\\\\"imageRecycleAttempted\\\\\\\":true,\\\\\\\"imageRecycleOk\\\\\\\":true,\\\\\\\"recycleError\\\\\\\":null,\\\\\\\"status\\\\\\\":\\\\\\\"THREW\\\\\\\",\\\\\\\"caughtAt\\\\\\\":\\\\\\\"button.js.find (D)\\\\\\\",\\\\\\\"error\\\\\\\":{\\\\\\\"text\\\\\\\":\\\\\\\"Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"Error\\\\\\\",\\\\\\\"message\\\\\\\":\\\\\\\"[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\\\\\",\\\\\\\"stack\\\\\\\":\\\\\\\"\\\\\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\\\\\\\\n\\\\\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\\\\\\\\n\\\\\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:453\\\\\\\\n\\\\\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\\\\\\\\n\\\\\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:449\\\\\\\\n\\\\\\\"},\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null,\\\\\\\"buttonResult\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":136,\\\"time\\\":1798776324988,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3413] GROUP_COUNT: 4\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":137,\\\"time\\\":1798776324989,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3413] STATUS: ALL_GROUPS_DONE\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6},{\\\"id\\\":138,\\\"time\\\":1798776324990,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3413] END\\\",\\\"thread\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\\\",\\\"scriptExecutionId\\\":6}],\\\"consoleCount\\\":20,\\\"consoleTruncated\\\":false}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"executionId\":6,\"scriptExecutionId\":6,\"name\":\"phase-3.4.13-helper-path-probe.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":1365,\"resultReported\":false,\"console\":[{\"id\":119,\"time\":1798776324423,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":120,\"time\":1798776324453,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] START\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":121,\"time\":1798776324616,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] PARSED_HELPER: {\\\"parseOk\\\":true,\\\"parseError\\\":null,\\\"rawHelper\\\":\\\"\\\\\\\"#55b335\\\\\\\",[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],{region:[240,870,240,110],threshold:[26]}\\\",\\\"rawJson\\\":\\\"{\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":26,\\\\\\\"meta\\\\\\\":{\\\\\\\"format\\\\\\\":\\\\\\\"autojs\\\\\\\"}}\\\",\\\"topLevelFields\\\":{\\\"firstColor\\\":{\\\"type\\\":\\\"string\\\",\\\"value\\\":\\\"#55b335\\\"},\\\"colors\\\":{\\\"type\\\":\\\"array\\\",\\\"length\\\":8},\\\"region\\\":{\\\"type\\\":\\\"array\\\",\\\"value\\\":[240,870,240,110],\\\"length\\\":4,\\\"itemTypes\\\":[\\\"number\\\",\\\"number\\\",\\\"number\\\",\\\"number\\\"]},\\\"threshold\\\":{\\\"type\\\":\\\"number\\\",\\\"value\\\":26},\\\"meta\\\":{\\\"type\\\":\\\"object\\\",\\\"value\\\":{\\\"format\\\":\\\"autojs\\\"}}},\\\"colorsLength\\\":8,\\\"offsetColors\\\":[{\\\"index\\\":0,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[2,-27,\\\"#92dd48\\\"]},{\\\"index\\\":1,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-87,-32,\\\"#caf069\\\"]},{\\\"index\\\":2,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[88,22,\\\"#8fcf48\\\"]},{\\\"index\\\":3,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-80,36,\\\"#127410\\\"]},{\\\"index\\\":4,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[49,0,\\\"#51ab32\\\"]},{\\\"index\\\":5,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[50,72,\\\"#89323a\\\"]},{\\\"index\\\":6,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-154,35,\\\"#bfb361\\\"]},{\\\"index\\\":7,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-112,-43,\\\"#827542\\\"]}],\\\"meta\\\":{\\\"format\\\":\\\"autojs\\\"},\\\"metaJson\\\":\\\"{\\\\\\\"format\\\\\\\":\\\\\\\"autojs\\\\\\\"}\\\"}\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":122,\"time\":1798776324689,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":123,\"time\":1798776324704,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色未找到\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":124,\"time\":1798776324709,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] CASE: {\\\"caseId\\\":\\\"A\\\",\\\"seq\\\":1,\\\"path\\\":\\\"image.js.findMultiColors with handwritten literal config\\\",\\\"inputMode\\\":\\\"handwrittenLiteral\\\",\\\"passedParams\\\":{\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"offsetColorTypes\\\":[{\\\"index\\\":0,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[2,-27,\\\"#92dd48\\\"]},{\\\"index\\\":1,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-87,-32,\\\"#caf069\\\"]},{\\\"index\\\":2,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[88,22,\\\"#8fcf48\\\"]},{\\\"index\\\":3,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-80,36,\\\"#127410\\\"]},{\\\"index\\\":4,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[49,0,\\\"#51ab32\\\"]},{\\\"index\\\":5,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[50,72,\\\"#89323a\\\"]},{\\\"index\\\":6,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-154,35,\\\"#bfb361\\\"]},{\\\"index\\\":7,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-112,-43,\\\"#827542\\\"]}],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":\\\"probe wrapper around imageTools.findMultiColors (A)\\\",\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null,\\\"buttonResult\\\":null}\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":125,\"time\":1798776324778,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":126,\"time\":1798776324783,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] CASE_EXCEPTION: caseId=B, caughtAt=image.js.findMultiColors (B), error=JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":127,\"time\":1798776324799,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] CASE: {\\\"caseId\\\":\\\"B\\\",\\\"seq\\\":2,\\\"path\\\":\\\"image.js.findMultiColors with parsed config\\\",\\\"inputMode\\\":\\\"parsedConfig\\\",\\\"passedParams\\\":{\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"offsetColorTypes\\\":[{\\\"index\\\":0,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[2,-27,\\\"#92dd48\\\"]},{\\\"index\\\":1,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-87,-32,\\\"#caf069\\\"]},{\\\"index\\\":2,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[88,22,\\\"#8fcf48\\\"]},{\\\"index\\\":3,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-80,36,\\\"#127410\\\"]},{\\\"index\\\":4,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[49,0,\\\"#51ab32\\\"]},{\\\"index\\\":5,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[50,72,\\\"#89323a\\\"]},{\\\"index\\\":6,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-154,35,\\\"#bfb361\\\"]},{\\\"index\\\":7,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-112,-43,\\\"#827542\\\"]}],\\\"regionFromParsed\\\":[240,870,240,110],\\\"parsedThresholdValue\\\":26,\\\"actualOptions\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50},\\\"thresholdOverrideApplied\\\":true},\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"THREW\\\",\\\"caughtAt\\\":\\\"image.js.findMultiColors (B)\\\",\\\"error\\\":{\\\"text\\\":\\\"JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"name\\\":\\\"JavaException\\\",\\\"message\\\":\\\"java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"stack\\\":\\\"\\\\tat file:///android_asset/modules/__images__.js:444\\\\n\\\\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:333\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:329\\\\n\\\"},\\\"x\\\":null,\\\"y\\\":null,\\\"buttonResult\\\":null}\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":128,\"time\":1798776324867,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[BUTTON] 原始 threshold: 26, 实际 threshold: 50\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":129,\"time\":1798776324869,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":130,\"time\":1798776324873,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] CASE_EXCEPTION: caseId=C, caughtAt=button.js.find (C), error=Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":131,\"time\":1798776324879,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] CASE: {\\\"caseId\\\":\\\"C\\\",\\\"seq\\\":3,\\\"path\\\":\\\"button.js.find with parsed config object\\\",\\\"inputMode\\\":\\\"parsedConfigObject\\\",\\\"passedParams\\\":{\\\"passedConfig\\\":{\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"region\\\":[240,870,240,110],\\\"threshold\\\":26,\\\"meta\\\":{\\\"format\\\":\\\"autojs\\\"}},\\\"passedConfigJson\\\":\\\"{\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":26,\\\\\\\"meta\\\\\\\":{\\\\\\\"format\\\\\\\":\\\\\\\"autojs\\\\\\\"}}\\\",\\\"parsedThresholdValue\\\":26,\\\"actualOptions\\\":{\\\"threshold\\\":50},\\\"thresholdOverrideApplied\\\":true},\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"THREW\\\",\\\"caughtAt\\\":\\\"button.js.find (C)\\\",\\\"error\\\":{\\\"text\\\":\\\"Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"name\\\":\\\"Error\\\",\\\"message\\\":\\\"[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"stack\\\":\\\"\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\\\\n\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:397\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:393\\\\n\\\"},\\\"x\\\":null,\\\"y\\\":null,\\\"buttonResult\\\":null}\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":132,\"time\":1798776324978,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[BUTTON] 原始 threshold: 26, 实际 threshold: 50\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":133,\"time\":1798776324982,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":134,\"time\":1798776324985,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] CASE_EXCEPTION: caseId=D, caughtAt=button.js.find (D), error=Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":135,\"time\":1798776324986,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] CASE: {\\\"caseId\\\":\\\"D\\\",\\\"seq\\\":4,\\\"path\\\":\\\"button.js.find with raw Helper string\\\",\\\"inputMode\\\":\\\"rawHelperString\\\",\\\"passedParams\\\":{\\\"rawHelper\\\":\\\"\\\\\\\"#55b335\\\\\\\",[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],{region:[240,870,240,110],threshold:[26]}\\\",\\\"actualOptions\\\":{\\\"threshold\\\":50},\\\"thresholdOverrideApplied\\\":true},\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"THREW\\\",\\\"caughtAt\\\":\\\"button.js.find (D)\\\",\\\"error\\\":{\\\"text\\\":\\\"Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"name\\\":\\\"Error\\\",\\\"message\\\":\\\"[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"stack\\\":\\\"\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\\\\n\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:453\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:449\\\\n\\\"},\\\"x\\\":null,\\\"y\\\":null,\\\"buttonResult\\\":null}\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":136,\"time\":1798776324988,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] GROUP_COUNT: 4\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":137,\"time\":1798776324989,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] STATUS: ALL_GROUPS_DONE\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":138,\"time\":1798776324990,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] END\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6}],\"consoleCount\":20,\"consoleTruncated\":false}},\"jsonrpc\":\"2.0\"}\n\n",
+    "parsedResponse": {
+      "id": 8,
+      "result": {
+        "content": [
+          {
+            "text": "{\"executionId\":6,\"scriptExecutionId\":6,\"name\":\"phase-3.4.13-helper-path-probe.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":1365,\"resultReported\":false,\"console\":[{\"id\":119,\"time\":1798776324423,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":120,\"time\":1798776324453,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] START\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":121,\"time\":1798776324616,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] PARSED_HELPER: {\\\"parseOk\\\":true,\\\"parseError\\\":null,\\\"rawHelper\\\":\\\"\\\\\\\"#55b335\\\\\\\",[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],{region:[240,870,240,110],threshold:[26]}\\\",\\\"rawJson\\\":\\\"{\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":26,\\\\\\\"meta\\\\\\\":{\\\\\\\"format\\\\\\\":\\\\\\\"autojs\\\\\\\"}}\\\",\\\"topLevelFields\\\":{\\\"firstColor\\\":{\\\"type\\\":\\\"string\\\",\\\"value\\\":\\\"#55b335\\\"},\\\"colors\\\":{\\\"type\\\":\\\"array\\\",\\\"length\\\":8},\\\"region\\\":{\\\"type\\\":\\\"array\\\",\\\"value\\\":[240,870,240,110],\\\"length\\\":4,\\\"itemTypes\\\":[\\\"number\\\",\\\"number\\\",\\\"number\\\",\\\"number\\\"]},\\\"threshold\\\":{\\\"type\\\":\\\"number\\\",\\\"value\\\":26},\\\"meta\\\":{\\\"type\\\":\\\"object\\\",\\\"value\\\":{\\\"format\\\":\\\"autojs\\\"}}},\\\"colorsLength\\\":8,\\\"offsetColors\\\":[{\\\"index\\\":0,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[2,-27,\\\"#92dd48\\\"]},{\\\"index\\\":1,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-87,-32,\\\"#caf069\\\"]},{\\\"index\\\":2,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[88,22,\\\"#8fcf48\\\"]},{\\\"index\\\":3,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-80,36,\\\"#127410\\\"]},{\\\"index\\\":4,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[49,0,\\\"#51ab32\\\"]},{\\\"index\\\":5,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[50,72,\\\"#89323a\\\"]},{\\\"index\\\":6,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-154,35,\\\"#bfb361\\\"]},{\\\"index\\\":7,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-112,-43,\\\"#827542\\\"]}],\\\"meta\\\":{\\\"format\\\":\\\"autojs\\\"},\\\"metaJson\\\":\\\"{\\\\\\\"format\\\\\\\":\\\\\\\"autojs\\\\\\\"}\\\"}\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":122,\"time\":1798776324689,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":123,\"time\":1798776324704,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色未找到\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":124,\"time\":1798776324709,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] CASE: {\\\"caseId\\\":\\\"A\\\",\\\"seq\\\":1,\\\"path\\\":\\\"image.js.findMultiColors with handwritten literal config\\\",\\\"inputMode\\\":\\\"handwrittenLiteral\\\",\\\"passedParams\\\":{\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"offsetColorTypes\\\":[{\\\"index\\\":0,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[2,-27,\\\"#92dd48\\\"]},{\\\"index\\\":1,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-87,-32,\\\"#caf069\\\"]},{\\\"index\\\":2,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[88,22,\\\"#8fcf48\\\"]},{\\\"index\\\":3,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-80,36,\\\"#127410\\\"]},{\\\"index\\\":4,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[49,0,\\\"#51ab32\\\"]},{\\\"index\\\":5,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[50,72,\\\"#89323a\\\"]},{\\\"index\\\":6,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-154,35,\\\"#bfb361\\\"]},{\\\"index\\\":7,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-112,-43,\\\"#827542\\\"]}],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":\\\"probe wrapper around imageTools.findMultiColors (A)\\\",\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null,\\\"buttonResult\\\":null}\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":125,\"time\":1798776324778,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":126,\"time\":1798776324783,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] CASE_EXCEPTION: caseId=B, caughtAt=image.js.findMultiColors (B), error=JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":127,\"time\":1798776324799,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] CASE: {\\\"caseId\\\":\\\"B\\\",\\\"seq\\\":2,\\\"path\\\":\\\"image.js.findMultiColors with parsed config\\\",\\\"inputMode\\\":\\\"parsedConfig\\\",\\\"passedParams\\\":{\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"offsetColorTypes\\\":[{\\\"index\\\":0,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[2,-27,\\\"#92dd48\\\"]},{\\\"index\\\":1,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-87,-32,\\\"#caf069\\\"]},{\\\"index\\\":2,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[88,22,\\\"#8fcf48\\\"]},{\\\"index\\\":3,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-80,36,\\\"#127410\\\"]},{\\\"index\\\":4,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[49,0,\\\"#51ab32\\\"]},{\\\"index\\\":5,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[50,72,\\\"#89323a\\\"]},{\\\"index\\\":6,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-154,35,\\\"#bfb361\\\"]},{\\\"index\\\":7,\\\"itemType\\\":\\\"array\\\",\\\"length\\\":3,\\\"dxType\\\":\\\"number\\\",\\\"dyType\\\":\\\"number\\\",\\\"colorType\\\":\\\"string\\\",\\\"value\\\":[-112,-43,\\\"#827542\\\"]}],\\\"regionFromParsed\\\":[240,870,240,110],\\\"parsedThresholdValue\\\":26,\\\"actualOptions\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50},\\\"thresholdOverrideApplied\\\":true},\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"THREW\\\",\\\"caughtAt\\\":\\\"image.js.findMultiColors (B)\\\",\\\"error\\\":{\\\"text\\\":\\\"JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"name\\\":\\\"JavaException\\\",\\\"message\\\":\\\"java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"stack\\\":\\\"\\\\tat file:///android_asset/modules/__images__.js:444\\\\n\\\\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:333\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:329\\\\n\\\"},\\\"x\\\":null,\\\"y\\\":null,\\\"buttonResult\\\":null}\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":128,\"time\":1798776324867,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[BUTTON] 原始 threshold: 26, 实际 threshold: 50\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":129,\"time\":1798776324869,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":130,\"time\":1798776324873,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] CASE_EXCEPTION: caseId=C, caughtAt=button.js.find (C), error=Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":131,\"time\":1798776324879,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] CASE: {\\\"caseId\\\":\\\"C\\\",\\\"seq\\\":3,\\\"path\\\":\\\"button.js.find with parsed config object\\\",\\\"inputMode\\\":\\\"parsedConfigObject\\\",\\\"passedParams\\\":{\\\"passedConfig\\\":{\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"region\\\":[240,870,240,110],\\\"threshold\\\":26,\\\"meta\\\":{\\\"format\\\":\\\"autojs\\\"}},\\\"passedConfigJson\\\":\\\"{\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":26,\\\\\\\"meta\\\\\\\":{\\\\\\\"format\\\\\\\":\\\\\\\"autojs\\\\\\\"}}\\\",\\\"parsedThresholdValue\\\":26,\\\"actualOptions\\\":{\\\"threshold\\\":50},\\\"thresholdOverrideApplied\\\":true},\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"THREW\\\",\\\"caughtAt\\\":\\\"button.js.find (C)\\\",\\\"error\\\":{\\\"text\\\":\\\"Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"name\\\":\\\"Error\\\",\\\"message\\\":\\\"[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"stack\\\":\\\"\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\\\\n\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:397\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:393\\\\n\\\"},\\\"x\\\":null,\\\"y\\\":null,\\\"buttonResult\\\":null}\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":132,\"time\":1798776324978,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[BUTTON] 原始 threshold: 26, 实际 threshold: 50\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":133,\"time\":1798776324982,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":134,\"time\":1798776324985,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] CASE_EXCEPTION: caseId=D, caughtAt=button.js.find (D), error=Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":135,\"time\":1798776324986,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] CASE: {\\\"caseId\\\":\\\"D\\\",\\\"seq\\\":4,\\\"path\\\":\\\"button.js.find with raw Helper string\\\",\\\"inputMode\\\":\\\"rawHelperString\\\",\\\"passedParams\\\":{\\\"rawHelper\\\":\\\"\\\\\\\"#55b335\\\\\\\",[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],{region:[240,870,240,110],threshold:[26]}\\\",\\\"actualOptions\\\":{\\\"threshold\\\":50},\\\"thresholdOverrideApplied\\\":true},\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"THREW\\\",\\\"caughtAt\\\":\\\"button.js.find (D)\\\",\\\"error\\\":{\\\"text\\\":\\\"Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"name\\\":\\\"Error\\\",\\\"message\\\":\\\"[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"stack\\\":\\\"\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\\\\n\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:453\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:449\\\\n\\\"},\\\"x\\\":null,\\\"y\\\":null,\\\"buttonResult\\\":null}\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":136,\"time\":1798776324988,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] GROUP_COUNT: 4\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":137,\"time\":1798776324989,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] STATUS: ALL_GROUPS_DONE\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6},{\"id\":138,\"time\":1798776324990,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3413] END\",\"thread\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"threadName\":\"Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js\",\"scriptExecutionId\":6}],\"consoleCount\":20,\"consoleTruncated\":false}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "executionId": 6,
+          "scriptExecutionId": 6,
+          "name": "phase-3.4.13-helper-path-probe.js",
+          "engine": "rhino",
+          "workingDirectory": "/storage/emulated/0/botjs/mcp",
+          "status": "finished",
+          "waited": true,
+          "waitMs": 60000,
+          "durationMs": 1365,
+          "resultReported": false,
+          "console": [
+            {
+              "id": 119,
+              "time": 1798776324423,
+              "level": "trace",
+              "levelName": "TRACE",
+              "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 120,
+              "time": 1798776324453,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3413] START",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 121,
+              "time": 1798776324616,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3413] PARSED_HELPER: {\"parseOk\":true,\"parseError\":null,\"rawHelper\":\"\\\"#55b335\\\",[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],{region:[240,870,240,110],threshold:[26]}\",\"rawJson\":\"{\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"region\\\":[240,870,240,110],\\\"threshold\\\":26,\\\"meta\\\":{\\\"format\\\":\\\"autojs\\\"}}\",\"topLevelFields\":{\"firstColor\":{\"type\":\"string\",\"value\":\"#55b335\"},\"colors\":{\"type\":\"array\",\"length\":8},\"region\":{\"type\":\"array\",\"value\":[240,870,240,110],\"length\":4,\"itemTypes\":[\"number\",\"number\",\"number\",\"number\"]},\"threshold\":{\"type\":\"number\",\"value\":26},\"meta\":{\"type\":\"object\",\"value\":{\"format\":\"autojs\"}}},\"colorsLength\":8,\"offsetColors\":[{\"index\":0,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[2,-27,\"#92dd48\"]},{\"index\":1,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-87,-32,\"#caf069\"]},{\"index\":2,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[88,22,\"#8fcf48\"]},{\"index\":3,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-80,36,\"#127410\"]},{\"index\":4,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[49,0,\"#51ab32\"]},{\"index\":5,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[50,72,\"#89323a\"]},{\"index\":6,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-154,35,\"#bfb361\"]},{\"index\":7,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-112,-43,\"#827542\"]}],\"meta\":{\"format\":\"autojs\"},\"metaJson\":\"{\\\"format\\\":\\\"autojs\\\"}\"}",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 122,
+              "time": 1798776324689,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色开始",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 123,
+              "time": 1798776324704,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色未找到",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 124,
+              "time": 1798776324709,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3413] CASE: {\"caseId\":\"A\",\"seq\":1,\"path\":\"image.js.findMultiColors with handwritten literal config\",\"inputMode\":\"handwrittenLiteral\",\"passedParams\":{\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"offsetColorTypes\":[{\"index\":0,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[2,-27,\"#92dd48\"]},{\"index\":1,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-87,-32,\"#caf069\"]},{\"index\":2,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[88,22,\"#8fcf48\"]},{\"index\":3,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-80,36,\"#127410\"]},{\"index\":4,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[49,0,\"#51ab32\"]},{\"index\":5,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[50,72,\"#89323a\"]},{\"index\":6,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-154,35,\"#bfb361\"]},{\"index\":7,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-112,-43,\"#827542\"]}],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"RETURN_NULL\",\"caughtAt\":\"probe wrapper around imageTools.findMultiColors (A)\",\"error\":null,\"x\":null,\"y\":null,\"buttonResult\":null}",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 125,
+              "time": 1798776324778,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色开始",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 126,
+              "time": 1798776324783,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3413] CASE_EXCEPTION: caseId=B, caughtAt=image.js.findMultiColors (B), error=JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 127,
+              "time": 1798776324799,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3413] CASE: {\"caseId\":\"B\",\"seq\":2,\"path\":\"image.js.findMultiColors with parsed config\",\"inputMode\":\"parsedConfig\",\"passedParams\":{\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"offsetColorTypes\":[{\"index\":0,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[2,-27,\"#92dd48\"]},{\"index\":1,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-87,-32,\"#caf069\"]},{\"index\":2,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[88,22,\"#8fcf48\"]},{\"index\":3,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-80,36,\"#127410\"]},{\"index\":4,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[49,0,\"#51ab32\"]},{\"index\":5,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[50,72,\"#89323a\"]},{\"index\":6,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-154,35,\"#bfb361\"]},{\"index\":7,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-112,-43,\"#827542\"]}],\"regionFromParsed\":[240,870,240,110],\"parsedThresholdValue\":26,\"actualOptions\":{\"region\":[240,870,240,110],\"threshold\":50},\"thresholdOverrideApplied\":true},\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"THREW\",\"caughtAt\":\"image.js.findMultiColors (B)\",\"error\":{\"text\":\"JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"name\":\"JavaException\",\"message\":\"java.lang.IllegalArgumentException: illegal color: #92dd48\",\"stack\":\"\\tat file:///android_asset/modules/__images__.js:444\\n\\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:333\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:329\\n\"},\"x\":null,\"y\":null,\"buttonResult\":null}",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 128,
+              "time": 1798776324867,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[BUTTON] 原始 threshold: 26, 实际 threshold: 50",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 129,
+              "time": 1798776324869,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色开始",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 130,
+              "time": 1798776324873,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3413] CASE_EXCEPTION: caseId=C, caughtAt=button.js.find (C), error=Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 131,
+              "time": 1798776324879,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3413] CASE: {\"caseId\":\"C\",\"seq\":3,\"path\":\"button.js.find with parsed config object\",\"inputMode\":\"parsedConfigObject\",\"passedParams\":{\"passedConfig\":{\"firstColor\":\"#55b335\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"region\":[240,870,240,110],\"threshold\":26,\"meta\":{\"format\":\"autojs\"}},\"passedConfigJson\":\"{\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"region\\\":[240,870,240,110],\\\"threshold\\\":26,\\\"meta\\\":{\\\"format\\\":\\\"autojs\\\"}}\",\"parsedThresholdValue\":26,\"actualOptions\":{\"threshold\":50},\"thresholdOverrideApplied\":true},\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"THREW\",\"caughtAt\":\"button.js.find (C)\",\"error\":{\"text\":\"Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"name\":\"Error\",\"message\":\"[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"stack\":\"\\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\\n\\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:397\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:393\\n\"},\"x\":null,\"y\":null,\"buttonResult\":null}",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 132,
+              "time": 1798776324978,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[BUTTON] 原始 threshold: 26, 实际 threshold: 50",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 133,
+              "time": 1798776324982,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色开始",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 134,
+              "time": 1798776324985,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3413] CASE_EXCEPTION: caseId=D, caughtAt=button.js.find (D), error=Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 135,
+              "time": 1798776324986,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3413] CASE: {\"caseId\":\"D\",\"seq\":4,\"path\":\"button.js.find with raw Helper string\",\"inputMode\":\"rawHelperString\",\"passedParams\":{\"rawHelper\":\"\\\"#55b335\\\",[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],{region:[240,870,240,110],threshold:[26]}\",\"actualOptions\":{\"threshold\":50},\"thresholdOverrideApplied\":true},\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"THREW\",\"caughtAt\":\"button.js.find (D)\",\"error\":{\"text\":\"Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"name\":\"Error\",\"message\":\"[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"stack\":\"\\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\\n\\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:453\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:449\\n\"},\"x\":null,\"y\":null,\"buttonResult\":null}",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 136,
+              "time": 1798776324988,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3413] GROUP_COUNT: 4",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 137,
+              "time": 1798776324989,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3413] STATUS: ALL_GROUPS_DONE",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            },
+            {
+              "id": 138,
+              "time": 1798776324990,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3413] END",
+              "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+              "scriptExecutionId": 6
+            }
+          ],
+          "consoleCount": 20,
+          "consoleTruncated": false
+        }
+      },
+      "jsonrpc": "2.0"
+    },
+    "executionSummary": {
+      "executionId": 6,
+      "scriptExecutionId": 6,
+      "name": "phase-3.4.13-helper-path-probe.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 1365,
+      "resultReported": false,
+      "consoleCount": 20,
+      "consoleTruncated": false,
+      "isError": false
+    },
+    "consoleWithLocalTime": [
+      {
+        "id": 119,
+        "time": 1798776324423,
+        "level": "trace",
+        "levelName": "TRACE",
+        "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.423"
+      },
+      {
+        "id": 120,
+        "time": 1798776324453,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3413] START",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.453"
+      },
+      {
+        "id": 121,
+        "time": 1798776324616,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3413] PARSED_HELPER: {\"parseOk\":true,\"parseError\":null,\"rawHelper\":\"\\\"#55b335\\\",[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],{region:[240,870,240,110],threshold:[26]}\",\"rawJson\":\"{\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"region\\\":[240,870,240,110],\\\"threshold\\\":26,\\\"meta\\\":{\\\"format\\\":\\\"autojs\\\"}}\",\"topLevelFields\":{\"firstColor\":{\"type\":\"string\",\"value\":\"#55b335\"},\"colors\":{\"type\":\"array\",\"length\":8},\"region\":{\"type\":\"array\",\"value\":[240,870,240,110],\"length\":4,\"itemTypes\":[\"number\",\"number\",\"number\",\"number\"]},\"threshold\":{\"type\":\"number\",\"value\":26},\"meta\":{\"type\":\"object\",\"value\":{\"format\":\"autojs\"}}},\"colorsLength\":8,\"offsetColors\":[{\"index\":0,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[2,-27,\"#92dd48\"]},{\"index\":1,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-87,-32,\"#caf069\"]},{\"index\":2,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[88,22,\"#8fcf48\"]},{\"index\":3,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-80,36,\"#127410\"]},{\"index\":4,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[49,0,\"#51ab32\"]},{\"index\":5,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[50,72,\"#89323a\"]},{\"index\":6,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-154,35,\"#bfb361\"]},{\"index\":7,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-112,-43,\"#827542\"]}],\"meta\":{\"format\":\"autojs\"},\"metaJson\":\"{\\\"format\\\":\\\"autojs\\\"}\"}",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.616"
+      },
+      {
+        "id": 122,
+        "time": 1798776324689,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色开始",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.689"
+      },
+      {
+        "id": 123,
+        "time": 1798776324704,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色未找到",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.704"
+      },
+      {
+        "id": 124,
+        "time": 1798776324709,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3413] CASE: {\"caseId\":\"A\",\"seq\":1,\"path\":\"image.js.findMultiColors with handwritten literal config\",\"inputMode\":\"handwrittenLiteral\",\"passedParams\":{\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"offsetColorTypes\":[{\"index\":0,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[2,-27,\"#92dd48\"]},{\"index\":1,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-87,-32,\"#caf069\"]},{\"index\":2,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[88,22,\"#8fcf48\"]},{\"index\":3,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-80,36,\"#127410\"]},{\"index\":4,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[49,0,\"#51ab32\"]},{\"index\":5,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[50,72,\"#89323a\"]},{\"index\":6,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-154,35,\"#bfb361\"]},{\"index\":7,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-112,-43,\"#827542\"]}],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"RETURN_NULL\",\"caughtAt\":\"probe wrapper around imageTools.findMultiColors (A)\",\"error\":null,\"x\":null,\"y\":null,\"buttonResult\":null}",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.709"
+      },
+      {
+        "id": 125,
+        "time": 1798776324778,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色开始",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.778"
+      },
+      {
+        "id": 126,
+        "time": 1798776324783,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3413] CASE_EXCEPTION: caseId=B, caughtAt=image.js.findMultiColors (B), error=JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.783"
+      },
+      {
+        "id": 127,
+        "time": 1798776324799,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3413] CASE: {\"caseId\":\"B\",\"seq\":2,\"path\":\"image.js.findMultiColors with parsed config\",\"inputMode\":\"parsedConfig\",\"passedParams\":{\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"offsetColorTypes\":[{\"index\":0,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[2,-27,\"#92dd48\"]},{\"index\":1,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-87,-32,\"#caf069\"]},{\"index\":2,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[88,22,\"#8fcf48\"]},{\"index\":3,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-80,36,\"#127410\"]},{\"index\":4,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[49,0,\"#51ab32\"]},{\"index\":5,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[50,72,\"#89323a\"]},{\"index\":6,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-154,35,\"#bfb361\"]},{\"index\":7,\"itemType\":\"array\",\"length\":3,\"dxType\":\"number\",\"dyType\":\"number\",\"colorType\":\"string\",\"value\":[-112,-43,\"#827542\"]}],\"regionFromParsed\":[240,870,240,110],\"parsedThresholdValue\":26,\"actualOptions\":{\"region\":[240,870,240,110],\"threshold\":50},\"thresholdOverrideApplied\":true},\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"THREW\",\"caughtAt\":\"image.js.findMultiColors (B)\",\"error\":{\"text\":\"JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"name\":\"JavaException\",\"message\":\"java.lang.IllegalArgumentException: illegal color: #92dd48\",\"stack\":\"\\tat file:///android_asset/modules/__images__.js:444\\n\\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:333\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:329\\n\"},\"x\":null,\"y\":null,\"buttonResult\":null}",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.799"
+      },
+      {
+        "id": 128,
+        "time": 1798776324867,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[BUTTON] 原始 threshold: 26, 实际 threshold: 50",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.867"
+      },
+      {
+        "id": 129,
+        "time": 1798776324869,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色开始",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.869"
+      },
+      {
+        "id": 130,
+        "time": 1798776324873,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3413] CASE_EXCEPTION: caseId=C, caughtAt=button.js.find (C), error=Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.873"
+      },
+      {
+        "id": 131,
+        "time": 1798776324879,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3413] CASE: {\"caseId\":\"C\",\"seq\":3,\"path\":\"button.js.find with parsed config object\",\"inputMode\":\"parsedConfigObject\",\"passedParams\":{\"passedConfig\":{\"firstColor\":\"#55b335\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"region\":[240,870,240,110],\"threshold\":26,\"meta\":{\"format\":\"autojs\"}},\"passedConfigJson\":\"{\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"region\\\":[240,870,240,110],\\\"threshold\\\":26,\\\"meta\\\":{\\\"format\\\":\\\"autojs\\\"}}\",\"parsedThresholdValue\":26,\"actualOptions\":{\"threshold\":50},\"thresholdOverrideApplied\":true},\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"THREW\",\"caughtAt\":\"button.js.find (C)\",\"error\":{\"text\":\"Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"name\":\"Error\",\"message\":\"[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"stack\":\"\\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\\n\\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:397\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:393\\n\"},\"x\":null,\"y\":null,\"buttonResult\":null}",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.879"
+      },
+      {
+        "id": 132,
+        "time": 1798776324978,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[BUTTON] 原始 threshold: 26, 实际 threshold: 50",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.978"
+      },
+      {
+        "id": 133,
+        "time": 1798776324982,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色开始",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.982"
+      },
+      {
+        "id": 134,
+        "time": 1798776324985,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3413] CASE_EXCEPTION: caseId=D, caughtAt=button.js.find (D), error=Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.985"
+      },
+      {
+        "id": 135,
+        "time": 1798776324986,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3413] CASE: {\"caseId\":\"D\",\"seq\":4,\"path\":\"button.js.find with raw Helper string\",\"inputMode\":\"rawHelperString\",\"passedParams\":{\"rawHelper\":\"\\\"#55b335\\\",[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],{region:[240,870,240,110],threshold:[26]}\",\"actualOptions\":{\"threshold\":50},\"thresholdOverrideApplied\":true},\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"THREW\",\"caughtAt\":\"button.js.find (D)\",\"error\":{\"text\":\"Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"name\":\"Error\",\"message\":\"[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"stack\":\"\\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\\n\\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:453\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:449\\n\"},\"x\":null,\"y\":null,\"buttonResult\":null}",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.986"
+      },
+      {
+        "id": 136,
+        "time": 1798776324988,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3413] GROUP_COUNT: 4",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.988"
+      },
+      {
+        "id": 137,
+        "time": 1798776324989,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3413] STATUS: ALL_GROUPS_DONE",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.989"
+      },
+      {
+        "id": 138,
+        "time": 1798776324990,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3413] END",
+        "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js",
+        "scriptExecutionId": 6,
+        "timeLocal": "2027-01-01 12:05:24.990"
+      }
+    ]
+  },
+  "parsedHelper": {
+    "logRef": {
+      "consoleId": 121,
+      "timeLocal": "2027-01-01 12:05:24.616"
+    },
+    "summary": {
+      "parseOk": true,
+      "parseError": null,
+      "rawHelper": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}",
+      "rawJson": "{\"firstColor\":\"#55b335\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"region\":[240,870,240,110],\"threshold\":26,\"meta\":{\"format\":\"autojs\"}}",
+      "topLevelFields": {
+        "firstColor": {
+          "type": "string",
+          "value": "#55b335"
+        },
+        "colors": {
+          "type": "array",
+          "length": 8
+        },
+        "region": {
+          "type": "array",
+          "value": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "length": 4,
+          "itemTypes": [
+            "number",
+            "number",
+            "number",
+            "number"
+          ]
+        },
+        "threshold": {
+          "type": "number",
+          "value": 26
+        },
+        "meta": {
+          "type": "object",
+          "value": {
+            "format": "autojs"
+          }
+        }
+      },
+      "colorsLength": 8,
+      "offsetColors": [
+        {
+          "index": 0,
+          "itemType": "array",
+          "length": 3,
+          "dxType": "number",
+          "dyType": "number",
+          "colorType": "string",
+          "value": [
+            2,
+            -27,
+            "#92dd48"
+          ]
+        },
+        {
+          "index": 1,
+          "itemType": "array",
+          "length": 3,
+          "dxType": "number",
+          "dyType": "number",
+          "colorType": "string",
+          "value": [
+            -87,
+            -32,
+            "#caf069"
+          ]
+        },
+        {
+          "index": 2,
+          "itemType": "array",
+          "length": 3,
+          "dxType": "number",
+          "dyType": "number",
+          "colorType": "string",
+          "value": [
+            88,
+            22,
+            "#8fcf48"
+          ]
+        },
+        {
+          "index": 3,
+          "itemType": "array",
+          "length": 3,
+          "dxType": "number",
+          "dyType": "number",
+          "colorType": "string",
+          "value": [
+            -80,
+            36,
+            "#127410"
+          ]
+        },
+        {
+          "index": 4,
+          "itemType": "array",
+          "length": 3,
+          "dxType": "number",
+          "dyType": "number",
+          "colorType": "string",
+          "value": [
+            49,
+            0,
+            "#51ab32"
+          ]
+        },
+        {
+          "index": 5,
+          "itemType": "array",
+          "length": 3,
+          "dxType": "number",
+          "dyType": "number",
+          "colorType": "string",
+          "value": [
+            50,
+            72,
+            "#89323a"
+          ]
+        },
+        {
+          "index": 6,
+          "itemType": "array",
+          "length": 3,
+          "dxType": "number",
+          "dyType": "number",
+          "colorType": "string",
+          "value": [
+            -154,
+            35,
+            "#bfb361"
+          ]
+        },
+        {
+          "index": 7,
+          "itemType": "array",
+          "length": 3,
+          "dxType": "number",
+          "dyType": "number",
+          "colorType": "string",
+          "value": [
+            -112,
+            -43,
+            "#827542"
+          ]
+        }
+      ],
+      "meta": {
+        "format": "autojs"
+      },
+      "metaJson": "{\"format\":\"autojs\"}"
+    }
+  },
+  "groupsParsed": [
+    {
+      "consoleId": 124,
+      "timeLocal": "2027-01-01 12:05:24.709",
+      "case": {
+        "caseId": "A",
+        "seq": 1,
+        "path": "image.js.findMultiColors with handwritten literal config",
+        "inputMode": "handwrittenLiteral",
+        "passedParams": {
+          "firstColor": "#55b335",
+          "firstColorType": "string",
+          "colors": [
+            [
+              2,
+              -27,
+              "#92dd48"
+            ],
+            [
+              -87,
+              -32,
+              "#caf069"
+            ],
+            [
+              88,
+              22,
+              "#8fcf48"
+            ],
+            [
+              -80,
+              36,
+              "#127410"
+            ],
+            [
+              49,
+              0,
+              "#51ab32"
+            ],
+            [
+              50,
+              72,
+              "#89323a"
+            ],
+            [
+              -154,
+              35,
+              "#bfb361"
+            ],
+            [
+              -112,
+              -43,
+              "#827542"
+            ]
+          ],
+          "offsetColorTypes": [
+            {
+              "index": 0,
+              "itemType": "array",
+              "length": 3,
+              "dxType": "number",
+              "dyType": "number",
+              "colorType": "string",
+              "value": [
+                2,
+                -27,
+                "#92dd48"
+              ]
+            },
+            {
+              "index": 1,
+              "itemType": "array",
+              "length": 3,
+              "dxType": "number",
+              "dyType": "number",
+              "colorType": "string",
+              "value": [
+                -87,
+                -32,
+                "#caf069"
+              ]
+            },
+            {
+              "index": 2,
+              "itemType": "array",
+              "length": 3,
+              "dxType": "number",
+              "dyType": "number",
+              "colorType": "string",
+              "value": [
+                88,
+                22,
+                "#8fcf48"
+              ]
+            },
+            {
+              "index": 3,
+              "itemType": "array",
+              "length": 3,
+              "dxType": "number",
+              "dyType": "number",
+              "colorType": "string",
+              "value": [
+                -80,
+                36,
+                "#127410"
+              ]
+            },
+            {
+              "index": 4,
+              "itemType": "array",
+              "length": 3,
+              "dxType": "number",
+              "dyType": "number",
+              "colorType": "string",
+              "value": [
+                49,
+                0,
+                "#51ab32"
+              ]
+            },
+            {
+              "index": 5,
+              "itemType": "array",
+              "length": 3,
+              "dxType": "number",
+              "dyType": "number",
+              "colorType": "string",
+              "value": [
+                50,
+                72,
+                "#89323a"
+              ]
+            },
+            {
+              "index": 6,
+              "itemType": "array",
+              "length": 3,
+              "dxType": "number",
+              "dyType": "number",
+              "colorType": "string",
+              "value": [
+                -154,
+                35,
+                "#bfb361"
+              ]
+            },
+            {
+              "index": 7,
+              "itemType": "array",
+              "length": 3,
+              "dxType": "number",
+              "dyType": "number",
+              "colorType": "string",
+              "value": [
+                -112,
+                -43,
+                "#827542"
+              ]
+            }
+          ],
+          "options": {
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 50
+          }
+        },
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "imageReadOk": true,
+        "imageReadError": null,
+        "imageRecycleAttempted": true,
+        "imageRecycleOk": true,
+        "recycleError": null,
+        "status": "RETURN_NULL",
+        "caughtAt": "probe wrapper around imageTools.findMultiColors (A)",
+        "error": null,
+        "x": null,
+        "y": null,
+        "buttonResult": null
+      }
+    },
+    {
+      "consoleId": 127,
+      "timeLocal": "2027-01-01 12:05:24.799",
+      "case": {
+        "caseId": "B",
+        "seq": 2,
+        "path": "image.js.findMultiColors with parsed config",
+        "inputMode": "parsedConfig",
+        "passedParams": {
+          "firstColor": "#55b335",
+          "firstColorType": "string",
+          "colors": [
+            [
+              2,
+              -27,
+              "#92dd48"
+            ],
+            [
+              -87,
+              -32,
+              "#caf069"
+            ],
+            [
+              88,
+              22,
+              "#8fcf48"
+            ],
+            [
+              -80,
+              36,
+              "#127410"
+            ],
+            [
+              49,
+              0,
+              "#51ab32"
+            ],
+            [
+              50,
+              72,
+              "#89323a"
+            ],
+            [
+              -154,
+              35,
+              "#bfb361"
+            ],
+            [
+              -112,
+              -43,
+              "#827542"
+            ]
+          ],
+          "offsetColorTypes": [
+            {
+              "index": 0,
+              "itemType": "array",
+              "length": 3,
+              "dxType": "number",
+              "dyType": "number",
+              "colorType": "string",
+              "value": [
+                2,
+                -27,
+                "#92dd48"
+              ]
+            },
+            {
+              "index": 1,
+              "itemType": "array",
+              "length": 3,
+              "dxType": "number",
+              "dyType": "number",
+              "colorType": "string",
+              "value": [
+                -87,
+                -32,
+                "#caf069"
+              ]
+            },
+            {
+              "index": 2,
+              "itemType": "array",
+              "length": 3,
+              "dxType": "number",
+              "dyType": "number",
+              "colorType": "string",
+              "value": [
+                88,
+                22,
+                "#8fcf48"
+              ]
+            },
+            {
+              "index": 3,
+              "itemType": "array",
+              "length": 3,
+              "dxType": "number",
+              "dyType": "number",
+              "colorType": "string",
+              "value": [
+                -80,
+                36,
+                "#127410"
+              ]
+            },
+            {
+              "index": 4,
+              "itemType": "array",
+              "length": 3,
+              "dxType": "number",
+              "dyType": "number",
+              "colorType": "string",
+              "value": [
+                49,
+                0,
+                "#51ab32"
+              ]
+            },
+            {
+              "index": 5,
+              "itemType": "array",
+              "length": 3,
+              "dxType": "number",
+              "dyType": "number",
+              "colorType": "string",
+              "value": [
+                50,
+                72,
+                "#89323a"
+              ]
+            },
+            {
+              "index": 6,
+              "itemType": "array",
+              "length": 3,
+              "dxType": "number",
+              "dyType": "number",
+              "colorType": "string",
+              "value": [
+                -154,
+                35,
+                "#bfb361"
+              ]
+            },
+            {
+              "index": 7,
+              "itemType": "array",
+              "length": 3,
+              "dxType": "number",
+              "dyType": "number",
+              "colorType": "string",
+              "value": [
+                -112,
+                -43,
+                "#827542"
+              ]
+            }
+          ],
+          "regionFromParsed": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "parsedThresholdValue": 26,
+          "actualOptions": {
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 50
+          },
+          "thresholdOverrideApplied": true
+        },
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "imageReadOk": true,
+        "imageReadError": null,
+        "imageRecycleAttempted": true,
+        "imageRecycleOk": true,
+        "recycleError": null,
+        "status": "THREW",
+        "caughtAt": "image.js.findMultiColors (B)",
+        "error": {
+          "text": "JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+          "name": "JavaException",
+          "message": "java.lang.IllegalArgumentException: illegal color: #92dd48",
+          "stack": "\tat file:///android_asset/modules/__images__.js:444\n\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:333\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:329\n"
+        },
+        "x": null,
+        "y": null,
+        "buttonResult": null
+      }
+    },
+    {
+      "consoleId": 131,
+      "timeLocal": "2027-01-01 12:05:24.879",
+      "case": {
+        "caseId": "C",
+        "seq": 3,
+        "path": "button.js.find with parsed config object",
+        "inputMode": "parsedConfigObject",
+        "passedParams": {
+          "passedConfig": {
+            "firstColor": "#55b335",
+            "colors": [
+              [
+                2,
+                -27,
+                "#92dd48"
+              ],
+              [
+                -87,
+                -32,
+                "#caf069"
+              ],
+              [
+                88,
+                22,
+                "#8fcf48"
+              ],
+              [
+                -80,
+                36,
+                "#127410"
+              ],
+              [
+                49,
+                0,
+                "#51ab32"
+              ],
+              [
+                50,
+                72,
+                "#89323a"
+              ],
+              [
+                -154,
+                35,
+                "#bfb361"
+              ],
+              [
+                -112,
+                -43,
+                "#827542"
+              ]
+            ],
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 26,
+            "meta": {
+              "format": "autojs"
+            }
+          },
+          "passedConfigJson": "{\"firstColor\":\"#55b335\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"region\":[240,870,240,110],\"threshold\":26,\"meta\":{\"format\":\"autojs\"}}",
+          "parsedThresholdValue": 26,
+          "actualOptions": {
+            "threshold": 50
+          },
+          "thresholdOverrideApplied": true
+        },
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "imageReadOk": true,
+        "imageReadError": null,
+        "imageRecycleAttempted": true,
+        "imageRecycleOk": true,
+        "recycleError": null,
+        "status": "THREW",
+        "caughtAt": "button.js.find (C)",
+        "error": {
+          "text": "Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+          "name": "Error",
+          "message": "[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+          "stack": "\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\n\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:397\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:393\n"
+        },
+        "x": null,
+        "y": null,
+        "buttonResult": null
+      }
+    },
+    {
+      "consoleId": 135,
+      "timeLocal": "2027-01-01 12:05:24.986",
+      "case": {
+        "caseId": "D",
+        "seq": 4,
+        "path": "button.js.find with raw Helper string",
+        "inputMode": "rawHelperString",
+        "passedParams": {
+          "rawHelper": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}",
+          "actualOptions": {
+            "threshold": 50
+          },
+          "thresholdOverrideApplied": true
+        },
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "imageReadOk": true,
+        "imageReadError": null,
+        "imageRecycleAttempted": true,
+        "imageRecycleOk": true,
+        "recycleError": null,
+        "status": "THREW",
+        "caughtAt": "button.js.find (D)",
+        "error": {
+          "text": "Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+          "name": "Error",
+          "message": "[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+          "stack": "\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\n\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:453\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:220 (runGroup)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.13-helper-path-probe.js:449\n"
+        },
+        "x": null,
+        "y": null,
+        "buttonResult": null
+      }
+    }
+  ],
+  "postcheck": {
+    "enginesListAfter": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListAfterCount": 0,
+    "deviceHashesAfter": {
+      "phase-3.4.8-screen.png": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "phase-3.4.13-helper-path-probe.js": "f6e57b010f8f0851f7e9d76c7870fef211e863698404e2407b972c7ec3a985d1",
+      "image.js": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2"
+    },
+    "residualScripts": 0
+  }
+}
