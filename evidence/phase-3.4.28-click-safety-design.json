@@ -1,0 +1,383 @@
+{
+  "phase": "3.4.28",
+  "name": "进入游戏按钮单次点击前安全门禁设计与静态审核",
+  "status": "DESIGN_ONLY_NOT_EXECUTED",
+  "verdict_scope": "仅提交静态安全设计；不执行设备脚本、不点击游戏、不修改生产代码；PASS 不代表真实点击已获授权",
+  "baseline": {
+    "repository": "habppygh/botjs-color-scaffold",
+    "branch": "main",
+    "baseline_head": "ebbd28ac06e8775e2273aff2a75f1867dec96231",
+    "device": "MuMu / Android 12 / 720x1280",
+    "botjs": "1.0.5 / 10005，第一代 Rhino",
+    "target_package": "com.ninestudio.qycs.cn",
+    "target_activity": "com.cocos.game.AppActivity",
+    "target_button": "登录页「进入游戏」",
+    "validated_previous_phase": "3.4.27",
+    "validated_previous_phase_report_sha256": "587eb33de7589bca211c74059d394444ddbe192852308af393133ceb1d0a4145",
+    "validated_previous_phase_evidence_commit": "82563253729385bd51f65c464c0ee3f76fb7ff6a",
+    "previous_phase_final_head": "ebbd28ac06e8775e2273aff2a75f1867dec96231"
+  },
+  "scope": {
+    "device_script_executed": false,
+    "device_commands_executed": false,
+    "game_input_count": 0,
+    "game_click_count": 0,
+    "production_code_modified": false,
+    "existing_files_modified": false,
+    "new_files_only": [
+      "reports/phase-3.4.28-click-safety-design.md",
+      "evidence/phase-3.4.28-click-safety-design.json"
+    ],
+    "zip_created": false,
+    "new_framework_created": false,
+    "new_production_abstraction_created": false
+  },
+  "reused_verified_inputs": {
+    "helper_raw_string": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
+    "helper_source": "Phase 3.4.25 原文；与 Phase 3.4.27 rawHelperString 完全一致",
+    "helper_sha256": "43760b2bc52407c3887f2677b8ba969cb1067fc47087b391661b8d1cbb04072b",
+    "helper_region": [240, 870, 240, 110],
+    "threshold_original": 26,
+    "threshold_options": null,
+    "find_call": "buttonTools.find(capturedImage, ENTER_GAME_HELPER)",
+    "ocr_crop_xywh": [260, 890, 200, 76],
+    "ocr_crop_screen_origin": [260, 890],
+    "ocr_crop_screen_bounds": {
+      "left": 260,
+      "top": 890,
+      "right": 460,
+      "bottom": 966
+    },
+    "ocr_target_text": "进入游戏",
+    "ocr_text_match": "item.text === \"进入游戏\"",
+    "ocr_hit_requirement": "全部 OCR 结果中精确等于目标文本的项数必须恰好为 1",
+    "ocr_confidence_policy": "confidence 仅原样记录，不引入未经任务书给定的数值阈值，不用置信度替代精确文本与几何门禁",
+    "ocr_coordinate_rule": "boundsScreen = cropOrigin(260,890) + boundsLocal；局部坐标与屏幕坐标分别记录，禁止混用",
+    "button_inner_box_xyxy": {
+      "left": 256,
+      "top": 887,
+      "right": 464,
+      "bottom": 964,
+      "coordinate_system": "屏幕绝对坐标 xyxy",
+      "basis": "Phase 3.4.24 历史按钮视觉 bbox [255,886,464,969] 与 Phase 3.4.27 本次绿色像素启发式 bbox [256,887,464,964] 的交集，作为保守按钮内区",
+      "not_the_helper_region": true,
+      "helper_region_unchanged": [240, 870, 240, 110]
+    },
+    "validated_reference_observations": {
+      "color_hit_from_phase_3.4.27": {
+        "x": 357,
+        "y": 928,
+        "found": true,
+        "clicked": false,
+        "threshold_original": 26,
+        "threshold_actual": 26
+      },
+      "ocr_hit_from_phase_3.4.27": {
+        "text": "进入游戏",
+        "confidence": 0.517578125,
+        "bounds_local": {
+          "left": 23,
+          "top": 17,
+          "right": 176,
+          "bottom": 51
+        },
+        "bounds_screen": {
+          "left": 283,
+          "top": 907,
+          "right": 436,
+          "bottom": 941
+        }
+      },
+      "confirmed_containment_margins_px": {
+        "relative_to_historical_bbox": {
+          "left": 28,
+          "top": 21,
+          "right": 28,
+          "bottom": 28
+        },
+        "relative_to_current_green_bbox": {
+          "left": 27,
+          "top": 20,
+          "right": 28,
+          "bottom": 23
+        }
+      }
+    }
+  },
+  "allowed_production_modules_and_calls": [
+    {
+      "module": "auto.js",
+      "call": "autoGrant()",
+      "max_calls": 1,
+      "purpose": "仅在需要时自动处理 Android 系统截屏授权弹窗；系统授权点击不是游戏输入，也不替代任何游戏门禁",
+      "failure_rule": "返回值不严格等于 true 或抛异常 -> 不点击"
+    },
+    {
+      "module": "button.js",
+      "call": "buttonTools.find(capturedImage, ENTER_GAME_HELPER)",
+      "max_calls": 1,
+      "purpose": "仅定位颜色模板，返回 clicked=false 的结果；不得使用 buttonTools.click()",
+      "failure_rule": "抛异常、found!==true、clicked!==false、坐标非有限数或不在按钮内区 -> 不点击"
+    },
+    {
+      "module": "ocr.js",
+      "call": "ocrTools.create(); session.detect(crop); session.release()",
+      "max_calls_each": 1,
+      "purpose": "对同一张当前截图的固定裁剪区域识别一次；仅按精确文本与几何边界判定",
+      "failure_rule": "加载/创建/识别/释放任一异常、返回非数组、字段缺失、精确命中数!=1、边界非法或越出按钮内区 -> 不点击"
+    },
+    {
+      "module": "input.js",
+      "call": "inputTools(clickX, clickY)",
+      "max_calls": 1,
+      "purpose": "唯一允许的游戏点击 API，且只能在全部前置门禁通过后按本次找色坐标调用一次",
+      "failure_rule": "抛异常或返回非 true：记录原始结果，不重试、不补点、不切换其他点击 API"
+    }
+  ],
+  "forbidden_calls_and_behaviors": [
+    "buttonTools.click()（内部会找色后立即点击，绕过 OCR 门禁，禁止用于本次点击）",
+    "inputTools 或任何点击 API 在循环、重试、catch、回调或补偿分支中被再次调用",
+    "游戏点击、按键、滑动、长按、多点触控",
+    "修改五点 Helper、颜色、偏移、region、threshold、裁剪区域或目标文本",
+    "使用历史截图坐标或历史 OCR 坐标作为本次点击坐标",
+    "OCR 未命中或边界越界后扩大区域、二次截图、二次查找或二次识别",
+    "点击后自动再次点击、自动补点、自动进入奖励 OCR/奖励按钮、自动执行后续流程",
+    "手动 recycle captureScreen() 返回的 Image",
+    "执行阶段修改生产代码、已有文件、系统设置、重启游戏/Bot.js 或切换前台"
+  ],
+  "gates": [
+    {
+      "id": "G0",
+      "name": "静态配置完整性与单次执行约束",
+      "rule": "测试脚本仅以只读方式加载现有生产模块；HELPER 字符串与 Phase 3.4.25/3.4.27 原文完全一致；threshold 使用 Helper 原始 26，不传 options；OCR 裁剪固定 [260,890,200,76]；目标文本固定「进入游戏」；本次执行没有循环、重试、递归或重复点击路径",
+      "fail_outcome": "STOPPED_NO_CLICK_CONFIG_INVALID",
+      "click_count": 0
+    },
+    {
+      "id": "G1",
+      "name": "首次前台包名门禁",
+      "rule": "授权/截图前调用 currentPackage()；仅当返回值严格等于 com.ninestudio.qycs.cn 时放行；抛异常或返回其他值立即停止。currentActivity() 只记录诊断，不参与阻塞判定",
+      "fail_outcome": "STOPPED_NO_CLICK_PACKAGE_MISMATCH_OR_ERROR",
+      "click_count": 0
+    },
+    {
+      "id": "G2",
+      "name": "系统截屏授权与授权后包名复核",
+      "rule": "需要时调用现有 autoGrant() 最多一次；仅当其严格返回 true 时继续；授权后再次以 currentPackage() 检查目标包名（不把陈旧 Activity 当阻塞条件）。auto.js 仅点系统授权按钮，不是游戏输入；授权失败或包名不符/异常立即停止",
+      "fail_outcome": "STOPPED_NO_CLICK_AUTH_OR_PACKAGE_GATE_FAILED",
+      "click_count": 0
+    },
+    {
+      "id": "G3",
+      "name": "新鲜截图门禁",
+      "rule": "captureScreen() 只调用一次并仅用于本次点击判定；抛异常或返回 null 立即停止；不二次截图。返回的 Image 由引擎自动管理，禁止手动 recycle()",
+      "fail_outcome": "STOPPED_NO_CLICK_CAPTURE_FAILED",
+      "click_count": 0
+    },
+    {
+      "id": "G4",
+      "name": "五点找色门禁",
+      "rule": "同一张 capturedImage 上调用 buttonTools.find(capturedImage, ENTER_GAME_HELPER) 仅一次且不传 options；要求无异常、found===true、clicked===false、x/y 为有限数且位于按钮内区 [256,887,464,964] 内（left<=x<=right 且 top<=y<=bottom）；任何异常或不确定一律不点击，且不进入 OCR",
+      "fail_outcome": "STOPPED_NO_CLICK_COLOR_GATE_FAILED",
+      "click_count": 0
+    },
+    {
+      "id": "G5",
+      "name": "裁剪与 OCR 双重确认门禁",
+      "rule": "仅 G4 通过后：images.clip(capturedImage,260,890,200,76) 一次；crop 非空；ocrTools.create() 一次；session.detect(crop) 一次；返回必须为数组；遍历全部结果，必须恰好 1 项的 text 严格等于「进入游戏」；该项必须有可读且有限的 boundsLocal（left/top/right/bottom），宽高>0，位于裁剪图局部范围 [0..200]x[0..76] 内；按 boundsScreen = cropOrigin(260,890) + boundsLocal 换算；要求 boundsScreen 宽高>0 且完全位于按钮内区 [256,887,464,964] 内（left>=256, top>=887, right<=464, bottom<=964）；confidence 原样记录但不作为替代门禁；缺失字段、多个精确命中、越界或异常均不点击",
+      "fail_outcome": "STOPPED_NO_CLICK_OCR_OR_BOUNDS_GATE_FAILED",
+      "click_count": 0
+    },
+    {
+      "id": "G6",
+      "name": "资源释放门禁（点击前完成）",
+      "rule": "OCR 判定后在 finally 中释放 crop.recycle() 与 ocrSession.release()，两者各仅一次且必须在点击前完成；任一抛异常即记录释放错误并阻止点击；captureScreen() 原图不手动回收；只有 G4+G5 通过且释放无错误才允许继续",
+      "fail_outcome": "STOPPED_NO_CLICK_RESOURCE_RELEASE_FAILED",
+      "click_count": 0
+    },
+    {
+      "id": "G7",
+      "name": "点击前最后一次前台包名门禁",
+      "rule": "紧邻点击语句之前重新调用 currentPackage()；仅当严格等于 com.ninestudio.qycs.cn 时放行；抛异常或不符立即停止；currentActivity() 仅作诊断记录。该检查与 G1/G2 的旧结果相互独立，不复用旧值",
+      "fail_outcome": "STOPPED_NO_CLICK_FINAL_PACKAGE_GATE_FAILED",
+      "click_count": 0
+    },
+    {
+      "id": "G8",
+      "name": "唯一一次点击",
+      "rule": "仅当 G0~G7 全部通过时，执行唯一一个词法位置的 inputTools(clickX, clickY) 调用；clickX/clickY 必须来自本次执行 G4 的新鲜找色结果，禁止来自历史截图、OCR 中心或重新查找；不调用 buttonTools.click()；调用前不 sleep、不插入额外 IO；点击返回 true/false 或抛异常均记录原始结果，但无论如何都不重试、不补点",
+      "fail_outcome": "CLICK_ATTEMPTED_ONCE_THEN_OBSERVE",
+      "click_count": "至多 1"
+    },
+    {
+      "id": "G9",
+      "name": "点击后只读观察与终止",
+      "rule": "无论点击返回 true、false 或抛异常，都只进入一次固定等待（5000ms）后的只读观察：记录 currentPackage()、诊断 currentActivity()，可选仅调用一次 captureScreen() 读取尺寸/非空状态（不手动回收、不做 find/OCR/任何输入）。若包名变化、页面变化或页面无反应，仅记录观察结果并结束；禁止再次点击、禁止自动进入奖励 OCR/奖励按钮或任何下一步",
+      "fail_outcome": "CLICK_PHASE_FINISHED_READ_ONLY_OBSERVED",
+      "click_count": "不再增加"
+    }
+  ],
+  "failure_handling_matrix": [
+    {
+      "condition": "找色未命中",
+      "gate": "G4",
+      "action": "记录 found=false 与原始返回；不创建裁剪图、不创建 OCR 会话、不点击；结束",
+      "click_count": 0,
+      "status": "STOPPED_NO_CLICK_COLOR_NOT_FOUND"
+    },
+    {
+      "condition": "找色异常或返回字段不完整",
+      "gate": "G4",
+      "action": "捕获异常并记录错误；不进入 OCR、不点击；结束",
+      "click_count": 0,
+      "status": "STOPPED_NO_CLICK_COLOR_ERROR"
+    },
+    {
+      "condition": "找色坐标不在按钮内区",
+      "gate": "G4",
+      "action": "记录坐标与内区边界；不进入 OCR、不点击；结束",
+      "click_count": 0,
+      "status": "STOPPED_NO_CLICK_COLOR_OUTSIDE_BUTTON"
+    },
+    {
+      "condition": "OCR 未命中完整目标文字「进入游戏」（0 条或仅部分/其他文字）",
+      "gate": "G5",
+      "action": "记录全部 OCR 文本、confidence、bounds；finally 释放 crop/session 后不点击；结束",
+      "click_count": 0,
+      "status": "STOPPED_NO_CLICK_OCR_TARGET_NOT_FOUND"
+    },
+    {
+      "condition": "OCR 精确命中超过 1 条（歧义）",
+      "gate": "G5",
+      "action": "记录所有命中项；视为无法唯一确认；finally 释放后不点击；结束",
+      "click_count": 0,
+      "status": "STOPPED_NO_CLICK_OCR_AMBIGUOUS"
+    },
+    {
+      "condition": "OCR 文字框越出按钮内区 [256,887,464,964] 或 bounds 非法/缺失",
+      "gate": "G5",
+      "action": "记录局部 bounds、屏幕映射 bounds 与内区比较；finally 释放后不点击；结束",
+      "click_count": 0,
+      "status": "STOPPED_NO_CLICK_OCR_BOUNDS_OUTSIDE_BUTTON"
+    },
+    {
+      "condition": "OCR 加载、创建、detect 异常或返回非数组",
+      "gate": "G5",
+      "action": "捕获异常；已有 crop/session 在 finally 释放；不点击；结束",
+      "click_count": 0,
+      "status": "STOPPED_NO_CLICK_OCR_ERROR"
+    },
+    {
+      "condition": "前台包名不符或 currentPackage() 抛异常（任一包名门禁）",
+      "gate": "G1/G2/G7",
+      "action": "记录原始包名/异常；若在 OCR 后发生则先完成 crop/session 释放；不点击；结束",
+      "click_count": 0,
+      "status": "STOPPED_NO_CLICK_PACKAGE_GATE_FAILED"
+    },
+    {
+      "condition": "captureScreen 异常、返回 null 或截图不可用",
+      "gate": "G3",
+      "action": "记录异常/空值；不进入找色/OCR；不点击；结束",
+      "click_count": 0,
+      "status": "STOPPED_NO_CLICK_CAPTURE_FAILED"
+    },
+    {
+      "condition": "crop 创建失败或为 null",
+      "gate": "G5",
+      "action": "记录错误；若 OCR 会话尚未创建则无需释放；不点击；结束",
+      "click_count": 0,
+      "status": "STOPPED_NO_CLICK_CROP_FAILED"
+    },
+    {
+      "condition": "裁剪图回收或 OCR 会话释放异常",
+      "gate": "G6",
+      "action": "记录 release 错误；即使识别本身通过也不点击；不得用点击掩盖资源异常",
+      "click_count": 0,
+      "status": "STOPPED_NO_CLICK_RESOURCE_RELEASE_FAILED"
+    },
+    {
+      "condition": "任何字段无法确认或逻辑状态不明确",
+      "gate": "全部",
+      "action": "按 fail-closed 处理：不点击；记录 UNCONFIRMED",
+      "click_count": 0,
+      "status": "STOPPED_NO_CLICK_UNCONFIRMED"
+    },
+    {
+      "condition": "inputTools 返回 false 或抛异常",
+      "gate": "G8",
+      "action": "记录原始返回值/异常；不重试、不补点、不调用其他点击 API；进入只读观察后停止",
+      "click_count": 1,
+      "status": "CLICK_ATTEMPTED_ONCE_RETURNED_FALSE_OR_ERROR"
+    },
+    {
+      "condition": "点击成功但游戏无反应/页面未变化",
+      "gate": "G9",
+      "action": "只读观察记录当前包名/Activity/截图状态；停止执行；不自动再次点击、不进入下一步",
+      "click_count": 1,
+      "status": "CLICK_OBSERVED_NO_CHANGE_STOPPED"
+    }
+  ],
+  "single_click_guarantee": {
+    "linear_single_pass": true,
+    "no_loops_for_click": true,
+    "no_retry_branches": true,
+    "one_lexical_click_call_site": "inputTools(clickX, clickY) 仅在 G8 出现一次；脚本中不出现第二处调用",
+    "no_buttonTools_click": true,
+    "click_coordinate_origin": "仅来自本次执行 G4 的 buttonTools.find() 返回的 x、y",
+    "stale_coordinates_forbidden": true,
+    "post_click_auto_retry": false,
+    "post_click_auto_next_step": false,
+    "unconditional_termination_after_observation": true
+  },
+  "post_click_observation": {
+    "wait_ms": 5000,
+    "read_only": true,
+    "reads": [
+      "currentPackage()",
+      "currentActivity()（仅诊断）",
+      "可选一次 captureScreen() 仅记录非空/尺寸，不保存、不手动回收、不参与任何门禁或点击"
+    ],
+    "forbidden_after_click": [
+      "再次调用 inputTools/click/buttonTools.click",
+      "再次找色",
+      "识别奖励按钮或 OCR 奖励关键词",
+      "按键、滑动、长按、任何输入",
+      "自动重试或自动进入下一步"
+    ],
+    "no_change_behavior": "记录状态未变化并终止；不重试、不补点",
+    "package_change_behavior": "仅记录当前包名/Activity 并终止；不切换前台、不重启、不点击"
+  },
+  "residual_risks": [
+    "G7 的 currentPackage() 检查与 G8 点击之间存在不可避免的极短时间窗（TOCTOU）；设计通过紧邻调用、无 sleep/IO/重试将其最小化，但无法在应用层完全消除",
+    "找色与 OCR 验证的是本次截图时刻的画面；点击时 UI 可能变化，只能通过最新截图与全部门禁降低风险，不能保证游戏一定接受点击",
+    "按钮内区 [256,887,464,964] 来自当前设备 720x1280 已验证画面；布局变化时门禁会 fail-closed，不得擅自扩大范围",
+    "点击结果 true 仅表示 input.js 发出点击，不代表游戏已进入下一步；本设计不自动验证/重试"
+  ],
+  "static_implementation_compatibility": {
+    "uses_existing_production_modules_only": true,
+    "modules_used": [
+      "auto.js",
+      "button.js",
+      "input.js",
+      "ocr.js"
+    ],
+    "image_builtins_used": [
+      "captureScreen()",
+      "images.clip()",
+      "crop.recycle()"
+    ],
+    "requires_new_production_wrapper": false,
+    "requires_new_framework": false,
+    "requires_nodejs_second_generation_api": false,
+    "variable_style_for_future_script": "仅使用 let；不允许 const；非必要不使用 var",
+    "planning_note": "设计为静态方案，本阶段不新增测试脚本、不执行设备脚本、不点击游戏"
+  },
+  "acceptance_mapping": {
+    "click_precondition_package_gate": "G1、G2 授权后复核、G7 点击前复核（均仅 currentPackage() 阻塞，currentActivity() 仅诊断）",
+    "color_and_ocr_dual_confirmation": "G4 五点找色 + G5 单条精确「进入游戏」OCR 同时通过才允许进入 G8",
+    "ocr_bounds_inside_button": "G5 校验局部 bounds 合法并按 +cropOrigin(260,890) 映射屏幕坐标，要求完全位于按钮内区 [256,887,464,964]",
+    "failure_and_exception_handling": "failure_handling_matrix 覆盖找色失败、OCR 异常/不匹配、边界越界、包名不符、截图/裁剪/资源释放异常和无法确认，全部 fail-closed 不点击",
+    "single_click_max_once": "G8 唯一词法 inputTools 调用点，无循环/重试/补点；buttonTools.click() 禁用",
+    "post_click_read_only_no_auto_retry": "G9 固定等待后只读 currentPackage/诊断 currentActivity/可选一次截图；不点击、不 OCR 奖励、不自动下一步"
+  }
+}
