@@ -1,15 +1,16 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（静态审核，不执行设备点击）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（静态审核，不执行设备点击；含 Phase 3.4.28.1 G2 授权调用语义修订）
 
-- **阶段性质**：静态设计 + 静态审核交付；**本阶段不执行设备脚本、不点击游戏、不修改生产代码、不修改任何已有文件、不创建 ZIP**。
-- **阶段标的状态**：`DESIGN_ONLY_NOT_EXECUTED`（等待 ChatGPT 静态审核；本报告 PASS 不代表真实点击获授权）
-- **基线 HEAD**：`ebbd28ac06e8775e2273aff2a75f1867dec96231`
+- **阶段性质**：静态设计 + 静态审核交付；Phase 3.4.28.1 仅做 G2 截屏授权调用语义澄清与静态文档修订；**本阶段不执行设备脚本、不执行 ADB、不点击游戏、不修改生产代码、不新增文件、不创建 ZIP**。
+- **阶段标的状态**：`DESIGN_ONLY_NOT_EXECUTED_STATIC_REVISION_ONLY`（等待 ChatGPT 静态审核；本报告 PASS / 修订完成不代表真实点击获授权）
+- **本轮修订基线 HEAD**：`86b258337ef39476fbcd428844cb1a387acd90d6`（Phase 3.4.28 设计提交；原设计基线 `ebbd28ac06e8775e2273aff2a75f1867dec96231`）
 - **仓库 / 分支**：`habppygh/botjs-color-scaffold` / `main`
 - **设备基线**：MuMu / Android 12 / 720×1280；Bot.js 1.0.5 / 10005，第一代 Rhino
 - **目标游戏**：`com.ninestudio.qycs.cn` / `com.cocos.game.AppActivity`
 - **目标按钮**：登录页「进入游戏」
-- **允许新增文件（仅两个）**：
+- **本轮允许修改文件（仅两个；不新增其他文件）**：
   - `reports/phase-3.4.28-click-safety-design.md`（本文件）
   - `evidence/phase-3.4.28-click-safety-design.json`（结构化设计数据）
+- **真实点击授权**：**未获授权**；本阶段仍是静态文档修订，不执行真实游戏点击。
 - **沿用已验证结果**：Phase 3.4.25/3.4.27 五点 Helper 原文、threshold 26、Phase 3.4.27 OCR 裁剪区域 `[260,890,200,76]`、精确目标文本「进入游戏」、`boundsScreen = cropOrigin + boundsLocal`、Phase 3.4.27 报告 SHA-256 `587eb33de7589bca211c74059d394444ddbe192852308af393133ceb1d0a4145`。
 - **不引入新生产抽象**：后续若获授权执行，只直接调用现有生产 `auto.js`、`button.js`、`input.js`、`ocr.js` 及内置 `captureScreen()/images.clip()/crop.recycle()`；不在本阶段创建新框架或修改生产代码。
 
@@ -57,7 +58,7 @@ G0 静态配置完整性
   ↓
 G1 首次 currentPackage() == com.ninestudio.qycs.cn
   ↓
-G2 必要时 autoGrant() === true；授权后 currentPackage() 复核目标包名
+G2 G1 通过后调用 auto.js 默认导出函数 autoGrant() 恰好一次（内部判断是否已授权/是否需要请求弹窗与点击系统授权按钮）=== true；随后 currentPackage() 复核目标包名
   ↓
 G3 captureScreen() 一次，非空
   ↓
@@ -84,7 +85,7 @@ G9 固定等待 5000ms → 只读观察 currentPackage/诊断 currentActivity/�
 |---|---|---|---|
 | **G0** | 静态配置与单次执行约束 | 仅只读加载现有生产模块；HELPER 原文和 threshold 原始 26 不变；调用 find 不传 options；OCR 裁剪固定 `[260,890,200,76]`；目标文本固定；脚本无循环、重试、递归或重复点击路径 | `STOPPED_NO_CLICK_CONFIG_INVALID`，点击 0 |
 | **G1** | 首次前台包名门禁 | 授权/截图前调用 `currentPackage()`；严格等于 `com.ninestudio.qycs.cn`；`currentActivity()` 只记录诊断，不阻塞 | 包名不符或包名读取异常 → `STOPPED_NO_CLICK_PACKAGE_MISMATCH_OR_ERROR`，点击 0 |
-| **G2** | 系统授权与授权后复核 | 只有需要时才调用现有 `autoGrant()` 至多一次；严格返回 `true`；授权后再次 `currentPackage()` 检查目标包名（`currentActivity()` 仅诊断，陈旧 Activity 不误拦截）；`auto.js` 只点系统截屏授权按钮，不是游戏输入 | 授权非 true / 异常 / 复核包名不符 → 不点击，终止 |
+| **G2** | 系统截屏授权（单次调用、内部判断）与授权后包名复核 | G1 通过后调用现有 `auto.js` 默认导出函数 `autoGrant()` **恰好一次**；外部脚本不预判授权状态、不做外部前置判断，不自行调用 `$images.getScreenCaptureOptions()` 或 `requestScreenCapture()`；是否已有授权、是否需要系统弹窗、是否点击系统授权按钮全部由 `auto.js` 内部判断；仅当严格返回 `true` 时继续；调用返回后（无论内部走已授权跳过路径还是请求弹窗路径）必须再次 `currentPackage()` 检查目标包名（`currentActivity()` 仅诊断，陈旧 Activity 不误拦截）；`auto.js` 内部只可能点击系统截屏授权按钮，不是游戏输入 | 返回非 true / 抛异常 / 授权后复核包名不符 → `STOPPED_NO_CLICK_AUTH_OR_PACKAGE_GATE_FAILED`，不调用 `captureScreen()`、不找色/OCR、不点击游戏、不重试 `autoGrant()`，终止 |
 | **G3** | 新鲜截图门禁 | `captureScreen()` 只调用一次，返回非空 Image；该 Image 仅用于本次判定；`captureScreen()` Image 由引擎自动管理，禁止手动 `recycle()` | 异常或 null → `STOPPED_NO_CLICK_CAPTURE_FAILED`，不进入找色/OCR，不点击 |
 | **G4** | 五点找色门禁 | 同一 `capturedImage` 上 `buttonTools.find(capturedImage, ENTER_GAME_HELPER)` 一次，不传 options；无异常；`found === true`；`clicked === false`；`x/y` 均为有限数且位于按钮内区（`256<=x<=464` 且 `887<=y<=964`）；不得用 `buttonTools.click()` | 未命中、异常、返回不完整、坐标越界 → `STOPPED_NO_CLICK_COLOR_GATE_FAILED`，**不进入 OCR**，点击 0 |
 | **G5** | 裁剪 + OCR 语义/几何双重确认 | 仅 G4 通过后：`images.clip(capturedImage,260,890,200,76)` 一次且 crop 非空；`ocrTools.create()` 一次；`session.detect(crop)` 一次；返回必须是数组；遍历全部结果，**必须恰好 1 条** `item.text === "进入游戏"`；目标 item 必须有可读且有限的 `bounds` 局部 `left/top/right/bottom`，宽高 >0，且局部范围在 `[0..200]×[0..76]` 内；按 `+ (260,890)` 映射为屏幕坐标；要求屏幕框宽高 >0 且**完全位于按钮内区** `[256,887,464,964]`：`left>=256, top>=887, right<=464, bottom<=964`；confidence 仅原样记录 | 未命中完整目标、仅部分文字、精确命中 >1 条（歧义）、bounds 缺失/非法/越界、加载/创建/detect 异常/非数组 → 不点击，终止；仍必须先执行 G6 释放已创建资源 |
@@ -92,6 +93,34 @@ G9 固定等待 5000ms → 只读观察 currentPackage/诊断 currentActivity/�
 | **G7** | 点击前最后一次前台包名门禁 | 紧邻点击语句之前重新调用 `currentPackage()`；严格等于 `com.ninestudio.qycs.cn`；异常或不符立即停止；`currentActivity()` 仅诊断；不复用 G1/G2 的旧读取值 | `STOPPED_NO_CLICK_FINAL_PACKAGE_GATE_FAILED`，点击 0；OCR 资源已在 G6 释放完毕 |
 | **G8** | 唯一一次点击 | 仅当 G0–G7 全部通过：在脚本唯一词法位置调用 `inputTools(clickX, clickY)`；`clickX/clickY` 必须来自本次 G4 的新鲜找色结果（禁止历史截图坐标、OCR 中心点、重新查找坐标）；调用前不 sleep、不插入额外 IO；不调用 `buttonTools.click()`；返回 true/false 或抛异常均记录原始结果；不重试、不补点 | 点击次数严格至多 1；返回 false/异常也直接进入 G9，不重试、不换 API |
 | **G9** | 点击后只读观察与终止 | 无论点击结果如何：固定等待 5000ms 后只读记录 `currentPackage()`、诊断 `currentActivity()`，可选仅调用一次 `captureScreen()` 读取非空/尺寸状态（不保存、不手动回收、不参与任何判定）；若页面无变化、包名变化或异常，只记录；随后结束 | 禁止再次点击/补点/自动进入奖励 OCR/奖励按钮/任何下一步；状态 `CLICK_PHASE_FINISHED_READ_ONLY_OBSERVED` 或 `CLICK_OBSERVED_NO_CHANGE_STOPPED` |
+
+### 3.3 G2 截图授权调用语义（依据当前生产 auto.js 真实实现）
+
+**结论：采用“每次执行最多调用一次，由 `autoGrant()` 内部判断是否需要申请/点击系统授权按钮”。外部脚本不预判授权状态，外部没有前置判断 API；G2 表、本节与第 8 节伪代码语义一致。**
+
+依据当前生产 `auto.js`（SHA-256 `aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2`，本阶段未修改）实现：
+
+- **调用的函数到底是什么**：`auto.js` 通过 `module.exports = function ()` 导出默认函数，不接受参数，返回布尔值 `true` / `false`。后续脚本用 `let autoGrant = require("auto.js")` 取得该默认导出函数；`autoGrant()` 只是本地命名，不是新增 API，也不是新增生产抽象。外部不调用任何未在当前 `auto.js` 中出现的新 API。
+- **情况 1：授权已存在**
+  - 触发：`auto.js` 内部检查 `$images.getScreenCaptureOptions()`，返回值 `!== null` 且 `typeof === "object"`。
+  - 内部行为：记录“当前引擎已有截图权限，跳过申请”，**直接返回 `true`**；不创建等待线程、不调用 `requestScreenCapture()`、不触发系统弹窗、不点击任何授权按钮。
+  - 外部动作：收到严格 `=== true` 后，仍必须执行授权后 `currentPackage()` 复核；复核通过才进入 G3。
+- **情况 2：需要授权 / 系统授权弹窗出现**
+  - 触发：内部未发现已授权对象（查询为 `null` 或方法不可用/返回非对象，或查询抛异常）。
+  - 内部行为：创建等待线程，按文本 `/允许|立即开始|统一/` 查找系统授权按钮（最多 20000ms），优先 `btn.click()`，失败后再尝试 `btn.clickCenter()`；主线程 `sleep(300)` 后调用 `requestScreenCapture()` 请求/触发系统截屏授权；`worker.join(3000)`。仅当线程无异常、`requestScreenCapture()` 返回 `true`、授权按钮点击成功（`clickDone === true`），并且随后最多 3000ms、150ms 间隔的弹窗消失确认中连续 2 次查询授权按钮为空时，最终返回 `true`；否则返回 `false`。
+  - 性质：该路径中 `auto.js` 可能自动点击 1 次系统截屏授权按钮（如「立即开始」），这是 **Android 系统授权按钮，不是游戏输入**，不替代任何游戏门禁。
+  - 外部动作：收到严格 `=== true` 后，仍必须执行授权后 `currentPackage()` 复核；复核通过才进入 G3。
+- **情况 3：授权失败 / 无法确认**
+  - 触发：等待线程异常、`requestScreenCapture()` 返回非 `true`、授权按钮未找到、`btn.click()`/`clickCenter()` 失败、弹窗未在确认窗口内连续 2 次确认消失（超时）。
+  - 内部行为：返回 `false`。
+  - 外部动作：只接受严格 `=== true`；返回 `false` 或 `autoGrant()` 抛异常时，状态记为 `STOPPED_NO_CLICK_AUTH_OR_PACKAGE_GATE_FAILED`，**不调用 `captureScreen()`、不找色、不 OCR、不点击游戏、不重试 `autoGrant()`**，直接终止。
+
+**外部调用约束（消除原歧义）**：
+
+1. 原 G2 的按需/外部预判表述与伪代码无条件调用之间存在不一致；本修订统一为：**G1 包名门禁通过后，外部无条件调用 `autoGrant()` 恰好一次**；是否需要请求弹窗/点击系统授权按钮由 `auto.js` 内部判断。
+2. 外部不自行调用 `$images.getScreenCaptureOptions()`、`requestScreenCapture()` 或任何其他授权判断 API，也不凭猜测跳过调用。
+3. 无论 `auto.js` 内部走“已授权跳过”还是“请求弹窗并自动点击系统授权按钮”，外部都只调用这一次；返回 `false` 或异常后不得再次调用。
+4. 无论内部哪条成功路径返回 `true`，外部都必须再次调用 `currentPackage()` 并严格等于 `com.ninestudio.qycs.cn`；`currentActivity()` 仅诊断；复核不符或异常立即终止不点击。
 
 ---
 
@@ -194,9 +223,18 @@ try {
         stopExecution()
     }
 
-    // G2：必要时系统截屏授权（至多一次），随后复核对包名
-    let authOk = autoGrant()
-    if (authOk !== true) {
+    // G2：G1 通过后调用现有 auto.js 默认导出函数 autoGrant() 恰好一次
+    // 调用形式：let autoGrant = require("auto.js")；autoGrant 是默认导出的本地命名
+    // 是否已有授权、是否需要请求系统弹窗/点击系统授权按钮全部由 auto.js 内部判断
+    // 外部不预判授权状态，不自行查询权限，不重试 autoGrant()
+    let authOk = null
+    let authError = null
+    try {
+        authOk = autoGrant()
+    } catch (eAuth) {
+        authError = eAuth
+    }
+    if (authError != null || authOk !== true) {
         status = "STOPPED_NO_CLICK_AUTH_OR_PACKAGE_GATE_FAILED"
         stopExecution()
     }
@@ -317,7 +355,7 @@ logStatus(status, clickCount)
 
 | 静态审核项 | 设计对应 |
 |---|---|
-| 点击前门禁是否充分 | G0–G7：配置、首次包名、授权与授权后复核、截图、找色、裁剪/OCR/几何、资源释放、点击前再次包名；全部门禁通过才到 G8 |
+| 点击前门禁是否充分 | G0–G7：配置、首次包名、G2 授权调用（单次调用 `autoGrant()`，由内部判断已授权/弹窗/是否点击系统授权按钮）与授权后复核、截图、找色、裁剪/OCR/几何、资源释放、点击前再次包名；全部门禁通过才到 G8 |
 | 找色和 OCR 是否构成双重确认 | 是：G4 在同一新鲜截图上找色命中且 `clicked=false`；G5 在同一张图的按钮文字裁剪区精确识别单条「进入游戏」；任一不通过不点击 |
 | 坐标换算是否正确 | G5 明确局部 bounds → `+(260,890)` 屏幕坐标，局部与屏幕分别记录；要求局部有效且屏幕框完全位于按钮内区；点击坐标只取本次 G4 的 `x,y` |
 | 是否存在异常路径绕过门禁的可能 | 所有异常、空值、类型不符、缺失字段、多命中歧义、释放异常均 fail-closed 不点击；无 catch 重试；`buttonTools.click()` 禁用；G8 单一词法调用点 |
@@ -329,8 +367,8 @@ logStatus(status, clickCount)
 
 ## 11. 本阶段交付与提交边界
 
-- 新增文件仅两个：`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`。
-- 不执行任何设备脚本/ADB 命令/游戏输入/点击；不做测试；不修改生产代码或已有文件；不打包 ZIP。
-- 基线 HEAD：`ebbd28ac06e8775e2273aff2a75f1867dec96231`。
-- 提交后在本阶段交付回报中提供：最终 HEAD、基线→最终 HEAD Compare、两个新增文件 SHA-256。
-- **阶段边界**：本设计通过静态审核只代表点击安全门禁设计通过；**不代表真实游戏点击已获授权**。是否执行真实点击必须由 ChatGPT 审核设计后另行任务书批准。
+- **本阶段（Phase 3.4.28.1）为静态文档修订**：允许修改且仅修改两个既有设计文件：`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；**不新增文件、不新增测试脚本**。
+- 不执行任何设备脚本/ADB 命令/游戏输入/点击；不做测试；不修改生产代码或系统设置；不打包 ZIP。
+- 本轮修订基线 HEAD：`86b258337ef39476fbcd428844cb1a387acd90d6`（Phase 3.4.28 设计提交；原 Phase 3.4.28 设计基线为 `ebbd28ac06e8775e2273aff2a75f1867dec96231`）。
+- 提交后在本阶段交付回报中提供：本轮基线与最终 HEAD、Compare、修改文件清单、两个修改文件 SHA-256。
+- **阶段边界**：本修订通过静态审核只代表 G2 语义澄清与静态设计通过；**仍为静态修订，真实游戏点击未获授权**。是否执行真实点击必须由 ChatGPT 审核后另行任务书批准。

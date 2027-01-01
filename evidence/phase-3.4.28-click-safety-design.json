@@ -1,12 +1,16 @@
 {
   "phase": "3.4.28",
+  "revision": "3.4.28.1",
+  "revision_name": "G2 截图授权调用语义澄清与静态文档修订",
   "name": "进入游戏按钮单次点击前安全门禁设计与静态审核",
-  "status": "DESIGN_ONLY_NOT_EXECUTED",
-  "verdict_scope": "仅提交静态安全设计；不执行设备脚本、不点击游戏、不修改生产代码；PASS 不代表真实点击已获授权",
+  "status": "DESIGN_ONLY_NOT_EXECUTED_STATIC_REVISION_ONLY",
+  "verdict_scope": "仅提交/修订静态安全设计；不执行设备脚本、不执行 ADB、不点击游戏、不修改生产代码；PASS 或修订完成均不代表真实点击已获授权",
   "baseline": {
     "repository": "habppygh/botjs-color-scaffold",
     "branch": "main",
-    "baseline_head": "ebbd28ac06e8775e2273aff2a75f1867dec96231",
+    "baseline_head": "86b258337ef39476fbcd428844cb1a387acd90d6",
+    "original_design_baseline_head": "ebbd28ac06e8775e2273aff2a75f1867dec96231",
+    "baseline_note": "Phase 3.4.28.1 静态文档修订基线为 Phase 3.4.28 设计提交 86b258337ef39476fbcd428844cb1a387acd90d6；原始 Phase 3.4.28 设计基线为 ebbd28ac06e8775e2273aff2a75f1867dec96231",
     "device": "MuMu / Android 12 / 720x1280",
     "botjs": "1.0.5 / 10005，第一代 Rhino",
     "target_package": "com.ninestudio.qycs.cn",
@@ -23,14 +27,17 @@
     "game_input_count": 0,
     "game_click_count": 0,
     "production_code_modified": false,
-    "existing_files_modified": false,
-    "new_files_only": [
+    "existing_files_modified": true,
+    "new_files_added_in_revision": [],
+    "modified_files_only": [
       "reports/phase-3.4.28-click-safety-design.md",
       "evidence/phase-3.4.28-click-safety-design.json"
     ],
     "zip_created": false,
     "new_framework_created": false,
-    "new_production_abstraction_created": false
+    "new_production_abstraction_created": false,
+    "real_click_authorized": false,
+    "static_revision_only": true
   },
   "reused_verified_inputs": {
     "helper_raw_string": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
@@ -107,10 +114,11 @@
   "allowed_production_modules_and_calls": [
     {
       "module": "auto.js",
-      "call": "autoGrant()",
+      "export_form": "module.exports = function ()（默认导出函数，无参数，返回 boolean）",
+      "call": "let autoGrant = require(\"auto.js\"); autoGrant()（G1 通过后外部无条件调用恰好 1 次；外部不预判授权状态；是否已授权、是否需要请求弹窗/点击系统授权按钮由 auto.js 内部判断）",
       "max_calls": 1,
-      "purpose": "仅在需要时自动处理 Android 系统截屏授权弹窗；系统授权点击不是游戏输入，也不替代任何游戏门禁",
-      "failure_rule": "返回值不严格等于 true 或抛异常 -> 不点击"
+      "purpose": "一次性处理 Android 系统截屏授权：函数内部先判断是否已有授权；若已有授权则跳过申请直接返回 true；否则内部请求并自动点击系统授权按钮。系统授权点击不是游戏输入，也不替代任何游戏门禁",
+      "failure_rule": "严格返回 true 才继续；返回非 true、抛异常或授权后 currentPackage() 复核失败 -> 不调用 captureScreen()、不找色/OCR、不点击游戏、不重试 autoGrant()，终止"
     },
     {
       "module": "button.js",
@@ -134,6 +142,63 @@
       "failure_rule": "抛异常或返回非 true：记录原始结果，不重试、不补点、不切换其他点击 API"
     }
   ],
+  "g2_authorization_semantics": {
+    "selected_semantics": "每次执行最多调用一次，由 autoGrant() 函数内部判断是否需要申请/点击系统授权按钮；外部脚本不预判授权状态，不存在外部前置判断 API",
+    "production_reference": {
+      "file": "auto.js",
+      "sha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "production_file_modified_in_revision": false,
+      "export_form": "module.exports = function ()（默认导出函数，无参数，返回 boolean true/false）",
+      "local_name_in_future_script": "let autoGrant = require(\"auto.js\")",
+      "not_a_new_api": true
+    },
+    "external_call": {
+      "when": "G1 currentPackage() 首次门禁通过后",
+      "call_count_per_execution": 1,
+      "unconditional_call_after_g1": true,
+      "external_precheck": false,
+      "external_precheck_api": null,
+      "external_must_not_call_directly": [
+        "$images.getScreenCaptureOptions()",
+        "requestScreenCapture()"
+      ],
+      "on_true": "调用返回严格 === true 后，仍必须再次调用 currentPackage() 并严格等于 com.ninestudio.qycs.cn，且 currentActivity() 仅诊断；复核通过后才进入 G3",
+      "on_false_or_exception": "STOPPED_NO_CLICK_AUTH_OR_PACKAGE_GATE_FAILED；不调用 captureScreen()、不找色/OCR、不点击游戏、不重试 autoGrant()，终止",
+      "system_authorization_click_is_game_input": false
+    },
+    "cases": [
+      {
+        "case": "authorization_already_exists",
+        "label": "授权已存在",
+        "trigger": "auto.js 内部检查 $images.getScreenCaptureOptions() 返回非 null 对象",
+        "internal_behavior": "记录“当前引擎已有截图权限，跳过申请”，直接返回 true；不创建等待线程、不调用 requestScreenCapture()、不触发系统弹窗、不点击任何授权按钮",
+        "return_value": true,
+        "system_auth_click": false,
+        "external_action": "仍必须执行授权后 currentPackage() 复核；复核通过进入 G3；不再次调用 autoGrant()"
+      },
+      {
+        "case": "authorization_needed_or_dialog_present",
+        "label": "需要授权 / 系统授权弹窗出现",
+        "trigger": "auto.js 内部未发现已授权对象（$images.getScreenCaptureOptions() 返回 null/对象判断不成立，查询方法不可用或查询抛异常）",
+        "internal_behavior": "启动等待线程，按文本 /允许|立即开始|统一/ findOne(20000ms) 查找系统授权按钮，优先 btn.click()，失败再 btn.clickCenter()；主线程 sleep(300ms) 后调用 requestScreenCapture()，worker.join(3000ms)；要求线程无异常、requestScreenCapture() 返回 true、点击成功（clickDone===true）；随后最多 3000ms、150ms 间隔确认授权按钮连续 2 次查询为空（requiredConsecutiveNull=2）",
+        "return_value": "上述全部成功返回 true；任一失败返回 false",
+        "system_auth_click": "可能自动点击 1 次系统截屏授权按钮；属于系统授权，不是游戏输入",
+        "external_action": "返回严格 === true 后仍必须执行授权后 currentPackage() 复核，复核通过后进入 G3；若返回 false 则直接终止不点击"
+      },
+      {
+        "case": "authorization_failed_or_unconfirmed",
+        "label": "授权失败 / 无法确认",
+        "trigger": "等待线程异常；requestScreenCapture() 返回非 true；授权按钮未找到；btn.click()/btn.clickCenter() 失败（clickDone 非 true）；或授权弹窗未在确认窗口内连续 2 次确认消失（超时）",
+        "internal_behavior": "返回 false",
+        "return_value": false,
+        "system_auth_click": "内部可能已尝试点击系统授权按钮，但整体失败按 false 处理",
+        "external_action": "只接受严格 === true；返回 false 或调用抛异常均记 STOPPED_NO_CLICK_AUTH_OR_PACKAGE_GATE_FAILED；不调用 captureScreen()、不找色/OCR、不点击游戏、不重试 autoGrant()，终止"
+      }
+    ],
+    "after_any_authorization_processing_recheck_package": true,
+    "recheck_activity_policy": "currentActivity() 仅记录诊断，不作为阻塞条件",
+    "pseudocode_consistency_note": "G2 门禁表、报告 3.3 节、JSON 本节与伪代码 G2 完全一致：G1 通过后无条件调用 autoGrant() 恰好一次，由函数内部判断是否已授权/是否需要请求弹窗与点击系统授权按钮；不再使用按需调用或外部预判表述"
+  },
   "forbidden_calls_and_behaviors": [
     "buttonTools.click()（内部会找色后立即点击，绕过 OCR 门禁，禁止用于本次点击）",
     "inputTools 或任何点击 API 在循环、重试、catch、回调或补偿分支中被再次调用",
@@ -162,8 +227,8 @@
     },
     {
       "id": "G2",
-      "name": "系统截屏授权与授权后包名复核",
-      "rule": "需要时调用现有 autoGrant() 最多一次；仅当其严格返回 true 时继续；授权后再次以 currentPackage() 检查目标包名（不把陈旧 Activity 当阻塞条件）。auto.js 仅点系统授权按钮，不是游戏输入；授权失败或包名不符/异常立即停止",
+      "name": "系统截屏授权（单次调用、内部判断）与授权后包名复核",
+      "rule": "G1 通过后调用现有 auto.js 默认导出函数 autoGrant() 恰好一次（后续脚本用 let autoGrant = require(\"auto.js\") 取得默认导出；autoGrant 为本地命名，不是新增 API）；外部脚本不预判授权状态、不做外部前置判断，不自行调用 $images.getScreenCaptureOptions() 或 requestScreenCapture()；是否已有授权、是否需要请求系统弹窗、是否点击系统授权按钮全部由 auto.js 内部判断：已授权时内部跳过并返回 true；需要授权时内部请求弹窗并自动点击系统授权按钮，成功返回 true，失败返回 false；仅当严格返回 true 才继续；调用返回后必须再次调用 currentPackage() 检查目标包名（不把陈旧 Activity 当阻塞条件，currentActivity() 仅诊断）；auto.js 内部只可能点击系统截屏授权按钮，不是游戏输入",
       "fail_outcome": "STOPPED_NO_CLICK_AUTH_OR_PACKAGE_GATE_FAILED",
       "click_count": 0
     },
@@ -275,6 +340,13 @@
       "status": "STOPPED_NO_CLICK_PACKAGE_GATE_FAILED"
     },
     {
+      "condition": "autoGrant() 返回非 true、抛异常，或授权处理返回 true 后 currentPackage() 复核失败/异常",
+      "gate": "G2",
+      "action": "记录 autoGrant 原始返回值/异常或复核包名；不调用 captureScreen()、不找色/OCR、不点击游戏、不重试 autoGrant()；终止",
+      "click_count": 0,
+      "status": "STOPPED_NO_CLICK_AUTH_OR_PACKAGE_GATE_FAILED"
+    },
+    {
       "condition": "captureScreen 异常、返回 null 或截图不可用",
       "gate": "G3",
       "action": "记录异常/空值；不进入找色/OCR；不点击；结束",
@@ -370,10 +442,14 @@
     "requires_new_framework": false,
     "requires_nodejs_second_generation_api": false,
     "variable_style_for_future_script": "仅使用 let；不允许 const；非必要不使用 var",
-    "planning_note": "设计为静态方案，本阶段不新增测试脚本、不执行设备脚本、不点击游戏"
+    "g2_uses_only_existing_auto_js_default_export": true,
+    "g2_external_precheck_api_added": false,
+    "g3_to_g9_rules_unchanged_in_revision": true,
+    "helper_ocr_crop_target_button_box_unchanged_in_revision": true,
+    "planning_note": "设计为静态方案，本阶段（3.4.28.1）仅修订 G2 授权调用语义文档，不新增测试脚本、不执行设备脚本、不点击游戏"
   },
   "acceptance_mapping": {
-    "click_precondition_package_gate": "G1、G2 授权后复核、G7 点击前复核（均仅 currentPackage() 阻塞，currentActivity() 仅诊断）",
+    "click_precondition_package_gate": "G1、G2（单次调用 autoGrant()，由内部判断是否已授权/需要弹窗/点击系统授权按钮；返回 true 后复核 currentPackage）、G7 点击前复核（均仅 currentPackage() 阻塞，currentActivity() 仅诊断）",
     "color_and_ocr_dual_confirmation": "G4 五点找色 + G5 单条精确「进入游戏」OCR 同时通过才允许进入 G8",
     "ocr_bounds_inside_button": "G5 校验局部 bounds 合法并按 +cropOrigin(260,890) 映射屏幕坐标，要求完全位于按钮内区 [256,887,464,964]",
     "failure_and_exception_handling": "failure_handling_matrix 覆盖找色失败、OCR 异常/不匹配、边界越界、包名不符、截图/裁剪/资源释放异常和无法确认，全部 fail-closed 不点击",
