@@ -1,0 +1,959 @@
+{
+  "phase": "Phase 2.8.4",
+  "purpose": "MCP api_docs 官方 Rhino 文档查询原始结果",
+  "server": "http://127.0.0.1:19637/mcp",
+  "tool": "api_docs",
+  "retrievedAt": "2027-01-01T09:32:54+08:00",
+  "note": "MCP api_docs op=url 仅返回页面标题与官方链接，不返回正文；正文内容由官方 docs.botjs.org 页面核实并记录在 reports/phase-2.8.4-permission-research.md。",
+  "queries": [
+    {
+      "name": "engines-rhino",
+      "arguments": {
+        "engine": "rhino",
+        "op": "engines"
+      },
+      "response": {
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "text": "{\"ok\":true,\"op\":\"engines\",\"defaultEngine\":\"rhino\",\"engines\":[{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},{\"id\":\"node\",\"label\":\"Node.js\",\"recommended\":false,\"executableByMcp\":true,\"execution\":{\"inline\":false,\"file\":true,\"hint\":\"Node.js 只能通过 script_run_file 执行；inline 会报 StringScriptSource cannot be cast\"},\"baseUrl\":\"https://docs.botjs.org/nodejs/api/modules/\",\"docsHome\":\"https://docs.botjs.org/nodejs/\",\"searchHint\":\"site:docs.botjs.org/nodejs <API 名称>\"}]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "ok": true,
+            "op": "engines",
+            "defaultEngine": "rhino",
+            "engines": [
+              {
+                "id": "rhino",
+                "label": "Rhino",
+                "recommended": true,
+                "executableByMcp": true,
+                "execution": {
+                  "inline": true,
+                  "file": true
+                },
+                "baseUrl": "https://docs.botjs.org/rhino/api/",
+                "docsHome": "https://docs.botjs.org/rhino/",
+                "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+              },
+              {
+                "id": "node",
+                "label": "Node.js",
+                "recommended": false,
+                "executableByMcp": true,
+                "execution": {
+                  "inline": false,
+                  "file": true,
+                  "hint": "Node.js 只能通过 script_run_file 执行；inline 会报 StringScriptSource cannot be cast"
+                },
+                "baseUrl": "https://docs.botjs.org/nodejs/api/modules/",
+                "docsHome": "https://docs.botjs.org/nodejs/",
+                "searchHint": "site:docs.botjs.org/nodejs <API 名称>"
+              }
+            ]
+          }
+        },
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "name": "index-permission",
+      "arguments": {
+        "engine": "rhino",
+        "q": "permission",
+        "op": "index"
+      },
+      "response": {
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "text": "{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":1,\"pages\":[{\"module\":\"ui/permission-guide\",\"title\":\"权限引导\",\"url\":\"https://docs.botjs.org/rhino/api/ui/permission-guide.html\"}]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "ok": true,
+            "op": "index",
+            "defaultEngine": "rhino",
+            "engine": {
+              "id": "rhino",
+              "label": "Rhino",
+              "recommended": true,
+              "executableByMcp": true,
+              "execution": {
+                "inline": true,
+                "file": true
+              },
+              "baseUrl": "https://docs.botjs.org/rhino/api/",
+              "docsHome": "https://docs.botjs.org/rhino/",
+              "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+            },
+            "count": 1,
+            "pages": [
+              {
+                "module": "ui/permission-guide",
+                "title": "权限引导",
+                "url": "https://docs.botjs.org/rhino/api/ui/permission-guide.html"
+              }
+            ]
+          }
+        },
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "name": "index-capture",
+      "arguments": {
+        "engine": "rhino",
+        "q": "capture",
+        "op": "index"
+      },
+      "response": {
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "text": "{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "ok": true,
+            "op": "index",
+            "defaultEngine": "rhino",
+            "engine": {
+              "id": "rhino",
+              "label": "Rhino",
+              "recommended": true,
+              "executableByMcp": true,
+              "execution": {
+                "inline": true,
+                "file": true
+              },
+              "baseUrl": "https://docs.botjs.org/rhino/api/",
+              "docsHome": "https://docs.botjs.org/rhino/",
+              "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+            },
+            "count": 0,
+            "pages": []
+          }
+        },
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "name": "index-screen",
+      "arguments": {
+        "engine": "rhino",
+        "q": "screen",
+        "op": "index"
+      },
+      "response": {
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "text": "{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "ok": true,
+            "op": "index",
+            "defaultEngine": "rhino",
+            "engine": {
+              "id": "rhino",
+              "label": "Rhino",
+              "recommended": true,
+              "executableByMcp": true,
+              "execution": {
+                "inline": true,
+                "file": true
+              },
+              "baseUrl": "https://docs.botjs.org/rhino/api/",
+              "docsHome": "https://docs.botjs.org/rhino/",
+              "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+            },
+            "count": 0,
+            "pages": []
+          }
+        },
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "name": "index-all-rhino",
+      "arguments": {
+        "engine": "rhino",
+        "op": "index"
+      },
+      "response": {
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "text": "{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":77,\"pages\":[{\"module\":\"ai/ai\",\"title\":\"AI - 模型调用\",\"url\":\"https://docs.botjs.org/rhino/api/ai/ai.html\"},{\"module\":\"ai/guide\",\"title\":\"入门与环境\",\"url\":\"https://docs.botjs.org/rhino/api/ai/guide.html\"},{\"module\":\"ai/model\",\"title\":\"模型下载与转换\",\"url\":\"https://docs.botjs.org/rhino/api/ai/model.html\"},{\"module\":\"ai/tuning\",\"title\":\"模型微调\",\"url\":\"https://docs.botjs.org/rhino/api/ai/tuning.html\"},{\"module\":\"app\",\"title\":\"app - 应用\",\"url\":\"https://docs.botjs.org/rhino/api/app.html\"},{\"module\":\"auto/assistant\",\"title\":\"assistant - 数字助理\",\"url\":\"https://docs.botjs.org/rhino/api/auto/assistant.html\"},{\"module\":\"auto/automator\",\"title\":\"automator - 无障碍\",\"url\":\"https://docs.botjs.org/rhino/api/auto/automator.html\"},{\"module\":\"auto/introduction\",\"title\":\"入门介绍\",\"url\":\"https://docs.botjs.org/rhino/api/auto/introduction.html\"},{\"module\":\"auto/selector\",\"title\":\"选择器\",\"url\":\"https://docs.botjs.org/rhino/api/auto/selector.html\"},{\"module\":\"auto/selector-mode-comparison\",\"title\":\"三种控件模式 API 差异\",\"url\":\"https://docs.botjs.org/rhino/api/auto/selector-mode-comparison.html\"},{\"module\":\"auto/uiobject\",\"title\":\"控件和控件集合\",\"url\":\"https://docs.botjs.org/rhino/api/auto/uiobject.html\"},{\"module\":\"base64\",\"title\":\"Base64 - 编码 / 解码\",\"url\":\"https://docs.botjs.org/rhino/api/base64.html\"},{\"module\":\"canvas\",\"title\":\"canvas - 画布\",\"url\":\"https://docs.botjs.org/rhino/api/canvas.html\"},{\"module\":\"colors\",\"title\":\"colors - 颜色\",\"url\":\"https://docs.botjs.org/rhino/api/colors.html\"},{\"module\":\"console\",\"title\":\"console - 控制台\",\"url\":\"https://docs.botjs.org/rhino/api/console.html\"},{\"module\":\"coordinatesBasedAutomation\",\"title\":\"自动化 - 坐标操作\",\"url\":\"https://docs.botjs.org/rhino/api/coordinatesBasedAutomation.html\"},{\"module\":\"crypto\",\"title\":\"crypto - 加解密与消息摘要\",\"url\":\"https://docs.botjs.org/rhino/api/crypto.html\"},{\"module\":\"debug\",\"title\":\"debug - 调试工具\",\"url\":\"https://docs.botjs.org/rhino/api/debug.html\"},{\"module\":\"device\",\"title\":\"device - 设备\",\"url\":\"https://docs.botjs.org/rhino/api/device.html\"},{\"module\":\"dialogs\",\"title\":\"dialogs - 对话框\",\"url\":\"https://docs.botjs.org/rhino/api/dialogs.html\"},{\"module\":\"draw\",\"title\":\"draw - 绘制\",\"url\":\"https://docs.botjs.org/rhino/api/draw.html\"},{\"module\":\"engines\",\"title\":\"engines - 脚本引擎\",\"url\":\"https://docs.botjs.org/rhino/api/engines.html\"},{\"module\":\"events\",\"title\":\"events - 事件与监听\",\"url\":\"https://docs.botjs.org/rhino/api/events.html\"},{\"module\":\"excel\",\"title\":\"excel - 表格\",\"url\":\"https://docs.botjs.org/rhino/api/excel.html\"},{\"module\":\"files\",\"title\":\"files - 文件系统\",\"url\":\"https://docs.botjs.org/rhino/api/files.html\"},{\"module\":\"floaty\",\"title\":\"floaty - 悬浮窗\",\"url\":\"https://docs.botjs.org/rhino/api/floaty.html\"},{\"module\":\"globals\",\"title\":\"globals - 全局变量与函数\",\"url\":\"https://docs.botjs.org/rhino/api/globals.html\"},{\"module\":\"hid/esp32ble\",\"title\":\"hid.esp32ble - ESP32 蓝牙\",\"url\":\"https://docs.botjs.org/rhino/api/hid/esp32ble.html\"},{\"module\":\"hid/esp32otg\",\"title\":\"hid.esp32otg - ESP32 OTG\",\"url\":\"https://docs.botjs.org/rhino/api/hid/esp32otg.html\"},{\"module\":\"hid/guide\",\"title\":\"HID 键鼠自动化控制指南\",\"url\":\"https://docs.botjs.org/rhino/api/hid/guide.html\"},{\"module\":\"hid/hid\",\"title\":\"hid - ESP32 通用API\",\"url\":\"https://docs.botjs.org/rhino/api/hid/hid.html\"},{\"module\":\"hid/http\",\"title\":\"hid.http - 通用服务端\",\"url\":\"https://docs.botjs.org/rhino/api/hid/http.html\"},{\"module\":\"hid/multi\",\"title\":\"hid.multi - 多模 HID 硬件\",\"url\":\"https://docs.botjs.org/rhino/api/hid/multi.html\"},{\"module\":\"http\",\"title\":\"http - HTTP网络请求\",\"url\":\"https://docs.botjs.org/rhino/api/http.html\"},{\"module\":\"images\",\"title\":\"images - 图片处理\",\"url\":\"https://docs.botjs.org/rhino/api/images.html\"},{\"module\":\"input\",\"title\":\"input - 输入法\",\"url\":\"https://docs.botjs.org/rhino/api/input.html\"},{\"module\":\"keys\",\"title\":\"keys - 按键模拟\",\"url\":\"https://docs.botjs.org/rhino/api/keys.html\"},{\"module\":\"mail/api\",\"title\":\"Mail API\",\"url\":\"https://docs.botjs.org/rhino/api/mail/api.html\"},{\"module\":\"mail/auth-code\",\"title\":\"获取邮箱授权码\",\"url\":\"https://docs.botjs.org/rhino/api/mail/auth-code.html\"},{\"module\":\"mail/index\",\"title\":\"邮箱入门\",\"url\":\"https://docs.botjs.org/rhino/api/mail/index.html\"},{\"module\":\"media\",\"title\":\"media - 多媒体\",\"url\":\"https://docs.botjs.org/rhino/api/media.html\"},{\"module\":\"modules\",\"title\":\"module - 模块\",\"url\":\"https://docs.botjs.org/rhino/api/modules.html\"},{\"module\":\"mysql\",\"title\":\"mysql - 远程数据库\",\"url\":\"https://docs.botjs.org/rhino/api/mysql.html\"},{\"module\":\"ocr\",\"title\":\"ocr - 文字识别\",\"url\":\"https://docs.botjs.org/rhino/api/ocr.html\"},{\"module\":\"plugins/7zip\",\"title\":\"7Zip 压缩插件\",\"url\":\"https://docs.botjs.org/rhino/api/plugins/7zip.html\"},{\"module\":\"plugins/dev-core\",\"title\":\"插件开发指南\",\"url\":\"https://docs.botjs.org/rhino/api/plugins/dev-core.html\"},{\"module\":\"plugins/ffmpeg\",\"title\":\"FFMpeg 插件\",\"url\":\"https://docs.botjs.org/rhino/api/plugins/ffmpeg.html\"},{\"module\":\"plugins/mlkit\",\"title\":\"MLKitOCR 插件\",\"url\":\"https://docs.botjs.org/rhino/api/plugins/mlkit.html\"},{\"module\":\"plugins/usage\",\"title\":\"加载插件\",\"url\":\"https://docs.botjs.org/rhino/api/plugins/usage.html\"},{\"module\":\"powerManager\",\"title\":\"power_manager - 电源管理\",\"url\":\"https://docs.botjs.org/rhino/api/powerManager.html\"},{\"module\":\"sensors\",\"title\":\"sensors - 传感器\",\"url\":\"https://docs.botjs.org/rhino/api/sensors.html\"},{\"module\":\"settings\",\"title\":\"settings - 设置\",\"url\":\"https://docs.botjs.org/rhino/api/settings.html\"},{\"module\":\"shell\",\"title\":\"shell - Shell命令\",\"url\":\"https://docs.botjs.org/rhino/api/shell.html\"},{\"module\":\"shellHttp\",\"title\":\"shellHttp - Shell命令\",\"url\":\"https://docs.botjs.org/rhino/api/shellHttp.html\"},{\"module\":\"sqlite\",\"title\":\"sqlite - 本地数据库\",\"url\":\"https://docs.botjs.org/rhino/api/sqlite.html\"},{\"module\":\"storages\",\"title\":\"storages - 本地存储\",\"url\":\"https://docs.botjs.org/rhino/api/storages.html\"},{\"module\":\"threads\",\"title\":\"threads - 多线程\",\"url\":\"https://docs.botjs.org/rhino/api/threads.html\"},{\"module\":\"timedTasks\",\"title\":\"work_manager - 定时与任务\",\"url\":\"https://docs.botjs.org/rhino/api/timedTasks.html\"},{\"module\":\"timers\",\"title\":\"timers - 定时器\",\"url\":\"https://docs.botjs.org/rhino/api/timers.html\"},{\"module\":\"ui/advanced\",\"title\":\"其他布局与控件\",\"url\":\"https://docs.botjs.org/rhino/api/ui/advanced.html\"},{\"module\":\"ui/api\",\"title\":\"api 文档\",\"url\":\"https://docs.botjs.org/rhino/api/ui/api.html\"},{\"module\":\"ui/basic\",\"title\":\"基础布局与控件\",\"url\":\"https://docs.botjs.org/rhino/api/ui/basic.html\"},{\"module\":\"ui/customWidget\",\"title\":\"自定义控件\",\"url\":\"https://docs.botjs.org/rhino/api/ui/customWidget.html\"},{\"module\":\"ui/guide\",\"title\":\"入门介绍\",\"url\":\"https://docs.botjs.org/rhino/api/ui/guide.html\"},{\"module\":\"ui/permission-guide\",\"title\":\"权限引导\",\"url\":\"https://docs.botjs.org/rhino/api/ui/permission-guide.html\"},{\"module\":\"ui/sample\",\"title\":\"ui 示例项目模板\",\"url\":\"https://docs.botjs.org/rhino/api/ui/sample.html\"},{\"module\":\"ui/webview\",\"title\":\"使用Web编写界面\",\"url\":\"https://docs.botjs.org/rhino/api/ui/webview.html\"},{\"module\":\"util\",\"title\":\"util - 工具\",\"url\":\"https://docs.botjs.org/rhino/api/util.html\"},{\"module\":\"webSocket\",\"title\":\"WebSocket\",\"url\":\"https://docs.botjs.org/rhino/api/webSocket.html\"},{\"module\":\"yolo/dataset\",\"title\":\"数据集\",\"url\":\"https://docs.botjs.org/rhino/api/yolo/dataset.html\"},{\"module\":\"yolo/env\",\"title\":\"环境搭建\",\"url\":\"https://docs.botjs.org/rhino/api/yolo/env.html\"},{\"module\":\"yolo/export\",\"title\":\"模型导出\",\"url\":\"https://docs.botjs.org/rhino/api/yolo/export.html\"},{\"module\":\"yolo/guide\",\"title\":\"入门介绍\",\"url\":\"https://docs.botjs.org/rhino/api/yolo/guide.html\"},{\"module\":\"yolo/train\",\"title\":\"模型训练\",\"url\":\"https://docs.botjs.org/rhino/api/yolo/train.html\"},{\"module\":\"yolo/yolo\",\"title\":\"YOLO - 模型调用\",\"url\":\"https://docs.botjs.org/rhino/api/yolo/yolo.html\"},{\"module\":\"yolo/yolo-results\",\"title\":\"YOLOResults - 推理结果\",\"url\":\"https://docs.botjs.org/rhino/api/yolo/yolo-results.html\"},{\"module\":\"zip\",\"title\":\"zip - 压缩与解压\",\"url\":\"https://docs.botjs.org/rhino/api/zip.html\"}]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "ok": true,
+            "op": "index",
+            "defaultEngine": "rhino",
+            "engine": {
+              "id": "rhino",
+              "label": "Rhino",
+              "recommended": true,
+              "executableByMcp": true,
+              "execution": {
+                "inline": true,
+                "file": true
+              },
+              "baseUrl": "https://docs.botjs.org/rhino/api/",
+              "docsHome": "https://docs.botjs.org/rhino/",
+              "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+            },
+            "count": 77,
+            "pages": [
+              {
+                "module": "ai/ai",
+                "title": "AI - 模型调用",
+                "url": "https://docs.botjs.org/rhino/api/ai/ai.html"
+              },
+              {
+                "module": "ai/guide",
+                "title": "入门与环境",
+                "url": "https://docs.botjs.org/rhino/api/ai/guide.html"
+              },
+              {
+                "module": "ai/model",
+                "title": "模型下载与转换",
+                "url": "https://docs.botjs.org/rhino/api/ai/model.html"
+              },
+              {
+                "module": "ai/tuning",
+                "title": "模型微调",
+                "url": "https://docs.botjs.org/rhino/api/ai/tuning.html"
+              },
+              {
+                "module": "app",
+                "title": "app - 应用",
+                "url": "https://docs.botjs.org/rhino/api/app.html"
+              },
+              {
+                "module": "auto/assistant",
+                "title": "assistant - 数字助理",
+                "url": "https://docs.botjs.org/rhino/api/auto/assistant.html"
+              },
+              {
+                "module": "auto/automator",
+                "title": "automator - 无障碍",
+                "url": "https://docs.botjs.org/rhino/api/auto/automator.html"
+              },
+              {
+                "module": "auto/introduction",
+                "title": "入门介绍",
+                "url": "https://docs.botjs.org/rhino/api/auto/introduction.html"
+              },
+              {
+                "module": "auto/selector",
+                "title": "选择器",
+                "url": "https://docs.botjs.org/rhino/api/auto/selector.html"
+              },
+              {
+                "module": "auto/selector-mode-comparison",
+                "title": "三种控件模式 API 差异",
+                "url": "https://docs.botjs.org/rhino/api/auto/selector-mode-comparison.html"
+              },
+              {
+                "module": "auto/uiobject",
+                "title": "控件和控件集合",
+                "url": "https://docs.botjs.org/rhino/api/auto/uiobject.html"
+              },
+              {
+                "module": "base64",
+                "title": "Base64 - 编码 / 解码",
+                "url": "https://docs.botjs.org/rhino/api/base64.html"
+              },
+              {
+                "module": "canvas",
+                "title": "canvas - 画布",
+                "url": "https://docs.botjs.org/rhino/api/canvas.html"
+              },
+              {
+                "module": "colors",
+                "title": "colors - 颜色",
+                "url": "https://docs.botjs.org/rhino/api/colors.html"
+              },
+              {
+                "module": "console",
+                "title": "console - 控制台",
+                "url": "https://docs.botjs.org/rhino/api/console.html"
+              },
+              {
+                "module": "coordinatesBasedAutomation",
+                "title": "自动化 - 坐标操作",
+                "url": "https://docs.botjs.org/rhino/api/coordinatesBasedAutomation.html"
+              },
+              {
+                "module": "crypto",
+                "title": "crypto - 加解密与消息摘要",
+                "url": "https://docs.botjs.org/rhino/api/crypto.html"
+              },
+              {
+                "module": "debug",
+                "title": "debug - 调试工具",
+                "url": "https://docs.botjs.org/rhino/api/debug.html"
+              },
+              {
+                "module": "device",
+                "title": "device - 设备",
+                "url": "https://docs.botjs.org/rhino/api/device.html"
+              },
+              {
+                "module": "dialogs",
+                "title": "dialogs - 对话框",
+                "url": "https://docs.botjs.org/rhino/api/dialogs.html"
+              },
+              {
+                "module": "draw",
+                "title": "draw - 绘制",
+                "url": "https://docs.botjs.org/rhino/api/draw.html"
+              },
+              {
+                "module": "engines",
+                "title": "engines - 脚本引擎",
+                "url": "https://docs.botjs.org/rhino/api/engines.html"
+              },
+              {
+                "module": "events",
+                "title": "events - 事件与监听",
+                "url": "https://docs.botjs.org/rhino/api/events.html"
+              },
+              {
+                "module": "excel",
+                "title": "excel - 表格",
+                "url": "https://docs.botjs.org/rhino/api/excel.html"
+              },
+              {
+                "module": "files",
+                "title": "files - 文件系统",
+                "url": "https://docs.botjs.org/rhino/api/files.html"
+              },
+              {
+                "module": "floaty",
+                "title": "floaty - 悬浮窗",
+                "url": "https://docs.botjs.org/rhino/api/floaty.html"
+              },
+              {
+                "module": "globals",
+                "title": "globals - 全局变量与函数",
+                "url": "https://docs.botjs.org/rhino/api/globals.html"
+              },
+              {
+                "module": "hid/esp32ble",
+                "title": "hid.esp32ble - ESP32 蓝牙",
+                "url": "https://docs.botjs.org/rhino/api/hid/esp32ble.html"
+              },
+              {
+                "module": "hid/esp32otg",
+                "title": "hid.esp32otg - ESP32 OTG",
+                "url": "https://docs.botjs.org/rhino/api/hid/esp32otg.html"
+              },
+              {
+                "module": "hid/guide",
+                "title": "HID 键鼠自动化控制指南",
+                "url": "https://docs.botjs.org/rhino/api/hid/guide.html"
+              },
+              {
+                "module": "hid/hid",
+                "title": "hid - ESP32 通用API",
+                "url": "https://docs.botjs.org/rhino/api/hid/hid.html"
+              },
+              {
+                "module": "hid/http",
+                "title": "hid.http - 通用服务端",
+                "url": "https://docs.botjs.org/rhino/api/hid/http.html"
+              },
+              {
+                "module": "hid/multi",
+                "title": "hid.multi - 多模 HID 硬件",
+                "url": "https://docs.botjs.org/rhino/api/hid/multi.html"
+              },
+              {
+                "module": "http",
+                "title": "http - HTTP网络请求",
+                "url": "https://docs.botjs.org/rhino/api/http.html"
+              },
+              {
+                "module": "images",
+                "title": "images - 图片处理",
+                "url": "https://docs.botjs.org/rhino/api/images.html"
+              },
+              {
+                "module": "input",
+                "title": "input - 输入法",
+                "url": "https://docs.botjs.org/rhino/api/input.html"
+              },
+              {
+                "module": "keys",
+                "title": "keys - 按键模拟",
+                "url": "https://docs.botjs.org/rhino/api/keys.html"
+              },
+              {
+                "module": "mail/api",
+                "title": "Mail API",
+                "url": "https://docs.botjs.org/rhino/api/mail/api.html"
+              },
+              {
+                "module": "mail/auth-code",
+                "title": "获取邮箱授权码",
+                "url": "https://docs.botjs.org/rhino/api/mail/auth-code.html"
+              },
+              {
+                "module": "mail/index",
+                "title": "邮箱入门",
+                "url": "https://docs.botjs.org/rhino/api/mail/index.html"
+              },
+              {
+                "module": "media",
+                "title": "media - 多媒体",
+                "url": "https://docs.botjs.org/rhino/api/media.html"
+              },
+              {
+                "module": "modules",
+                "title": "module - 模块",
+                "url": "https://docs.botjs.org/rhino/api/modules.html"
+              },
+              {
+                "module": "mysql",
+                "title": "mysql - 远程数据库",
+                "url": "https://docs.botjs.org/rhino/api/mysql.html"
+              },
+              {
+                "module": "ocr",
+                "title": "ocr - 文字识别",
+                "url": "https://docs.botjs.org/rhino/api/ocr.html"
+              },
+              {
+                "module": "plugins/7zip",
+                "title": "7Zip 压缩插件",
+                "url": "https://docs.botjs.org/rhino/api/plugins/7zip.html"
+              },
+              {
+                "module": "plugins/dev-core",
+                "title": "插件开发指南",
+                "url": "https://docs.botjs.org/rhino/api/plugins/dev-core.html"
+              },
+              {
+                "module": "plugins/ffmpeg",
+                "title": "FFMpeg 插件",
+                "url": "https://docs.botjs.org/rhino/api/plugins/ffmpeg.html"
+              },
+              {
+                "module": "plugins/mlkit",
+                "title": "MLKitOCR 插件",
+                "url": "https://docs.botjs.org/rhino/api/plugins/mlkit.html"
+              },
+              {
+                "module": "plugins/usage",
+                "title": "加载插件",
+                "url": "https://docs.botjs.org/rhino/api/plugins/usage.html"
+              },
+              {
+                "module": "powerManager",
+                "title": "power_manager - 电源管理",
+                "url": "https://docs.botjs.org/rhino/api/powerManager.html"
+              },
+              {
+                "module": "sensors",
+                "title": "sensors - 传感器",
+                "url": "https://docs.botjs.org/rhino/api/sensors.html"
+              },
+              {
+                "module": "settings",
+                "title": "settings - 设置",
+                "url": "https://docs.botjs.org/rhino/api/settings.html"
+              },
+              {
+                "module": "shell",
+                "title": "shell - Shell命令",
+                "url": "https://docs.botjs.org/rhino/api/shell.html"
+              },
+              {
+                "module": "shellHttp",
+                "title": "shellHttp - Shell命令",
+                "url": "https://docs.botjs.org/rhino/api/shellHttp.html"
+              },
+              {
+                "module": "sqlite",
+                "title": "sqlite - 本地数据库",
+                "url": "https://docs.botjs.org/rhino/api/sqlite.html"
+              },
+              {
+                "module": "storages",
+                "title": "storages - 本地存储",
+                "url": "https://docs.botjs.org/rhino/api/storages.html"
+              },
+              {
+                "module": "threads",
+                "title": "threads - 多线程",
+                "url": "https://docs.botjs.org/rhino/api/threads.html"
+              },
+              {
+                "module": "timedTasks",
+                "title": "work_manager - 定时与任务",
+                "url": "https://docs.botjs.org/rhino/api/timedTasks.html"
+              },
+              {
+                "module": "timers",
+                "title": "timers - 定时器",
+                "url": "https://docs.botjs.org/rhino/api/timers.html"
+              },
+              {
+                "module": "ui/advanced",
+                "title": "其他布局与控件",
+                "url": "https://docs.botjs.org/rhino/api/ui/advanced.html"
+              },
+              {
+                "module": "ui/api",
+                "title": "api 文档",
+                "url": "https://docs.botjs.org/rhino/api/ui/api.html"
+              },
+              {
+                "module": "ui/basic",
+                "title": "基础布局与控件",
+                "url": "https://docs.botjs.org/rhino/api/ui/basic.html"
+              },
+              {
+                "module": "ui/customWidget",
+                "title": "自定义控件",
+                "url": "https://docs.botjs.org/rhino/api/ui/customWidget.html"
+              },
+              {
+                "module": "ui/guide",
+                "title": "入门介绍",
+                "url": "https://docs.botjs.org/rhino/api/ui/guide.html"
+              },
+              {
+                "module": "ui/permission-guide",
+                "title": "权限引导",
+                "url": "https://docs.botjs.org/rhino/api/ui/permission-guide.html"
+              },
+              {
+                "module": "ui/sample",
+                "title": "ui 示例项目模板",
+                "url": "https://docs.botjs.org/rhino/api/ui/sample.html"
+              },
+              {
+                "module": "ui/webview",
+                "title": "使用Web编写界面",
+                "url": "https://docs.botjs.org/rhino/api/ui/webview.html"
+              },
+              {
+                "module": "util",
+                "title": "util - 工具",
+                "url": "https://docs.botjs.org/rhino/api/util.html"
+              },
+              {
+                "module": "webSocket",
+                "title": "WebSocket",
+                "url": "https://docs.botjs.org/rhino/api/webSocket.html"
+              },
+              {
+                "module": "yolo/dataset",
+                "title": "数据集",
+                "url": "https://docs.botjs.org/rhino/api/yolo/dataset.html"
+              },
+              {
+                "module": "yolo/env",
+                "title": "环境搭建",
+                "url": "https://docs.botjs.org/rhino/api/yolo/env.html"
+              },
+              {
+                "module": "yolo/export",
+                "title": "模型导出",
+                "url": "https://docs.botjs.org/rhino/api/yolo/export.html"
+              },
+              {
+                "module": "yolo/guide",
+                "title": "入门介绍",
+                "url": "https://docs.botjs.org/rhino/api/yolo/guide.html"
+              },
+              {
+                "module": "yolo/train",
+                "title": "模型训练",
+                "url": "https://docs.botjs.org/rhino/api/yolo/train.html"
+              },
+              {
+                "module": "yolo/yolo",
+                "title": "YOLO - 模型调用",
+                "url": "https://docs.botjs.org/rhino/api/yolo/yolo.html"
+              },
+              {
+                "module": "yolo/yolo-results",
+                "title": "YOLOResults - 推理结果",
+                "url": "https://docs.botjs.org/rhino/api/yolo/yolo-results.html"
+              },
+              {
+                "module": "zip",
+                "title": "zip - 压缩与解压",
+                "url": "https://docs.botjs.org/rhino/api/zip.html"
+              }
+            ]
+          }
+        },
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "name": "for-tool-screen",
+      "arguments": {
+        "engine": "rhino",
+        "op": "for",
+        "tool": "screen"
+      },
+      "response": {
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "text": "{\"ok\":true,\"op\":\"for\",\"tool\":\"screen\",\"prefix\":\"screen\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":2,\"pages\":[{\"module\":\"device\",\"title\":\"device - 设备\",\"url\":\"https://docs.botjs.org/rhino/api/device.html\"},{\"module\":\"images\",\"title\":\"images - 图片处理\",\"url\":\"https://docs.botjs.org/rhino/api/images.html\"}]}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "ok": true,
+            "op": "for",
+            "tool": "screen",
+            "prefix": "screen",
+            "engine": {
+              "id": "rhino",
+              "label": "Rhino",
+              "recommended": true,
+              "executableByMcp": true,
+              "execution": {
+                "inline": true,
+                "file": true
+              },
+              "baseUrl": "https://docs.botjs.org/rhino/api/",
+              "docsHome": "https://docs.botjs.org/rhino/",
+              "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+            },
+            "count": 2,
+            "pages": [
+              {
+                "module": "device",
+                "title": "device - 设备",
+                "url": "https://docs.botjs.org/rhino/api/device.html"
+              },
+              {
+                "module": "images",
+                "title": "images - 图片处理",
+                "url": "https://docs.botjs.org/rhino/api/images.html"
+              }
+            ]
+          }
+        },
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "name": "url-globals",
+      "arguments": {
+        "module": "globals",
+        "engine": "rhino",
+        "op": "url"
+      },
+      "response": {
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "text": "{\"ok\":true,\"op\":\"url\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"module\":\"globals\",\"title\":\"globals - 全局变量与函数\",\"url\":\"https://docs.botjs.org/rhino/api/globals.html\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "ok": true,
+            "op": "url",
+            "engine": {
+              "id": "rhino",
+              "label": "Rhino",
+              "recommended": true,
+              "executableByMcp": true,
+              "execution": {
+                "inline": true,
+                "file": true
+              },
+              "baseUrl": "https://docs.botjs.org/rhino/api/",
+              "docsHome": "https://docs.botjs.org/rhino/",
+              "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+            },
+            "module": "globals",
+            "title": "globals - 全局变量与函数",
+            "url": "https://docs.botjs.org/rhino/api/globals.html"
+          }
+        },
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "name": "url-images",
+      "arguments": {
+        "module": "images",
+        "engine": "rhino",
+        "op": "url"
+      },
+      "response": {
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "text": "{\"ok\":true,\"op\":\"url\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"module\":\"images\",\"title\":\"images - 图片处理\",\"url\":\"https://docs.botjs.org/rhino/api/images.html\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "ok": true,
+            "op": "url",
+            "engine": {
+              "id": "rhino",
+              "label": "Rhino",
+              "recommended": true,
+              "executableByMcp": true,
+              "execution": {
+                "inline": true,
+                "file": true
+              },
+              "baseUrl": "https://docs.botjs.org/rhino/api/",
+              "docsHome": "https://docs.botjs.org/rhino/",
+              "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+            },
+            "module": "images",
+            "title": "images - 图片处理",
+            "url": "https://docs.botjs.org/rhino/api/images.html"
+          }
+        },
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "name": "url-auto/automator",
+      "arguments": {
+        "module": "auto/automator",
+        "engine": "rhino",
+        "op": "url"
+      },
+      "response": {
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "text": "{\"ok\":true,\"op\":\"url\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"module\":\"auto/automator\",\"title\":\"automator - 无障碍\",\"url\":\"https://docs.botjs.org/rhino/api/auto/automator.html\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "ok": true,
+            "op": "url",
+            "engine": {
+              "id": "rhino",
+              "label": "Rhino",
+              "recommended": true,
+              "executableByMcp": true,
+              "execution": {
+                "inline": true,
+                "file": true
+              },
+              "baseUrl": "https://docs.botjs.org/rhino/api/",
+              "docsHome": "https://docs.botjs.org/rhino/",
+              "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+            },
+            "module": "auto/automator",
+            "title": "automator - 无障碍",
+            "url": "https://docs.botjs.org/rhino/api/auto/automator.html"
+          }
+        },
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "name": "url-auto/introduction",
+      "arguments": {
+        "module": "auto/introduction",
+        "engine": "rhino",
+        "op": "url"
+      },
+      "response": {
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "text": "{\"ok\":true,\"op\":\"url\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"module\":\"auto/introduction\",\"title\":\"入门介绍\",\"url\":\"https://docs.botjs.org/rhino/api/auto/introduction.html\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "ok": true,
+            "op": "url",
+            "engine": {
+              "id": "rhino",
+              "label": "Rhino",
+              "recommended": true,
+              "executableByMcp": true,
+              "execution": {
+                "inline": true,
+                "file": true
+              },
+              "baseUrl": "https://docs.botjs.org/rhino/api/",
+              "docsHome": "https://docs.botjs.org/rhino/",
+              "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+            },
+            "module": "auto/introduction",
+            "title": "入门介绍",
+            "url": "https://docs.botjs.org/rhino/api/auto/introduction.html"
+          }
+        },
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "name": "url-ui/permission-guide",
+      "arguments": {
+        "module": "ui/permission-guide",
+        "engine": "rhino",
+        "op": "url"
+      },
+      "response": {
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "text": "{\"ok\":true,\"op\":\"url\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"module\":\"ui/permission-guide\",\"title\":\"权限引导\",\"url\":\"https://docs.botjs.org/rhino/api/ui/permission-guide.html\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "ok": true,
+            "op": "url",
+            "engine": {
+              "id": "rhino",
+              "label": "Rhino",
+              "recommended": true,
+              "executableByMcp": true,
+              "execution": {
+                "inline": true,
+                "file": true
+              },
+              "baseUrl": "https://docs.botjs.org/rhino/api/",
+              "docsHome": "https://docs.botjs.org/rhino/",
+              "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+            },
+            "module": "ui/permission-guide",
+            "title": "权限引导",
+            "url": "https://docs.botjs.org/rhino/api/ui/permission-guide.html"
+          }
+        },
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "name": "url-settings",
+      "arguments": {
+        "module": "settings",
+        "engine": "rhino",
+        "op": "url"
+      },
+      "response": {
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "text": "{\"ok\":true,\"op\":\"url\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"module\":\"settings\",\"title\":\"settings - 设置\",\"url\":\"https://docs.botjs.org/rhino/api/settings.html\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "ok": true,
+            "op": "url",
+            "engine": {
+              "id": "rhino",
+              "label": "Rhino",
+              "recommended": true,
+              "executableByMcp": true,
+              "execution": {
+                "inline": true,
+                "file": true
+              },
+              "baseUrl": "https://docs.botjs.org/rhino/api/",
+              "docsHome": "https://docs.botjs.org/rhino/",
+              "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+            },
+            "module": "settings",
+            "title": "settings - 设置",
+            "url": "https://docs.botjs.org/rhino/api/settings.html"
+          }
+        },
+        "jsonrpc": "2.0"
+      }
+    },
+    {
+      "name": "url-device",
+      "arguments": {
+        "module": "device",
+        "engine": "rhino",
+        "op": "url"
+      },
+      "response": {
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "text": "{\"ok\":true,\"op\":\"url\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"module\":\"device\",\"title\":\"device - 设备\",\"url\":\"https://docs.botjs.org/rhino/api/device.html\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "ok": true,
+            "op": "url",
+            "engine": {
+              "id": "rhino",
+              "label": "Rhino",
+              "recommended": true,
+              "executableByMcp": true,
+              "execution": {
+                "inline": true,
+                "file": true
+              },
+              "baseUrl": "https://docs.botjs.org/rhino/api/",
+              "docsHome": "https://docs.botjs.org/rhino/",
+              "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+            },
+            "module": "device",
+            "title": "device - 设备",
+            "url": "https://docs.botjs.org/rhino/api/device.html"
+          }
+        },
+        "jsonrpc": "2.0"
+      }
+    }
+  ]
+}
