@@ -1,0 +1,197 @@
+{
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "{\"executionId\":5,\"scriptExecutionId\":5,\"name\":\"phase-2.8-live-screen-recognition.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":607,\"resultReported\":false,\"console\":[{\"id\":175,\"time\":1798766981059,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"scriptExecutionId\":5},{\"id\":176,\"time\":1798766981107,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: 模块加载：require('image.js') 成功\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"scriptExecutionId\":5},{\"id\":177,\"time\":1798766981108,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: 导出接口：findByName 存在且为 function\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"scriptExecutionId\":5},{\"id\":178,\"time\":1798766981109,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] 开始调用 captureScreen()（只调用一次）\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"scriptExecutionId\":5},{\"id\":179,\"time\":1798766981114,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] captureScreen 异常: JavaException: java.lang.SecurityException: No screen capture permission\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"scriptExecutionId\":5},{\"id\":180,\"time\":1798766981114,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] FAIL: captureScreen 调用未抛异常\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"scriptExecutionId\":5},{\"id\":181,\"time\":1798766981115,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] FAIL: 截图对象有效（不是 null 或 undefined）\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"scriptExecutionId\":5},{\"id\":182,\"time\":1798766981116,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] 门禁未通过: captureScreen() 调用抛出异常，跳过 findByName()\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"scriptExecutionId\":5},{\"id\":183,\"time\":1798766981117,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] FAIL: 截图尺寸为 720x1280\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"scriptExecutionId\":5},{\"id\":184,\"time\":1798766981117,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] 门禁未通过: 前置检查失败，不调用 findByName()\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"scriptExecutionId\":5},{\"id\":185,\"time\":1798766981117,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] findByName 调用次数: 0\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"scriptExecutionId\":5},{\"id\":186,\"time\":1798766981118,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] 是否调用 img.recycle(): 否（captureScreen() 返回的图片不需要 recycle）\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"scriptExecutionId\":5},{\"id\":187,\"time\":1798766981118,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] 通过: 2，失败: 3\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"scriptExecutionId\":5},{\"id\":188,\"time\":1798766981119,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PHASE 2.8 LIVE SCREEN RECOGNITION FAILED\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js\",\"scriptExecutionId\":5}],\"consoleCount\":14,\"consoleTruncated\":false}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "executionId": 5,
+      "scriptExecutionId": 5,
+      "name": "phase-2.8-live-screen-recognition.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 607,
+      "resultReported": false,
+      "console": [
+        {
+          "id": 175,
+          "time": 1798766981059,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "scriptExecutionId": 5
+        },
+        {
+          "id": 176,
+          "time": 1798766981107,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: 模块加载：require('image.js') 成功",
+          "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "scriptExecutionId": 5
+        },
+        {
+          "id": 177,
+          "time": 1798766981108,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: 导出接口：findByName 存在且为 function",
+          "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "scriptExecutionId": 5
+        },
+        {
+          "id": 178,
+          "time": 1798766981109,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] 开始调用 captureScreen()（只调用一次）",
+          "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "scriptExecutionId": 5
+        },
+        {
+          "id": 179,
+          "time": 1798766981114,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] captureScreen 异常: JavaException: java.lang.SecurityException: No screen capture permission",
+          "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "scriptExecutionId": 5
+        },
+        {
+          "id": 180,
+          "time": 1798766981114,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] FAIL: captureScreen 调用未抛异常",
+          "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "scriptExecutionId": 5
+        },
+        {
+          "id": 181,
+          "time": 1798766981115,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] FAIL: 截图对象有效（不是 null 或 undefined）",
+          "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "scriptExecutionId": 5
+        },
+        {
+          "id": 182,
+          "time": 1798766981116,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] 门禁未通过: captureScreen() 调用抛出异常，跳过 findByName()",
+          "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "scriptExecutionId": 5
+        },
+        {
+          "id": 183,
+          "time": 1798766981117,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] FAIL: 截图尺寸为 720x1280",
+          "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "scriptExecutionId": 5
+        },
+        {
+          "id": 184,
+          "time": 1798766981117,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] 门禁未通过: 前置检查失败，不调用 findByName()",
+          "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "scriptExecutionId": 5
+        },
+        {
+          "id": 185,
+          "time": 1798766981117,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] findByName 调用次数: 0",
+          "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "scriptExecutionId": 5
+        },
+        {
+          "id": 186,
+          "time": 1798766981118,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] 是否调用 img.recycle(): 否（captureScreen() 返回的图片不需要 recycle）",
+          "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "scriptExecutionId": 5
+        },
+        {
+          "id": 187,
+          "time": 1798766981118,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] 通过: 2，失败: 3",
+          "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "scriptExecutionId": 5
+        },
+        {
+          "id": 188,
+          "time": 1798766981119,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PHASE 2.8 LIVE SCREEN RECOGNITION FAILED",
+          "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js",
+          "scriptExecutionId": 5
+        }
+      ],
+      "consoleCount": 14,
+      "consoleTruncated": false
+    }
+  },
+  "jsonrpc": "2.0"
+}

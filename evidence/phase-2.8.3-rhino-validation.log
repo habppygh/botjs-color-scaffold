@@ -1,0 +1,14 @@
+开始运行[/storage/emulated/0/botjs/mcp/phase-2.8-live-screen-recognition.js]
+[TEST] PASS: 模块加载：require('image.js') 成功
+[TEST] PASS: 导出接口：findByName 存在且为 function
+[TEST] 开始调用 captureScreen()（只调用一次）
+[TEST] captureScreen 异常: JavaException: java.lang.SecurityException: No screen capture permission
+[TEST] FAIL: captureScreen 调用未抛异常
+[TEST] FAIL: 截图对象有效（不是 null 或 undefined）
+[TEST] 门禁未通过: captureScreen() 调用抛出异常，跳过 findByName()
+[TEST] FAIL: 截图尺寸为 720x1280
+[TEST] 门禁未通过: 前置检查失败，不调用 findByName()
+[TEST] findByName 调用次数: 0
+[TEST] 是否调用 img.recycle(): 否（captureScreen() 返回的图片不需要 recycle）
+[TEST] 通过: 2，失败: 3
+[TEST] PHASE 2.8 LIVE SCREEN RECOGNITION FAILED
