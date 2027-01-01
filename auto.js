@@ -3,107 +3,82 @@
  * Bot.js Rhino 第一代 API
  *
  * 自动点击 Android 截屏授权弹窗（如「立即开始」）。
+ * Phase 3.4.28.5：授权流程权限预检查 fail-closed；
+ * 单锁保护 SEARCHING / CLICKING / DONE / CANCELLED 状态机；
+ * 所有路径统一 cleanup（设置 cancel -> join(0) -> isAlive()）。
  */
 
 let AUTH_WAIT_MS = 20000;
+let AUTH_POLL_INTERVAL_MS = 100;
+let AUTH_WORKER_HEAD_START_MS = 300;
 let CONFIRM_TIMEOUT_MS = 3000;
 let CONFIRM_INTERVAL_MS = 150;
 let CONFIRM_REQUIRED_NULL_COUNT = 2;
 
-module.exports = function () {
+let PHASE_SEARCHING = "SEARCHING";
+let PHASE_CLICKING = "CLICKING";
+let PHASE_DONE = "DONE";
+let PHASE_CANCELLED = "CANCELLED";
 
-    log("[AUTO] 开始自动授权");
+function isValidScreenCaptureOptions(options) {
+    return options !== null && typeof options === "object" && !Array.isArray(options);
+}
 
-    // 等待无障碍服务可用
-    auto.waitFor();
-
-    // 搜索所有窗口，包括系统弹窗
-    auto.setWindowFilter(function (w) {
-        return true;
-    });
-
-    // 当前引擎已有截图权限时直接返回，避免重复申请抛异常
-    if (typeof $images !== "undefined" && $images != null && typeof $images.getScreenCaptureOptions === "function") {
-        try {
-            let existing = $images.getScreenCaptureOptions();
-            if (existing !== null && typeof existing === "object") {
-                log("[AUTO] 当前引擎已有截图权限，跳过申请");
-                log("[AUTO] 最终返回: true");
-                return true;
-            }
-        } catch (e) {
-            log("[AUTO] 查询权限状态异常，继续尝试申请: " + e);
+function queryScreenCapturePermission() {
+    try {
+        if (typeof $images === "undefined" || $images == null || typeof $images.getScreenCaptureOptions !== "function") {
+            return {
+                status: "API_UNAVAILABLE",
+                options: null,
+                error: null
+            };
         }
-    }
 
-    let clickDone = false;
-    let clickError = null;
+        let options = $images.getScreenCaptureOptions();
 
-    // 关键：启动子线程后不能 waitFor() 等它结束。
-    // 子线程会在 requestScreenCapture() 弹出系统授权窗后查找并点击授权按钮。
-    let worker = threads.start(function () {
-        try {
-            log("[AUTO] 等待系统授权按钮（最多 " + AUTH_WAIT_MS + "ms）");
-
-            let btn = textMatches(/允许|立即开始|统一/)
-                .findOne(AUTH_WAIT_MS);
-
-            if (btn == null) {
-                log("[AUTO] ERROR: " + AUTH_WAIT_MS + "ms 内没有找到授权按钮");
-                return;
-            }
-
-            log("[AUTO] 找到授权按钮: " + btn.text());
-
-            // 优先使用控件点击
-            let clicked = btn.click();
-
-            // click 失败时尝试点击控件中心
-            if (!clicked) {
-                log("[AUTO] click失败，尝试clickCenter");
-                clicked = btn.clickCenter();
-            }
-
-            clickDone = clicked === true;
-            log("[AUTO] 点击结果: " + clicked);
-        } catch (e) {
-            clickError = e;
-            log("[AUTO] ERROR: 自动点击授权按钮异常: " + e);
+        if (options === null) {
+            return {
+                status: "NOT_GRANTED",
+                options: null,
+                error: null
+            };
         }
-    });
 
-    // 给子线程一点时间进入选择器等待，然后主线程触发系统授权弹窗
-    sleep(300);
+        if (isValidScreenCaptureOptions(options)) {
+            return {
+                status: "GRANTED",
+                options: options,
+                error: null
+            };
+        }
 
-    log("[AUTO] 请求截屏权限");
-
-    // 主线程请求权限；系统授权弹窗由子线程自动点击
-    let granted = requestScreenCapture();
-
-    // 弹窗关闭后等待子线程收尾
-    worker.join(3000);
-
-    if (clickError != null) {
-        log("[AUTO] ERROR: 授权点击线程异常: " + clickError);
-        log("[AUTO] 最终返回: false");
-        return false;
+        return {
+            status: "INVALID_RETURN",
+            options: options,
+            error: null
+        };
+    } catch (e) {
+        return {
+            status: "QUERY_EXCEPTION",
+            options: null,
+            error: e
+        };
     }
+}
 
-    log("[AUTO] 子线程点击状态: " + clickDone);
-
-    if (!granted) {
-        log("[AUTO] ERROR: 截屏权限请求失败");
-        log("[AUTO] 最终返回: false");
-        return false;
+function logPermissionQueryFailure(action, result) {
+    if (result.status === "API_UNAVAILABLE") {
+        log("[AUTO] ERROR: " + action + "失败: $images.getScreenCaptureOptions 不可用");
+    } else if (result.status === "QUERY_EXCEPTION") {
+        log("[AUTO] ERROR: " + action + "异常: " + result.error);
+    } else if (result.status === "INVALID_RETURN") {
+        log("[AUTO] ERROR: " + action + "返回值类型非法: " + typeof result.options);
+    } else {
+        log("[AUTO] ERROR: " + action + "失败: status=" + result.status);
     }
+}
 
-    if (!clickDone) {
-        log("[AUTO] ERROR: 授权按钮点击未成功");
-        log("[AUTO] 最终返回: false");
-        return false;
-    }
-
-    log("[AUTO] 截屏权限请求成功");
+function waitForAuthDialogGone() {
     log("[AUTO] 授权弹窗消失确认开始: maxWaitMs=" + CONFIRM_TIMEOUT_MS + ", intervalMs=" + CONFIRM_INTERVAL_MS + ", requiredConsecutiveNull=" + CONFIRM_REQUIRED_NULL_COUNT);
 
     let confirmStart = Date.now();
@@ -149,6 +124,454 @@ module.exports = function () {
     }
 
     log("[AUTO] 授权弹窗已消失确认: elapsedMs=" + confirmElapsedMs + ", queries=" + confirmQueryIndex + ", consecutiveNull=" + consecutiveNull + ", requiredConsecutiveNull=" + CONFIRM_REQUIRED_NULL_COUNT);
+    return true;
+}
+
+function cleanupWorker(lock, state, worker) {
+    let result = {
+        cancelSet: false,
+        joined: false,
+        aliveChecked: false,
+        terminated: false,
+        error: "",
+        phase: null,
+        clickDone: false,
+        clickError: null,
+        workerFinished: false
+    };
+
+    if (worker == null) {
+        result.error = "WORKER_NULL";
+        return result;
+    }
+
+    try {
+        lock.lock();
+        try {
+            state.cancel = true;
+            result.cancelSet = true;
+        } finally {
+            lock.unlock();
+        }
+    } catch (eCancel) {
+        result.error = "SET_CANCEL_FAILED: " + eCancel;
+        log("[AUTO] ERROR: 设置取消标志失败: " + eCancel);
+    }
+
+    try {
+        worker.join(0);
+        result.joined = true;
+    } catch (eJoin) {
+        if (result.error === "") {
+            result.error = "JOIN_FAILED: " + eJoin;
+        }
+        log("[AUTO] ERROR: worker.join(0) 异常: " + eJoin);
+    }
+
+    try {
+        let alive = worker.isAlive();
+        result.aliveChecked = true;
+        if (alive === false && result.joined && result.cancelSet && result.error === "") {
+            result.terminated = true;
+        } else if (alive !== false) {
+            if (result.error === "") {
+                result.error = "THREAD_STILL_ALIVE: isAlive=" + alive;
+            }
+            log("[AUTO] ERROR: worker 仍存活: isAlive=" + alive);
+        }
+    } catch (eAlive) {
+        if (result.error === "") {
+            result.error = "IS_ALIVE_FAILED: " + eAlive;
+        }
+        log("[AUTO] ERROR: worker.isAlive() 异常: " + eAlive);
+    }
+
+    if (result.terminated) {
+        try {
+            lock.lock();
+            try {
+                result.phase = state.phase;
+                result.clickDone = state.clickDone === true;
+                result.clickError = state.clickError;
+                result.workerFinished = state.workerFinished === true;
+            } finally {
+                lock.unlock();
+            }
+        } catch (eSnapshot) {
+            result.terminated = false;
+            result.error = "STATE_SNAPSHOT_FAILED: " + eSnapshot;
+            log("[AUTO] ERROR: 读取 worker 收尾状态失败: " + eSnapshot);
+        }
+    }
+
+    return result;
+}
+
+module.exports = function () {
+
+    log("[AUTO] 开始自动授权");
+
+    let precheck = queryScreenCapturePermission();
+
+    if (precheck.status === "GRANTED") {
+        log("[AUTO] 当前引擎已有截图权限，跳过申请");
+        log("[AUTO] 最终返回: true");
+        return true;
+    }
+
+    if (precheck.status !== "NOT_GRANTED") {
+        logPermissionQueryFailure("权限状态预检查", precheck);
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    log("[AUTO] 权限状态预检查: 未授权，进入自动授权流程");
+
+    try {
+        // 等待无障碍服务可用
+        auto.waitFor();
+
+        // 搜索所有窗口，包括系统弹窗
+        auto.setWindowFilter(function (w) {
+            return true;
+        });
+    } catch (eSetup) {
+        log("[AUTO] ERROR: 初始化自动授权环境异常: " + eSetup);
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    let lock;
+
+    try {
+        lock = threads.lock();
+    } catch (eLock) {
+        log("[AUTO] ERROR: 创建状态锁异常: " + eLock);
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    if (lock == null || typeof lock.lock !== "function" || typeof lock.unlock !== "function") {
+        log("[AUTO] ERROR: 创建状态锁返回值非法");
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    let state = {
+        cancel: false,
+        phase: PHASE_SEARCHING,
+        clickDone: false,
+        clickError: null,
+        workerFinished: false
+    };
+
+    let worker = null;
+
+    try {
+        worker = threads.start(function () {
+            let workerError = null;
+
+            try {
+                log("[AUTO] 等待系统授权按钮（最多 " + AUTH_WAIT_MS + "ms，pollMs=" + AUTH_POLL_INTERVAL_MS + "）");
+
+                let pollStart = Date.now();
+
+                while (true) {
+                    let shouldStop = false;
+                    let shouldCancel = false;
+                    let phaseAtStop = null;
+
+                    lock.lock();
+                    try {
+                        if (state.cancel === true) {
+                            if (state.phase === PHASE_SEARCHING) {
+                                state.phase = PHASE_CANCELLED;
+                            }
+                            shouldStop = true;
+                            shouldCancel = true;
+                        } else if (state.phase !== PHASE_SEARCHING) {
+                            shouldStop = true;
+                        }
+                        phaseAtStop = state.phase;
+                    } finally {
+                        lock.unlock();
+                    }
+
+                    if (shouldStop) {
+                        log("[AUTO] worker 轮询停止: cancelled=" + shouldCancel + ", phase=" + phaseAtStop);
+                        return;
+                    }
+
+                    // findOnce() 不持有状态锁
+                    let btn = textMatches(/允许|立即开始|统一/).findOnce();
+
+                    if (btn != null) {
+                        let mayClick = false;
+                        let phaseAfterDecision = null;
+
+                        lock.lock();
+                        try {
+                            if (state.cancel === true || state.phase !== PHASE_SEARCHING) {
+                                if (state.cancel === true && state.phase === PHASE_SEARCHING) {
+                                    state.phase = PHASE_CANCELLED;
+                                }
+                                mayClick = false;
+                            } else {
+                                state.phase = PHASE_CLICKING;
+                                mayClick = true;
+                            }
+                            phaseAfterDecision = state.phase;
+                        } finally {
+                            lock.unlock();
+                        }
+
+                        if (!mayClick) {
+                            log("[AUTO] 已取消或状态不允许点击，跳过点击: phase=" + phaseAfterDecision);
+                            return;
+                        }
+
+                        let btnText = "";
+                        try {
+                            btnText = btn.text();
+                        } catch (eText) {
+                            btnText = "<text_error>";
+                        }
+
+                        log("[AUTO] 找到授权按钮: " + btnText);
+
+                        let clicked = false;
+                        let clickException = null;
+
+                        // 实际按钮点击不持有状态锁
+                        try {
+                            // 优先使用控件点击
+                            clicked = btn.click();
+
+                            // click 失败时尝试点击控件中心
+                            if (!clicked) {
+                                log("[AUTO] click失败，尝试clickCenter");
+                                clicked = btn.clickCenter();
+                            }
+                        } catch (eClick) {
+                            clickException = eClick;
+                        }
+
+                        lock.lock();
+                        try {
+                            if (clickException != null) {
+                                state.clickDone = false;
+                                state.clickError = clickException;
+                            } else {
+                                state.clickDone = clicked === true;
+                                state.clickError = null;
+                            }
+                            state.phase = PHASE_DONE;
+                        } finally {
+                            lock.unlock();
+                        }
+
+                        if (clickException != null) {
+                            log("[AUTO] ERROR: 自动点击授权按钮异常: " + clickException);
+                        }
+                        log("[AUTO] 点击结果: " + clicked);
+                        return;
+                    }
+
+                    let elapsedMs = Date.now() - pollStart;
+
+                    if (elapsedMs >= AUTH_WAIT_MS) {
+                        log("[AUTO] ERROR: " + AUTH_WAIT_MS + "ms 内没有找到授权按钮");
+
+                        lock.lock();
+                        try {
+                            if (state.phase === PHASE_SEARCHING) {
+                                state.phase = PHASE_DONE;
+                            }
+                            state.clickDone = false;
+                        } finally {
+                            lock.unlock();
+                        }
+                        return;
+                    }
+
+                    // 短轮询等待不持有状态锁
+                    sleep(AUTH_POLL_INTERVAL_MS);
+                }
+            } catch (eWorker) {
+                workerError = eWorker;
+                log("[AUTO] ERROR: 授权 worker 异常: " + eWorker);
+
+                try {
+                    lock.lock();
+                    try {
+                        state.clickError = workerError;
+                        if (state.phase !== PHASE_CANCELLED) {
+                            state.phase = PHASE_DONE;
+                        }
+                    } finally {
+                        lock.unlock();
+                    }
+                } catch (eRecord) {
+                    log("[AUTO] ERROR: 记录 worker 异常状态失败: " + eRecord);
+                }
+            } finally {
+                try {
+                    lock.lock();
+                    try {
+                        state.workerFinished = true;
+                    } finally {
+                        lock.unlock();
+                    }
+                } catch (eFinish) {
+                    log("[AUTO] ERROR: 记录 worker 结束状态失败: " + eFinish);
+                }
+                log("[AUTO] worker 退出");
+            }
+        });
+    } catch (eStart) {
+        log("[AUTO] ERROR: 启动授权 worker 异常: " + eStart);
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    if (worker == null || typeof worker.join !== "function" || typeof worker.isAlive !== "function") {
+        log("[AUTO] ERROR: 启动授权 worker 返回对象不合法，无法确认线程收尾");
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    let requestGranted = false;
+    let requestException = null;
+    let requestSkipped = false;
+    let preRequestFlowError = null;
+
+    try {
+        // 给子线程一点时间进入轮询，然后主线程触发系统授权弹窗
+        sleep(AUTH_WORKER_HEAD_START_MS);
+
+        let workerAliveBeforeRequest = false;
+
+        try {
+            workerAliveBeforeRequest = worker.isAlive() === true;
+        } catch (ePreAlive) {
+            preRequestFlowError = ePreAlive;
+            log("[AUTO] ERROR: 请求前检查 worker 存活状态异常: " + ePreAlive);
+        }
+
+        if (preRequestFlowError == null) {
+            if (!workerAliveBeforeRequest) {
+                requestSkipped = true;
+                log("[AUTO] ERROR: 授权 worker 在请求截屏权限前已退出，跳过 requestScreenCapture");
+            } else {
+                log("[AUTO] 请求截屏权限");
+                try {
+                    // 主线程请求权限；系统授权弹窗由子线程自动点击
+                    requestGranted = requestScreenCapture();
+                } catch (eRequest) {
+                    requestException = eRequest;
+                    log("[AUTO] ERROR: requestScreenCapture 异常: " + eRequest);
+                }
+            }
+        }
+    } catch (eFlow) {
+        preRequestFlowError = eFlow;
+        log("[AUTO] ERROR: 请求截屏权限流程异常: " + eFlow);
+    }
+
+    let cleanup;
+
+    try {
+        cleanup = cleanupWorker(lock, state, worker);
+    } catch (eCleanup) {
+        log("[AUTO] ERROR: THREAD_TERMINATION_UNCONFIRMED: worker 收尾流程异常: " + eCleanup);
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    if (cleanup.terminated !== true || cleanup.error !== "") {
+        log("[AUTO] ERROR: THREAD_TERMINATION_UNCONFIRMED: " + cleanup.error);
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    log("[AUTO] worker 已确认退出: cancelSet=" + cleanup.cancelSet + ", joined=" + cleanup.joined + ", isAlive=false, phase=" + cleanup.phase + ", clickDone=" + cleanup.clickDone + ", workerFinished=" + cleanup.workerFinished);
+
+    if (preRequestFlowError != null) {
+        log("[AUTO] ERROR: 请求截屏权限流程异常: " + preRequestFlowError);
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    if (requestSkipped) {
+        log("[AUTO] ERROR: 授权 worker 在请求截屏权限前已退出");
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    if (requestException != null) {
+        log("[AUTO] ERROR: 截屏权限请求异常: " + requestException);
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    if (requestGranted !== true) {
+        log("[AUTO] ERROR: 截屏权限请求失败");
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    if (cleanup.clickError != null) {
+        log("[AUTO] ERROR: 授权点击线程异常: " + cleanup.clickError);
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    log("[AUTO] 子线程点击状态: " + cleanup.clickDone);
+
+    if (cleanup.phase !== PHASE_DONE) {
+        log("[AUTO] ERROR: worker 结束状态不是 DONE: phase=" + cleanup.phase);
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    if (cleanup.clickDone !== true) {
+        log("[AUTO] ERROR: 授权按钮点击未成功");
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    if (cleanup.workerFinished !== true) {
+        log("[AUTO] ERROR: worker 结束状态未确认: workerFinished=" + cleanup.workerFinished);
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    log("[AUTO] 截屏权限请求成功");
+
+    let dialogGone = false;
+
+    try {
+        dialogGone = waitForAuthDialogGone();
+    } catch (eConfirm) {
+        log("[AUTO] ERROR: 授权弹窗消失确认异常: " + eConfirm);
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    if (!dialogGone) {
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    let finalPermission = queryScreenCapturePermission();
+
+    if (finalPermission.status !== "GRANTED") {
+        logPermissionQueryFailure("最终截图权限复查", finalPermission);
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    log("[AUTO] 最终截图权限复查: 已授权且返回有效对象");
     log("[AUTO] 最终返回: true");
     return true;
 };

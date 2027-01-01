@@ -510,11 +510,165 @@ function findImage(img, template, options) {
     return point;
 }
 
+// ============================================================
+// Phase 3.4.28.5：统一截图权限门禁与安全截图入口
+// 纯图像处理函数（findMultiColors / detectsMultiColors / findImage）
+// 继续只处理调用方传入的 Image，不在这里申请系统截图权限。
+// ============================================================
+
+function isValidScreenCaptureOptions(options) {
+    return options !== null && typeof options === "object" && !Array.isArray(options);
+}
+
+function queryScreenCapturePermission() {
+    try {
+        if (typeof $images === "undefined" || $images == null || typeof $images.getScreenCaptureOptions !== "function") {
+            return {
+                status: "API_UNAVAILABLE",
+                options: null,
+                error: null
+            };
+        }
+
+        let options = $images.getScreenCaptureOptions();
+
+        if (options === null) {
+            return {
+                status: "NOT_GRANTED",
+                options: null,
+                error: null
+            };
+        }
+
+        if (isValidScreenCaptureOptions(options)) {
+            return {
+                status: "GRANTED",
+                options: options,
+                error: null
+            };
+        }
+
+        return {
+            status: "INVALID_RETURN",
+            options: options,
+            error: null
+        };
+    } catch (e) {
+        return {
+            status: "QUERY_EXCEPTION",
+            options: null,
+            error: e
+        };
+    }
+}
+
+function logPermissionQueryFailure(action, result) {
+    if (result.status === "API_UNAVAILABLE") {
+        log("[IMAGE] ERROR: " + action + "失败: $images.getScreenCaptureOptions 不可用");
+    } else if (result.status === "QUERY_EXCEPTION") {
+        log("[IMAGE] ERROR: " + action + "异常: " + result.error);
+    } else if (result.status === "INVALID_RETURN") {
+        log("[IMAGE] ERROR: " + action + "返回值类型非法: " + typeof result.options);
+    } else {
+        log("[IMAGE] ERROR: " + action + "失败: status=" + result.status);
+    }
+}
+
+// 统一截图权限门禁：返回 true 才允许继续截图/图像操作，其他情况一律 false
+function ensureScreenCapture() {
+    let permission = queryScreenCapturePermission();
+
+    if (permission.status === "GRANTED") {
+        log("[IMAGE] 截图权限门禁: 已授权，直接继续（不调用 auto.js）");
+        return true;
+    }
+
+    if (permission.status !== "NOT_GRANTED") {
+        logPermissionQueryFailure("截图权限查询", permission);
+        return false;
+    }
+
+    log("[IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次");
+
+    let autoGrant = null;
+
+    try {
+        autoGrant = require("./auto.js");
+    } catch (eRequire) {
+        log("[IMAGE] ERROR: 加载 auto.js 失败: " + eRequire);
+        return false;
+    }
+
+    if (typeof autoGrant !== "function") {
+        log("[IMAGE] ERROR: auto.js 没有导出函数");
+        return false;
+    }
+
+    let autoResult = false;
+
+    try {
+        autoResult = autoGrant();
+    } catch (eAuto) {
+        log("[IMAGE] ERROR: auto.js 执行异常: " + eAuto);
+        return false;
+    }
+
+    if (autoResult !== true) {
+        log("[IMAGE] ERROR: auto.js 返回非 true: " + autoResult);
+        return false;
+    }
+
+    let recheck = queryScreenCapturePermission();
+
+    if (recheck.status !== "GRANTED") {
+        logPermissionQueryFailure("授权后截图权限复查", recheck);
+        return false;
+    }
+
+    log("[IMAGE] 截图权限门禁: 授权后复查通过");
+    return true;
+}
+
+// 安全截图入口：先过权限门禁，只有 true 才调用 captureScreen()
+// 门禁失败、截图异常或截图为空统一返回 null，调用方必须立即停止后续流程
+function captureScreenChecked() {
+    let allowed = false;
+
+    try {
+        allowed = ensureScreenCapture();
+    } catch (eEnsure) {
+        log("[IMAGE] ERROR: 截图权限门禁异常: " + eEnsure);
+        return null;
+    }
+
+    if (allowed !== true) {
+        log("[IMAGE] ERROR: 截图权限门禁未通过，不调用 captureScreen()");
+        return null;
+    }
+
+    try {
+        let img = captureScreen();
+
+        if (img == null) {
+            log("[IMAGE] ERROR: captureScreen() 返回空");
+            return null;
+        }
+
+        log("[IMAGE] 截图成功");
+        return img;
+    } catch (eCapture) {
+        log("[IMAGE] ERROR: captureScreen() 异常: " + eCapture);
+        return null;
+    }
+}
+
 module.exports = {
     findMultiColors: findMultiColors,
     detectsMultiColors: detectsMultiColors,
     detectsByName: detectsByName,
     findImage: findImage,
     findByName: findByName,
-    parseHelperFormat: parseHelperFormat
+    parseHelperFormat: parseHelperFormat,
+    ensureScreenCapture: ensureScreenCapture,
+    captureScreenChecked: captureScreenChecked
 };

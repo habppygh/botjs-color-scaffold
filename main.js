@@ -2,6 +2,7 @@
  * main.js
  * Bot.js 第一代 Rhino
  * Phase 3.3：启动游戏 → 点击「进入游戏」→ 等待 5000ms → 裁剪 OCR → 条件点击奖励按钮
+ * Phase 3.4.28.5：移除开头无条件授权，两处截图统一改走 imageTools.captureScreenChecked()
  */
 
 let dir = engines.myEngine().cwd();
@@ -29,34 +30,17 @@ function stringifySafe(value) {
 function runMain() {
     log("================================");
     log("Bot.js Color Scaffold");
-    log("Phase 3.3 - Enter Game -> OCR -> Reward Button");
+    log("Phase 3.4.28.5 - Safe Screen Capture Entry");
     log("[MAIN] 工作目录: " + dir);
 
-    // 1. 截图权限：调用 auto.js 自动授权
-    let autoGrant = require("auto.js");
-    if (typeof autoGrant !== "function") {
-        log("[MAIN] ERROR: auto.js 没有导出函数");
-        return "AUTO_AUTH_FAILED";
+    let imageTools = require("image.js");
+
+    if (imageTools == null || typeof imageTools.captureScreenChecked !== "function") {
+        log("[MAIN] ERROR: image.js 没有导出 captureScreenChecked");
+        return "ENTER_BUTTON_NOT_FOUND";
     }
 
-    let granted;
-
-    try {
-        granted = autoGrant();
-    } catch (eAuto) {
-        log("[MAIN] ERROR: 截图权限申请异常: " + eAuto);
-        return "AUTO_AUTH_FAILED";
-    }
-
-    if (granted !== true) {
-        log("[MAIN] ERROR: 截图权限申请失败，流程停止");
-        return "AUTO_AUTH_FAILED";
-    }
-
-    log("[MAIN] 截图权限已获得");
-    sleep(500);
-
-    // 2. 调用 app.js 启动游戏（应用名称优先，包名降级）
+    // 1. 调用 app.js 启动游戏（应用名称优先，包名降级）
     let launchGame = require("app.js");
     if (typeof launchGame !== "function") {
         log("[MAIN] ERROR: app.js 没有导出函数");
@@ -79,11 +63,11 @@ function runMain() {
         return "LAUNCH_FAILED";
     }
 
-    // 3. 按 app.js 返回的 waitMs 等待游戏加载（不在 main.js 写死启动等待时间）
+    // 2. 按 app.js 返回的 waitMs 等待游戏加载（不在 main.js 写死启动等待时间）
     log("[MAIN] 等待游戏加载 " + launchResult.waitMs + " 毫秒（来自 app.js）");
     sleep(launchResult.waitMs);
 
-    // 4. 检查游戏前台包名
+    // 3. 检查游戏前台包名
     let finalPackage = currentPackage();
     let finalActivity = "";
 
@@ -101,7 +85,7 @@ function runMain() {
         return "PACKAGE_MISMATCH";
     }
 
-    // 5. 步骤 A：截图，查找并点击「进入游戏」（原始 Helper 的 threshold 26 仅通过 options 覆盖为 50）
+    // 4. 步骤 A：通过统一截图入口截图，查找并点击「进入游戏」（原始 Helper 的 threshold 26 仅通过 options 覆盖为 50）
     let buttonTools = require("button.js");
 
     if (buttonTools == null || typeof buttonTools.click !== "function") {
@@ -112,14 +96,14 @@ function runMain() {
     let beforeImage;
 
     try {
-        beforeImage = captureScreen();
+        beforeImage = imageTools.captureScreenChecked();
     } catch (eBeforeCapture) {
-        log("[MAIN] ERROR: 点击「进入游戏」前截图异常: " + eBeforeCapture);
+        log("[MAIN] ERROR: 点击「进入游戏」前安全截图入口异常: " + eBeforeCapture);
         return "ENTER_BUTTON_NOT_FOUND";
     }
 
     if (beforeImage == null) {
-        log("[MAIN] ERROR: 点击「进入游戏」前截图为空");
+        log("[MAIN] ERROR: 点击「进入游戏」前安全截图入口失败（权限门禁或截图异常），流程停止");
         return "ENTER_BUTTON_NOT_FOUND";
     }
 
@@ -144,22 +128,22 @@ function runMain() {
         return "ENTER_BUTTON_CLICK_FAILED";
     }
 
-    // 6. 步骤 B：点击后固定等待 5000ms，不重试、不循环
+    // 5. 步骤 B：点击后固定等待 5000ms，不重试、不循环
     log("[MAIN] 「进入游戏」已点击，等待 " + OCR_WAIT_MS + " 毫秒后进行 OCR 判断");
     sleep(OCR_WAIT_MS);
 
-    // 7. 步骤 C：重新截图、裁剪 [290, 290, 140, 50]、MLKitOCR 识别
+    // 6. 步骤 C：通过统一截图入口重新截图、裁剪 [290, 290, 140, 50]、MLKitOCR 识别
     let afterImage;
 
     try {
-        afterImage = captureScreen();
+        afterImage = imageTools.captureScreenChecked();
     } catch (eAfterCapture) {
-        log("[MAIN] ERROR: OCR 前重新截图异常: " + eAfterCapture);
+        log("[MAIN] ERROR: OCR 前安全截图入口异常: " + eAfterCapture);
         return "OCR_FAILED";
     }
 
     if (afterImage == null) {
-        log("[MAIN] ERROR: OCR 前重新截图为空");
+        log("[MAIN] ERROR: OCR 前安全截图入口失败（权限门禁或截图异常），流程停止");
         return "OCR_FAILED";
     }
 
@@ -249,7 +233,7 @@ function runMain() {
         return "OCR_KEYWORD_NOT_FOUND";
     }
 
-    // 8. 步骤 D：OCR 命中后才查找并点击第二组按钮（使用原始 Helper，默认 threshold 26）
+    // 7. 步骤 D：OCR 命中后才查找并点击第二组按钮（使用原始 Helper，默认 threshold 26）
     let rewardResult;
 
     try {

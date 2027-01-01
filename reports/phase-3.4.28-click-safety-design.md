@@ -1,20 +1,17 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（静态审核，不执行设备点击；含 Phase 3.4.28.1 G2 授权调用语义修订、Phase 3.4.28.2 授权线程生命周期静态审计、Phase 3.4.28.3 统一截图权限门禁与授权线程安全收尾方案设计、Phase 3.4.28.4 Rhino 第一代线程同步与安全收尾原语设备验证）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（静态审核，不执行设备点击；含 Phase 3.4.28.1 G2 授权调用语义修订、Phase 3.4.28.2 授权线程生命周期静态审计、Phase 3.4.28.3 统一截图权限门禁与授权线程安全收尾方案设计、Phase 3.4.28.4 Rhino 第一代线程同步与安全收尾原语设备验证、Phase 3.4.28.5 统一截图权限门禁与授权线程安全收尾生产代码实现静态验证）
 
-- **阶段性质**：静态设计 + 静态审核 + 静态审计 + 静态架构设计 + Phase 3.4.28.4 无输入线程原语设备验证；Phase 3.4.28.1 仅做 G2 截屏授权调用语义澄清；Phase 3.4.28.2 仅做当前生产 `auto.js` 授权等待线程生命周期与超时行为静态审计；Phase 3.4.28.3 仅做统一截图权限门禁与授权线程安全收尾方案设计；Phase 3.4.28.4 只执行最小无输入线程验证脚本 `tests/phase-3.4.28.4-thread-safety-probe.js`；**所有阶段均不触发系统授权弹窗、不点击系统授权按钮、不执行游戏输入、不执行真实游戏点击、不修改生产代码、不创建 ZIP**（Phase 3.4.28.4 允许执行无输入线程脚本，不执行 ADB，不启动游戏）。
-- **阶段标的状态**：`DEVICE_PROBE_T1_T9_PASS_PRODUCTION_UNCHANGED_REAL_CLICK_PROHIBITED`（Phase 3.4.28.2 已确认当前 G2 无法保证失败后不再发生系统授权点击；Phase 3.4.28.3 已给出统一权限门禁与线程安全收尾设计；Phase 3.4.28.4 线程原语 T1–T9 实测全部通过，但**不代表生产代码已实现或真实点击获授权，真实游戏点击继续禁止**）
-- **历史阶段记录保留**：Phase 3.4.28.2 原状态 `DESIGN_ONLY_STATIC_AUDIT_THREAD_LIFECYCLE_RISK_UNRESOLVED_REAL_CLICK_PROHIBITED` 与原基线 `a2592ca85b0ce647b07404c0e8ac63c56faace63` 保留于第 12 节；Phase 3.4.28.3 原状态 `DESIGN_ONLY_STATIC_ARCHITECTURE_AUDIT_UNIFIED_PERMISSION_GATE_REAL_CLICK_PROHIBITED` 与设计基线 `e7ee695abf87eaa7a63db2d6438d88e1e8c0f079` 保留于第 13 节；Phase 3.4.28 / 3.4.28.1 / 3.4.28.2 / 3.4.28.3 的历史设计、审计、哈希与阶段结论均保留，不删除或覆盖。
-- **当前修订基线 HEAD**：`8c8c3af4e1fb9a65b0b87741f723a14513809940`（Phase 3.4.28.4 设备验证基线，即 Phase 3.4.28.3 最终提交；Phase 3.4.28.3 设计基线 `e7ee695abf87eaa7a63db2d6438d88e1e8c0f079`；Phase 3.4.28.2 最终 HEAD `aa550a9eb8a410ea224fdfac3d446ede3c994082`；Phase 3.4.28.1 修订提交 `a2592ca85b0ce647b07404c0e8ac63c56faace63`；Phase 3.4.28 设计提交 `86b258337ef39476fbcd428844cb1a387acd90d6`；原设计基线 `ebbd28ac06e8775e2273aff2a75f1867dec96231`）
+- **阶段性质**：静态设计 + 静态审核 + 静态审计 + 静态架构设计 + Phase 3.4.28.4 无输入线程原语设备验证 + Phase 3.4.28.5 生产代码实现与静态验证；Phase 3.4.28.5 仅修改允许的 5 个文件（`auto.js`、`image.js`、`main.js`、本报告、证据 JSON）并执行本地语法/静态扫描/非设备模拟校验，**不执行设备脚本、不执行 ADB、不启动游戏、不调用真实 `requestScreenCapture()`/`autoGrant()`/`captureScreen()`、不触发或点击系统授权弹窗、不执行游戏输入、不创建 ZIP、不新建测试框架或新模块**。
+- **阶段标的状态**：`PRODUCTION_IMPLEMENTATION_STATIC_VERIFIED_PENDING_CHATGPT_REVIEW_NO_DEVICE_EXECUTION_REAL_CLICK_PROHIBITED`（Phase 3.4.28.5 已完成允许文件的代码修改与静态验证，等待 ChatGPT 审核；未做设备执行/真机验证，**真实游戏点击继续禁止**）
+- **历史阶段记录保留**：Phase 3.4.28.4 阶段状态 `DEVICE_PROBE_T1_T9_PASS_PRODUCTION_UNCHANGED_REAL_CLICK_PROHIBITED`、基线 `8c8c3af4e1fb9a65b0b87741f723a14513809940` 与 T1–T9 全部记录保留于第 14 节；Phase 3.4.28.2 原状态 `DESIGN_ONLY_STATIC_AUDIT_THREAD_LIFECYCLE_RISK_UNRESOLVED_REAL_CLICK_PROHIBITED` 与原基线 `a2592ca85b0ce647b07404c0e8ac63c56faace63` 保留于第 12 节；Phase 3.4.28.3 原状态 `DESIGN_ONLY_STATIC_ARCHITECTURE_AUDIT_UNIFIED_PERMISSION_GATE_REAL_CLICK_PROHIBITED` 与设计基线 `e7ee695abf87eaa7a63db2d6438d88e1e8c0f079` 保留于第 13 节；Phase 3.4.28 / 3.4.28.1 / 3.4.28.2 / 3.4.28.3 / 3.4.28.4 的历史设计、审计、哈希与阶段结论均保留，不删除或覆盖。
+- **当前修订基线 HEAD**：`e114065c945eb04915d7fb61b2d74cc6dc9e81c5`（Phase 3.4.28.5 实现基线，即 Phase 3.4.28.4 最终提交；Phase 3.4.28.4 设备验证基线 `8c8c3af4e1fb9a65b0b87741f723a14513809940`；Phase 3.4.28.3 设计基线 `e7ee695abf87eaa7a63db2d6438d88e1e8c0f079`；Phase 3.4.28.2 最终 HEAD `aa550a9eb8a410ea224fdfac3d446ede3c994082`；Phase 3.4.28.1 修订提交 `a2592ca85b0ce647b07404c0e8ac63c56faace63`；Phase 3.4.28 设计提交 `86b258337ef39476fbcd428844cb1a387acd90d6`；原设计基线 `ebbd28ac06e8775e2273aff2a75f1867dec96231`）
 - **仓库 / 分支**：`habppygh/botjs-color-scaffold` / `main`
 - **设备基线**：MuMu / Android 12 / 720×1280；Bot.js 1.0.5 / 10005，第一代 Rhino
 - **目标游戏**：`com.ninestudio.qycs.cn` / `com.cocos.game.AppActivity`
 - **目标按钮**：登录页「进入游戏」
-- **Phase 3.4.28.4 允许修改文件（仅三个；不新增其他文件）**：
-  - `tests/phase-3.4.28.4-thread-safety-probe.js`（新增，最小无输入线程验证脚本）
-  - `reports/phase-3.4.28-click-safety-design.md`（本文件）
-  - `evidence/phase-3.4.28-click-safety-design.json`（结构化设计/验证数据）
-- **真实点击授权**：**未获授权且当前明确禁止进入真实点击阶段**；本阶段执行的是无输入线程原语验证，不执行系统授权申请、系统授权点击、游戏输入或真实游戏点击。
+- **Phase 3.4.28.5 允许修改文件（仅五个；不新增其他文件）**：`auto.js`、`image.js`、`main.js`、`reports/phase-3.4.28-click-safety-design.md`（本文件）、`evidence/phase-3.4.28-click-safety-design.json`；禁止修改 `button.js`、`input.js`、`ocr.js`、`app.js`，禁止新增其他文件。Phase 3.4.28.4 历史允许文件（`tests/phase-3.4.28.4-thread-safety-probe.js` 等）保留于第 14 节。
+- **真实点击授权**：**未获授权且当前明确禁止进入真实点击阶段**；Phase 3.4.28.5 只做代码修改与静态验证，**不执行设备脚本/ADB/游戏启动/真实授权点击/游戏输入/真实游戏点击**。
 - **沿用已验证结果**：Phase 3.4.25/3.4.27 五点 Helper 原文、threshold 26、Phase 3.4.27 OCR 裁剪区域 `[260,890,200,76]`、精确目标文本「进入游戏」、`boundsScreen = cropOrigin + boundsLocal`、Phase 3.4.27 报告 SHA-256 `587eb33de7589bca211c74059d394444ddbe192852308af393133ceb1d0a4145`。
-- **不引入新生产抽象**：后续若获授权执行，只直接调用现有生产 `auto.js`、`button.js`、`input.js`、`ocr.js` 及内置 `captureScreen()/images.clip()/crop.recycle()`；不在本阶段创建新框架或修改生产代码。
+- **Phase 3.4.28.5 不引入新生产抽象**：只重写 `auto.js` 授权流程与线程收尾，并在 `image.js` 增加 `ensureScreenCapture()`/`captureScreenChecked()` 两个简单入口；不新增模块/框架/通用线程库，不改 `button.js`/`input.js`/`ocr.js`/`app.js`，不引入 Node.js 第二代 API。
 
 ---
 
@@ -838,7 +835,7 @@ function cleanupWorker() {
 
 - **阶段名称**：Rhino 第一代线程同步与安全收尾原语设备验证。
 - **基线 HEAD**：`8c8c3af4e1fb9a65b0b87741f723a14513809940`（Phase 3.4.28.3 最终提交）。
-- **阶段性质**：最小设备能力验证；**不修改生产代码、不新增测试框架、不新增通用线程工具库、不创建 ZIP**。
+- **阶段性质**：静态设计 + 静态审核 + 静态审计 + 静态架构设计 + Phase 3.4.28.4 无输入线程原语设备验证 + Phase 3.4.28.5 生产代码实现与静态验证；Phase 3.4.28.5 仅修改允许的 5 个文件（`auto.js`、`image.js`、`main.js`、本报告、证据 JSON）并执行本地语法/静态扫描/非设备模拟校验，**不执行设备脚本、不执行 ADB、不启动游戏、不调用真实 `requestScreenCapture()`/`autoGrant()`/`captureScreen()`、不触发或点击系统授权弹窗、不执行游戏输入、不创建 ZIP、不新建测试框架或新模块**。
 - **允许修改的三个文件**：
   1. `tests/phase-3.4.28.4-thread-safety-probe.js`（新增；唯一新增文件）
   2. `reports/phase-3.4.28-click-safety-design.md`（本文件）
@@ -901,3 +898,184 @@ function cleanupWorker() {
    - 若后续任意关键线程测试失败 → 不进入 `auto.js` 修改，重新设计线程收尾方案。
    - 若线程能正常等待但点击阻塞时无法保证结束 → 继续禁止真实游戏点击，不以超时返回代替线程终止证明。
 4. **本阶段声明**：新增的唯一测试脚本只包含线程测试；未修改 `auto.js`、`image.js`、`main.js`、`button.js`、`input.js`、`ocr.js` 或其他生产代码；未创建测试框架或通用线程工具库；未创建 ZIP；未执行 ADB；未调用截图权限申请、自动授权、截图、系统授权点击、UI 点击或游戏输入；未触发系统授权弹窗。
+
+---
+
+## 15. Phase 3.4.28.5 统一截图权限门禁与授权线程安全收尾生产代码实现（仅静态验证）
+
+### 15.1 阶段边界、基线、文件清单与生产哈希
+
+- **阶段名称**：Phase 3.4.28.5 统一截图权限门禁与授权线程安全收尾生产代码实现（仅代码修改与静态验证）。
+- **基线 HEAD**：`e114065c945eb04915d7fb61b2d74cc6dc9e81c5`（Phase 3.4.28.4 最终提交）。
+- **阶段性质**：生产代码实现 + 静态验证；**不允许设备执行**。本阶段未调用 `requestScreenCapture()`、`autoGrant()`、`captureScreen()`（设备侧）、未执行 ADB、未启动游戏、未触发/点击系统授权按钮、未执行游戏输入或真实游戏点击，未创建 ZIP。
+- **最终 HEAD**：本阶段 5 个文件提交后的提交哈希由 Git 生成；交付回报中给出最终 HEAD 与 Compare 链接（报告写入时尚未提交，不在文件内伪造最终提交哈希）。
+- **允许并实际修改的文件（仅 5 个，无新增文件）**：
+
+| 文件 | 改动类型 | 基线 SHA-256（e114065） | 修改后 SHA-256 | 说明 |
+|---|---|---|---|---|
+| `auto.js` | 全量重写 | `aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2` | `29e297874c97aa1a846472576c69bf984d4ca65c447e87e4ba2d891897c34b19` | 权限预检查 fail-closed、单锁状态机、findOnce 短轮询、统一 cleanup、最终权限复查 |
+| `image.js` | 追加 2 个入口及内部查询辅助 | `496716b6ea7b643c0db9722fa67290227239dc9d3b297cc16906f8516e669146` | `edf8108e3640450b5cb6dc8e3c5dd65039934d1aac91dbbd353acb7055479981` | 新增 `ensureScreenCapture()`、`captureScreenChecked()`，导出对象增加两个 key；原找色/找图/Helper 函数未改 |
+| `main.js` | 删除开头无条件授权 + 替换两处截图入口 | `4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020` | `c69d8735210b7f8ec1bc7ff47b071a746128ebab483f9c8d3c27ba58cdf2a432` | 删除旧 35–57 行 `autoGrant()` 调用；旧 115/155 行 `captureScreen()` 改为 `imageTools.captureScreenChecked()`；其余业务参数与流程保持不变 |
+| `reports/phase-3.4.28-click-safety-design.md` | 头部元数据更新 + 追加第 15 节 | 历史版本（102501 字节，Phase 3.4.28.4 提交） | 本文件 | 记录实现与静态验证，不覆盖第 1–14 节历史 |
+| `evidence/phase-3.4.28-click-safety-design.json` | 顶层 revision/status/scope 更新 + 新增 `phase_34285_unified_permission_gate_implementation` | 历史版本（Phase 3.4.28.4 提交） | 本文件 | 保留历史对象；新增 Phase 3.4.28.5 结构化证据 |
+
+- **禁止修改且实际保持哈希不变的文件（静态核对）**：
+
+| 文件 | 基线/当前 SHA-256 | 是否变化 |
+|---|---|---|
+| `button.js` | `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` | 未变化 |
+| `input.js` | `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` | 未变化 |
+| `ocr.js` | `104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9` | 未变化 |
+| `app.js` | `185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099` | 未变化 |
+
+- **工作区边界说明**：仓库内未新增任何文件（`tests/` 未新增 Phase 3.4.28.5 测试脚本，未创建 mock 框架/通用测试模块/大量辅助脚本）。只用了工作区（非仓库、不提交）中的两个临时本地 Node 静态校验小脚本辅助检查 `image.js`/`auto.js` 同步门禁路径与 `main.js` 两处截图替换流程；详见 15.7；没有修改设备或调用设备 API。
+
+### 15.2 `auto.js` 新旧线程流程说明
+
+#### 15.2.1 旧流程（基线 `e114065`，154 行）主要问题
+
+1. **预检查顺序错误**：旧代码先执行 `auto.waitFor()` / `auto.setWindowFilter(...)`，之后才查询 `$images.getScreenCaptureOptions()`；即使已授权也会先触碰无障碍服务。查询异常时旧代码 `catch` 后“继续尝试申请”，不是 fail-closed。
+2. **阻塞式查找不可取消**：worker 使用 `textMatches(/允许|立即开始|统一/).findOne(AUTH_WAIT_MS)` 最多阻塞 20000ms；无取消标志、无锁、无状态机；主线程失败或异常返回后 worker 仍可能存活并在稍后点击系统授权按钮。
+3. **共享状态竞态**：`clickDone`/`clickError` 为普通跨线程共享变量，无同步保护（Rhino 第一代下不可假设原子可见性）。
+4. **收尾不充分**：主线程只 `worker.join(3000)`，返回不代表线程终止；未调用 `worker.isAlive()` 确认；`requestScreenCapture()` 无 try/catch，异常路径直接抛出并跳过收尾。
+5. **成功条件不完整**：未校验 `workerFinished` 等结束状态，未校验 `requestScreenCapture()` 是否严格返回 true 的异常/非法返回路径，未在最终返回前重新查询 `$images.getScreenCaptureOptions()` 有效对象。
+
+#### 15.2.2 新流程（当前 `auto.js`，577 行）
+
+1. **权限预检查（最先执行，`auto.js:214–228`）**：调用 `queryScreenCapturePermission()` 包装 `$images.getScreenCaptureOptions()`：
+   - 返回非 `null` 对象（`isValidScreenCaptureOptions`：非 null、`typeof === "object"`、非数组）→ 状态 `GRANTED`，记录“当前引擎已有截图权限，跳过申请”，**直接返回 true**；不执行 `auto.waitFor()`、不创建锁/worker、不调用 `requestScreenCapture()`、不点击。
+   - 返回 `null` → 状态 `NOT_GRANTED`，进入自动授权流程。
+   - API 不存在 / 调用抛异常 / 返回值类型非法（`API_UNAVAILABLE`、`QUERY_EXCEPTION`、`INVALID_RETURN`）→ 记录明确日志并 **fail-closed 返回 false**；不继续申请、不创建 worker。
+2. **授权环境初始化（仅未授权路径）**：`auto.waitFor()` + `auto.setWindowFilter(function (w) { return true; })` 放入 try/catch；异常直接返回 false，不创建线程。
+3. **单锁与状态初始化**：`threads.lock()` 创建唯一状态锁，并校验 `lock.lock`/`lock.unlock` 均为 function；初始化 `state = { cancel: false, phase: "SEARCHING", clickDone: false, clickError: null, workerFinished: false }`。
+4. **启动 worker**：`threads.start(function () { ... })` 并校验返回对象 `join`/`isAlive` 均为 function；不合法则记录“无法确认线程收尾”并返回 false。
+5. **worker 循环（不再使用 `findOne(20000)`）**：
+   - 每轮先在锁内读取 `cancel`/`phase`（若 `cancel === true` 且 `phase === SEARCHING` 则置 `CANCELLED`），释放锁后决定退出；
+   - 锁外执行 `textMatches(/允许|立即开始|统一/).findOnce()` 短轮询（`AUTH_POLL_INTERVAL_MS = 100ms`）；
+   - 未找到按钮且未到 20000ms 时，锁外 `sleep(100)` 后下一轮先检查取消；
+   - 找到按钮后，在**同一段锁保护代码**内检查 `cancel === true || phase !== SEARCHING`：若取消/不允许则不点击；否则原子置 `phase = CLICKING`，释放锁后才执行 `btn.text()`、`btn.click()`（失败再 `btn.clickCenter()`）；
+   - 点击返回/异常后在锁内统一写 `clickDone`/`clickError` 并置 `phase = DONE`；
+   - 超过 `AUTH_WAIT_MS = 20000ms` 仍未找到按钮时，锁内置 `phase = DONE`、`clickDone = false` 后退出；
+   - 任意外层异常在 catch 记录 `clickError` 并置 phase（非 `CANCELLED` 时置 `DONE`）；finally 中锁内置 `workerFinished = true` 后退出；
+   - 全程只用 `lock.lock()` + `try { ... } finally { lock.unlock(); }`；`findOnce()` / `sleep()` / `btn.click()` / `btn.clickCenter()` / `btn.text()` 均不持锁；不使用 `tryLock`、锁超时、嵌套锁、`interrupt()`、`threads.shutDownAll()`。
+6. **主线程请求与统一收尾（`auto.js:443–489`）**：
+   - `sleep(AUTH_WORKER_HEAD_START_MS = 300ms)` 让 worker 进入轮询；
+   - 请求前检查 `worker.isAlive() === true`；异常记 `preRequestFlowError`，若 worker 已退出则跳过 `requestScreenCapture()` 并记 `requestSkipped`（防止无 worker 时阻塞在系统授权弹窗）；
+   - 否则在 try/catch 中调用 `requestScreenCapture()` 并记录 `requestGranted`/`requestException`；
+   - **无论成功、false、异常、跳过还是流程异常，都统一调用 `cleanupWorker(lock, state, worker)`**；worker 创建后的所有出口均先经过 cleanup，绝不跳过收尾返回 true。
+7. **最终成功条件（全部严格满足才返回 true，`auto.js:491–576`）**：
+   - cleanup 确认 `terminated === true` 且 `error === ""`（其中要求 `cancelSet && joined && aliveChecked && isAlive() === false && error === ""`，并成功快照状态）；
+   - `preRequestFlowError == null`、`requestSkipped === false`、`requestException == null`、`requestGranted === true`；
+   - `cleanup.clickError == null`、`cleanup.phase === "DONE"`、`cleanup.clickDone === true`、`cleanup.workerFinished === true`；
+   - 调用 `waitForAuthDialogGone()` 确认弹窗消失（保留原 3000ms 超时 / 150ms 间隔 / 连续 2 次 `findOnce()` 为 null 条件，不点击）；
+   - 最后再次调用 `queryScreenCapturePermission()`，必须 `status === "GRANTED"` 且返回有效对象；
+   - 任一条件不满足返回 false；无法证明 worker 终止时日志包含 `THREAD_TERMINATION_UNCONFIRMED` 并返回 false。
+
+- **参考的成熟脚本模式与取舍**：常见 Auto.js/AutoX 授权弹窗处理为“主线程 `requestScreenCapture()` + 子线程 `packageName("com.android.systemui").text("立即开始").waitFor()` 后点击”（参考公开示例：`https://ozobiozobi.github.io/Autox_ozobi_Docs/doc/advanced/images/findColorOrImage.html`、`https://lys86.github.io/1234/images.html`、`https://gitee.com/mu_xin/AutoJs-Docs/blob/master/images.md`）。该模式解决弹窗点击，但 `waitFor()` 不可取消、子线程生命周期无法证明；本实现按任务书保留原匹配规则 `/允许|立即开始|统一/` 与 `btn.click()`→`btn.clickCenter()` 点击方式，改用 `findOnce()` 短轮询 + 单锁状态机 + `join(0)`/`isAlive()` 统一 cleanup，以同时满足授权自动点击与失败后不残留点击线程。
+
+### 15.3 状态机转换说明
+
+| 状态/标志 | 初始/写入位置 | 含义与转换 |
+|---|---|---|
+| `SEARCHING` | 初始化（`auto.js:260–266`） | worker 正在短轮询查找授权按钮；可转 `CANCELLED`（取消在点击决策前）、`CLICKING`（同一锁内取消检查通过并决定点击）、`DONE`（20s 超时/异常） |
+| `CLICKING` | worker 锁内（`auto.js:312–326`） | 已原子决定点击并释放锁；主线程此时设 cancel，worker 仍不允许被中途当作终止，必须完成本次点击尝试后写 `DONE` 并退出，主线程 `join(0)` 等待 |
+| `DONE` | 点击尝试完成/异常/超时（`auto.js:359–371`、`385–393`、`404–413`） | worker 已完成本次尝试/已确定失败结果；`clickDone` 区分成功/失败，`clickError` 记录异常；之后不再有点击语句 |
+| `CANCELLED` | 取消观察到且仍为 SEARCHING（`auto.js:284–298`、`312–326`） | 不执行任何点击；worker 直接退出 |
+| `cancel` | 初始 false；主线程 `cleanupWorker` 锁内置 true | 主线程取消信号；worker 在轮询顶部、按钮决策锁内检查；CLICKING 后仍需等本次点击完成 |
+| `clickDone` | worker 锁内写 | 原成功条件：点击返回严格 `clicked === true` 才置 true；异常/失败/超时/取消保持 false |
+| `clickError` | worker 锁内写 | 点击异常或 worker 外层异常；主线程 cleanup 后要求为 null 才继续成功判定 |
+| `workerFinished` | worker finally 锁内置 true | 证明 worker 已执行到函数末尾；主线程成功条件要求为 true |
+
+**锁纪律与原子边界核对**：
+- 单个 `threads.lock()` 锁保护 `state` 全部读写；所有加锁均为 `lock.lock(); try { ... } finally { lock.unlock(); }`，无嵌套获取、无持锁调用外部会阻塞的 API。
+- 全部 `findOnce()`、`sleep()`、`btn.text()`、`btn.click()`、`btn.clickCenter()` 调用点均在 `lock.unlock()` 之后（见 15.7 静态扫描）。
+- `SEARCHING -> CLICKING` 与取消检查在同一段 `lock.lock()` 临界区内完成；不存在“先检查取消、释放锁、再决定点击”的窗口。
+- 取消发生在 `CLICKING` 之后：主线程 `cleanupWorker` 无条件 `worker.join(0)`，并仅在 `isAlive() === false` 严格成立且 `joined && cancelSet && error === ""` 时认定 `terminated === true`；否则返回 false，不返回可信 true。
+
+### 15.4 所有 cleanup 路径说明
+
+`cleanupWorker(lock, state, worker)`（`auto.js:130–208`）执行顺序：
+1. `worker == null` → 返回 `error: "WORKER_NULL"`、`terminated: false`；
+2. 在锁内设置 `state.cancel = true`（`cancelSet`），锁用 try/finally 释放；锁异常记 `SET_CANCEL_FAILED`；
+3. `worker.join(0)`（异常记 `JOIN_FAILED`，不跳过后续）；
+4. `worker.isAlive()` 严格比较 `alive === false`（异常记 `IS_ALIVE_FAILED`）；只有 `alive === false && joined && cancelSet && error === ""` 才置 `terminated = true`；`alive !== false` 记 `THREAD_STILL_ALIVE`；
+5. 只有 `terminated === true` 才在锁内快照 `phase`/`clickDone`/`clickError`/`workerFinished`；快照异常则重新置 `terminated = false` 并记 `STATE_SNAPSHOT_FAILED`。
+
+| 场景/失败路径 | worker 去向与 cleanup 行为 | `auto.js` 返回值 |
+|---|---|---|
+| 权限预检查已授权 | 不创建 worker；直接返回 | true（不触碰无障碍/锁/线程/请求） |
+| 预检查 API 不可用/查询异常/返回非法 | 不创建 worker；fail-closed | false |
+| `auto.waitFor`/`setWindowFilter` 异常 | 不创建 worker | false |
+| `threads.lock()` 异常/返回非法 | 不创建 worker | false |
+| `threads.start()` 异常/返回非法对象 | 不创建或无法取得合法 join/isAlive；记录无法确认收尾 | false |
+| `requestScreenCapture()` 返回 true，点击成功，弹窗消失且最终权限复查通过 | worker 已在 DONE 退出；cleanup 仍执行 cancel/join/isAlive/快照；全部成功条件通过 | true |
+| `requestScreenCapture()` 返回 false | cleanup 置 cancel 并 `join(0)` 等待 worker 取消退出或完成已在 CLICKING 的点击；`isAlive()===false` 确认后按 requestGranted 失败返回 | false |
+| `requestScreenCapture()` 抛异常 | 异常被捕获记 `requestException`；统一 cleanup 等待 worker 退出（SEARCHING→CANCELLED 或 CLICKING→DONE）确认后返回 | false |
+| 请求前 worker 已退出 / 请求前 isAlive 异常 | 跳过请求或记录 `preRequestFlowError`；仍统一 cleanup | false |
+| worker 20s 未找到按钮 | worker 锁内置 DONE/clickDone=false 退出；cleanup 确认后按 clickDone=false 返回 | false |
+| 按钮找到但点击失败/抛异常 | worker 锁内写 clickDone=false/clickError 并置 DONE；cleanup 确认 `isAlive()===false` 后返回 | false |
+| worker 内部任意异常 | worker catch 记录 clickError 并置 phase（非 CANCELLED→DONE）；finally 写 workerFinished；cleanup 确认后返回 | false |
+| cleanup 中 `join(0)`/`isAlive()`/锁/快照异常，或 `isAlive() !== false` | `terminated !== true` 或 `error !== ""`；主线程打印 `THREAD_TERMINATION_UNCONFIRMED` 并停止；不跳过收尾、不返回 true | false |
+| 弹窗消失确认超时/异常 | cleanup 已在确认前执行完成；确认失败返回 | false |
+| 最终权限复查非 GRANTED/查询异常/返回非法 | cleanup 已完成；最终复查失败返回 | false |
+
+**关键保证**：`module.exports` 在创建 worker 后没有绕过 `cleanupWorker` 的返回路径；只要 `cleanup.terminated !== true || cleanup.error !== ""` 就返回 false；`CLICKING` 状态下主线程必须等待 `join(0)` 与 `isAlive()===false` 后才可能继续成功条件。
+
+### 15.5 权限已授予 / 未授予 / 查询异常三条流程与 `image.js` 两个新入口
+
+| 流程 | `auto.js` 行为 | `image.js` 的 `ensureScreenCapture()` / `captureScreenChecked()` 行为 |
+|---|---|---|
+| 权限已授予（`$images.getScreenCaptureOptions()` 返回有效非 null 对象） | `GRANTED` → 直接 true；不 `auto.waitFor()`、不创建锁/worker、不调用 `requestScreenCapture()`、不点击 | `ensureScreenCapture()`：`GRANTED` → 直接返回 true，**不 require/调用 `auto.js`**；`captureScreenChecked()` 随后调用 `captureScreen()` 并返回截图（空/异常返回 null） |
+| 权限未授予（返回 `null`） | `NOT_GRANTED` → `auto.waitFor()`/`setWindowFilter` → 创建锁/state/worker → `sleep(300)` + isAlive 预检查 + `requestScreenCapture()` → worker findOnce 短轮询、锁内原子进入 CLICKING、点击 → cleanup 确认退出 → 弹窗消失确认 → 最终权限查询 `GRANTED` 且有效对象才 true | `ensureScreenCapture()`：`NOT_GRANTED` → 惰性 `require("./auto.js")` 并校验为 function → **调用一次**，要求返回值严格 `=== true` → 再查询 `$images.getScreenCaptureOptions()`，仅复查 `GRANTED` 才 true；`auto.js` 非 true/异常/复查失败均 false；`captureScreenChecked()` 仅门禁 true 才调用 `captureScreen()` |
+| 查询异常 / API 不存在 / 返回值非法 | `QUERY_EXCEPTION` / `API_UNAVAILABLE` / `INVALID_RETURN` → 记录日志后直接 false；**不继续申请、不创建 worker/锁、不 requestScreenCapture** | 同样 fail-closed 返回 false；**不 require/调用 `auto.js`**；`captureScreenChecked()` 返回 null 且不调用 `captureScreen()` |
+
+**`image.js` 两个新入口调用关系**（`image.js:519–673`，导出对象新增两 key）：
+- `ensureScreenCapture()`：调用内部 `queryScreenCapturePermission()`（仅 `$images.getScreenCaptureOptions`）→ `GRANTED` 直接 true；仅 `NOT_GRANTED` 惰性 `require("./auto.js")` 最多一次并严格 `=== true` 后复查权限 `GRANTED`；其余全部 false。
+- `captureScreenChecked()`：先调用 `ensureScreenCapture()`；false/异常 → 记录“门禁未通过，不调用 captureScreen()”并返回 null；true → 在 try/catch 中调用 `captureScreen()`，空或异常 → 返回 null；成功返回 Image。
+- 原 `findMultiColors`/`detectsMultiColors`/`findByName`/`detectsByName`/`findImage`/`parseHelperFormat` 未加入权限申请逻辑；继续只处理调用方传入 Image。
+
+### 15.6 `main.js` 两处截图替换记录
+
+| 旧位置（基线 e114065，main.js 旧行） | 修改后位置（当前 main.js 行） | 改动 | 失败处理 |
+|---|---|---|---|
+| 旧 35–57 行开头无条件 `require("auto.js")` + `autoGrant()` 块（含 `sleep(500)` 与 `AUTO_AUTH_FAILED`） | 已删除；第 36–40 行改为 `require("image.js")` 并校验 `captureScreenChecked` 为 function | 移除开头无条件授权；`main.js` 不再 require `auto.js`/调用 `autoGrant` | image.js 未导出时记录错误并停止（`ENTER_BUTTON_NOT_FOUND`） |
+| 旧 115 行直接 `beforeImage = captureScreen()` | 第 95–107 行 try 中 `beforeImage = imageTools.captureScreenChecked()` | 第一处统一截图入口替换 | 返回 null 或抛异常立刻 `return "ENTER_BUTTON_NOT_FOUND"`，不进找色/点击 |
+| 旧 155 行直接 `afterImage = captureScreen()` | 第 135–147 行 try 中 `afterImage = imageTools.captureScreenChecked()` | 第二处统一截图入口替换 | 返回 null 或抛异常立刻 `return "OCR_FAILED"`，不进裁剪/OCR/奖励点击 |
+
+保留未变：`app.js` 启动、按 `launchResult.waitMs` 等待、`currentPackage()`/`currentActivity()` 检查、`ENTER_GAME_HELPER`/`REWARD_HELPER` 原文、`ENTER_THRESHOLD_OVERRIDE = 50`、`OCR_REGION = [290,290,140,50]`、`OCR_KEYWORDS = ["放置","奖励"]`、点击后等待 5000ms、OCR 裁剪/识别/释放、奖励按钮默认 threshold 26、原状态码（除删除 `AUTO_AUTH_FAILED` 分支外业务状态保留）。静态 grep 核对 `main.js` 中 `captureScreen(` 直接调用为 0（仅 `captureScreenChecked` 调用 2 处），`autoGrant`/`auto.js` 出现为 0。
+
+### 15.7 静态验证结果
+
+1. **语法检查**：Node.js `v22.23.2` 对 `auto.js`、`image.js`、`main.js` 执行 `node --check`，全部 `SYNTAX_OK`。
+2. **声明风格检查**：正则 `\bconst\b` / `\bvar\b` 在 `auto.js`、`image.js`、`main.js` 中计数均为 0；全部使用 `let`。
+3. **API 与锁纪律扫描**：
+   - `auto.js` 不含 `findOne(`、`tryLock`、`interrupt(`、`shutDownAll(`；
+   - `auto.js` 中 `findOnce()`（第 93 行确认循环、第 306 行 worker 轮询）、`sleep()`（第 117、398、450 行）、`btn.click()`/`btn.clickCenter()`（第 348、353 行）均位于锁外；所有 `lock.lock()`（第 149、191、284、312、359、385、405、419 行）均紧跟 `try/finally` 的 `lock.unlock()`；
+   - `auto.js` 的 `requestScreenCapture()`（第 469 行）在 try/catch 中；worker 创建后所有路径（含并行的请求异常/失败/跳过）统一走第 484 行 `cleanupWorker`；
+   - `image.js` 仅第 533 行调用 `$images.getScreenCaptureOptions()`、仅第 650 行在 `captureScreenChecked()` 内调用 `captureScreen()`；新增导出只有 `ensureScreenCapture`、`captureScreenChecked`；
+   - `main.js` 直接 `captureScreen()` 0 处、`autoGrant`/`auto.js` 0 处、`captureScreenChecked` 实际调用 2 处（第 99、139 行；另有第 38 行导出函数类型校验 1 处，不计为调用）。
+4. **本地非设备静态模拟校验（工作区临时 Node 小脚本，不进入仓库、非设备执行）**：
+   - `P34285_LOCAL_STATIC_MOCK_CHECKS_OK`（`LOG_LINES=32`）：覆盖 `image.js` 已授权不调用 auto.js、未授权调用 auto.js 一次并复查、auto.js 返回 true 但复查未授权→false、auto.js 非 true→false、查询异常/API 缺失/返回值非法 fail-closed 不调用 auto.js、captureScreen 空/异常→null；覆盖 `auto.js` 预检查已授权直接 true 且不触碰 auto.waitFor/锁/request、查询异常/非法返回 false、未授权且初始化异常/锁异常 fail-closed。
+   - `P34285_MAIN_STATIC_MOCK_CHECKS_OK`：覆盖 `main.js` 首处安全截图返回 null 时立即停止（`ENTER_BUTTON_NOT_FOUND`，不点击/不 OCR、不调用直接 captureScreen）；正常流程调用两次 `captureScreenChecked`、保留 5000ms 等待、button 第一次 options.threshold=50、OCR 裁剪区域坐标正确并命中关键字、奖励点击执行、状态 `FLOW_SUCCESS`；`main.js` 直接 `captureScreen` 调用计数 0。
+   - 以上仅为本地静态逻辑校验，不替代设备验证；本阶段没有设备执行。
+5. **工作树改动范围核对**：仅 `auto.js`、`image.js`、`main.js` 三个生产文件 + 报告/证据两个文档文件修改；`button.js`/`input.js`/`ocr.js`/`app.js` 哈希与基线完全一致；未新增仓库文件/未改 `tests/`/未创建 ZIP。
+6. **未执行声明**：本阶段**未执行任何设备脚本、未执行 ADB、未启动游戏、未调用设备侧 `requestScreenCapture()`/`autoGrant()`/`captureScreen()`、未触发或点击系统截屏授权弹窗、未执行游戏输入或真实游戏点击**；真实游戏点击继续禁止；等待 ChatGPT 审核本阶段实现与静态验证后决定是否授权设备验证。
+
+### 15.8 Phase 3.4.28.5 验收标准对照
+
+| 验收要求 | 对应实现/证据 |
+|---|---|
+| 权限预检查已授权直接 true，不创建 worker/不重复申请 | 15.2.2 步骤 1（`auto.js:214–220`），15.5 表 |
+| API 不存在/调用异常/返回类型非法 fail-closed false，不继续申请 | 15.2.2 步骤 1（`auto.js:222–226`），15.5 表 |
+| 单锁保护状态机，`SEARCHING→CLICKING→DONE`，取消路径 `SEARCHING→CANCELLED` | 15.3 状态表；`auto.js:18–21,260–266,284–326,359–371,385–413,419–423` |
+| `findOnce()` 短轮询替代 `findOne(20000)`，每轮检查取消，不在持锁时 findOnce/sleep/点击 | 15.2.2 步骤 5；15.7 第 3 项 |
+| 找到按钮后同一锁块内检查取消并转 `CLICKING`，CLICKING 后主线程等点击结束 | 15.2.2 步骤 5–6；15.3 原子边界说明 |
+| 所有成功/失败/异常路径统一 cleanup；锁 try/finally；不用 tryLock/锁超时/嵌套锁/interrupt/shutDownAll | 15.4 cleanup 表；15.2.2 步骤 6；15.7 第 3 项 |
+| 主线程统一收尾 `cancel→join(0)→isAlive()===false`；无法确认返回 false 并记录原因 | 15.4 cleanup 流程表；`auto.js:130–208,481–495` |
+| `auto.js` 返回 true 需同时满足 request 成功、点击成功、worker 已退出、弹窗消失确认、最终权限有效 | 15.2.2 步骤 7（`auto.js:491–576`） |
+| `image.js` 只增加两个入口；已授权不启动 worker；未授权调用一次并复查；captureScreenChecked 门禁 false 不截图 | 15.5 调用关系；`image.js:578–673` |
+| `main.js` 删除开头无条件 autoGrant；两处 captureScreen 替换为 captureScreenChecked；失败即停 | 15.6 替换表；15.7 第 3 项 |
+| 不新增模块/复杂框架/Node.js 第二代 API；禁 const/尽量 let | 15.1；15.7 第 2 项；原图像函数未改 |
+| 明确声明无设备执行/无系统授权点击/无游戏输入 | 15.1、15.7 第 6 项、本节声明 |
+
+**本阶段声明**：Phase 3.4.28.5 仅完成允许的 5 个文件的代码修改与静态验证（含工作区非仓库本地静态模拟校验）；未执行设备脚本、ADB、游戏启动、设备侧权限申请/截图、系统授权点击、游戏输入或真实游戏点击；未创建 ZIP；真实游戏点击继续禁止。`

@@ -1,13 +1,13 @@
 {
   "phase": "3.4.28",
-  "revision": "3.4.28.4",
-  "revision_name": "Rhino 第一代线程同步与安全收尾原语设备验证",
-  "previous_revision": "3.4.28.3",
-  "previous_revision_name": "统一截图权限门禁与授权线程安全收尾方案设计",
-  "previous_status": "DESIGN_ONLY_STATIC_ARCHITECTURE_AUDIT_UNIFIED_PERMISSION_GATE_REAL_CLICK_PROHIBITED",
-  "name": "进入游戏按钮单次点击前安全门禁设计与静态审核",
-  "status": "DEVICE_PROBE_T1_T9_PASS_PRODUCTION_UNCHANGED_REAL_CLICK_PROHIBITED",
-  "verdict_scope": "Phase 3.4.28.4 仅执行无输入线程原语设备验证脚本；T1-T9 实测全部通过（threads.lock/join(0)/isAlive/取消竞态/异常收尾）；未修改生产代码、未触发系统授权弹窗、未执行系统点击或游戏输入；真实点击阶段继续禁止；PASS 不代表生产代码已实现或真实点击获授权",
+  "revision": "3.4.28.5",
+  "revision_name": "统一截图权限门禁与授权线程安全收尾生产代码实现（仅静态验证）",
+  "previous_revision": "3.4.28.4",
+  "previous_revision_name": "Rhino 第一代线程同步与安全收尾原语设备验证",
+  "previous_status": "DEVICE_PROBE_T1_T9_PASS_PRODUCTION_UNCHANGED_REAL_CLICK_PROHIBITED",
+  "name": "进入游戏按钮单次点击前安全门禁设计与静态审核（含 Phase 3.4.28.5 统一截图权限门禁与授权线程安全收尾生产实现）",
+  "status": "PRODUCTION_IMPLEMENTATION_STATIC_VERIFIED_PENDING_CHATGPT_REVIEW_NO_DEVICE_EXECUTION_REAL_CLICK_PROHIBITED",
+  "verdict_scope": "Phase 3.4.28.5 仅修改允许的 5 个文件（auto.js、image.js、main.js、报告、证据 JSON）并完成静态验证；统一截图权限门禁与 auto.js 授权线程安全收尾已写入生产代码；未执行设备脚本/ADB/游戏/设备截图/系统授权点击/游戏输入/真实点击；未创建 ZIP 或新框架；等待 ChatGPT 审核，真实点击阶段继续禁止",
   "baseline": {
     "repository": "habppygh/botjs-color-scaffold",
     "branch": "main",
@@ -28,48 +28,65 @@
     "validated_previous_phase": "3.4.27",
     "validated_previous_phase_report_sha256": "587eb33de7589bca211c74059d394444ddbe192852308af393133ceb1d0a4145",
     "validated_previous_phase_evidence_commit": "82563253729385bd51f65c464c0ee3f76fb7ff6a",
-    "previous_phase_final_head": "ebbd28ac06e8775e2273aff2a75f1867dec96231"
+    "previous_phase_final_head": "ebbd28ac06e8775e2273aff2a75f1867dec96231",
+    "phase_34284_final_head": "e114065c945eb04915d7fb61b2d74cc6dc9e81c5",
+    "phase_34285_baseline_head": "e114065c945eb04915d7fb61b2d74cc6dc9e81c5",
+    "phase_34285_baseline_note": "Phase 3.4.28.5 实现基线为 Phase 3.4.28.4 最终 HEAD e114065c945eb04915d7fb61b2d74cc6dc9e81c5；历史基线字段保留不覆盖",
+    "current_phase_baseline_head": "e114065c945eb04915d7fb61b2d74cc6dc9e81c5"
   },
   "scope": {
-    "device_script_executed": true,
+    "device_script_executed": false,
     "device_commands_executed": false,
     "adb_commands_executed": false,
     "system_auth_dialog_triggered": false,
     "system_auth_click_occurred": false,
+    "device_request_screen_capture_called": false,
+    "device_auto_grant_called": false,
+    "device_capture_screen_called": false,
     "game_input_count": 0,
     "game_click_count": 0,
-    "production_code_modified": false,
-    "production_auto_js_modified": false,
+    "production_code_modified": true,
+    "production_auto_js_modified": true,
+    "production_image_js_modified": true,
+    "production_main_js_modified": true,
     "existing_files_modified": true,
-    "new_files_added_in_revision": [
-      "tests/phase-3.4.28.4-thread-safety-probe.js"
-    ],
+    "new_files_added_in_revision": [],
     "modified_files_only": [
+      "auto.js",
+      "image.js",
+      "main.js",
       "reports/phase-3.4.28-click-safety-design.md",
       "evidence/phase-3.4.28-click-safety-design.json"
     ],
     "all_files_changed_in_revision": [
-      "tests/phase-3.4.28.4-thread-safety-probe.js",
+      "auto.js",
+      "image.js",
+      "main.js",
       "reports/phase-3.4.28-click-safety-design.md",
       "evidence/phase-3.4.28-click-safety-design.json"
+    ],
+    "prohibited_files_unchanged": [
+      "button.js",
+      "input.js",
+      "ocr.js",
+      "app.js"
     ],
     "zip_created": false,
     "new_framework_created": false,
     "new_production_abstraction_created": false,
-    "new_test_script_created": true,
+    "new_test_script_created": false,
+    "repo_new_test_script_created": false,
+    "workspace_temp_static_mock_scripts_used": true,
+    "workspace_temp_static_mock_scripts_not_committed": true,
     "real_click_authorized": false,
     "real_click_phase_prohibited": true,
-    "static_revision_only": false,
-    "static_audit_only": false,
-    "mcp_api_docs_readonly_used": true,
-    "phase_34283_architecture_design_only": true,
-    "phase_34283_device_test_authorized": false,
-    "phase_34283_production_code_modified": false,
-    "phase_34284_device_probe_only": true,
-    "phase_34284_device_test_authorized": true,
-    "phase_34284_thread_probe_script_executed": true,
-    "phase_34284_test_script_only_thread_tests": true,
-    "phase_34284_production_code_modified": false
+    "static_revision_only": true,
+    "static_audit_only": true,
+    "device_execution_authorized": false,
+    "phase_34285_production_code_modified": true,
+    "phase_34285_device_execution_authorized": false,
+    "phase_34285_device_execution_performed": false,
+    "phase_34285_only_allowed_five_files_modified": true
   },
   "reused_verified_inputs": {
     "helper_raw_string": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
@@ -1385,6 +1402,343 @@
     "single_click_max_once": "G8 唯一词法 inputTools 调用点，无循环/重试/补点；buttonTools.click() 禁用",
     "post_click_read_only_no_auto_retry": "G9 固定等待后只读 currentPackage/诊断 currentActivity/可选一次截图；不点击、不 OCR 奖励、不自动下一步",
     "phase_34284_thread_probe_all_pass": "T1-T9 全部通过（executionId=18，durationMs=2832，summary.allPassed=true）；详见 phase_34284_thread_safety_device_probe.results/summary",
-    "phase_34284_delivery_scope": "仅新增 tests/phase-3.4.28.4-thread-safety-probe.js 并更新报告与证据 JSON；生产代码零修改；无 ZIP；无 ADB；无系统授权弹窗/点击/游戏输入；真实点击继续禁止"
+    "phase_34284_delivery_scope": "仅新增 tests/phase-3.4.28.4-thread-safety-probe.js 并更新报告与证据 JSON；生产代码零修改；无 ZIP；无 ADB；无系统授权弹窗/点击/游戏输入；真实点击继续禁止",
+    "phase_34285_unified_permission_gate_implementation": "已完成允许的 5 个文件实现与静态验证：auto.js 权限预检查 fail-closed + 单锁状态机 + findOnce 短轮询 + 统一 cleanup + 最终权限复查；image.js 新增 ensureScreenCapture/captureScreenChecked；main.js 删除开头无条件 autoGrant 并将两处 captureScreen 替换为 captureScreenChecked；button.js/input.js/ocr.js/app.js 哈希未变；未执行设备/ADB/授权点击/游戏输入/ZIP；详见 phase_34285_unified_permission_gate_implementation",
+    "phase_34285_delivery_scope": "仅修改 auto.js、image.js、main.js、报告、证据 JSON 五个文件；无新增仓库文件；无设备执行；无系统授权弹窗/点击/游戏输入；无 ZIP；真实点击继续禁止；等待 ChatGPT 审核"
+  },
+  "phase_34284_scope_preserved": {
+    "device_script_executed": true,
+    "device_commands_executed": false,
+    "adb_commands_executed": false,
+    "system_auth_dialog_triggered": false,
+    "system_auth_click_occurred": false,
+    "game_input_count": 0,
+    "game_click_count": 0,
+    "production_code_modified": false,
+    "production_auto_js_modified": false,
+    "existing_files_modified": true,
+    "new_files_added_in_revision": [
+      "tests/phase-3.4.28.4-thread-safety-probe.js"
+    ],
+    "modified_files_only": [
+      "reports/phase-3.4.28-click-safety-design.md",
+      "evidence/phase-3.4.28-click-safety-design.json"
+    ],
+    "all_files_changed_in_revision": [
+      "tests/phase-3.4.28.4-thread-safety-probe.js",
+      "reports/phase-3.4.28-click-safety-design.md",
+      "evidence/phase-3.4.28-click-safety-design.json"
+    ],
+    "zip_created": false,
+    "new_framework_created": false,
+    "new_production_abstraction_created": false,
+    "new_test_script_created": true,
+    "real_click_authorized": false,
+    "real_click_phase_prohibited": true,
+    "static_revision_only": false,
+    "static_audit_only": false,
+    "mcp_api_docs_readonly_used": true,
+    "phase_34283_architecture_design_only": true,
+    "phase_34283_device_test_authorized": false,
+    "phase_34283_production_code_modified": false,
+    "phase_34284_device_probe_only": true,
+    "phase_34284_device_test_authorized": true,
+    "phase_34284_thread_probe_script_executed": true,
+    "phase_34284_test_script_only_thread_tests": true,
+    "phase_34284_production_code_modified": false
+  },
+  "phase_34285_unified_permission_gate_implementation": {
+    "phase": "3.4.28.5",
+    "name": "统一截图权限门禁与授权线程安全收尾生产代码实现（仅静态验证）",
+    "phase_nature": "production_code_implementation_and_static_verification_only_no_device_execution",
+    "baseline_head": "e114065c945eb04915d7fb61b2d74cc6dc9e81c5",
+    "final_head": "pending_git_commit_after_report_evidence_update",
+    "allowed_modified_files": [
+      "auto.js",
+      "image.js",
+      "main.js",
+      "reports/phase-3.4.28-click-safety-design.md",
+      "evidence/phase-3.4.28-click-safety-design.json"
+    ],
+    "new_files_added": [],
+    "prohibited_files_hash_verified_unchanged": {
+      "button.js": {
+        "baseline_sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "current_sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "unchanged": true
+      },
+      "input.js": {
+        "baseline_sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "current_sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "unchanged": true
+      },
+      "ocr.js": {
+        "baseline_sha256": "104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9",
+        "current_sha256": "104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9",
+        "unchanged": true
+      },
+      "app.js": {
+        "baseline_sha256": "185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099",
+        "current_sha256": "185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099",
+        "unchanged": true
+      }
+    },
+    "production_hashes": {
+      "auto.js": {
+        "baseline_sha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+        "current_sha256": "29e297874c97aa1a846472576c69bf984d4ca65c447e87e4ba2d891897c34b19",
+        "current_bytes": 19717,
+        "current_lines": 577
+      },
+      "image.js": {
+        "baseline_sha256": "496716b6ea7b643c0db9722fa67290227239dc9d3b297cc16906f8516e669146",
+        "current_sha256": "edf8108e3640450b5cb6dc8e3c5dd65039934d1aac91dbbd353acb7055479981",
+        "current_bytes": 20060,
+        "current_lines": 674
+      },
+      "main.js": {
+        "baseline_sha256": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020",
+        "current_sha256": "c69d8735210b7f8ec1bc7ff47b071a746128ebab483f9c8d3c27ba58cdf2a432",
+        "current_bytes": 9220,
+        "current_lines": 272
+      }
+    },
+    "auto_js_new_flow": {
+      "precheck": {
+        "api": "$images.getScreenCaptureOptions()",
+        "valid_options_rule": "non-null && typeof === object && !Array.isArray",
+        "statuses": [
+          "GRANTED",
+          "NOT_GRANTED",
+          "API_UNAVAILABLE",
+          "INVALID_RETURN",
+          "QUERY_EXCEPTION"
+        ],
+        "granted_action": "return true immediately; no auto.waitFor, no lock, no worker, no requestScreenCapture, no click",
+        "not_granted_action": "enter auto authorization flow",
+        "api_unavailable_or_exception_or_invalid_action": "log and return false fail-closed; do not continue request"
+      },
+      "thread_flow": [
+        "auto.waitFor() and auto.setWindowFilter(function(w){return true;}) inside try/catch",
+        "threads.lock() validated lock/unlock are functions",
+        "state = {cancel:false, phase:'SEARCHING', clickDone:false, clickError:null, workerFinished:false}",
+        "threads.start worker validated join/isAlive are functions",
+        "main sleep(300ms), pre-request worker.isAlive() check; if worker already exited skip requestScreenCapture and mark requestSkipped",
+        "main requestScreenCapture() inside try/catch records requestGranted/requestException",
+        "all paths after worker creation call cleanupWorker(lock,state,worker): lock cancel=true -> join(0) -> isAlive()===false -> state snapshot",
+        "success only if cleanup terminated/error empty, no pre-request error, not skipped, no request exception, requestGranted===true, clickError null, phase==='DONE', clickDone===true, workerFinished===true, dialog gone confirmed, final permission query GRANTED"
+      ],
+      "worker_flow": [
+        "loop checks cancel/phase under lock each iteration",
+        "findOnce() short polling outside lock (100ms interval, 20000ms max wait)",
+        "when button found, same lock critical section checks cancel/phase and atomically sets phase CLICKING before releasing lock",
+        "btn.text(), btn.click(), fallback btn.clickCenter() executed outside lock",
+        "click result/exception and phase DONE written under lock",
+        "timeout/no-button writes DONE/clickDone=false under lock",
+        "outer catch records clickError; finally sets workerFinished=true under lock",
+        "no findOne, no tryLock, no lock timeout, no nested lock, no interrupt, no threads.shutDownAll",
+        "no findOnce/sleep/click/clickCenter while holding lock"
+      ],
+      "reference_pattern_note": "常见 Auto.js/AutoX 方案用子线程 waitFor() 后点击系统授权按钮（如 packageName('com.android.systemui').text('立即开始').waitFor()）；本实现按任务书保留原匹配规则 /允许|立即开始|统一/ 与 btn.click()->btn.clickCenter()，用 findOnce 短轮询+单锁状态机+join(0)/isAlive 统一 cleanup 替代不可取消的 waitFor，以满足失败后不残留点击线程。"
+    },
+    "state_machine": {
+      "states": [
+        "SEARCHING",
+        "CLICKING",
+        "DONE",
+        "CANCELLED"
+      ],
+      "transitions": [
+        {
+          "from": "SEARCHING",
+          "to": "CANCELLED",
+          "condition": "cancel observed at loop top or before click decision; no click"
+        },
+        {
+          "from": "SEARCHING",
+          "to": "CLICKING",
+          "condition": "same lock critical section: cancel false and phase SEARCHING; atomic before releasing lock"
+        },
+        {
+          "from": "CLICKING",
+          "to": "DONE",
+          "condition": "click attempt finished or threw; clickDone/clickError written under lock"
+        },
+        {
+          "from": "SEARCHING",
+          "to": "DONE",
+          "condition": "AUTH_WAIT_MS timeout with no button; clickDone=false"
+        },
+        {
+          "from": "any",
+          "to": "workerFinished=true",
+          "condition": "worker finally block under lock"
+        }
+      ],
+      "flags": [
+        "cancel",
+        "phase",
+        "clickDone",
+        "clickError",
+        "workerFinished"
+      ]
+    },
+    "cleanup_paths": {
+      "function": "cleanupWorker(lock, state, worker)",
+      "steps": [
+        "worker null -> error WORKER_NULL, terminated false",
+        "lock cancel=true with try/finally; error SET_CANCEL_FAILED",
+        "worker.join(0) with catch; error JOIN_FAILED",
+        "worker.isAlive() with catch; terminated only when alive===false && joined && cancelSet && error===''; alive!==false -> THREAD_STILL_ALIVE",
+        "state snapshot under lock only when terminated; snapshot exception -> terminated=false, STATE_SNAPSHOT_FAILED"
+      ],
+      "unconfirmed_rule": "terminated!==true || error!=='' -> log THREAD_TERMINATION_UNCONFIRMED and return false; never return true",
+      "paths": [
+        "requestScreenCapture true + click success + dialog gone + final GRANTED -> true",
+        "requestScreenCapture false -> cleanup waits worker (CANCELLED or CLICKING done) -> false",
+        "requestScreenCapture exception -> caught, cleanup waits worker -> false",
+        "pre-request worker exited/skipped or preRequest isAlive exception -> cleanup -> false",
+        "worker timeout no button -> cleanup joins DONE worker -> false",
+        "click fail/exception -> cleanup joins DONE worker -> false",
+        "worker internal exception -> catch records clickError, finally workerFinished -> cleanup -> false",
+        "cleanup join/isAlive/lock/snapshot exception or alive true -> THREAD_TERMINATION_UNCONFIRMED -> false",
+        "dialog confirm timeout/exception -> false",
+        "final permission query not GRANTED/exception/invalid -> false"
+      ]
+    },
+    "permission_flows": {
+      "granted": "auto precheck returns GRANTED -> true directly; image ensureScreenCapture returns true directly without require/call auto.js; captureScreenChecked then calls captureScreen()",
+      "not_granted": "auto precheck null -> NOT_GRANTED -> auto.waitFor/setWindowFilter -> lock/state/worker -> sleep(300)+isAlive+requestScreenCapture -> findOnce polling/atomic CLICKING click -> cleanup join/isAlive -> dialog gone confirm -> final query GRANTED -> true; image lazily requires/calls auto.js once, requires strict true, rechecks GRANTED",
+      "query_exception_or_invalid": "API_UNAVAILABLE/QUERY_EXCEPTION/INVALID_RETURN -> auto false fail-closed without worker/request; image false without calling auto.js; captureScreenChecked returns null without captureScreen"
+    },
+    "image_js_entries": {
+      "ensureScreenCapture": "query getScreenCaptureOptions; GRANTED -> true; NOT_GRANTED -> lazy require('./auto.js') once, require function and strict === true, recheck GRANTED; all failures/exception -> false",
+      "captureScreenChecked": "ensureScreenCapture false/exception -> null and do not call captureScreen; true -> captureScreen in try/catch; null/exception -> null; success -> Image",
+      "exports_added": [
+        "ensureScreenCapture",
+        "captureScreenChecked"
+      ],
+      "pure_image_functions_unchanged": [
+        "findMultiColors",
+        "detectsMultiColors",
+        "detectsByName",
+        "findImage",
+        "findByName",
+        "parseHelperFormat"
+      ]
+    },
+    "main_js_replacements": {
+      "removed_unconditional_auto_grant": {
+        "old_lines": "35-57",
+        "old_behavior": "require('auto.js'); autoGrant(); check true; sleep(500); return AUTO_AUTH_FAILED on failure",
+        "new_behavior": "no auto.js require/autoGrant in main.js; require image.js and validate captureScreenChecked function"
+      },
+      "screenshot_replacements": [
+        {
+          "old_line": 115,
+          "old_call": "captureScreen()",
+          "new_call": "imageTools.captureScreenChecked()",
+          "new_lines": "95-107",
+          "failure_action": "return ENTER_BUTTON_NOT_FOUND on null/exception"
+        },
+        {
+          "old_line": 155,
+          "old_call": "captureScreen()",
+          "new_call": "imageTools.captureScreenChecked()",
+          "new_lines": "135-147",
+          "failure_action": "return OCR_FAILED on null/exception"
+        }
+      ],
+      "preserved": [
+        "app.js launch and waitMs sleep",
+        "currentPackage/currentActivity check",
+        "ENTER_GAME_HELPER/REWARD_HELPER raw data",
+        "ENTER_THRESHOLD_OVERRIDE 50",
+        "OCR_REGION [290,290,140,50] and OCR_KEYWORDS [放置,奖励]",
+        "5000ms wait, OCR clip/detect/release, reward click logic"
+      ]
+    },
+    "static_checks": {
+      "node_check": {
+        "node_version": "v22.23.2",
+        "auto.js": "SYNTAX_OK",
+        "image.js": "SYNTAX_OK",
+        "main.js": "SYNTAX_OK"
+      },
+      "declaration_check": {
+        "auto.js_const": 0,
+        "auto.js_var": 0,
+        "image.js_const": 0,
+        "image.js_var": 0,
+        "main.js_const": 0,
+        "main.js_var": 0
+      },
+      "api_scan": {
+        "auto_js_findOne": 0,
+        "auto_js_tryLock": 0,
+        "auto_js_interrupt": 0,
+        "auto_js_shutDownAll": 0,
+        "auto_js_lock_held_forbidden_calls": 0,
+        "auto_js_lock_unlock_try_finally_all": true,
+        "auto_js_request_screen_capture_in_try_catch": true,
+        "image_js_get_screen_capture_options_callsite": "only queryScreenCapturePermission line 533",
+        "image_js_capture_screen_callsite": "only captureScreenChecked line 650",
+        "main_js_direct_capture_screen_calls": 0,
+        "main_js_autoGrant_or_auto_js_references": 0,
+        "main_js_captureScreenChecked_calls": 2
+      },
+      "local_non_device_mock_checks": {
+        "workspace_only_not_committed": true,
+        "image_and_auto_sync_paths": {
+          "result": "P34285_LOCAL_STATIC_MOCK_CHECKS_OK",
+          "log_lines": 32,
+          "cases": [
+            "granted -> ensure true, auto not called, captureScreenChecked calls captureScreen",
+            "not granted -> auto called once and recheck granted true",
+            "auto true but recheck null -> false",
+            "auto non-true -> false",
+            "query exception -> false without auto",
+            "API missing -> false without auto",
+            "invalid return -> false without auto",
+            "captureScreen null/throw -> captureScreenChecked null",
+            "auto precheck granted -> true without waitFor/lock/request",
+            "auto precheck query exception/invalid/missing -> false"
+          ]
+        },
+        "main_flow": {
+          "result": "P34285_MAIN_STATIC_MOCK_CHECKS_OK",
+          "cases": [
+            "first captureScreenChecked null -> status ENTER_BUTTON_NOT_FOUND, no button/OCR, direct capture count 0",
+            "normal flow -> captureChecked called twice, sleep 5000, threshold override 50, OCR region coordinates, reward click, status FLOW_SUCCESS, direct capture count 0"
+          ]
+        }
+      },
+      "worktree_scope_check": {
+        "only_allowed_five_files_modified": true,
+        "prohibited_files_unchanged": true,
+        "no_new_repo_files_in_revision": true,
+        "no_zip_created": true
+      }
+    },
+    "not_executed_statement": [
+      "未执行设备脚本",
+      "未执行 ADB",
+      "未启动游戏",
+      "未调用设备侧 requestScreenCapture()/autoGrant()/captureScreen()",
+      "未触发系统截图授权弹窗",
+      "未点击系统授权按钮",
+      "未执行游戏输入或真实游戏点击",
+      "未创建 ZIP"
+    ],
+    "acceptance_mapping_summary": {
+      "precheck_granted_no_worker": "auto.js:214-220; 15.2.2/15.5",
+      "precheck_fail_closed": "auto.js:222-226; 15.2.2/15.5",
+      "single_lock_state_machine": "auto.js:18-21,260-266,284-326,359-371,385-413,419-423; 15.3",
+      "cleanup_all_paths": "auto.js:130-208,481-495; 15.4",
+      "success_conditions_full": "auto.js:491-576; 15.2.2 step 7",
+      "image_two_entries": "image.js:578-673; 15.5",
+      "main_two_capture_replacements": "main.js:35-40,95-107,135-147; 15.6",
+      "static_checks_no_device": "15.7; scope"
+    }
   }
 }
