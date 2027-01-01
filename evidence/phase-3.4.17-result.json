@@ -1,0 +1,3060 @@
+{
+  "schemaVersion": "phase-3.4.17-result.v1",
+  "phase": "3.4.17",
+  "taskName": "parsed 内层点数组的容器与元素来源隔离",
+  "executedAtLocal": "2027-01-01T12:24:15.947+08:00",
+  "baseline": {
+    "repository": "habppygh/botjs-color-scaffold",
+    "branch": "main",
+    "headAtStart": "a5e8489c07774460f88e6ab56b1e3c3a7e67d0c8",
+    "device": "Bot.js Pro 1.0.5 / Rhino 第一代 / Android 12 SDK32 / MuMu 720x1280"
+  },
+  "validationOutcome": "PASS_CONDITIONS_MET",
+  "summary": "六组均直接调用 imageTools.findMultiColors（firstColor #55b335 字面量、threshold 50、literal region）。A（全手写）RETURN_NULL；P0（直接引用 parsed.colors[0]）THREW illegal color #92dd48；C0（新建字面量容器但三元素全部来自 parsed.colors[0]）THREW illegal color #92dd48；D0（仅 parsed dx，dy/color 手写）RETURN_NULL；D1（仅 parsed dy，dx/color 手写）RETURN_NULL；D2（仅 parsed color，dx/dy 手写）THREW illegal color #92dd48。结论：异常不跟随 parsed 内层数组容器，D2 单独使用 parsed 颜色元素即足以在新字面量容器中复现异常；parsed dx、parsed dy 单独均不触发。六组独立 images.read/recycle 全部成功，parsed 对象执行前后 JSON 与结构一致，生产代码未修改。",
+  "parsedHelper": {
+    "logRef": {
+      "consoleId": 219,
+      "timeLocal": "2027-01-01 12:24:15.017"
+    },
+    "summary": {
+      "parseOk": true,
+      "parseError": null,
+      "rawHelperUnchanged": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}",
+      "firstColor": "#55b335",
+      "firstColorType": "string",
+      "colorsType": "array",
+      "colorsLength": 8,
+      "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+      "point0Before": {
+        "isArray": true,
+        "type": "array",
+        "objectTag": "[object Array]",
+        "length": 3,
+        "elementTypes": [
+          "number",
+          "number",
+          "string"
+        ],
+        "elements": [
+          {
+            "type": "number",
+            "objectTag": "[object Number]",
+            "json": "2",
+            "text": "2"
+          },
+          {
+            "type": "number",
+            "objectTag": "[object Number]",
+            "json": "-27",
+            "text": "-27"
+          },
+          {
+            "type": "string",
+            "objectTag": "[object String]",
+            "json": "\"#92dd48\"",
+            "text": "#92dd48"
+          }
+        ],
+        "json": "[2,-27,\"#92dd48\"]",
+        "values": [
+          2,
+          -27,
+          "#92dd48"
+        ]
+      },
+      "region": [
+        240,
+        870,
+        240,
+        110
+      ],
+      "thresholdValue": 26,
+      "thresholdType": "number"
+    },
+    "afterLogRef": {
+      "consoleId": 238,
+      "timeLocal": "2027-01-01 12:24:15.946"
+    },
+    "after": {
+      "parsedUnchangedAfter": true,
+      "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+      "point0After": {
+        "isArray": true,
+        "type": "array",
+        "objectTag": "[object Array]",
+        "length": 3,
+        "elementTypes": [
+          "number",
+          "number",
+          "string"
+        ],
+        "elements": [
+          {
+            "type": "number",
+            "objectTag": "[object Number]",
+            "json": "2",
+            "text": "2"
+          },
+          {
+            "type": "number",
+            "objectTag": "[object Number]",
+            "json": "-27",
+            "text": "-27"
+          },
+          {
+            "type": "string",
+            "objectTag": "[object String]",
+            "json": "\"#92dd48\"",
+            "text": "#92dd48"
+          }
+        ],
+        "json": "[2,-27,\"#92dd48\"]",
+        "values": [
+          2,
+          -27,
+          "#92dd48"
+        ]
+      }
+    }
+  },
+  "productionBaseline": {
+    "image.js": {
+      "repoSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "deviceSha256Before": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "deviceSha256After": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "modified": false
+    },
+    "button.js": {
+      "repoSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "deviceSha256Before": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "deviceSha256After": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "modified": false
+    },
+    "auto.js": {
+      "repoSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "deviceSha256Before": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "deviceSha256After": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "modified": false
+    },
+    "main.js": {
+      "repoSha256": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020",
+      "modified": false
+    }
+  },
+  "inputImage": {
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+    "bytes": 615829,
+    "sha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+    "repoEvidencePath": "evidence/phase-3.4.8-screen.png",
+    "preCheckMatched": true,
+    "postCheckMatched": true,
+    "overwritten": false,
+    "imagesReadCalls": 6,
+    "independentImagePerGroup": true
+  },
+  "probeScript": {
+    "local": {
+      "path": "tests/phase-3.4.17-container-element-isolation.js",
+      "bytes": 15468,
+      "md5": "4a1133cac0388706756a541ad738ff0f",
+      "sha256": "6fcfc7a76ad49f3f3124c71b275ffc7cbad2cdffe9ec6018f854bc38d19eaa3b",
+      "blob": "96b2a62b6fc626e375e0e6857d8ee63803ed394e"
+    },
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.17-container-element-isolation.js",
+    "deviceBytes": 15468,
+    "deviceMd5": "4a1133cac0388706756a541ad738ff0f",
+    "deviceSha256": "6fcfc7a76ad49f3f3124c71b275ffc7cbad2cdffe9ec6018f854bc38d19eaa3b",
+    "deviceMatchesLocal": true,
+    "syntaxCheck": "node --check PASS",
+    "declarationCheck": "no const / var; let only (37 let declarations)",
+    "forbiddenSyntaxCheck": "no arrow function / template string; only require image.js",
+    "freshOuterColorsPerGroup": true
+  },
+  "precheck": {
+    "enginesListBefore": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListBeforeCount": 0,
+    "deviceReadOnlyChecks": {
+      "phase348PngBytes": 615829,
+      "phase348PngSha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "imageJsSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "buttonJsSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "autoJsSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2"
+    },
+    "deployment": "ADB push tests/phase-3.4.17-container-element-isolation.js to /storage/emulated/0/botjs/mcp/; sha256sum/md5sum/wc -c verified equal to local; no production files pushed or modified"
+  },
+  "execution": {
+    "summary": {
+      "executionId": 10,
+      "scriptExecutionId": 10,
+      "name": "phase-3.4.17-container-element-isolation.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 2022,
+      "resultReported": false,
+      "consoleCount": 25,
+      "consoleTruncated": false,
+      "isError": false
+    },
+    "mcpSessionId": "d9afa940-54df-457b-8842-7223f5cee3de",
+    "rawRuntimeEvidence": "evidence/phase-3.4.17-container-element.raw.json",
+    "rawSseBytes": 128938,
+    "consoleCount": 25,
+    "consoleTruncated": false,
+    "isError": false
+  },
+  "groups": [
+    {
+      "caseId": "A",
+      "seq": 1,
+      "purpose": "全手写基准；索引 0 为 [2,-27,\"#92dd48\"]",
+      "index0Construction": "handwrittenLiteral",
+      "index0Source": "handwrittenLiteral",
+      "index0Description": "new handwritten literal [2,-27,\"#92dd48\"]",
+      "changedIndexes": [
+        0
+      ],
+      "pointSources": [
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral"
+      ],
+      "colorsInspection": {
+        "outerType": "array",
+        "outerIsArray": true,
+        "outerLength": 8,
+        "json": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "pointSources": [
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral"
+        ],
+        "points": [
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "2",
+                "text": "2"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-27",
+                "text": "-27"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#92dd48\"",
+                "text": "#92dd48"
+              }
+            ],
+            "json": "[2,-27,\"#92dd48\"]",
+            "values": [
+              2,
+              -27,
+              "#92dd48"
+            ],
+            "index": 0,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-87",
+                "text": "-87"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-32",
+                "text": "-32"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#caf069\"",
+                "text": "#caf069"
+              }
+            ],
+            "json": "[-87,-32,\"#caf069\"]",
+            "values": [
+              -87,
+              -32,
+              "#caf069"
+            ],
+            "index": 1,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "88",
+                "text": "88"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "22",
+                "text": "22"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#8fcf48\"",
+                "text": "#8fcf48"
+              }
+            ],
+            "json": "[88,22,\"#8fcf48\"]",
+            "values": [
+              88,
+              22,
+              "#8fcf48"
+            ],
+            "index": 2,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-80",
+                "text": "-80"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "36",
+                "text": "36"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#127410\"",
+                "text": "#127410"
+              }
+            ],
+            "json": "[-80,36,\"#127410\"]",
+            "values": [
+              -80,
+              36,
+              "#127410"
+            ],
+            "index": 3,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "49",
+                "text": "49"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "0",
+                "text": "0"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#51ab32\"",
+                "text": "#51ab32"
+              }
+            ],
+            "json": "[49,0,\"#51ab32\"]",
+            "values": [
+              49,
+              0,
+              "#51ab32"
+            ],
+            "index": 4,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "50",
+                "text": "50"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "72",
+                "text": "72"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#89323a\"",
+                "text": "#89323a"
+              }
+            ],
+            "json": "[50,72,\"#89323a\"]",
+            "values": [
+              50,
+              72,
+              "#89323a"
+            ],
+            "index": 5,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-154",
+                "text": "-154"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "35",
+                "text": "35"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#bfb361\"",
+                "text": "#bfb361"
+              }
+            ],
+            "json": "[-154,35,\"#bfb361\"]",
+            "values": [
+              -154,
+              35,
+              "#bfb361"
+            ],
+            "index": 6,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-112",
+                "text": "-112"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-43",
+                "text": "-43"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#827542\"",
+                "text": "#827542"
+              }
+            ],
+            "json": "[-112,-43,\"#827542\"]",
+            "values": [
+              -112,
+              -43,
+              "#827542"
+            ],
+            "index": 7,
+            "source": "handwrittenLiteral"
+          }
+        ],
+        "index0SameReferenceAsParsedPoint0": false
+      },
+      "actualParams": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "colorsType": "array",
+        "colorsLength": 8,
+        "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        },
+        "optionsRegionType": "array",
+        "optionsRegionIsArray": true,
+        "optionsRegionLength": 4,
+        "optionsRegionJson": "[240,870,240,110]",
+        "optionsThreshold": 50,
+        "optionsThresholdType": "number"
+      },
+      "callPath": "imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})",
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "RETURN_NULL",
+      "caughtAt": "probe wrapper around imageTools.findMultiColors (A)",
+      "error": null,
+      "x": null,
+      "y": null,
+      "pointText": null,
+      "consoleId": 222,
+      "logTimeLocal": "2027-01-01 12:24:15.189"
+    },
+    {
+      "caseId": "P0",
+      "seq": 2,
+      "purpose": "直接引用 parsed.colors[0]，确认 parsed 数组异常可复现",
+      "index0Construction": "parsedReference",
+      "index0Source": "parsedContainerReference",
+      "index0Description": "colors[0] = parsedConfig.colors[0] (direct reference, no copy)",
+      "changedIndexes": [
+        0
+      ],
+      "pointSources": [
+        "parsedContainerReference",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral"
+      ],
+      "colorsInspection": {
+        "outerType": "array",
+        "outerIsArray": true,
+        "outerLength": 8,
+        "json": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "pointSources": [
+          "parsedContainerReference",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral"
+        ],
+        "points": [
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "2",
+                "text": "2"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-27",
+                "text": "-27"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#92dd48\"",
+                "text": "#92dd48"
+              }
+            ],
+            "json": "[2,-27,\"#92dd48\"]",
+            "values": [
+              2,
+              -27,
+              "#92dd48"
+            ],
+            "index": 0,
+            "source": "parsedContainerReference"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-87",
+                "text": "-87"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-32",
+                "text": "-32"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#caf069\"",
+                "text": "#caf069"
+              }
+            ],
+            "json": "[-87,-32,\"#caf069\"]",
+            "values": [
+              -87,
+              -32,
+              "#caf069"
+            ],
+            "index": 1,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "88",
+                "text": "88"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "22",
+                "text": "22"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#8fcf48\"",
+                "text": "#8fcf48"
+              }
+            ],
+            "json": "[88,22,\"#8fcf48\"]",
+            "values": [
+              88,
+              22,
+              "#8fcf48"
+            ],
+            "index": 2,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-80",
+                "text": "-80"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "36",
+                "text": "36"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#127410\"",
+                "text": "#127410"
+              }
+            ],
+            "json": "[-80,36,\"#127410\"]",
+            "values": [
+              -80,
+              36,
+              "#127410"
+            ],
+            "index": 3,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "49",
+                "text": "49"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "0",
+                "text": "0"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#51ab32\"",
+                "text": "#51ab32"
+              }
+            ],
+            "json": "[49,0,\"#51ab32\"]",
+            "values": [
+              49,
+              0,
+              "#51ab32"
+            ],
+            "index": 4,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "50",
+                "text": "50"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "72",
+                "text": "72"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#89323a\"",
+                "text": "#89323a"
+              }
+            ],
+            "json": "[50,72,\"#89323a\"]",
+            "values": [
+              50,
+              72,
+              "#89323a"
+            ],
+            "index": 5,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-154",
+                "text": "-154"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "35",
+                "text": "35"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#bfb361\"",
+                "text": "#bfb361"
+              }
+            ],
+            "json": "[-154,35,\"#bfb361\"]",
+            "values": [
+              -154,
+              35,
+              "#bfb361"
+            ],
+            "index": 6,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-112",
+                "text": "-112"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-43",
+                "text": "-43"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#827542\"",
+                "text": "#827542"
+              }
+            ],
+            "json": "[-112,-43,\"#827542\"]",
+            "values": [
+              -112,
+              -43,
+              "#827542"
+            ],
+            "index": 7,
+            "source": "handwrittenLiteral"
+          }
+        ],
+        "index0SameReferenceAsParsedPoint0": true
+      },
+      "actualParams": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "colorsType": "array",
+        "colorsLength": 8,
+        "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        },
+        "optionsRegionType": "array",
+        "optionsRegionIsArray": true,
+        "optionsRegionLength": 4,
+        "optionsRegionJson": "[240,870,240,110]",
+        "optionsThreshold": 50,
+        "optionsThresholdType": "number"
+      },
+      "callPath": "imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})",
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "THREW",
+      "caughtAt": "image.js.findMultiColors (P0)",
+      "error": {
+        "text": "JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "name": "JavaException",
+        "message": "java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "stack": "\tat file:///android_asset/modules/__images__.js:444\n\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.17-container-element-isolation.js:423\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.17-container-element-isolation.js:391 (runGroup)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.17-container-element-isolation.js:419 (runCase)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.17-container-element-isolation.js:467\n"
+      },
+      "x": null,
+      "y": null,
+      "pointText": null,
+      "consoleId": 225,
+      "logTimeLocal": "2027-01-01 12:24:15.316"
+    },
+    {
+      "caseId": "C0",
+      "seq": 3,
+      "purpose": "使用 parsed 全部元素，但重新创建字面量容器",
+      "index0Construction": "newLiteralAllParsedElements",
+      "index0Source": "newArrayLiteralAllParsedElements",
+      "index0Description": "new literal [parsedConfig.colors[0][0], parsedConfig.colors[0][1], parsedConfig.colors[0][2]]",
+      "changedIndexes": [
+        0
+      ],
+      "pointSources": [
+        "newArrayLiteralAllParsedElements",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral"
+      ],
+      "colorsInspection": {
+        "outerType": "array",
+        "outerIsArray": true,
+        "outerLength": 8,
+        "json": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "pointSources": [
+          "newArrayLiteralAllParsedElements",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral"
+        ],
+        "points": [
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "2",
+                "text": "2"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-27",
+                "text": "-27"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#92dd48\"",
+                "text": "#92dd48"
+              }
+            ],
+            "json": "[2,-27,\"#92dd48\"]",
+            "values": [
+              2,
+              -27,
+              "#92dd48"
+            ],
+            "index": 0,
+            "source": "newArrayLiteralAllParsedElements"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-87",
+                "text": "-87"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-32",
+                "text": "-32"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#caf069\"",
+                "text": "#caf069"
+              }
+            ],
+            "json": "[-87,-32,\"#caf069\"]",
+            "values": [
+              -87,
+              -32,
+              "#caf069"
+            ],
+            "index": 1,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "88",
+                "text": "88"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "22",
+                "text": "22"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#8fcf48\"",
+                "text": "#8fcf48"
+              }
+            ],
+            "json": "[88,22,\"#8fcf48\"]",
+            "values": [
+              88,
+              22,
+              "#8fcf48"
+            ],
+            "index": 2,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-80",
+                "text": "-80"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "36",
+                "text": "36"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#127410\"",
+                "text": "#127410"
+              }
+            ],
+            "json": "[-80,36,\"#127410\"]",
+            "values": [
+              -80,
+              36,
+              "#127410"
+            ],
+            "index": 3,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "49",
+                "text": "49"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "0",
+                "text": "0"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#51ab32\"",
+                "text": "#51ab32"
+              }
+            ],
+            "json": "[49,0,\"#51ab32\"]",
+            "values": [
+              49,
+              0,
+              "#51ab32"
+            ],
+            "index": 4,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "50",
+                "text": "50"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "72",
+                "text": "72"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#89323a\"",
+                "text": "#89323a"
+              }
+            ],
+            "json": "[50,72,\"#89323a\"]",
+            "values": [
+              50,
+              72,
+              "#89323a"
+            ],
+            "index": 5,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-154",
+                "text": "-154"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "35",
+                "text": "35"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#bfb361\"",
+                "text": "#bfb361"
+              }
+            ],
+            "json": "[-154,35,\"#bfb361\"]",
+            "values": [
+              -154,
+              35,
+              "#bfb361"
+            ],
+            "index": 6,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-112",
+                "text": "-112"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-43",
+                "text": "-43"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#827542\"",
+                "text": "#827542"
+              }
+            ],
+            "json": "[-112,-43,\"#827542\"]",
+            "values": [
+              -112,
+              -43,
+              "#827542"
+            ],
+            "index": 7,
+            "source": "handwrittenLiteral"
+          }
+        ],
+        "index0SameReferenceAsParsedPoint0": false
+      },
+      "actualParams": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "colorsType": "array",
+        "colorsLength": 8,
+        "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        },
+        "optionsRegionType": "array",
+        "optionsRegionIsArray": true,
+        "optionsRegionLength": 4,
+        "optionsRegionJson": "[240,870,240,110]",
+        "optionsThreshold": 50,
+        "optionsThresholdType": "number"
+      },
+      "callPath": "imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})",
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "THREW",
+      "caughtAt": "image.js.findMultiColors (C0)",
+      "error": {
+        "text": "JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "name": "JavaException",
+        "message": "java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "stack": "\tat file:///android_asset/modules/__images__.js:444\n\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.17-container-element-isolation.js:423\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.17-container-element-isolation.js:391 (runGroup)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.17-container-element-isolation.js:419 (runCase)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.17-container-element-isolation.js:468\n"
+      },
+      "x": null,
+      "y": null,
+      "pointText": null,
+      "consoleId": 228,
+      "logTimeLocal": "2027-01-01 12:24:15.473"
+    },
+    {
+      "caseId": "D0",
+      "seq": 4,
+      "purpose": "只使用 parsed dx",
+      "index0Construction": "newLiteralParsedDxOnly",
+      "index0Source": "newArrayLiteralParsedDxOnly",
+      "index0Description": "new literal [parsedConfig.colors[0][0], -27, \"#92dd48\"]",
+      "changedIndexes": [
+        0
+      ],
+      "pointSources": [
+        "newArrayLiteralParsedDxOnly",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral"
+      ],
+      "colorsInspection": {
+        "outerType": "array",
+        "outerIsArray": true,
+        "outerLength": 8,
+        "json": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "pointSources": [
+          "newArrayLiteralParsedDxOnly",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral"
+        ],
+        "points": [
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "2",
+                "text": "2"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-27",
+                "text": "-27"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#92dd48\"",
+                "text": "#92dd48"
+              }
+            ],
+            "json": "[2,-27,\"#92dd48\"]",
+            "values": [
+              2,
+              -27,
+              "#92dd48"
+            ],
+            "index": 0,
+            "source": "newArrayLiteralParsedDxOnly"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-87",
+                "text": "-87"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-32",
+                "text": "-32"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#caf069\"",
+                "text": "#caf069"
+              }
+            ],
+            "json": "[-87,-32,\"#caf069\"]",
+            "values": [
+              -87,
+              -32,
+              "#caf069"
+            ],
+            "index": 1,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "88",
+                "text": "88"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "22",
+                "text": "22"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#8fcf48\"",
+                "text": "#8fcf48"
+              }
+            ],
+            "json": "[88,22,\"#8fcf48\"]",
+            "values": [
+              88,
+              22,
+              "#8fcf48"
+            ],
+            "index": 2,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-80",
+                "text": "-80"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "36",
+                "text": "36"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#127410\"",
+                "text": "#127410"
+              }
+            ],
+            "json": "[-80,36,\"#127410\"]",
+            "values": [
+              -80,
+              36,
+              "#127410"
+            ],
+            "index": 3,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "49",
+                "text": "49"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "0",
+                "text": "0"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#51ab32\"",
+                "text": "#51ab32"
+              }
+            ],
+            "json": "[49,0,\"#51ab32\"]",
+            "values": [
+              49,
+              0,
+              "#51ab32"
+            ],
+            "index": 4,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "50",
+                "text": "50"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "72",
+                "text": "72"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#89323a\"",
+                "text": "#89323a"
+              }
+            ],
+            "json": "[50,72,\"#89323a\"]",
+            "values": [
+              50,
+              72,
+              "#89323a"
+            ],
+            "index": 5,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-154",
+                "text": "-154"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "35",
+                "text": "35"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#bfb361\"",
+                "text": "#bfb361"
+              }
+            ],
+            "json": "[-154,35,\"#bfb361\"]",
+            "values": [
+              -154,
+              35,
+              "#bfb361"
+            ],
+            "index": 6,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-112",
+                "text": "-112"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-43",
+                "text": "-43"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#827542\"",
+                "text": "#827542"
+              }
+            ],
+            "json": "[-112,-43,\"#827542\"]",
+            "values": [
+              -112,
+              -43,
+              "#827542"
+            ],
+            "index": 7,
+            "source": "handwrittenLiteral"
+          }
+        ],
+        "index0SameReferenceAsParsedPoint0": false
+      },
+      "actualParams": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "colorsType": "array",
+        "colorsLength": 8,
+        "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        },
+        "optionsRegionType": "array",
+        "optionsRegionIsArray": true,
+        "optionsRegionLength": 4,
+        "optionsRegionJson": "[240,870,240,110]",
+        "optionsThreshold": 50,
+        "optionsThresholdType": "number"
+      },
+      "callPath": "imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})",
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "RETURN_NULL",
+      "caughtAt": "probe wrapper around imageTools.findMultiColors (D0)",
+      "error": null,
+      "x": null,
+      "y": null,
+      "pointText": null,
+      "consoleId": 231,
+      "logTimeLocal": "2027-01-01 12:24:15.723"
+    },
+    {
+      "caseId": "D1",
+      "seq": 5,
+      "purpose": "只使用 parsed dy",
+      "index0Construction": "newLiteralParsedDyOnly",
+      "index0Source": "newArrayLiteralParsedDyOnly",
+      "index0Description": "new literal [2, parsedConfig.colors[0][1], \"#92dd48\"]",
+      "changedIndexes": [
+        0
+      ],
+      "pointSources": [
+        "newArrayLiteralParsedDyOnly",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral"
+      ],
+      "colorsInspection": {
+        "outerType": "array",
+        "outerIsArray": true,
+        "outerLength": 8,
+        "json": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "pointSources": [
+          "newArrayLiteralParsedDyOnly",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral"
+        ],
+        "points": [
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "2",
+                "text": "2"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-27",
+                "text": "-27"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#92dd48\"",
+                "text": "#92dd48"
+              }
+            ],
+            "json": "[2,-27,\"#92dd48\"]",
+            "values": [
+              2,
+              -27,
+              "#92dd48"
+            ],
+            "index": 0,
+            "source": "newArrayLiteralParsedDyOnly"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-87",
+                "text": "-87"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-32",
+                "text": "-32"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#caf069\"",
+                "text": "#caf069"
+              }
+            ],
+            "json": "[-87,-32,\"#caf069\"]",
+            "values": [
+              -87,
+              -32,
+              "#caf069"
+            ],
+            "index": 1,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "88",
+                "text": "88"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "22",
+                "text": "22"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#8fcf48\"",
+                "text": "#8fcf48"
+              }
+            ],
+            "json": "[88,22,\"#8fcf48\"]",
+            "values": [
+              88,
+              22,
+              "#8fcf48"
+            ],
+            "index": 2,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-80",
+                "text": "-80"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "36",
+                "text": "36"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#127410\"",
+                "text": "#127410"
+              }
+            ],
+            "json": "[-80,36,\"#127410\"]",
+            "values": [
+              -80,
+              36,
+              "#127410"
+            ],
+            "index": 3,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "49",
+                "text": "49"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "0",
+                "text": "0"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#51ab32\"",
+                "text": "#51ab32"
+              }
+            ],
+            "json": "[49,0,\"#51ab32\"]",
+            "values": [
+              49,
+              0,
+              "#51ab32"
+            ],
+            "index": 4,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "50",
+                "text": "50"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "72",
+                "text": "72"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#89323a\"",
+                "text": "#89323a"
+              }
+            ],
+            "json": "[50,72,\"#89323a\"]",
+            "values": [
+              50,
+              72,
+              "#89323a"
+            ],
+            "index": 5,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-154",
+                "text": "-154"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "35",
+                "text": "35"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#bfb361\"",
+                "text": "#bfb361"
+              }
+            ],
+            "json": "[-154,35,\"#bfb361\"]",
+            "values": [
+              -154,
+              35,
+              "#bfb361"
+            ],
+            "index": 6,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-112",
+                "text": "-112"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-43",
+                "text": "-43"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#827542\"",
+                "text": "#827542"
+              }
+            ],
+            "json": "[-112,-43,\"#827542\"]",
+            "values": [
+              -112,
+              -43,
+              "#827542"
+            ],
+            "index": 7,
+            "source": "handwrittenLiteral"
+          }
+        ],
+        "index0SameReferenceAsParsedPoint0": false
+      },
+      "actualParams": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "colorsType": "array",
+        "colorsLength": 8,
+        "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        },
+        "optionsRegionType": "array",
+        "optionsRegionIsArray": true,
+        "optionsRegionLength": 4,
+        "optionsRegionJson": "[240,870,240,110]",
+        "optionsThreshold": 50,
+        "optionsThresholdType": "number"
+      },
+      "callPath": "imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})",
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "RETURN_NULL",
+      "caughtAt": "probe wrapper around imageTools.findMultiColors (D1)",
+      "error": null,
+      "x": null,
+      "y": null,
+      "pointText": null,
+      "consoleId": 234,
+      "logTimeLocal": "2027-01-01 12:24:15.830"
+    },
+    {
+      "caseId": "D2",
+      "seq": 6,
+      "purpose": "只使用 parsed color",
+      "index0Construction": "newLiteralParsedColorOnly",
+      "index0Source": "newArrayLiteralParsedColorOnly",
+      "index0Description": "new literal [2, -27, parsedConfig.colors[0][2]]",
+      "changedIndexes": [
+        0
+      ],
+      "pointSources": [
+        "newArrayLiteralParsedColorOnly",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral",
+        "handwrittenLiteral"
+      ],
+      "colorsInspection": {
+        "outerType": "array",
+        "outerIsArray": true,
+        "outerLength": 8,
+        "json": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "pointSources": [
+          "newArrayLiteralParsedColorOnly",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral",
+          "handwrittenLiteral"
+        ],
+        "points": [
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "2",
+                "text": "2"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-27",
+                "text": "-27"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#92dd48\"",
+                "text": "#92dd48"
+              }
+            ],
+            "json": "[2,-27,\"#92dd48\"]",
+            "values": [
+              2,
+              -27,
+              "#92dd48"
+            ],
+            "index": 0,
+            "source": "newArrayLiteralParsedColorOnly"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-87",
+                "text": "-87"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-32",
+                "text": "-32"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#caf069\"",
+                "text": "#caf069"
+              }
+            ],
+            "json": "[-87,-32,\"#caf069\"]",
+            "values": [
+              -87,
+              -32,
+              "#caf069"
+            ],
+            "index": 1,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "88",
+                "text": "88"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "22",
+                "text": "22"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#8fcf48\"",
+                "text": "#8fcf48"
+              }
+            ],
+            "json": "[88,22,\"#8fcf48\"]",
+            "values": [
+              88,
+              22,
+              "#8fcf48"
+            ],
+            "index": 2,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-80",
+                "text": "-80"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "36",
+                "text": "36"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#127410\"",
+                "text": "#127410"
+              }
+            ],
+            "json": "[-80,36,\"#127410\"]",
+            "values": [
+              -80,
+              36,
+              "#127410"
+            ],
+            "index": 3,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "49",
+                "text": "49"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "0",
+                "text": "0"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#51ab32\"",
+                "text": "#51ab32"
+              }
+            ],
+            "json": "[49,0,\"#51ab32\"]",
+            "values": [
+              49,
+              0,
+              "#51ab32"
+            ],
+            "index": 4,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "50",
+                "text": "50"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "72",
+                "text": "72"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#89323a\"",
+                "text": "#89323a"
+              }
+            ],
+            "json": "[50,72,\"#89323a\"]",
+            "values": [
+              50,
+              72,
+              "#89323a"
+            ],
+            "index": 5,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-154",
+                "text": "-154"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "35",
+                "text": "35"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#bfb361\"",
+                "text": "#bfb361"
+              }
+            ],
+            "json": "[-154,35,\"#bfb361\"]",
+            "values": [
+              -154,
+              35,
+              "#bfb361"
+            ],
+            "index": 6,
+            "source": "handwrittenLiteral"
+          },
+          {
+            "isArray": true,
+            "type": "array",
+            "objectTag": "[object Array]",
+            "length": 3,
+            "elementTypes": [
+              "number",
+              "number",
+              "string"
+            ],
+            "elements": [
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-112",
+                "text": "-112"
+              },
+              {
+                "type": "number",
+                "objectTag": "[object Number]",
+                "json": "-43",
+                "text": "-43"
+              },
+              {
+                "type": "string",
+                "objectTag": "[object String]",
+                "json": "\"#827542\"",
+                "text": "#827542"
+              }
+            ],
+            "json": "[-112,-43,\"#827542\"]",
+            "values": [
+              -112,
+              -43,
+              "#827542"
+            ],
+            "index": 7,
+            "source": "handwrittenLiteral"
+          }
+        ],
+        "index0SameReferenceAsParsedPoint0": false
+      },
+      "actualParams": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "colorsType": "array",
+        "colorsLength": 8,
+        "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        },
+        "optionsRegionType": "array",
+        "optionsRegionIsArray": true,
+        "optionsRegionLength": 4,
+        "optionsRegionJson": "[240,870,240,110]",
+        "optionsThreshold": 50,
+        "optionsThresholdType": "number"
+      },
+      "callPath": "imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})",
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "THREW",
+      "caughtAt": "image.js.findMultiColors (D2)",
+      "error": {
+        "text": "JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "name": "JavaException",
+        "message": "java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "stack": "\tat file:///android_asset/modules/__images__.js:444\n\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.17-container-element-isolation.js:423\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.17-container-element-isolation.js:391 (runGroup)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.17-container-element-isolation.js:419 (runCase)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.17-container-element-isolation.js:471\n"
+      },
+      "x": null,
+      "y": null,
+      "pointText": null,
+      "consoleId": 237,
+      "logTimeLocal": "2027-01-01 12:24:15.942"
+    }
+  ],
+  "groupSummary": {
+    "totalGroups": 6,
+    "statusesById": {
+      "A": "RETURN_NULL",
+      "P0": "THREW",
+      "C0": "THREW",
+      "D0": "RETURN_NULL",
+      "D1": "RETURN_NULL",
+      "D2": "THREW"
+    },
+    "errorMessageById": {
+      "A": null,
+      "P0": "java.lang.IllegalArgumentException: illegal color: #92dd48",
+      "C0": "java.lang.IllegalArgumentException: illegal color: #92dd48",
+      "D0": null,
+      "D1": null,
+      "D2": "java.lang.IllegalArgumentException: illegal color: #92dd48"
+    },
+    "index0SourceById": {
+      "A": "handwrittenLiteral",
+      "P0": "parsedContainerReference",
+      "C0": "newArrayLiteralAllParsedElements",
+      "D0": "newArrayLiteralParsedDxOnly",
+      "D1": "newArrayLiteralParsedDyOnly",
+      "D2": "newArrayLiteralParsedColorOnly"
+    },
+    "index0SameReferenceAsParsedPoint0ById": {
+      "A": false,
+      "P0": true,
+      "C0": false,
+      "D0": false,
+      "D1": false,
+      "D2": false
+    },
+    "otherSevenPointsAllHandwrittenById": {
+      "A": true,
+      "P0": true,
+      "C0": true,
+      "D0": true,
+      "D1": true,
+      "D2": true
+    },
+    "imageReadOkById": {
+      "A": true,
+      "P0": true,
+      "C0": true,
+      "D0": true,
+      "D1": true,
+      "D2": true
+    },
+    "imageRecycleOkById": {
+      "A": true,
+      "P0": true,
+      "C0": true,
+      "D0": true,
+      "D1": true,
+      "D2": true
+    },
+    "allImagesReadOk": true,
+    "allImagesRecycledOk": true,
+    "allOuterArraysHandwrittenLength8": true,
+    "allColorsJsonIdentical": true
+  },
+  "isolationJudgement": {
+    "question": "异常究竟跟随 parsed 内层数组容器，还是跟随其中的 dx、dy、color 元素？",
+    "answer": "结果指向 parsed 颜色元素（索引 2）。C0 使用新建字面量容器、仅元素来自 parsed，仍然抛出 illegal color: #92dd48；D2 在新建字面量容器中只使用 parsed 颜色元素（dx=2、dy=-27 为手写字面量），也抛出 illegal color: #92dd48；D0（仅 parsed dx）与 D1（仅 parsed dy）均 RETURN_NULL、无异常。说明不需要 parsed 内层数组容器本身，parsed 颜色元素单独已足以触发异常；parsed dx/dy 单独不触发。",
+    "rulesApplied": [
+      "P0 抛异常：历史异常已复现。",
+      "C0 抛异常且 D0/D1/D2 中 D2 也抛异常：对应元素（D2 = parsed color）来源足以触发，应继续缩小到该元素。",
+      "D0、D1 返回 RETURN_NULL 且无异常：本轮未观察到 parsed dx 或 parsed dy 单独触发异常。"
+    ],
+    "parsedContainerRequired": false,
+    "parsedDxAloneSufficient": false,
+    "parsedDyAloneSufficient": false,
+    "parsedColorAloneSufficient": true,
+    "newLiteralContainerWithParsedElementsThrows": true,
+    "supportedConclusions": [
+      "A 全手写（索引 0 [2,-27,\"#92dd48\"]）RETURN_NULL，无异常。",
+      "P0 直接引用 parsed.colors[0]（sameRef=true）THREW，异常消息 java.lang.IllegalArgumentException: illegal color: #92dd48；确认异常复现。",
+      "C0 用新建内层字面量容器 [parsed.colors[0][0], parsed.colors[0][1], parsed.colors[0][2]]（sameRef=false）仍 THREW illegal color: #92dd48；因此异常不要求复用 parsed 内层数组对象本身，元素全部来自 parsed 即足以触发。",
+      "D0 用新建字面量容器 [parsed.colors[0][0], -27, \"#92dd48\"]（仅 dx 来自 parsed）RETURN_NULL，无异常。",
+      "D1 用新建字面量容器 [2, parsed.colors[0][1], \"#92dd48\"]（仅 dy 来自 parsed）RETURN_NULL，无异常。",
+      "D2 用新建字面量容器 [2, -27, parsed.colors[0][2]]（仅 color 来自 parsed）THREW illegal color: #92dd48；说明 parsed 颜色元素单独足以在新建字面量容器中触发异常。",
+      "D2 的索引 0 是新数组字面量、不是 parsed 内层数组引用；它的 dx=2、dy=-27 也是手写字面量，唯一来自 parsed 的是第三个元素（颜色）。结合 C0 抛出而 D0/D1 不抛出，本轮把范围缩小到 parsed 颜色元素（parsed.colors[0][2]）。",
+      "六组外层均为新建手写数组 length 8；除索引 0 外其余七个点全部 handwrittenLiteral；六组 colors JSON 完全相同；每组 8 个点数组 Array.isArray=true、length=3、elementTypes=[number,number,string]；各点 JSON 相同。",
+      "P0/C0/D2 三组异常均为 JavaException，消息一致，栈同源：file:///android_asset/modules/__images__.js:444 -> image.js:194 (findMultiColors)；脚本只 require image.js，未调用 button.js。"
+    ],
+    "observableChecksCannotDistinguish": [
+      "parsed 点 0 元素与所有手写元素在本轮可观察检查中一致：number/number/string；Object.prototype.toString.call 对 parsed 颜色元素与手写字面量颜色元素均返回 [object String]；typeof 均为 string；JSON 均为 \"#92dd48\"。",
+      "因此 typeof、Array.isArray、Object.prototype.toString.call、JSON.stringify 这些可观察值不能解释运行时差异；差异发生在 parsed 颜色元素的运行时表示/跨模块传递路径（由 D2 与 A/D0/D1 行为差异体现），但其具体内部类型尚未在本阶段直接验证。"
+    ],
+    "notYetProven": [
+      "虽已将范围缩小到 parsed 颜色元素，但尚未直接读取该元素的 Rhino 内部类/Java 类型（本阶段只使用 typeof、Object.prototype.toString.call、JSON.stringify 等可观察检查，两者均显示 string/[object String]），不能断言它具体是哪种运行时表示，也未定位生产修复方案。",
+      "D0、D1 返回 RETURN_NULL 只表示没找到匹配点，不代表 dx/dy 元素在所有语义上正确；同样 A RETURN_NULL 不代表颜色正确。",
+      "未修改生产代码、未把颜色字符串转数字、未修改 Helper 或 threshold。"
+    ]
+  },
+  "imageLifecycle": {
+    "imagesReadCalls": 6,
+    "imageRecycleCalls": 6,
+    "perGroup": {
+      "A": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      },
+      "P0": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      },
+      "C0": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      },
+      "D0": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      },
+      "D1": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      },
+      "D2": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      }
+    },
+    "allRecycledExactlyOnce": true
+  },
+  "parsedUnchangedAfter": {
+    "parsedUnchangedAfter": true,
+    "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+    "point0After": {
+      "isArray": true,
+      "type": "array",
+      "objectTag": "[object Array]",
+      "length": 3,
+      "elementTypes": [
+        "number",
+        "number",
+        "string"
+      ],
+      "elements": [
+        {
+          "type": "number",
+          "objectTag": "[object Number]",
+          "json": "2",
+          "text": "2"
+        },
+        {
+          "type": "number",
+          "objectTag": "[object Number]",
+          "json": "-27",
+          "text": "-27"
+        },
+        {
+          "type": "string",
+          "objectTag": "[object String]",
+          "json": "\"#92dd48\"",
+          "text": "#92dd48"
+        }
+      ],
+      "json": "[2,-27,\"#92dd48\"]",
+      "values": [
+        2,
+        -27,
+        "#92dd48"
+      ]
+    }
+  },
+  "criteriaCheck": {
+    "sixGroupsMatchMatrix": true,
+    "eachGroupFreshOuterAndOthersLiteral": true,
+    "sixGroupsHaveCompleteResults": true,
+    "sixImageReadsAndReleasesSucceeded": true,
+    "paramsTypesErrorsAndLogsComplete": true,
+    "originalImageHashUnchangedBeforeAfter": true,
+    "onlyOneRunFileFinishedNormally": true,
+    "noResidualExecution": true,
+    "noProductionModification": true,
+    "fourDeliverablesAndTwoComparesReady": true,
+    "allPassCriteriaMet": true
+  },
+  "postcheck": {
+    "enginesListAfter": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListAfterCount": 0,
+    "deviceHashesAfter": {
+      "phase-3.4.8-screen.png": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "phase-3.4.17-container-element-isolation.js": "6fcfc7a76ad49f3f3124c71b275ffc7cbad2cdffe9ec6018f854bc38d19eaa3b",
+      "image.js": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2"
+    },
+    "residualScripts": 0
+  },
+  "operationCounts": {
+    "enginesRunFileCalls": 1,
+    "enginesListCalls": 2,
+    "imagesReadCalls": 6,
+    "imageRecycleCalls": 6,
+    "parseHelperFormatCalls": 1,
+    "imageJsFindMultiColorsInvocations": 6,
+    "nativeFindMultiColorsInvocations": 6,
+    "buttonJsFindInvocations": 0,
+    "buttonJsClickInvocations": 0,
+    "buttonJsRequired": false,
+    "inputJsInvocations": 0,
+    "captureScreenCalls": 0,
+    "requestScreenCaptureCalls": 0,
+    "autoJsInvocations": 0,
+    "mainJsRuns": 0,
+    "gameLaunchSwitchStop": 0,
+    "ocrCalls": 0,
+    "adbPushFiles": 1,
+    "adbInputCalls": 0,
+    "systemSettingsChanges": 0,
+    "botjsRestarts": 0,
+    "productionFilesModified": 0,
+    "zipCreated": false
+  },
+  "newFiles": [
+    "tests/phase-3.4.17-container-element-isolation.js",
+    "evidence/phase-3.4.17-container-element.raw.json",
+    "evidence/phase-3.4.17-result.json",
+    "reports/phase-3.4.17-container-element-isolation.md"
+  ],
+  "modifiedFiles": [],
+  "unresolvedItems": [
+    "已定位到 parsed 颜色元素（parsed.colors[0][2]）：D2 在新字面量容器中仅颜色元素来自 parsed 即抛 illegal color: #92dd48；C0 同抛；D0/D1 不抛。",
+    "尚未直接读取 parsed 颜色元素的 Rhino 内部类/Java 类型；typeof 与 Object.prototype.toString.call 均显示 string/[object String]，与手写颜色不可区分；需要下一步决定如何探测其运行时表示或跨模块边界。",
+    "未修改生产代码、未转换颜色格式、未进行真实游戏点击或完整 main.js；按要求暂停等待 ChatGPT 审核。"
+  ]
+}
