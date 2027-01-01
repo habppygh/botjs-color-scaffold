@@ -1,0 +1,2085 @@
+{
+  "schemaVersion": "1.0",
+  "phase": "3.4.27",
+  "title": "五点找色结果与 OCR 按钮语义交叉验证（只验证，不点击）",
+  "generatedAtLocal": "2027-01-01T13:38:05+08:00",
+  "verdict": "PASS",
+  "verdictReason": "五点 Helper 通过生产 buttonTools.find() 使用原始 threshold 26 命中 (357,928)；同一张截图裁剪按钮文字区域 [260,890,200,76] 经生产 ocr.js MLKitOCR 识别，单条结果完整精确文本为「进入游戏」，confidence=0.517578125，屏幕映射边界 [283,907,436,941] 完全落在按钮区域内并与按钮文字位置相符；crop 与 OCR 会话均已释放，无游戏输入。",
+  "verdictConfidenceNote": "任务书未规定数值 confidence 阈值。本次为单条 OCR 结果、完整精确文本「进入游戏」、无部分文字/拼接/异常冒充命中；原始 confidence 0.517578125 已如实保留（>0.5，中等置信度，非高置信度）。是否要求更高置信度由架构师审核裁定。",
+  "baseline": {
+    "repository": "https://github.com/habppygh/botjs-color-scaffold",
+    "branch": "main",
+    "head": "5c5c8d69d6a72bbe5ad50b90e9c7dd66a0347ea7",
+    "headShort": "5c5c8d6"
+  },
+  "device": {
+    "name": "MuMu 模拟器",
+    "adbSerial": "127.0.0.1:16384",
+    "android": "12 / SDK 32",
+    "screen": "720x1280",
+    "botjsVersionName": "1.0.5",
+    "botjsVersionCode": 10005,
+    "engine": "rhino (第一代)",
+    "targetPackage": "com.ninestudio.qycs.cn",
+    "targetActivity": "com.cocos.game.AppActivity",
+    "gamePid": 4631,
+    "ocrPluginPackage": "org.autojs.autojspro.plugin.mlkit.ocr",
+    "ocrPluginInstalled": true,
+    "accessibilityEnabled": true
+  },
+  "environmentChecks": {
+    "preExecutionAdbAndEngines": [
+      "=== ADB DEVICES ===",
+      "List of devices attached",
+      "127.0.0.1:16384\tdevice",
+      "emulator-5554\tdevice",
+      "",
+      "=== TOP RESUMED ===",
+      "    topResumedActivity=ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+      "  ResumedActivity: ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+      "=== FOCUS ===",
+      "  mCurrentFocus=null",
+      "  mFocusedApp=null",
+      "  mCurrentFocus=Window{c27eb70 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity}",
+      "  mFocusedApp=ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+      "=== PID ===",
+      "4631",
+      "=== SIZE ===",
+      "Physical size: 720x1280",
+      "=== BOTJS VERSION ===",
+      "    versionCode=10005 minSdk=24 targetSdk=33",
+      "    versionName=1.0.5",
+      "=== OCR PLUGIN ===",
+      "package:org.autojs.autojspro.plugin.mlkit.ocr",
+      "=== PRODUCTION HASHES (DEVICE) ===",
+      "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2  auto.js",
+      "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079  button.js",
+      "496716b6ea7b643c0db9722fa67290227239dc9d3b297cc16906f8516e669146  image.js",
+      "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8  input.js",
+      "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020  main.js",
+      "104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9  ocr.js",
+      "=== TARGET OUTPUT PRE-EXISTS ===",
+      "ls: /storage/emulated/0/botjs/mcp/phase-3.4.27-screen.png: No such file or directory",
+      "=== TARGET SCRIPT PRE-EXISTS ===",
+      "ls: /storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js: No such file or directory",
+      "=== MCP ===",
+      "SID=030e8602-f396-4b6c-8bba-c34617f7c7af",
+      "{\"count\":0,\"executions\":[]}"
+    ],
+    "preExecutionGate": {
+      "topResumedActivity": "ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+      "resumedActivity": "ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+      "mCurrentFocus": "Window{c27eb70 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity}",
+      "mFocusedApp": "ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+      "gamePid": 4631,
+      "wmSize": "Physical size: 720x1280",
+      "enginesList": {
+        "count": 0,
+        "executions": []
+      },
+      "targetScreenshotPreExists": false,
+      "targetScriptPreExists": false,
+      "passed": true
+    },
+    "productionModuleSha256": {
+      "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "image.js": "496716b6ea7b643c0db9722fa67290227239dc9d3b297cc16906f8516e669146",
+      "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "main.js": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020",
+      "ocr.js": "104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9"
+    },
+    "deviceProductionHashesMatchBaseline": true
+  },
+  "helper": {
+    "raw": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
+    "sha256": "43760b2bc52407c3887f2677b8ba969cb1067fc47087b391661b8d1cbb04072b",
+    "rawLength": 145,
+    "exactMatchPhase3425": true,
+    "firstColor": "#55b335",
+    "colors": [
+      [
+        2,
+        -27,
+        "#92dd48"
+      ],
+      [
+        -87,
+        -32,
+        "#caf069"
+      ],
+      [
+        88,
+        22,
+        "#8fcf48"
+      ],
+      [
+        -80,
+        36,
+        "#127410"
+      ],
+      [
+        49,
+        0,
+        "#51ab32"
+      ]
+    ],
+    "region": [
+      240,
+      870,
+      240,
+      110
+    ],
+    "thresholdOriginal": 26,
+    "thresholdUsedInFindCall": 26,
+    "noThresholdOverride": true
+  },
+  "probeScript": {
+    "repoPath": "tests/phase-3.4.27-ocr-cross-check.js",
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+    "bytes": 27069,
+    "sha256": "0423ccbae85235a0994eed64ceb0a69d7323e3c3287e02c0e1ace65ba499533f",
+    "deviceSha256": "0423ccbae85235a0994eed64ceb0a69d7323e3c3287e02c0e1ace65ba499533f",
+    "deviceSha256MatchesLocal": true,
+    "staticChecks": {
+      "nodeSyntaxCheck": "PASS",
+      "letDeclarations": 84,
+      "varDeclarations": 0,
+      "constDeclarations": 0,
+      "autoGrantCallSites": 1,
+      "captureScreenCallSites": 1,
+      "buttonToolsFindExecutableCallSites": 1,
+      "buttonToolsFindTextOccurrencesIncludingComment": 2,
+      "buttonToolsClickCallSites": 0,
+      "inputJsReferences": 0,
+      "imagesSaveCallSites": 1,
+      "imagesClipCallSites": 1,
+      "ocrToolsCreateCallSites": 1,
+      "ocrSessionDetectCallSites": 1,
+      "ocrSessionReleaseCallSites": 1,
+      "cropRecycleCallSites": 1,
+      "capturedManualRecycleCallSites": 0,
+      "helperExactMatchPhase3425": true
+    },
+    "fixedOcrCropXywh": [
+      260,
+      890,
+      200,
+      76
+    ],
+    "fixedOcrTargetText": "进入游戏",
+    "findOptions": null
+  },
+  "execution": {
+    "tool": "MCP engines.run_file",
+    "request": {
+      "op": "run_file",
+      "path": "phase-3.4.27-ocr-cross-check.js",
+      "timeoutMs": 60000
+    },
+    "callCount": 1,
+    "retryCount": 0,
+    "mcpIsError": false,
+    "executionId": 17,
+    "scriptExecutionId": 17,
+    "name": "phase-3.4.27-ocr-cross-check.js",
+    "engine": "rhino",
+    "workingDirectory": "/storage/emulated/0/botjs/mcp",
+    "status": "finished",
+    "waited": true,
+    "waitMs": 60000,
+    "durationMs": 13858,
+    "resultReported": false,
+    "consoleCount": 96,
+    "consoleTruncated": false,
+    "postEnginesList": {
+      "count": 0,
+      "executions": []
+    },
+    "finalConsoleStatus": "OCR_CROSS_CHECK_COMPLETED_TARGET_FOUND",
+    "consoleLines": [
+      {
+        "id": 457,
+        "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]"
+      },
+      {
+        "id": 458,
+        "text": "[P3427] START"
+      },
+      {
+        "id": 459,
+        "text": "[P3427] HELPER_RAW: \"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}"
+      },
+      {
+        "id": 460,
+        "text": "[P3427] HELPER_RAW_LENGTH: 145"
+      },
+      {
+        "id": 461,
+        "text": "[P3427] THRESHOLD_ORIGINAL_EXPECTED: 26"
+      },
+      {
+        "id": 462,
+        "text": "[P3427] EXPECTED_PACKAGE: com.ninestudio.qycs.cn"
+      },
+      {
+        "id": 463,
+        "text": "[P3427] EXPECTED_ACTIVITY: com.cocos.game.AppActivity"
+      },
+      {
+        "id": 464,
+        "text": "[P3427] OCR_TARGET_TEXT: 进入游戏"
+      },
+      {
+        "id": 465,
+        "text": "[P3427] OCR_CROP_REGION_XYWH: [260,890,200,76]"
+      },
+      {
+        "id": 466,
+        "text": "[P3427] OCR_CROP_SCREEN_COORDS: left=260, top=890, right=460, bottom=966"
+      },
+      {
+        "id": 467,
+        "text": "[P3427] BEFORE_AUTH_PACKAGE: com.ninestudio.qycs.cn"
+      },
+      {
+        "id": 468,
+        "text": "[P3427] BEFORE_AUTH_ACTIVITY: com.android.systemui.media.MediaProjectionPermissionActivity"
+      },
+      {
+        "id": 469,
+        "text": "[P3427] BEFORE_AUTH_PACKAGE_ERROR: none"
+      },
+      {
+        "id": 470,
+        "text": "[P3427] BEFORE_AUTH_ACTIVITY_ERROR: none"
+      },
+      {
+        "id": 471,
+        "text": "[P3427] PACKAGE_GATE_BEFORE_AUTH: TARGET_GAME"
+      },
+      {
+        "id": 472,
+        "text": "[P3427] ACTIVITY_DIAGNOSTIC_BEFORE_AUTH: com.android.systemui.media.MediaProjectionPermissionActivity | activityError=none | diagnostic only, not blocking"
+      },
+      {
+        "id": 473,
+        "text": "[P3427] AUTO_EXPORT_TYPE: function"
+      },
+      {
+        "id": 474,
+        "text": "[AUTO] 开始自动授权"
+      },
+      {
+        "id": 475,
+        "text": "[AUTO] 等待系统授权按钮（最多 20000ms）"
+      },
+      {
+        "id": 476,
+        "text": "[AUTO] 请求截屏权限"
+      },
+      {
+        "id": 477,
+        "text": "[AUTO] 找到授权按钮: 立即开始"
+      },
+      {
+        "id": 478,
+        "text": "[AUTO] 点击结果: true"
+      },
+      {
+        "id": 479,
+        "text": "[AUTO] 子线程点击状态: true"
+      },
+      {
+        "id": 480,
+        "text": "[AUTO] 截屏权限请求成功"
+      },
+      {
+        "id": 481,
+        "text": "[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2"
+      },
+      {
+        "id": 482,
+        "text": "[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=117"
+      },
+      {
+        "id": 483,
+        "text": "[AUTO] CONFIRM_QUERY: index=2, elapsedMs=269, result=null, consecutiveNull=2, queryCostMs=124"
+      },
+      {
+        "id": 484,
+        "text": "[AUTO] 授权弹窗已消失确认: elapsedMs=394, queries=2, consecutiveNull=2, requiredConsecutiveNull=2"
+      },
+      {
+        "id": 485,
+        "text": "[AUTO] 最终返回: true"
+      },
+      {
+        "id": 486,
+        "text": "[P3427] AUTH_RESULT: true"
+      },
+      {
+        "id": 487,
+        "text": "[P3427] AUTH_RESULT_TYPE: boolean"
+      },
+      {
+        "id": 488,
+        "text": "[P3427] AUTH_OK"
+      },
+      {
+        "id": 489,
+        "text": "[P3427] WAIT_AFTER_AUTH_MS: 1000"
+      },
+      {
+        "id": 490,
+        "text": "[P3427] AFTER_AUTH_PACKAGE: com.ninestudio.qycs.cn"
+      },
+      {
+        "id": 491,
+        "text": "[P3427] AFTER_AUTH_ACTIVITY: com.android.systemui.media.MediaProjectionPermissionActivity"
+      },
+      {
+        "id": 492,
+        "text": "[P3427] AFTER_AUTH_PACKAGE_ERROR: none"
+      },
+      {
+        "id": 493,
+        "text": "[P3427] AFTER_AUTH_ACTIVITY_ERROR: none"
+      },
+      {
+        "id": 494,
+        "text": "[P3427] PACKAGE_GATE_AFTER_AUTH: TARGET_GAME"
+      },
+      {
+        "id": 495,
+        "text": "[P3427] ACTIVITY_DIAGNOSTIC_AFTER_AUTH: com.android.systemui.media.MediaProjectionPermissionActivity | activityError=none | diagnostic only, not blocking"
+      },
+      {
+        "id": 496,
+        "text": "[P3427] CAPTURE_WIDTH: 720"
+      },
+      {
+        "id": 497,
+        "text": "[P3427] CAPTURE_HEIGHT: 1280"
+      },
+      {
+        "id": 498,
+        "text": "[P3427] CAPTURE_SCREEN_NON_NULL"
+      },
+      {
+        "id": 499,
+        "text": "[P3427] CAPTURE_DIMENSION_OK: 720x1280"
+      },
+      {
+        "id": 500,
+        "text": "[P3427] IMAGE_SAVE_RESULT: true"
+      },
+      {
+        "id": 501,
+        "text": "[P3427] IMAGE_SAVE_PATH: /storage/emulated/0/botjs/mcp/phase-3.4.27-screen.png"
+      },
+      {
+        "id": 502,
+        "text": "[P3427] SAVED_FILE_EXISTS: true"
+      },
+      {
+        "id": 503,
+        "text": "[P3427] SAVED_FILE_BYTES: 1091075"
+      },
+      {
+        "id": 504,
+        "text": "[P3427] BUTTON_EXPORT_FIND_TYPE: function"
+      },
+      {
+        "id": 505,
+        "text": "[P3427] FIND_CALL_START: original threshold 26"
+      },
+      {
+        "id": 506,
+        "text": "[BUTTON] 原始 threshold: 26, 实际 threshold: 26"
+      },
+      {
+        "id": 507,
+        "text": "[IMAGE] 多点找色开始"
+      },
+      {
+        "id": 508,
+        "text": "[IMAGE] 多点找色找到坐标: (357, 928)"
+      },
+      {
+        "id": 509,
+        "text": "[P3427] FIND_EXCEPTION: false"
+      },
+      {
+        "id": 510,
+        "text": "[P3427] FIND_ERROR: none"
+      },
+      {
+        "id": 511,
+        "text": "[P3427] FIND_RESULT_JSON: {\"found\":true,\"clicked\":false,\"x\":357,\"y\":928,\"point\":\"{\\\"x\\\":357.0,\\\"y\\\":928.0}\"}"
+      },
+      {
+        "id": 512,
+        "text": "[P3427] FIND_FOUND: true"
+      },
+      {
+        "id": 513,
+        "text": "[P3427] FIND_CLICKED: false"
+      },
+      {
+        "id": 514,
+        "text": "[P3427] FIND_X: 357"
+      },
+      {
+        "id": 515,
+        "text": "[P3427] FIND_Y: 928"
+      },
+      {
+        "id": 516,
+        "text": "[P3427] FIND_POINT_IS_NULL: false"
+      },
+      {
+        "id": 517,
+        "text": "[P3427] FIND_POINT_X: 357"
+      },
+      {
+        "id": 518,
+        "text": "[P3427] FIND_POINT_Y: 928"
+      },
+      {
+        "id": 519,
+        "text": "[P3427] FIND_CALLED: true"
+      },
+      {
+        "id": 520,
+        "text": "[P3427] OCR_BLOCK_START"
+      },
+      {
+        "id": 521,
+        "text": "[P3427] OCR_FIND_FOUND: true"
+      },
+      {
+        "id": 522,
+        "text": "[P3427] OCR_CROP_CLIP_OK: width=200, height=76"
+      },
+      {
+        "id": 523,
+        "text": "[P3427] OCR_CROP_REGION_CHECK: expected=200x76, actual=200x76, ok=true"
+      },
+      {
+        "id": 524,
+        "text": "[P3427] OCR_MODULE_CREATE_TYPE: function"
+      },
+      {
+        "id": 525,
+        "text": "[P3427] OCR_SESSION_CREATED: true"
+      },
+      {
+        "id": 526,
+        "text": "[P3427] OCR_DETECT_CALLED: true"
+      },
+      {
+        "id": 527,
+        "text": "[P3427] OCR_DETECT_EXCEPTION: false"
+      },
+      {
+        "id": 528,
+        "text": "[P3427] OCR_DETECT_ERROR_MESSAGE: none"
+      },
+      {
+        "id": 529,
+        "text": "[P3427] OCR_DETECT_DURATION_MS: 6760"
+      },
+      {
+        "id": 530,
+        "text": "[P3427] OCR_RESULT_IS_ARRAY: true"
+      },
+      {
+        "id": 531,
+        "text": "[P3427] OCR_RESULT_TYPE: object"
+      },
+      {
+        "id": 532,
+        "text": "[P3427] OCR_COUNT: 1"
+      },
+      {
+        "id": 533,
+        "text": "[P3427] OCR_ITEM: {\"index\":0,\"text\":\"进入游戏\",\"confidence\":0.517578125,\"boundsTextLocal\":\"Rect(23, 17 - 176, 51)\",\"boundsLocal\":{\"left\":23,\"top\":17,\"right\":176,\"bottom\":51},\"boundsScreen\":{\"left\":283,\"top\":907,\"right\":436,\"bottom\":941},\"coordinateRule\":\"boundsScreen = cropOrigin + boundsLocal; local bounds are relative to crop image; screen bounds are mapped with crop origin (260,890)\",\"rotation\":0,\"rotationConfidence\":0}"
+      },
+      {
+        "id": 534,
+        "text": "[P3427] OCR_ALL_TEXTS_JSON: [\"进入游戏\"]"
+      },
+      {
+        "id": 535,
+        "text": "[P3427] OCR_TEXT_JOINED: 进入游戏"
+      },
+      {
+        "id": 536,
+        "text": "[P3427] OCR_TARGET_TEXT_EXACT: 进入游戏"
+      },
+      {
+        "id": 537,
+        "text": "[P3427] OCR_TARGET_EXACT_HIT: true"
+      },
+      {
+        "id": 538,
+        "text": "[P3427] OCR_TARGET_HIT_COUNT: 1"
+      },
+      {
+        "id": 539,
+        "text": "[P3427] OCR_TARGET_FIRST_INDEX: 0"
+      },
+      {
+        "id": 540,
+        "text": "[P3427] OCR_TARGET_FIRST_CONFIDENCE: 0.517578125"
+      },
+      {
+        "id": 541,
+        "text": "[P3427] OCR_TARGET_FIRST_BOUNDS_LOCAL_JSON: {\"left\":23,\"top\":17,\"right\":176,\"bottom\":51}"
+      },
+      {
+        "id": 542,
+        "text": "[P3427] OCR_TARGET_FIRST_BOUNDS_SCREEN_JSON: {\"left\":283,\"top\":907,\"right\":436,\"bottom\":941}"
+      },
+      {
+        "id": 543,
+        "text": "[P3427] OCR_RELEASE_OK: true"
+      },
+      {
+        "id": 544,
+        "text": "[P3427] CROP_RECYCLE_OK: true"
+      },
+      {
+        "id": 545,
+        "text": "[P3427] OCR_RESOURCE_STATE: cropCreated=true, cropRecycled=true, ocrSessionCreated=true, ocrSessionReleased=true, cropRecycleError=none, ocrReleaseError=none"
+      },
+      {
+        "id": 546,
+        "text": "[P3427] RESOURCE_RELEASE: captureScreen image is auto-managed and must not be recycled; crop and OCR session handled in OCR block"
+      },
+      {
+        "id": 547,
+        "text": "[P3427] OCR_ATTEMPTED: true"
+      },
+      {
+        "id": 548,
+        "text": "[P3427] OCR_STATUS: OCR_CROSS_CHECK_COMPLETED_TARGET_FOUND"
+      },
+      {
+        "id": 549,
+        "text": "[P3427] FIND_WAS_FOUND: true"
+      },
+      {
+        "id": 550,
+        "text": "[P3427] SAVE_OK: true"
+      },
+      {
+        "id": 551,
+        "text": "[P3427] STATUS: OCR_CROSS_CHECK_COMPLETED_TARGET_FOUND"
+      },
+      {
+        "id": 552,
+        "text": "[P3427] END"
+      }
+    ],
+    "rawResponse": {
+      "executionId": 17,
+      "scriptExecutionId": 17,
+      "name": "phase-3.4.27-ocr-cross-check.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 13858,
+      "resultReported": false,
+      "console": [
+        {
+          "id": 457,
+          "time": 1798781802354,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 458,
+          "time": 1798781802388,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] START",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 459,
+          "time": 1798781802389,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] HELPER_RAW: \"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 460,
+          "time": 1798781802390,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] HELPER_RAW_LENGTH: 145",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 461,
+          "time": 1798781802391,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] THRESHOLD_ORIGINAL_EXPECTED: 26",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 462,
+          "time": 1798781802392,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] EXPECTED_PACKAGE: com.ninestudio.qycs.cn",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 463,
+          "time": 1798781802393,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] EXPECTED_ACTIVITY: com.cocos.game.AppActivity",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 464,
+          "time": 1798781802394,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_TARGET_TEXT: 进入游戏",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 465,
+          "time": 1798781802395,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_CROP_REGION_XYWH: [260,890,200,76]",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 466,
+          "time": 1798781802396,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_CROP_SCREEN_COORDS: left=260, top=890, right=460, bottom=966",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 467,
+          "time": 1798781802408,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] BEFORE_AUTH_PACKAGE: com.ninestudio.qycs.cn",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 468,
+          "time": 1798781802409,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] BEFORE_AUTH_ACTIVITY: com.android.systemui.media.MediaProjectionPermissionActivity",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 469,
+          "time": 1798781802410,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] BEFORE_AUTH_PACKAGE_ERROR: none",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 470,
+          "time": 1798781802410,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] BEFORE_AUTH_ACTIVITY_ERROR: none",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 471,
+          "time": 1798781802411,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] PACKAGE_GATE_BEFORE_AUTH: TARGET_GAME",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 472,
+          "time": 1798781802412,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] ACTIVITY_DIAGNOSTIC_BEFORE_AUTH: com.android.systemui.media.MediaProjectionPermissionActivity | activityError=none | diagnostic only, not blocking",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 473,
+          "time": 1798781802445,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] AUTO_EXPORT_TYPE: function",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 474,
+          "time": 1798781802446,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 开始自动授权",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 475,
+          "time": 1798781802457,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 等待系统授权按钮（最多 20000ms）",
+          "thread": "Script-17 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 476,
+          "time": 1798781802760,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 请求截屏权限",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 477,
+          "time": 1798781804295,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 找到授权按钮: 立即开始",
+          "thread": "Script-17 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 478,
+          "time": 1798781804320,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 点击结果: true",
+          "thread": "Script-17 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 479,
+          "time": 1798781804665,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 子线程点击状态: true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 480,
+          "time": 1798781804666,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 截屏权限请求成功",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 481,
+          "time": 1798781804666,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 482,
+          "time": 1798781804784,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=117",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 483,
+          "time": 1798781805061,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] CONFIRM_QUERY: index=2, elapsedMs=269, result=null, consecutiveNull=2, queryCostMs=124",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 484,
+          "time": 1798781805061,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 授权弹窗已消失确认: elapsedMs=394, queries=2, consecutiveNull=2, requiredConsecutiveNull=2",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 485,
+          "time": 1798781805062,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 最终返回: true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 486,
+          "time": 1798781805063,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] AUTH_RESULT: true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 487,
+          "time": 1798781805063,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] AUTH_RESULT_TYPE: boolean",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 488,
+          "time": 1798781805064,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] AUTH_OK",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 489,
+          "time": 1798781806065,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] WAIT_AFTER_AUTH_MS: 1000",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 490,
+          "time": 1798781806081,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] AFTER_AUTH_PACKAGE: com.ninestudio.qycs.cn",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 491,
+          "time": 1798781806082,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] AFTER_AUTH_ACTIVITY: com.android.systemui.media.MediaProjectionPermissionActivity",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 492,
+          "time": 1798781806084,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] AFTER_AUTH_PACKAGE_ERROR: none",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 493,
+          "time": 1798781806085,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] AFTER_AUTH_ACTIVITY_ERROR: none",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 494,
+          "time": 1798781806086,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] PACKAGE_GATE_AFTER_AUTH: TARGET_GAME",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 495,
+          "time": 1798781806087,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] ACTIVITY_DIAGNOSTIC_AFTER_AUTH: com.android.systemui.media.MediaProjectionPermissionActivity | activityError=none | diagnostic only, not blocking",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 496,
+          "time": 1798781806093,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] CAPTURE_WIDTH: 720",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 497,
+          "time": 1798781806095,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] CAPTURE_HEIGHT: 1280",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 498,
+          "time": 1798781806096,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] CAPTURE_SCREEN_NON_NULL",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 499,
+          "time": 1798781806098,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] CAPTURE_DIMENSION_OK: 720x1280",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 500,
+          "time": 1798781807795,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] IMAGE_SAVE_RESULT: true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 501,
+          "time": 1798781807797,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] IMAGE_SAVE_PATH: /storage/emulated/0/botjs/mcp/phase-3.4.27-screen.png",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 502,
+          "time": 1798781807798,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] SAVED_FILE_EXISTS: true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 503,
+          "time": 1798781807799,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] SAVED_FILE_BYTES: 1091075",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 504,
+          "time": 1798781807863,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] BUTTON_EXPORT_FIND_TYPE: function",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 505,
+          "time": 1798781807864,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] FIND_CALL_START: original threshold 26",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 506,
+          "time": 1798781807872,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[BUTTON] 原始 threshold: 26, 实际 threshold: 26",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 507,
+          "time": 1798781807873,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 多点找色开始",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 508,
+          "time": 1798781807880,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 多点找色找到坐标: (357, 928)",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 509,
+          "time": 1798781807881,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] FIND_EXCEPTION: false",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 510,
+          "time": 1798781807882,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] FIND_ERROR: none",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 511,
+          "time": 1798781807884,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] FIND_RESULT_JSON: {\"found\":true,\"clicked\":false,\"x\":357,\"y\":928,\"point\":\"{\\\"x\\\":357.0,\\\"y\\\":928.0}\"}",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 512,
+          "time": 1798781807885,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] FIND_FOUND: true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 513,
+          "time": 1798781807886,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] FIND_CLICKED: false",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 514,
+          "time": 1798781807887,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] FIND_X: 357",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 515,
+          "time": 1798781807888,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] FIND_Y: 928",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 516,
+          "time": 1798781807890,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] FIND_POINT_IS_NULL: false",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 517,
+          "time": 1798781807891,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] FIND_POINT_X: 357",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 518,
+          "time": 1798781807892,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] FIND_POINT_Y: 928",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 519,
+          "time": 1798781807902,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] FIND_CALLED: true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 520,
+          "time": 1798781807904,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_BLOCK_START",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 521,
+          "time": 1798781807908,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_FIND_FOUND: true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 522,
+          "time": 1798781807913,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_CROP_CLIP_OK: width=200, height=76",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 523,
+          "time": 1798781807914,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_CROP_REGION_CHECK: expected=200x76, actual=200x76, ok=true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 524,
+          "time": 1798781807934,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_MODULE_CREATE_TYPE: function",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 525,
+          "time": 1798781808516,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_SESSION_CREATED: true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 526,
+          "time": 1798781815280,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_DETECT_CALLED: true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 527,
+          "time": 1798781815281,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_DETECT_EXCEPTION: false",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 528,
+          "time": 1798781815283,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_DETECT_ERROR_MESSAGE: none",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 529,
+          "time": 1798781815284,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_DETECT_DURATION_MS: 6760",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 530,
+          "time": 1798781815285,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_RESULT_IS_ARRAY: true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 531,
+          "time": 1798781815286,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_RESULT_TYPE: object",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 532,
+          "time": 1798781815287,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_COUNT: 1",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 533,
+          "time": 1798781815291,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_ITEM: {\"index\":0,\"text\":\"进入游戏\",\"confidence\":0.517578125,\"boundsTextLocal\":\"Rect(23, 17 - 176, 51)\",\"boundsLocal\":{\"left\":23,\"top\":17,\"right\":176,\"bottom\":51},\"boundsScreen\":{\"left\":283,\"top\":907,\"right\":436,\"bottom\":941},\"coordinateRule\":\"boundsScreen = cropOrigin + boundsLocal; local bounds are relative to crop image; screen bounds are mapped with crop origin (260,890)\",\"rotation\":0,\"rotationConfidence\":0}",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 534,
+          "time": 1798781815293,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_ALL_TEXTS_JSON: [\"进入游戏\"]",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 535,
+          "time": 1798781815293,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_TEXT_JOINED: 进入游戏",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 536,
+          "time": 1798781815294,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_TARGET_TEXT_EXACT: 进入游戏",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 537,
+          "time": 1798781815295,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_TARGET_EXACT_HIT: true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 538,
+          "time": 1798781815295,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_TARGET_HIT_COUNT: 1",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 539,
+          "time": 1798781815296,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_TARGET_FIRST_INDEX: 0",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 540,
+          "time": 1798781815298,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_TARGET_FIRST_CONFIDENCE: 0.517578125",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 541,
+          "time": 1798781815299,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_TARGET_FIRST_BOUNDS_LOCAL_JSON: {\"left\":23,\"top\":17,\"right\":176,\"bottom\":51}",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 542,
+          "time": 1798781815301,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_TARGET_FIRST_BOUNDS_SCREEN_JSON: {\"left\":283,\"top\":907,\"right\":436,\"bottom\":941}",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 543,
+          "time": 1798781815305,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_RELEASE_OK: true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 544,
+          "time": 1798781815323,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] CROP_RECYCLE_OK: true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 545,
+          "time": 1798781815325,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_RESOURCE_STATE: cropCreated=true, cropRecycled=true, ocrSessionCreated=true, ocrSessionReleased=true, cropRecycleError=none, ocrReleaseError=none",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 546,
+          "time": 1798781815326,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] RESOURCE_RELEASE: captureScreen image is auto-managed and must not be recycled; crop and OCR session handled in OCR block",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 547,
+          "time": 1798781815326,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_ATTEMPTED: true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 548,
+          "time": 1798781815327,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] OCR_STATUS: OCR_CROSS_CHECK_COMPLETED_TARGET_FOUND",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 549,
+          "time": 1798781815328,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] FIND_WAS_FOUND: true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 550,
+          "time": 1798781815328,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] SAVE_OK: true",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 551,
+          "time": 1798781815329,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] STATUS: OCR_CROSS_CHECK_COMPLETED_TARGET_FOUND",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        },
+        {
+          "id": 552,
+          "time": 1798781815337,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3427] END",
+          "thread": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "threadName": "Script-17 Main [/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.27-ocr-cross-check.js",
+          "scriptExecutionId": 17
+        }
+      ],
+      "consoleCount": 96,
+      "consoleTruncated": false
+    }
+  },
+  "autoAuthorization": {
+    "autoGrantCalled": true,
+    "foundAuthorizationButtonText": "立即开始",
+    "authorizationButtonClickResult": true,
+    "permissionGranted": true,
+    "dialogGoneQueries": 2,
+    "dialogGoneElapsedMs": 394,
+    "autoGrantFinalReturn": true,
+    "waitAfterAuthMs": 1000,
+    "note": "auto.js 自动点击的是 Android 系统截屏授权按钮「立即开始」，不是游戏按钮；游戏输入 0。"
+  },
+  "foregroundGate": {
+    "beforeAuth": {
+      "currentPackage": "com.ninestudio.qycs.cn",
+      "currentActivityDiagnostic": "com.android.systemui.media.MediaProjectionPermissionActivity",
+      "packageError": "none",
+      "activityError": "none",
+      "packageGate": "TARGET_GAME",
+      "activityBlocking": false
+    },
+    "afterAuth": {
+      "currentPackage": "com.ninestudio.qycs.cn",
+      "currentActivityDiagnostic": "com.android.systemui.media.MediaProjectionPermissionActivity",
+      "packageError": "none",
+      "activityError": "none",
+      "packageGate": "TARGET_GAME",
+      "activityBlocking": false
+    },
+    "bothPackageGatesPassed": true,
+    "activityValueDiagnosticOnly": true
+  },
+  "captureAndSave": {
+    "captureScreenCallCount": 1,
+    "capturedImageNonNull": true,
+    "width": 720,
+    "height": 1280,
+    "dimensionCheck": "PASS 720x1280",
+    "sameImageObjectUsedForFindClipAndSave": true,
+    "imagesSaveCallCount": 1,
+    "imagesSaveResult": true,
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.27-screen.png",
+    "savedFileExists": true,
+    "savedFileBytes": 1091075
+  },
+  "nativeFind": {
+    "callChain": "buttonTools.find() -> button.js -> image.js findMultiColors() -> images.findMultiColors()",
+    "callCount": 1,
+    "options": null,
+    "originalThreshold": 26,
+    "actualThreshold": 26,
+    "productionThresholdLog": "[BUTTON] 原始 threshold: 26, 实际 threshold: 26",
+    "called": true,
+    "exceptionOccurred": false,
+    "errorMessage": "none",
+    "found": true,
+    "clicked": false,
+    "x": 357,
+    "y": 928,
+    "pointIsNull": false,
+    "point": {
+      "x": 357.0,
+      "y": 928.0
+    },
+    "resultJsonLog": "{\"found\":true,\"clicked\":false,\"x\":357,\"y\":928,\"point\":\"{\\\"x\\\":357.0,\\\"y\\\":928.0}\"}",
+    "buttonToolsClickCallCount": 0,
+    "inputJsCallCount": 0,
+    "gameInputCount": 0,
+    "retryCount": 0
+  },
+  "ocr": {
+    "productionModule": "ocr.js",
+    "productionModuleSha256": "104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9",
+    "pluginPackage": "org.autojs.autojspro.plugin.mlkit.ocr",
+    "interface": "ocrTools.create() -> session.detect(crop) -> session.release()",
+    "ocrToolsCreateCallCount": 1,
+    "ocrSessionCreated": true,
+    "ocrDetectCallCount": 1,
+    "ocrDetectArgument": "crop from images.clip(captured, 260, 890, 200, 76)",
+    "ocrDetectException": false,
+    "ocrDetectErrorMessage": "none",
+    "ocrDetectDurationMs": 6760,
+    "ocrResultIsArray": true,
+    "ocrResultType": "object",
+    "ocrResultCount": 1,
+    "crop": {
+      "imagesClipCallCount": 1,
+      "regionXywh": [
+        260,
+        890,
+        200,
+        76
+      ],
+      "screenCoords": {
+        "left": 260,
+        "top": 890,
+        "right": 460,
+        "bottom": 966
+      },
+      "width": 200,
+      "height": 76,
+      "dimensionCheck": "PASS 200x76",
+      "created": true,
+      "recycled": true,
+      "recycleException": "none"
+    },
+    "targetText": "进入游戏",
+    "targetTextExactMatchRule": "仅当单条 OCR item.text === 进入游戏 时记为命中；不 trim、不做子串匹配、不跨 item 拼接、不纠错、不把部分文字当命中。",
+    "targetExactHit": true,
+    "targetHitCount": 1,
+    "targetFirstIndex": 0,
+    "targetConfidence": 0.517578125,
+    "targetConfidenceRaw": 0.517578125,
+    "targetConfidenceNote": "任务书未规定数值阈值；单条结果完整精确命中，confidence 0.517578125 高于 0.5 但属中等置信度，非高置信度；未使用部分文字或异常结果作为命中。",
+    "allTexts": [
+      "进入游戏"
+    ],
+    "textJoined": "进入游戏",
+    "items": [
+      {
+        "index": 0,
+        "text": "进入游戏",
+        "confidence": 0.517578125,
+        "boundsTextLocal": "Rect(23, 17 - 176, 51)",
+        "boundsLocal": {
+          "left": 23,
+          "top": 17,
+          "right": 176,
+          "bottom": 51
+        },
+        "boundsScreen": {
+          "left": 283,
+          "top": 907,
+          "right": 436,
+          "bottom": 941
+        },
+        "coordinateRule": "boundsScreen = cropOrigin + boundsLocal; local bounds are relative to crop image; screen bounds are mapped with crop origin (260,890)",
+        "rotation": 0,
+        "rotationConfidence": 0
+      }
+    ],
+    "targetBoundsLocal": {
+      "left": 23,
+      "top": 17,
+      "right": 176,
+      "bottom": 51
+    },
+    "targetBoundsLocalString": "Rect(23, 17 - 176, 51)",
+    "targetBoundsLocalInCrop": true,
+    "coordinateRule": "local bounds 是裁剪图局部坐标；screen bounds = cropOrigin(260,890) + local bounds。",
+    "targetBoundsScreen": {
+      "left": 283,
+      "top": 907,
+      "right": 436,
+      "bottom": 941
+    },
+    "targetBoundsScreenSize": {
+      "width": 153,
+      "height": 34
+    },
+    "buttonGeometryReference": {
+      "historicalVisualBboxXyxy": [
+        255,
+        886,
+        464,
+        969
+      ],
+      "currentFrameGreenHeuristicBboxXyxy": [
+        256,
+        887,
+        464,
+        964
+      ],
+      "note": "仅离线几何参考：historicalVisualBbox 来自 Phase 3.4.24 两帧 HSV 启发式；currentFrameGreenHeuristicBbox 为本次证据截图离线绿色像素启发式，不是生产输出。"
+    },
+    "targetBoundsInsideHistoricalButtonBbox": true,
+    "targetBoundsInsideCurrentGreenBbox": true,
+    "marginsVsHistoricalButtonBbox": {
+      "left": 28,
+      "top": 21,
+      "right": 28,
+      "bottom": 28
+    },
+    "marginsVsCurrentGreenBbox": {
+      "left": 27,
+      "top": 20,
+      "right": 28,
+      "bottom": 23
+    },
+    "semanticCrossCheck": "找色命中 (357,928) 位于绿色按钮内部；OCR 单条完整文本「进入游戏」的屏幕映射边界 [283,907,436,941] 完全位于按钮内，位置与按钮文字相符。"
+  },
+  "resourceRelease": {
+    "ocrSessionCreated": true,
+    "ocrSessionReleased": true,
+    "ocrReleaseError": "none",
+    "cropCreated": true,
+    "cropRecycled": true,
+    "cropRecycleError": "none",
+    "captureScreenImageRecycled": false,
+    "captureScreenRecyclePolicy": "images.captureScreen() 返回的 Image 属于自动回收资源，禁止手动 recycle()。",
+    "resourceStateLog": "[P3427] OCR_RESOURCE_STATE: cropCreated=true, cropRecycled=true, ocrSessionCreated=true, ocrSessionReleased=true, cropRecycleError=none, ocrReleaseError=none",
+    "resourceReleaseLog": "[P3427] RESOURCE_RELEASE: captureScreen image is auto-managed and must not be recycled; crop and OCR session handled in OCR block",
+    "note": "crop 在 finally 中 crop.recycle() 成功；OCR session 在 finally 中 session.release() 成功；未手动回收 captureScreen 原图；脚本正常 END，执行后 engines.list 为空。"
+  },
+  "screenshot": {
+    "repoPath": "evidence/phase-3.4.27-screen.png",
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.27-screen.png",
+    "bytes": 1091075,
+    "sha256": "638c513c646453227191ac9813703eff96309737006ab9b9ca419f9ece47bc7c",
+    "deviceSha256": "638c513c646453227191ac9813703eff96309737006ab9b9ca419f9ece47bc7c",
+    "deviceSha256MatchesLocal": true,
+    "pngSignatureHex": "89504e470d0a1a0a",
+    "decodable": true,
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 720,
+    "height": 1280,
+    "manualInspection": "完整 720x1280 PNG；画面为《次神：光之觉醒》登录页，绿色「进入游戏」按钮与白色文字清晰，无系统截屏授权弹窗，无模态遮罩；左上角 MCP 运行面板、顶部调试条、右侧 BJ 按钮为常驻非模态调试浮层，与历史截图同类，未遮挡目标按钮。",
+    "offlineGreenButtonBboxXyxy": [
+      256,
+      887,
+      464,
+      964
+    ]
+  },
+  "postRun": {
+    "adbReadOnlyEvidence": [
+      "=== TOP RESUMED ===",
+      "    topResumedActivity=ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+      "  ResumedActivity: ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+      "=== FOCUS ===",
+      "  mCurrentFocus=null",
+      "  mFocusedApp=null",
+      "  mCurrentFocus=Window{c27eb70 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity}",
+      "  mFocusedApp=ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+      "=== PID ===",
+      "4631",
+      "=== OUTPUT ===",
+      "-rw-rw---- 1 u0_a39 media_rw 1091075 2027-01-01 13:36 /storage/emulated/0/botjs/mcp/phase-3.4.27-screen.png",
+      "=== PRODUCTION HASHES ===",
+      "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2  auto.js",
+      "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079  button.js",
+      "496716b6ea7b643c0db9722fa67290227239dc9d3b297cc16906f8516e669146  image.js",
+      "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8  input.js",
+      "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020  main.js",
+      "104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9  ocr.js"
+    ],
+    "topResumedActivity": "ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+    "resumedActivity": "ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+    "mCurrentFocus": "Window{c27eb70 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity}",
+    "mFocusedApp": "ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+    "gamePid": 4631,
+    "pidUnchanged": true,
+    "enginesList": {
+      "count": 0,
+      "executions": []
+    },
+    "deviceScreenshotBytes": 1091075,
+    "deviceScreenshotSha256": "638c513c646453227191ac9813703eff96309737006ab9b9ca419f9ece47bc7c",
+    "deviceScreenshotMatchesLocal": true,
+    "deviceProductionHashesUnchanged": true
+  },
+  "operationCounts": {
+    "mcpInitialize": 2,
+    "mcpEnginesList": 2,
+    "runFile": 1,
+    "runFileRetry": 0,
+    "adbPush": 1,
+    "adbPull": 1,
+    "adbReadOnlyChecks": "多次（仅 devices/dumpsys/pidof/wm size/pm list/ls/sha256sum，不改变设备状态）",
+    "autoGrantCall": 1,
+    "systemAuthorizationButtonAutoClick": 1,
+    "gameButtonClick": 0,
+    "gameInput": 0,
+    "gameKeyOrSwipe": 0,
+    "captureScreen": 1,
+    "buttonToolsFind": 1,
+    "buttonToolsClick": 0,
+    "inputJs": 0,
+    "imagesSave": 1,
+    "imagesClip": 1,
+    "ocrCreate": 1,
+    "ocrDetect": 1,
+    "ocrRelease": 1,
+    "cropRecycle": 1,
+    "retry": 0,
+    "gameLaunchStopSwitch": 0,
+    "botjsOrGameRestart": 0,
+    "systemSettingChange": 0,
+    "forceForegroundSwitch": 0,
+    "productionCodeModification": 0,
+    "existingFileModification": 0,
+    "zip": 0
+  },
+  "acceptanceEvidence": {
+    "findFoundTrue": true,
+    "findCoordinates": [
+      357,
+      928
+    ],
+    "findThresholdOriginalAndActual": [
+      26,
+      26
+    ],
+    "ocrTargetExactHit": true,
+    "ocrTargetText": "进入游戏",
+    "ocrTargetConfidence": 0.517578125,
+    "ocrTargetConfidenceAboveHalf": true,
+    "ocrTargetBoundsLocal": {
+      "left": 23,
+      "top": 17,
+      "right": 176,
+      "bottom": 51
+    },
+    "ocrTargetBoundsScreen": {
+      "left": 283,
+      "top": 907,
+      "right": 436,
+      "bottom": 941
+    },
+    "ocrTargetBoundsMatchButtonPosition": true,
+    "noPartialTextUsedForConfirmation": true,
+    "noLowConfidenceOnlyResultUsedForConfirmation": true,
+    "resourcesReleased": true,
+    "screenshotValidAndRecognizable": true,
+    "jsonParseable": true,
+    "productionCodeChanges": 0,
+    "gameInputCount": 0,
+    "retryCount": 0,
+    "confidenceReviewNote": "confidence=0.517578125 为原始值；完整文本精确匹配且边界吻合。任务书未给数值阈值，审核方若设更高阈值可据原值复核。"
+  }
+}
