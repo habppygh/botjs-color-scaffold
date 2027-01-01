@@ -1,10 +1,13 @@
 {
   "phase": "3.4.28",
-  "revision": "3.4.28.2",
-  "revision_name": "auto.js 授权等待线程生命周期与超时行为静态审计",
+  "revision": "3.4.28.3",
+  "revision_name": "统一截图权限门禁与授权线程安全收尾方案设计",
+  "previous_revision": "3.4.28.2",
+  "previous_revision_name": "auto.js 授权等待线程生命周期与超时行为静态审计",
+  "previous_status": "DESIGN_ONLY_STATIC_AUDIT_THREAD_LIFECYCLE_RISK_UNRESOLVED_REAL_CLICK_PROHIBITED",
   "name": "进入游戏按钮单次点击前安全门禁设计与静态审核",
-  "status": "DESIGN_ONLY_STATIC_AUDIT_THREAD_LIFECYCLE_RISK_UNRESOLVED_REAL_CLICK_PROHIBITED",
-  "verdict_scope": "仅提交/修订静态安全设计并完成静态线程生命周期审计；不执行设备脚本/ADB/系统授权触发/游戏输入；当前 G2 无法保证失败后不再发生系统授权点击，明确禁止进入真实点击阶段；PASS 或审计完成均不代表真实点击获授权",
+  "status": "DESIGN_ONLY_STATIC_ARCHITECTURE_AUDIT_UNIFIED_PERMISSION_GATE_REAL_CLICK_PROHIBITED",
+  "verdict_scope": "仅提交/修订静态安全设计、线程生命周期静态审计及 Phase 3.4.28.3 统一截图权限门禁与授权线程安全收尾方案设计；不执行设备脚本/ADB/系统授权触发/游戏输入；当前设计给出权限门禁和方案 A 线程收尾方向，但生产代码尚未实现且线程 API 实机行为待后续验证；真实点击阶段继续禁止",
   "baseline": {
     "repository": "habppygh/botjs-color-scaffold",
     "branch": "main",
@@ -12,6 +15,9 @@
     "original_design_baseline_head": "ebbd28ac06e8775e2273aff2a75f1867dec96231",
     "phase_3428_design_head": "86b258337ef39476fbcd428844cb1a387acd90d6",
     "baseline_note": "Phase 3.4.28.2 静态审计基线为 Phase 3.4.28.1 最终 HEAD a2592ca85b0ce647b07404c0e8ac63c56faace63；Phase 3.4.28 设计提交 86b258337ef39476fbcd428844cb1a387acd90d6；原始 Phase 3.4.28 设计基线 ebbd28ac06e8775e2273aff2a75f1867dec96231",
+    "phase_34282_final_head": "aa550a9eb8a410ea224fdfac3d446ede3c994082",
+    "phase_34283_baseline_head": "e7ee695abf87eaa7a63db2d6438d88e1e8c0f079",
+    "phase_34283_baseline_note": "Phase 3.4.28.3 设计基线为当前 HEAD e7ee695abf87eaa7a63db2d6438d88e1e8c0f079（包含 3.4.28.2 之后的 README 提交）；Phase 3.4.28.2 最终 HEAD 为 aa550a9eb8a410ea224fdfac3d446ede3c994082；历史基线字段保留不覆盖",
     "device": "MuMu / Android 12 / 720x1280",
     "botjs": "1.0.5 / 10005，第一代 Rhino",
     "target_package": "com.ninestudio.qycs.cn",
@@ -46,7 +52,10 @@
     "real_click_phase_prohibited": true,
     "static_revision_only": true,
     "static_audit_only": true,
-    "mcp_api_docs_readonly_used": true
+    "mcp_api_docs_readonly_used": true,
+    "phase_34283_architecture_design_only": true,
+    "phase_34283_device_test_authorized": false,
+    "phase_34283_production_code_modified": false
   },
   "reused_verified_inputs": {
     "helper_raw_string": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
@@ -620,6 +629,382 @@
     "thread_lifecycle_risk_unresolved": true,
     "real_click_phase_prohibited": true,
     "planning_note": "设计为静态方案，本阶段（3.4.28.2）仅新增 auto.js 授权等待线程生命周期静态审计，不新增测试脚本、不执行设备脚本、不触发系统授权弹窗、不点击游戏、不修改生产代码"
+  },
+  "phase_34283_unified_permission_gate_design": {
+    "phase": "3.4.28.3",
+    "title": "统一截图权限门禁与授权线程安全收尾方案设计",
+    "baseline_head": "e7ee695abf87eaa7a63db2d6438d88e1e8c0f079",
+    "predecessor_final_head": "aa550a9eb8a410ea224fdfac3d446ede3c994082",
+    "status": "DESIGN_ONLY_STATIC_ARCHITECTURE_AUDIT_UNIFIED_PERMISSION_GATE_REAL_CLICK_PROHIBITED",
+    "scope": {
+      "architecture_design_only": true,
+      "production_code_modified": false,
+      "new_files_added": false,
+      "new_test_script_created": false,
+      "new_framework_created": false,
+      "device_script_executed": false,
+      "adb_commands_executed": false,
+      "system_auth_dialog_triggered": false,
+      "system_auth_click_occurred": false,
+      "game_input_count": 0,
+      "game_click_count": 0,
+      "zip_created": false,
+      "real_click_phase_prohibited": true,
+      "modified_files_only": [
+        "reports/phase-3.4.28-click-safety-design.md",
+        "evidence/phase-3.4.28-click-safety-design.json"
+      ]
+    },
+    "mcp_api_docs_verification": {
+      "client_name": "verify-agent",
+      "read_only_queries": true,
+      "mcp_docs_note": "mcp_docs 只读本地 MCP 使用手册，不索引 JS API 名称；搜索 getScreenCaptureOptions/requestScreenCapture 返回 0 条不能说明 API 不存在；搜索“截图权限”命中 automation 提示：截图权限、OCR 模型、YOLO 模型，运行时仍需确认。",
+      "api_docs_queries": [
+        {
+          "query": "api_docs op=index engine=rhino q=images",
+          "result": "ok=true，命中 1 页：module=images，title=images - 图片处理，url=https://docs.botjs.org/rhino/api/images.html"
+        },
+        {
+          "query": "api_docs op=url engine=rhino module=images",
+          "result": "images - 图片处理，https://docs.botjs.org/rhino/api/images.html"
+        },
+        {
+          "query": "api_docs op=url engine=rhino module=ui/permission-guide",
+          "result": "权限引导，https://docs.botjs.org/rhino/api/ui/permission-guide.html"
+        },
+        {
+          "query": "api_docs op=url engine=rhino module=auto/selector",
+          "result": "选择器，https://docs.botjs.org/rhino/api/auto/selector.html"
+        },
+        {
+          "query": "api_docs op=url engine=rhino module=auto/uiobject",
+          "result": "控件和控件集合，https://docs.botjs.org/rhino/api/auto/uiobject.html"
+        },
+        {
+          "query": "api_docs op=url engine=rhino module=threads",
+          "result": "threads - 多线程，https://docs.botjs.org/rhino/api/threads.html"
+        },
+        {
+          "query": "api_docs op=index engine=rhino",
+          "result": "ok=true，count=77，确认 images、ui/permission-guide、auto/selector、auto/uiobject、threads 均为 Rhino 第一代文档页"
+        }
+      ],
+      "official_pages_readonly": [
+        "https://docs.botjs.org/rhino/api/images.html",
+        "https://docs.botjs.org/rhino/api/ui/permission-guide.html",
+        "https://docs.botjs.org/rhino/api/auto/selector.html",
+        "https://docs.botjs.org/rhino/api/auto/uiobject.html",
+        "https://docs.botjs.org/rhino/api/threads.html"
+      ],
+      "api_facts": [
+        {
+          "api": "$images.getScreenCaptureOptions()",
+          "official_exists": true,
+          "official_url": "https://docs.botjs.org/rhino/api/images.html",
+          "official_guarantee": "返回当前截图配置选项对象；如果并未申请截图权限，则返回 null；返回对象字段包括 width、height、orientation、density、async；权限引导页将其列为截图权限“状态判断”API",
+          "not_guaranteed": "未给出 width/height 等字段的业务有效性阈值；未说明查询异常代表无权限；未给出权限被系统撤销后的专门恢复流程",
+          "current_production_usage": "auto.js:26-37（第28行调用）；异常分支目前记录后继续申请，不符合 fail-closed",
+          "device_verification_status": "历史 Phase 2.8.6 实测无权限返回 null；Phase 2.8.9 实测申请后返回对象；新门禁集成待后续授权设备验证",
+          "must_device_test_later": true
+        },
+        {
+          "api": "images.requestScreenCapture([landscape]) / $images.requestScreenCapture(options)",
+          "official_exists": true,
+          "official_url": "https://docs.botjs.org/rhino/api/images.html",
+          "official_guarantee": "向系统申请屏幕截图权限并返回是否请求成功；第一次使用弹出系统截图权限请求；只是申请不执行截图；若已有截图权限则抛出异常；截图权限不能在脚本引擎之间共享；可作为全局函数 requestScreenCapture() 使用",
+          "not_guaranteed": "未逐项说明系统拒绝、取消、后台弹窗阻塞、异常的具体类型/返回细节；未保证任意后台界面一定弹出或不阻塞",
+          "current_production_usage": "auto.js:81 调用全局 requestScreenCapture()，无 try/catch",
+          "device_verification_status": "正常授权路径在 Phase 2.8.9 历史验证；失败/异常/取消/后台阻塞路径待后续授权设备验证",
+          "must_device_test_later": true
+        },
+        {
+          "api": "captureScreen() / images.captureScreen()",
+          "official_exists": true,
+          "official_url": "https://docs.botjs.org/rhino/api/images.html",
+          "official_guarantee": "截取当前屏幕并返回 Image；不会返回 null；没有截图权限时抛出 SecurityException；返回的 Image 不需要且禁止手动 recycle()；申请成功后可能需要几百 ms 才有截图可用",
+          "not_guaranteed": "未保证申请成功后立即截图即可用；未保证两次调用不是同一 Image 实例；未给出无权限外的所有异常类型",
+          "current_production_usage": "main.js:115、main.js:155；测试脚本另有 12 处直接调用",
+          "device_verification_status": "历史已有截图成功证据；新统一截图入口仍需后续设备验证",
+          "must_device_test_later": true
+        },
+        {
+          "api": "threads.start(action)",
+          "official_exists": true,
+          "official_url": "https://docs.botjs.org/rhino/api/threads.html",
+          "official_guarantee": "启动新线程执行 action，返回 Thread 对象；通过 threads.start() 启动的线程在脚本被强制停止时自动停止；页面标注 Stability: Experiment",
+          "not_guaranteed": "未保证未同步的共享复合操作原子性",
+          "current_production_usage": "auto.js:44",
+          "device_verification_status": "历史自动授权路径在 Phase 2.8.9 使用过；新短轮询/取消实现待后续设备验证",
+          "must_device_test_later": true
+        },
+        {
+          "api": "Thread.join([timeout])",
+          "official_exists": true,
+          "official_url": "https://docs.botjs.org/rhino/api/threads.html",
+          "official_guarantee": "等待线程执行完成；timeout 为 0 时一直等待直至线程执行完成，否则最多等待 timeout 毫秒",
+          "not_guaranteed": "join(timeout) 返回不代表线程已终止；未说明超时后线程状态；join(0) 对阻塞点击的实际行为未在设备上验证",
+          "current_production_usage": "auto.js:84 仅调用 worker.join(3000)；join(0) 尚未使用",
+          "device_verification_status": "需要后续设备验证 join(0) 与收尾流程",
+          "must_device_test_later": true
+        },
+        {
+          "api": "Thread.isAlive()",
+          "official_exists": true,
+          "official_url": "https://docs.botjs.org/rhino/api/threads.html",
+          "official_guarantee": "线程仍未开始或已经结束时返回 false；已开始或正在运行中返回 true",
+          "not_guaranteed": "未说明与阻塞点击中的线程状态的额外细节；当前环境实机未验证过该 API 调用",
+          "current_production_usage": "否",
+          "device_verification_status": "需要后续设备验证",
+          "must_device_test_later": true
+        },
+        {
+          "api": "Thread.interrupt()",
+          "official_exists": true,
+          "official_url": "https://docs.botjs.org/rhino/api/threads.html",
+          "official_guarantee": "官方仅说明“中断线程运行”",
+          "not_guaranteed": "未明确保证能中断阻塞的 findOnce()/findOne()；未明确保证能阻止已开始的点击或保证立即终止；不能当作可靠取消证明",
+          "current_production_usage": "否",
+          "device_verification_status": "如后续考虑使用必须设备实测；本设计不依赖",
+          "must_device_test_later": true
+        },
+        {
+          "api": "threads.shutDownAll()",
+          "official_exists": true,
+          "official_url": "https://docs.botjs.org/rhino/api/threads.html",
+          "official_guarantee": "停止所有通过 threads.start() 启动的子线程；模块说明还提到主脚本会等待所有子线程完成才停止",
+          "not_guaranteed": "它是全局停止所有子线程，不是只停止当前授权 worker；未说明对已经开始的点击的精确影响；可能影响其他业务线程",
+          "current_production_usage": "否",
+          "device_verification_status": "不能为解决单个授权线程未经证明地使用；若考虑必须单独设备验证影响范围",
+          "must_device_test_later": true
+        },
+        {
+          "api": "UiSelector.findOnce()",
+          "official_exists": true,
+          "official_url": "https://docs.botjs.org/rhino/api/auto/selector.html",
+          "official_guarantee": "根据当前选择器搜索一次；找到返回控件，找不到返回 null；不等待控件出现",
+          "not_guaranteed": "单次搜索耗时/控件树刷新行为未给硬实时上界；未保证所有 Android/ROM 表现一致",
+          "current_production_usage": "auto.js:118 仅用于弹窗消失确认循环，未用于子线程点击等待",
+          "device_verification_status": "新的 worker 短轮询用法需要后续设备验证",
+          "must_device_test_later": true
+        },
+        {
+          "api": "UiSelector.findOne(timeout)",
+          "official_exists": true,
+          "official_url": "https://docs.botjs.org/rhino/api/auto/selector.html",
+          "official_guarantee": "等待屏幕上出现目标控件并返回；无参时一直等待；带 timeout 时最多等待该毫秒数，超时返回 null",
+          "not_guaranteed": "官方未保证 Thread.interrupt() 能中断其阻塞等待；超时前后线程精确调度不确定",
+          "current_production_usage": "auto.js:48-49：textMatches(/允许|立即开始|统一/).findOne(AUTH_WAIT_MS)，AUTH_WAIT_MS=20000",
+          "device_verification_status": "历史正常路径验证过；超时/并发取消路径需后续设备验证",
+          "must_device_test_later": true
+        },
+        {
+          "api": "UiObject.btn.click()",
+          "official_exists": true,
+          "official_url": "https://docs.botjs.org/rhino/api/auto/uiobject.html",
+          "official_guarantee": "点击该控件并返回 boolean 是否点击成功；返回 false 可能因控件不可点击或当前界面无法响应",
+          "not_guaranteed": "未说明点击发起后的阻塞时长上限；返回 true 只表示点击 API 成功，不等于系统弹窗一定消失或权限一定授予",
+          "current_production_usage": "auto.js:59（第一个点击尝试）",
+          "device_verification_status": "历史正常授权路径使用成功；并发取消/失败路径需后续验证",
+          "must_device_test_later": true
+        },
+        {
+          "api": "UiObject.btn.clickCenter()",
+          "official_exists": true,
+          "official_url": "https://docs.botjs.org/rhino/api/auto/uiobject.html",
+          "official_guarantee": "使用坐标点击控件中点（相当于 click(bounds().centerX(), bounds().centerY())），返回 boolean 是否点击成功",
+          "not_guaranteed": "坐标点击同样未说明阻塞时长上限；不能保证弹窗一定消失",
+          "current_production_usage": "auto.js:64（btn.click() 失败后的 fallback）",
+          "device_verification_status": "历史未单独证明该 fallback 全路径；后续若保留需验证",
+          "must_device_test_later": true
+        }
+      ],
+      "additional_thread_sync_facts": {
+        "official_statement": "官方 threads.html 说明线程间变量符合作用域规则时共享且对线程可见，但不保证任何操作的原子性（例如自增非原子）；提供 threads.lock()、sync()、threads.atomic() 等同步设施",
+        "current_production_usage": "auto.js 未使用同步设施；当前 clickDone/clickError 为普通共享变量",
+        "design_note": "threads.lock()/threads.atomic() 在官方页存在，但作为后续实现候选同步原语仍需实现审核和设备验证"
+      }
+    },
+    "permission_status_rules": {
+      "api": "$images.getScreenCaptureOptions()",
+      "authorized": "返回有效非 null 对象（options !== null && typeof options === 'object'）→ 当前引擎已有截图权限，允许继续截图/找图/找色；不得启动 auto.js、不得创建授权线程、不得重复调用 requestScreenCapture()",
+      "missing": "返回 null → 未申请/无权限 → 调用 auto.js 自动申请并由其处理系统授权弹窗",
+      "unknown_fail_closed": "API 不存在、$images 不可用、调用抛异常、返回值既不是 null 也不是对象（undefined/字符串/数字等）→ 状态未知，必须 fail-closed 停止；不得当成无权限继续调用 auto.js 或 requestScreenCapture()",
+      "check_width_height_fields": false,
+      "width_height_note": "不检查 width、height、orientation、density、async 等字段；官方只说明未申请返回 null、已申请返回配置对象，未定义字段业务有效性阈值；字段最多作为日志诊断原样记录，不得无依据增加门禁条件",
+      "query_exception_policy": "查询异常直接 fail-closed 停止，不启动 auto.js、不调用 requestScreenCapture()、不截图",
+      "current_auto_js_defect": "当前 auto.js:34-36 把 getScreenCaptureOptions() 异常记录后继续尝试申请，后续实现必须改为查询异常 fail-closed"
+    },
+    "screenshot_call_site_inventory": {
+      "production_direct_captureScreen": [
+        {
+          "file": "main.js",
+          "line": 115,
+          "code": "beforeImage = captureScreen();",
+          "role": "点击进入游戏按钮前截图",
+          "note": "截图前无权限门禁；若只在 image.js 找色函数内部检查权限则已经太晚"
+        },
+        {
+          "file": "main.js",
+          "line": 155,
+          "code": "afterImage = captureScreen();",
+          "role": "等待 5000ms 后 OCR 前截图",
+          "note": "截图前无权限门禁；OCR 流程起点"
+        }
+      ],
+      "production_other_related_calls": [
+        "auto.js:26-37（第28行调用 getScreenCaptureOptions；查询异常继续申请）",
+        "auto.js:44-73（threads.start + findOne + btn.click/clickCenter 授权 worker）",
+        "auto.js:81（requestScreenCapture 申请权限，无 try/catch）",
+        "main.js:45（脚本开头无条件 granted = autoGrant()）",
+        "main.js:129（buttonTools.click(beforeImage, ENTER_GAME_HELPER)）",
+        "main.js:173（images.clip(afterImage, 290, 290, 140, 50)）",
+        "main.js:186（ocrSession.detect(crop)）",
+        "main.js:223（crop.recycle()）",
+        "main.js:233（ocrSession.release()）",
+        "main.js:256（buttonTools.click(afterImage, REWARD_HELPER)）",
+        "image.js:183-208（findMultiColors 包装，第194行调用原生 images.findMultiColors）",
+        "image.js:211-235（detectsMultiColors 包装，第223行调用原生 images.detectsMultiColors）",
+        "image.js:238-287（detectsByName/findByName 复用上述包装）",
+        "image.js:499-511（findImage 包装，第502行调用原生 images.findImage）",
+        "button.js:115-158（findButton，第128行调用 imageTools.findMultiColors）",
+        "button.js:160-179（clickButton，第170行调用 inputTools）",
+        "ocr.js:47-74（第63行 nativeOcr.detect(img)）"
+      ],
+      "test_scripts_direct_captureScreen": [
+        "tests/phase-2.8-live-screen-recognition.js:70",
+        "tests/phase-2.8.10-auto-auth-idempotent.js:116",
+        "tests/phase-2.8.9-auto-auth-check.js:56",
+        "tests/phase-3.2-ocr-runtime-probe.js:874",
+        "tests/phase-3.4.7-screen-capture.js:54",
+        "tests/phase-3.4.8-button-find.js:49",
+        "tests/phase-3.4.22-capture-clean-screen.js:45",
+        "tests/phase-3.4.23-find-enter-button.js:27",
+        "tests/phase-3.4.26-native-find-5pt.js:204",
+        "tests/phase-3.4.27-ocr-cross-check.js:224",
+        "tests/round-06-open-game-multicolor-click.js:83",
+        "tests/round-06-open-game-multicolor-click.js:145"
+      ],
+      "production_conclusion": "生产代码直接 captureScreen 仅 main.js:115 与 main.js:155 两处；auto.js:81 是权限申请；image.js/button.js/ocr.js 均接收已创建 Image/裁剪图，不创建截图",
+      "why_not_inside_find_functions": [
+        "findMultiColors(img,...)、detectsMultiColors(img,...)、findImage(img,...) 参数 img 已由调用方创建；无权限时 captureScreen 可能在进入找色前就抛 SecurityException 或已出现系统弹窗，门禁放晚了",
+        "image.js 找色/找图可处理 images.read() 读入的离线图片；离线图片处理不需要系统截图权限，在纯图像函数内强制申请权限会误伤离线测试/处理",
+        "button.js/ocr.js 是处理已存在图片的模块，不应各自启动授权线程；权限门禁应由统一截图创建入口承担"
+      ]
+    },
+    "unified_gate_design": {
+      "recommended_host_module": "image.js",
+      "design_functions": {
+        "ensureScreenCapture()": "查询 $images.getScreenCaptureOptions()；有效非null对象返回 true 不启动 auto.js；null 时惰性 require('./auto.js') 调用一次并返回其布尔信号前先复查权限对象；查询异常/非法类型/auto.js 返回非true或抛异常/复查失败均返回 false fail-closed",
+        "captureScreenChecked()": "先调用 ensureScreenCapture()；仅 true 才调用原生 captureScreen() 返回 Image；门禁失败返回 null 且不调用 captureScreen()；captureScreen() 异常由调用方捕获或统一失败，不进入找色/OCR"
+      },
+      "flow": [
+        "业务需要截图/找色/找图/OCR → 调用统一截图入口",
+        "$images.getScreenCaptureOptions()",
+        "查询抛异常/API不可用/返回值非null且非对象 → 状态未知 → fail-closed 停止，不调用 auto.js，不调用 captureScreen",
+        "返回非null对象 → 已授权 → 不启动 auto.js、不创建线程、不重复申请 → 继续调用 captureScreen 获取 Image → 找色/找图/OCR",
+        "返回 null → 未申请/无权限 → 调用 auto.js 最多一次（不重试）",
+        "auto.js 返回 false 或抛异常 → 停止：不调用 captureScreen、不找色/不找图/不OCR、不重试",
+        "auto.js 返回 true → 再次调用 getScreenCaptureOptions()",
+        "复查返回非null对象 → 权限有效 → 允许继续截图/找色/找图/OCR",
+        "复查返回 null/异常/非法类型 → 停止，不截图"
+      ],
+      "no_retry": true,
+      "existing_permission_no_auto_js_no_thread": true,
+      "auto_js_true_requires_permission_recheck": true,
+      "pure_image_functions_keep_semantics": true,
+      "main_js_future_changes": [
+        "删除或停用脚本开头无条件 autoGrant() 调用",
+        "将 main.js:115 与 main.js:155 两处 captureScreen() 替换为 imageTools.captureScreenChecked()",
+        "门禁失败返回 null/异常时记录明确状态并停止，不进入找色/OCR/点击",
+        "每次截图前重新走门禁；不得假设第一次授权永久有效"
+      ],
+      "button_js_ocr_js_future_changes": "不需要新增权限申请逻辑；继续只处理传入 Image/裁剪图；本阶段不修改",
+      "tests_future_note": "本阶段不新增/不修改测试；后续另按任务书设计离线 mock 测试与设备测试，覆盖已授权不启动 worker、无权限调用一次并复查、查询异常 fail-closed、请求异常/失败 worker 收尾、点击竞态、join(0)/isAlive 实机行为",
+      "no_new_framework": true,
+      "no_new_module": true,
+      "no_nodejs_second_generation_api": true,
+      "variable_style": "仅使用 let；不允许 const；非必要不使用 var"
+    },
+    "thread_lifecycle_options": {
+      "current_baseline_facts": [
+        "auto.js:44 threads.start 启动 worker；第48-49行 findOne(AUTH_WAIT_MS)，AUTH_WAIT_MS=20000；第59行 btn.click()；第64行 fallback btn.clickCenter()",
+        "auto.js:84 仅 worker.join(3000)，之后无 isAlive()/interrupt()/shutDownAll()/取消标志/finally",
+        "auto.js:81 requestScreenCapture() 无 try/catch；异常直接抛出，第84行 join 不执行",
+        "Phase 3.4.28.2 结论：当前 G2 不能保证失败后不再发生系统授权点击；主线程等待结束不等于子线程终止"
+      ],
+      "option_a": {
+        "name": "短轮询 + 取消标志 + 锁状态机 + join(0)/isAlive 收尾",
+        "summary": "worker 用 findOnce() + sleep(POLL_MS) 短周期轮询；共享 cancel 标志与 phase 状态（SEARCHING/CLICKING/DONE），用 threads.lock() 保护状态切换；主线程任何正常/失败/异常路径都 set cancel + worker.join(0) 等待完成 + worker.isAlive()===false 确认后才允许离开 auto.js",
+        "race_handling": "取消在点击决策前：worker 在锁内看到 cancel=true 不点击直接退出；worker 已置 CLICKING：主线程必须 join(0) 等待该次点击尝试结束并确认 isAlive false 后才返回；点击检查与调用之间不释放锁地完成状态切换，且主线程不能绕过等待直接返回；仅靠点击前检查取消不够",
+        "request_exception_handling": "requestScreenCapture() 包 try/catch；异常路径同样 cleanupWorker()：设置 cancel、join(0)、isAlive()===false 后才抛出/返回失败，不得跳过收尾",
+        "no_dialog_timeout": "worker 轮询到 deadline 或 cancel 后退出；主线程清理等待确认 isAlive false；不返回 true",
+        "click_failure_exception": "btn.click()/clickCenter() 失败或抛异常：worker 记录 clickError 置 DONE 后退出；主线程等待 join(0)/isAlive false 后返回 false；失败后无后续点击语句",
+        "permission_granted_but_worker_not_done": "requestScreenCapture 返回 true 不直接返回 true；必须先 cleanupWorker 确认 isAlive false，再按门禁复查 getScreenCaptureOptions 对象有效",
+        "blocked_click_or_join_error": "点击 API 长时间阻塞或 join()/isAlive() 异常时不能证明 worker 终止：标记 THREAD_TERMINATION_UNCONFIRMED，禁止返回可信 true，调用方必须停止；后续需设备实测评估",
+        "requires_device_validation": [
+          "threads.lock() / 共享状态编译行为",
+          "findOnce() 轮询稳定性与耗时",
+          "sleep(POLL_MS) 参数",
+          "join(0) 在正常/失败/异常/点击阻塞路径的等待行为",
+          "isAlive() 在已结束/运行中/阻塞点击时的返回",
+          "btn.click()/clickCenter() 阻塞时长边界"
+        ]
+      },
+      "option_b": {
+        "name": "等待 worker 自然结束（长等待，不采用为唯一主方案）",
+        "summary": "保留或延长 join 等待 worker 在 findOne(20000) 超时或点击完成后自然结束，再用 isAlive() 确认",
+        "pros": "改动较小；若 worker 一定结束，等待后可避免主函数返回时 worker 仍存活；可作为方案 A 的收尾基础",
+        "cons": [
+          "无主动取消时 requestScreenCapture 返回 false/抛异常后 worker 可能要等最长 20000ms 才结束，失败路径延迟大",
+          "点击阻塞或系统弹窗异常时仍依赖超时/设备验证",
+          "requestScreenCapture 抛异常时若忘记 catch 清理仍会残留 worker；必须搭配异常 cleanup + isAlive 确认"
+        ]
+      },
+      "option_c": {
+        "name": "interrupt / threads.shutDownAll（不推荐）",
+        "summary": "用 Thread.interrupt() 或全局 threads.shutDownAll() 尝试取消 worker",
+        "cons": [
+          "官方对 interrupt 仅说明“中断线程运行”，未保证能打断 findOnce()/findOne() 阻塞或已开始的 btn.click()/clickCenter()",
+          "shutDownAll 停止所有通过 threads.start() 启动的子线程，不是只停当前授权 worker，可能误伤其他业务线程",
+          "当前 auto.js 均未使用；本设计不依赖其作为生命周期证明；未经单独设备验证不建议引入"
+        ]
+      },
+      "comparison_summary": {
+        "option_a": "推荐：可主动取消、明确处理点击竞态、异常路径统一收尾；依赖同步设施/join(0)/isAlive 文档语义但需设备验证",
+        "option_b": "对照/备选：实施较简单但失败路径最长阻塞约20秒，单独使用不彻底",
+        "option_c": "不推荐：官方保证不足，shutDownAll 全局影响不可控"
+      },
+      "recommendation": "方案 A（短轮询 + 取消标志 + 锁状态机 + join(0) + isAlive 确认）",
+      "recommendation_guarantee_condition": "auto.js 只有在权限状态已验证有效且 worker 已经确认不再存活（isAlive()===false）之后，才能向统一门禁返回 true；返回 false/抛异常也应先完成 cleanup 等待；无法证明线程终止时标记 THREAD_TERMINATION_UNCONFIRMED，不允许返回可信 true",
+      "pending_device_verification_boundary": "官方文档只能给出 API 语义，threads.lock()、join(0)、isAlive() 等在真实设备上的行为尚未实测；本设计不宣称已经实现或已在设备上证明 100% 无残留，后续必须设备测试确认"
+    },
+    "thread_termination_unconfirmed_policy": "不能证明线程终止时，禁止返回可信 true；记录 THREAD_TERMINATION_UNCONFIRMED 并要求调用方停止；不得用 interrupt()/threads.shutDownAll() 的存在假定已终止",
+    "acceptance_mapping": {
+      "permission_gate_complete": "13.2.1 API 核实、13.4.2 三路状态判定、13.4.3 流程图与规则",
+      "screenshot_and_image_entry_inventory": "13.3.1 生产调用点表（main.js:115/155 唯一生产直接 captureScreen；auto.js:81 申请；image.js/button.js/ocr.js 接收图片）、13.3.2 测试调用清单、13.3.3 不在找色函数内部做门禁的原因",
+      "option_comparison": "13.5.2 方案 A、13.5.3 方案 B、13.5.4 方案 C、13.5.5 对比表与推荐",
+      "worker_termination_guarantee": "13.5.2 join(0)+isAlive()===false+所有路径 cleanup；13.5.5 推荐结论与待设备验证边界",
+      "cancel_click_race": "13.5.2 锁状态机：取消在点击前则不点击；已进入 CLICKING 则主线程必须等待该次点击结束并确认 isAlive false 后才返回",
+      "request_exception_worker_cleanup": "13.5.2 requestScreenCapture try/catch 后统一 cleanupWorker；13.5.1 指出现代码第81行无 try/catch",
+      "no_trusted_true_without_thread_termination": "13.5.2 THREAD_TERMINATION_UNCONFIRMED 禁止返回可信 true；13.5.5 推荐结论",
+      "existing_permission_no_thread": "13.4.1-13.4.3 非null对象不调用 auto.js、不创建线程、不重复申请",
+      "no_extra_architecture": "13.4.1 仅扩展 image.js 统一截图入口并调整 auto.js；不改 button.js/ocr.js，不新建模块/框架，不引入 Node.js 第二代 API",
+      "pending_device_validation_marked": "13.2.1 每 API 标注未保证/待设备实测项；13.5.5 明确线程同步与 join(0)/isAlive 等实机行为待验证"
+    },
+    "phase_statement": {
+      "architecture_design_and_static_feasibility_only": true,
+      "production_code_modified": false,
+      "new_test_script_or_framework_created": false,
+      "zip_created": false,
+      "device_script_executed": false,
+      "adb_executed": false,
+      "system_auth_dialog_triggered": false,
+      "system_auth_click_occurred": false,
+      "game_input_or_click": false,
+      "device_test_authorized": false,
+      "real_click_phase_prohibited": true,
+      "meaning_of_pass": "仅代表架构方向与静态边界通过，不代表代码已实现，也不代表真实游戏点击获授权；真实点击继续禁止，等待后续实现、审查和设备测试任务书"
+    }
   },
   "acceptance_mapping": {
     "thread_lifecycle_audit_conclusion": "当前 G2 不能保证失败后不再发生系统授权点击：auto.js 的 worker.join(3000) 不证明 worker 终止，且无 isAlive/interrupt/shutDownAll/取消标志；详见 thread_lifecycle_audit；明确禁止进入真实点击阶段",

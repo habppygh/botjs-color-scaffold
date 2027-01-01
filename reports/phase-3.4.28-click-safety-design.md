@@ -1,8 +1,9 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（静态审核，不执行设备点击；含 Phase 3.4.28.1 G2 授权调用语义修订、Phase 3.4.28.2 授权线程生命周期静态审计）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（静态审核，不执行设备点击；含 Phase 3.4.28.1 G2 授权调用语义修订、Phase 3.4.28.2 授权线程生命周期静态审计、Phase 3.4.28.3 统一截图权限门禁与授权线程安全收尾方案设计）
 
-- **阶段性质**：静态设计 + 静态审核 + 静态审计交付；Phase 3.4.28.1 仅做 G2 截屏授权调用语义澄清；Phase 3.4.28.2 仅做当前生产 `auto.js` 授权等待线程生命周期与超时行为静态审计；**本阶段不执行设备脚本、不执行 ADB、不触发系统授权弹窗、不点击游戏、不修改生产代码、不新增文件、不创建 ZIP**。
-- **阶段标的状态**：`DESIGN_ONLY_STATIC_AUDIT_THREAD_LIFECYCLE_RISK_UNRESOLVED_REAL_CLICK_PROHIBITED`（Phase 3.4.28.2 静态审计已完成：**当前 G2 无法保证失败后不再发生系统授权点击；真实游戏点击被明确禁止，等待后续单独设计和审核**）
-- **本轮修订基线 HEAD**：`a2592ca85b0ce647b07404c0e8ac63c56faace63`（Phase 3.4.28.1 修订提交；此前 Phase 3.4.28 设计提交 `86b258337ef39476fbcd428844cb1a387acd90d6`，原设计基线 `ebbd28ac06e8775e2273aff2a75f1867dec96231`）
+- **阶段性质**：静态设计 + 静态审核 + 静态审计 + 静态架构设计；Phase 3.4.28.1 仅做 G2 截屏授权调用语义澄清；Phase 3.4.28.2 仅做当前生产 `auto.js` 授权等待线程生命周期与超时行为静态审计；Phase 3.4.28.3 仅做统一截图权限门禁与授权线程安全收尾方案设计；**所有阶段均不执行设备脚本、不执行 ADB、不触发系统授权弹窗、不点击游戏、不修改生产代码、不新增文件、不创建 ZIP**。
+- **阶段标的状态**：`DESIGN_ONLY_STATIC_ARCHITECTURE_AUDIT_UNIFIED_PERMISSION_GATE_REAL_CLICK_PROHIBITED`（Phase 3.4.28.2 已确认当前 G2 无法保证失败后不再发生系统授权点击；Phase 3.4.28.3 给出统一权限门禁与线程安全收尾设计；**真实游戏点击继续禁止，等待后续实现与审核**）
+- **历史阶段记录保留**：Phase 3.4.28.2 原阶段标的状态 `DESIGN_ONLY_STATIC_AUDIT_THREAD_LIFECYCLE_RISK_UNRESOLVED_REAL_CLICK_PROHIBITED` 与原基线 HEAD `a2592ca85b0ce647b07404c0e8ac63c56faace63` 完整保留于第 12 节；Phase 3.4.28 / 3.4.28.1 / 3.4.28.2 的历史设计、审计、哈希与阶段结论均保留，不因本次追加第 13 节而删除或覆盖。
+- **当前修订基线 HEAD**：`e7ee695abf87eaa7a63db2d6438d88e1e8c0f079`（Phase 3.4.28.3 设计基线；Phase 3.4.28.2 最终 HEAD 为 `aa550a9eb8a410ea224fdfac3d446ede3c994082`；Phase 3.4.28.1 修订提交 `a2592ca85b0ce647b07404c0e8ac63c56faace63`；Phase 3.4.28 设计提交 `86b258337ef39476fbcd428844cb1a387acd90d6`；原设计基线 `ebbd28ac06e8775e2273aff2a75f1867dec96231`）
 - **仓库 / 分支**：`habppygh/botjs-color-scaffold` / `main`
 - **设备基线**：MuMu / Android 12 / 720×1280；Bot.js 1.0.5 / 10005，第一代 Rhino
 - **目标游戏**：`com.ninestudio.qycs.cn` / `com.cocos.game.AppActivity`
@@ -460,3 +461,370 @@ MCP 只读查询记录（2027-01-01，客户端名 `verify-agent`）：
   - 即使按官方文档主脚本会等待所有子线程完成后再停止，等待期间 worker 仍可执行点击；这进一步说明“主函数返回”与“子线程终止”不是同一事件。
 - **阶段禁止**：**在未解决该线程生命周期风险前，明确禁止进入真实点击阶段。** 不得以当前 G2 作为真实游戏点击前置安全门禁的最终保证；后续必须单独设计并经审核线程生命周期处理方案（可能涉及修改生产 `auto.js` 或明确可验证的取消机制），再另行任务书批准。本阶段不修改 `auto.js`，不提出未经验证的修复实现。
 - **本阶段静态审计边界**：只基于当前 `auto.js` 代码与官方线程文档做结论；没有设备执行、没有 ADB、没有触发系统授权弹窗、没有系统授权点击、没有游戏输入/点击、没有修改生产代码、没有新增测试脚本或框架、没有 ZIP。
+
+---
+
+## 13. Phase 3.4.28.3 统一截图权限门禁与授权线程安全收尾方案设计（仅静态设计）
+
+### 13.1 阶段边界、基线与目标
+
+- **阶段名称**：统一截图权限门禁与授权线程安全收尾方案设计。
+- **基线 HEAD**：`e7ee695abf87eaa7a63db2d6438d88e1e8c0f079`（仓库 `habppygh/botjs-color-scaffold`，分支 `main`，第一代 Rhino）。
+- **前置状态**：Phase 3.4.28.2 已 PASS，但确认当前 `auto.js` 的 `worker.join(3000)` 不能证明 worker 终止，当前 G2 不能保证失败后不再发生系统授权点击。
+- **本阶段目标**：设计一个统一的截图权限门禁，并给出可证明 `auto.js` 返回后没有仍在运行的授权 worker、不会继续点击的方案。
+- **本阶段严格边界**：只做静态代码审查、MCP/官方文档查询、架构比较和两个设计文件更新；**不修改任何生产代码、不新增测试脚本/框架/辅助模块、不执行设备脚本、不执行 ADB、不触发系统截图授权弹窗、不点击系统授权按钮、不执行游戏输入或真实点击、不创建 ZIP**。
+- **允许修改的两个既有文件**：`reports/phase-3.4.28-click-safety-design.md`（本文件）与 `evidence/phase-3.4.28-click-safety-design.json`；保留此前 Phase 3.4.28 / 3.4.28.1 / 3.4.28.2 的全部历史记录。
+
+### 13.2 MCP 与官方 Rhino 文档核实结果
+
+本阶段按任务书通过 Bot.js MCP（客户端名 `verify-agent`，只读）查询 `api_docs` 与 `mcp_docs`，并只读获取 MCP 指向的官方 Rhino 页面正文。`api_docs` 只返回文档 URL / 模块列表，不缓存或抓取正文；`mcp_docs` 只读本地 MCP 使用手册，不索引 JS API 名称。
+
+| 查询 | 返回摘要 |
+|---|---|
+| `api_docs op=index engine=rhino q=images` | `ok=true`，命中 1 页：`module=images`，`title="images - 图片处理"`，`url="https://docs.botjs.org/rhino/api/images.html"` |
+| `api_docs op=url engine=rhino module=images` | 返回 `images - 图片处理`，`https://docs.botjs.org/rhino/api/images.html` |
+| `api_docs op=url engine=rhino module=ui/permission-guide` | 返回 `权限引导`，`https://docs.botjs.org/rhino/api/ui/permission-guide.html` |
+| `api_docs op=url engine=rhino module=auto/selector` | 返回 `选择器`，`https://docs.botjs.org/rhino/api/auto/selector.html` |
+| `api_docs op=url engine=rhino module=auto/uiobject` | 返回 `控件和控件集合`，`https://docs.botjs.org/rhino/api/auto/uiobject.html` |
+| `api_docs op=url engine=rhino module=threads` | 返回 `threads - 多线程`，`https://docs.botjs.org/rhino/api/threads.html` |
+| `api_docs op=index engine=rhino` | `count=77`，确认 `images`、`ui/permission-guide`、`auto/selector`、`auto/uiobject`、`threads` 均为 Rhino 第一代文档页 |
+| `mcp_docs op=search query=getScreenCaptureOptions` / `requestScreenCapture` / `screen capture` | 各 `count=0`；MCP 使用手册不索引 JS API 名称，不能把 0 条当成 API 不存在 |
+| `mcp_docs op=search query=截图权限` | 命中 `topic=automation` 一句提示：“截图权限、OCR 模型、YOLO 模型，运行时仍需确认。” |
+| 官方权限引导页（只读） | 将 `$images.getScreenCaptureOptions()` 列为截图权限的**状态判断**，`$images.requestScreenCapture(options)` 列为**申请权限**，`$images.stopScreenCapture()` 列为**取消权限** |
+| 官方 `images` 页（只读） | `getScreenCaptureOptions()` 未申请权限返回 `null`，已申请返回截图配置对象；`requestScreenCapture([landscape])` 第一次会弹出系统截图权限请求，已有权限再次调用会抛出异常；`captureScreen()` 无权限会抛出 `SecurityException` |
+
+#### 13.2.1 本阶段必须核实的每个 API
+
+| API | 官方文档是否存在 / 出处 | 官方明确保证的行为 | 官方未说明或不能保证的行为 | 当前生产代码是否已使用 | 是否必须后续设备实测确认 |
+|---|---|---|---|---|---|
+| `$images.getScreenCaptureOptions()` | 存在；`images.html`、`ui/permission-guide.html` | 返回当前截图配置选项对象；**如果并未申请截图权限，则返回 `null`**；对象字段包括 `width`、`height`、`orientation`、`density`、`async`；官方将其列为截图权限状态判断 API | 未说明返回对象字段的业务有效性阈值，也未说明权限被系统撤销后的专门恢复流程；没有说查询异常代表“无权限” | 是：`auto.js:26–37`（第 28 行调用；异常分支目前记录后继续申请） | 已在历史 Phase 2.8.6 实测返回 `null`、Phase 2.8.9 实测申请后返回对象；新门禁集成仍需后续授权设备验证 |
+| `images.requestScreenCapture([landscape])` / `$images.requestScreenCapture(options)` | 存在；`images.html` | 向系统申请屏幕截图权限并返回是否请求成功；第一次使用会弹出系统截图权限请求；只是申请权限，不执行截图；**若已有截图权限，则抛出异常**；截图权限无法在脚本引擎之间共享；可作为全局函数 `requestScreenCapture()` 使用 | 文档未逐项说明系统拒绝、取消、后台弹窗阻塞、异常的具体类型/返回细节；未保证在任意后台界面一定能弹出或不会阻塞 | 是：`auto.js:81` 调用全局 `requestScreenCapture()`，没有 try/catch | 正常授权路径在 Phase 2.8.9 历史验证过；失败/异常/取消/后台阻塞路径仍需后续授权设备验证 |
+| `captureScreen()` / `images.captureScreen()` | 存在；`images.html` | 截取当前屏幕并返回 `Image`；不会返回 `null`；没有截图权限时抛出 `SecurityException`；返回的 Image 不需要且禁止手动 `recycle()`；申请成功后可能需要几百 ms 才有截图可用 | 未保证申请成功后立即截图即可用；未保证两次调用不是同一 Image 实例（文档说明可能返回同一对象）；未给出无权限外的所有异常类型 | 是：`main.js:115`、`main.js:155`；测试脚本另有 12 处直接调用 | 历史已有截图成功证据；新统一截图入口仍需后续设备验证 |
+| `threads.start(action)` | 存在；`threads.html` | 启动新线程执行 `action`，返回 `Thread` 对象；通过 `threads.start()` 启动的线程在脚本被强制停止时自动停止 | 文档标注 Stability: Experiment；未保证未同步的共享复合操作原子性 | 是：`auto.js:44` | 历史自动授权路径在 Phase 2.8.9 使用过；新短轮询/取消实现仍需后续设备验证 |
+| `Thread.join([timeout])` | 存在；`threads.html` | 等待线程执行完成；`timeout` 为 0 时一直等待直至线程执行完成，否则**最多等待 `timeout` 毫秒** | `join(timeout)` 返回不代表线程已终止；未说明超时后线程状态；`join(0)` 对阻塞点击的实际行为未在设备上验证 | 是：`auto.js:84` 仅调用 `worker.join(3000)`；`join(0)` 尚未使用 | 需要后续设备验证 `join(0)` 与收尾流程 |
+| `Thread.isAlive()` | 存在；`threads.html` | 线程仍未开始或已经结束时返回 `false`；已开始或正在运行中返回 `true` | 未说明其与阻塞点击中的线程状态的额外细节；本环境实机未验证过该 API 调用 | 否 | 需要后续设备验证 |
+| `Thread.interrupt()` | 存在；`threads.html` | 官方仅说明“中断线程运行” | **未明确保证**能中断阻塞的 `findOnce()` / `findOne()`；**未明确保证**能阻止已开始的点击或保证立即终止；不能当作可靠取消证明 | 否 | 如后续考虑使用，必须设备实测；本设计不依赖 |
+| `threads.shutDownAll()` | 存在；`threads.html` | 停止所有通过 `threads.start()` 启动的子线程；模块说明还提到主脚本会等待所有子线程完成才停止 | 它是全局停止所有子线程，不是只停止当前授权 worker；未说明对已经开始的点击的精确影响；可能影响其他业务线程 | 否 | 不能为解决单个授权线程未经证明地使用；若考虑必须单独设备验证影响范围 |
+| `UiSelector.findOnce()` | 存在；`auto/selector.html` | 根据当前选择器搜索一次；找到返回控件，找不到返回 `null`；不等待控件出现（不像 `findOne()` 那样阻塞） | 单次搜索的耗时/控件树刷新行为未给硬实时上界；未保证所有 Android/ROM 表现一致 | 是：`auto.js:118` 只用于弹窗消失确认循环，未用于子线程点击等待 | 新的 worker 短轮询用法需要后续设备验证 |
+| `UiSelector.findOne(timeout)` | 存在；`auto/selector.html` | 等待屏幕上出现目标控件并返回；无参时一直等待；带 `timeout` 时最多等待该毫秒数，超时返回 `null` | 官方未保证 `Thread.interrupt()` 能中断其阻塞等待；超时前后线程精确调度不确定 | 是：`auto.js:48–49`（`textMatches(/允许\|立即开始\|统一/).findOne(AUTH_WAIT_MS)`，`AUTH_WAIT_MS=20000`） | 历史正常路径验证过；超时/并发取消路径需后续设备验证 |
+| `UiObject.btn.click()` | 存在；`auto/uiobject.html` | 点击该控件并返回 `boolean` 是否点击成功；返回 `false` 可能因控件不可点击或当前界面无法响应 | 未说明点击发起后的阻塞时长上限；返回 `true` 只表示点击 API 成功，不等于系统弹窗一定消失或权限一定授予 | 是：`auto.js:59`（第一个点击尝试） | 历史正常授权路径使用成功；并发取消/失败路径需后续验证 |
+| `UiObject.btn.clickCenter()` | 存在；`auto/uiobject.html` | 使用坐标点击控件中点（相当于 `click(bounds().centerX(), bounds().centerY())`），返回 `boolean` 是否点击成功 | 坐标点击同样未说明阻塞时长上限；不能保证弹窗一定消失 | 是：`auto.js:64`（`btn.click()` 失败后的 fallback） | 历史未单独证明该 fallback 全路径；后续若保留需验证 |
+
+补充核实：官方 `threads.html` 还说明线程间变量在符合作用域规则时共享且对线程可见，但**不保证任何操作的原子性**（例如自增非原子），并提供 `threads.lock()`、`sync()`、`threads.atomic()` 等同步设施；当前生产 `auto.js` 未使用这些同步设施。`threads.lock()` / `threads.atomic()` 在官方页存在，但本设计使用它们作为候选同步原语时，后续仍需实现审核和设备验证，不把文档存在等同于当前脚本已验证。
+
+### 13.3 当前截图与图像入口梳理（基线 `e7ee695` 只读）
+
+#### 13.3.1 生产代码调用点
+
+| 文件 / 行号 | 当前调用 / 职责 | 与权限门禁的关系 |
+|---|---|---|
+| `auto.js:26–37`（第 28 行调用） | `$images.getScreenCaptureOptions()` 预检查；返回非 null 对象时直接返回 `true` | 已有权限判断入口；但第 34–36 行把查询异常记录后继续尝试申请，违反 fail-closed 要求，后续实现必须改为查询异常直接停止 |
+| `auto.js:44–73` | `threads.start` 启动授权等待 worker；第 48–49 行 `findOne(AUTH_WAIT_MS)`；第 59 行 `btn.click()`、第 64 行 `btn.clickCenter()` | 当前授权点击在工作线程内；主线程第 84 行只 `join(3000)`，无取消/终止确认 |
+| `auto.js:81` | `let granted = requestScreenCapture();` | 无 try/catch；权限申请入口，当前位于所有业务截图之前，但由 `main.js` 开头无条件调用触发 |
+| `main.js:45` | 脚本开头无条件 `granted = autoGrant();` | 当前授权调用发生在启动游戏之前；新设计应把门禁收敛到实际截图前，由统一截图入口按需调用 `auto.js` |
+| `main.js:115` | `beforeImage = captureScreen();`（点击「进入游戏」前截图） | **生产代码中直接截图入口 1/2**；截图前没有权限查询/申请门禁，若只改 `image.js` 的找色函数则已经太晚 |
+| `main.js:129` | `buttonTools.click(beforeImage, ENTER_GAME_HELPER, ...)` | 接收已创建截图 `beforeImage`；不创建截图，不应单独承担截图权限门禁 |
+| `main.js:155` | `afterImage = captureScreen();`（等待 5000ms 后 OCR 前截图） | **生产代码中直接截图入口 2/2**；同上，截图前无权限门禁 |
+| `main.js:173` | `images.clip(afterImage, 290, 290, 140, 50)` | 对已创建的 `afterImage` 裁剪；不触发系统截图权限；裁剪图在 `main.js:223` `crop.recycle()` |
+| `main.js:186` | `ocrSession.detect(crop)` | 对裁剪图做 OCR；不创建截图；OCR 会话在 `main.js:233` 释放 |
+| `main.js:256` | `buttonTools.click(afterImage, REWARD_HELPER)` | 对同一张 `afterImage` 做第二次按钮查找/点击；不新建截图 |
+| `image.js:183–208` | `findMultiColors(img, ...)` 包装，第 194 行调用原生 `images.findMultiColors(img, ...)` | 只处理调用方传入的 `img`；不创建截图；可处理 offline `images.read()` 图片，不应无依据要求截图权限 |
+| `image.js:211–235` | `detectsMultiColors(img, ...)`，第 223 行调用原生 `images.detectsMultiColors(...)` | 同上，只处理已存在图片 |
+| `image.js:238–287` | `detectsByName`、`findByName` 最终复用 `detectsMultiColors` / `findMultiColors` | 同上；不创建截图 |
+| `image.js:499–511` | `findImage(img, template, options)`，第 502 行调用原生 `images.findImage(...)` | 只处理传入图片/模板；不创建截图 |
+| `button.js:115–158` | `findButton(img, data, options)`，第 128 行调用 `imageTools.findMultiColors(...)` | 接收已创建 `img`；找不到/参数错误走既有 fail-closed 返回/异常；不创建截图 |
+| `button.js:160–179` | `clickButton(img, data, options)`，第 170 行调用 `inputTools(result.x, result.y)` | 接收已创建 `img`；只有找色找到才点击；不创建截图 |
+| `ocr.js:47–74`（第 63 行） | `session.detect(img)` 调用 `nativeOcr.detect(img)` | 接收已裁剪图片，不创建截图，不直接依赖系统截图权限 |
+| `app.js` / `input.js` | 应用启动 / 坐标点击 | 无截图 API 调用；与截图权限门禁无直接关系 |
+
+**结论（生产代码）**：当前生产代码中直接调用 `captureScreen()` 的位置只有 **`main.js:115` 和 `main.js:155` 两处**；`auto.js:81` 是 `requestScreenCapture()` 申请调用，不是截图调用；`image.js`、`button.js`、`ocr.js` 的找色/比色/找图/OCR 入口都接收已经创建的 Image/裁剪图，不在内部创建截图。`main.js` 的 OCR 流程为 `captureScreen() → images.clip() → ocrSession.detect(crop) → crop.recycle()/ocrSession.release()`，截图权限只与最前面的 `captureScreen()` 有关。
+
+#### 13.3.2 测试脚本中的直接调用（仅梳理，不修改、不属于生产入口）
+
+测试/诊断脚本中另有以下 `captureScreen(...)` 直接调用（路径相对仓库根）：
+
+- `tests/phase-2.8-live-screen-recognition.js:70`
+- `tests/phase-2.8.10-auto-auth-idempotent.js:116`
+- `tests/phase-2.8.9-auto-auth-check.js:56`
+- `tests/phase-3.2-ocr-runtime-probe.js:874`
+- `tests/phase-3.4.7-screen-capture.js:54`
+- `tests/phase-3.4.8-button-find.js:49`
+- `tests/phase-3.4.22-capture-clean-screen.js:45`
+- `tests/phase-3.4.23-find-enter-button.js:27`
+- `tests/phase-3.4.26-native-find-5pt.js:204`
+- `tests/phase-3.4.27-ocr-cross-check.js:224`
+- `tests/round-06-open-game-multicolor-click.js:83`、`:145`
+
+这些是历史验证/诊断脚本，不是生产模块；本阶段不修改、不执行。未来正式测试若使用统一截图入口，需要另按任务书处理这些脚本，不在本设计中擅自改动。
+
+#### 13.3.3 为什么不能只在“找色/找图”函数内部加权限检查
+
+`findMultiColors(img, ...)`、`detectsMultiColors(img, ...)`、`findImage(img, ...)` 的参数是 `img` 对象，调用方可能已经在 `main.js:115` 或 `main.js:155` 先执行了全局 `captureScreen()`。如果权限检查放在这些找色/找图函数内部：
+
+1. **门禁放晚了**：无权限时 `captureScreen()` 可能已经先抛出 `SecurityException`，或者系统弹窗已经在截图前出现；找色/找图函数根本还没机会查询权限。
+2. **误伤离线图片场景**：`image.js` 的找色/找图可处理 `images.read()` 读入的本地图片（如历史测试的离线图识别）；离线图片处理不需要系统截图权限。若在纯图像处理函数内部强制申请截图权限，会对离线测试/离线处理产生无依据的系统授权弹窗风险。
+3. **职责重复**：`button.js` 和 `ocr.js` 都是“处理已存在的图片”，不应各自启动授权线程；权限门禁应由统一的“屏幕截图创建入口”承担，再把得到的 `Image` 交给找色/找图/OCR。
+
+因此推荐 **把截图权限门禁放在 `image.js` 的统一截图入口函数中**（复用现有 `image.js` 与 `auto.js`，不新增框架或额外模块），而不是散落在每个找色/找图函数内部。
+
+### 13.4 推荐方案：统一截图权限门禁 + 统一截图入口
+
+#### 13.4.1 职责划分与最小改动面（后续实现建议，本阶段不修改代码）
+
+- **`image.js`** 承担统一截图权限门禁与截图创建入口职责（图像模块已经是找色/找图/图像处理入口，符合“权限判断集中在图像入口”的方向）：
+  - 新增一个门禁函数（设计名称：`ensureScreenCapture()`）：负责查询权限、在无权限时调用 `auto.js`、返回值作为继续信号；不直接执行截图/找色。
+  - 新增一个统一截图函数（设计名称：`captureScreenChecked()`）：先调用 `ensureScreenCapture()`；只有门禁返回 true 才调用 `captureScreen()` 并返回 Image；门禁失败时返回 `null` 且不调用 `captureScreen()`。保持现有 `findMultiColors` / `detectsMultiColors` / `findByName` / `detectsByName` / `findImage` 的纯图像处理语义不变。
+  - 对 `auto.js` 采用惰性加载（仅门禁真正需要调用授权时再 `require("./auto.js")`），避免离线图像测试无谓加载授权依赖；`auto.js` 仍保持默认导出函数，不新增框架。
+- **`auto.js`** 继续担任“自动申请截图权限并自动点击系统授权弹窗”的执行者；后续实现需要按 13.5 改造线程收尾与查询异常 fail-closed 行为，但本阶段只设计、不修改。
+- **`main.js`** 后续实现将两处 `captureScreen()` 替换为 `imageTools.captureScreenChecked()`，并把当前脚本开头无条件 `autoGrant()` 拆掉（改由截图前门禁按需调用）；`button.js` / `ocr.js` 保持不变，仍处理传入图片/裁剪图。
+- **不引入新模块、不引入新框架、不使用 Node.js 第二代 API、不改变现有文件命名**；所有未来变量仍只使用 `let`，不使用 `const`，非必要不使用 `var`。
+
+#### 13.4.2 权限状态判定规则（基于官方文档，不擅自增加字段条件）
+
+- 只调用官方状态判断 API：`$images.getScreenCaptureOptions()`。
+- 判定：
+  1. **已授权**：返回值为**有效非 null 对象**（`options !== null && typeof options === "object"`）→ 当前引擎已有截图权限，允许继续截图/找图/找色；**不得启动 `auto.js`，不得创建授权线程，不得重复调用 `requestScreenCapture()`**。
+  2. **未申请/无权限**：返回值为 `null` → 调用 `auto.js` 自动申请并由其处理系统授权弹窗。
+  3. **状态未知/查询异常**：API 不存在、`$images` 不可用、调用抛出异常、返回值既不是 `null` 也不是对象（例如 `undefined`、字符串、数字等）→ **状态未知，必须 fail-closed 停止**；不得当成“无权限”继续调用 `auto.js` 或 `requestScreenCapture()`。
+- **是否检查 `width`、`height` 等字段**：**不检查**。官方文档只把 `getScreenCaptureOptions()` 描述为“获取当前截图配置选项，未申请截图权限返回 null”，并列出返回对象字段，但没有给出 `width`/`height`/`density` 等字段的业务有效性阈值或“字段满足什么才算权限可用”的判定规则；因此设计中只以“非 null 对象”作为官方状态判断依据，`width`/`height`/`orientation`/`density`/`async` 最多作为日志诊断信息原样记录，**不得无依据地增加字段条件作为门禁**。
+- **查询异常处理**：`getScreenCaptureOptions()` 抛异常直接停止，不启动 `auto.js`、不调用 `requestScreenCapture()`、不截图；这修正当前 `auto.js:34–36`“查询异常继续尝试申请”的做法。
+
+#### 13.4.3 统一权限门禁流程（设计伪代码，未实施）
+
+```text
+图像操作请求（业务需要截图/找图/找色/OCR）
+        |
+        v
+$images.getScreenCaptureOptions()
+        |
+        +-- 查询抛异常 / API 不可用 / 返回值非 null 且非对象
+        |       |
+        |       v
+        |   状态未知 -> fail-closed：停止，不调用 auto.js，不调用 captureScreen()
+        |
+        +-- 返回非 null 对象
+        |       |
+        |       v
+        |   已有截图权限 -> 不启动 auto.js、不创建线程、不重复申请
+        |       |
+        |       v
+        |   允许继续（调用 captureScreen() 获取 Image，再交给找色/找图/OCR）
+        |
+        +-- 返回 null
+                |
+                v
+        调用 auto.js 自动申请并处理系统授权弹窗（最多一次，不重试）
+                |
+                +-- 返回 false 或抛异常
+                |       |
+                |       v
+                |   停止：不调用 captureScreen()，不找色/不找图/不 OCR，不重试
+                |
+                +-- 返回 true
+                        |
+                        v
+                再次调用 $images.getScreenCaptureOptions()
+                        |
+                        +-- 返回非 null 对象 -> 权限有效，允许继续
+                        +-- 返回 null 或异常或非法类型 -> 停止，不截图
+```
+
+设计要点：
+
+1. 门禁可以在概念上暴露为 `ensureScreenCapture()` 返回 boolean 继续信号；只有“当前权限有效”才返回 `true`，其他路径返回 `false`（或抛异常由调用方统一停止）。`auto.js` 自身的返回值只作为门禁内部输入；**门禁不得直接把 `auto.js` 的 `true` 当作最终权限有效而不复查**。
+2. 只有 `ensureScreenCapture()` 返回 `true` 后，`captureScreenChecked()` 才调用 `captureScreen()`；若 `captureScreen()` 抛异常，按现有 `main.js` 捕获路径停止，不进入找色/OCR。
+3. 已授权路径零 `auto.js` 调用、零线程创建、零权限弹窗；无权限路径 `auto.js` 最多调用一次；`auto.js` 返回 false / 抛异常 / 复查失败均停止；**不自动重试、不通过 catch 后继续执行绕过门禁**。
+4. `main.js` 在 `beforeImage` 与 `afterImage` 两个截图点都使用统一截图入口；第一次截图若已在当前引擎有权限则直接截图，第二次截图重新查询（若对象有效直接截图）；若在两次截图之间权限被释放/失效，门禁必须重新拉起授权或失败停止，不得假设第一次授权永久有效。
+5. 找色/找图纯图像函数仍只校验 `img` 非空和参数，不内置截图权限查询；门禁位于“截图创建入口”，所以“找色之前先查权限”由业务调用 `captureScreenChecked()` 保证，而不是在 `findMultiColors(img, ...)` 内错误检查。
+6. 业务层如果直接调用全局 `captureScreen()` 而不是统一截图入口，就会绕过门禁；后续实现必须把 `main.js:115`、`main.js:155` 两处唯一生产直接截图点替换为统一入口，且不得新增绕过门禁的截图调用。
+
+### 13.5 auto.js 授权线程生命周期方案比较与推荐
+
+#### 13.5.1 当前代码约束与目标（Phase 3.4.28.2 结论沿用）
+
+当前 `auto.js`（基线 `e7ee695` 中内容未变，154 行）用 `threads.start` 启动 worker，worker 内 `findOne(AUTH_WAIT_MS)` 最长等待 20000ms，找到按钮后执行 `btn.click()` 或 fallback `btn.clickCenter()`；主线程 `sleep(300)` 后调用 `requestScreenCapture()`，然后仅 `worker.join(3000)`。`join(3000)` 只保证最多等待 3000ms，不证明 worker 终止；因此：
+
+- `requestScreenCapture()` 返回 false、抛异常或 join 超时时，worker 可能仍存活并在主函数返回后点击系统授权按钮；
+- 新的方案必须证明：**`auto.js` 返回后没有仍存活的授权 worker，不会再有该 worker 发起的系统授权点击**；`true` 只能在“权限确实有效 + 授权 worker 确实结束”两个条件同时满足后返回。
+
+#### 13.5.2 方案 A：短轮询 + 取消标志 + 锁状态机 + 强制等待收尾（推荐）
+
+核心思路：把 worker 的长时间阻塞 `findOne(20000)` 改成短周期 `findOnce()` + `sleep(POLL_MS)` 协作式轮询；引入共享取消标志和状态锁，把 worker 状态分为 `SEARCHING` / `CLICKING` / `DONE`；主线程任何失败/异常/取消路径都先设置取消，再等待 worker 真正结束并确认 `isAlive()===false` 后才允许返回。
+
+设计伪代码（仅设计，不在本阶段写入生产文件；使用 `let`，不使用 `const`，非必要不使用 `var`）：
+
+```text
+let lock = threads.lock();
+let state = {
+    cancel: false,
+    phase: "SEARCHING",   // SEARCHING / CLICKING / DONE
+    clickAttempted: false,
+    clickDone: false,
+    clickError: null
+};
+
+let worker = threads.start(function () {
+    try {
+        let deadline = Date.now() + AUTH_WAIT_MS;
+        while (true) {
+            let canSearch = false;
+            lock.lock();
+            try {
+                canSearch = !state.cancel && state.phase === "SEARCHING" &&
+                            Date.now() < deadline;
+            } finally {
+                lock.unlock();
+            }
+            if (!canSearch) {
+                return;
+            }
+
+            let btn = textMatches(/允许|立即开始|统一/).findOnce();
+            if (btn != null) {
+                let canClick = false;
+                lock.lock();
+                try {
+                    if (!state.cancel && state.phase === "SEARCHING") {
+                        state.phase = "CLICKING";
+                        state.clickAttempted = true;
+                        canClick = true;
+                    }
+                } finally {
+                    lock.unlock();
+                }
+                if (!canClick) {
+                    return;
+                }
+
+                let clicked = false;
+                try {
+                    clicked = btn.click();
+                    if (!clicked) {
+                        clicked = btn.clickCenter();
+                    }
+                    lock.lock();
+                    state.clickDone = clicked === true;
+                    state.phase = "DONE";
+                    lock.unlock();
+                } catch (eClick) {
+                    lock.lock();
+                    state.clickError = eClick;
+                    state.phase = "DONE";
+                    lock.unlock();
+                }
+                return;
+            }
+            sleep(POLL_MS);
+        }
+    } catch (eWorker) {
+        lock.lock();
+        state.clickError = eWorker;
+        state.phase = "DONE";
+        lock.unlock();
+    }
+});
+
+// 主线程：无论正常/失败/异常，结束前统一走收尾
+function cleanupWorker() {
+    lock.lock();
+    state.cancel = true;
+    lock.unlock();
+    worker.join(0);              // 官方文档：timeout=0 一直等待直至线程执行完成
+    let alive = worker.isAlive(); // 官方文档：已结束返回 false
+    return alive === false;
+}
+```
+
+主线程流程（设计）：
+
+1. 启动 worker 后 `sleep(300)` 再调用 `requestScreenCapture()`（保留现有先让 worker 进入搜索的时序；后续实现可据设备测试调整 `POLL_MS` / sleep 时长，但不在本阶段修改）。
+2. 将 `requestScreenCapture()` 包在 try/catch 中，捕获异常但不直接返回：先调用 `cleanupWorker()`。
+3. 正常返回/异常返回/false 返回均先 `cleanupWorker()`；只有 `alive === false` 才离开清理路径。
+4. 若 `requestScreenCapture()` 返回 true、`clickError == null`、`clickDone === true` 且 `cleanupWorker()` 确认 worker 已结束，才继续现有弹窗消失确认循环（`findOnce` 检查，不点击）；最终返回 true 前再满足门禁的权限复查条件。
+5. 若清理后 `alive !== false`，**不得返回可信的 true**；记录 `THREAD_TERMINATION_UNCONFIRMED` 并要求调用方停止，后续需继续设计/验证线程状态确认机制；不得用 `interrupt()`/`shutDownAll()` 的存在假装已终止。
+
+竞态窗口分析（必须显式处理）：
+
+- **取消发生在点击决策之前**：worker 在锁内检查 `state.cancel` 和 `state.phase`；若 `cancel===true`，worker 不执行 `btn.click()`，直接退出；主线程 `join(0)` 后 `isAlive()` 为 false，返回后无点击。
+- **worker 已决定点击并处于 `CLICKING`**：主线程即使观察到失败并设置 `cancel=true`，worker 可能已经在执行 `btn.click()` / `clickCenter()`；主线程**必须 `join(0)` 等待 worker 完成这次点击尝试并退出**，`isAlive()===false` 后才能返回。这样点击尝试即使已开始，也保证发生在 `auto.js` 返回之前，不会在主函数返回后继续点击。
+- **“检查取消”和“点击调用”之间**：两者之间不释放锁地完成状态判断并把 `phase` 置为 `CLICKING`；主线程不能在 worker 已进入 `CLICKING` 后直接返回，只能等待 worker 结束。仅靠“点击前检查取消标志”不够，必须有这个“已点击则等待完成”的约束。
+- **requestScreenCapture() 抛异常**：异常通路也进入 `cleanupWorker()` 设置取消并 `join(0)`；worker 若尚未点击则取消退出，若已进入点击则等待该次点击结束后退出；确认 `isAlive()===false` 后才向外抛出/返回失败。不得像当前 `auto.js:81` 那样异常直接向外抛出而跳过收尾。
+- **授权按钮始终未出现**：worker 轮询持续到 `deadline` 或看到 `state.cancel` 后退出；主线程清理等待后确认 `isAlive()===false`；不返回 true。
+- **点击失败或 `btn.click()` / `clickCenter()` 抛异常**：worker 捕获异常记录 `clickError`，置 `DONE` 后退出；主线程等待 `join(0)` 和 `isAlive()===false` 后返回 false；失败路径不再有后续点击语句。
+- **权限已授予但 worker 尚未完成收尾**：主线程不得因为 `requestScreenCapture()` 返回 true 就直接返回 true；必须先完成 `cleanupWorker()` 并确认 `isAlive()===false`，随后按门禁要求重新查询权限对象有效，才能把 true 作为继续信号。
+- **点击 API 长时间阻塞或 `join()`/`isAlive()` 本身异常**：官方文档没有给点击调用/线程收尾的硬实时上界；此时不能证明 worker 已结束，设计明确标记 `THREAD_TERMINATION_UNCONFIRMED`，**禁止返回可信 true**，调用方必须停止；后续需设备实测评估阻塞时长和处理策略，不能用推测当作保证。
+
+#### 13.5.3 方案 B：等待 worker 自然结束（不采用为主方案）
+
+- 思路：保留较长等待（例如把 `join(3000)` 改成 `join(0)` 或 `join(AUTH_WAIT_MS + 余量)`），等待 worker 在 `findOne(20000)` 超时或点击完成后自然结束，再用 `isAlive()` 确认。
+- 优点：改动较小，理论上若 worker 一定会结束，等待后可以避免主函数返回时 worker 仍存活。
+- 缺点/边界：
+  - 无主动取消时，`requestScreenCapture()` 返回 false/抛异常后，worker 可能仍要等到 20000ms 才发现弹窗不存在，导致失败路径最长阻塞约 20 秒；游戏流程启动实时性差。
+  - 如果 `btn.click()` / `clickCenter()` 阻塞或系统弹窗行为异常，仍需依赖超时/设备验证，不能只靠自然结束证明。
+  - 在 `requestScreenCapture()` 抛异常时，若忘记在 catch 路径等待，则仍会残留 worker；方案 B 必须与异常 cleanup + `isAlive()` 确认组合。
+- 结论：可作为与 A 的对照或作为 A 的收尾基础（A 也使用 `join(0)` 等待），但不作为唯一主方案；A 提供更快的取消响应。
+
+#### 13.5.4 方案 C：使用 interrupt / threads.shutDownAll（不推荐）
+
+- `Thread.interrupt()`：官方仅说明“中断线程运行”，未明确保证能打断 `findOnce()` / `findOne()` 阻塞或已开始的 `btn.click()` / `clickCenter()`；把 interrupt 当成可靠取消可能留下竞态或无法证明线程终止。
+- `threads.shutDownAll()`：官方说明停止所有通过 `threads.start()` 启动的子线程，不是只停止当前授权 worker；未来若脚本有其它业务线程，可能被一并停止，影响不可控。
+- 当前 `auto.js` 均未使用；本设计不依赖这两个 API 作为线程生命周期证明，也不建议未经单独设备验证就引入。
+
+#### 13.5.5 方案比较表与推荐结论
+
+| 维度 | 方案 A：短轮询 + 取消 + 锁状态机 + join(0)/isAlive | 方案 B：等待自然结束（长等待） | 方案 C：interrupt / shutDownAll |
+|---|---|---|---|
+| 主函数失败/异常后能否主动停止 worker | 能：取消标志 + 短轮询，主线程等待收尾 | 较弱：要等最长 20 秒自然超时 | interrupt 效果无官方保证；shutDownAll 全局影响 |
+| 点击竞态处理 | 明确：`CLICKING` 后主线程必须等待点击结束；`join(0)` + `isAlive()` 确认 | 若等待足够长可等待结束，但失败路径延迟大 | interrupt 可能在点击竞态中不可靠 |
+| `requestScreenCapture()` 抛异常 | catch 中同样 cleanup，等待 worker 退出 | 可在 catch 补等待，否则仍风险 | 不依赖异常清理，可能误伤其他线程 |
+| Android/官方保证边界 | 依赖 `findOnce`、`threads.lock()`、`join(0)`、`isAlive()` 的实机行为；需后续设备验证 | 依赖 `findOne` 超时与点击阻塞上限；同样需验证 | interrupt/shutDownAll 文档不足，风险最大 |
+| 改动复杂度（后续实现） | 中等：集中修改 `auto.js` 的 worker 和收尾逻辑 | 较小但不彻底 | 看似小，实际风险不可控 |
+| 推荐度 | **推荐** | 可作对照/备选，不单独采用 | **不推荐** |
+
+**推荐结论**：采用 **方案 A（短轮询 + 取消标志 + 锁状态机 + `join(0)` 等待 + `isAlive()` 确认）** 作为 `auto.js` 线程安全收尾设计方向；`auto.js` 只有在“权限状态已验证有效”且“worker 已经确认不再存活”之后，才能向统一门禁返回 true。由于 `threads.lock()`、`join(0)`、`isAlive()` 在真实设备上的具体行为尚未实测（官方文档只能给出语义，不能替代实机验证），本设计明确把这些列为**待后续设备测试确认项**；在未验证前，不能把方案 A 写成已经实现或已经证明在设备上 100% 无残留。
+
+### 13.6 对现有调用点与未来实施步骤的静态建议（本阶段不修改代码）
+
+以下仅为后续获授权实施时的静态建议，当前阶段不写入生产文件：
+
+1. **`auto.js`**：
+   - 开头 `$images.getScreenCaptureOptions()` 查询异常时直接 fail-closed（不进入 `requestScreenCapture()`，不创建 worker）；
+   - 查询返回非 null 对象时直接返回 true（无 worker）；返回 null 时才走申请授权流程；
+   - 按方案 A 将 worker 的 `findOne(AUTH_WAIT_MS)` 改为短轮询 `findOnce()` + `sleep(POLL_MS)`，加入取消/状态同步；
+   - `requestScreenCapture()` 包 try/catch；所有返回/异常路径统一执行 `cleanupWorker()`，确认 worker 结束（`join(0)` + `isAlive()===false`）后才返回；无法确认时不得返回可信 true；
+   - 保留现有弹窗消失确认循环和 `findOnce()` 不点击语义（后续实现需在测试方案中重新验证）。
+2. **`image.js`**：
+   - 新增 `ensureScreenCapture()`（权限状态查询、无权限调用 `auto.js`、复查权限、返回 boolean 继续信号；查询异常 fail-closed）；
+   - 新增 `captureScreenChecked()`（先过门禁、再调用原生 `captureScreen()`；门禁失败返回 null 且不调用 `captureScreen()`；`captureScreen()` 异常由调用方捕获或统一转为失败信号）；
+   - `findMultiColors` / `detectsMultiColors` / `findByName` / `detectsByName` / `findImage` 保持纯图像处理，不在内部触发权限申请；不改变现有 Helper/参数校验行为。
+3. **`main.js`**：
+   - 删除/停用脚本开头无条件 `autoGrant()` 调用；
+   - 将 `main.js:115`、`main.js:155` 两处 `captureScreen()` 改为 `captureScreenChecked()`；
+   - 门禁返回失败时记录明确状态并停止，不进入找色/OCR/点击；`beforeImage`/`afterImage` 为空或异常仍按原 fail-closed 路径停止。
+4. **`button.js` / `ocr.js`**：
+   - 不需要新增权限申请逻辑；继续只处理调用方传入的 Image/裁剪图；后续实现时确认 `ocr.js` 的 `detect(crop)` 不创建截图，`button.js` 的 `findButton`/`clickButton` 不创建截图。
+5. **`tests/`**：
+   - 本阶段不新增/不修改测试脚本；现有测试中直接 `captureScreen()` 的脚本保留为历史证据。后续统一门禁实现后，需另按任务书设计离线测试（mock `$images.getScreenCaptureOptions`/`auto.js`/`captureScreen`）与设备测试；特别需要验证：已有权限不启动 worker、无权限调用一次 auto.js 后复查、查询异常 fail-closed、请求异常/失败路径 worker 收尾、点击竞态边界、真实 `join(0)`/`isAlive()` 行为。
+
+### 13.7 验收标准对照与阶段声明
+
+| 任务书验收要求 | 本报告对应内容 |
+|---|---|
+| 权限门禁逻辑完整，已授权、未授权、查询异常三条路径明确 | 13.2.1 API 核实、13.4.2 状态判定、13.4.3 三路流程图与规则 |
+| 找色、找图、OCR 和截图入口均已梳理，不能遗漏提前截图调用点 | 13.3.1 生产调用点表（`main.js:115/155` 直接截图，`auto.js:81` 申请，`image.js`/`button.js`/`ocr.js` 不创建截图）、13.3.2 测试脚本清单、13.3.3 找色函数不能作为唯一门禁的原因 |
+| 方案 A、B、C 均有比较结果 | 13.5.2 / 13.5.3 / 13.5.4 / 13.5.5 对比表 |
+| 推荐方案必须解释如何保证 auto.js 返回后没有仍在运行的授权 worker | 13.5.2 状态机 + `join(0)` + `isAlive()===false` + 所有失败/异常路径 cleanup；13.5.5 推荐结论及待设备验证边界 |
+| 取消标志与点击操作之间的竞态必须明确处理 | 13.5.2 `CLICKING` 状态与锁状态机：取消在点击前则 worker 不点击；已开始点击则主线程必须 `join(0)` 等待该次点击结束，确认 `isAlive()` false 后才返回 |
+| requestScreenCapture() 抛异常时，worker 仍必须被收尾和确认 | 13.5.2 `requestScreenCapture()` try/catch 后统一执行 `cleanupWorker()`；13.5.1 指出现代码第 81 行无 try/catch 的缺陷 |
+| 不能证明线程终止时，不允许返回可信的 true | 13.5.2 明确 `THREAD_TERMINATION_UNCONFIRMED` 禁止返回可信 true；13.5.5 推荐结论与待验证边界 |
+| 已有截图权限时不启动授权线程、不重复申请 | 13.4.1–13.4.3 明确“非 null 对象 → 不调用 auto.js、不创建线程、不重复调用 requestScreenCapture” |
+| 不引入多余架构层，优先使用现有 image.js 和 auto.js | 13.4.1 只需扩展 `image.js` 的统一截图入口并调整 `auto.js`；不改 `button.js`/`ocr.js`，不新建模块/框架，不引入 Node.js 第二代 API |
+| 官方文档不足以证明线程行为时标记待验证 | 13.2.1 每 API 标注官方未保证/需设备实测项；13.5.5 明确 `threads.lock()`、`join(0)`、`isAlive()` 等在真实设备上的行为待验证 |
+
+**本阶段声明**：
+
+- 本阶段为 **Phase 3.4.28.3 架构设计与静态可行性审计**；`getScreenCaptureOptions()` 等 API 的官方文档核实和当前代码调用点梳理均基于只读静态资料。
+- **未修改任何生产代码**（`auto.js`、`image.js`、`button.js`、`input.js`、`main.js`、`ocr.js`、`app.js` 均未修改）；仅修改本报告与证据 JSON 两个既有文件。
+- **未新增测试脚本、测试框架或辅助模块**；未创建 ZIP。
+- **未执行设备脚本、未执行 ADB、未触发系统截图授权弹窗、未点击系统授权按钮、未执行游戏输入或真实游戏点击**；本阶段不授权设备测试。
+- Phase 3.4.28.3 设计通过仅代表架构方向与静态边界通过，不代表代码已实现，也不代表真实游戏点击获得授权；真实点击继续禁止，等待后续实现、审查和设备测试任务书。
