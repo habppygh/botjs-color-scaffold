@@ -1,5 +1,7 @@
 # Bot.js 图色游戏脚手架（第一代 Rhino 最小版）
 
+GitHub 仓库：https://github.com/habppygh/botjs-color-scaffold
+
 这是一个给 **Bot.js Pro（第一代 Rhino 引擎）** 用的最小图色游戏脚手架。  
 目标很简单：**能启动游戏、能截图、能找颜色、能找图、能点坐标、能 OCR 文字并按按钮数据条件点击**，而且每个文件都很短，方便你直接改。
 
