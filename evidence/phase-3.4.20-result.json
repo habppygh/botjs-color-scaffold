@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "phase-3.4.20-legacy-test-sync.raw.v1",
+  "phase": "3.4.20",
+  "title": "历史 Phase 3.1 离线测试契约同步 — 本地静态测试证据",
+  "generatedAtLocal": "2027-01-01T12:41:29+08:00",
+  "baselineHead": "49942c0e12b249bf3385998a674871c53173a3dc",
+  "executionEnvironment": {
+    "mode": "local-only static offline tests",
+    "deviceUsed": false,
+    "adbUsed": false,
+    "mcpUsed": false,
+    "botjsRestarted": false,
+    "screenshotOrClickOrOcr": false,
+    "gameStartedOrStopped": false,
+    "zipCreated": false
+  },
+  "scope": {
+    "allowedTestModification": "tests/phase-3.1-offline-test.js",
+    "allowedNewFiles": [
+      "evidence/phase-3.4.20-result.json",
+      "reports/phase-3.4.20-legacy-test-sync.md"
+    ],
+    "changedTrackedFilesAtEvidenceBuild": [
+      "tests/phase-3.1-offline-test.js"
+    ],
+    "productionFilesModified": false,
+    "otherTestFilesModified": false,
+    "productionBaselineHead": "49942c0e12b249bf3385998a674871c53173a3dc",
+    "productionFilesSha256": {
+      "app.js": "185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099",
+      "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "image.js": "496716b6ea7b643c0db9722fa67290227239dc9d3b297cc16906f8516e669146",
+      "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "main.js": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020",
+      "ocr.js": "104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9"
+    },
+    "productionFilesMatchBaselineHead": true
+  },
+  "codeChanges": {
+    "testFile": {
+      "path": "tests/phase-3.1-offline-test.js",
+      "baselineBlob": "130c011b3bca9ae84a35375017fe805652a4fbf3",
+      "afterBlob": "97fc209903ac55ad9e28357b4c8c767e98435e71",
+      "afterBytes": 19746,
+      "afterMd5": "7f2ee2e3cd02cc544e53f4bd8b624329",
+      "afterSha256": "3dda0565510700f16fd29571b14e33ec371686141922056e47dfab5c1baa94b7",
+      "testCount": 23,
+      "declarationCounts": {
+        "let": 86,
+        "const": 0,
+        "var": 0
+      },
+      "syntaxCheck": "node --check PASS"
+    },
+    "changeSummary": {
+      "B01-B13_localRequire": "localRequire now normalizes both bare module names and explicit relative paths ./image.js, ./input.js, ./button.js, ./ocr.js to the existing local module loader; original B01-B13 tests and assertions left intact.",
+      "O08_contractSync": "Updated obsolete 'return structure unverified' expectation to current ocr.js contract: valid img calls native detect once; when native returns non-array (undefined) detect throws [OCR] MLKitOCR 返回值不是数组（实际类型: undefined）; no OCR result array is fabricated.",
+      "O09_contractSync": "Replaced obsolete region/keywords validation expectations with current ocr.js contract: null/undefined img throws [OCR] img 不能为空 without calling native detect; native detect exception is wrapped as [OCR] MLKitOCR 识别失败; no OCR result array is fabricated.",
+      "testsDeletedOrSkipped": false,
+      "assertionsRelaxed": false,
+      "newTestFrameworkOrModule": false
+    },
+    "gitDiffNumstat": "35\t17\ttests/phase-3.1-offline-test.js\n",
+    "gitDiff": "diff --git a/tests/phase-3.1-offline-test.js b/tests/phase-3.1-offline-test.js\nindex 130c011..97fc209 100644\n--- a/tests/phase-3.1-offline-test.js\n+++ b/tests/phase-3.1-offline-test.js\n@@ -123,8 +123,20 @@ function createRuntime() {\n         let fn = script.runInContext(sandbox);\n \n         function localRequire(request) {\n-            if (request === \"image.js\" || request === \"input.js\" || request === \"button.js\" || request === \"ocr.js\") {\n-                return loadModule(request);\n+            if (request === \"image.js\" || request === \"./image.js\") {\n+                return loadModule(\"image.js\");\n+            }\n+\n+            if (request === \"input.js\" || request === \"./input.js\") {\n+                return loadModule(\"input.js\");\n+            }\n+\n+            if (request === \"button.js\" || request === \"./button.js\") {\n+                return loadModule(\"button.js\");\n+            }\n+\n+            if (request === \"ocr.js\" || request === \"./ocr.js\") {\n+                return loadModule(\"ocr.js\");\n             }\n \n             throw new Error(\"Unexpected require in offline test: \" + request);\n@@ -448,7 +460,7 @@ test(\"O07 release 后再次 detect 明确报错\", function () {\n     assert(rt.state.nativeDetectCalls === 0, \"native detect must not be called\");\n });\n \n-test(\"O08 detect 有效参数下明确报未核实，不伪造 OCR 结果且不调用原生 detect\", function () {\n+test(\"O08 detect 有效参数下调用原生 detect；原生返回非数组时明确报错且不伪造结果\", function () {\n     let rt = createRuntime();\n \n     function FakeMLKitOCR() {\n@@ -463,23 +475,26 @@ test(\"O08 detect 有效参数下明确报未核实，不伪造 OCR 结果且不\n     rt.state.pluginModule = FakeMLKitOCR;\n     let ocr = rt.load(\"ocr.js\");\n     let session = ocr.create();\n+    let fakeImg = { getWidth: function () { return 720; }, getHeight: function () { return 1280; } };\n \n     assertThrows(function () {\n-        session.detect({ getWidth: function () { return 720; }, getHeight: function () { return 1280; } }, {\n-            region: [290, 290, 140, 50],\n-            keywords: [\"放置\", \"奖励\"]\n-        });\n-    }, /\\[OCR\\].*返回结构尚未核实.*暂不可用/, \"detect should declare runtime contract unverified\");\n+        session.detect(fakeImg);\n+    }, /\\[OCR\\].*MLKitOCR 返回值不是数组（实际类型: undefined）/, \"non-array native OCR result should throw\");\n \n-    assert(rt.state.nativeDetectCalls === 0, \"native detect must not be called in Phase 3.1\");\n+    assert(rt.state.nativeDetectCalls === 1, \"native detect should be called once for valid image\");\n });\n \n-test(\"O09 detect 会验证 region 和 keywords 基本格式\", function () {\n+test(\"O09 detect 校验空 img 参数，并包装原生 detect 异常\", function () {\n     let rt = createRuntime();\n+    let nativeError = null;\n \n     function FakeMLKitOCR() {\n         this.detect = function () {\n             rt.state.nativeDetectCalls++;\n+\n+            if (nativeError != null) {\n+                throw nativeError;\n+            }\n         };\n         this.release = function () {\n             rt.state.nativeReleaseCalls++;\n@@ -492,18 +507,21 @@ test(\"O09 detect 会验证 region 和 keywords 基本格式\", function () {\n     let fakeImg = { getWidth: function () { return 720; }, getHeight: function () { return 1280; } };\n \n     assertThrows(function () {\n-        session.detect(fakeImg, { region: [290, 290, 0, 50], keywords: [\"放置\"] });\n-    }, /\\[OCR\\].*region/, \"invalid region width should throw\");\n+        session.detect(null);\n+    }, /\\[OCR\\].*img 不能为空/, \"null img should throw\");\n \n     assertThrows(function () {\n-        session.detect(fakeImg, { region: [700, 1200, 50, 50], keywords: [\"放置\"] });\n-    }, /\\[OCR\\].*超出图片范围/, \"out-of-bounds region should throw\");\n+        session.detect(undefined);\n+    }, /\\[OCR\\].*img 不能为空/, \"undefined img should throw\");\n+\n+    assert(rt.state.nativeDetectCalls === 0, \"native detect must not be called for empty img\");\n \n+    nativeError = new Error(\"native detect boom\");\n     assertThrows(function () {\n-        session.detect(fakeImg, { region: [290, 290, 140, 50], keywords: [] });\n-    }, /\\[OCR\\].*keywords/, \"empty keywords should throw\");\n+        session.detect(fakeImg);\n+    }, /\\[OCR\\].*MLKitOCR 识别失败.*native detect boom/, \"native detect error should be wrapped\");\n \n-    assert(rt.state.nativeDetectCalls === 0, \"native detect must not be called on invalid options\");\n+    assert(rt.state.nativeDetectCalls === 1, \"native detect should be called once for valid image\");\n });\n \n test(\"O10 release 原生抛错时给出 [OCR] 错误，后续重复 release 仍安全\", function () {\n",
+    "gitDiffCheck": "clean"
+  },
+  "offlineTests": {
+    "phase-2.5-named-point-color": {
+      "script": "tests/phase-2.5-named-point-color.js",
+      "before": {
+        "summary": {
+          "pass": 108,
+          "fail": 0
+        },
+        "exitPassed": true,
+        "output": "[TEST] PASS: 模块加载成功\n[TEST] PASS: detectsByName 导出存在且为 function\n[TEST] PASS: 原有导出 detectsMultiColors 存在\n[TEST] PASS: 原有导出 findMultiColors 存在\n[TEST] PASS: 原有导出 findImage 存在\n[TEST] PASS: 原有导出 findByName 存在\n[TEST] PASS: 原有导出 parseHelperFormat 存在\n[TEST] PASS: 模板 登录按钮_绿 存在\n[TEST] PASS: 模板 登录按钮_绿 的 firstColor 为 #55b435\n[TEST] PASS: 模板 登录按钮_绿 的 colors 与预期一致\n[TEST] PASS: 模板 登录按钮_绿 的 threshold 为 0\n[TEST] PASS: 正常调用未抛异常\n[TEST] PASS: 底层返回 true 时包装函数返回 true\n[TEST] PASS: 正常调用原生 API 被调用一次\n[TEST] PASS: img 原样传递\n[TEST] PASS: 坐标 (262,924) 原样传递\n[TEST] PASS: firstColor 与模板一致\n[TEST] PASS: firstColor 值为 #55b435\n[TEST] PASS: colors 与模板一致\n[TEST] PASS: colors 内容与预期一致\n[TEST] PASS: options 只包含 threshold\n[TEST] PASS: threshold 与模板一致\n[TEST] PASS: threshold 值为 0\n[TEST] PASS: 不传递 region\n[TEST] PASS: 日志包含多点比色开始\n[TEST] PASS: 日志包含多点比色结果 true\n[TEST] PASS: 底层返回 false 时调用未抛异常\n[TEST] PASS: 底层返回 false 时包装函数返回 false\n[TEST] PASS: false 调用原生 API 被调用一次\n[TEST] PASS: false 调用后模板数据未被修改\n[TEST] PASS: 空模板名称：抛出 [IMAGE] 错误\n[TEST] PASS: 空模板名称：未触发原生 API\n[TEST] PASS: 非字符串模板名称 null：抛出 [IMAGE] 错误\n[TEST] PASS: 非字符串模板名称 null：未触发原生 API\n[TEST] PASS: 非字符串模板名称 undefined：抛出 [IMAGE] 错误\n[TEST] PASS: 非字符串模板名称 undefined：未触发原生 API\n[TEST] PASS: 非字符串模板名称数字：抛出 [IMAGE] 错误\n[TEST] PASS: 非字符串模板名称数字：未触发原生 API\n[TEST] PASS: 不存在的模板名称：抛出 [IMAGE] 错误\n[TEST] PASS: 不存在的模板名称：未触发原生 API\n[TEST] PASS: 不存在模板的错误信息包含模板名\n[TEST] PASS: 非法图片 null：抛出 [IMAGE] 错误\n[TEST] PASS: 非法图片 null：未触发原生 API\n[TEST] PASS: 非法坐标 x=-1：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 x=-1：未触发原生 API\n[TEST] PASS: 非法坐标 x=720：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 x=720：未触发原生 API\n[TEST] PASS: 非法坐标 y=-1：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 y=-1：未触发原生 API\n[TEST] PASS: 非法坐标 y=1280：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 y=1280：未触发原生 API\n[TEST] PASS: 非法坐标 x=1.5：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 x=1.5：未触发原生 API\n[TEST] PASS: 非法坐标 y 为字符串：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 y 为字符串：未触发原生 API\n[TEST] PASS: 非法坐标 x=Infinity：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 x=Infinity：未触发原生 API\n[TEST] PASS: 非法基准颜色（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法基准颜色（现有校验入口）：未触发原生 API\n[TEST] PASS: 空颜色点数组（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 空颜色点数组（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法偏移点颜色（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法偏移点颜色（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法偏移点格式（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法偏移点格式（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法 threshold 300（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法 threshold 300（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法 threshold -1（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法 threshold -1（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法 threshold 非数字（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法 threshold 非数字（现有校验入口）：未触发原生 API\n[TEST] PASS: 现有 detectsMultiColors 正常返回 true\n[TEST] PASS: 传入 colors 未被修改\n[TEST] PASS: 传入 options 未被修改\n[TEST] PASS: 模板 colors 未被修改\n[TEST] PASS: 模板 threshold 未被修改\n[TEST] PASS: 全部测试后模板数据未被修改\n[TEST] PASS: findByName 正常调用未抛异常\n[TEST] PASS: findByName 返回底层 Point\n[TEST] PASS: findByName 调用底层 findMultiColors 一次\n[TEST] PASS: findByName 传递模板 firstColor\n[TEST] PASS: findByName 传递模板 colors\n[TEST] PASS: findByName 传递模板 region 和 threshold\n[TEST] PASS: findByName 不存在模板仍抛出 [IMAGE] 错误\n[TEST] PASS: findMultiColors 正常调用未抛异常\n[TEST] PASS: findMultiColors 返回底层 Point\n[TEST] PASS: findMultiColors 调用底层一次\n[TEST] PASS: findImage 正常调用未抛异常\n[TEST] PASS: findImage 返回底层 Point\n[TEST] PASS: findImage 调用底层一次\n[TEST] PASS: findImage 参数原样传递\n[TEST] PASS: parseHelperFormat 格式 1 基准色正确\n[TEST] PASS: parseHelperFormat 格式 1 颜色点数量正确\n[TEST] PASS: parseHelperFormat 格式 1 region 正确\n[TEST] PASS: parseHelperFormat 格式 1 threshold 正确\n[TEST] PASS: parseHelperFormat 格式 1 meta 正确\n[TEST] PASS: parseHelperFormat 格式 2 基准色正确\n[TEST] PASS: parseHelperFormat 格式 2 颜色点数量正确\n[TEST] PASS: parseHelperFormat 格式 2 region 正确\n[TEST] PASS: parseHelperFormat 格式 2 threshold 正确\n[TEST] PASS: parseHelperFormat 格式 2 meta 正确\n[TEST] PASS: Phase 3.4.19 格式 1 完整 colors 值与顺序不变\n[TEST] PASS: Phase 3.4.19 格式 1 颜色点结构与颜色类型/小写/长度正确\n[TEST] PASS: Phase 3.4.19 格式 1 基准色类型/长度/小写/前缀正确\n[TEST] PASS: Phase 3.4.19 格式 2 完整 colors 值与顺序不变\n[TEST] PASS: Phase 3.4.19 格式 2 颜色点结构与颜色类型/小写/长度正确\n[TEST] PASS: Phase 3.4.19 格式 2 基准色类型/长度/小写/前缀正确\n[TEST] PASS: parseHelperFormat 非法格式抛出 [IMAGE] 错误\n[TEST] 通过: 108，失败: 0\n[TEST] PHASE 2.5 NAMED POINT COLOR TEST SUCCESS\n"
+      },
+      "after": {
+        "summary": {
+          "pass": 108,
+          "fail": 0
+        },
+        "exitPassed": true,
+        "output": "[TEST] PASS: 模块加载成功\n[TEST] PASS: detectsByName 导出存在且为 function\n[TEST] PASS: 原有导出 detectsMultiColors 存在\n[TEST] PASS: 原有导出 findMultiColors 存在\n[TEST] PASS: 原有导出 findImage 存在\n[TEST] PASS: 原有导出 findByName 存在\n[TEST] PASS: 原有导出 parseHelperFormat 存在\n[TEST] PASS: 模板 登录按钮_绿 存在\n[TEST] PASS: 模板 登录按钮_绿 的 firstColor 为 #55b435\n[TEST] PASS: 模板 登录按钮_绿 的 colors 与预期一致\n[TEST] PASS: 模板 登录按钮_绿 的 threshold 为 0\n[TEST] PASS: 正常调用未抛异常\n[TEST] PASS: 底层返回 true 时包装函数返回 true\n[TEST] PASS: 正常调用原生 API 被调用一次\n[TEST] PASS: img 原样传递\n[TEST] PASS: 坐标 (262,924) 原样传递\n[TEST] PASS: firstColor 与模板一致\n[TEST] PASS: firstColor 值为 #55b435\n[TEST] PASS: colors 与模板一致\n[TEST] PASS: colors 内容与预期一致\n[TEST] PASS: options 只包含 threshold\n[TEST] PASS: threshold 与模板一致\n[TEST] PASS: threshold 值为 0\n[TEST] PASS: 不传递 region\n[TEST] PASS: 日志包含多点比色开始\n[TEST] PASS: 日志包含多点比色结果 true\n[TEST] PASS: 底层返回 false 时调用未抛异常\n[TEST] PASS: 底层返回 false 时包装函数返回 false\n[TEST] PASS: false 调用原生 API 被调用一次\n[TEST] PASS: false 调用后模板数据未被修改\n[TEST] PASS: 空模板名称：抛出 [IMAGE] 错误\n[TEST] PASS: 空模板名称：未触发原生 API\n[TEST] PASS: 非字符串模板名称 null：抛出 [IMAGE] 错误\n[TEST] PASS: 非字符串模板名称 null：未触发原生 API\n[TEST] PASS: 非字符串模板名称 undefined：抛出 [IMAGE] 错误\n[TEST] PASS: 非字符串模板名称 undefined：未触发原生 API\n[TEST] PASS: 非字符串模板名称数字：抛出 [IMAGE] 错误\n[TEST] PASS: 非字符串模板名称数字：未触发原生 API\n[TEST] PASS: 不存在的模板名称：抛出 [IMAGE] 错误\n[TEST] PASS: 不存在的模板名称：未触发原生 API\n[TEST] PASS: 不存在模板的错误信息包含模板名\n[TEST] PASS: 非法图片 null：抛出 [IMAGE] 错误\n[TEST] PASS: 非法图片 null：未触发原生 API\n[TEST] PASS: 非法坐标 x=-1：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 x=-1：未触发原生 API\n[TEST] PASS: 非法坐标 x=720：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 x=720：未触发原生 API\n[TEST] PASS: 非法坐标 y=-1：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 y=-1：未触发原生 API\n[TEST] PASS: 非法坐标 y=1280：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 y=1280：未触发原生 API\n[TEST] PASS: 非法坐标 x=1.5：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 x=1.5：未触发原生 API\n[TEST] PASS: 非法坐标 y 为字符串：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 y 为字符串：未触发原生 API\n[TEST] PASS: 非法坐标 x=Infinity：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 x=Infinity：未触发原生 API\n[TEST] PASS: 非法基准颜色（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法基准颜色（现有校验入口）：未触发原生 API\n[TEST] PASS: 空颜色点数组（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 空颜色点数组（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法偏移点颜色（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法偏移点颜色（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法偏移点格式（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法偏移点格式（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法 threshold 300（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法 threshold 300（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法 threshold -1（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法 threshold -1（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法 threshold 非数字（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法 threshold 非数字（现有校验入口）：未触发原生 API\n[TEST] PASS: 现有 detectsMultiColors 正常返回 true\n[TEST] PASS: 传入 colors 未被修改\n[TEST] PASS: 传入 options 未被修改\n[TEST] PASS: 模板 colors 未被修改\n[TEST] PASS: 模板 threshold 未被修改\n[TEST] PASS: 全部测试后模板数据未被修改\n[TEST] PASS: findByName 正常调用未抛异常\n[TEST] PASS: findByName 返回底层 Point\n[TEST] PASS: findByName 调用底层 findMultiColors 一次\n[TEST] PASS: findByName 传递模板 firstColor\n[TEST] PASS: findByName 传递模板 colors\n[TEST] PASS: findByName 传递模板 region 和 threshold\n[TEST] PASS: findByName 不存在模板仍抛出 [IMAGE] 错误\n[TEST] PASS: findMultiColors 正常调用未抛异常\n[TEST] PASS: findMultiColors 返回底层 Point\n[TEST] PASS: findMultiColors 调用底层一次\n[TEST] PASS: findImage 正常调用未抛异常\n[TEST] PASS: findImage 返回底层 Point\n[TEST] PASS: findImage 调用底层一次\n[TEST] PASS: findImage 参数原样传递\n[TEST] PASS: parseHelperFormat 格式 1 基准色正确\n[TEST] PASS: parseHelperFormat 格式 1 颜色点数量正确\n[TEST] PASS: parseHelperFormat 格式 1 region 正确\n[TEST] PASS: parseHelperFormat 格式 1 threshold 正确\n[TEST] PASS: parseHelperFormat 格式 1 meta 正确\n[TEST] PASS: parseHelperFormat 格式 2 基准色正确\n[TEST] PASS: parseHelperFormat 格式 2 颜色点数量正确\n[TEST] PASS: parseHelperFormat 格式 2 region 正确\n[TEST] PASS: parseHelperFormat 格式 2 threshold 正确\n[TEST] PASS: parseHelperFormat 格式 2 meta 正确\n[TEST] PASS: Phase 3.4.19 格式 1 完整 colors 值与顺序不变\n[TEST] PASS: Phase 3.4.19 格式 1 颜色点结构与颜色类型/小写/长度正确\n[TEST] PASS: Phase 3.4.19 格式 1 基准色类型/长度/小写/前缀正确\n[TEST] PASS: Phase 3.4.19 格式 2 完整 colors 值与顺序不变\n[TEST] PASS: Phase 3.4.19 格式 2 颜色点结构与颜色类型/小写/长度正确\n[TEST] PASS: Phase 3.4.19 格式 2 基准色类型/长度/小写/前缀正确\n[TEST] PASS: parseHelperFormat 非法格式抛出 [IMAGE] 错误\n[TEST] 通过: 108，失败: 0\n[TEST] PHASE 2.5 NAMED POINT COLOR TEST SUCCESS\n"
+      }
+    },
+    "phase-3.1-offline-test": {
+      "script": "tests/phase-3.1-offline-test.js",
+      "before": {
+        "summary": {
+          "pass": 10,
+          "fail": 13
+        },
+        "exitPassed": false,
+        "output": "[FAIL] B01 button.js 模块可加载，导出 find 和 click -> Unexpected require in offline test: ./image.js\n[FAIL] B02 Helper 字符串解析后调用正确的找色接口，默认 threshold=26 -> Unexpected require in offline test: ./image.js\n[PASS] B03 第一组原始数据解析后颜色、偏移、region、threshold 均原样保留\n[PASS] B04 第二组原始数据解析后颜色、偏移、region、threshold 均原样保留\n[FAIL] B05 已解析对象输入不修改调用方原对象 -> Unexpected require in offline test: ./image.js\n[FAIL] B06 找到后 click 调用 input.js 并保留严格 true 点击结果 -> Unexpected require in offline test: ./image.js\n[FAIL] B07 未找到不点击，返回 found=false -> Unexpected require in offline test: ./image.js\n[FAIL] B08 底层点击返回 false 时如实反映，不伪装成未找到或成功 -> Unexpected require in offline test: ./image.js\n[FAIL] B09 显式 threshold=50 只覆盖 threshold，不修改原配置 -> Unexpected require in offline test: ./image.js\n[FAIL] B10 options 不允许覆盖 region 或颜色 -> Unexpected require in offline test: ./image.js\n[FAIL] B11 非法输入能明确报错 -> Unexpected require in offline test: ./image.js\n[FAIL] B12 底层找色异常会被发现，且不会点击 -> Unexpected require in offline test: ./image.js\n[FAIL] B13 底层点击异常会被发现 -> Unexpected require in offline test: ./image.js\n[PASS] O01 ocr.js 模块可加载，导出 create\n[PASS] O02 插件缺失时 create 抛出明确 [OCR] 错误\n[PASS] O03 插件加载调用正确的包名，且不会访问内置 $ocr\n[PASS] O04 插件导出不是构造函数时 create 报错\n[PASS] O05 插件构造函数抛错时 create 报错\n[PASS] O06 release 调用原生释放一次，重复调用安全\n[PASS] O07 release 后再次 detect 明确报错\n[FAIL] O08 detect 有效参数下明确报未核实，不伪造 OCR 结果且不调用原生 detect -> detect should declare runtime contract unverified: [OCR] MLKitOCR 返回值不是数组（实际类型: undefined）\n[FAIL] O09 detect 会验证 region 和 keywords 基本格式 -> invalid region width should throw: [OCR] MLKitOCR 返回值不是数组（实际类型: undefined）\n[PASS] O10 release 原生抛错时给出 [OCR] 错误，后续重复 release 仍安全\nPHASE 3.1 OFFLINE TEST SUMMARY: 10 PASS / 13 FAIL\n"
+      },
+      "after": {
+        "summary": {
+          "pass": 23,
+          "fail": 0
+        },
+        "exitPassed": true,
+        "output": "[PASS] B01 button.js 模块可加载，导出 find 和 click\n[PASS] B02 Helper 字符串解析后调用正确的找色接口，默认 threshold=26\n[PASS] B03 第一组原始数据解析后颜色、偏移、region、threshold 均原样保留\n[PASS] B04 第二组原始数据解析后颜色、偏移、region、threshold 均原样保留\n[PASS] B05 已解析对象输入不修改调用方原对象\n[PASS] B06 找到后 click 调用 input.js 并保留严格 true 点击结果\n[PASS] B07 未找到不点击，返回 found=false\n[PASS] B08 底层点击返回 false 时如实反映，不伪装成未找到或成功\n[PASS] B09 显式 threshold=50 只覆盖 threshold，不修改原配置\n[PASS] B10 options 不允许覆盖 region 或颜色\n[PASS] B11 非法输入能明确报错\n[PASS] B12 底层找色异常会被发现，且不会点击\n[PASS] B13 底层点击异常会被发现\n[PASS] O01 ocr.js 模块可加载，导出 create\n[PASS] O02 插件缺失时 create 抛出明确 [OCR] 错误\n[PASS] O03 插件加载调用正确的包名，且不会访问内置 $ocr\n[PASS] O04 插件导出不是构造函数时 create 报错\n[PASS] O05 插件构造函数抛错时 create 报错\n[PASS] O06 release 调用原生释放一次，重复调用安全\n[PASS] O07 release 后再次 detect 明确报错\n[PASS] O08 detect 有效参数下调用原生 detect；原生返回非数组时明确报错且不伪造结果\n[PASS] O09 detect 校验空 img 参数，并包装原生 detect 异常\n[PASS] O10 release 原生抛错时给出 [OCR] 错误，后续重复 release 仍安全\nPHASE 3.1 OFFLINE TEST SUMMARY: 23 PASS / 0 FAIL\n"
+      }
+    },
+    "phase-3.3-offline-test": {
+      "script": "tests/phase-3.3-offline-test.js",
+      "before": {
+        "summary": {
+          "pass": 25,
+          "fail": 0
+        },
+        "exitPassed": true,
+        "output": "[PASS] O01 ocr.js 模块可加载并导出 create\n[PASS] O02 create() 加载官方包名并构造实例；detect(img) 原样返回原生数组\n[PASS] O03 detect(img) 对空 img 明确报错且不调用原生 detect\n[PASS] O04 detect(img) 遇到原生返回非数组时明确报错，不伪装成功\n[PASS] O05 原生 detect 抛异常时包装为明确的 [OCR] 错误\n[PASS] O06 release() 幂等，重复调用只释放原生实例一次\n[PASS] O07 已释放会话不能继续 detect，且重复 release 仍安全\n[PASS] O08 插件加载失败、导出非函数、构造异常均明确报 [OCR] 错误\n[PASS] O09 缺少 $plugins.load 环境时明确报错\n[PASS] M01 完整流程：放置命中 + 第一组实际 threshold 50 + 第二组默认 26 + 等待 5000ms + 清理\n[PASS] M02 仅命中「奖励」也允许点击第二按钮（OR 判断）\n[PASS] M03 两个关键词都不命中时不点击第二按钮，状态 OCR_KEYWORD_NOT_FOUND\n[PASS] M04 进入游戏按钮找不到时立即停止，不等待 5000ms、不 OCR、不点第二按钮\n[PASS] M05 进入游戏点击失败时立即停止，不等待 5000ms、不 OCR、不点第二按钮\n[PASS] M06 OCR 命中但第二按钮找不到时不报成功，返回 REWARD_BUTTON_NOT_FOUND\n[PASS] M07 OCR 命中但第二按钮点击失败时不报成功，返回 REWARD_BUTTON_CLICK_FAILED\n[PASS] M08 OCR 返回非数组时失败为 OCR_FAILED，并释放 crop 与 OCR\n[PASS] M09 OCR 原生异常时失败为 OCR_FAILED，并尝试释放 crop 与 OCR\n[PASS] M10 OCR create 抛异常时仍回收已创建的 crop，且不点击第二按钮\n[PASS] M11 images.clip 抛异常时返回 OCR_FAILED，不调用第二按钮、不创建 OCR 会话\n[PASS] M12 crop.recycle 与 OCR release 都抛异常时仍分别尝试清理\n[PASS] M13 OCR 返回空数组时视为未命中关键词，不点击第二按钮\n[PASS] M14 前台包名不一致时停止流程，不截图、不点击按钮、不 OCR\n[PASS] M15 app 启动失败时停止流程，不等待启动时间、不截图、不点击按钮\n[PASS] M16 截图授权失败时停止流程，不启动游戏\n================================\n[PHASE33] offline test summary: 25 PASS / 0 FAIL\n================================\n"
+      },
+      "after": {
+        "summary": {
+          "pass": 25,
+          "fail": 0
+        },
+        "exitPassed": true,
+        "output": "[PASS] O01 ocr.js 模块可加载并导出 create\n[PASS] O02 create() 加载官方包名并构造实例；detect(img) 原样返回原生数组\n[PASS] O03 detect(img) 对空 img 明确报错且不调用原生 detect\n[PASS] O04 detect(img) 遇到原生返回非数组时明确报错，不伪装成功\n[PASS] O05 原生 detect 抛异常时包装为明确的 [OCR] 错误\n[PASS] O06 release() 幂等，重复调用只释放原生实例一次\n[PASS] O07 已释放会话不能继续 detect，且重复 release 仍安全\n[PASS] O08 插件加载失败、导出非函数、构造异常均明确报 [OCR] 错误\n[PASS] O09 缺少 $plugins.load 环境时明确报错\n[PASS] M01 完整流程：放置命中 + 第一组实际 threshold 50 + 第二组默认 26 + 等待 5000ms + 清理\n[PASS] M02 仅命中「奖励」也允许点击第二按钮（OR 判断）\n[PASS] M03 两个关键词都不命中时不点击第二按钮，状态 OCR_KEYWORD_NOT_FOUND\n[PASS] M04 进入游戏按钮找不到时立即停止，不等待 5000ms、不 OCR、不点第二按钮\n[PASS] M05 进入游戏点击失败时立即停止，不等待 5000ms、不 OCR、不点第二按钮\n[PASS] M06 OCR 命中但第二按钮找不到时不报成功，返回 REWARD_BUTTON_NOT_FOUND\n[PASS] M07 OCR 命中但第二按钮点击失败时不报成功，返回 REWARD_BUTTON_CLICK_FAILED\n[PASS] M08 OCR 返回非数组时失败为 OCR_FAILED，并释放 crop 与 OCR\n[PASS] M09 OCR 原生异常时失败为 OCR_FAILED，并尝试释放 crop 与 OCR\n[PASS] M10 OCR create 抛异常时仍回收已创建的 crop，且不点击第二按钮\n[PASS] M11 images.clip 抛异常时返回 OCR_FAILED，不调用第二按钮、不创建 OCR 会话\n[PASS] M12 crop.recycle 与 OCR release 都抛异常时仍分别尝试清理\n[PASS] M13 OCR 返回空数组时视为未命中关键词，不点击第二按钮\n[PASS] M14 前台包名不一致时停止流程，不截图、不点击按钮、不 OCR\n[PASS] M15 app 启动失败时停止流程，不等待启动时间、不截图、不点击按钮\n[PASS] M16 截图授权失败时停止流程，不启动游戏\n================================\n[PHASE33] offline test summary: 25 PASS / 0 FAIL\n================================\n"
+      }
+    },
+    "phase-3.4.1-offline-test": {
+      "script": "tests/phase-3.4.1-offline-test.js",
+      "before": {
+        "summary": {
+          "pass": 13,
+          "fail": 0
+        },
+        "exitPassed": true,
+        "output": "[PASS] R01 button.js 本地依赖路径已改为显式相对路径 ./image.js 和 ./input.js\n[PASS] R02 运行时只请求 ./image.js 与 ./input.js，顺序正确\n[PASS] R03 button.js 仍导出 find 和 click 两个函数\n[PASS] R04 Helper 字符串仍通过 imageTools.parseHelperFormat 解析\n[PASS] R05 找到按钮时仍正确调用 imageTools.findMultiColors，参数不变\n[PASS] R06 第二组 Helper 数据解析与 region/threshold 26 原样传递\n[PASS] R07 显式覆盖 threshold=50 只影响本次 findMultiColors，原始配置仍为 26\n[PASS] R08 点击仍调用 inputTools(x, y)，严格返回 true 时 clicked=true\n[PASS] R09 未找到按钮时不调用 inputTools，返回 found=false/clicked=false\n[PASS] R10 点击返回值非严格 true（1、字符串、对象、false）时 clicked 仍然为 false\n[PASS] R11 options 非法额外字段仍明确抛 [BUTTON] 错误，行为不变\n[PASS] R12 点击与解析异常仍按原行为包装为 [BUTTON] 错误\n[PASS] R13 button.js 不含禁用关键字、Node.js 生产依赖或硬编码 Helper 数据\n================================\n[PHASE34.1] offline test summary: 13 PASS / 0 FAIL\n================================\n"
+      },
+      "after": {
+        "summary": {
+          "pass": 13,
+          "fail": 0
+        },
+        "exitPassed": true,
+        "output": "[PASS] R01 button.js 本地依赖路径已改为显式相对路径 ./image.js 和 ./input.js\n[PASS] R02 运行时只请求 ./image.js 与 ./input.js，顺序正确\n[PASS] R03 button.js 仍导出 find 和 click 两个函数\n[PASS] R04 Helper 字符串仍通过 imageTools.parseHelperFormat 解析\n[PASS] R05 找到按钮时仍正确调用 imageTools.findMultiColors，参数不变\n[PASS] R06 第二组 Helper 数据解析与 region/threshold 26 原样传递\n[PASS] R07 显式覆盖 threshold=50 只影响本次 findMultiColors，原始配置仍为 26\n[PASS] R08 点击仍调用 inputTools(x, y)，严格返回 true 时 clicked=true\n[PASS] R09 未找到按钮时不调用 inputTools，返回 found=false/clicked=false\n[PASS] R10 点击返回值非严格 true（1、字符串、对象、false）时 clicked 仍然为 false\n[PASS] R11 options 非法额外字段仍明确抛 [BUTTON] 错误，行为不变\n[PASS] R12 点击与解析异常仍按原行为包装为 [BUTTON] 错误\n[PASS] R13 button.js 不含禁用关键字、Node.js 生产依赖或硬编码 Helper 数据\n================================\n[PHASE34.1] offline test summary: 13 PASS / 0 FAIL\n================================\n"
+      }
+    }
+  },
+  "baselineOutputsProvenance": {
+    "capturedAtHead": "49942c0e12b249bf3385998a674871c53173a3dc",
+    "source": "Phase 3.4.19 post-change validation outputs at commit 49942c0e12b249bf3385998a674871c53173a3dc (the exact 3.4.20 baseline); phase-2.5, phase-3.3 and phase-3.4.1 were not modified in 3.4.20, and phase-3.1 baseline was 10 PASS / 13 FAIL.",
+    "rerunBeforeEdit": false,
+    "reason": "3.4.20 is strictly local static test maintenance; no device operations were performed."
+  },
+  "overallStats": {
+    "before": {
+      "suites": 4,
+      "pass": 156,
+      "fail": 13
+    },
+    "after": {
+      "suites": 4,
+      "pass": 169,
+      "fail": 0
+    },
+    "allFourSuitesExitZero": true
+  },
+  "validationOutcome": "PASS"
+}

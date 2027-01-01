@@ -123,8 +123,20 @@ function createRuntime() {
         let fn = script.runInContext(sandbox);
 
         function localRequire(request) {
-            if (request === "image.js" || request === "input.js" || request === "button.js" || request === "ocr.js") {
-                return loadModule(request);
+            if (request === "image.js" || request === "./image.js") {
+                return loadModule("image.js");
+            }
+
+            if (request === "input.js" || request === "./input.js") {
+                return loadModule("input.js");
+            }
+
+            if (request === "button.js" || request === "./button.js") {
+                return loadModule("button.js");
+            }
+
+            if (request === "ocr.js" || request === "./ocr.js") {
+                return loadModule("ocr.js");
             }
 
             throw new Error("Unexpected require in offline test: " + request);
@@ -448,33 +460,7 @@ test("O07 release 后再次 detect 明确报错", function () {
     assert(rt.state.nativeDetectCalls === 0, "native detect must not be called");
 });
 
-test("O08 detect 有效参数下明确报未核实，不伪造 OCR 结果且不调用原生 detect", function () {
-    let rt = createRuntime();
-
-    function FakeMLKitOCR() {
-        this.detect = function () {
-            rt.state.nativeDetectCalls++;
-        };
-        this.release = function () {
-            rt.state.nativeReleaseCalls++;
-        };
-    }
-
-    rt.state.pluginModule = FakeMLKitOCR;
-    let ocr = rt.load("ocr.js");
-    let session = ocr.create();
-
-    assertThrows(function () {
-        session.detect({ getWidth: function () { return 720; }, getHeight: function () { return 1280; } }, {
-            region: [290, 290, 140, 50],
-            keywords: ["放置", "奖励"]
-        });
-    }, /\[OCR\].*返回结构尚未核实.*暂不可用/, "detect should declare runtime contract unverified");
-
-    assert(rt.state.nativeDetectCalls === 0, "native detect must not be called in Phase 3.1");
-});
-
-test("O09 detect 会验证 region 和 keywords 基本格式", function () {
+test("O08 detect 有效参数下调用原生 detect；原生返回非数组时明确报错且不伪造结果", function () {
     let rt = createRuntime();
 
     function FakeMLKitOCR() {
@@ -492,18 +478,50 @@ test("O09 detect 会验证 region 和 keywords 基本格式", function () {
     let fakeImg = { getWidth: function () { return 720; }, getHeight: function () { return 1280; } };
 
     assertThrows(function () {
-        session.detect(fakeImg, { region: [290, 290, 0, 50], keywords: ["放置"] });
-    }, /\[OCR\].*region/, "invalid region width should throw");
+        session.detect(fakeImg);
+    }, /\[OCR\].*MLKitOCR 返回值不是数组（实际类型: undefined）/, "non-array native OCR result should throw");
+
+    assert(rt.state.nativeDetectCalls === 1, "native detect should be called once for valid image");
+});
+
+test("O09 detect 校验空 img 参数，并包装原生 detect 异常", function () {
+    let rt = createRuntime();
+    let nativeError = null;
+
+    function FakeMLKitOCR() {
+        this.detect = function () {
+            rt.state.nativeDetectCalls++;
+
+            if (nativeError != null) {
+                throw nativeError;
+            }
+        };
+        this.release = function () {
+            rt.state.nativeReleaseCalls++;
+        };
+    }
+
+    rt.state.pluginModule = FakeMLKitOCR;
+    let ocr = rt.load("ocr.js");
+    let session = ocr.create();
+    let fakeImg = { getWidth: function () { return 720; }, getHeight: function () { return 1280; } };
 
     assertThrows(function () {
-        session.detect(fakeImg, { region: [700, 1200, 50, 50], keywords: ["放置"] });
-    }, /\[OCR\].*超出图片范围/, "out-of-bounds region should throw");
+        session.detect(null);
+    }, /\[OCR\].*img 不能为空/, "null img should throw");
 
     assertThrows(function () {
-        session.detect(fakeImg, { region: [290, 290, 140, 50], keywords: [] });
-    }, /\[OCR\].*keywords/, "empty keywords should throw");
+        session.detect(undefined);
+    }, /\[OCR\].*img 不能为空/, "undefined img should throw");
 
-    assert(rt.state.nativeDetectCalls === 0, "native detect must not be called on invalid options");
+    assert(rt.state.nativeDetectCalls === 0, "native detect must not be called for empty img");
+
+    nativeError = new Error("native detect boom");
+    assertThrows(function () {
+        session.detect(fakeImg);
+    }, /\[OCR\].*MLKitOCR 识别失败.*native detect boom/, "native detect error should be wrapped");
+
+    assert(rt.state.nativeDetectCalls === 1, "native detect should be called once for valid image");
 });
 
 test("O10 release 原生抛错时给出 [OCR] 错误，后续重复 release 仍安全", function () {
