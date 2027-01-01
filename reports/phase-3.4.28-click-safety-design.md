@@ -1322,3 +1322,204 @@ function cleanupWorker() {
 - **未执行真实游戏点击**：未启动目标游戏、未点击「进入游戏」或任何游戏按钮、未执行 `input.js` 游戏输入、未执行 OCR 业务点击；游戏输入/点击次数均为 0。
 - 系统授权按钮只由现有生产 `auto.js` 自动处理；未人工点击、未 ADB 盲点、未失败重试或补点。
 - 未创建 ZIP；真实游戏点击继续禁止，下一阶段是否批准真实点击由 ChatGPT 另行审查决定。
+
+---
+---
+
+## 18. Phase 3.4.28.7 静态审计：「进入游戏」按钮识别、点击安全门禁与调用链（仅静态审计，不执行设备操作与真实点击）
+
+### 18.1 阶段边界、基线、生产文件哈希与审计方法
+
+- **阶段性质**：只做 GitHub/本地仓库静态读取、生产代码调用链审计、Bot.js 官方 API 文档核实、风险分析与方案建议；**只修改** `reports/phase-3.4.28-click-safety-design.md`（本文件）与 `evidence/phase-3.4.28-click-safety-design.json`，**不新增仓库文件**。
+- **阶段状态**：`STATIC_AUDIT_COMPLETED_NOT_READY_FOR_REAL_CLICK_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED`。
+- **本轮基线 HEAD**：`ad3db6001e69880ffd8c816e412b40638206d9cf`（Phase 3.4.28.6.1 最终提交；Phase 3.4.28.6 为 `e19ceb480f81f7b0ed49f9879d038095161983a1`；Phase 3.4.28.5.2 为 `c2489336430ce7984c1250f092305e64c1b87a99`）。本轮提交后的最终 HEAD 与 Compare 链接在交付回报中给出（提交哈希无法写入其自身内容）。
+- **真实点击授权**：**未获授权，且当前明确禁止真实游戏点击**。本阶段未执行设备脚本、未执行 ADB、未启动游戏、未触发系统授权弹窗、未调用 `auto.js`/`requestScreenCapture()`/`captureScreen()`、未执行 `input.js`、未做 OCR 业务点击、未创建 ZIP。
+- **审计对象**：7 个生产文件均按基线 SHA-256 核对未变：
+
+| 生产文件 | SHA-256（与基线一致） |
+|---|---|
+| `auto.js` | `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` |
+| `image.js` | `edf8108e3640450b5cb6dc8e3c5dd65039934d1aac91dbbd353acb7055479981` |
+| `main.js` | `c69d8735210b7f8ec1bc7ff47b071a746128ebab483f9c8d3c27ba58cdf2a432` |
+| `button.js` | `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` |
+| `input.js` | `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` |
+| `ocr.js` | `104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9` |
+| `app.js` | `185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099` |
+
+- **审计方法**：逐行静态读取上述 7 个生产文件及 `reports/phase-3.2-ocr-runtime-probe.md` 历史设备实测记录；通过 MCP `api_docs` 的 `index`/`url` 查询 Rhino 文档元数据，并用 `web_fetch` 读取官方文档正文。官方文档来源：
+  - `https://docs.botjs.org/rhino/api/images.html`
+  - `https://docs.botjs.org/rhino/api/coordinatesBasedAutomation.html`
+  - `https://docs.botjs.org/rhino/api/threads.html`
+  - `https://docs.botjs.org/rhino/api/globals.html`
+  - `https://docs.botjs.org/rhino/api/input.html`
+  - `https://docs.botjs.org/rhino/api/plugins/usage.html`
+  - `https://docs.botjs.org/rhino/api/plugins/mlkit.html`
+  - `https://docs.botjs.org/rhino/api/ocr.html`
+  - `https://docs.botjs.org/rhino/api/app.html`
+- **范围声明**：本阶段只输出**静态审计结论与后续方案/阻塞项**，不实现任何修复、不验证任何真实点击、不新增测试脚本。
+
+### 18.2 完整按钮调用链（逐文件、逐入口）
+
+当前 `main.js` 是顶层脚本入口，执行一次 `runMain()`；完整调用链如下：
+
+1. **加载截图能力检查**：`main.js:36-41` `require("image.js")`，仅检查 `captureScreenChecked` 为 function，不存在则返回 `ENTER_BUTTON_NOT_FOUND`（状态码命名略宽泛，但不会点击）。
+2. **启动应用**：`main.js:44-64` `require("app.js")` 并调用 `launchGame()`；`app.js:52-145` 先 `app.getAppName(PACKAGE_NAME)` 获取完整应用名并校验包含 `APP_NAME`，再优先 `app.launchApp(fullAppName)` 并用 `waitForTargetPackage(10000ms)` 轮询当前包名；未进入目标包时降级 `app.launch(PACKAGE_NAME)` 并再次等待/检查。返回 `{success, waitMs: LAUNCH_WAIT_MS(20000), packageName}`；`main.js:61-64` 要求 `success === true` 否则 `LAUNCH_FAILED`。
+3. **启动后等待与首次前台检查**：`main.js:68` `sleep(launchResult.waitMs)`（即 20000ms）；`main.js:71-86` 读取 `currentPackage()` 与 `currentActivity()`；`currentActivity()` 异常只记日志；仅当 `currentPackage() === launchResult.packageName`（即 `com.ninestudio.qycs.cn`）才继续，否则返回 `PACKAGE_MISMATCH`。
+4. **加载按钮模块**：`main.js:89-94` `require("button.js")`，仅检查 `click` 为 function，否则返回 `ENTER_BUTTON_CLICK_FAILED`（不会点击）。
+5. **点击前截图**：`main.js:96-108` 调用 `imageTools.captureScreenChecked()`；抛异常或返回 `null` 立即返回 `ENTER_BUTTON_NOT_FOUND`。`image.js:634-663` 先调用 `ensureScreenCapture()`（`image.js:578-630`：内部 `queryScreenCapturePermission()` 查询 `$images.getScreenCaptureOptions()`；已授权直接 true；未授权惰性 `require("./auto.js")` 调用一次，要求严格 `=== true`，再复查权限），门禁通过后才 `try { img = captureScreen() }`；异常/空返回 null；成功返回 Image，**未检查宽高**。
+6. **查找并直接点击「进入游戏」**：`main.js:110-129` 调用：
+   `buttonTools.click(beforeImage, ENTER_GAME_HELPER, { threshold: ENTER_THRESHOLD_OVERRIDE })`
+   - `ENTER_GAME_HELPER` 定义于 `main.js:16`：基准色 `#55b335` + **8 个偏移点**（连同基准色共 9 个颜色点），`region:[240,870,240,110]`，原始 `threshold:[26]`；`ENTER_THRESHOLD_OVERRIDE` 定义于 `main.js:13`，值为 **50**。
+   - `button.js:160-179` `clickButton()` 先调用 `findButton()`；`button.js:115-158` `findButton()` → `resolveConfig()`（`button.js:70-83` 字符串走 `imageTools.parseHelperFormat()`，`image.js:472-496` → `parseFormat2()` `image.js:361-469` 解析颜色、偏移点、region、threshold；`validateButtonConfig()` `button.js:18-68` 只校验结构、region 非负/宽高>0、阈值 0~255，**不校验 region 是否超出实际 Image、不校验点击坐标**）→ `resolveThreshold()`（`button.js:85-113` 允许且仅允许 `options.threshold` 覆盖）→ `imageTools.findMultiColors(img, firstColor, colors, {region: config.region, threshold: actualThreshold})`（`button.js:128-136`）→ `image.js:183-208` 校验参数后直接调用原生 `images.findMultiColors(img, firstColor, colors, options)`（`image.js:194-199`）返回原生 Point 或 null。
+   - 若 `findButton` 返回 `found === true`，`clickButton()` **立即**调用 `inputTools(result.x, result.y)`（`button.js:170`）；`input.js:6-14` 直接调用全局 `click(x, y)`（`input.js:9`），将返回结果严格 `=== true` 写入 `result.clicked`（`button.js:176`）。**点击前无 OCR、无几何框、无坐标范围校验、无二次确认、无前台包名复核**。
+   - `main.js:121-129` 在 `buttonTools.click()` 返回后才检查 `found !== true` 或 `clicked !== true`；进入游戏按钮点击已完成或失败后才决定是否继续。
+7. **点击后固定等待 + OCR**：`main.js:131-133` 固定 `sleep(OCR_WAIT_MS=5000)`；`main.js:135-148` 再次 `captureScreenChecked()` 获取 `afterImage`；`main.js:155-174` `images.clip(afterImage, 290, 290, 140, 50)`（`OCR_REGION` 定义于 `main.js:10`）→ `require("ocr.js").create()` → `session.detect(crop)`；`ocr.js:19-95` 通过 `$plugins.load("org.autojs.autojspro.plugin.mlkit.ocr")` 加载、`new MLKitOCR()` 创建实例、`nativeOcr.detect(img)`（`ocr.js:63`）无参数调用并要求原生数组、`release()` 释放。`main.js:178-200` 遍历结果，读取 `item.text`（仅用于日志与匹配）和 `item.confidence`（仅日志）；用 `text.indexOf(keyword) >= 0`（`main.js:195`）对 `OCR_KEYWORDS=["放置","奖励"]`（`main.js:11`）做**子串命中**，任一结果任一关键字命中即 `keywordHit = true`；未读取 `bounds`，无局部/屏幕坐标转换，无唯一性/置信度阈值。
+8. **OCR 资源释放与奖励按钮第二次点击**：`main.js:204-224` `finally` 中调用 `crop.recycle()` 与 `ocrSession.release()`，异常只记日志，**未设置失败标志阻止后续点击**。`main.js:226-234` 仅在 `ocrFailed` 或 `!keywordHit` 时停止；命中后 `main.js:236-259` 调用 `buttonTools.click(afterImage, REWARD_HELPER)`（`REWARD_HELPER` 定义于 `main.js:17`，基准色 + 9 个偏移点、`region:[117,859,228,110]`、`threshold:[26]`，不传 options，默认 26）执行**同一次任务内的第二次游戏点击**；成功后返回 `FLOW_SUCCESS`。
+
+> **关键结论**：当前代码的「进入游戏」按钮路径是“新鲜截图 → 单次多点找色（9 点、region `[240,870,240,110]`、阈值覆盖为 50）→ `buttonTools.click` 内部直接 `input.js` 点击”；OCR 发生在点击之后，仅用于决定是否点击奖励按钮。它与本报告第 1–9 节已定的 G0–G9 点击前安全设计（原 5 点 Helper、原始 threshold 26、按钮文字 OCR 精确双重确认、按钮内区几何门禁、点击前包名复核、点击后只读观察且不自动点击奖励）存在**实质性偏离**，这是本阶段首要阻塞项。
+
+### 18.3 A. 按钮定位审计
+
+| 审计问题 | 当前静态事实 | 审计结论 |
+|---|---|---|
+| 定位方式 | 仅 `images.findMultiColors` 多点颜色匹配；无模板找图、无 OCR 定位、无控件定位 | 单一颜色通道，未构成图像+文字双重确认 |
+| 颜色点数据 | 当前 `ENTER_GAME_HELPER` 为基准色 + 8 个偏移点（9 点）；与第 2 节已验证的 5 点 Helper 原文不一致 | **数据与已验证设计基线不一致**；需架构师确认以哪组为准并重新验证 |
+| 搜索区域 | `region:[240,870,240,110]`；`button.js:61-63` 只检查非负/宽高>0；`image.js:102-104` 用硬编码 `SCREEN_WIDTH=720`、`SCREEN_HEIGHT=1280` 检查 `x+w<=720`、`y+h<=1280` | 该 region 对 720×1280 常量合法；但未按实际 `beforeImage` 尺寸校验，分辨率/旋转变化时可能失真 |
+| 阈值与误识别 | `main.js:13` 将调用覆盖为 `threshold:50`；官方文档规定 threshold 越小越严格、similarity=(255-threshold)/255，即 26→229/255≈0.898，50→205/255≈0.804 | **阈值被放宽**，颜色相似度门槛明显降低，误匹配风险增大；且偏离原始 26 |
+| 候选唯一性 | `images.findMultiColors` 返回找到的一个 `Point` 或 `null`；`image.js`/`button.js` 未实现全量匹配、候选计数、歧义拒绝或第二候选确认；官方文档未给出多匹配排序/唯一性保证 | 无法保证 region 内只有唯一匹配；第一个命中即被点击，存在把相似绿色 UI 误判为「进入游戏」的风险 |
+| 错误识别/遮挡/动画 | 无 OCR 文字核对、无按钮内区几何框、无命中后二次像素/模板确认；`beforeImage` 到点击之间无重截图 | 无法区分「进入游戏」与相似文本/同色控件；动效或弹窗遮挡时仍可能命中 |
+| 旧截图/历史坐标 | 代码未使用历史固定点击坐标；`result.x/y` 来自本次 `beforeImage` 的本次 `findMultiColors` 调用 | 未复用历史坐标；但是否“足够新鲜”仅有调用顺序保证，无时间戳/帧号/尺寸/页面二次确认（见 18.5） |
+| 区域输出点击点 | `button.js:170` 直接点击 `result.x,y` | 点击坐标来自原生 Point，未向调用者暴露范围/整数校验；见 18.5 |
+
+**A 结论**：按钮定位只做一次倍率被放宽的多点找色首命中，缺少独立文字/模板验证、候选唯一性和几何内区约束；仅能证明“找到一组颜色匹配点”，**不能证明该点一定是登录页可安全点击的「进入游戏」按钮**。
+
+### 18.4 B. OCR 精确匹配审计
+
+1. **「进入游戏」按钮识别阶段完全没有 OCR**：`main.js` 在点击前只调用 `buttonTools.click(beforeImage, ENTER_GAME_HELPER, {threshold:50})`，没有对登录页按钮文字区域做 OCR，也没有区分「进入游戏」与「进入游戏（新服）」「开始游戏」等相似文本的规则。B 项要求“进入游戏与相似文本精确匹配、模糊匹配限制”在当前链路中**未实现，判定 FAIL**。
+2. **点击后 OCR 仅用于奖励关键字**：
+   - 固定裁剪区域 `OCR_REGION = [290,290,140,50]`（x=290,y=290,w=140,h=50，屏幕对应 `[290..430]×[290..340]`），固定等待 5000ms 后重新截图再裁剪；`ocr.js` 不传 `region` 等选项，裁剪由 `images.clip()` 完成。
+   - 匹配规则为 `text.indexOf("放置") >= 0 || text.indexOf("奖励") >= 0`（`main.js:194-199`），属于**子串包含**，不是精确等值；未 trim、未限定必须等于某个完整词、未限制只能命中 1 条；例如“不可放置”“无奖励”等包含关键字的文本理论上也会命中（取决于实际 OCR 输出）。
+   - `item.confidence` 仅打印日志（`main.js:187-192`），无任何阈值过滤，低置信度结果同样参与关键字命中；`item.bounds` 完全未使用，无局部坐标到屏幕坐标的转换，也不基于 OCR 坐标点击；当前点击坐标完全来自多点找色。
+   - 未处理 `ocrResults` 为空数组/缺少 item/`text` 为空等语义校验（空数组会正常走到 `OCR_KEYWORD_NOT_FOUND` 停止，不会点击奖励按钮；但 null item 仅跳过取文本，不判失败）。
+3. **OCR 插件与返回结构核实边界**：
+   - 官方 MLKitOCR 插件页（`plugins/mlkit.html`）只给出 `$plugins.load(...)` → `new MLKitOCR()` → `ocr.detect(capture)` → `ocr.release()` 示例，**未正式文档化 MLKitOCR 的 `detect(image[, options])` 选项与 OCRResult 字段清单**。
+   - 官方 `ocr.html` 文档化的是内置 `$ocr`（PaddleOCR）模块的 `OCR.detect(image[,options])`、选项 `max/detectRotation/region` 及 OCRResult 的 `confidence/text/bounds/rotation/rotationConfidence/javaObject/clickCenter`；生产 `ocr.js` 未使用内置 `$ocr`，不能据此假定 MLKitOCR 支持相同选项/字段。
+   - 但仓库既有 Phase 3.2 设备实测报告（`reports/phase-3.2-ocr-runtime-probe.md`）记录：官方 MLKitOCR 插件对全屏和 `images.clip()` 裁剪图均返回原生 JS 数组，元素实际可读取 `text`、`confidence`、`bounds`（实际为 `android.graphics.Rect`，裁剪图 bounds 是裁剪图局部坐标）、`rotation`、`rotationConfidence`、`javaObject` 字段；本阶段未重新设备验证。生产 `ocr.js` 只调用 `nativeOcr.detect(img)`（无选项）并读取 `item.text`/`item.confidence`，没有依赖未经插件文档确认的 options；`ocr.js` 不做坐标转换/置信度过滤/纠错，符合其注释边界，但导致业务层缺少这些门禁。
+4. **B 结论**：点击前没有 OCR 精确匹配；点击后的 OCR 是宽松子串关键字判断，无置信度阈值、无唯一性、无 bounds 坐标转换、无按钮内区几何校验；且 OCR 不能替代点击前门禁。**不满足 B 要求**。
+
+### 18.5 C. 点击前安全门禁清单（逐项判定）
+
+| 任务书门禁项 | 当前实现证据 | 判定 |
+|---|---|---|
+| 权限已获得 | `captureScreenChecked` → `ensureScreenCapture` → `$images.getScreenCaptureOptions()`；未授权时 `auto.js` 一次并要求返回 true + 权限复查；之后才 `captureScreen()`；Phase 3.4.28.6 设备 T1–T8 已 PASS | **满足（PASS）**，但 `auto.js` worker 的 `join(0)` 极端卡死风险见 18.6/18.9 |
+| 截图有效且尺寸符合预期 | `captureScreenChecked` 仅判断返回非空、try/catch 捕获异常；`main.js`/`image.js` 未调用 `img.getWidth()/getHeight()` 校验 720×1280；`validateRegion` 只用硬编码常量校验 region，不校验实际 Image 尺寸 | **不满足（FAIL）**：分辨率/旋转/异常尺寸截图可能绕过尺寸预期 |
+| 当前识别来自本轮截图 | `beforeImage` 是本轮 `captureScreenChecked()` 局部变量，随后同步传入 `buttonTools.click`；未用历史坐标常量；但 `captureScreen()` 官方文档说明短时间（一般约 16ms）连续调用可能返回同一 Image 对象，代码无时间戳/帧校验，也无第二张截图对比 | **部分满足（PARTIAL）**：调用顺序上来自本轮，但缺乏可验证的新鲜帧/尺寸/防复用证据 |
+| 识别结果唯一且满足预设条件 | `findMultiColors` 返回第一个匹配点；无候选计数、无全量匹配、无歧义拒绝；无 OCR 文本确认、无模板确认、无按钮内区 `[256,887,464,964]` 几何框校验；阈值被覆盖为 50 | **不满足（FAIL）** |
+| 点击坐标在有效屏幕范围 | `button.js` 无坐标校验，`input.js` 直接把 `x,y` 传给全局 `click(x,y)`；`image.js` 仅校验找色起始点（`detectsMultiColors` 路径的 `validatePoint`）而未对 `findMultiColors` 返回的 `Point.x/y` 做有限整数/屏幕范围断言 | **不满足（FAIL/PARTIAL）**：实际有效点通常落在 region 内，但没有显式门禁 fail-closed 检查；也不检查按钮内区 |
+| 点击前重新确认目标仍存在 | `clickButton()` 在 `findButton()` 返回 found=true 后立即调用 `inputTools`，无重新截图/二次 `findMultiColors`/`detectsMultiColors` 确认；无点击前 `currentPackage()` 复核；无 `sleep` 间隔；从截图到点击存在动画/切屏/弹窗 TOCTOU 窗口 | **不满足（FAIL）** |
+| 任一不满足拒绝点击 | 权限失败、截图异常/null、找色异常、未找到时不会点击；但 `buttonTools.click` 是“找色+点击”耦合一调用，主流程无法在点击前审查 OCR/几何/唯一性/坐标范围；`resolveThreshold` 允许放宽阈值；OCR `finally` 释放异常只记日志不阻断后续奖励点击 | **部分满足（PARTIAL）**：部分故障会拒绝，但核心点击门禁不完整，不能视为 fail-closed 安全门禁通过 |
+
+**C 结论**：权限门禁已由 Phase 3.4.28.5/3.4.28.6 实现并在受控设备验证；但「进入游戏」按钮点击前缺少截图尺寸、唯一性、文字双重确认、几何内区、坐标范围、点击前目标再次确认等关键门禁，且阈值放宽，**当前不满足点击前安全门禁要求**。
+
+### 18.6 D. 单次点击约束与线程审计
+
+1. **「进入游戏」按钮自身**：
+   - `main.js` 顶层脚本执行一次 `runMain()`，`buttonTools.click(beforeImage, ENTER_GAME_HELPER, ...)` 仅出现在 `main.js:113` 一处；`button.js:160-179` 内对每次 `clickButton()` 只在 `found===true` 时调用 `inputTools` 一次；无循环、无超时重试、无异常补点，`input.js` 无重试/锁，直接调用全局 `click(x,y)` 一次。点击返回 false 或抛异常时 `main.js` 返回 `ENTER_BUTTON_CLICK_FAILED`，不会再次尝试该按钮。
+   - 因此：**单次 `runMain()` 内，对「进入游戏」按钮的点击尝试至多 1 次**，该保证来自 `main.js` 线性控制流，而不是 `button.js`/`input.js` 的封装级幂等锁；`button.js`/`input.js` 可被其他调用方重复调用，不提供跨运行去重或一次性锁。
+2. **但“一次任务最多一次真实游戏点击”不成立**：
+   - 当前 `main.js` 在进入游戏按钮 `clicked===true` 后，固定等待 5000ms，做 OCR，若命中 `放置/奖励`，`main.js:240` 再次调用 `buttonTools.click(afterImage, REWARD_HELPER)` 点击奖励按钮。**同一次任务最多可能发生 2 次真实游戏点击**（进入游戏 1 次 + 奖励 1 次）；若把任务目标理解为“一次任务最多一次真实游戏点击”，当前实现 **FAIL**。
+   - 这也违反本报告第 1–9 节 G9 的“点击后只读观察、禁止自动进行奖励 OCR/奖励按钮点击”的安全设计边界；如产品流程确实需要奖励点击，必须由架构师在新的任务书中把它作为独立阶段/独立单次点击预算审批，而不能沿用本阶段单次点击门禁结论。
+3. **线程相关**：
+   - 全仓生产代码中只有 `auto.js` 使用 `threads.start` 创建 worker，其职责是轮询系统截屏授权弹窗文本 `/允许|立即开始|统一/` 并点击系统授权按钮（`auto.js:350`、`392-397`），不涉及游戏坐标点击；`button.js`/`input.js`/`main.js` 的进入游戏点击路径无线程并发点击。
+   - `auto.js:130-252` `cleanupWorker()` 锁内设置 `cancel=true`、`worker.join(0)`、`worker.isAlive()===false` 严格确认后才标记 `terminated=true`，并保存 phase/clickDone/workerFinished；`auto.js:570-583` 主流程 `cleanup.terminated === true && cleanup.error === ""` 才继续；`threads.start()`/非法 worker 句柄异常分支也统一走 cleanup（Phase 3.4.28.5.1 修复）；Phase 3.4.28.6 设备验证 T4/T5 已确认 worker 已确认退出、弹窗消失、权限复查通过。官方 `threads.html` 核实 `threads.start(action)` 返回 Thread，`join([timeout])` 中 `timeout=0` 表示一直等待至线程执行完成，`isAlive()` 未开始或已结束返回 false；同时官方标注 threads 模块 Stability: 1-Experiment。`auto.js` 使用语义与文档一致。
+   - 风险提示：`join(0)` 在 worker 异常卡死时会阻塞主线程（以可用性换线程不再并发点击的安全性）；本阶段静态审计未发现游戏点击并发，但该 liveness 风险应由后续实现/测试评估。
+4. **D 结论**：进入游戏按钮自身在拓扑上至多点击一次、无重试/补点、无并发线程点击；但**整个任务因 OCR 后自动点击奖励按钮可产生第二次游戏点击，不满足“一次任务最多一次真实游戏点击”**。`button.js`/`input.js` 自身无幂等锁。
+
+### 18.7 E. 点击后结果判断审计与建议方案
+
+1. **当前实现事实**：
+   - 进入游戏点击后只做：`sleep(5000)` → `captureScreenChecked()` → `images.clip(290,290,140,50)` → MLKitOCR → 子串匹配「放置」「奖励」；如果未命中返回 `OCR_KEYWORD_NOT_FOUND`，OCR 异常返回 `OCR_FAILED`；命中则点击奖励按钮，奖励点击成功才返回 `FLOW_SUCCESS`。
+   - **没有**点击后 `currentPackage()`/`currentActivity()` 复读，**没有**判断是否离开登录页、是否进入预期游戏界面、是否处于加载态、是否存在异常弹窗/系统弹窗、是否仍在原登录页；**没有**捕获/保存点击后失败证据截图或 OCR/结果结构化证据；**没有**定义“无法确定”状态（只能落到 OCR 关键字未命中或奖励按钮失败等混合状态）。
+   - `enterResult.clicked === true` 没有被直接命名为最终成功（代码会继续 OCR），但代码把它当作“可以继续走奖励流程”的依据；而 `click(x,y)` 官方文档只说明返回是否点击执行成功、点击过程大约 150ms 且通常只有被其他事件打断才失败，**不代表游戏已收到/已处理/已进入目标界面**。`FLOW_SUCCESS` 也只证明 OCR 子串命中 + 奖励按钮点击返回 true，不证明已进入游戏或业务成功。
+   - 若 OCR finally 中 `crop.recycle()` 或 `ocrSession.release()` 抛异常，代码仅打印 ERROR，不设置失败标志；之后若 `keywordHit===true` 仍会点击奖励按钮，非 fail-closed。
+2. **建议的点击后只读判断方案（仅设计建议，本阶段不实现、不新增代码）**：
+   - 点击完成后固定等待（沿用或有任务书明确的新等待）；等待后**只截图一次**并只读读取 `currentPackage()`、`currentActivity()`；不重试、不补点、不自动进入奖励阶段。
+   - 必须引入后置状态分类（状态名可按任务书定，但至少覆盖五类）：
+     1. `LOGIN_PAGE_STILL`：仍在原登录页（例如登录页「进入游戏」按钮 Helper 仍命中或登录页 OCR 仍精确出现「进入游戏」）→ 判定未进入，停止并保留证据；不得再次点击。
+     2. `LOADING_STATE`：已离开登录页但处于加载/「连接游戏中」等过渡态 → 记录并停止（如后续任务书允许限时只读观察，也不得自动重复点击）。
+     3. `EXPECTED_GAME_UI`：已离开登录页并出现经任务书事先验证的目标游戏界面签名/文字/控件 → 才可记录“进入游戏成功”；签名必须来自已验证模板/OCR，不可在未验证时臆造。
+     4. `ABNORMAL_POPUP`：出现已定义异常弹窗/系统权限弹窗/断线提示等 → 记录弹窗证据后停止，不自动点击弹窗按钮或重试。
+     5. `UNKNOWN`：截图失败/尺寸异常/包名变化/OCR 异常/证据不足/任何歧义 → fail-closed 停止，不重试，不宣称成功。
+   - 证据留存方案：点击后由下一次实现阶段在任务书允许时保存“点击前、点击后”截图与结构化 JSON（时间、`currentPackage`、`currentActivity`、截图宽高、找色/OCR原始结果、局部/屏幕 bounds、confidence、click 返回原始值、分类状态与停止原因）；注意 `captureScreen()` 返回 Image 不可手动 `recycle()`，如需保存可用官方 `Image.saveTo(path)`/`images.save()`，不得对截图 Image 调 `recycle()`。
+   - **成功判定原则**：`click` 返回 true 只代表输入调用成功；只有 `EXPECTED_GAME_UI` 才可作为进入成功；`LOGIN_PAGE_STILL`/`LOADING_STATE`/`ABNORMAL_POPUP`/`UNKNOWN` 都停止并留证，且不得在同一任务内自动执行奖励点击。
+3. **E 结论**：当前缺少点击后页面状态判定、异常弹窗判断与失败证据留存，且把点击 `true` 作为继续奖励流程的前置；**不满足 E 要求**。
+
+### 18.8 已核实 / 未核实 API 清单
+
+#### 18.8.1 已按官方文档核实
+
+| API | 官方文档核实事实 | 当前代码使用与审计意见 |
+|---|---|---|
+| `images.findMultiColors(img, firstColor, colors[, options])` | 参数与返回：找到返回 Point `(x0,y0)`，找不到返回 `null`；`colors` 为 `[[dx,dy,color],...]`；`region` 为 `[x,y,w,h]` 或 `[x,y]`；`threshold` 0~255，越小越严格，similarity=(255-threshold)/255，默认 4；但官方未声明多个候选时的排序/唯一性保证 | 代码调用与签名一致；`button.js` 传 `region` 和覆盖阈值 50；只取首个 Point，未做唯一性验证 |
+| `images.detectsMultiColors(img, x, y, firstColor, colors, options)` | 签名包含起始 `x,y`，返回 boolean；`region`/`threshold` 语义同上 | `image.js:211-235` 封装并调用原生；**当前进入游戏点击链路未使用**（未拿它做点击前二次确认） |
+| `images.findImage(img, template[, options])` | 模板匹配返回 Point 或 null；`threshold` 0~1，默认 0.9；`region` 同前 | `image.js:499-511` 封装调用；**当前按钮链路未使用模板找图** |
+| `images.pixel(image, x, y)` | 返回 0xAARRGGBB 像素值，左上角原点；另有 `Image.pixel(x,y)` | 生产按钮链路未直接使用；历史探针曾用于验证截图可读，本阶段未执行 |
+| `images.captureScreen()` | 返回 Image；无权限抛 SecurityException，不返回 null；Image 不需要/不建议手动 recycle，短时间（约 16ms）连续调用可能返回同一 Image 对象 | `image.js:650` 在权限门禁后调用；`main.js` 未对 before/after 截图 recycle；符合回收规则，但未验证尺寸与防旧帧 |
+| `$images.getScreenCaptureOptions()` | 未申请权限返回 null；已申请返回含 width/height/orientation/density/async 字段对象 | `image.js:523-563` 与 `auto.js:27-68` 用于权限判定，null 视为未授权；符合文档 |
+| `images.clip(img,x,y,w,h)` + `Image.recycle()` | clip 生成新 Image；除 captureScreen 外的处理生成图像须手动 recycle；captureScreen 返回 Image 禁止手动回收 | `main.js:157` clip，`main.js:207` `crop.recycle()`；before/after captureScreen 未手动 recycle，符合文档；但释放异常未阻断后续奖励点击 |
+| `click(x, y)`（坐标操作，非 `$input`） | 官方 `coordinatesBasedAutomation.html`：`click(x,y)` 模拟坐标点击并返回是否点击成功，点击完成（约 150ms）后脚本继续，通常仅在点击过程被其他事件中断时失败；官方 `input.html` 文档化的是 `$input` 输入法键盘/剪贴板模块，不含坐标点击 | `input.js:9` 使用全局 `click(x,y)` 与官方坐标操作模块一致；签名/返回值语义已核实；但“执行成功”不等同游戏收到或页面跳转成功，且官方未文档化坐标越界/非整数参数行为 |
+| `threads.start(action)` / `Thread.join([timeout])` / `Thread.isAlive()` | `threads.start` 返回 Thread；`join(0)` 表示一直等待至线程执行完成；`isAlive()` 未开始或已结束返回 false；threads 模块 Stability: 1-Experiment | `auto.js` 使用 `threads.start` + `join(0)` + `isAlive()===false` 做授权 worker 收尾，语义一致；无其他线程参与游戏点击 |
+| `$plugins.load(packageName)` | 返回插件 `index.js` 的 `module.exports`；找不到抛 `PluginLoadException`；官方插件页 MLKitOCR 示例展示 `load`→`new MLKitOCR()`→`ocr.detect(capture)`→`ocr.release()` | `ocr.js` 校验 `$plugins.load` 存在、加载失败抛错、检查导出为构造函数；与文档一致 |
+| `MLKitOCR.detect(capture)` / `release()` | 官方 MLKitOCR 插件页只有示例级说明：`const MLKitOCR = $plugins.load('org.autojs.autojspro.plugin.mlkit.ocr')`，`new MLKitOCR()`，`ocr.detect(capture)`，`ocr.release()`；**插件页未文档化 OCRResult 字段/选项** | `ocr.js` 只用无参 `detect(img)` 与可选 `release()`；历史 Phase 3.2 设备实测证实原生返回数组且元素有 `text/confidence/bounds/...`；本阶段未设备重测 |
+| `$ocr.create()/detect(image[,options])/release()` 与内置 OCRResult | 官方 `ocr.html` 文档化内置 `$ocr`（PaddleOCR）选项及 OCRResult 的 `confidence/text/bounds/rotation/rotationConfidence/javaObject/clickCenter()` | 生产 `ocr.js` **未使用内置 `$ocr`**；仅用其文档作对照，不能混同为 MLKitOCR 文档保证 |
+| `app.launchApp(appName)` / `app.launch(packageName)` | 官方 `app.html`：按应用名/包名启动，返回 boolean（不存在 false）；高版本 Android 后台启动可能失效 | `app.js` 按名称优先、包名降级并轮询 `currentPackage()`；与文档一致；本阶段不重新设备验证 |
+| `sleep` / `currentPackage()` / `currentActivity()` | 官方 `globals.html`：全局函数；`currentPackage/currentActivity` 依赖无障碍服务 | `main.js`/`app.js` 使用；启动后包名检查和启动等待已实现；点击前/后缺少包名复核与 Activity 判读属于业务门禁缺口，不是 API 误用 |
+
+#### 18.8.2 未核实 / 不能擅自假设
+
+- **MLKitOCR 插件 OCRResult 字段与 `detect` options**：官方 `plugins/mlkit.html` 仅示例级说明，未列出 `OCRResult` 字段表与 `detect(image[,options])` options；虽然历史 Phase 3.2 设备实测报告显示实际对象含 `text/confidence/bounds/rotation/rotationConfidence/javaObject` 且数组返回，本阶段按任务书**不执行设备验证**，不能把内置 `$ocr` 文档的 options/字段冒充 MLKitOCR 官方保证；当前生产代码未传 options，仅读取 `text/confidence`，风险可控但 `bounds` 若后续用于几何门禁必须先在本轮设备任务中核实或依赖已验证记录。
+- **`click(x,y)` 参数校验/越界行为**：官方只说明模拟点击与返回值语义，未文档化非整数/负值/越界坐标是否抛异常或返回 false；`input.js` 未做前置校验，不能假设底层会拦截。
+- **`findMultiColors` 多候选排序与唯一性**：官方只描述返回找到的点，未保证唯一或按特定顺序；当前封装只能拿到单点，无法做多候选歧义检测，不能假设“命中即唯一”。
+- **`findMultiColors` 颜色匹配底层算法细节**：官方给出 threshold/similarity 换算与效果说明，未进一步文档化算法实现；本审计只按官方阈值语义评估严格度，不臆测实现细节。
+- **`threads` 稳定性**：官方标注 Stability 1-Experiment；本阶段未做设备执行，仅认可静态代码语义符合文档及 Phase 3.4.28.6 历史授权线程验证结果。
+- **`$plugins.load` 插件内部实现/版本**：官方插件加载页证实加载机制与抛错类型；MLKitOCR APK 内部行为未在本阶段重新静态/运行审计，不作额外假设。
+
+### 18.9 风险清单与阻塞项
+
+| 编号 | 级别 | 风险/阻塞项 | 依据 | 影响 | 建议处置（仅建议，本阶段不实现） |
+|---|---|---|---|---|---|
+| B1 | **P0 阻塞** | 当前「进入游戏」路径未按已定 G0–G9 门禁实现：直接 `buttonTools.click`（找色+点击耦合），无按钮 OCR 精确确认、无唯一性、无几何内区、无坐标范围校验、无点击前包名复核 | `main.js:113`；`button.js:160-179`；本报告第 3/4 节设计 | 可能在相似绿色控件/误匹配点直接真实点击，安全门禁不成立 | 冻结真实点击；由架构师确认下一阶段实现方案，改为只读 `find` + 门禁后在唯一词法调用点调用 `input.js`，禁止直接用 `buttonTools.click` 做真实入口点击 |
+| B2 | **P0 阻塞** | 按钮数据与阈值偏离已验证基线：当前 9 点 Helper、`threshold` 覆盖为 50；第 1–9 节设计基线为 5 点 Helper、原始 26 且不得改写 | `main.js:13/16`；报告第 2 节 | 放宽阈值至相似度约 0.804 增加误匹配；9 点数据是否经重新验证无记录 | 架构师先裁定数据版本与阈值；若采用新数据/新增点/阈值 50，需单独任务书重新做静态/受控设备识别验证，不得继承旧 5 点/26 的通过结论 |
+| B3 | **P0 阻塞** | 同一次任务出现第二次真实游戏点击（奖励按钮）：OCR 命中「放置/奖励」后自动 `buttonTools.click(REWARD_HELPER)` | `main.js:236-259`；G9 要求点击后只读不点击奖励 | 若要求“一次任务最多一次真实游戏点击”，当前实现 FAIL；存在自动连点第二个目标的风险 | 架构师明确奖励点击是否独立任务/独立预算；本阶段点击安全门禁通过前禁止真实点击；如需保留奖励流程，必须另拆阶段实现单次点击门禁并审批 |
+| B4 | **P1 高** | 多点找色仅取首个匹配，无唯一性/候选歧义检测；阈值 50 较宽松；无 OCR 文本/模板/几何交叉验证 | 官方 `findMultiColors` 只返回单点未保证唯一；`button.js:115-158`；`main.js:113` | 相似绿色按钮、背景特效、其他弹窗控件可能被误点击 | 引入独立双确认（精确 OCR「进入游戏」+ 几何内区 + 颜色双重确认）并拒绝多候选/歧义；是否新增全量匹配能力需按官方 API 与任务书实现 |
+| B5 | **P1 高** | 截图未校尺寸、未校防旧帧/同帧复用；`validateRegion` 以常量 720×1280 代替实际 Image 尺寸；`captureScreen` 短间隔可能返回同一 Image 对象 | `image.js:102-104`, `634-663`；官方 images.html；`main.js:99-113` | 旋转/分辨率异常或旧帧可能让 region 校验失真、识别不是当前画面 | 点击前显式校验 `beforeImage.getWidth()/getHeight()` 为预期值；用本轮新截图与尺寸/包名校验；点击前增加只读二次确认（或按架构师定规则） |
+| B6 | **P1 高** | 点击坐标未做有限整数、屏幕范围、按钮内区校验；`input.js` 直接透传 `click(x,y)`；点击前无包名复核/二次确认 | `button.js:170`；`input.js:6-14`；官方 `click` 未文档化越界行为 | 异常/越界/旧坐标或不合法 Point 可能传入点击 API；截图后到点击前页面变更被点击到错误位置 | 在点击前对 `result.x/y` 做有限整数 + `0<=x<720`、`0<=y<1280` + 按钮内区校验；紧邻点击前 `currentPackage()` 复核；失败不点击；考虑只读 `detectsMultiColors` 二次确认 |
+| B7 | **P1 高** | 点击后无页面状态分类、异常弹窗判断、失败证据留存；`clicked=true` 即推进奖励流程；`FLOW_SUCCESS` 不代表进入游戏成功 | `main.js:131-259`；官方 `click` 语义 | 无法区分“已进入游戏/仍在登录页/加载中/异常弹窗/未知”；失败后可能继续错误流程；事故无法复盘 | 按 18.7 建议实现只读后置分类与证据保存；只有预先验证的 `EXPECTED_GAME_UI` 才判成功；其余 fail-closed 结束不重试 |
+| B8 | **P1 高** | 点击后 OCR 使用子串匹配「放置/奖励」，无置信度阈值、无唯一性、无 bounds 转换；异常释放失败不阻止后续点击 | `main.js:178-223`；`ocr.js` | 文本误命中/低置信度仍触发奖励点击；裁剪/OCR 释放异常仍继续点击，非 fail-closed | 若保留 OCR 判断，需架构师任务书定义精确文本/置信度/唯一性/几何规则与释放失败阻断策略；当前阶段只能暂停真实点击 |
+| B9 | **P2 中** | `auto.js` 授权 worker 使用 `join(0)` 无超时，极端卡死会阻塞主线程 | `auto.js:183`；官方 threads 文档 | 可用性风险（不会造成并发游戏点击；但脚本可能挂起） | 后续由架构师评估是否需要受控等待/终止策略；不得以未确认终止的方式提前返回；本阶段不修改 |
+| B10 | **P2 中** | MLKitOCR 插件官方文档不完整（OCRResult/options 未列出），本次依赖历史 Phase 3.2 设备实测；threads 标记 Experiment | `plugins/mlkit.html`；`ocr.html`；`threads.html` | 后续若扩展使用 bounds/options 可能缺少官方文档依据或运行差异 | 任何新 API 使用前先核实官方文档或安排受控设备探针；不得凭 Auto.js 其他版本经验推断 |
+
+**阻塞项结论**：B1/B2/B3 为 P0 阻塞项；即使权限门禁与授权线程收尾已在 3.4.28.6 验证通过，当前「进入游戏」真实点击链路仍缺少核心安全门禁且存在第二次奖励点击，**本阶段审计结论为：当前不具备进入下一阶段真实点击测试的条件（NOT READY / BLOCKED）**。
+
+### 18.10 是否具备进入下一阶段真实点击测试条件与放行前置条件
+
+- **结论：不具备（NO / BLOCKED）**。本阶段不允许、也未执行任何真实游戏点击；Phase 3.4.28.7 的静态审计不构成真实点击授权。
+- **放行前至少需要**（均由后续单独任务书/架构师决定与验收，本阶段不实施）：
+  1. ChatGPT 对 B1/B2/B3 作出架构裁定：恢复/更新为已验证按钮数据与阈值；确定「进入游戏」单次点击门禁方案；决定奖励点击是否拆分为独立受控阶段。
+  2. 按批准设计实现只读 `find` 与点击分离的门禁：权限已获、截图有效且 720×1280、来自本轮新鲜截图、多点颜色命中 + OCR 精确文本「进入游戏」+ 按钮内区几何确认、坐标有效范围、点击前包名复核、资源释放无异常才允许唯一一次 `input.js` 调用；`button.js`/`input.js` 不再被入口直接耦合点击或增加一次性锁/参数校验（按架构师最小改动要求）。
+  3. 实现点击后只读状态分类与证据留存，禁止自动奖励点击；任何无法确定状态 fail-closed 停止。
+  4. 上述实现需先通过独立静态审计，再按新的受控设备任务书做无真实点击/受控单次点击验证；在此之前真实游戏点击继续禁止。
+
+### 18.11 本阶段验收对照与交付声明
+
+| 任务书要求 | 本报告对应结论 |
+|---|---|
+| A 按钮定位方式/多点颜色/模板/OCR/区域/误识别/旧截图坐标 | 18.2、18.3：仅多点找色首命中，9 点+region `[240,870,240,110]`+阈值 50，无模板/OCR/唯一性；未复用历史坐标但截图尺寸/新鲜度门禁不足；数据与已验证基线不一致 |
+| B OCR 精确匹配/相似文本/坐标转换/置信度/匹配区域/MLKitOCR 参数 | 18.4、18.8：点击前无 OCR；点击后子串匹配「放置/奖励」、无置信度阈值/唯一性/bounds 转换；MLKitOCR 官方插件页未文档化 OCRResult/options，内置 `$ocr` 文档不可混用；历史 3.2 设备记录仅作参考 |
+| C 点击前安全门禁清单 | 18.5：权限已获得 PASS；其余尺寸/新鲜帧/唯一性/坐标范围/点击前重确认/整体 fail-closed 均 FAIL 或 PARTIAL |
+| D 单次点击约束/重复点击/循环/重试/异常补点/双线程点击/一次任务最多一次 | 18.6：进入游戏按钮自身至多 1 次、无循环重试、无并发线程点击；但同任务奖励流程可发生第二次游戏点击，整体 FAIL；`button.js`/`input.js` 无封装级幂等锁 |
+| E 点击后结果判断/证据留存/不得把 click=true 当成功 | 18.7：当前仅固定等待 + OCR 奖励关键字 + 第二次奖励点击；无包名/页面状态/加载/异常弹窗分类，无失败证据留存；`clicked=true` 被用于推进奖励流程，不能代表进入成功；已给出后续只读分类方案建议 |
+| 官方文档与 MCP 核实 | 18.1、18.8：已核实 `images.*`、`click`（坐标操作）、`threads.*`、`$plugins.load`、MLKitOCR 示例、`$ocr` 对照、`app.*`、globals；未核实项明确列出；未凭其他 Auto.js 版本推断 |
+| 交付边界 | 仅修改报告与本证据 JSON；7 个生产文件哈希未变；未新增仓库文件；未执行设备/ADB/游戏/输入/OCR 业务点击/真实点击；未创建 ZIP |
+
+- **最终交付回报将给出**：基线 HEAD `ad3db6001e69880ffd8c816e412b40638206d9cf`、本轮最终 HEAD（提交后）、Compare 链接、修改文件 SHA-256、生产文件哈希复核、本报告与证据 JSON 交付声明；**真实点击继续禁止**。
