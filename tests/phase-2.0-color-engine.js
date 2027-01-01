@@ -46,6 +46,15 @@ function sameArray(a, b) {
 }
 
 // ============================================================
+// 0. 模块加载与导出接口检查
+// ============================================================
+check("模块加载：require('image.js') 成功", imageTools != null);
+check("导出接口：findMultiColors 存在", typeof imageTools.findMultiColors === "function");
+check("导出接口：findImage 存在", typeof imageTools.findImage === "function");
+check("导出接口：findByName 存在", typeof imageTools.findByName === "function");
+check("导出接口：parseHelperFormat 存在", typeof imageTools.parseHelperFormat === "function");
+
+// ============================================================
 // 1. 综合图色助手格式解析测试
 // ============================================================
 let expectedFirstColor = "#0059c7";
