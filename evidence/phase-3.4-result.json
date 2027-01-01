@@ -1,0 +1,314 @@
+{
+  "phase": "3.4",
+  "verdict": "FAILED_MAIN_ERROR",
+  "baselineHead": "e627b2822f6c3ed04e469fe14b7765a2e7fae7ca",
+  "codeCommit": "05499b6c8940a077f2c317fd033f144bc25ca30b",
+  "reportCommit": "e627b2822f6c3ed04e469fe14b7765a2e7fae7ca",
+  "executionCount": 1,
+  "device": {
+    "serial": "127.0.0.1:16384",
+    "connectionState": "device",
+    "model": "SM-A5260",
+    "androidVersion": "12",
+    "sdk": 32,
+    "resolution": "720x1280",
+    "densityDpi": 320,
+    "cpuAbi": "x86_64",
+    "botjsHostPackage": "org.botjs.app",
+    "botjsHostVersionName": "1.0.5",
+    "botjsHostVersionCode": 10005,
+    "engine": "rhino",
+    "ocrPluginPackage": "org.autojs.autojspro.plugin.mlkit.ocr",
+    "ocrPluginVersionName": "1.1",
+    "ocrPluginVersionCode": 2,
+    "gamePackage": "com.ninestudio.qycs.cn",
+    "gameActivity": "com.cocos.game.AppActivity"
+  },
+  "precheck": {
+    "allKeyConditionsPassedBeforeRun": true,
+    "documentRoot": "/storage/emulated/0/botjs/mcp",
+    "productionFilesBeforeSync": {
+      "main.js": {
+        "present": true,
+        "md5": "e377886e54a662546d160acb3fceec48",
+        "sizeBytes": 2411,
+        "matchedHead": false
+      },
+      "ocr.js": {
+        "present": false,
+        "matchedHead": false
+      },
+      "button.js": {
+        "present": false,
+        "matchedHead": false
+      },
+      "image.js": {
+        "present": true,
+        "md5": "aae74d0e8fbebd6b88cb7132fb2ef7ee",
+        "matchedHead": true
+      },
+      "input.js": {
+        "present": true,
+        "md5": "4277d8065fc64ca1f6d142d604cb6908",
+        "matchedHead": true
+      },
+      "app.js": {
+        "present": true,
+        "md5": "62f19e4577b624dca40a01b61783dd37",
+        "matchedHead": true
+      },
+      "auto.js": {
+        "present": true,
+        "md5": "c97cce8673c9369d2e05a6e4181c3c87",
+        "matchedHead": true
+      }
+    },
+    "productionSync": {
+      "method": "adb push exact local HEAD files",
+      "files": [
+        {
+          "name": "main.js",
+          "md5": "6832e0f5908df813cc100e58e5d97375",
+          "sizeBytes": 9269,
+          "matchedHead": true
+        },
+        {
+          "name": "ocr.js",
+          "md5": "cdf9ee8fb217f223f8dd7e882dba8156",
+          "sizeBytes": 2686,
+          "matchedHead": true
+        },
+        {
+          "name": "button.js",
+          "md5": "9653aade4b774dee636a9e4563495935",
+          "sizeBytes": 5157,
+          "matchedHead": true
+        },
+        {
+          "name": "image.js",
+          "md5": "aae74d0e8fbebd6b88cb7132fb2ef7ee",
+          "sizeBytes": 15476,
+          "matchedHead": true
+        },
+        {
+          "name": "input.js",
+          "md5": "4277d8065fc64ca1f6d142d604cb6908",
+          "sizeBytes": 258,
+          "matchedHead": true
+        },
+        {
+          "name": "app.js",
+          "md5": "62f19e4577b624dca40a01b61783dd37",
+          "sizeBytes": 5257,
+          "matchedHead": true
+        },
+        {
+          "name": "auto.js",
+          "md5": "c97cce8673c9369d2e05a6e4181c3c87",
+          "sizeBytes": 2865,
+          "matchedHead": true
+        }
+      ],
+      "allDeviceMd5MatchedLocalHead": true
+    },
+    "preRunGameState": {
+      "topResumedActivity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+      "observedScreen": "「放置奖励」弹窗（上一轮遗留状态）"
+    },
+    "preRunPreparation": {
+      "command": "adb -s 127.0.0.1:16384 shell am force-stop com.ninestudio.qycs.cn",
+      "reason": "设备原本停在上一轮「放置奖励」弹窗；为让 main.js 的 app.js 启动流程从游戏进程未运行状态开始，执行前关闭游戏进程。",
+      "screenInput": false,
+      "afterCommandGameProcess": "absent",
+      "afterCommandTopActivity": "org.botjs.app/.feature.workspace.MainActivity"
+    },
+    "mcp": {
+      "endpoint": "http://127.0.0.1:19637/mcp",
+      "portForward": "127.0.0.1:16384 tcp:19637 tcp:19637",
+      "clientName": "verify-agent",
+      "sessionId": "b15c6393-42ce-46c8-b097-07c17c37239a",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp"
+    }
+  },
+  "execution": {
+    "executionId": 6,
+    "scriptExecutionId": 6,
+    "scriptName": "main.js",
+    "workingDirectory": "/storage/emulated/0/botjs/mcp",
+    "engine": "rhino",
+    "status": "finished",
+    "waited": true,
+    "waitMs": 120000,
+    "durationMs": 33283,
+    "resultReported": false,
+    "consoleCount": 34,
+    "consoleTruncated": false,
+    "mcpIsError": false,
+    "logs": [
+      "开始运行[/storage/emulated/0/botjs/mcp/main.js]",
+      "================================",
+      "Bot.js Color Scaffold",
+      "Phase 3.3 - Enter Game -> OCR -> Reward Button",
+      "[MAIN] 工作目录: /storage/emulated/0/botjs/mcp",
+      "[AUTO] 开始自动授权",
+      "[AUTO] 等待系统授权按钮（最多 20000ms）",
+      "[AUTO] 请求截屏权限",
+      "[AUTO] 找到授权按钮: 立即开始",
+      "[AUTO] 点击结果: true",
+      "[AUTO] 子线程点击状态: true",
+      "[AUTO] 截屏权限请求成功",
+      "[MAIN] 截图权限已获得",
+      "================================",
+      "[APP] 可配置应用启动模块",
+      "[APP] 配置 APP_NAME: 光之觉醒",
+      "[APP] 配置 PACKAGE_NAME: com.ninestudio.qycs.cn",
+      "[APP] 配置 LAUNCH_WAIT_MS: 20000",
+      "[APP] 完整应用名: 次神：光之觉醒",
+      "[APP] 部分名称匹配成功: 光之觉醒 -> 次神：光之觉醒",
+      "[APP] 步骤 2: 按完整名称启动 app.launchApp(次神：光之觉醒)",
+      "[APP] Name launch result: true",
+      "[APP] 步骤 3: 等待进入目标包名，最多 10000ms",
+      "[APP] 名称启动进入目标包: true",
+      "[APP] 名称启动成功，不调用包名降级",
+      "[APP] LAUNCH_METHOD: name",
+      "[MAIN] launchResult: {\"success\":true,\"appName\":\"次神：光之觉醒\",\"packageName\":\"com.ninestudio.qycs.cn\",\"launchMethod\":\"name\",\"waitMs\":20000,\"nameLaunchResult\":true,\"packageLaunchResult\":false,\"message\":\"名称启动成功\"}",
+      "[MAIN] 等待游戏加载 20000 毫秒（来自 app.js）",
+      "[MAIN] Final package: com.ninestudio.qycs.cn",
+      "[MAIN] Final activity: com.cocos.game.AppActivity",
+      "[MAIN] ERROR: 未捕获异常: Error: Module \"image.js\" not found.",
+      "[MAIN] STATUS: MAIN_ERROR",
+      "================================",
+      "\n------------\n[/storage/emulated/0/botjs/mcp/main.js]运行结束，用时32.281000秒"
+    ]
+  },
+  "stages": {
+    "autoAuth": {
+      "reached": true,
+      "success": true,
+      "systemAuthButtonFound": "立即开始",
+      "systemAuthButtonClickResult": true,
+      "requestScreenCaptureSuccess": true,
+      "screenInputEvents": 1
+    },
+    "gameLaunch": {
+      "reached": true,
+      "success": true,
+      "launchMethod": "name",
+      "appName": "次神：光之觉醒",
+      "packageName": "com.ninestudio.qycs.cn",
+      "nameLaunchResult": true,
+      "packageLaunchResult": false,
+      "waitMs": 20000,
+      "message": "名称启动成功"
+    },
+    "foregroundCheck": {
+      "reached": true,
+      "packageName": "com.ninestudio.qycs.cn",
+      "activity": "com.cocos.game.AppActivity",
+      "matchExpectedPackage": true
+    },
+    "enterButton": {
+      "reached": false,
+      "called": false,
+      "found": null,
+      "clicked": null,
+      "point": null,
+      "actualThreshold": null,
+      "helperOriginalThreshold": 26,
+      "note": "前台检查通过后，main.js 执行 require(\"button.js\") 阶段抛出 Error: Module \"image.js\" not found.；未执行第一组截图/查找/点击。"
+    },
+    "wait5000": {
+      "reached": false,
+      "executed": false
+    },
+    "ocr": {
+      "reached": false,
+      "called": false,
+      "region": [
+        290,
+        290,
+        140,
+        50
+      ],
+      "resultCount": null,
+      "items": null,
+      "keywordHit": null
+    },
+    "rewardButton": {
+      "reached": false,
+      "called": false,
+      "found": null,
+      "clicked": null,
+      "point": null,
+      "actualThreshold": 26
+    },
+    "cleanup": {
+      "cropCreated": false,
+      "cropRecycleAttempted": false,
+      "ocrSessionCreated": false,
+      "ocrReleaseAttempted": false,
+      "captureScreenRecycled": false,
+      "note": "未进入截图/裁剪/OCR 阶段，没有本次创建的 crop 或 OCR 会话需要释放。"
+    }
+  },
+  "finalStatus": "MAIN_ERROR",
+  "error": {
+    "message": "Error: Module \"image.js\" not found.",
+    "logLine": "[MAIN] ERROR: 未捕获异常: Error: Module \"image.js\" not found.",
+    "stage": "main.js 前台包名检查之后、步骤 A 第一组按钮截图之前；main.js 调用 require(\"button.js\")，button.js 顶层有 require(\"image.js\")。",
+    "fullStackAvailable": false,
+    "productionCodeChangedAfterFailure": false
+  },
+  "realInputs": {
+    "totalScreenInputEvents": 1,
+    "events": [
+      {
+        "source": "auto.js",
+        "action": "click",
+        "target": "系统截屏授权弹窗按钮「立即开始」",
+        "result": true
+      }
+    ],
+    "gameButtonClicks": 0,
+    "manualTapSwipeKeyevent": 0,
+    "adbShellInputEvents": 0,
+    "appLifecycleCommands": [
+      "adb -s 127.0.0.1:16384 shell am force-stop com.ninestudio.qycs.cn（执行前重置到未运行状态，非屏幕输入）"
+    ]
+  },
+  "anomalies": [
+    "设备初始生产文件与 HEAD 不一致：main.js 为旧版本（2411 B，MD5 e377886e54a662546d160acb3fceec48），ocr.js 与 button.js 不存在；执行前已用 adb push 同步七个 HEAD 生产文件并核验 MD5 一致。",
+    "设备原本停留上一轮「放置奖励」弹窗；执行前用 am force-stop 关闭游戏进程，由 main.js 内 app.js 重新启动。",
+    "main.js 启动和前台包名检查通过后，在 require(\"button.js\") 加载阶段报 Error: Module \"image.js\" not found.，最终状态 MAIN_ERROR。",
+    "过程 ADB 截图 12s/15s/18s/19s/20s/22s/24s/25s/27s/29s/32s 共 11 帧均为相同黑屏（带 MCP 悬浮窗，51039 B，MD5 相同），未看到登录页或「进入游戏」按钮。"
+  ],
+  "evidenceFiles": {
+    "rawRun": {
+      "path": "evidence/phase-3.4-run.raw.json",
+      "sizeBytes": 33387,
+      "md5": "7B641822FAA22AF72069910114E54030"
+    },
+    "beforeScreenshot": {
+      "path": "evidence/phase-3.4-before.png",
+      "sizeBytes": 358533,
+      "md5": "ADC1AF1ED747B08FC2B6A4B1341B2ED9",
+      "note": "执行前设备停留在「放置奖励」弹窗的 ADB 截图"
+    },
+    "afterFailureScreenshot": {
+      "path": "evidence/phase-3.4-after-failure.png",
+      "sizeBytes": 51039,
+      "md5": "DC098C0318F4FA8DE0EE5117F0AF060A",
+      "note": "执行中 24s 黑屏帧，所有过程帧 MD5 相同"
+    },
+    "afterEnterScreenshot": null,
+    "ocrCropScreenshot": null,
+    "missingEvidenceNote": "未点击「进入游戏」、未进入 OCR 阶段，因此没有生成 phase-3.4-after-enter.png 或 phase-3.4-ocr-crop.png，未用其他截图伪造。"
+  },
+  "declarations": {
+    "realDeviceFlowExecutedOnce": true,
+    "retryCount": 0,
+    "productionCodeModifiedThisPhase": false,
+    "manualInterventionAfterRun": false,
+    "instructionsToRetryNotExecuted": true
+  }
+}
