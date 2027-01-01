@@ -1,0 +1,197 @@
+{
+  "phase": "3.4.5",
+  "capturedAt": "2027-01-01T11:20:00+08:00",
+  "status": "RESTART_SUCCESS",
+  "baselineHead": "fe78b1e78dee83bd74b6dae40237df47df04109c",
+  "device": {
+    "serial": "127.0.0.1:16384",
+    "android": "12",
+    "sdk": 32,
+    "botjsPackage": "org.botjs.app",
+    "botjsVersionName": "1.0.5",
+    "botjsVersionCode": 10005,
+    "emulatorRestarted": false,
+    "gameStoppedOrStarted": false,
+    "fileSyncOrModify": false,
+    "screenshotOcrInput": false,
+    "adbInputCount": 0
+  },
+  "precheck": {
+    "pidsCommand": "adb -s 127.0.0.1:16384 shell \"echo MAIN_PIDOF=$(pidof org.botjs.app); echo SCRIPT_PIDOF=$(pidof org.botjs.app:script); ps -A -o PID,PPID,USER,STAT,STIME,ELAPSED,NAME | grep -i org.botjs.app\"",
+    "pidsRawLines": [
+      "MAIN_PIDOF=2135",
+      "SCRIPT_PIDOF=2137",
+      " 2135  1095 u0_a52       S     10:06:54 01:12:26 org.botjs.app",
+      " 2137  1095 u0_a52       S<    10:06:54 01:12:26 org.botjs.app:script",
+      " 2632  1095 u0_a52       S     10:07:07 01:12:13 org.botjs.app:remote",
+      " 2648  1095 u0_a52       S     10:07:07 01:12:13 org.botjs.app:inputmethod"
+    ],
+    "oldMainPid": 2135,
+    "oldScriptPid": 2137,
+    "launchActivityQueryCommand": "adb -s 127.0.0.1:16384 shell \"cmd package resolve-activity --brief org.botjs.app; dumpsys package org.botjs.app | grep -A3 android.intent.action.MAIN\"",
+    "launchActivityRawLines": [
+      "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false",
+      "org.botjs.app/.feature.workspace.MainActivity",
+      "---",
+      "      android.intent.action.MAIN:",
+      "        ab1346c org.botjs.app/.feature.workspace.MainActivity filter 2f46a35",
+      "          Action: \"android.intent.action.MAIN\"",
+      "          Category: \"android.intent.category.LAUNCHER\"",
+      "      android.hardware.usb.action.USB_ACCESSORY_ATTACHED:",
+      "        23e482 org.botjs.app/org.botjs.api.feature.hid.ui.HidActivity filter d741793"
+    ],
+    "actualLaunchActivity": "org.botjs.app/.feature.workspace.MainActivity",
+    "launchActivityQuerySucceeded": true,
+    "currentActivityRawLines": [
+      "    topResumedActivity=ActivityRecord{4ed0ce u0 org.botjs.app/.feature.workspace.MainActivity t392}",
+      "  mCurrentFocus=Window{4b9b7ab u0 org.botjs.app/org.botjs.app.feature.workspace.MainActivity}",
+      "  mFocusedApp=ActivityRecord{4ed0ce u0 org.botjs.app/.feature.workspace.MainActivity t392}",
+      "  mCurrentFocus=null",
+      "  mFocusedApp=null",
+      "  mCurrentFocus=null",
+      "  mFocusedApp=null",
+      "  mCurrentFocus=null",
+      "  mFocusedApp=null",
+      "  mCurrentFocus=null"
+    ],
+    "enginesPreRawMcpResponse": "{\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"count\\\":1,\\\"executions\\\":[{\\\"executionId\\\":4,\\\"name\\\":\\\"/storage/emulated/0/botjs/mcp/tests/ocr-diag.js\\\",\\\"state\\\":\\\"running\\\"}]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"count\":1,\"executions\":[{\"executionId\":4,\"name\":\"/storage/emulated/0/botjs/mcp/tests/ocr-diag.js\",\"state\":\"running\"}]}},\"jsonrpc\":\"2.0\"}\r\n",
+    "enginesPreStructuredContent": {
+      "count": 1,
+      "executions": [
+        {
+          "executionId": 4,
+          "name": "/storage/emulated/0/botjs/mcp/tests/ocr-diag.js",
+          "state": "running"
+        }
+      ]
+    }
+  },
+  "controlledRestart": {
+    "forceStopCount": 1,
+    "forceStopCommand": "adb -s 127.0.0.1:16384 shell am force-stop org.botjs.app",
+    "forceStopRawLines": "FORCE_STOP_EXIT=0",
+    "afterForceStopReadonlyRawLines": [
+      "MAIN_PIDOF=5756",
+      "SCRIPT_PIDOF=5722",
+      " 5722  1095 u0_a52       S     11:19:30    00:02 org.botjs.app:script",
+      " 5756  1095 u0_a52       R     11:19:31    00:01 org.botjs.app",
+      "    topResumedActivity=ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+      "  mCurrentFocus=Window{c27eb70 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity}"
+    ],
+    "amStartCount": 1,
+    "amStartCommand": "adb -s 127.0.0.1:16384 shell am start -W -n org.botjs.app/.feature.workspace.MainActivity",
+    "amStartRawLines": [
+      "Starting: Intent { cmp=org.botjs.app/.feature.workspace.MainActivity }",
+      "Status: ok",
+      "LaunchState: WARM",
+      "Activity: org.botjs.app/.feature.workspace.MainActivity",
+      "TotalTime: 2775",
+      "WaitTime: 2788",
+      "Complete",
+      "AM_START_EXIT=0"
+    ],
+    "note": "force-stop 返回 FORCE_STOP_EXIT=0；logcat 确认只杀 org.botjs.app 的 2135/2137/2632/2648。随后在 am start 前只读检查已看到 NotificationListenerService/TrayContentProvider 触发的新进程 5722/5756（由系统自动拉起）；随后仅执行一次 am start 启动实际查询到的 MainActivity。"
+  },
+  "postcheck": {
+    "pidsRawLines": [
+      "MAIN_PIDOF=5756",
+      "SCRIPT_PIDOF=5722",
+      "OLD_2135=ABSENT",
+      " 5722  1095 u0_a52       S<    11:19:30    00:19 org.botjs.app:script",
+      " 5756  1095 u0_a52       S     11:19:31    00:18 org.botjs.app",
+      " 5834  1095 u0_a52       S     11:19:33    00:16 org.botjs.app:inputmethod",
+      " 5884  1095 u0_a52       S     11:19:35    00:14 org.botjs.app:remote",
+      "  PID STAT  NAME                       "
+    ],
+    "newMainPid": 5756,
+    "newScriptPid": 5722,
+    "oldMainPid2135Absent": true,
+    "oldScriptPid2137Absent": true,
+    "topResumedActivity": "org.botjs.app/.feature.workspace.MainActivity",
+    "currentFocus": "Window{3f368a8 u0 org.botjs.app/org.botjs.app.feature.workspace.MainActivity}",
+    "activityRawLines": [
+      "    topResumedActivity=ActivityRecord{6ad50a6 u0 org.botjs.app/.feature.workspace.MainActivity t398}",
+      "  ResumedActivity: ActivityRecord{6ad50a6 u0 org.botjs.app/.feature.workspace.MainActivity t398}",
+      "  mCurrentFocus=Window{3f368a8 u0 org.botjs.app/org.botjs.app.feature.workspace.MainActivity}",
+      "  mFocusedApp=ActivityRecord{6ad50a6 u0 org.botjs.app/.feature.workspace.MainActivity t398}"
+    ],
+    "windowRawLines": [
+      "  mCurrentFocus=Window{3f368a8 u0 org.botjs.app/org.botjs.app.feature.workspace.MainActivity}",
+      "  mFocusedApp=ActivityRecord{6ad50a6 u0 org.botjs.app/.feature.workspace.MainActivity t398}"
+    ],
+    "mcpRecovery": {
+      "forwardList": "127.0.0.1:16384 tcp:19637 tcp:19637",
+      "initOk": true,
+      "clientName": "verify-agent",
+      "sessionId": "195b1f6b-da6f-49f4-9a55-b5036eafe323",
+      "enginesPostRawMcpResponse": "{\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"count\\\":0,\\\"executions\\\":[]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"count\":0,\"executions\":[]}},\"jsonrpc\":\"2.0\"}\r\n",
+      "enginesPostStructuredContent": {
+        "count": 0,
+        "executions": []
+      }
+    },
+    "logcatKeyEventsRawLines": [
+      "01-01 11:19:30.734  1244  4594 I ActivityManager: Force stopping org.botjs.app appid=10052 user=0: from pid 5697",
+      "01-01 11:19:30.734  1244  4594 I ActivityManager: Killing 2632:org.botjs.app:remote/u0a52 (adj 200): stop org.botjs.app due to from pid 5697",
+      "01-01 11:19:30.738  1244  4594 I ActivityManager: Killing 2137:org.botjs.app:script/u0a52 (adj 0): stop org.botjs.app due to from pid 5697",
+      "01-01 11:19:30.744  1244  4594 W ActivityTaskManager: Force removing ActivityRecord{4ed0ce u0 org.botjs.app/.feature.workspace.MainActivity t392 f}}: app died, no saved state",
+      "01-01 11:19:30.772  1244  4594 I ActivityManager: Killing 2135:org.botjs.app/u0a52 (adj 200): stop org.botjs.app due to from pid 5697",
+      "01-01 11:19:30.929  1244  4594 I ActivityManager: Killing 2648:org.botjs.app:inputmethod/u0a52 (adj 0): stop org.botjs.app due to from pid 5697",
+      "01-01 11:19:31.202  1244  1274 I ActivityManager: Start proc 5722:org.botjs.app:script/u0a52 for service {org.botjs.app/org.botjs.app.NotificationListenerService}",
+      "01-01 11:19:32.475  1244  1274 I ActivityManager: Start proc 5756:org.botjs.app/u0a52 for content provider {org.botjs.app/net.grandcentrix.tray.provider.TrayContentProvider}",
+      "01-01 11:19:35.045  1244  1274 I ActivityManager: Start proc 5834:org.botjs.app:inputmethod/u0a52 for service {org.botjs.app/org.botjs.api.core.input.InputAidlService}",
+      "01-01 11:19:36.156  1244  1274 I ActivityManager: Start proc 5884:org.botjs.app:remote/u0a52 for service {org.botjs.app/org.botjs.api.feature.temp.autostart.RemoteForegroundService}",
+      "01-01 11:19:36.892  1244  1261 I ActivityTaskManager: Displayed org.botjs.app/.feature.workspace.MainActivity: +2s775ms",
+      "01-01 11:19:39.182  1767  1767 D NotificationObserver: onNotification: Notification(channel=botjs_mcp shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x62 color=0x00000000 category=service actions=1 vis=PRIVATE); EventType: TYPE_NOTIFICATION_STATE_CHANGED; EventTime: 4376864; PackageName: org.botjs.app; MovementGranularity: 0; Action: 0; ContentChangeTypes: []; WindowChangeTypes: [] [ ClassName: android.app.Notification; Text: []; ContentDescription: null; ItemCount: -1; CurrentItemIndex: -1; Enabled: false; Password: false; Checked: false; FullScreen: false; Scrollable: false; BeforeText: null; FromIndex: -1; ToIndex: -1; ScrollX: 0; ScrollY: 0; MaxScrollX: 0; MaxScrollY: 0; ScrollDeltaX: -1; ScrollDeltaY: -1; AddedCount: -1; RemovedCount: -1; ParcelableData: Notification(channel=botjs_mcp shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x62 color=0x00000000 category=service actions=1 vis=PRIVATE) ]; recordCount: 0"
+    ],
+    "logcatMcpScriptRunnerRawLines": [
+      "01-01 10:44:52.183  2137  4431 I McpScriptRunner: engineId after start = -1 (execution id=-1)",
+      "01-01 10:44:52.578  2137  4438 I McpScriptRunner: onStart engineId=5",
+      "01-01 10:45:05.263  2137  4438 I McpScriptRunner: onSuccess engineId=5",
+      "01-01 10:45:05.266  2137  4431 I McpScriptRunner: run id=5 outcome=success waited=13094ms reported=false",
+      "01-01 10:56:53.272  2137  4432 I McpScriptRunner: engineId after start = -1 (execution id=-1)",
+      "01-01 10:56:54.196  2137  4623 I McpScriptRunner: onStart engineId=6",
+      "01-01 10:57:26.480  2137  4623 I McpScriptRunner: onSuccess engineId=6",
+      "01-01 10:57:26.491  2137  4432 I McpScriptRunner: run id=6 outcome=success waited=33283ms reported=false"
+    ],
+    "logcatFullLineCount": 21200,
+    "logcatMcpScriptRunnerPostRestartCount": 0,
+    "logcatMcpScriptRunnerNote": "post logcat buffer 中的 8 行 McpScriptRunner 均来自重启前旧 PID 2137（10:44:52–10:57:26，engineId=5/6 历史记录）；11:19 重启后无新增 McpScriptRunner 日志。"
+  },
+  "actions": {
+    "adbCommands": [
+      "只读预检查询 PID/ps",
+      "只读查询 resolve-activity 与 dumpsys package MAIN",
+      "只读查询当前 topResumedActivity/mCurrentFocus",
+      "一次 am force-stop org.botjs.app",
+      "只读检查 force-stop 后 PID/当前 Activity",
+      "一次 am start -W -n org.botjs.app/.feature.workspace.MainActivity",
+      "只读检查 post PID/ps",
+      "只读检查 post dumpsys activity activities 与 dumpsys window",
+      "只读抓取 post logcat -d -v threadtime"
+    ],
+    "mcpCallsBefore": [
+      "engines.list"
+    ],
+    "mcpCallsAfter": [
+      "initialize",
+      "engines.list"
+    ],
+    "forceStopCount": 1,
+    "amStartCount": 1,
+    "emulatorRestartCount": 0,
+    "gameStartStopSwitchCount": 0,
+    "gameInputCount": 0,
+    "screenInputCount": 0,
+    "screenshotCount": 0,
+    "ocrCount": 0,
+    "fileSyncOrModifyCount": 0,
+    "pluginChangeCount": 0,
+    "otherProcessKillCount": 0,
+    "secondRestartPerformed": false,
+    "enginesStopCalled": false,
+    "enginesStopAllCalled": false,
+    "runFileCalled": false,
+    "scriptsExecuted": 0
+  }
+}

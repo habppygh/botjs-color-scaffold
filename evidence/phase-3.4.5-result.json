@@ -1,0 +1,133 @@
+{
+  "phase": "3.4.5",
+  "verdict": "PASS",
+  "verdictNote": "受控重启已完成，重启后只读验证全部成功：旧 PID 已退出、新 PID 正常、Bot.js MainActivity resumed/focused、MCP 恢复、engines.list 为空、旧 executionId=4 已消失且无其他异常执行。该 PASS 为 Sub Agent 交付判定，最终审核由 ChatGPT 判定。",
+  "baselineHead": "fe78b1e78dee83bd74b6dae40237df47df04109c",
+  "restartExecuted": true,
+  "controlledRestart": {
+    "forceStopCount": 1,
+    "amStartCount": 1,
+    "secondRestartPerformed": false,
+    "forceStopCommand": "adb -s 127.0.0.1:16384 shell am force-stop org.botjs.app",
+    "forceStopExitCode": 0,
+    "amStartCommand": "adb -s 127.0.0.1:16384 shell am start -W -n org.botjs.app/.feature.workspace.MainActivity",
+    "amStartExitCode": 0,
+    "launchActivityQueriedByDevice": "org.botjs.app/.feature.workspace.MainActivity",
+    "launchActivityQuerySucceeded": true,
+    "amStartResult": {
+      "status": "ok",
+      "launchState": "WARM",
+      "activity": "org.botjs.app/.feature.workspace.MainActivity",
+      "totalTimeMs": 2775,
+      "waitTimeMs": 2788,
+      "complete": true
+    }
+  },
+  "processBeforeRestart": {
+    "mainPid": 2135,
+    "scriptPid": 2137,
+    "mainProcess": "org.botjs.app",
+    "scriptProcess": "org.botjs.app:script",
+    "pidsRawLines": [
+      "MAIN_PIDOF=2135",
+      "SCRIPT_PIDOF=2137",
+      " 2135  1095 u0_a52       S     10:06:54 01:12:26 org.botjs.app",
+      " 2137  1095 u0_a52       S<    10:06:54 01:12:26 org.botjs.app:script",
+      " 2632  1095 u0_a52       S     10:07:07 01:12:13 org.botjs.app:remote",
+      " 2648  1095 u0_a52       S     10:07:07 01:12:13 org.botjs.app:inputmethod"
+    ],
+    "currentTopResumedActivity": "org.botjs.app/.feature.workspace.MainActivity t392",
+    "currentFocus": "org.botjs.app/org.botjs.app.feature.workspace.MainActivity"
+  },
+  "processAfterRestart": {
+    "newMainPid": 5756,
+    "newScriptPid": 5722,
+    "otherNewPids": [
+      {"pid": 5834, "name": "org.botjs.app:inputmethod"},
+      {"pid": 5884, "name": "org.botjs.app:remote"}
+    ],
+    "oldMainPid2135Exited": true,
+    "oldScriptPid2137Exited": true,
+    "oldPids2135And2137Absent": true,
+    "pidsRawLines": [
+      "MAIN_PIDOF=5756",
+      "SCRIPT_PIDOF=5722",
+      "OLD_2135=ABSENT",
+      " 5722  1095 u0_a52       S<    11:19:30    00:19 org.botjs.app:script",
+      " 5756  1095 u0_a52       S     11:19:31    00:18 org.botjs.app",
+      " 5834  1095 u0_a52       S     11:19:33    00:16 org.botjs.app:inputmethod",
+      " 5884  1095 u0_a52       S     11:19:35    00:14 org.botjs.app:remote",
+      "  PID STAT  NAME"
+    ],
+    "mainUiNormal": true,
+    "mainUiEvidence": "topResumedActivity=ActivityRecord{6ad50a6 u0 org.botjs.app/.feature.workspace.MainActivity t398}; ResumedActivity=同 Activity; mCurrentFocus=Window{3f368a8 u0 org.botjs.app/org.botjs.app.feature.workspace.MainActivity}; mFocusedApp=同 Activity；logcat ActivityTaskManager Displayed org.botjs.app/.feature.workspace.MainActivity: +2s775ms。未截图（按任务书禁止截图/OCR）。"
+  },
+  "mcpRecovery": {
+    "initialized": true,
+    "clientName": "verify-agent",
+    "sessionId": "195b1f6b-da6f-49f4-9a55-b5036eafe323",
+    "forwardList": "127.0.0.1:16384 tcp:19637 tcp:19637",
+    "enginesListBefore": {
+      "count": 1,
+      "executions": [
+        {
+          "executionId": 4,
+          "name": "/storage/emulated/0/botjs/mcp/tests/ocr-diag.js",
+          "state": "running"
+        }
+      ]
+    },
+    "enginesListAfter": {
+      "count": 0,
+      "executions": []
+    },
+    "oldExecutionId4AbsentAfter": true,
+    "otherAbnormalScriptExecutionsAfter": false,
+    "mcpRestored": true
+  },
+  "notableObservedStateChanges": [
+    "force-stop 后 logcat 确认只杀 org.botjs.app 的 2135（主进程）、2137（script）、2632（remote）、2648（inputmethod）；旧 Bot.js MainActivity t392 被 Force removing。",
+    "force-stop 后 2 秒内、执行 am start 之前，系统因 NotificationListenerService（11:19:31.202 起 5722 org.botjs.app:script）与 TrayContentProvider（11:19:32.475 起 5756 org.botjs.app）自动拉起新 Bot.js 进程；不是第二次重启命令。",
+    "force-stop 后直到 am start 前，topResumedActivity/mCurrentFocus 短暂为原已存在的游戏 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397；本次未启动、停止或切换游戏，也未向游戏输入。",
+    "仅执行一次 am start -W -n org.botjs.app/.feature.workspace.MainActivity，Status ok、LaunchState WARM、TotalTime 2775ms；随后 Bot.js MainActivity t398 成为 topResumedActivity、ResumedActivity、焦点窗口和焦点 Activity。",
+    "post logcat 中 McpScriptRunner 8 行均为重启前旧 PID 2137 于 10:44:52–10:57:26 的历史缓冲日志（engineId=5/6）；11:19 重启后 McpScriptRunner 新增日志数为 0。",
+    "无 ADB input、点击、滑动、按键、截图、OCR、文件同步/修改、插件安装或更新、引擎 stop/stop_all/run_file；无第二次 force-stop 或 am start。"
+  ],
+  "actions": {
+    "scriptsExecuted": 0,
+    "screenInputCount": 0,
+    "screenshotCount": 0,
+    "ocrCount": 0,
+    "deviceFileChanges": 0,
+    "deviceFileSyncs": 0,
+    "restartedEmulator": false,
+    "restartedBotJsHostCount": 1,
+    "forceStopCount": 1,
+    "amStartCount": 1,
+    "gameTouched": false,
+    "gameStartStopSwitchCount": 0,
+    "otherProcessKilled": false,
+    "enginesStopCallCount": 0,
+    "enginesStopAllCallCount": 0,
+    "runFileCallCount": 0,
+    "pluginChangeCount": 0,
+    "mcpCallsBefore": ["engines.list"],
+    "mcpCallsAfter": ["initialize", "engines.list"]
+  },
+  "criteriaCheck": {
+    "oldPid2135And2137Exited": true,
+    "newMainAndScriptPidsProduced": true,
+    "botjsMainActivityResumedAndFocused": true,
+    "mcpRecovered": true,
+    "enginesListNoOldExecutionId4": true,
+    "enginesListNoOtherAbnormalScripts": true,
+    "onlyOneControlledRestart": true
+  },
+  "conclusion": "Phase 3.4.5 受控重启成功：Bot.js 宿主旧进程及旧 executionId=4 已清除，MCP 恢复，engines.list 返回 count=0/executions=[]，Bot.js 主界面前台正常。按任务书未提前执行 Phase 3.4.6、模块加载验证或业务链测试；最终是否进入下一阶段由 ChatGPT 审核决定。",
+  "unconfirmed": [
+    "未执行 Phase 3.4.6 模块加载独立验证（按任务书不得提前执行）",
+    "未同步设备侧 button.js，设备侧旧 MD5 尚未更新（不在本阶段授权范围）",
+    "未验证长期运行中旧执行问题是否会复发；仅确认本次重启后引擎列表为空、旧 PID 与旧 executionId=4 已消失",
+    "未进行截图或 OCR 视觉确认界面内容（按任务书禁止截图/OCR），主界面正常依据 dumpsys Activity/Window 与 logcat Displayed 判定"
+  ]
+}
