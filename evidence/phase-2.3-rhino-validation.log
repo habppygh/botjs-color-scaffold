@@ -1,0 +1,27 @@
+开始运行[/storage/emulated/0/botjs/mcp/phase-2.3-detects-multicolors.js]
+[TEST] 历史截图路径: /storage/emulated/0/botjs/mcp/phase-1.1-before-click.png
+[TEST] 图片尺寸: 720x1280
+[TEST] PASS: 历史截图尺寸为 720x1280
+[TEST] typeof images.detectsMultiColors = function
+[TEST] PASS: images.detectsMultiColors 存在且为 function
+[TEST] 验证坐标: (262, 924)
+[TEST] firstColor: #55B435
+[TEST] colors: [[1,0,"#55B435"],[0,1,"#55B435"],[-1,0,"#55B435"],[0,-1,"#55B435"]]
+[TEST] 正向调用参数: images.detectsMultiColors(img, 262, 924, "#55B435", colors, { threshold: 0 })
+[TEST] 正向匹配 threshold=0 返回值: true，类型: boolean
+[TEST] PASS: 正向匹配：调用未抛异常
+[TEST] PASS: 正向匹配：返回值为 JavaScript boolean
+[TEST] PASS: 正向匹配：返回 true
+[TEST] 反向调用参数: images.detectsMultiColors(img, 262, 924, "#FF00FF", mismatchColors, { threshold: 0 })
+[TEST] 反向匹配 threshold=0 返回值: false，类型: boolean
+[TEST] PASS: 反向匹配：调用未抛异常
+[TEST] PASS: 反向匹配：返回值为 JavaScript boolean
+[TEST] PASS: 反向匹配：返回 false
+[TEST] threshold 选项调用参数: images.detectsMultiColors(img, 262, 924, "#55B435", colors, { threshold: 10 })
+[TEST] threshold 选项正向匹配 threshold=10 返回值: true，类型: boolean
+[TEST] PASS: threshold 选项：调用未抛异常
+[TEST] PASS: threshold 选项：返回值为 JavaScript boolean
+[TEST] PASS: threshold 选项：返回 true
+[TEST] 已调用 img.recycle()
+[TEST] 通过: 11，失败: 0
+[TEST] PHASE 2.3 DETECTS MULTICOLORS TEST SUCCESS
