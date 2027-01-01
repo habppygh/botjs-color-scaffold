@@ -1,0 +1,34 @@
+开始运行[/storage/emulated/0/botjs/mcp/phase-2.4.1-rhino-validation.js]
+[TEST] PASS: 模块加载：require('image.js') 成功
+[TEST] PASS: 导出接口：findMultiColors 存在
+[TEST] PASS: 导出接口：detectsMultiColors 存在
+[TEST] PASS: 导出接口：findImage 存在
+[TEST] PASS: 导出接口：findByName 存在
+[TEST] PASS: 导出接口：parseHelperFormat 存在
+[TEST] 历史截图路径: /storage/emulated/0/botjs/mcp/phase-1.1-before-click.png
+[TEST] 图片尺寸: 720x1280
+[TEST] PASS: 历史截图尺寸为 720x1280
+[TEST] 正向调用参数: imageTools.detectsMultiColors(img, 262, 924, "#55B435", positiveColors, { threshold: 0 })
+[IMAGE] 多点比色开始: (262, 924)
+[IMAGE] 多点比色结果: true
+[TEST] 正向匹配 threshold=0 返回值: true，类型: boolean
+[TEST] PASS: 正向匹配：调用未抛异常
+[TEST] PASS: 正向匹配：返回值为 JavaScript boolean
+[TEST] PASS: 正向匹配：返回 true
+[TEST] 反向调用参数: imageTools.detectsMultiColors(img, 262, 924, "#FF00FF", negativeColors, { threshold: 0 })
+[IMAGE] 多点比色开始: (262, 924)
+[IMAGE] 多点比色结果: false
+[TEST] 反向匹配 threshold=0 返回值: false，类型: boolean
+[TEST] PASS: 反向匹配：调用未抛异常
+[TEST] PASS: 反向匹配：返回值为 JavaScript boolean
+[TEST] PASS: 反向匹配：返回 false
+[TEST] threshold 调用参数: imageTools.detectsMultiColors(img, 262, 924, "#55B435", positiveColors, { threshold: 10 })
+[IMAGE] 多点比色开始: (262, 924)
+[IMAGE] 多点比色结果: true
+[TEST] threshold 正向匹配 threshold=10 返回值: true，类型: boolean
+[TEST] PASS: threshold 验证：调用未抛异常
+[TEST] PASS: threshold 验证：返回值为 JavaScript boolean
+[TEST] PASS: threshold 验证：返回 true
+[TEST] 已调用 img.recycle()
+[TEST] 通过: 16，失败: 0
+[TEST] PHASE 2.4.1 RHINO VALIDATION TEST SUCCESS
