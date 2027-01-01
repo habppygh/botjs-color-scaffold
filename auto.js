@@ -2,8 +2,10 @@
  * auto.js
  * Bot.js Rhino 第一代 API
  *
- * 自动点击 Android 截屏授权弹窗。
+ * 自动点击 Android 截屏授权弹窗（如「立即开始」）。
  */
+
+let AUTH_WAIT_MS = 20000;
 
 module.exports = function () {
 
@@ -17,46 +19,71 @@ module.exports = function () {
         return true;
     });
 
-    // 启动子线程，等待系统授权按钮
+    // 当前引擎已有截图权限时直接返回，避免重复申请抛异常
+    if (typeof $images !== "undefined" && $images != null && typeof $images.getScreenCaptureOptions === "function") {
+        try {
+            let existing = $images.getScreenCaptureOptions();
+            if (existing !== null && typeof existing === "object") {
+                log("[AUTO] 当前引擎已有截图权限，跳过申请");
+                return true;
+            }
+        } catch (e) {
+            log("[AUTO] 查询权限状态异常，继续尝试申请: " + e);
+        }
+    }
+
+    let clickDone = false;
+    let clickError = null;
+
+    // 关键：启动子线程后不能 waitFor() 等它结束。
+    // 子线程会在 requestScreenCapture() 弹出系统授权窗后查找并点击授权按钮。
     let worker = threads.start(function () {
+        try {
+            log("[AUTO] 等待系统授权按钮（最多 " + AUTH_WAIT_MS + "ms）");
 
-        log("[AUTO] 等待系统授权按钮");
+            let btn = textMatches(/允许|立即开始|统一/)
+                .findOne(AUTH_WAIT_MS);
 
-        let btn = textMatches(/允许|立即开始|统一/)
-            .findOne(10000);
+            if (btn == null) {
+                log("[AUTO] ERROR: " + AUTH_WAIT_MS + "ms 内没有找到授权按钮");
+                return;
+            }
 
-        if (btn == null) {
-            log("[AUTO] ERROR: 10秒内没有找到授权按钮");
-            return;
+            log("[AUTO] 找到授权按钮: " + btn.text());
+
+            // 优先使用控件点击
+            let clicked = btn.click();
+
+            // click 失败时尝试点击控件中心
+            if (!clicked) {
+                log("[AUTO] click失败，尝试clickCenter");
+                clicked = btn.clickCenter();
+            }
+
+            clickDone = clicked === true;
+            log("[AUTO] 点击结果: " + clicked);
+        } catch (e) {
+            clickError = e;
+            log("[AUTO] ERROR: 自动点击授权按钮异常: " + e);
         }
-
-        log("[AUTO] 找到授权按钮");
-
-        // 优先使用控件点击
-        let clicked = btn.click();
-
-        // click 失败时尝试点击控件中心
-        if (!clicked) {
-            log("[AUTO] click失败，尝试clickCenter");
-            clicked = btn.clickCenter();
-        }
-
-        log("[AUTO] 点击结果: " + clicked);
     });
 
-    // 确认子线程已经启动
-    worker.waitFor();
-
-    // 给子线程一点时间进入选择器等待
+    // 给子线程一点时间进入选择器等待，然后主线程触发系统授权弹窗
     sleep(300);
 
     log("[AUTO] 请求截屏权限");
 
-    // 主线程请求权限，等待系统授权弹窗处理
+    // 主线程请求权限；系统授权弹窗由子线程自动点击
     let granted = requestScreenCapture();
 
-    // 等待授权点击线程结束
-    worker.join(1500);
+    // 弹窗关闭后等待子线程收尾
+    worker.join(3000);
+
+    if (clickError != null) {
+        log("[AUTO] ERROR: 授权点击线程异常: " + clickError);
+    }
+
+    log("[AUTO] 子线程点击状态: " + clickDone);
 
     if (!granted) {
         log("[AUTO] ERROR: 截屏权限请求失败");

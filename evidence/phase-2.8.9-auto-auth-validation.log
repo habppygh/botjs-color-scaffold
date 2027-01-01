@@ -1,0 +1,18 @@
+executionId=10 scriptExecutionId=10 status=finished durationMs=2080 consoleCount=17
+1798768721831 TRACE [Script-10 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]] 开始运行[/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]
+1798768721834 DEBUG [Script-10 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]] [TEST] 开始 auto.js 自动授权验证
+1798768721840 DEBUG [Script-10 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]] [TEST] PASS: 模块加载：require('auto.js') 成功
+1798768721841 DEBUG [Script-10 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]] [AUTO] 开始自动授权
+1798768721844 DEBUG [Script-10 Spawn-1 [/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]] [AUTO] 等待系统授权按钮（最多 20000ms）
+1798768722149 DEBUG [Script-10 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]] [AUTO] 请求截屏权限
+1798768722753 DEBUG [Script-10 Spawn-1 [/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]] [AUTO] 找到授权按钮: 立即开始
+1798768722758 DEBUG [Script-10 Spawn-1 [/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]] [AUTO] 点击结果: true
+1798768722933 DEBUG [Script-10 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]] [AUTO] 子线程点击状态: true
+1798768722934 DEBUG [Script-10 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]] [AUTO] 截屏权限请求成功
+1798768722934 DEBUG [Script-10 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]] [TEST] PASS: auto.js 返回值严格等于 true
+1798768722935 DEBUG [Script-10 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]] [TEST] PASS: 申请后 getScreenCaptureOptions 返回 object
+1798768723619 DEBUG [Script-10 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]] [TEST] 自动授权后截图尺寸: 720x1280
+1798768723619 DEBUG [Script-10 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]] [TEST] 已调用 img.recycle()
+1798768723620 DEBUG [Script-10 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]] [TEST] PASS: auto.js 授权后 captureScreen 截图可读
+1798768723620 DEBUG [Script-10 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]] [TEST] 通过: 4，失败: 0
+1798768723620 DEBUG [Script-10 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.9-auto-auth-check.js]] [TEST] PHASE 2.8.9 AUTO_AUTH_SUCCESS
