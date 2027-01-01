@@ -1,7 +1,7 @@
 /**
  * image.js
  * Bot.js 第一代 Rhino
- * 图像识别封装（Phase 2.0：多点找色引擎 V1）
+ * 图像识别封装（Phase 2.0：多点找色引擎 V1；Phase 2.4：定点多点比色封装）
  */
 
 let SCREEN_WIDTH = 720;
@@ -111,6 +111,21 @@ function validateThreshold(threshold) {
     }
 }
 
+// 检查定点比色的起始坐标：有限整数，且位于 720x1280 屏幕范围内
+function validatePoint(x, y) {
+    if (typeof x !== "number" || !isFinite(x) || Math.floor(x) !== x) {
+        throw new Error("[IMAGE] 起始点 x 必须是有限整数");
+    }
+
+    if (typeof y !== "number" || !isFinite(y) || Math.floor(y) !== y) {
+        throw new Error("[IMAGE] 起始点 y 必须是有限整数");
+    }
+
+    if (x < 0 || x >= SCREEN_WIDTH || y < 0 || y >= SCREEN_HEIGHT) {
+        throw new Error("[IMAGE] 起始点坐标超出 " + SCREEN_WIDTH + "x" + SCREEN_HEIGHT + " 屏幕范围: (" + x + ", " + y + ")");
+    }
+}
+
 // 检查基准颜色
 function validateFirstColor(firstColor) {
     if (!isValidColor(firstColor)) {
@@ -145,7 +160,7 @@ function validateColorPoints(colors) {
     }
 }
 
-// 检查 findMultiColors 的 options（region / threshold 可选，但传了就必须合法）
+// 检查多点找色/定点比色的 options（region / threshold 可选，但传了就必须合法）
 function validateOptions(options) {
     if (options == null) {
         return;
@@ -190,6 +205,33 @@ function findMultiColors(img, firstColor, colors, options) {
     }
 
     return point;
+}
+
+// 定点多点比色（判断指定坐标及其偏移点是否匹配，返回原生布尔值）
+function detectsMultiColors(img, x, y, firstColor, colors, options) {
+    if (img == null) {
+        throw new Error("[IMAGE] img 不能为空");
+    }
+
+    validatePoint(x, y);
+    validateFirstColor(firstColor);
+    validateColorPoints(colors);
+    validateOptions(options);
+
+    log("[IMAGE] 多点比色开始: (" + x + ", " + y + ")");
+
+    let matched = images.detectsMultiColors(
+        img,
+        x,
+        y,
+        firstColor,
+        colors,
+        options
+    );
+
+    log("[IMAGE] 多点比色结果: " + matched);
+
+    return matched;
 }
 
 // 按模板名做多点找色
@@ -446,6 +488,7 @@ function findImage(img, template, options) {
 
 module.exports = {
     findMultiColors: findMultiColors,
+    detectsMultiColors: detectsMultiColors,
     findImage: findImage,
     findByName: findByName,
     parseHelperFormat: parseHelperFormat
