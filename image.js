@@ -1,7 +1,7 @@
 /**
  * image.js
  * Bot.js 第一代 Rhino
- * 图像识别封装（Phase 2.0：多点找色引擎 V1；Phase 2.4：定点多点比色封装）
+ * 图像识别封装（Phase 2.0：多点找色引擎 V1；Phase 2.4：定点多点比色封装；Phase 2.5：命名模板定点比色）
  */
 
 let SCREEN_WIDTH = 720;
@@ -232,6 +232,30 @@ function detectsMultiColors(img, x, y, firstColor, colors, options) {
     log("[IMAGE] 多点比色结果: " + matched);
 
     return matched;
+}
+
+// 按模板名做定点多点比色（使用模板的 firstColor、colors、threshold；不使用 region）
+function detectsByName(img, x, y, name) {
+    if (typeof name !== "string" || name.length === 0) {
+        throw new Error("[IMAGE] 模板名称不能为空");
+    }
+
+    if (!Object.prototype.hasOwnProperty.call(COLOR_TEMPLATES, name)) {
+        throw new Error("[IMAGE] 不存在的颜色模板: " + name);
+    }
+
+    let template = COLOR_TEMPLATES[name];
+
+    return detectsMultiColors(
+        img,
+        x,
+        y,
+        template.firstColor,
+        template.colors,
+        {
+            threshold: template.threshold
+        }
+    );
 }
 
 // 按模板名做多点找色
@@ -489,6 +513,7 @@ function findImage(img, template, options) {
 module.exports = {
     findMultiColors: findMultiColors,
     detectsMultiColors: detectsMultiColors,
+    detectsByName: detectsByName,
     findImage: findImage,
     findByName: findByName,
     parseHelperFormat: parseHelperFormat

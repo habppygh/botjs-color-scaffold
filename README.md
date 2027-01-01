@@ -17,7 +17,8 @@
 - 读取某个坐标的像素颜色、判断某点是不是指定颜色
 - 多点找色：按「基准颜色 + 周围几个点的相对位置和颜色」找坐标
 - 多点找色引擎 V1：命名颜色模板查找、综合图色助手格式 1 / 格式 2 解析导入（已通过 Phase 2.1 设备实测）
-- 定点多点比色：判断指定坐标及偏移点颜色是否匹配（`detectsMultiColors`，Phase 2.4 静态实现，待设备验证）
+- 定点多点比色：判断指定坐标及偏移点颜色是否匹配（`detectsMultiColors`，已通过 Phase 2.4.1 设备验证）
+- 命名模板定点比色：按 `COLOR_TEMPLATES` 模板名在指定坐标做多点比色（`detectsByName`，Phase 2.5 静态实现）
 - 模板找图：拿一张小图（模板）到大图里找它在哪里
 - 按坐标点击一次
 
@@ -49,7 +50,7 @@
 | `auto.js` | 自动点掉系统截图授权弹窗，拿到截图权限 | 一般不用改 |
 | `app.js` | 启动游戏：顶部配置应用名/包名/等待时间；先按名字启动，失败再按包名降级 | **换游戏时改这里** |
 | `input.js` | 坐标点击：调用官方 `click(x, y)`，只负责点，不负责找坐标 | 一般不用改 |
-| `image.js` | 图像识别：多点找色 `findMultiColors`、定点多点比色 `detectsMultiColors`、按名称找色 `findByName`、综合图色助手格式解析 `parseHelperFormat`、模板找图 `findImage` | 新增按钮颜色模板、改颜色参数时改这里 |
+| `image.js` | 图像识别：多点找色 `findMultiColors`、定点多点比色 `detectsMultiColors`、按名称找色 `findByName`、按模板名定点比色 `detectsByName`、综合图色助手格式解析 `parseHelperFormat`、模板找图 `findImage` | 新增按钮颜色模板、改颜色参数时改这里 |
 
 ---
 
@@ -268,7 +269,7 @@ img.recycle(); // 必须释放
 
 ## 7. 多点找色引擎 V1（Phase 2.0）
 
-> 这一节是 Phase 2.0 新加的多点找色封装，已在 Phase 2.1 通过设备实测。Phase 2.4 新增的定点多点比色封装见 7.8，目前只完成静态实现与本地桩自检，待设备验证。
+> 这一节是 Phase 2.0 新加的多点找色封装，已在 Phase 2.1 通过设备实测。Phase 2.4 新增的定点多点比色封装已在 Phase 2.4.1 通过设备验证；Phase 2.5 新增的命名模板定点比色 `detectsByName` 目前只完成静态实现与本地 Node.js vm 桩测试，待设备验证。
 
 ### 7.1 怎么增加一个命名颜色模板
 
@@ -463,6 +464,31 @@ if (matched) {
 - `options`：可选；支持 `threshold`（0~255）和 `region`，使用现有选项校验。
 - 参数不合法会抛出以 `[IMAGE]` 开头的错误；不修改传入的 `colors` / `options`；返回原生 `boolean`，不做转换。
 
+### 7.9 命名模板定点比色：detectsByName（Phase 2.5）
+
+```js
+let imageTools = require("image.js");
+let img = captureScreen(); // 不要 recycle
+
+let matched = imageTools.detectsByName(
+    img,
+    262,
+    924,
+    "登录按钮_绿"
+);
+
+if (matched) {
+    log("检测到登录按钮");
+}
+```
+
+说明：
+
+- 这是定点比色，不是搜索。
+- 坐标由调用方提供。
+- 颜色点、基准色和 `threshold` 来自模板。
+- 不执行点击操作。
+
 ---
 
 ## 8. Image 图片释放规则（很重要）
@@ -500,7 +526,7 @@ if (matched) {
 - 设备：MuMu 模拟器，Android 12 / SDK 32，720×1280，density 320，竖屏
 - 引擎：Bot.js Pro 1.0.4，第一代 Rhino（engine=rhino）
 - 已实测通过：自动截图授权、按名称/部分名称启动游戏、包名降级逻辑（静态审核）、截图保存、单点像素识别、坐标点击一次（真实触发「进入游戏」按钮）、多点找色正向/反向、模板找图匹配、原生 `images.detectsMultiColors` 兼容性（Phase 2.3）
-- Phase 2.4 定点多点比色封装已完成静态实现与本地桩自检，尚待设备验证
+- Phase 2.4 定点多点比色封装已通过 Phase 2.4.1 设备验证（16 项通过 / 0 失败）；Phase 2.5 命名模板定点比色 `detectsByName` 已完成静态实现与本地 Node.js vm 桩测试，尚待设备验证
 - 变量统一使用 `let`（已在 Bot.js Pro 1.0.4 默认 Rhino 引擎实测 `let` 的顶层、函数内、块级作用域、for 循环和重新赋值均正常；官方文档说明 Rhino 1.7.14 仅支持部分 ES6 特性，其他 ES6 语法未逐一验证），未使用 Node.js 第二代 API
 
 ---
