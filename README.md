@@ -16,9 +16,9 @@
 - 截图并保存成 PNG
 - 读取某个坐标的像素颜色、判断某点是不是指定颜色
 - 多点找色：按「基准颜色 + 周围几个点的相对位置和颜色」找坐标
-- 多点找色引擎 V1：命名颜色模板查找、综合图色助手格式 1 / 格式 2 解析导入（已通过 Phase 2.1 设备实测）
+- 多点找色引擎 V1：命名颜色模板查找（`findByName`，Phase 2.6.1 已通过设备实测）、综合图色助手格式 1 / 格式 2 解析导入（已通过 Phase 2.1 设备实测）
 - 定点多点比色：判断指定坐标及偏移点颜色是否匹配（`detectsMultiColors`，已通过 Phase 2.4.1 设备验证）
-- 命名模板定点比色：按 `COLOR_TEMPLATES` 模板名在指定坐标做多点比色（`detectsByName`，Phase 2.5 静态实现）
+- 命名模板定点比色：按 `COLOR_TEMPLATES` 模板名在指定坐标做多点比色（`detectsByName`，已通过 Phase 2.5.2 设备实测）
 - 模板找图：拿一张小图（模板）到大图里找它在哪里
 - 按坐标点击一次
 
@@ -269,7 +269,7 @@ img.recycle(); // 必须释放
 
 ## 7. 多点找色引擎 V1（Phase 2.0）
 
-> 这一节是 Phase 2.0 新加的多点找色封装，已在 Phase 2.1 通过设备实测。Phase 2.4 新增的定点多点比色封装已在 Phase 2.4.1 通过设备验证；Phase 2.5 新增的命名模板定点比色 `detectsByName` 目前只完成静态实现与本地 Node.js vm 桩测试，待设备验证。
+> 这一节是 Phase 2.0 新加的多点找色封装，已在 Phase 2.1 通过设备实测。Phase 2.4 新增的定点多点比色封装已在 Phase 2.4.1 通过设备验证；Phase 2.5 新增的命名模板定点比色 `detectsByName` 已在 Phase 2.5.2 通过 Rhino 设备实测；Phase 2.6.1 已验证 `findByName` 命名模板搜索可在第一代 Rhino 中返回有效坐标。
 
 ### 7.1 怎么增加一个命名颜色模板
 
@@ -324,6 +324,7 @@ if (p != null) {
 
 - 返回原生 `Point` 或 `null`，不自动点击。
 - 模板名字不存在会直接 `throw Error`（明确报错），不会静默返回 `null`。
+- 设备验证：Phase 2.6.1 已在 Bot.js Pro 1.0.4 第一代 Rhino 实测通过（17 项通过 / 0 失败）；实测使用既有历史截图 `phase-1.1-before-click.png`，返回有效 `Point`（本次实际返回 `(262, 924)`，只是这张历史截图的结果，不是固定坐标）。
 
 ### 7.3 直接传入颜色参数（原始入口）
 
@@ -488,6 +489,8 @@ if (matched) {
 - 坐标由调用方提供。
 - 颜色点、基准色和 `threshold` 来自模板。
 - 不执行点击操作。
+- 设备验证：Phase 2.5.2 已在 Bot.js Pro 1.0.4 第一代 Rhino 实测通过（11 项通过 / 0 失败），返回原生 `boolean`。
+- 与 `findByName` 的区别：`detectsByName` 需要调用方提供坐标，只判断该位置是否匹配；`findByName` 在模板的 `region` 内搜索匹配位置，返回 `Point` 或 `null`。
 
 ---
 
@@ -526,7 +529,9 @@ if (matched) {
 - 设备：MuMu 模拟器，Android 12 / SDK 32，720×1280，density 320，竖屏
 - 引擎：Bot.js Pro 1.0.4，第一代 Rhino（engine=rhino）
 - 已实测通过：自动截图授权、按名称/部分名称启动游戏、包名降级逻辑（静态审核）、截图保存、单点像素识别、坐标点击一次（真实触发「进入游戏」按钮）、多点找色正向/反向、模板找图匹配、原生 `images.detectsMultiColors` 兼容性（Phase 2.3）
-- Phase 2.4 定点多点比色封装已通过 Phase 2.4.1 设备验证（16 项通过 / 0 失败）；Phase 2.5 命名模板定点比色 `detectsByName` 已完成静态实现与本地 Node.js vm 桩测试，尚待设备验证
+- 定点多点比色封装 `detectsMultiColors`：Phase 2.4.1 设备验证通过，16 项通过 / 0 失败
+- 命名模板定点比色 `detectsByName`：Phase 2.5.2 Rhino 设备实测通过，11 项通过 / 0 失败（返回原生 `boolean`）
+- 命名模板搜索 `findByName`：Phase 2.6.1 Rhino 设备实测通过，17 项通过 / 0 失败（使用历史 PNG 返回有效 `Point`）
 - 变量统一使用 `let`（已在 Bot.js Pro 1.0.4 默认 Rhino 引擎实测 `let` 的顶层、函数内、块级作用域、for 循环和重新赋值均正常；官方文档说明 Rhino 1.7.14 仅支持部分 ES6 特性，其他 ES6 语法未逐一验证），未使用 Node.js 第二代 API
 
 ---
