@@ -1,0 +1,1534 @@
+{
+  "schemaVersion": "phase-3.4.14-result.v1",
+  "phase": "3.4.14",
+  "taskName": "解析配置对象的数组构造方式与原生调用隔离",
+  "executedAtLocal": "2027-01-01T12:10:47.423+08:00",
+  "baseline": {
+    "repository": "habppygh/botjs-color-scaffold",
+    "branch": "main",
+    "headAtStart": "4d130cc720f86d206274cc85f523675c0b222482",
+    "device": "Bot.js Pro 1.0.5 / Rhino 第一代 / Android 12 SDK32 / MuMu 720x1280"
+  },
+  "validationOutcome": "PASS_CONDITIONS_MET",
+  "summary": "parseHelperFormat 成功返回，按任务书固定代码重建 rebuiltColors/rebuiltRegion 成功；结构与序列化检查显示 literal、parsed、rebuilt 的 colors 和 region 在类型、长度、元素类型、JSON、颜色字符串上完全一致且无缺失项。四组独立直接调用 imageTools.findMultiColors：A（全手写字面量）RETURN_NULL；B（全 parsed）THREW 原始 JavaException illegal color: #92dd48；C（parsed firstColor + rebuiltColors + rebuiltRegion）THREW 同源同栈异常；D（手写 firstColor + rebuiltColors + rebuiltRegion）THREW 同源同栈异常。结论：重新构造解析数组后异常未消失，重建路径仍触发异常；本阶段未修改任何生产代码。",
+  "parsedHelper": {
+    "logRef": {
+      "consoleId": 142,
+      "timeLocal": "2027-01-01 12:10:46.844"
+    },
+    "summary": {
+      "parseOk": true,
+      "parseError": null,
+      "rawHelper": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}",
+      "parsed": {
+        "firstColor": "#55b335",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "region": [
+          240,
+          870,
+          240,
+          110
+        ],
+        "threshold": 26,
+        "meta": {
+          "format": "autojs"
+        }
+      },
+      "parsedJson": "{\"firstColor\":\"#55b335\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"region\":[240,870,240,110],\"threshold\":26,\"meta\":{\"format\":\"autojs\"}}",
+      "fields": {
+        "firstColor": {
+          "type": "string",
+          "value": "#55b335"
+        },
+        "colors": {
+          "label": "parsed.colors",
+          "type": "array",
+          "isArray": true,
+          "length": 8,
+          "json": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+          "missingOuterIndices": [],
+          "outerElementTypes": [
+            "array",
+            "array",
+            "array",
+            "array",
+            "array",
+            "array",
+            "array",
+            "array"
+          ],
+          "items": [
+            {
+              "index": 0,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": 2,
+              "dy": -27,
+              "color": "#92dd48",
+              "json": "[2,-27,\"#92dd48\"]"
+            },
+            {
+              "index": 1,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": -87,
+              "dy": -32,
+              "color": "#caf069",
+              "json": "[-87,-32,\"#caf069\"]"
+            },
+            {
+              "index": 2,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": 88,
+              "dy": 22,
+              "color": "#8fcf48",
+              "json": "[88,22,\"#8fcf48\"]"
+            },
+            {
+              "index": 3,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": -80,
+              "dy": 36,
+              "color": "#127410",
+              "json": "[-80,36,\"#127410\"]"
+            },
+            {
+              "index": 4,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": 49,
+              "dy": 0,
+              "color": "#51ab32",
+              "json": "[49,0,\"#51ab32\"]"
+            },
+            {
+              "index": 5,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": 50,
+              "dy": 72,
+              "color": "#89323a",
+              "json": "[50,72,\"#89323a\"]"
+            },
+            {
+              "index": 6,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": -154,
+              "dy": 35,
+              "color": "#bfb361",
+              "json": "[-154,35,\"#bfb361\"]"
+            },
+            {
+              "index": 7,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": -112,
+              "dy": -43,
+              "color": "#827542",
+              "json": "[-112,-43,\"#827542\"]"
+            }
+          ]
+        },
+        "region": {
+          "label": "parsed.region",
+          "type": "array",
+          "isArray": true,
+          "length": 4,
+          "missingIndices": [],
+          "elementTypes": [
+            "number",
+            "number",
+            "number",
+            "number"
+          ],
+          "json": "[240,870,240,110]"
+        },
+        "threshold": {
+          "type": "number",
+          "value": 26
+        }
+      }
+    }
+  },
+  "rebuiltStructure": {
+    "logRef": {
+      "consoleId": 143,
+      "timeLocal": "2027-01-01 12:10:47.037"
+    },
+    "summary": {
+      "parseOk": true,
+      "rebuildOk": true,
+      "rebuildError": null,
+      "rebuiltColors": [
+        [
+          2,
+          -27,
+          "#92dd48"
+        ],
+        [
+          -87,
+          -32,
+          "#caf069"
+        ],
+        [
+          88,
+          22,
+          "#8fcf48"
+        ],
+        [
+          -80,
+          36,
+          "#127410"
+        ],
+        [
+          49,
+          0,
+          "#51ab32"
+        ],
+        [
+          50,
+          72,
+          "#89323a"
+        ],
+        [
+          -154,
+          35,
+          "#bfb361"
+        ],
+        [
+          -112,
+          -43,
+          "#827542"
+        ]
+      ],
+      "rebuiltRegion": [
+        240,
+        870,
+        240,
+        110
+      ],
+      "literal": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": {
+          "label": "handwrittenLiteralColors",
+          "type": "array",
+          "isArray": true,
+          "length": 8,
+          "json": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+          "missingOuterIndices": [],
+          "outerElementTypes": [
+            "array",
+            "array",
+            "array",
+            "array",
+            "array",
+            "array",
+            "array",
+            "array"
+          ],
+          "items": [
+            {
+              "index": 0,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": 2,
+              "dy": -27,
+              "color": "#92dd48",
+              "json": "[2,-27,\"#92dd48\"]"
+            },
+            {
+              "index": 1,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": -87,
+              "dy": -32,
+              "color": "#caf069",
+              "json": "[-87,-32,\"#caf069\"]"
+            },
+            {
+              "index": 2,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": 88,
+              "dy": 22,
+              "color": "#8fcf48",
+              "json": "[88,22,\"#8fcf48\"]"
+            },
+            {
+              "index": 3,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": -80,
+              "dy": 36,
+              "color": "#127410",
+              "json": "[-80,36,\"#127410\"]"
+            },
+            {
+              "index": 4,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": 49,
+              "dy": 0,
+              "color": "#51ab32",
+              "json": "[49,0,\"#51ab32\"]"
+            },
+            {
+              "index": 5,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": 50,
+              "dy": 72,
+              "color": "#89323a",
+              "json": "[50,72,\"#89323a\"]"
+            },
+            {
+              "index": 6,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": -154,
+              "dy": 35,
+              "color": "#bfb361",
+              "json": "[-154,35,\"#bfb361\"]"
+            },
+            {
+              "index": 7,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": -112,
+              "dy": -43,
+              "color": "#827542",
+              "json": "[-112,-43,\"#827542\"]"
+            }
+          ]
+        },
+        "region": {
+          "label": "handwrittenLiteralRegion",
+          "type": "array",
+          "isArray": true,
+          "length": 4,
+          "missingIndices": [],
+          "elementTypes": [
+            "number",
+            "number",
+            "number",
+            "number"
+          ],
+          "json": "[240,870,240,110]"
+        }
+      },
+      "parsed": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "thresholdType": "number",
+        "thresholdValue": 26,
+        "colors": {
+          "label": "parsed.colors",
+          "type": "array",
+          "isArray": true,
+          "length": 8,
+          "json": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+          "missingOuterIndices": [],
+          "outerElementTypes": [
+            "array",
+            "array",
+            "array",
+            "array",
+            "array",
+            "array",
+            "array",
+            "array"
+          ],
+          "items": [
+            {
+              "index": 0,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": 2,
+              "dy": -27,
+              "color": "#92dd48",
+              "json": "[2,-27,\"#92dd48\"]"
+            },
+            {
+              "index": 1,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": -87,
+              "dy": -32,
+              "color": "#caf069",
+              "json": "[-87,-32,\"#caf069\"]"
+            },
+            {
+              "index": 2,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": 88,
+              "dy": 22,
+              "color": "#8fcf48",
+              "json": "[88,22,\"#8fcf48\"]"
+            },
+            {
+              "index": 3,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": -80,
+              "dy": 36,
+              "color": "#127410",
+              "json": "[-80,36,\"#127410\"]"
+            },
+            {
+              "index": 4,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": 49,
+              "dy": 0,
+              "color": "#51ab32",
+              "json": "[49,0,\"#51ab32\"]"
+            },
+            {
+              "index": 5,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": 50,
+              "dy": 72,
+              "color": "#89323a",
+              "json": "[50,72,\"#89323a\"]"
+            },
+            {
+              "index": 6,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": -154,
+              "dy": 35,
+              "color": "#bfb361",
+              "json": "[-154,35,\"#bfb361\"]"
+            },
+            {
+              "index": 7,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": -112,
+              "dy": -43,
+              "color": "#827542",
+              "json": "[-112,-43,\"#827542\"]"
+            }
+          ]
+        },
+        "region": {
+          "label": "parsed.region",
+          "type": "array",
+          "isArray": true,
+          "length": 4,
+          "missingIndices": [],
+          "elementTypes": [
+            "number",
+            "number",
+            "number",
+            "number"
+          ],
+          "json": "[240,870,240,110]"
+        }
+      },
+      "rebuilt": {
+        "colors": {
+          "label": "rebuiltColors",
+          "type": "array",
+          "isArray": true,
+          "length": 8,
+          "json": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+          "missingOuterIndices": [],
+          "outerElementTypes": [
+            "array",
+            "array",
+            "array",
+            "array",
+            "array",
+            "array",
+            "array",
+            "array"
+          ],
+          "items": [
+            {
+              "index": 0,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": 2,
+              "dy": -27,
+              "color": "#92dd48",
+              "json": "[2,-27,\"#92dd48\"]"
+            },
+            {
+              "index": 1,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": -87,
+              "dy": -32,
+              "color": "#caf069",
+              "json": "[-87,-32,\"#caf069\"]"
+            },
+            {
+              "index": 2,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": 88,
+              "dy": 22,
+              "color": "#8fcf48",
+              "json": "[88,22,\"#8fcf48\"]"
+            },
+            {
+              "index": 3,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": -80,
+              "dy": 36,
+              "color": "#127410",
+              "json": "[-80,36,\"#127410\"]"
+            },
+            {
+              "index": 4,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": 49,
+              "dy": 0,
+              "color": "#51ab32",
+              "json": "[49,0,\"#51ab32\"]"
+            },
+            {
+              "index": 5,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": 50,
+              "dy": 72,
+              "color": "#89323a",
+              "json": "[50,72,\"#89323a\"]"
+            },
+            {
+              "index": 6,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": -154,
+              "dy": 35,
+              "color": "#bfb361",
+              "json": "[-154,35,\"#bfb361\"]"
+            },
+            {
+              "index": 7,
+              "type": "array",
+              "isArray": true,
+              "length": 3,
+              "missingInnerIndices": [],
+              "elementTypes": [
+                "number",
+                "number",
+                "string"
+              ],
+              "dx": -112,
+              "dy": -43,
+              "color": "#827542",
+              "json": "[-112,-43,\"#827542\"]"
+            }
+          ]
+        },
+        "region": {
+          "label": "rebuiltRegion",
+          "type": "array",
+          "isArray": true,
+          "length": 4,
+          "missingIndices": [],
+          "elementTypes": [
+            "number",
+            "number",
+            "number",
+            "number"
+          ],
+          "json": "[240,870,240,110]"
+        }
+      },
+      "stringChecks": {
+        "firstColor": {
+          "literal": "#55b335",
+          "parsed": "#55b335",
+          "literalType": "string",
+          "parsedType": "string",
+          "exactlyEqual": true
+        },
+        "colors": {
+          "literalJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+          "parsedJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+          "rebuiltJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+          "parsedJsonEqualsLiteral": true,
+          "rebuiltJsonEqualsParsed": true,
+          "allParsedColorStringsEqualToLiteral": true,
+          "allRebuiltColorStringsEqualToLiteral": true,
+          "perPoint": [
+            {
+              "index": 0,
+              "literalColor": "#92dd48",
+              "parsedColor": "#92dd48",
+              "rebuiltColor": "#92dd48",
+              "literalColorType": "string",
+              "parsedColorType": "string",
+              "rebuiltColorType": "string",
+              "parsedColorMatchesLiteral": true,
+              "rebuiltColorMatchesLiteral": true
+            },
+            {
+              "index": 1,
+              "literalColor": "#caf069",
+              "parsedColor": "#caf069",
+              "rebuiltColor": "#caf069",
+              "literalColorType": "string",
+              "parsedColorType": "string",
+              "rebuiltColorType": "string",
+              "parsedColorMatchesLiteral": true,
+              "rebuiltColorMatchesLiteral": true
+            },
+            {
+              "index": 2,
+              "literalColor": "#8fcf48",
+              "parsedColor": "#8fcf48",
+              "rebuiltColor": "#8fcf48",
+              "literalColorType": "string",
+              "parsedColorType": "string",
+              "rebuiltColorType": "string",
+              "parsedColorMatchesLiteral": true,
+              "rebuiltColorMatchesLiteral": true
+            },
+            {
+              "index": 3,
+              "literalColor": "#127410",
+              "parsedColor": "#127410",
+              "rebuiltColor": "#127410",
+              "literalColorType": "string",
+              "parsedColorType": "string",
+              "rebuiltColorType": "string",
+              "parsedColorMatchesLiteral": true,
+              "rebuiltColorMatchesLiteral": true
+            },
+            {
+              "index": 4,
+              "literalColor": "#51ab32",
+              "parsedColor": "#51ab32",
+              "rebuiltColor": "#51ab32",
+              "literalColorType": "string",
+              "parsedColorType": "string",
+              "rebuiltColorType": "string",
+              "parsedColorMatchesLiteral": true,
+              "rebuiltColorMatchesLiteral": true
+            },
+            {
+              "index": 5,
+              "literalColor": "#89323a",
+              "parsedColor": "#89323a",
+              "rebuiltColor": "#89323a",
+              "literalColorType": "string",
+              "parsedColorType": "string",
+              "rebuiltColorType": "string",
+              "parsedColorMatchesLiteral": true,
+              "rebuiltColorMatchesLiteral": true
+            },
+            {
+              "index": 6,
+              "literalColor": "#bfb361",
+              "parsedColor": "#bfb361",
+              "rebuiltColor": "#bfb361",
+              "literalColorType": "string",
+              "parsedColorType": "string",
+              "rebuiltColorType": "string",
+              "parsedColorMatchesLiteral": true,
+              "rebuiltColorMatchesLiteral": true
+            },
+            {
+              "index": 7,
+              "literalColor": "#827542",
+              "parsedColor": "#827542",
+              "rebuiltColor": "#827542",
+              "literalColorType": "string",
+              "parsedColorType": "string",
+              "rebuiltColorType": "string",
+              "parsedColorMatchesLiteral": true,
+              "rebuiltColorMatchesLiteral": true
+            }
+          ]
+        },
+        "region": {
+          "literalJson": "[240,870,240,110]",
+          "parsedJson": "[240,870,240,110]",
+          "rebuiltJson": "[240,870,240,110]",
+          "parsedJsonEqualsLiteral": true,
+          "rebuiltJsonEqualsParsed": true
+        }
+      }
+    }
+  },
+  "productionBaseline": {
+    "image.js": {
+      "repoSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "deviceSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "modified": false
+    },
+    "button.js": {
+      "repoSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "deviceSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "modified": false
+    },
+    "auto.js": {
+      "repoSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "deviceSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "modified": false
+    },
+    "main.js": {
+      "repoSha256": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020",
+      "modified": false
+    }
+  },
+  "inputImage": {
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+    "bytes": 615829,
+    "sha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+    "repoEvidencePath": "evidence/phase-3.4.8-screen.png",
+    "matchesPhase348Evidence": true,
+    "preCheckMatched": true,
+    "postCheckMatched": true,
+    "overwritten": false,
+    "imagesReadCalls": 4,
+    "independentImagePerGroup": true
+  },
+  "probeScript": {
+    "local": {
+      "path": "tests/phase-3.4.14-array-rebuild-probe.js",
+      "bytes": 19344,
+      "md5": "353eeec1b58f091a9240b6a54dc4f283",
+      "sha256": "4ab8605c0f86207b4bc4f3c0fd3283710aaea6957e7ca29722bc9f5ed6d7b20b",
+      "blob": "5e3499cd858e9e77864f2d14b8c596b3e363401f"
+    },
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.14-array-rebuild-probe.js",
+    "deviceBytes": 19344,
+    "deviceMd5": "353eeec1b58f091a9240b6a54dc4f283",
+    "deviceSha256": "4ab8605c0f86207b4bc4f3c0fd3283710aaea6957e7ca29722bc9f5ed6d7b20b",
+    "deviceMatchesLocal": true,
+    "syntaxCheck": "node --check PASS",
+    "declarationCheck": "no const / var; let only"
+  },
+  "precheck": {
+    "enginesListBefore": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListBeforeCount": 0,
+    "deviceReadOnlyChecks": {
+      "phase348PngBytes": 615829,
+      "phase348PngSha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "imageJsSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "buttonJsSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "autoJsSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2"
+    },
+    "deployment": "ADB push tests/phase-3.4.14-array-rebuild-probe.js to /storage/emulated/0/botjs/mcp/; sha256sum/md5sum/ls verified equal to local; no production files pushed or modified"
+  },
+  "execution": {
+    "summary": {
+      "executionId": 7,
+      "scriptExecutionId": 7,
+      "name": "phase-3.4.14-array-rebuild-probe.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 1716,
+      "resultReported": false,
+      "consoleCount": 19,
+      "consoleTruncated": false,
+      "isError": false
+    },
+    "mcpSessionId": "6d538b30-6fa6-4a2b-b994-1919b4acd39b",
+    "rawRuntimeEvidence": "evidence/phase-3.4.14-array-rebuild.raw.json",
+    "rawSseBytes": 68655,
+    "consoleCount": 19,
+    "consoleTruncated": false,
+    "isError": false
+  },
+  "groups": [
+    {
+      "caseId": "A",
+      "seq": 1,
+      "description": "handwritten literal firstColor + handwritten literal colors + handwritten literal region",
+      "callPath": "imageTools.findMultiColors(img, firstColor, colors, options)",
+      "sources": {
+        "firstColor": "handwrittenLiteral",
+        "colors": "handwrittenLiteral",
+        "region": "handwrittenLiteral"
+      },
+      "actualParams": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "colorsType": "array",
+        "colorsLength": 8,
+        "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        },
+        "optionsRegionType": "array",
+        "optionsThresholdType": "number"
+      },
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "RETURN_NULL",
+      "caughtAt": "probe wrapper around imageTools.findMultiColors (A)",
+      "error": null,
+      "x": null,
+      "y": null,
+      "pointText": null,
+      "consoleId": 146,
+      "logTimeLocal": "2027-01-01 12:10:47.149"
+    },
+    {
+      "caseId": "B",
+      "seq": 2,
+      "description": "parsed firstColor + parsed.colors + parsed.region",
+      "callPath": "imageTools.findMultiColors(img, firstColor, colors, options)",
+      "sources": {
+        "firstColor": "parsed",
+        "colors": "parsed",
+        "region": "parsed"
+      },
+      "actualParams": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "colorsType": "array",
+        "colorsLength": 8,
+        "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        },
+        "optionsRegionType": "array",
+        "optionsThresholdType": "number"
+      },
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "THREW",
+      "caughtAt": "image.js.findMultiColors (B)",
+      "error": {
+        "text": "JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "name": "JavaException",
+        "message": "java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "stack": "\tat file:///android_asset/modules/__images__.js:444\n\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.14-array-rebuild-probe.js:518\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.14-array-rebuild-probe.js:417 (runGroup)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.14-array-rebuild-probe.js:514\n"
+      },
+      "x": null,
+      "y": null,
+      "pointText": null,
+      "consoleId": 149,
+      "logTimeLocal": "2027-01-01 12:10:47.228"
+    },
+    {
+      "caseId": "C",
+      "seq": 3,
+      "description": "parsed firstColor + rebuiltColors + rebuiltRegion",
+      "callPath": "imageTools.findMultiColors(img, firstColor, colors, options)",
+      "sources": {
+        "firstColor": "parsed",
+        "colors": "rebuilt",
+        "region": "rebuilt"
+      },
+      "actualParams": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "colorsType": "array",
+        "colorsLength": 8,
+        "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        },
+        "optionsRegionType": "array",
+        "optionsThresholdType": "number"
+      },
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "THREW",
+      "caughtAt": "image.js.findMultiColors (C)",
+      "error": {
+        "text": "JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "name": "JavaException",
+        "message": "java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "stack": "\tat file:///android_asset/modules/__images__.js:444\n\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.14-array-rebuild-probe.js:561\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.14-array-rebuild-probe.js:417 (runGroup)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.14-array-rebuild-probe.js:557\n"
+      },
+      "x": null,
+      "y": null,
+      "pointText": null,
+      "consoleId": 152,
+      "logTimeLocal": "2027-01-01 12:10:47.331"
+    },
+    {
+      "caseId": "D",
+      "seq": 4,
+      "description": "handwritten literal firstColor + rebuiltColors + rebuiltRegion",
+      "callPath": "imageTools.findMultiColors(img, firstColor, colors, options)",
+      "sources": {
+        "firstColor": "handwrittenLiteral",
+        "colors": "rebuilt",
+        "region": "rebuilt"
+      },
+      "actualParams": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "colorsType": "array",
+        "colorsLength": 8,
+        "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        },
+        "optionsRegionType": "array",
+        "optionsThresholdType": "number"
+      },
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "THREW",
+      "caughtAt": "image.js.findMultiColors (D)",
+      "error": {
+        "text": "JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "name": "JavaException",
+        "message": "java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "stack": "\tat file:///android_asset/modules/__images__.js:444\n\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.14-array-rebuild-probe.js:604\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.14-array-rebuild-probe.js:417 (runGroup)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.14-array-rebuild-probe.js:600\n"
+      },
+      "x": null,
+      "y": null,
+      "pointText": null,
+      "consoleId": 155,
+      "logTimeLocal": "2027-01-01 12:10:47.422"
+    }
+  ],
+  "groupSummary": {
+    "totalGroups": 4,
+    "statusesById": {
+      "A": "RETURN_NULL",
+      "B": "THREW",
+      "C": "THREW",
+      "D": "THREW"
+    },
+    "imageReadOkById": {
+      "A": true,
+      "B": true,
+      "C": true,
+      "D": true
+    },
+    "imageRecycleOkById": {
+      "A": true,
+      "B": true,
+      "C": true,
+      "D": true
+    },
+    "sourcesById": {
+      "A": {
+        "firstColor": "handwrittenLiteral",
+        "colors": "handwrittenLiteral",
+        "region": "handwrittenLiteral"
+      },
+      "B": {
+        "firstColor": "parsed",
+        "colors": "parsed",
+        "region": "parsed"
+      },
+      "C": {
+        "firstColor": "parsed",
+        "colors": "rebuilt",
+        "region": "rebuilt"
+      },
+      "D": {
+        "firstColor": "handwrittenLiteral",
+        "colors": "rebuilt",
+        "region": "rebuilt"
+      }
+    },
+    "allGroupsHaveIndependentResult": true,
+    "allImagesReadOk": true,
+    "allImagesRecycledOk": true
+  },
+  "isolationJudgement": {
+    "question": "重新构造解析结果中的数组后，异常是否消失？",
+    "answer": "否；C/D 使用 rebuiltColors 与 rebuiltRegion 后仍抛出与 B 同源、同栈的原始 JavaException：illegal color: #92dd48。普通 JS 数组重建未改变异常结果。",
+    "rebuiltArraysChangeResult": false,
+    "exceptionDisappearedAfterRebuild": false,
+    "comparison": {
+      "A_allLiteral": "RETURN_NULL",
+      "B_allParsed": "THREW",
+      "C_parsedFirstColor_rebuiltArrays": "THREW",
+      "D_literalFirstColor_rebuiltArrays": "THREW"
+    },
+    "supportedConclusions": [
+      "parseHelperFormat 成功解析原始 Helper；解析配置包含 firstColor string、colors length 8（内层 length 3，number/number/string）、region length 4（全 number）、threshold number 26。",
+      "按任务书代码生成 rebuiltColors（逐点 push([item[0], item[1], item[2]])）与 rebuiltRegion（四个元素字面量重建）成功。",
+      "对 literalColors、parsed.colors、rebuiltColors 的只读结构检查结果一致：外层均为 array、length 8，外层元素类型均为 array，内层均为 length 3 的 array，elementTypes 均为 [number, number, string]，无缺失索引（missingOuterIndices/missingInnerIndices 均为空）。三者的 JSON 序列化完全相同，firstColor 与 8 个偏移颜色字符串逐项完全一致。region 的 literal/parsed/rebuilt 也均为 length 4 的 number array、无缺失索引、JSON 相同。",
+      "A（全手写字面量直接进入 image.js.findMultiColors）RETURN_NULL，无异常。",
+      "B（firstColor/colors/region 全来自 parsed）抛出 JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48，栈顶为 __images__.js:444，随后 image.js:194 (findMultiColors)。",
+      "C（parsed firstColor + rebuiltColors + rebuiltRegion）与 D（literal firstColor + rebuiltColors + rebuiltRegion）均抛出与 B 完全同源、同调用栈（__images__.js:444 / image.js:194）的原始异常；C/D 并未经过 button.js（本脚本未 require button.js）。",
+      "因此，按任务书给出的普通 JS 数组重建方式，重建后的 Colors/Region 仍触发异常，异常没有消失；不能认为该重建方式已经规避或修复问题。",
+      "A 与 D 的 firstColor 都是手写 literal，唯一配置差异在 colors/region 来源；A 正常而 D 异常，进一步表明异常与 colors/region 这一配置组合有关，但本测试未把 colors 与 region 分离为单独变量。"
+    ],
+    "notYetProven": [
+      "重新构造数组后仍异常，不能据此确定原生非法颜色的具体内部机制；普通 JS 数组重建无效只说明该重建方案不能修复，不等于已经证明 parseHelperFormat 原输出没有问题，也不等于证明是 region 或 colors 中某一个单独造成。",
+      "C/D 同时替换了 colors 与 region（C 使用 parsed firstColor，D 使用 literal firstColor），本阶段无法区分仅重建 colors、仅重建 region 或两者交互的各自影响；也无法证明换成其他构造方式（如 new array 构造、另造 region 对象等）是否有效。",
+      "不能把字符串颜色转数字作为结论；本阶段未修改颜色格式、Helper、threshold 或生产代码。",
+      "RETURN_NULL 仅表示未找到匹配点，不代表颜色正确；本轮 A 无匹配点，B/C/D 均异常。"
+    ]
+  },
+  "imageLifecycle": {
+    "imagesReadCalls": 4,
+    "imageRecycleCalls": 4,
+    "perGroup": {
+      "A": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      },
+      "B": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      },
+      "C": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      },
+      "D": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      }
+    },
+    "allRecycledExactlyOnce": true
+  },
+  "criteriaCheck": {
+    "fourGroupsHaveIndependentResults": true,
+    "eachImageIndependentlyReadAndRecycled": true,
+    "canDetermineWhetherRebuildChangesException": true,
+    "onlyOneRunFileFinishedNormally": true,
+    "noResidualExecution": true,
+    "noInputOrProductionModification": true,
+    "allPassCriteriaMet": true
+  },
+  "postcheck": {
+    "enginesListAfter": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListAfterCount": 0,
+    "deviceHashesAfter": {
+      "phase-3.4.8-screen.png": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "phase-3.4.14-array-rebuild-probe.js": "4ab8605c0f86207b4bc4f3c0fd3283710aaea6957e7ca29722bc9f5ed6d7b20b",
+      "image.js": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2"
+    },
+    "residualScripts": 0
+  },
+  "operationCounts": {
+    "enginesRunFileCalls": 1,
+    "enginesListCalls": 2,
+    "imagesReadCalls": 4,
+    "imageRecycleCalls": 4,
+    "parseHelperFormatCalls": 1,
+    "imageJsFindMultiColorsInvocations": 4,
+    "nativeFindMultiColorsInvocations": 4,
+    "buttonJsFindInvocations": 0,
+    "buttonJsClickInvocations": 0,
+    "buttonJsRequired": false,
+    "inputJsInvocations": 0,
+    "captureScreenCalls": 0,
+    "requestScreenCaptureCalls": 0,
+    "autoJsInvocations": 0,
+    "mainJsRuns": 0,
+    "gameLaunchSwitchStop": 0,
+    "ocrCalls": 0,
+    "adbPushFiles": 1,
+    "adbInputCalls": 0,
+    "systemSettingsChanges": 0,
+    "botjsRestarts": 0,
+    "productionFilesModified": 0,
+    "zipCreated": false
+  },
+  "newFiles": [
+    "tests/phase-3.4.14-array-rebuild-probe.js",
+    "evidence/phase-3.4.14-array-rebuild.raw.json",
+    "evidence/phase-3.4.14-result.json",
+    "reports/phase-3.4.14-array-rebuild-analysis.md"
+  ],
+  "modifiedFiles": [],
+  "unresolvedItems": [
+    "重建数组后异常未消失；具体内部机制尚未定位。需要 ChatGPT 审核后决定下一步隔离方案。",
+    "未测试只重建 colors 或只重建 region 的单独组合；未修改任何生产代码、颜色格式或 threshold；未进行真实游戏点击或完整 main.js。"
+  ]
+}
