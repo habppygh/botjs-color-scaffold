@@ -1,0 +1,23 @@
+{
+  "queriedAt": "2027-01-01 08:55:57 +08:00",
+  "queries": [
+    {
+      "name": "api_docs op=engines",
+      "response": "{\"ok\":true,\"op\":\"engines\",\"defaultEngine\":\"rhino\",\"engines\":[{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},{\"id\":\"node\",\"label\":\"Node.js\",\"recommended\":false,\"executableByMcp\":true,\"execution\":{\"inline\":false,\"file\":true,\"hint\":\"Node.js 只能通过 script_run_file 执行；inline 会报 StringScriptSource cannot be cast\"},\"baseUrl\":\"https://docs.botjs.org/nodejs/api/modules/\",\"docsHome\":\"https://docs.botjs.org/nodejs/\",\"searchHint\":\"site:docs.botjs.org/nodejs <API 名称>\"}]}"
+    },
+    {
+      "name": "api_docs op=index engine=rhino q=image",
+      "response": "{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":1,\"pages\":[{\"module\":\"images\",\"title\":\"images - 图片处理\",\"url\":\"https://docs.botjs.org/rhino/api/images.html\"}]}"
+    },
+    {
+      "name": "api_docs op=url engine=rhino module=images",
+      "response": "{\"ok\":true,\"op\":\"url\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"module\":\"images\",\"title\":\"images - 图片处理\",\"url\":\"https://docs.botjs.org/rhino/api/images.html\"}"
+    }
+  ],
+  "docFetch": {
+    "url": "https://docs.botjs.org/rhino/api/images.html",
+    "pageUpdated": "12/21/2026 22:44:50",
+    "fetchedAt": "2027-01-01 08:55:57 +08:00",
+    "title": "images - 图片处理与截图、找图找色功能详解 | Bot.js Pro 文档"
+  }
+}
