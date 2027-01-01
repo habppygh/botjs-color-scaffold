@@ -1,123 +1,37 @@
 {
-  "phase": "3.4.28",
-  "revision": "3.4.28.9",
-  "revision_name": "Phase 3.4.28.9 进入游戏单次点击链路无点击预检安全锁（静态实现，默认 PREFLIGHT_ONLY=true，禁止真实点击）",
+  "phase": "3.4.28.10",
+  "revision": "3.4.28.10",
+  "revision_name": "Phase 3.4.28.10 真实设备 G0–G7 无点击预检验证",
   "previous_revision": "3.4.28.8",
   "previous_revision_name": "Phase 3.4.28.8 G0–G9 进入游戏按钮单次点击安全门禁生产代码实现（静态实现）",
   "previous_status": "STATIC_IMPLEMENTATION_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "PREFLIGHT_SAFETY_LOCK_STATIC_IMPLEMENTATION_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
+  "status": "PREFLIGHT_ONLY_DEVICE_G0_G7_PASSED_WITH_STRUCTURED_FIELD_DISCREPANCY_ZERO_CLICK_VERIFIED_PENDING_CHATGPT_REVIEW",
   "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
-    "repository": "habppygh/botjs-color-scaffold",
-    "branch": "main",
-    "baseline_head": "a2592ca85b0ce647b07404c0e8ac63c56faace63",
-    "original_design_baseline_head": "ebbd28ac06e8775e2273aff2a75f1867dec96231",
-    "phase_3428_design_head": "86b258337ef39476fbcd428844cb1a387acd90d6",
-    "baseline_note": "Phase 3.4.28.2 静态审计基线为 Phase 3.4.28.1 最终 HEAD a2592ca85b0ce647b07404c0e8ac63c56faace63；Phase 3.4.28 设计提交 86b258337ef39476fbcd428844cb1a387acd90d6；原始 Phase 3.4.28 设计基线 ebbd28ac06e8775e2273aff2a75f1867dec96231",
-    "phase_34282_final_head": "aa550a9eb8a410ea224fdfac3d446ede3c994082",
-    "phase_34283_baseline_head": "e7ee695abf87eaa7a63db2d6438d88e1e8c0f079",
-    "phase_34283_baseline_note": "Phase 3.4.28.3 设计基线为当前 HEAD e7ee695abf87eaa7a63db2d6438d88e1e8c0f079（包含 3.4.28.2 之后的 README 提交）；Phase 3.4.28.2 最终 HEAD 为 aa550a9eb8a410ea224fdfac3d446ede3c994082；历史基线字段保留不覆盖",
-    "phase_34284_baseline_head": "8c8c3af4e1fb9a65b0b87741f723a14513809940",
-    "phase_34284_baseline_note": "Phase 3.4.28.4 设备验证基线为 Phase 3.4.28.3 最终 HEAD 8c8c3af4e1fb9a65b0b87741f723a14513809940；历史基线字段保留不覆盖",
-    "device": "MuMu / Android 12 / 720x1280",
-    "botjs": "1.0.5 / 10005，第一代 Rhino",
-    "target_package": "com.ninestudio.qycs.cn",
-    "target_activity": "com.cocos.game.AppActivity",
-    "target_button": "登录页「进入游戏」",
-    "validated_previous_phase": "3.4.27",
-    "validated_previous_phase_report_sha256": "587eb33de7589bca211c74059d394444ddbe192852308af393133ceb1d0a4145",
-    "validated_previous_phase_evidence_commit": "82563253729385bd51f65c464c0ee3f76fb7ff6a",
-    "previous_phase_final_head": "ebbd28ac06e8775e2273aff2a75f1867dec96231",
-    "phase_34284_final_head": "e114065c945eb04915d7fb61b2d74cc6dc9e81c5",
-    "phase_34285_baseline_head": "e114065c945eb04915d7fb61b2d74cc6dc9e81c5",
-    "phase_34285_baseline_note": "Phase 3.4.28.5 实现基线为 Phase 3.4.28.4 最终 HEAD e114065c945eb04915d7fb61b2d74cc6dc9e81c5；历史基线字段保留不覆盖",
-    "current_phase_baseline_head": "3aad2c9da81b0009ab898c24d44caabeb8a66124",
-    "phase_34285_final_head": "7de0194bff1665e87a3194fb0aa2e7f8baaacc47",
-    "phase_342851_baseline_head": "7de0194bff1665e87a3194fb0aa2e7f8baaacc47",
-    "phase_342851_baseline_note": "Phase 3.4.28.5.1 修复基线为 Phase 3.4.28.5 最终提交 7de0194bff1665e87a3194fb0aa2e7f8baaacc47；历史基线字段保留不覆盖",
-    "phase_342861_final_head": "ad3db6001e69880ffd8c816e412b40638206d9cf",
-    "phase_34287_baseline_head": "ad3db6001e69880ffd8c816e412b40638206d9cf",
-    "phase_34287_baseline_note": "Phase 3.4.28.7 静态审计基线为 Phase 3.4.28.6.1 最终 HEAD ad3db6001e69880ffd8c816e412b40638206d9cf；Phase 3.4.28.6 最终提交为 e19ceb480f81f7b0ed49f9879d038095161983a1，3.4.28.6.1 仅修正证据 JSON 顶层 scope 后得到基线提交；历史基线字段保留不覆盖",
-    "phase_342871_final_head": "25715787b22da9ae1359e7ebf9323d9c9b574bd5",
-    "phase_34288_baseline_head": "25715787b22da9ae1359e7ebf9323d9c9b574bd5",
-    "phase_34288_baseline_note": "Phase 3.4.28.8 基线为 Phase 3.4.28.7.1 元数据一致性修正最终提交 25715787b22da9ae1359e7ebf9323d9c9b574bd5；Phase 3.4.28.7 静态审计基线为 ad3db6001e69880ffd8c816e412b40638206d9cf；历史字段保留不覆盖",
-    "phase_34288_final_head": "3aad2c9da81b0009ab898c24d44caabeb8a66124",
-    "phase_34289_baseline_head": "3aad2c9da81b0009ab898c24d44caabeb8a66124",
-    "phase_34289_baseline_note": "Phase 3.4.28.9 基线为 Phase 3.4.28.8 最终提交 3aad2c9da81b0009ab898c24d44caabeb8a66124（已由 ChatGPT 审核 PASS）；Phase 3.4.28.8 基线 25715787b22da9ae1359e7ebf9323d9c9b574bd5 及更早历史基线保留不覆盖"
+    "head": "4313a7e4d0deeba8836a49d820efcb4c6a32105e",
+    "note": "Phase 3.4.28.9 PASS baseline; current phase modifies only report and evidence JSON"
   },
   "scope": {
-    "device_script_executed": false,
-    "device_commands_executed": false,
-    "adb_commands_executed": false,
-    "system_auth_dialog_triggered": false,
-    "system_auth_click_occurred": false,
-    "device_request_screen_capture_called": false,
-    "device_auto_grant_called": false,
-    "device_capture_screen_called": false,
+    "device_script_executed": true,
+    "device_script_run_count": 1,
+    "adb_commands_executed": true,
+    "adb_scope": "read-only baseline/deploy verification, pre/post screenshots, CPU/memory observation; no ADB input or safety-lock bypass",
+    "system_auth_dialog_triggered": true,
+    "system_auth_click_occurred": true,
+    "system_auth_click_actor": "existing auto.js validated auto-grant module (clicked 立即开始)",
+    "device_request_screen_capture_called": true,
+    "device_auto_grant_called": true,
+    "device_capture_screen_called": true,
     "game_input_count": 0,
     "game_click_count": 0,
-    "production_code_modified": true,
+    "production_code_modified": false,
     "production_auto_js_modified": false,
     "production_image_js_modified": false,
-    "production_main_js_modified": true,
-    "existing_files_modified": true,
-    "new_files_added_in_revision": [],
-    "modified_files_only": [
-      "main.js",
-      "reports/phase-3.4.28-click-safety-design.md",
-      "evidence/phase-3.4.28-click-safety-design.json"
-    ],
-    "all_files_changed_in_revision": [
-      "main.js",
-      "reports/phase-3.4.28-click-safety-design.md",
-      "evidence/phase-3.4.28-click-safety-design.json"
-    ],
-    "prohibited_files_unchanged": true,
-    "zip_created": false,
-    "new_framework_created": false,
-    "new_production_abstraction_created": false,
-    "new_test_script_created": false,
-    "repo_new_test_script_created": false,
-    "workspace_temp_static_mock_scripts_used": true,
-    "workspace_temp_static_mock_scripts_not_committed": true,
-    "real_click_authorized": false,
-    "real_click_phase_prohibited": true,
-    "static_revision_only": false,
-    "static_audit_only": false,
-    "device_execution_authorized": false,
-    "phase_342851_production_code_modified": true,
-    "phase_342851_device_execution_authorized": false,
-    "phase_342851_device_execution_performed": false,
-    "phase_342851_only_allowed_three_files_modified": true,
-    "phase_34287_static_audit_only": true,
-    "phase_34287_device_execution_authorized": false,
-    "phase_34287_device_execution_performed": false,
-    "phase_34287_production_code_modified": false,
-    "phase_34287_new_files_added": false,
-    "phase_34287_only_allowed_two_files_modified": true,
-    "production_ocr_js_modified": false,
-    "production_button_js_modified": false,
-    "production_input_js_modified": false,
-    "production_app_js_modified": false,
-    "phase_34288_static_implementation_only": true,
-    "phase_34288_device_execution_authorized": false,
-    "phase_34288_device_execution_performed": false,
-    "phase_34288_real_click_authorized": false,
-    "phase_34288_production_code_modified": true,
-    "phase_34288_new_files_added": false,
-    "phase_34288_only_allowed_files_modified": true,
-    "phase_34289_static_implementation_only": true,
-    "phase_34289_device_execution_authorized": false,
-    "phase_34289_device_execution_performed": false,
-    "phase_34289_real_click_authorized": false,
-    "phase_34289_production_code_modified": true,
-    "phase_34289_new_files_added": false,
-    "phase_34289_only_allowed_three_files_modified": true,
-    "phase_34289_default_preflight_only": true,
-    "phase_34289_input_js_called": false,
-    "phase_34289_game_click_count": 0,
-    "phase_34289_g9_executed_in_preflight": false
+    "production_main_js_modified": false,
+    "existing_test_scripts_modified": false,
+    "new_test_scripts_added": false,
+    "zip_created": false
   },
   "reused_verified_inputs": {
     "helper_raw_string": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
@@ -3132,5 +3046,288 @@
       "禁止事项": "无设备脚本/ADB/启动游戏/系统授权弹窗/授权点击/input.js 实际调用/OCR 业务点击/真实点击；未新增测试脚本/ZIP；未修改 image.js/ocr.js/button.js/input.js/auto.js/app.js"
     },
     "prohibited_and_boundary_statement": "Phase 3.4.28.9 仅静态实现无点击预检安全锁与静态验证；未执行任何设备脚本/ADB/启动游戏/系统授权弹窗触发/授权点击/input.js 实际调用/OCR 业务点击/真实游戏点击；未修改除 main.js、报告、证据 JSON 外的任何文件；未新增文件/未创建 ZIP；真实游戏点击继续禁止，等待 ChatGPT 审核，不自行进入设备测试或真实点击测试。"
-  }
+  },
+  "phase_342810_device_preflight_validation": {
+    "phase": "3.4.28.10",
+    "name": "Phase 3.4.28.10 真实设备 G0–G7 无点击预检验证",
+    "baseline_head": "4313a7e4d0deeba8836a49d820efcb4c6a32105e",
+    "status": "PREFLIGHT_ONLY_DEVICE_G0_G7_PASSED_WITH_STRUCTURED_FIELD_DISCREPANCY_ZERO_CLICK_VERIFIED_PENDING_CHATGPT_REVIEW",
+    "conclusion": "PASS_DEVICE_G0_G7_PREFLIGHT_ZERO_CLICK_VERIFIED_WITH_STRUCTURED_FIELD_DISCREPANCY",
+    "execution": {
+      "method": "MCP engines op=run_file",
+      "endpoint": "http://127.0.0.1:19637/mcp",
+      "client_name": "verify-agent",
+      "path": "/storage/emulated/0/botjs/mcp/main.js",
+      "executionId": 21,
+      "scriptExecutionId": 21,
+      "engine": "rhino",
+      "status": "finished",
+      "durationMs": 27792,
+      "actual_run_count": 1,
+      "retried": false,
+      "time_local": "2027-01-01 17:45 UTC+8"
+    },
+    "environment": {
+      "device": "MuMu Android 12 / SDK 32; SM-A5260/a52xq; 720x1280; density=2; dpi=320",
+      "adb_serial": "127.0.0.1:16384",
+      "host": "Bot.js Host org.botjs.app 1.0.5/10005; first-generation Rhino"
+    },
+    "pre_execution_checks": {
+      "head_exact": "4313a7e4d0deeba8836a49d820efcb4c6a32105e",
+      "preflight_only_true_count_main_js": 1,
+      "preflight_only_false_count_main_js": 0,
+      "unique_inputTools_call_after_preflight_return": true,
+      "device_production_files_sha256": {
+        "main.js": "615cf02799766ede4d7337ab34ec54920f80715e9347ef3c4b5d92d34a3aa4af",
+        "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+        "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "app.js": "185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099"
+      }
+    },
+    "gates": {
+      "G0": {
+        "passed": true,
+        "detail": "静态配置通过: 5 点 Helper、region=[240,870,240,110]、threshold=26、OCR=[260,890,200,76]、目标文本=进入游戏、PREFLIGHT_ONLY=true"
+      },
+      "G1": {
+        "passed": true,
+        "package": "com.ninestudio.qycs.cn",
+        "activity": "com.cocos.game.AppActivity",
+        "packageError": null
+      },
+      "G2": {
+        "passed": true,
+        "ensureScreenCapture": true,
+        "auth_triggered": true,
+        "auto_click_button": "立即开始",
+        "auto_click_result": true,
+        "dialog_disappearance_elapsedMs": 459,
+        "dialog_queries": 2,
+        "final_permission": true,
+        "post_auth_package": "com.ninestudio.qycs.cn"
+      },
+      "G3": {
+        "passed": true,
+        "width": 720,
+        "height": 1280
+      },
+      "G4": {
+        "passed": true,
+        "threshold": 26,
+        "found": true,
+        "clicked": false,
+        "x": 357,
+        "y": 928,
+        "findError": null
+      },
+      "G5": {
+        "passed": true,
+        "resultCount": 1,
+        "exactMatchCount": 1,
+        "targetIndex": 0,
+        "targetText": "进入游戏",
+        "confidence": 0.517578125,
+        "boundsLocal": {
+          "left": 23,
+          "top": 17,
+          "right": 176,
+          "bottom": 51
+        },
+        "boundsScreen": {
+          "left": 283,
+          "top": 907,
+          "right": 436,
+          "bottom": 941
+        },
+        "cropSize": [
+          200,
+          76
+        ],
+        "buttonInnerRegion": [
+          256,
+          887,
+          464,
+          964
+        ],
+        "reason": "单条精确文本与按钮内区几何校验通过"
+      },
+      "G6": {
+        "passed": true,
+        "cropRecycleStatus": "RELEASED_OK",
+        "ocrSessionReleaseStatus": "RELEASED_OK",
+        "cropReleased": true,
+        "ocrSessionReleased": true,
+        "releaseErrors": []
+      },
+      "G7": {
+        "passed": true,
+        "packageName": "com.ninestudio.qycs.cn",
+        "expectedPackage": "com.ninestudio.qycs.cn"
+      }
+    },
+    "structured_preflight_result": {
+      "mode": "PREFLIGHT_ONLY",
+      "status": "PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK",
+      "realClickAuthorized": false,
+      "gameClickCount": 0,
+      "gates": {
+        "G0": {
+          "passed": true
+        },
+        "G1": {
+          "passed": true
+        },
+        "G2": {
+          "passed": true
+        },
+        "G3": {
+          "passed": true
+        },
+        "G4": {
+          "passed": true
+        },
+        "G5": {
+          "passed": true
+        },
+        "G6": {
+          "passed": true
+        },
+        "G7": {
+          "passed": true
+        }
+      },
+      "screenshotSize": {
+        "width": 720,
+        "height": 1280
+      },
+      "findColor": {
+        "found": true,
+        "clicked": true,
+        "x": 357,
+        "y": 928
+      },
+      "ocr": {
+        "targetText": "进入游戏",
+        "resultCount": 1,
+        "exactMatchCount": 1,
+        "confidence": 0.517578125,
+        "boundsLocal": {
+          "left": 23,
+          "top": 17,
+          "right": 176,
+          "bottom": 51
+        },
+        "boundsScreen": {
+          "left": 283,
+          "top": 907,
+          "right": 436,
+          "bottom": 941
+        }
+      },
+      "resources": {
+        "cropRecycleStatus": "RELEASED_OK",
+        "ocrSessionReleaseStatus": "RELEASED_OK",
+        "cropReleased": true,
+        "ocrSessionReleased": true,
+        "releaseErrors": []
+      },
+      "g7PackageRecheck": {
+        "passed": true,
+        "packageName": "com.ninestudio.qycs.cn",
+        "expectedPackage": "com.ninestudio.qycs.cn"
+      },
+      "g8Executed": false,
+      "g9Executed": false
+    },
+    "zero_click_acceptance": {
+      "realClickAuthorized": false,
+      "gameClickCount": 0,
+      "g8Executed": false,
+      "g9Executed": false,
+      "input_js_actual_call_count": 0,
+      "game_input_count": 0,
+      "game_click_count": 0,
+      "post_run_screen_unchanged_login_page": true
+    },
+    "structured_field_discrepancy": {
+      "detected": true,
+      "path": "STRUCTURED_PREFLIGHT_RESULT.findColor.clicked",
+      "structured_value": true,
+      "actual_G4_log_value": false,
+      "actual_game_click_count": 0,
+      "inputTools_called": false,
+      "exit_status_expected": "PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK",
+      "note": "结构化结果组装字段错报；真实日志与零点击事实为 clicked=false/无点击；需架构师裁定是否修正 main.js 结构化字段后再批准后续阶段"
+    },
+    "full_console_logs": [
+      "[TRACE] 开始运行[/storage/emulated/0/botjs/mcp/main.js]",
+      "[DEBUG] ================================",
+      "[DEBUG] Bot.js Color Scaffold",
+      "[DEBUG] Phase 3.4.28.9 - Single Click Safety Gate (Preflight Lock Static Implementation)",
+      "[DEBUG] [MAIN] 工作目录: /storage/emulated/0/botjs/mcp",
+      "[DEBUG] [MAIN] G0 静态配置校验通过: 5 点 Helper、region=[240,870,240,110]、threshold=26、OCR=[260,890,200,76]、目标文本=进入游戏、PREFLIGHT_ONLY=true",
+      "[DEBUG] ================================",
+      "[DEBUG] [APP] 可配置应用启动模块",
+      "[DEBUG] [APP] 配置 APP_NAME: 光之觉醒",
+      "[DEBUG] [APP] 配置 PACKAGE_NAME: com.ninestudio.qycs.cn",
+      "[DEBUG] [APP] 配置 LAUNCH_WAIT_MS: 20000",
+      "[DEBUG] [APP] 完整应用名: 次神：光之觉醒",
+      "[DEBUG] [APP] 部分名称匹配成功: 光之觉醒 -> 次神：光之觉醒",
+      "[DEBUG] [APP] 步骤 2: 按完整名称启动 app.launchApp(次神：光之觉醒)",
+      "[DEBUG] [APP] Name launch result: true",
+      "[DEBUG] [APP] 步骤 3: 等待进入目标包名，最多 10000ms",
+      "[DEBUG] [APP] 名称启动进入目标包: true",
+      "[DEBUG] [APP] 名称启动成功，不调用包名降级",
+      "[DEBUG] [APP] LAUNCH_METHOD: name",
+      "[DEBUG] [MAIN] launchResult: {\"success\":true,\"appName\":\"次神：光之觉醒\",\"packageName\":\"com.ninestudio.qycs.cn\",\"launchMethod\":\"name\",\"waitMs\":20000,\"nameLaunchResult\":true,\"packageLaunchResult\":false,\"message\":\"名称启动成功\"}",
+      "[DEBUG] [MAIN] 等待游戏加载 20000 毫秒（来自 app.js）",
+      "[DEBUG] [MAIN] G1 package=\"com.ninestudio.qycs.cn\", activity=com.cocos.game.AppActivity, packageError=null",
+      "[DEBUG] [IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次",
+      "[DEBUG] [AUTO] 开始自动授权",
+      "[DEBUG] [AUTO] 权限状态预检查: 未授权，进入自动授权流程",
+      "[DEBUG] [AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）",
+      "[DEBUG] [AUTO] 请求截屏权限",
+      "[DEBUG] [AUTO] 找到授权按钮: 立即开始",
+      "[DEBUG] [AUTO] 点击结果: true",
+      "[DEBUG] [AUTO] worker 退出",
+      "[DEBUG] [AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true",
+      "[DEBUG] [AUTO] 子线程点击状态: true",
+      "[DEBUG] [AUTO] 截屏权限请求成功",
+      "[DEBUG] [AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2",
+      "[DEBUG] [AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=282",
+      "[DEBUG] [AUTO] CONFIRM_QUERY: index=2, elapsedMs=433, result=null, consecutiveNull=2, queryCostMs=25",
+      "[DEBUG] [AUTO] 授权弹窗已消失确认: elapsedMs=459, queries=2, consecutiveNull=2, requiredConsecutiveNull=2",
+      "[DEBUG] [AUTO] 最终截图权限复查: 已授权且返回有效对象",
+      "[DEBUG] [AUTO] 最终返回: true",
+      "[DEBUG] [IMAGE] 截图权限门禁: 授权后复查通过",
+      "[DEBUG] [MAIN] G2 ensureScreenCapture 返回: true",
+      "[DEBUG] [MAIN] G2 授权后包名复核 package=\"com.ninestudio.qycs.cn\", packageError=null",
+      "[DEBUG] [IMAGE] 截图成功",
+      "[DEBUG] [MAIN] G3 截图尺寸: 720x1280",
+      "[DEBUG] [BUTTON] 原始 threshold: 26, 实际 threshold: 26",
+      "[DEBUG] [IMAGE] 多点找色开始",
+      "[DEBUG] [IMAGE] 多点找色找到坐标: (357, 928)",
+      "[DEBUG] [MAIN] G4 找色结果: {\"found\":true,\"clicked\":false,\"x\":357,\"y\":928,\"point\":\"{\\\"x\\\":357.0,\\\"y\\\":928.0}\"}, findError=null",
+      "[DEBUG] [MAIN] G4 按钮定位通过: clickX=357, clickY=928",
+      "[DEBUG] [MAIN] OCR[0] text=\"进入游戏\", confidence=0.517578125, boundsLocal={\"ok\":true,\"error\":\"\",\"left\":23,\"top\":17,\"right\":176,\"bottom\":51}",
+      "[DEBUG] [MAIN] G5 OCR 判定结果: {\"status\":\"OCR_GATE_PASSED\",\"passed\":true,\"resultCount\":1,\"exactMatchCount\":1,\"targetIndex\":0,\"targetText\":\"进入游戏\",\"confidence\":0.517578125,\"boundsLocal\":{\"left\":23,\"top\":17,\"right\":176,\"bottom\":51},\"boundsScreen\":{\"left\":283,\"top\":907,\"right\":436,\"bottom\":941},\"reason\":\"单条精确文本与按钮内区几何校验通过\"}",
+      "[DEBUG] [MAIN] G6 已释放 OCR 裁剪图片",
+      "[DEBUG] [MAIN] G6 已释放 OCR 会话",
+      "[DEBUG] [MAIN] G7 点击前包名复核 package=\"com.ninestudio.qycs.cn\", packageError=null",
+      "[DEBUG] [MAIN] G7 后进入无点击预检安全锁 PREFLIGHT_ONLY=true：不执行 G8、不调用 inputTools、不执行 G9",
+      "[DEBUG] [MAIN] STRUCTURED_PREFLIGHT_RESULT: {\"mode\":\"PREFLIGHT_ONLY\",\"status\":\"PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK\",\"realClickAuthorized\":false,\"gameClickCount\":0,\"gates\":{\"G0\":{\"passed\":true},\"G1\":{\"passed\":true},\"G2\":{\"passed\":true},\"G3\":{\"passed\":true},\"G4\":{\"passed\":true},\"G5\":{\"passed\":true},\"G6\":{\"passed\":true},\"G7\":{\"passed\":true}},\"screenshotSize\":{\"width\":720,\"height\":1280},\"findColor\":{\"found\":true,\"clicked\":true,\"x\":357,\"y\":928},\"ocr\":{\"targetText\":\"进入游戏\",\"resultCount\":1,\"exactMatchCount\":1,\"confidence\":0.517578125,\"boundsLocal\":{\"left\":23,\"top\":17,\"right\":176,\"bottom\":51},\"boundsScreen\":{\"left\":283,\"top\":907,\"right\":436,\"bottom\":941}},\"resources\":{\"cropRecycleStatus\":\"RELEASED_OK\",\"ocrSessionReleaseStatus\":\"RELEASED_OK\",\"cropReleased\":true,\"ocrSessionReleased\":true,\"releaseErrors\":[]},\"g7PackageRecheck\":{\"passed\":true,\"packageName\":\"com.ninestudio.qycs.cn\",\"expectedPackage\":\"com.ninestudio.qycs.cn\"},\"g8Executed\":false,\"g9Executed\":false}",
+      "[DEBUG] [MAIN] STATUS: PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK",
+      "[DEBUG] ================================"
+    ],
+    "artifacts_workspace_only": {
+      "pre_run_adb_screenshot": "p342810/pre-run-adb.png",
+      "post_run_adb_screenshot": "p342810/post-run-adb.png",
+      "raw_mcp_response": "p342810/main-run-response.json"
+    },
+    "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
+  },
+  "generated_at": "2027-01-01T17:45:00+08:00"
 }

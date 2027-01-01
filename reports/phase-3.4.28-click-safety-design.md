@@ -1,13 +1,11 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.9 已完成无点击预检安全锁静态实现，默认 PREFLIGHT_ONLY=true，真实游戏点击继续禁止；历史 Phase 3.4.28.1–3.4.28.8 记录完整保留）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.10 真实设备 G0–G7 无点击预检验证完成，默认 PREFLIGHT_ONLY=true，真实游戏点击继续禁止；历史 Phase 3.4.28.1–3.4.28.9 记录完整保留）
 
-- **当前阶段**：Phase 3.4.28.9 进入游戏单次点击链路无点击预检安全锁（仅静态实现与离线静态验证，禁止设备操作、禁止 input.js 实际调用与真实游戏点击）。
-- **当前基线 HEAD**：`3aad2c9da81b0009ab898c24d44caabeb8a66124`（Phase 3.4.28.8 静态实现最终提交，已由 ChatGPT 审核 PASS）。
-- **当前阶段状态**：`PREFLIGHT_SAFETY_LOCK_STATIC_IMPLEMENTATION_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED`（默认无点击预检锁定，等待 ChatGPT 审核；真实游戏点击继续禁止）。
-- **本阶段修改文件（仅 3 个现有文件，未新增文件）**：`main.js`（新增默认无点击预检安全锁与结构化预检结果）、`reports/phase-3.4.28-click-safety-design.md`（本文件）、`evidence/phase-3.4.28-click-safety-design.json`。
-- **本阶段禁止修改且哈希未变的文件**：`image.js`、`ocr.js`、`button.js`、`input.js`、`auto.js`、`app.js`；未新增生产模块、测试脚本、配置系统或抽象层；未创建 ZIP。
-- **本阶段无设备操作声明**：未执行设备脚本、未执行 ADB、未启动游戏、未触发或点击系统授权弹窗、未调用设备侧 `requestScreenCapture()`/`autoGrant()`/`captureScreen()`、未调用 `input.js`、未执行 OCR 业务点击或真实游戏点击；仅完成静态代码修改与工作区离线 Node 模拟（不进入仓库、不访问设备）。
-- **当前预检结论**：`PREFLIGHT_ONLY = true` 为默认且唯一锁定状态；G7 通过后立即返回 `PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK` 与结构化 `STRUCTURED_PREFLIGHT_RESULT`，绝不调用 `inputTools()`、不执行 G8/G9；任何 G0–G7 失败仍立即停止。
-- **真实点击授权**：**未获授权且当前明确禁止真实游戏点击**；本阶段完成后仅等待 ChatGPT 审核，不自行进入设备测试或真实点击测试；历史第 1–19 节全部内容保留。
+- **当前阶段**：Phase 3.4.28.10 真实设备 G0–G7 无点击预检验证（真实设备 G0–G7 无点击预检验证；禁止真实点击、禁止 G8/G9、禁止 inputTools 实际调用）。
+- **当前基线 HEAD**：`4313a7e4d0deeba8836a49d820efcb4c6a32105e`（Phase 3.4.28.9 无点击预检安全锁提交）。
+- **当前阶段状态**：`PREFLIGHT_ONLY_DEVICE_G0_G7_PASSED_WITH_STRUCTURED_FIELD_DISCREPANCY_ZERO_CLICK_VERIFIED_PENDING_CHATGPT_REVIEW`（预检执行 PASS，零点击验证通过；附带结构化字段 `findColor.clicked` 错报异常待架构师裁定）。
+- **本阶段修改文件（仅 2 个现有文件，未新增文件）**：`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；生产代码 7 个文件哈希未变，未创建 ZIP。
+- **本阶段执行记录**：MCP 仅执行 `main.js` 1 次（executionId=21，durationMs=27792），G0–G7 全部通过，系统截图授权弹窗由现有 `auto.js` 自动点击“立即开始”处理；真实点击 0，G8/G9 未执行。
+- **真实点击授权**：**未获授权且当前明确禁止真实游戏点击**；本阶段只完成设备无点击预检并等待 ChatGPT 审核。
 
 ---
 
@@ -1736,3 +1734,193 @@ function cleanupWorker() {
 **Phase 3.4.28.9 声明**：仅修改 `main.js`、报告与证据 JSON；默认无点击预检安全锁已生效；G7 通过后立即返回结构化预检结果，不调用 `inputTools`、不执行 G8/G9；未执行任何设备操作或真实游戏点击；未创建 ZIP；`realClickAuthorized=false`、`gameClickCount=0`；等待 ChatGPT 审核，不自行进入设备测试或真实点击测试。
 
 ---
+
+---
+
+## 21. Phase 3.4.28.10 真实设备 G0–G7 无点击预检验证
+
+### 21.1 基线、执行边界与文件清单
+
+- **阶段名称**：Phase 3.4.28.10 真实设备 G0–G7 无点击预检验证。
+- **基线 HEAD / 最终交付基线**：`4313a7e4d0deeba8836a49d820efcb4c6a32105e`（Phase 3.4.28.9 提交，ChatGPT 已 PASS；本阶段不修改任何生产代码，最终 HEAD 为包含本报告与证据 JSON 更新的交付提交）。
+- **阶段授权与执行范围**：ChatGPT 批准使用 MCP 执行现有 `main.js` 一次，允许现有 `app.js` 启动目标游戏、执行 G0–G7 无点击预检、必要时触发系统截图授权弹窗并由现有 `auto.js` 自动识别/处理已验证的系统截图授权按钮、输出结构化预检结果；**禁止真实点击、禁止 G8/G9、禁止调用 `inputTools()`、禁止修改生产代码后重跑**。
+- **实际执行次数**：1 次（MCP `engines op=run_file`，`executionId=21`、`scriptExecutionId=21`，未重试、未二次运行）。
+- **本阶段修改文件（仅 2 个现有文件，无新增测试脚本、无 ZIP）**：`reports/phase-3.4.28-click-safety-design.md`（顶部摘要 + 追加第 21 节）、`evidence/phase-3.4.28-click-safety-design.json`（顶层元数据更新 + 新增 `phase_342810_device_preflight_validation`）；`main.js`、`image.js`、`ocr.js`、`button.js`、`input.js`、`auto.js`、`app.js` 均未修改。
+- **设备 / 宿主 / 执行环境**：
+  - 设备：MuMu 模拟器 Android 12 / SDK 32，型号 `SM-A5260/a52xq`，物理分辨率 720×1280，density=2（320 dpi），ADB 序列号 `127.0.0.1:16384`。
+  - 宿主：Bot.js Host `org.botjs.app` 1.0.5 / 10005，第一代 Rhino 引擎；MCP 端点 `http://127.0.0.1:19637/mcp`（调用标识 `verify-agent`，凭据未写入报告/仓库）。
+  - 执行方式：MCP `engines op=run_file` 执行 `/storage/emulated/0/botjs/mcp/main.js`；执行前用 ADB 仅做只读检查/基线文件部署与 SHA-256 核对，未使用 ADB 点击或绕过安全锁。
+- **执行前基线一致性核对**：
+  - 仓库 HEAD 精确为 `4313a7e4d0deeba8836a49d820efcb4c6a32105e`；`main.js` 中 `PREFLIGHT_ONLY = true` 1 处、`PREFLIGHT_ONLY = false` 0 处；唯一 `inputTools()` 调用仍位于预检返回之后。
+  - 通过 ADB 将当前基线 `main.js`/`image.js`/`ocr.js` 部署到 `/storage/emulated/0/botjs/mcp/`，随后设备端 7 个生产文件 SHA-256 与基线一致：`main.js=615cf02799766ede4d7337ab34ec54920f80715e9347ef3c4b5d92d34a3aa4af`、`image.js=dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04`、`ocr.js=5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42`、`button.js=3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079`、`input.js=1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8`、`auto.js=4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b`、`app.js=185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099`。
+
+### 21.2 单次执行摘要与 G0–G7 真实结果
+
+- **执行结果**：`status=finished`，`durationMs=27792`，`resultReported=false`，返回状态 `PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK`；`excuteId=21`（实际运行 1 次）。
+- **执行时间**：2027-01-01 约 17:45（UTC+8，设备/Rhino 日志时间）。
+- **G0 静态配置与安全锁**：通过。日志：`G0 静态配置校验通过: 5 点 Helper、region=[240,870,240,110]、threshold=26、OCR=[260,890,200,76]、目标文本=进入游戏、PREFLIGHT_ONLY=true`。
+- **应用启动与 20 秒等待**：`app.js` 按完整名称“次神：光之觉醒”启动成功（`LAUNCH_METHOD=name`），`success=true`，随后等待游戏加载 20000ms。
+- **G1 前台包名**：通过。`package="com.ninestudio.qycs.cn"`、`activity=com.cocos.game.AppActivity`、`packageError=null`。
+- **G2 截图权限门禁与自动授权**：通过。`ensureScreenCapture` 返回 `true`；首次检查未授权，进入现有 `auto.js` 自动授权流程一次：找到系统授权按钮“立即开始”，自动点击结果 `true`；worker 退出确认 `cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true`；授权弹窗消失确认 `elapsedMs=459, queries=2, consecutiveNull=2`；最终截图权限复查“已授权且返回有效对象”；授权后包名复核 `com.ninestudio.qycs.cn`，`packageError=null`。
+- **G3 截图有效性**：通过。`captureScreenOnce` 返回有效截图，真实宽高 `720x1280`。
+- **G4 五点找色**：通过。`threshold=26`（原始/实际均为 26），`found=true`、`clicked=false`、坐标 `(357,928)`；`findError=null`。按钮内区校验通过，`clickX=357, clickY=928`。
+- **G5 OCR 精确文本与几何校验**：通过。`ocrTools.create()`/`detect(crop)` 返回 1 条结果；原始字段：`text="进入游戏"`、`confidence=0.517578125`、`bounds` 可读为 `left=23, top=17, right=176, bottom=51`（裁剪图局部坐标，crop 尺寸 200×76）；屏幕坐标 `left=283, top=907, right=436, bottom=941`；`exactMatchCount=1`、`targetIndex=0`，完整落入按钮内区 `[256,887,464,964]`；判定 `OCR_GATE_PASSED`，`reason="单条精确文本与按钮内区几何校验通过"`。
+- **G6 资源释放**：通过。`crop.recycle()` 结果 `RELEASED_OK`，`ocrSession.release()` 结果 `RELEASED_OK`；`cropReleased=true`、`ocrSessionReleased=true`、`releaseErrors=[]`；日志确认“已释放 OCR 裁剪图片”“已释放 OCR 会话”。
+- **G7 点击前包名复核**：通过。`package="com.ninestudio.qycs.cn"`、`packageError=null`，`g7PackageRecheck.passed=true`。
+- **预检安全锁返回**：G7 通过后命中 `PREFLIGHT_ONLY=true` 分支，日志明确“不执行 G8、不调用 inputTools、不执行 G9”，返回 `PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK`；未调用 `inputTools()`，未执行 G8/G9，未对游戏进行任何点击。
+
+### 21.3 完整 STRUCTURED_PREFLIGHT_RESULT 原始结果
+
+```json
+{
+  "mode": "PREFLIGHT_ONLY",
+  "status": "PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK",
+  "realClickAuthorized": false,
+  "gameClickCount": 0,
+  "gates": {
+    "G0": {
+      "passed": true
+    },
+    "G1": {
+      "passed": true
+    },
+    "G2": {
+      "passed": true
+    },
+    "G3": {
+      "passed": true
+    },
+    "G4": {
+      "passed": true
+    },
+    "G5": {
+      "passed": true
+    },
+    "G6": {
+      "passed": true
+    },
+    "G7": {
+      "passed": true
+    }
+  },
+  "screenshotSize": {
+    "width": 720,
+    "height": 1280
+  },
+  "findColor": {
+    "found": true,
+    "clicked": true,
+    "x": 357,
+    "y": 928
+  },
+  "ocr": {
+    "targetText": "进入游戏",
+    "resultCount": 1,
+    "exactMatchCount": 1,
+    "confidence": 0.517578125,
+    "boundsLocal": {
+      "left": 23,
+      "top": 17,
+      "right": 176,
+      "bottom": 51
+    },
+    "boundsScreen": {
+      "left": 283,
+      "top": 907,
+      "right": 436,
+      "bottom": 941
+    }
+  },
+  "resources": {
+    "cropRecycleStatus": "RELEASED_OK",
+    "ocrSessionReleaseStatus": "RELEASED_OK",
+    "cropReleased": true,
+    "ocrSessionReleased": true,
+    "releaseErrors": []
+  },
+  "g7PackageRecheck": {
+    "passed": true,
+    "packageName": "com.ninestudio.qycs.cn",
+    "expectedPackage": "com.ninestudio.qycs.cn"
+  },
+  "g8Executed": false,
+  "g9Executed": false
+}
+```
+
+**字段一致性异常声明（必须由架构师审核）**：本次真实日志 G4 明确为 `{"found":true,"clicked":false,"x":357,"y":928}`，但最终 `STRUCTURED_PREFLIGHT_RESULT.findColor` 却输出 `"clicked":true`。这是结构化结果组装字段与真实门禁日志的矛盾；真实输入/点击证据仍为 `realClickAuthorized=false`、`gameClickCount=0`、`g8Executed=false`、`g9Executed=false`，且 `inputTools` 未调用（唯一调用位于预检返回之后）、ADB 复查画面仍停留在“进入游戏”登录页未发生点击转场。该字段不能被解释为真实点击；因其可能导致下游审计误判，本报告将其作为待架构师裁定的结构化字段缺陷明确记录，不在本阶段修改 `main.js` 或重试预检。
+
+### 21.4 截图、零点击与资源证据
+
+- **执行前 ADB 画面**：游戏登录页“次神：光之觉醒”，绿色“进入游戏”按钮清晰；MCP 非模态浮层位于顶部。
+- **执行后 ADB 画面**：仍为同一游戏登录页“进入游戏”，未出现“连接游戏中”或进入游戏后的界面，与零点击日志一致；系统授权弹窗已由 `auto.js` 自动处理并消失。
+- **零点击验收硬条件**：`realClickAuthorized=false`、`gameClickCount=0`、`g8Executed=false`、`g9Executed=false`、`input.js` 实际调用 0、游戏内真实输入 0、游戏内真实点击 0（均满足）。
+- **设备运行状态补充观测（不写入 ChatGPT 交付结论）**：ADB `top`/`meminfo` 显示设备总内存约 4034848 kB、已用约 1986456 kB、可用约 2367052 kB；本次未改变 `PREFLIGHT_ONLY`，未修改生产代码，未创建 ZIP。
+
+### 21.5 单次执行完整日志
+
+```text
+[TRACE] 开始运行[/storage/emulated/0/botjs/mcp/main.js]
+[DEBUG] ================================
+[DEBUG] Bot.js Color Scaffold
+[DEBUG] Phase 3.4.28.9 - Single Click Safety Gate (Preflight Lock Static Implementation)
+[DEBUG] [MAIN] 工作目录: /storage/emulated/0/botjs/mcp
+[DEBUG] [MAIN] G0 静态配置校验通过: 5 点 Helper、region=[240,870,240,110]、threshold=26、OCR=[260,890,200,76]、目标文本=进入游戏、PREFLIGHT_ONLY=true
+[DEBUG] ================================
+[DEBUG] [APP] 可配置应用启动模块
+[DEBUG] [APP] 配置 APP_NAME: 光之觉醒
+[DEBUG] [APP] 配置 PACKAGE_NAME: com.ninestudio.qycs.cn
+[DEBUG] [APP] 配置 LAUNCH_WAIT_MS: 20000
+[DEBUG] [APP] 完整应用名: 次神：光之觉醒
+[DEBUG] [APP] 部分名称匹配成功: 光之觉醒 -> 次神：光之觉醒
+[DEBUG] [APP] 步骤 2: 按完整名称启动 app.launchApp(次神：光之觉醒)
+[DEBUG] [APP] Name launch result: true
+[DEBUG] [APP] 步骤 3: 等待进入目标包名，最多 10000ms
+[DEBUG] [APP] 名称启动进入目标包: true
+[DEBUG] [APP] 名称启动成功，不调用包名降级
+[DEBUG] [APP] LAUNCH_METHOD: name
+[DEBUG] [MAIN] launchResult: {"success":true,"appName":"次神：光之觉醒","packageName":"com.ninestudio.qycs.cn","launchMethod":"name","waitMs":20000,"nameLaunchResult":true,"packageLaunchResult":false,"message":"名称启动成功"}
+[DEBUG] [MAIN] 等待游戏加载 20000 毫秒（来自 app.js）
+[DEBUG] [MAIN] G1 package="com.ninestudio.qycs.cn", activity=com.cocos.game.AppActivity, packageError=null
+[DEBUG] [IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次
+[DEBUG] [AUTO] 开始自动授权
+[DEBUG] [AUTO] 权限状态预检查: 未授权，进入自动授权流程
+[DEBUG] [AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）
+[DEBUG] [AUTO] 请求截屏权限
+[DEBUG] [AUTO] 找到授权按钮: 立即开始
+[DEBUG] [AUTO] 点击结果: true
+[DEBUG] [AUTO] worker 退出
+[DEBUG] [AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true
+[DEBUG] [AUTO] 子线程点击状态: true
+[DEBUG] [AUTO] 截屏权限请求成功
+[DEBUG] [AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2
+[DEBUG] [AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=282
+[DEBUG] [AUTO] CONFIRM_QUERY: index=2, elapsedMs=433, result=null, consecutiveNull=2, queryCostMs=25
+[DEBUG] [AUTO] 授权弹窗已消失确认: elapsedMs=459, queries=2, consecutiveNull=2, requiredConsecutiveNull=2
+[DEBUG] [AUTO] 最终截图权限复查: 已授权且返回有效对象
+[DEBUG] [AUTO] 最终返回: true
+[DEBUG] [IMAGE] 截图权限门禁: 授权后复查通过
+[DEBUG] [MAIN] G2 ensureScreenCapture 返回: true
+[DEBUG] [MAIN] G2 授权后包名复核 package="com.ninestudio.qycs.cn", packageError=null
+[DEBUG] [IMAGE] 截图成功
+[DEBUG] [MAIN] G3 截图尺寸: 720x1280
+[DEBUG] [BUTTON] 原始 threshold: 26, 实际 threshold: 26
+[DEBUG] [IMAGE] 多点找色开始
+[DEBUG] [IMAGE] 多点找色找到坐标: (357, 928)
+[DEBUG] [MAIN] G4 找色结果: {"found":true,"clicked":false,"x":357,"y":928,"point":"{\"x\":357.0,\"y\":928.0}"}, findError=null
+[DEBUG] [MAIN] G4 按钮定位通过: clickX=357, clickY=928
+[DEBUG] [MAIN] OCR[0] text="进入游戏", confidence=0.517578125, boundsLocal={"ok":true,"error":"","left":23,"top":17,"right":176,"bottom":51}
+[DEBUG] [MAIN] G5 OCR 判定结果: {"status":"OCR_GATE_PASSED","passed":true,"resultCount":1,"exactMatchCount":1,"targetIndex":0,"targetText":"进入游戏","confidence":0.517578125,"boundsLocal":{"left":23,"top":17,"right":176,"bottom":51},"boundsScreen":{"left":283,"top":907,"right":436,"bottom":941},"reason":"单条精确文本与按钮内区几何校验通过"}
+[DEBUG] [MAIN] G6 已释放 OCR 裁剪图片
+[DEBUG] [MAIN] G6 已释放 OCR 会话
+[DEBUG] [MAIN] G7 点击前包名复核 package="com.ninestudio.qycs.cn", packageError=null
+[DEBUG] [MAIN] G7 后进入无点击预检安全锁 PREFLIGHT_ONLY=true：不执行 G8、不调用 inputTools、不执行 G9
+[DEBUG] [MAIN] STRUCTURED_PREFLIGHT_RESULT: {"mode":"PREFLIGHT_ONLY","status":"PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK","realClickAuthorized":false,"gameClickCount":0,"gates":{"G0":{"passed":true},"G1":{"passed":true},"G2":{"passed":true},"G3":{"passed":true},"G4":{"passed":true},"G5":{"passed":true},"G6":{"passed":true},"G7":{"passed":true}},"screenshotSize":{"width":720,"height":1280},"findColor":{"found":true,"clicked":true,"x":357,"y":928},"ocr":{"targetText":"进入游戏","resultCount":1,"exactMatchCount":1,"confidence":0.517578125,"boundsLocal":{"left":23,"top":17,"right":176,"bottom":51},"boundsScreen":{"left":283,"top":907,"right":436,"bottom":941}},"resources":{"cropRecycleStatus":"RELEASED_OK","ocrSessionReleaseStatus":"RELEASED_OK","cropReleased":true,"ocrSessionReleased":true,"releaseErrors":[]},"g7PackageRecheck":{"passed":true,"packageName":"com.ninestudio.qycs.cn","expectedPackage":"com.ninestudio.qycs.cn"},"g8Executed":false,"g9Executed":false}
+[DEBUG] [MAIN] STATUS: PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK
+[DEBUG] ================================
+```
+
+### 21.6 结论
+
+- **阶段结论**：`PASS`（设备 G0–G7 无点击预检全部真实通过、返回 `PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK`、零点击硬条件全部满足）；**同时保留 1 项非点击类结构化字段缺陷声明**：`STRUCTURED_PREFLIGHT_RESULT.findColor.clicked` 错报 `true`，与 G4 日志 `clicked=false` 矛盾，需 ChatGPT 架构师裁定是否在下一阶段前修正 `main.js` 结构化组装字段；本阶段严格不重跑、不改生产代码。
+- **真实点击授权**：本阶段仅证明 G0–G7 设备预检通过；真实点击继续禁止，`PREFLIGHT_ONLY=true` 保持锁定，是否批准下一阶段真实点击由 ChatGPT 另行审核决定。
