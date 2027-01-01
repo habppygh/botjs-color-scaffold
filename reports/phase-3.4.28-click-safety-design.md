@@ -1198,3 +1198,127 @@ function cleanupWorker() {
 - 本阶段为 **Phase 3.4.28.5.1 worker 异常创建路径统一收尾修复（仅静态验证）**，仅修改允许的 3 个文件。
 - **没有执行任何设备操作**：未执行设备脚本、未执行 ADB、未启动游戏、未调用 `requestScreenCapture()`、未调用 `autoGrant()`、未调用 `captureScreen()`（设备侧）、未点击系统授权按钮、未执行游戏输入或真实游戏点击、未创建 ZIP。
 - 临时静态模拟脚本仅存在于工作区、未进入仓库、非设备执行；所有模拟检查通过不代表真机验证通过，等待 ChatGPT 复核全部 worker 退出路径后再决定是否批准受控设备授权门禁验证；当前仍不允许真实游戏点击。
+
+---
+
+## 17. Phase 3.4.28.6 受控设备截图授权门禁与线程收尾验证（不操作游戏）
+
+### 17.1 阶段边界、基线、设备与执行脚本
+
+- **阶段名称**：Phase 3.4.28.6 受控设备截图授权门禁与线程收尾验证（不操作游戏）。
+- **基线 HEAD**：`c2489336430ce7984c1250f092305e64c1b87a99`（Phase 3.4.28.5.2 证据元数据修正通过后，ChatGPT 下发本阶段任务书）。
+- **任务授权范围**：允许在 MuMu Android 12、Bot.js 1.0.5、第一代 Rhino 环境执行受控授权门禁验证；允许 ADB 读取设备状态/截图/日志、运行项目授权门禁相关脚本、由现有 `auto.js` 自动处理系统截图授权按钮、授权后执行一次受控截图并检查对象/尺寸；明确**不批准真实游戏点击**，禁止启动游戏、点击「进入游戏」或任何游戏业务按钮、执行 `input.js` 游戏输入、OCR 业务点击、修改生产代码、改变授权匹配规则/超时/线程策略/API、失败后私自重试/补点/更换 API。
+- **测试设备**：MuMu Android 12 / SDK 32，`SM-A5260 / a52xq`，屏幕 720×1280、density=2、densityDpi=320；Bot.js Host `org.botjs.app` 1.0.5 / versionCode 10005（第一代 Rhino）；无障碍服务运行中。
+- **宿主**：Windows 10 专业版（Microsoft Windows NT 10.0.19045.0）；ADB 序列号 `127.0.0.1:16384`。
+- **执行脚本**：`tests/phase-3.4.28.6-auth-gate-device-probe.js`；设备路径 `/storage/emulated/0/botjs/mcp/phase-3.4.28.6-auth-gate-device-probe.js`；`executionId=20`、`engine=rhino`、`status=finished`、`durationMs=5981`、`consoleCount=45`、`consoleTruncated=false`。
+- **设备部署说明**：设备工作目录原有 `auto.js`/`image.js` 为旧版本；本阶段仅将仓库基线现有生产文件原样写入设备工作目录用于验证，写入后 ADB `sha256sum` 核对：`auto.js` = `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b`（23124 bytes），`image.js` = `edf8108e3640450b5cb6dc8e3c5dd65039934d1aac91dbbd353acb7055479981`（20060 bytes），均与仓库一致。仓库生产代码未修改。
+- **游戏状态说明**：测试前设备前台已是游戏登录页 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`（用户既有状态，不是本阶段启动）；测试结束仍在同一登录页，全程未点击任何游戏按钮。
+- **未修改生产代码**：`auto.js` / `image.js` / `main.js` / `button.js` / `input.js` / `ocr.js` / `app.js` 哈希全部与基线一致；本阶段仅新增设备探针测试脚本、两张 ADB/录屏截图证据，并更新本报告与证据 JSON。
+
+### 17.2 T1–T8 测试结果
+
+| 编号 | 测试内容 | 通过标准 | 实际结果 | 结论 |
+|---|---|---|---|---|
+| T1 | 已授权状态预检查 | 识别为已授权，不重复申请 | 第二次调用 `auto.js` 返回 `true`；日志仅 `开始自动授权` → `当前引擎已有截图权限，跳过申请` → `最终返回: true`；无未授权分支/worker/`requestScreenCapture` 日志；权限仍 `GRANTED` | PASS |
+| T2 | 未授权状态预检查 | 正确识别未授权 | 初始 `$images.getScreenCaptureOptions()` 返回 `null`（`NOT_GRANTED`） | PASS |
+| T3 | 自动授权流程 | 现有脚本自动识别并处理授权按钮 | 生产 `auto.js` 自动找到授权按钮 `立即开始`，`点击结果: true`，流程返回 `true` | PASS |
+| T4 | worker 生命周期 | cleanup 确认取消、join 和 isAlive 状态 | 日志 `worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true`；生产成功条件确认 `aliveChecked=true`、`terminated=true` | PASS |
+| T5 | 弹窗消失确认 | 授权弹窗确实消失 | 连续两次 `CONFIRM_QUERY` 返回 `null`（`consecutiveNull=2`），日志 `授权弹窗已消失确认: elapsedMs=1493, queries=2`；ADB 授权后截图确认弹窗消失 | PASS |
+| T6 | 最终权限复查 | 权限查询确认已授权 | 日志 `最终截图权限复查: 已授权且返回有效对象`；探针复查 `GRANTED/object Options{width=-1,height=-1,orientation=0,density=320,async=false}` | PASS |
+| T7 | 受控截图 | `captureScreenChecked()` 返回有效截图，尺寸正确 | `ensureScreenCapture()` 返回 `true`（日志 `已授权，直接继续（不调用 auto.js）`）；`captureScreenChecked()` 返回非空 Image，`width=720 height=1280`，`images.pixel(360,640)=-12829123` 可读 | PASS |
+| T8 | 截图资源处理 | 按既有资源规则处理，不错误 recycle 截图对象 | 未调用 `shot.recycle()`（`recycleCalled=false`）；截图对象仍可读尺寸与像素，符合 `captureScreen()` 返回 Image 禁止回收规则 | PASS |
+
+### 17.3 worker 收尾状态
+
+生产日志原文：
+
+```
+[AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true
+```
+
+| 状态 | 实际值 | 依据 |
+|---|---|---|
+| `cancelSet` | `true` | 生产日志明确输出 |
+| `joined` | `true` | 生产日志明确输出（`worker.join(0)` 已执行） |
+| `aliveChecked` | `true` | 生产 `auto.js` 在调用 `worker.isAlive()` 后立即设置 `aliveChecked=true`；该成功日志仅在 `cleanup.terminated===true` 且无错误时输出，日志实报 `isAlive=false` |
+| `terminated` | `true` | 生产 `auto.js` 仅当 `cleanup.terminated===true && cleanup.error===""` 才继续并最终返回 `true`；本次日志输出已确认退出且最终返回 `true` |
+| `phase` / `clickDone` / `workerFinished` | `DONE` / `true` / `true` | 生产日志明确输出 |
+
+未出现 `THREAD_TERMINATION_UNCONFIRMED`、`THREAD_STILL_ALIVE` 或 worker 异常日志。
+
+### 17.4 系统授权前后状态与证据截图
+
+- **授权前**：`$images.getScreenCaptureOptions()` → `null`，状态 `NOT_GRANTED`（探针日志 `T2_PRECHECK_INITIAL status=NOT_GRANTED type=null summary=null`）。
+- **授权后**：`$images.getScreenCaptureOptions()` → `Options{width=-1, height=-1, orientation=0, density=320, async=false}`，状态 `GRANTED`。
+- **系统授权弹窗截图**：`evidence/phase-3.4.28.6-auth-dialog.png`（从本阶段 ADB screenrecord 录屏抽帧，画面显示“要开始使用Bot.js录制或投射内容吗？”与“立即开始”按钮）。
+- **授权后截图**：`evidence/phase-3.4.28.6-after-auth.png`（ADB screencap 后系统授权弹窗消失，仍为原游戏登录页）。
+
+### 17.5 资源处理与交互计数
+
+- **受控截图尺寸与可读性**：`captureScreenChecked()` 返回非空 Image，宽 720、高 1280；`images.pixel(shot, 360, 640)` 返回 `-12829123`，读取成功。
+- **资源释放规则**：`captureScreen()` 返回的截图对象按既有规则禁止 `recycle()`；探针只读取尺寸/像素一次，未调用 `recycle()`（`recycleCalled=false`）。
+- **游戏输入次数**：0；**游戏点击次数**：0；**OCR 业务点击次数**：0；本阶段未启动游戏、未加载 `app.js`/`main.js`/`input.js`/`button.js`/`ocr.js`，未点击「进入游戏」或任何游戏按钮。
+
+### 17.6 必要生产日志摘录
+
+```
+[P34286] START
+[P34286] GAME_INPUT_COUNT=0 GAME_CLICK_COUNT=0 OCR_BIZ_CLICK_COUNT=0
+[P34286] MODULE_LOAD auto=function autoError=none image=object imageError=none ensureScreenCapture=function captureScreenChecked=function
+[P34286] T2_PRECHECK_INITIAL status=NOT_GRANTED type=null summary=null
+[P34286] T2_RESULT=PASS
+[P34286] STEP_AUTO_CALL_START
+[AUTO] 开始自动授权
+[AUTO] 权限状态预检查: 未授权，进入自动授权流程
+[AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）
+[AUTO] 请求截屏权限
+[AUTO] 找到授权按钮: 立即开始
+[AUTO] 点击结果: true
+[AUTO] worker 退出
+[AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true
+[AUTO] 子线程点击状态: true
+[AUTO] 截屏权限请求成功
+[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2
+[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=1223
+[AUTO] CONFIRM_QUERY: index=2, elapsedMs=1376, result=null, consecutiveNull=2, queryCostMs=116
+[AUTO] 授权弹窗已消失确认: elapsedMs=1493, queries=2, consecutiveNull=2, requiredConsecutiveNull=2
+[AUTO] 最终截图权限复查: 已授权且返回有效对象
+[AUTO] 最终返回: true
+[P34286] STEP_AUTO_CALL_END return=true error=none durationMs=4668
+[P34286] T6_AFTER_AUTO_QUERY status=GRANTED type=object summary=Options{width=-1, height=-1, orientation=0, density=320, async=false}
+[P34286] T3_AUTO_RETURN=true
+[P34286] T6_POST_AUTO_PERMISSION=GRANTED
+[P34286] STEP_T1_GRANTED_RECHECK_START
+[AUTO] 开始自动授权
+[AUTO] 当前引擎已有截图权限，跳过申请
+[AUTO] 最终返回: true
+[P34286] STEP_T1_GRANTED_RECHECK_END return=true error=none permissionStatus=GRANTED permissionType=object summary=Options{width=-1, height=-1, orientation=0, density=320, async=false}
+[P34286] T1_RESULT=PASS
+[P34286] STEP_T7_ENSURE_START
+[IMAGE] 截图权限门禁: 已授权，直接继续（不调用 auto.js）
+[P34286] STEP_T7_ENSURE_END result=true error=none
+[P34286] STEP_T7_CAPTURE_CHECKED_START
+[IMAGE] 截图权限门禁: 已授权，直接继续（不调用 auto.js）
+[IMAGE] 截图成功
+[P34286] T7_CAPTURE_RESULT nonNull=true width=720 height=1280 readable=true pixelCenter=-12829123 captureError=none inspectError=none
+[P34286] T7_RESULT=PASS
+[P34286] T8_RESOURCE_NOT_RECYCLED recycleCalled=false objectStillValid=true reason=captureScreen_Image_must_not_be_recycled
+[P34286] T8_RESULT=PASS
+[P34286] SUMMARY T1=PASS T2=PASS T3=PASS T6=PASS T7=PASS T8=PASS
+[P34286] END
+```
+
+### 17.7 证据文件
+
+- `evidence/phase-3.4.28-click-safety-design.json`：新增 `phase_34286_controlled_device_auth_gate_validation` 对象（含 executionId、T1–T8、worker 状态、控制台 45 行日志、截图哈希、生产哈希与声明）；`acceptance_mapping` 新增本阶段映射。
+- `evidence/phase-3.4.28.6-auth-dialog.png`：系统截图授权弹窗截图证据。
+- `evidence/phase-3.4.28.6-after-auth.png`：授权后弹窗消失截图证据。
+- `tests/phase-3.4.28.6-auth-gate-device-probe.js`：本阶段设备验证脚本（仅使用 `let`，无 `const`/`var`，不包含游戏操作）。
+
+### 17.8 本阶段声明
+
+- 本阶段按 ChatGPT Phase 3.4.28.6 任务书执行受控设备授权门禁与线程收尾验证；**T1–T8 全部 PASS**。
+- **未修改生产代码**：`auto.js`、`image.js`、`main.js`、`button.js`、`input.js`、`ocr.js`、`app.js` 均未改动，哈希与基线一致。
+- **未执行真实游戏点击**：未启动目标游戏、未点击「进入游戏」或任何游戏按钮、未执行 `input.js` 游戏输入、未执行 OCR 业务点击；游戏输入/点击次数均为 0。
+- 系统授权按钮只由现有生产 `auto.js` 自动处理；未人工点击、未 ADB 盲点、未失败重试或补点。
+- 未创建 ZIP；真实游戏点击继续禁止，下一阶段是否批准真实点击由 ChatGPT 另行审查决定。
