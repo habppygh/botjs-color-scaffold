@@ -1,0 +1,106 @@
+{
+  "phase": "3.4.4",
+  "verdict": "PASS",
+  "verdictNote": "只读诊断工作完成且证据完整；该 PASS 不代表旧执行问题已解决，最终审核由 ChatGPT 判定。",
+  "baselineHead": "b813c361ec34463826bec104218cca873c67e30c",
+  "scriptsExecuted": 0,
+  "screenInputCount": 0,
+  "enginesListCallCount": 1,
+  "enginesStopCallCount": 0,
+  "enginesStopAllCallCount": 0,
+  "runFileCallCount": 0,
+  "deviceFileChanges": 0,
+  "restartedOrKilled": false,
+  "gameTouched": false,
+  "oldScript": {
+    "path": "/storage/emulated/0/botjs/mcp/tests/ocr-diag.js",
+    "exists": true,
+    "sizeBytes": 1655,
+    "md5": "f55b4dbbf9fe714789b7c8a6c0bf5c09",
+    "modifyTime": "2027-01-01 10:28:55.000000000 +0800",
+    "changeTime": "2027-01-01 10:29:18.530629733 +0800",
+    "actualBehavior": [
+      "定义 tag=[OCRDIAG] 并 log 开始、typeof $ocr、typeof $plugins",
+      "调用 images.read 读取 /storage/emulated/0/botjs/mcp/tests/ocr-screen-test.png",
+      "若读到图像，log 尺寸；若 $ocr 存在，尝试 $ocr.create({models:'slim'})、ocr.detect(img)、输出最多 40 项文本/置信度/bounds、ocr.release()",
+      "若 $plugins 存在，尝试 $plugins.load('org.autojs.autojspro.plugin.mlkit.ocr')、new MLKitOCR()、mlOcr.detect(img)、mlOcr.release()",
+      "分别用 try/catch 捕获异常并 log；最后 img.recycle() 并 log end"
+    ],
+    "hasIntentionalInfiniteLoop": false,
+    "loopNote": "唯一循环为 for (let i = 0; i < result.length && i < 40; i++)，有上限；没有 while(true) 或无限递归。",
+    "longRunningPotential": "若卡在 $ocr.create/ocr.detect、MLKitOCR 构造/detect/release、插件加载或 Rhino 内部执行，可能长期不返回；仅凭源码与线程状态无法确定具体卡点。"
+  },
+  "mcpEnginesListOnce": {
+    "count": 1,
+    "executions": [
+      {
+        "executionId": 4,
+        "name": "/storage/emulated/0/botjs/mcp/tests/ocr-diag.js",
+        "state": "running"
+      }
+    ]
+  },
+  "threadSampling": {
+    "pid": 2137,
+    "processName": "org.botjs.app:script",
+    "threadCountAtPs": 67,
+    "threadCountSample1": 67,
+    "threadCountSample2": 67,
+    "sample1DeviceTime": "2027-01-01 11:16:40 +0800",
+    "sample1UptimeSeconds": 4199.61,
+    "sample2DeviceTime": "2027-01-01 11:16:48 +0800",
+    "sample2UptimeSeconds": 4207.82,
+    "samplingIntervalSeconds": 8.21,
+    "clkTck": 100,
+    "totalThreadTicksDelta": 829,
+    "totalThreadCpuSecondsDelta": 8.29,
+    "nonzeroDeltaThreadCount": 7,
+    "thread4271": {
+      "tid": 4271,
+      "comm": "ts/ocr-diag.js]",
+      "stateSample1": "R",
+      "stateSample2": "R",
+      "wchan": "0",
+      "utimeDeltaTicks": 394,
+      "stimeDeltaTicks": 400,
+      "totalTicksDelta": 794,
+      "totalCpuSecondsDelta": 7.94,
+      "averageSingleCoreUtilizationPercent": 96.7,
+      "shareOfProcessThreadDeltaPercent": 95.78,
+      "starttimeTicks": 135788,
+      "derivedStartTimeApprox": "2027-01-01 10:29:18.1 +0800",
+      "derivedStartTimeBasis": "sample2 device time 11:16:48 - uptime 4207.82s = boot approx 10:06:40.18; starttime 135788/100 = 1357.88s; sum = 10:29:18.06",
+      "fileChangeTime": "2027-01-01 10:29:18.530629733 +0800"
+    },
+    "otherNonzeroThreads": [
+      {"tid": 2805, "comm": "RenderThread", "totalTicksDelta": 20},
+      {"tid": 2137, "comm": "otjs.app:script", "totalTicksDelta": 7},
+      {"tid": 2369, "comm": "Thread-1", "totalTicksDelta": 4},
+      {"tid": 3402, "comm": "Binder:2137_A", "totalTicksDelta": 2},
+      {"tid": 2908, "comm": "Binder:2137_1", "totalTicksDelta": 1},
+      {"tid": 4972, "comm": "DefaultDispatch", "totalTicksDelta": 1}
+    ],
+    "wchanNote": "所有采样线程的 /proc/2137/task/*/wchan 均返回 0，未遇到权限错误；TID 4271 两次采样均为 R 状态。未读取线程栈（避免需要额外权限/提权）。"
+  },
+  "mapping": {
+    "canMapThreadToExecutionId4": "strong_correspondence_but_not_direct_engine_api_mapping",
+    "evidence": [
+      "engines.list 唯一登记执行 executionId=4 的脚本路径为 /storage/emulated/0/botjs/mcp/tests/ocr-diag.js",
+      "PID 2137 内 TID 4271 的线程名为 ts/ocr-diag.js]，是包含 ocr-diag.js 文件名的线程",
+      "TID 4271 推算启动时间约 10:29:18.06，与 ocr-diag.js 文件 Change 时间 10:29:18.53 高度吻合（相差约 0.5 秒内）",
+      "TID 4271 是两次采样中唯一处于 R 状态的线程，并消耗了进程线程 CPU 增量的 95.78%（794/829 ticks）"
+    ],
+    "limitation": "MCP engines.list 与 /proc 均未直接返回 executionId 与内核 TID 的一一对应字段，因此这是强名称+时间+活动量对应，不是引擎内部显式 ID 映射。"
+  },
+  "conclusion": {
+    "oldExecutionStillWorking": "enoughEvidenceYes",
+    "staleListHarmlessLikely": false,
+    "summary": "有充分只读证据认为 executionId=4 对应旧执行仍在实际工作并持续占用约一个 CPU 核（TID 4271，R 状态，8.21秒内 CPU 增量7.94秒）。不能把该执行当作无害陈旧登记直接忽略。"
+  },
+  "unconfirmed": [
+    "未获取 TID 4271 的线程栈或 Rhino 调用栈，无法确认具体卡在 ocr-diag.js 的哪一行/哪个 API（$ocr.detect、MLKitOCR.detect、插件加载或其他内部逻辑）",
+    "没有引擎内部显式 executionId=4 -> TID 4271 映射字段，只能依据线程名、启动时间、唯一登记执行与 CPU 活动强对应",
+    "Phase 3.4.3 保存的 logcat 缓冲区中没有 OCRDIAG 标记日志；无法仅凭该日志判断脚本执行到哪一步（log() 可能不进入 logcat 或未产生该标记）",
+    "无法判定该线程是在正常执行、死循环/忙等还是底层 OCR 卡住；本阶段未读取线程栈、未提权、未重启"
+  ]
+}
