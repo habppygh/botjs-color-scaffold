@@ -1,0 +1,99 @@
+{
+  "phase": "3.4.2",
+  "capturedAt": "2027-01-01T11:08:03+08:00",
+  "status": "BLOCKED_BEFORE_RUN",
+  "runFileCalled": false,
+  "runFileResponse": null,
+  "note": "run_file not called: precheck stop of executionId=4 returned stopped=true, but engines list still showed executionId=4 state=running immediately and after 3s; task stop condition required stopping phase.",
+  "precheck": {
+    "enginesListBeforeStop": {
+      "count": 1,
+      "executions": [
+        {
+          "executionId": 4,
+          "name": "/storage/emulated/0/botjs/mcp/tests/ocr-diag.js",
+          "state": "running"
+        }
+      ]
+    },
+    "stopAttempt": {
+      "tool": "engines",
+      "arguments": {
+        "op": "stop",
+        "executionId": 4
+      },
+      "response": {
+        "executionId": 4,
+        "stopped": true
+      }
+    },
+    "enginesListAfterStop": {
+      "count": 1,
+      "executions": [
+        {
+          "executionId": 4,
+          "name": "/storage/emulated/0/botjs/mcp/tests/ocr-diag.js",
+          "state": "running"
+        }
+      ]
+    },
+    "enginesListAfter3Seconds": {
+      "count": 1,
+      "executions": [
+        {
+          "executionId": 4,
+          "name": "/storage/emulated/0/botjs/mcp/tests/ocr-diag.js",
+          "state": "running"
+        }
+      ]
+    }
+  },
+  "devicePrecheck": {
+    "serial": "127.0.0.1:16384",
+    "state": "device",
+    "androidRelease": "12",
+    "sdk": "32",
+    "wmSize": "720x1280",
+    "wmDensity": "320",
+    "model": "SM-A5260",
+    "botjs": {
+      "package": "org.botjs.app",
+      "versionName": "1.0.5",
+      "versionCode": 10005
+    },
+    "workDir": "/storage/emulated/0/botjs/mcp",
+    "workDirExists": true,
+    "md5": {
+      "device": {
+        "button.js": "9653aade4b774dee636a9e4563495935",
+        "image.js": "aae74d0e8fbebd6b88cb7132fb2ef7ee",
+        "input.js": "4277d8065fc64ca1f6d142d604cb6908"
+      },
+      "githubBaseline": {
+        "button.js": "689cc55456fa35b8da9ff54f31defff8",
+        "image.js": "aae74d0e8fbebd6b88cb7132fb2ef7ee",
+        "input.js": "4277d8065fc64ca1f6d142d604cb6908"
+      },
+      "mismatch": [
+        "button.js"
+      ]
+    },
+    "fileSyncPerformed": false,
+    "probeDeployed": false
+  },
+  "execution": {
+    "attempted": false,
+    "count": 0,
+    "executedFilePath": null,
+    "engine": null,
+    "status": null,
+    "durationMs": null,
+    "findType": null,
+    "clickType": null,
+    "statusLogSeen": false,
+    "exception": null,
+    "logs": []
+  },
+  "screenInputCount": 0,
+  "oldExecutionStoppedConfirmed": false
+}

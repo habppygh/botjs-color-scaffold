@@ -1,0 +1,83 @@
+{
+  "phase": "3.4.2",
+  "verdict": "BLOCKED",
+  "reason": "OLD_EXECUTION_STOP_FAILED",
+  "baselineHead": "1fd3c289cd2ab3ff9dfd7299ede7b89e593f589d",
+  "codeCommit": "d8bfab6e9b19dd0f17c4908de0eb163df3993212",
+  "executionCount": 0,
+  "runFileCalled": false,
+  "oldExecution": {
+    "executionId": 4,
+    "name": "/storage/emulated/0/botjs/mcp/tests/ocr-diag.js",
+    "stateBeforeStop": "running",
+    "stopResponse": {
+      "executionId": 4,
+      "stopped": true
+    },
+    "stateAfterStop": "running",
+    "stateAfter3Seconds": "running",
+    "confirmedStopped": false
+  },
+  "device": {
+    "serial": "127.0.0.1:16384",
+    "state": "device",
+    "androidRelease": "12",
+    "sdk": 32,
+    "wmSize": "720x1280",
+    "wmDensity": "320",
+    "model": "SM-A5260",
+    "botjsPackage": "org.botjs.app",
+    "botjsVersionName": "1.0.5",
+    "botjsVersionCode": 10005,
+    "engine": "rhino",
+    "workDir": "/storage/emulated/0/botjs/mcp"
+  },
+  "md5": {
+    "device": {
+      "button.js": "9653aade4b774dee636a9e4563495935",
+      "image.js": "aae74d0e8fbebd6b88cb7132fb2ef7ee",
+      "input.js": "4277d8065fc64ca1f6d142d604cb6908"
+    },
+    "githubBaseline": {
+      "button.js": "689cc55456fa35b8da9ff54f31defff8",
+      "image.js": "aae74d0e8fbebd6b88cb7132fb2ef7ee",
+      "input.js": "4277d8065fc64ca1f6d142d604cb6908"
+    },
+    "buttonMismatch": true,
+    "imageMatch": true,
+    "inputMatch": true,
+    "syncPerformed": false
+  },
+  "probe": {
+    "repoPath": "tests/phase-3.4.2-module-load.js",
+    "plannedDevicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+    "deployed": false,
+    "executed": false,
+    "executedFilePath": null,
+    "findType": null,
+    "clickType": null,
+    "moduleLoadSuccess": false
+  },
+  "logs": [],
+  "exception": null,
+  "screenInputCount": 0,
+  "deviceActions": [
+    "ADB 只读预检：get-state、系统属性、wm size/density、dumpsys package、ls/md5sum 三文件",
+    "MCP engines op=list 只读预检",
+    "按 ChatGPT 追加授权调用 MCP engines op=stop executionId=4；返回 stopped=true，但随后两次 list 仍显示 running",
+    "复查 MCP engines op=list"
+  ],
+  "deviceActionsNotPerformed": [
+    "未同步 button.js 或其他设备文件",
+    "未部署探测脚本到设备",
+    "未执行 engines.run_file",
+    "未运行 main.js 或任何其他 Rhino 设备脚本",
+    "未运行/停止游戏",
+    "未调用 auto.js",
+    "未申请截图权限或截图",
+    "未执行 OCR",
+    "未执行任何屏幕点击、滑动、按键或 ADB input",
+    "未安装/卸载/更新插件",
+    "未修改生产代码、Helper、threshold 或 OCR 参数"
+  ]
+}
