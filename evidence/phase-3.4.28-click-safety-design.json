@@ -1,16 +1,17 @@
 {
   "phase": "3.4.28",
-  "revision": "3.4.28.1",
-  "revision_name": "G2 截图授权调用语义澄清与静态文档修订",
+  "revision": "3.4.28.2",
+  "revision_name": "auto.js 授权等待线程生命周期与超时行为静态审计",
   "name": "进入游戏按钮单次点击前安全门禁设计与静态审核",
-  "status": "DESIGN_ONLY_NOT_EXECUTED_STATIC_REVISION_ONLY",
-  "verdict_scope": "仅提交/修订静态安全设计；不执行设备脚本、不执行 ADB、不点击游戏、不修改生产代码；PASS 或修订完成均不代表真实点击已获授权",
+  "status": "DESIGN_ONLY_STATIC_AUDIT_THREAD_LIFECYCLE_RISK_UNRESOLVED_REAL_CLICK_PROHIBITED",
+  "verdict_scope": "仅提交/修订静态安全设计并完成静态线程生命周期审计；不执行设备脚本/ADB/系统授权触发/游戏输入；当前 G2 无法保证失败后不再发生系统授权点击，明确禁止进入真实点击阶段；PASS 或审计完成均不代表真实点击获授权",
   "baseline": {
     "repository": "habppygh/botjs-color-scaffold",
     "branch": "main",
-    "baseline_head": "86b258337ef39476fbcd428844cb1a387acd90d6",
+    "baseline_head": "a2592ca85b0ce647b07404c0e8ac63c56faace63",
     "original_design_baseline_head": "ebbd28ac06e8775e2273aff2a75f1867dec96231",
-    "baseline_note": "Phase 3.4.28.1 静态文档修订基线为 Phase 3.4.28 设计提交 86b258337ef39476fbcd428844cb1a387acd90d6；原始 Phase 3.4.28 设计基线为 ebbd28ac06e8775e2273aff2a75f1867dec96231",
+    "phase_3428_design_head": "86b258337ef39476fbcd428844cb1a387acd90d6",
+    "baseline_note": "Phase 3.4.28.2 静态审计基线为 Phase 3.4.28.1 最终 HEAD a2592ca85b0ce647b07404c0e8ac63c56faace63；Phase 3.4.28 设计提交 86b258337ef39476fbcd428844cb1a387acd90d6；原始 Phase 3.4.28 设计基线 ebbd28ac06e8775e2273aff2a75f1867dec96231",
     "device": "MuMu / Android 12 / 720x1280",
     "botjs": "1.0.5 / 10005，第一代 Rhino",
     "target_package": "com.ninestudio.qycs.cn",
@@ -24,9 +25,13 @@
   "scope": {
     "device_script_executed": false,
     "device_commands_executed": false,
+    "adb_commands_executed": false,
+    "system_auth_dialog_triggered": false,
+    "system_auth_click_occurred": false,
     "game_input_count": 0,
     "game_click_count": 0,
     "production_code_modified": false,
+    "production_auto_js_modified": false,
     "existing_files_modified": true,
     "new_files_added_in_revision": [],
     "modified_files_only": [
@@ -36,8 +41,12 @@
     "zip_created": false,
     "new_framework_created": false,
     "new_production_abstraction_created": false,
+    "new_test_script_created": false,
     "real_click_authorized": false,
-    "static_revision_only": true
+    "real_click_phase_prohibited": true,
+    "static_revision_only": true,
+    "static_audit_only": true,
+    "mcp_api_docs_readonly_used": true
   },
   "reused_verified_inputs": {
     "helper_raw_string": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
@@ -197,7 +206,165 @@
     ],
     "after_any_authorization_processing_recheck_package": true,
     "recheck_activity_policy": "currentActivity() 仅记录诊断，不作为阻塞条件",
+    "thread_lifecycle_caveat": "以上仅说明 autoGrant() 调用/返回语义；Phase 3.4.28.2 审计发现当前 auto.js 的 worker.join(3000) 不保证 worker 终止，autoGrant() 返回 false 或抛异常后后台授权等待线程仍可能存活并点击系统授权按钮；当前 G2 不能保证失败后不再发生系统授权点击，详见 thread_lifecycle_audit；真实点击阶段禁止",
     "pseudocode_consistency_note": "G2 门禁表、报告 3.3 节、JSON 本节与伪代码 G2 完全一致：G1 通过后无条件调用 autoGrant() 恰好一次，由函数内部判断是否已授权/是否需要请求弹窗与点击系统授权按钮；不再使用按需调用或外部预判表述"
+  },
+  "thread_lifecycle_audit": {
+    "phase": "3.4.28.2",
+    "title": "auto.js 授权等待线程生命周期与超时行为静态审计",
+    "method": "逐行静态阅读当前生产 auto.js + 通过 Bot.js MCP api_docs 查询 Rhino 第一代官方线程 API 索引/URL + 只读获取官方 threads 文档核实 API 定义；未用推测代替代码或官方文档",
+    "production_file": {
+      "path": "auto.js",
+      "sha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "line_count": 154,
+      "modified_in_this_phase": false,
+      "baseline_head": "a2592ca85b0ce647b07404c0e8ac63c56faace63"
+    },
+    "mcp_api_docs_evidence": [
+      {
+        "tool": "api_docs",
+        "client_name": "verify-agent",
+        "arguments": {"op": "index"},
+        "ok": true,
+        "default_engine": "rhino",
+        "count": 77,
+        "matched_page": {
+          "module": "threads",
+          "title": "threads - 多线程",
+          "url": "https://docs.botjs.org/rhino/api/threads.html"
+        }
+      },
+      {
+        "tool": "api_docs",
+        "arguments": {"op": "url", "engine": "rhino", "module": "threads"},
+        "ok": true,
+        "title": "threads - 多线程",
+        "url": "https://docs.botjs.org/rhino/api/threads.html",
+        "note": "api_docs 只返回索引/URL，不抓取或缓存网页正文"
+      },
+      {
+        "tool": "mcp_docs",
+        "arguments": {"op": "tool", "tool": "api_docs"},
+        "documentation_fact": "api_docs 从 assets/docs/api_index.json 读取索引，只返回文档 URL / 模块列表，不抓取或缓存网页正文"
+      },
+      {
+        "read_only_official_docs_fetch": "https://docs.botjs.org/rhino/api/threads.html",
+        "page_title": "threads - Bot.js 多线程支持与线程管理",
+        "page_updated": "12/21/2026",
+        "fetched_date": "2027-01-01"
+      }
+    ],
+    "official_thread_api_facts": {
+      "threads.start(action)": "启动新线程执行 action，返回 Thread 对象（auto.js 第 44 行使用）",
+      "Thread.join([timeout])": "等待线程执行完成；timeout 为 0 会一直等待直至完成，否则最多等待 timeout 毫秒（auto.js 第 84 行 worker.join(3000) 最多等待 3000ms，返回不代表线程终止）",
+      "Thread.isAlive()": "返回线程是否存活；未开始或已结束 false，已开始或运行中 true（auto.js join 后从未调用）",
+      "Thread.interrupt()": "官方文档：中断线程运行（仅此说明；未明确保证可立即打断阻塞的选择器 findOne(20000) 或阻止已发起点击；auto.js 从未调用）",
+      "threads.shutDownAll()": "停止所有通过 threads.start() 启动的子线程（auto.js 从未调用；全局停止所有子线程，本阶段未验证其对进行中点击的影响）",
+      "module_thread_lifecycle_statement": "脚本主线程会等待所有子线程执行完成后才停止执行；如子线程有死循环，必要时调用 exit() 或 threads.shutDownAll() 停止；通过 threads.start() 启动的所有线程会在脚本被强制停止时自动停止",
+      "other_documented_apis_not_used_by_auto_js": [
+        "threads.currentThread()",
+        "threads.disposable()",
+        "threads.atomic()",
+        "threads.lock()",
+        "sync()"
+      ],
+      "not_assumed": "不假设 interrupt() 能可靠取消 findOne(20000) 或已经进入的点击；不假设 shutDownAll()/exit() 在当前 G2 设计内可用或已授权；不假设 join(3000) 返回等于线程终止"
+    },
+    "auto_js_line_evidence": {
+      "line_8": "let AUTH_WAIT_MS = 20000; 子线程 findOne 最长等待 20000ms",
+      "lines_39_40": "clickDone/clickError 为普通共享变量；无取消标志、无锁/原子同步、无主函数已返回标记",
+      "lines_44_73": "let worker = threads.start(function () { ... }); 子线程启动；其后没有 worker.interrupt()、worker.isAlive() 或 threads.shutDownAll()",
+      "lines_48_49": "textMatches(/允许|立即开始|统一/).findOne(AUTH_WAIT_MS) 可能阻塞等待最多 20000ms",
+      "lines_59_65": "找到按钮后 btn.click()；失败再 btn.clickCenter()；不检查主函数是否已返回/已失败",
+      "lines_67_68": "clickDone = clicked === true; log(...)；点击尝试完成后才设置结果，之后子线程无更多点击语句",
+      "lines_69_72": "catch (e) { clickError = e; log(...); } 捕获后子线程函数结束；此前可能已尝试点击",
+      "lines_75_76": "sleep(300) 让子线程先进入选择器等待",
+      "line_81": "let granted = requestScreenCapture(); 无 try/catch；若此处抛异常，函数立即向外抛出，第 84 行 join 不执行",
+      "line_84": "worker.join(3000); 官方文档：最多等待 3000ms；join 后无 isAlive/interrupt/shutDownAll/取消标志/finally 清理",
+      "lines_86_90": "if (clickError != null) return false; 子线程异常路径返回 false",
+      "lines_94_98": "if (!granted) return false; 请求返回 false 时即使 join 超时且 worker 仍存活也直接返回 false",
+      "lines_100_104": "if (!clickDone) return false; join 超时且 worker 仍在等待时直接返回 false",
+      "lines_106_149": "仅 granted=true 且 clickDone=true 才进入确认循环；循环只调用 findOnce() 不点击；超时返回 false；此时 worker 已执行完点击尝试且其后无点击语句"
+    },
+    "scenario_analysis": [
+      {
+        "case": "1_requestScreenCapture_returns_false",
+        "label": "requestScreenCapture() 返回 false",
+        "main_result": "false（第 94–98 行）",
+        "main_path": "第81行得到 false → 第84行 join(3000) 最多等3000ms；若worker仍在findOne(20000)，join超时 → 第94–98行返回false",
+        "worker_state_at_return": "可能仍存活于 findOne(20000) 等待或后续点击流程；join(3000) 可能仅超时返回，无线程终止确认",
+        "possible_system_auth_click_after_return": true,
+        "conclusion": "可能：是；不能保证返回后不再发生系统授权点击",
+        "basis": "worker 无取消/中断信号；第59/64行点击语句不检查主函数状态；findOne等待窗口可能尚未结束"
+      },
+      {
+        "case": "2_requestScreenCapture_throws",
+        "label": "requestScreenCapture() 抛出异常",
+        "main_result": "抛出异常（不是正常返回）",
+        "main_path": "第81行无 try/catch，异常直接向外抛出；第84行 join(3000) 根本不执行；worker 已在第44行启动",
+        "worker_state_at_return": "worker 仍存活或运行中，完全未等待/未取消",
+        "possible_system_auth_click_after_return": true,
+        "conclusion": "可能：是；主函数因异常退出时 worker 甚至未经 join 等待，后台仍可能点击系统授权按钮",
+        "basis": "auto.js 内无捕获/清理；worker 可在之后 findOne 命中并执行第59/64行点击"
+      },
+      {
+        "case": "3_join_timeout_while_worker_still_waiting_findOne_20000",
+        "label": "worker.join(3000) 返回时 worker 仍在等待 findOne(20000)",
+        "main_result": "false（!granted 或 !clickDone 分支）",
+        "main_path": "官方文档 join(timeout) 最多等待timeout ms；auto.js 未在 join 后调用 isAlive()。若 granted=true 且 clickDone=false，第100–104行返回false；若 granted=false，第94–98行返回false",
+        "worker_state_at_return": "worker 仍可能在 findOne(20000) 等待中或准备执行点击；join 返回不能证明已终止",
+        "possible_system_auth_click_after_return": true,
+        "conclusion": "可能：是；绝不能把 worker.join(3000) 描述为 worker 已终止",
+        "basis": "官方文档 join(timeout) 最多等待timeout毫秒；代码无 isAlive/interrupt/shutDownAll/取消标志"
+      },
+      {
+        "case": "4_worker_finds_button_after_main_returned",
+        "label": "worker 找到授权按钮但主函数已经返回",
+        "main_result": "false 或抛出异常（已返回/已退出）",
+        "main_path": "主函数已根据 !granted/!clickDone/异常返回；worker 闭包独立继续运行",
+        "worker_state_at_return": "worker 仍可执行并找到按钮",
+        "possible_system_auth_click_after_return": true,
+        "conclusion": "可能：是；worker 找到按钮后仍会执行 btn.click() / btn.clickCenter() 并写 clickDone",
+        "basis": "worker 中没有主函数已返回/已失败检查，也无取消标志；auto.setWindowFilter 返回 true 搜索所有窗口，点击语句不依赖主函数当前状态"
+      },
+      {
+        "case": "5_worker_click_fails_or_throws",
+        "label": "worker 点击授权按钮失败或抛异常",
+        "main_result": "主函数可能此前已返回 false/抛异常；或正常继续后读到失败状态",
+        "main_path": "btn.click() 失败会尝试 btn.clickCenter()；均失败则 clickDone=false 后线程函数结束；若 try 内抛异常则 catch 记录 clickError 后线程函数结束，catch 后无更多点击语句",
+        "worker_state_at_return": "该次尝试结束后 worker 终止；但尝试本身可能发生在主函数返回之后",
+        "possible_system_auth_click_after_return": "可能（该次点击尝试）；该次失败/异常后不再重复点击",
+        "conclusion": "该次尝试失败/异常后 worker 会结束；但不能保证该次系统授权点击尝试不会发生在主函数返回之后",
+        "basis": "代码顺序上 catch 后无点击，但 worker 在尝试前未检查主函数状态；若主函数因情况1–3先返回，worker 随后仍可发起该次尝试"
+      },
+      {
+        "case": "6_dialog_disappearance_confirmation_timeout",
+        "label": "授权弹窗消失确认超时",
+        "main_result": "false（第 146–149 行）",
+        "main_path": "仅 granted===true 且 clickDone===true（第94–104行均通过）才进入确认循环；clickDone===true 表示 worker 已执行完点击尝试并在第67行设置结果；其后 worker 仅剩第68行日志；确认循环只调用 findOnce() 不点击；循环超时返回false",
+        "worker_state_at_return": "worker 已完成点击尝试且无剩余点击语句（可能在收尾日志/结束中）",
+        "possible_system_auth_click_after_return": false,
+        "conclusion": "从代码路径看：该特定路径无剩余 worker 点击语句；但该结论不能外推到情况1–5",
+        "basis": "clickDone===true 后子线程不再有 click()/clickCenter() 语句；确认循环自身不点击"
+      }
+    ],
+    "key_distinction": "主线程等待结束 ≠ 子线程真正终止：Thread.join(timeout) 最多等待 timeout 毫秒；worker.join(3000) 返回可能是超时。当前 auto.js 没有在 join 后调用 Thread.isAlive()，也没有调用 Thread.interrupt() 或 threads.shutDownAll()，没有取消标志或 finally 清理。",
+    "g2_failure_system_auth_click_guaranteed_stopped": false,
+    "g2_failure_guarantee_conclusion": "当前 G2 不能保证失败后不再发生系统授权点击。在 requestScreenCapture() 返回 false、requestScreenCapture() 抛异常、worker.join(3000) 仅等待超时、worker 在主函数返回后才找到按钮等路径下，主函数已返回 false 或抛异常，后台授权等待线程仍可能存活，并在之后执行 btn.click()/btn.clickCenter()。",
+    "api_limits": [
+      "官方文档证明 Thread.isAlive()/Thread.interrupt()/threads.shutDownAll()/Thread.join() 存在，并明确 join(timeout) 最多等待 timeout 毫秒",
+      "当前生产 auto.js 未使用 isAlive()/interrupt()/threads.shutDownAll()；worker 是函数局部变量且 autoGrant() 只返回 boolean，调用方无法取得 worker 句柄来确认或取消",
+      "官方文档未明确保证 interrupt() 能立即打断阻塞中的选择器 findOne(20000)，也未明确保证能阻止已进入的点击；不把未验证效果当作结论",
+      "threads.shutDownAll() 是全局停止所有子线程，当前 auto.js 未调用、当前 G2 设计未授权、未在设备验证，不视为已有保证"
+    ],
+    "impact": "G2 原先“失败即终止、后续不再有系统授权点击”的失败闭环不成立；调用方停止游戏流程只阻止进入 G3–G8 的游戏点击，不能阻止后台 worker 稍后点击系统截屏授权按钮。该后台动作不是游戏点击，但可能在失败/异常返回后改变系统授权状态或系统弹窗，干扰后续状态判断，破坏失败可终止、无后续动作的安全前提。即使按官方文档主脚本会等待所有子线程完成后再停止，等待期间 worker 仍可执行点击；主函数返回与子线程终止不是同一事件。",
+    "unresolved_risk": true,
+    "real_click_phase_prohibited": true,
+    "prohibition_statement": "在未解决该线程生命周期风险前，明确禁止进入真实点击阶段。不得以当前 G2 作为真实游戏点击前置安全门禁的最终保证；后续必须单独设计并经审核线程生命周期处理方案（可能涉及修改生产 auto.js 或明确可验证的取消机制），再另行任务书批准。本阶段不修改 auto.js，不提出未经验证的修复实现。",
+    "repair_or_production_change_in_this_phase": false,
+    "device_execution_in_this_phase": false,
+    "system_auth_click_in_this_phase": false,
+    "game_input_in_this_phase": 0
   },
   "forbidden_calls_and_behaviors": [
     "buttonTools.click()（内部会找色后立即点击，绕过 OCR 门禁，禁止用于本次点击）",
@@ -228,9 +395,11 @@
     {
       "id": "G2",
       "name": "系统截屏授权（单次调用、内部判断）与授权后包名复核",
-      "rule": "G1 通过后调用现有 auto.js 默认导出函数 autoGrant() 恰好一次（后续脚本用 let autoGrant = require(\"auto.js\") 取得默认导出；autoGrant 为本地命名，不是新增 API）；外部脚本不预判授权状态、不做外部前置判断，不自行调用 $images.getScreenCaptureOptions() 或 requestScreenCapture()；是否已有授权、是否需要请求系统弹窗、是否点击系统授权按钮全部由 auto.js 内部判断：已授权时内部跳过并返回 true；需要授权时内部请求弹窗并自动点击系统授权按钮，成功返回 true，失败返回 false；仅当严格返回 true 才继续；调用返回后必须再次调用 currentPackage() 检查目标包名（不把陈旧 Activity 当阻塞条件，currentActivity() 仅诊断）；auto.js 内部只可能点击系统截屏授权按钮，不是游戏输入",
+      "rule": "G1 通过后调用现有 auto.js 默认导出函数 autoGrant() 恰好一次（后续脚本用 let autoGrant = require(\"auto.js\") 取得默认导出；autoGrant 为本地命名，不是新增 API）；外部脚本不预判授权状态、不做外部前置判断，不自行调用 $images.getScreenCaptureOptions() 或 requestScreenCapture()；是否已有授权、是否需要请求系统弹窗、是否点击系统授权按钮全部由 auto.js 内部判断：已授权时内部跳过并返回 true；需要授权时内部请求弹窗并自动点击系统授权按钮，成功返回 true，失败返回 false；仅当严格返回 true 才继续；调用返回后必须再次调用 currentPackage() 检查目标包名（不把陈旧 Activity 当阻塞条件，currentActivity() 仅诊断）；auto.js 内部只可能点击系统截屏授权按钮，不是游戏输入。Phase 3.4.28.2 审计补充：当前 auto.js 的 worker.join(3000) 不代表 worker 终止，返回 false 或抛异常后后台授权等待线程仍可能存活并点击系统授权按钮；当前 G2 不能保证失败后不再发生系统授权点击，详见 thread_lifecycle_audit；真实点击阶段禁止",
       "fail_outcome": "STOPPED_NO_CLICK_AUTH_OR_PACKAGE_GATE_FAILED",
-      "click_count": 0
+      "click_count": 0,
+      "post_failure_system_auth_click_guaranteed_stopped": false,
+      "unresolved_thread_lifecycle_risk_ref": "thread_lifecycle_audit"
     },
     {
       "id": "G3",
@@ -342,9 +511,10 @@
     {
       "condition": "autoGrant() 返回非 true、抛异常，或授权处理返回 true 后 currentPackage() 复核失败/异常",
       "gate": "G2",
-      "action": "记录 autoGrant 原始返回值/异常或复核包名；不调用 captureScreen()、不找色/OCR、不点击游戏、不重试 autoGrant()；终止",
+      "action": "记录 autoGrant 原始返回值/异常或复核包名；不调用 captureScreen()、不找色/OCR、不点击游戏、不重试 autoGrant()；终止。注意：当前 auto.js 可能遗留后台授权等待线程，其仍可能稍后点击系统授权按钮；详见 thread_lifecycle_audit；真实点击阶段禁止",
       "click_count": 0,
-      "status": "STOPPED_NO_CLICK_AUTH_OR_PACKAGE_GATE_FAILED"
+      "status": "STOPPED_NO_CLICK_AUTH_OR_PACKAGE_GATE_FAILED",
+      "unresolved_risk_ref": "thread_lifecycle_audit"
     },
     {
       "condition": "captureScreen 异常、返回 null 或截图不可用",
@@ -446,10 +616,14 @@
     "g2_external_precheck_api_added": false,
     "g3_to_g9_rules_unchanged_in_revision": true,
     "helper_ocr_crop_target_button_box_unchanged_in_revision": true,
-    "planning_note": "设计为静态方案，本阶段（3.4.28.1）仅修订 G2 授权调用语义文档，不新增测试脚本、不执行设备脚本、不点击游戏"
+    "thread_lifecycle_audit_completed": true,
+    "thread_lifecycle_risk_unresolved": true,
+    "real_click_phase_prohibited": true,
+    "planning_note": "设计为静态方案，本阶段（3.4.28.2）仅新增 auto.js 授权等待线程生命周期静态审计，不新增测试脚本、不执行设备脚本、不触发系统授权弹窗、不点击游戏、不修改生产代码"
   },
   "acceptance_mapping": {
-    "click_precondition_package_gate": "G1、G2（单次调用 autoGrant()，由内部判断是否已授权/需要弹窗/点击系统授权按钮；返回 true 后复核 currentPackage）、G7 点击前复核（均仅 currentPackage() 阻塞，currentActivity() 仅诊断）",
+    "thread_lifecycle_audit_conclusion": "当前 G2 不能保证失败后不再发生系统授权点击：auto.js 的 worker.join(3000) 不证明 worker 终止，且无 isAlive/interrupt/shutDownAll/取消标志；详见 thread_lifecycle_audit；明确禁止进入真实点击阶段",
+    "click_precondition_package_gate": "G1、G2（单次调用 autoGrant()，由内部判断是否已授权/需要弹窗/点击系统授权按钮；返回 true 后复核 currentPackage）、G7 点击前复核（均仅 currentPackage() 阻塞，currentActivity() 仅诊断）；注意 G2 线程生命周期风险未解决",
     "color_and_ocr_dual_confirmation": "G4 五点找色 + G5 单条精确「进入游戏」OCR 同时通过才允许进入 G8",
     "ocr_bounds_inside_button": "G5 校验局部 bounds 合法并按 +cropOrigin(260,890) 映射屏幕坐标，要求完全位于按钮内区 [256,887,464,964]",
     "failure_and_exception_handling": "failure_handling_matrix 覆盖找色失败、OCR 异常/不匹配、边界越界、包名不符、截图/裁剪/资源释放异常和无法确认，全部 fail-closed 不点击",
