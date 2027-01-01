@@ -1,0 +1,594 @@
+{
+  "schemaVersion": "phase-3.4.9-api-docs.raw.v1",
+  "phase": "3.4.9",
+  "title": "多点找色原生 API 参数契约核查与授权截图时序分析 — MCP 官方文档原始结果",
+  "generatedAtLocal": "2027-01-01T11:45:27+08:00",
+  "note": "本文件保留 MCP api_docs 的全部原始 SSE 响应。当前 Bot.js MCP api_docs 只返回文档索引/URL 元数据，不返回页面正文；随后按 api_docs op=url 返回的官方 URL 抓取官方页面并原样保留 images.findMultiColors 及相关原文（rawHtml + plainText）。",
+  "mcp": {
+    "clientName": "verify-agent",
+    "sessionId": "b364f3ac-7487-4cf1-8453-c2772562859e",
+    "tool": "api_docs",
+    "toolSchema": {
+      "name": "api_docs",
+      "inputSchema": {
+        "properties": {
+          "op": {
+            "type": "string",
+            "description": "engines / index / url / for",
+            "enum": [
+              "engines",
+              "index",
+              "url",
+              "for"
+            ]
+          },
+          "engine": {
+            "type": "string",
+            "description": "rhino=Rhino（推荐） / node=Node.js",
+            "default": "rhino",
+            "enum": [
+              "rhino",
+              "node"
+            ]
+          },
+          "module": {
+            "type": "string",
+            "description": "模块路径，如 globals、input、auto/selector、shellHttp",
+            "maxLength": 128
+          },
+          "tool": {
+            "type": "string",
+            "description": "MCP 工具名，如 accessibility、input、shell_http",
+            "maxLength": 128
+          },
+          "q": {
+            "type": "string",
+            "description": "index 过滤关键字",
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "op"
+        ],
+        "type": "object"
+      },
+      "description": "Bot.js JS API 文档（Rhino / Node.js），不是 MCP 使用手册。op=engines 查看引擎；op=for tool=accessibility 按 MCP 工具取 JS API 文档；op=url engine=rhino module=globals 取指定页；op=index 列模块。",
+      "title": "Bot.js API 文档索引",
+      "annotations": {
+        "title": "Bot.js API 文档索引",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    "deviceScriptExecution": false,
+    "apiDocsCalls": [
+      {
+        "index": 1,
+        "label": "query-01",
+        "requestedQuery": "images.findMultiColors",
+        "transport": "MCP JSON-RPC tools/call",
+        "tool": "api_docs",
+        "arguments": {
+          "op": "index",
+          "engine": "rhino",
+          "q": "images.findMultiColors"
+        },
+        "rawFile": "mcp-query-01.raw.txt",
+        "rawSseResponse": ":\n\nid: 52\nevent: message\ndata: {\"id\":101,\"result\":{\"content\":[{\"text\":\"{\\\"ok\\\":true,\\\"op\\\":\\\"index\\\",\\\"defaultEngine\\\":\\\"rhino\\\",\\\"engine\\\":{\\\"id\\\":\\\"rhino\\\",\\\"label\\\":\\\"Rhino\\\",\\\"recommended\\\":true,\\\"executableByMcp\\\":true,\\\"execution\\\":{\\\"inline\\\":true,\\\"file\\\":true},\\\"baseUrl\\\":\\\"https://docs.botjs.org/rhino/api/\\\",\\\"docsHome\\\":\\\"https://docs.botjs.org/rhino/\\\",\\\"searchHint\\\":\\\"site:docs.botjs.org/rhino <API 名称>\\\"},\\\"count\\\":0,\\\"pages\\\":[]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}},\"jsonrpc\":\"2.0\"}\n\n",
+        "parsedResponse": [
+          {
+            "id": 101,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "ok": true,
+                "op": "index",
+                "defaultEngine": "rhino",
+                "engine": {
+                  "id": "rhino",
+                  "label": "Rhino",
+                  "recommended": true,
+                  "executableByMcp": true,
+                  "execution": {
+                    "inline": true,
+                    "file": true
+                  },
+                  "baseUrl": "https://docs.botjs.org/rhino/api/",
+                  "docsHome": "https://docs.botjs.org/rhino/",
+                  "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+                },
+                "count": 0,
+                "pages": []
+              }
+            },
+            "jsonrpc": "2.0"
+          }
+        ],
+        "httpNote": "HTTP 200; SSE response captured verbatim by Mcp-Post"
+      },
+      {
+        "index": 2,
+        "label": "query-02",
+        "requestedQuery": "images.findMultiColors 参数类型",
+        "transport": "MCP JSON-RPC tools/call",
+        "tool": "api_docs",
+        "arguments": {
+          "op": "index",
+          "engine": "rhino",
+          "q": "images.findMultiColors 参数类型"
+        },
+        "rawFile": "mcp-query-02.raw.txt",
+        "rawSseResponse": ":\n\nid: 53\nevent: message\ndata: {\"id\":102,\"result\":{\"content\":[{\"text\":\"{\\\"ok\\\":true,\\\"op\\\":\\\"index\\\",\\\"defaultEngine\\\":\\\"rhino\\\",\\\"engine\\\":{\\\"id\\\":\\\"rhino\\\",\\\"label\\\":\\\"Rhino\\\",\\\"recommended\\\":true,\\\"executableByMcp\\\":true,\\\"execution\\\":{\\\"inline\\\":true,\\\"file\\\":true},\\\"baseUrl\\\":\\\"https://docs.botjs.org/rhino/api/\\\",\\\"docsHome\\\":\\\"https://docs.botjs.org/rhino/\\\",\\\"searchHint\\\":\\\"site:docs.botjs.org/rhino <API 名称>\\\"},\\\"count\\\":0,\\\"pages\\\":[]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}},\"jsonrpc\":\"2.0\"}\n\n",
+        "parsedResponse": [
+          {
+            "id": 102,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "ok": true,
+                "op": "index",
+                "defaultEngine": "rhino",
+                "engine": {
+                  "id": "rhino",
+                  "label": "Rhino",
+                  "recommended": true,
+                  "executableByMcp": true,
+                  "execution": {
+                    "inline": true,
+                    "file": true
+                  },
+                  "baseUrl": "https://docs.botjs.org/rhino/api/",
+                  "docsHome": "https://docs.botjs.org/rhino/",
+                  "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+                },
+                "count": 0,
+                "pages": []
+              }
+            },
+            "jsonrpc": "2.0"
+          }
+        ],
+        "httpNote": "HTTP 200; SSE response captured verbatim by Mcp-Post"
+      },
+      {
+        "index": 3,
+        "label": "query-03",
+        "requestedQuery": "images.findMultiColors colors 参数格式",
+        "transport": "MCP JSON-RPC tools/call",
+        "tool": "api_docs",
+        "arguments": {
+          "op": "index",
+          "engine": "rhino",
+          "q": "images.findMultiColors colors 参数格式"
+        },
+        "rawFile": "mcp-query-03.raw.txt",
+        "rawSseResponse": ":\n\nid: 54\nevent: message\ndata: {\"id\":103,\"result\":{\"content\":[{\"text\":\"{\\\"ok\\\":true,\\\"op\\\":\\\"index\\\",\\\"defaultEngine\\\":\\\"rhino\\\",\\\"engine\\\":{\\\"id\\\":\\\"rhino\\\",\\\"label\\\":\\\"Rhino\\\",\\\"recommended\\\":true,\\\"executableByMcp\\\":true,\\\"execution\\\":{\\\"inline\\\":true,\\\"file\\\":true},\\\"baseUrl\\\":\\\"https://docs.botjs.org/rhino/api/\\\",\\\"docsHome\\\":\\\"https://docs.botjs.org/rhino/\\\",\\\"searchHint\\\":\\\"site:docs.botjs.org/rhino <API 名称>\\\"},\\\"count\\\":0,\\\"pages\\\":[]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}},\"jsonrpc\":\"2.0\"}\n\n",
+        "parsedResponse": [
+          {
+            "id": 103,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "ok": true,
+                "op": "index",
+                "defaultEngine": "rhino",
+                "engine": {
+                  "id": "rhino",
+                  "label": "Rhino",
+                  "recommended": true,
+                  "executableByMcp": true,
+                  "execution": {
+                    "inline": true,
+                    "file": true
+                  },
+                  "baseUrl": "https://docs.botjs.org/rhino/api/",
+                  "docsHome": "https://docs.botjs.org/rhino/",
+                  "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+                },
+                "count": 0,
+                "pages": []
+              }
+            },
+            "jsonrpc": "2.0"
+          }
+        ],
+        "httpNote": "HTTP 200; SSE response captured verbatim by Mcp-Post"
+      },
+      {
+        "index": 4,
+        "label": "query-04",
+        "requestedQuery": "images.findMultiColors firstColor 参数格式",
+        "transport": "MCP JSON-RPC tools/call",
+        "tool": "api_docs",
+        "arguments": {
+          "op": "index",
+          "engine": "rhino",
+          "q": "images.findMultiColors firstColor 参数格式"
+        },
+        "rawFile": "mcp-query-04.raw.txt",
+        "rawSseResponse": ":\n\nid: 55\nevent: message\ndata: {\"id\":104,\"result\":{\"content\":[{\"text\":\"{\\\"ok\\\":true,\\\"op\\\":\\\"index\\\",\\\"defaultEngine\\\":\\\"rhino\\\",\\\"engine\\\":{\\\"id\\\":\\\"rhino\\\",\\\"label\\\":\\\"Rhino\\\",\\\"recommended\\\":true,\\\"executableByMcp\\\":true,\\\"execution\\\":{\\\"inline\\\":true,\\\"file\\\":true},\\\"baseUrl\\\":\\\"https://docs.botjs.org/rhino/api/\\\",\\\"docsHome\\\":\\\"https://docs.botjs.org/rhino/\\\",\\\"searchHint\\\":\\\"site:docs.botjs.org/rhino <API 名称>\\\"},\\\"count\\\":0,\\\"pages\\\":[]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}},\"jsonrpc\":\"2.0\"}\n\n",
+        "parsedResponse": [
+          {
+            "id": 104,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "ok": true,
+                "op": "index",
+                "defaultEngine": "rhino",
+                "engine": {
+                  "id": "rhino",
+                  "label": "Rhino",
+                  "recommended": true,
+                  "executableByMcp": true,
+                  "execution": {
+                    "inline": true,
+                    "file": true
+                  },
+                  "baseUrl": "https://docs.botjs.org/rhino/api/",
+                  "docsHome": "https://docs.botjs.org/rhino/",
+                  "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+                },
+                "count": 0,
+                "pages": []
+              }
+            },
+            "jsonrpc": "2.0"
+          }
+        ],
+        "httpNote": "HTTP 200; SSE response captured verbatim by Mcp-Post"
+      },
+      {
+        "index": 5,
+        "label": "query-05",
+        "requestedQuery": "images.findMultiColors threshold region",
+        "transport": "MCP JSON-RPC tools/call",
+        "tool": "api_docs",
+        "arguments": {
+          "op": "index",
+          "engine": "rhino",
+          "q": "images.findMultiColors threshold region"
+        },
+        "rawFile": "mcp-query-05.raw.txt",
+        "rawSseResponse": ":\n\nid: 56\nevent: message\ndata: {\"id\":105,\"result\":{\"content\":[{\"text\":\"{\\\"ok\\\":true,\\\"op\\\":\\\"index\\\",\\\"defaultEngine\\\":\\\"rhino\\\",\\\"engine\\\":{\\\"id\\\":\\\"rhino\\\",\\\"label\\\":\\\"Rhino\\\",\\\"recommended\\\":true,\\\"executableByMcp\\\":true,\\\"execution\\\":{\\\"inline\\\":true,\\\"file\\\":true},\\\"baseUrl\\\":\\\"https://docs.botjs.org/rhino/api/\\\",\\\"docsHome\\\":\\\"https://docs.botjs.org/rhino/\\\",\\\"searchHint\\\":\\\"site:docs.botjs.org/rhino <API 名称>\\\"},\\\"count\\\":0,\\\"pages\\\":[]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}},\"jsonrpc\":\"2.0\"}\n\n",
+        "parsedResponse": [
+          {
+            "id": 105,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "ok": true,
+                "op": "index",
+                "defaultEngine": "rhino",
+                "engine": {
+                  "id": "rhino",
+                  "label": "Rhino",
+                  "recommended": true,
+                  "executableByMcp": true,
+                  "execution": {
+                    "inline": true,
+                    "file": true
+                  },
+                  "baseUrl": "https://docs.botjs.org/rhino/api/",
+                  "docsHome": "https://docs.botjs.org/rhino/",
+                  "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+                },
+                "count": 0,
+                "pages": []
+              }
+            },
+            "jsonrpc": "2.0"
+          }
+        ],
+        "httpNote": "HTTP 200; SSE response captured verbatim by Mcp-Post"
+      },
+      {
+        "index": 6,
+        "label": "query-06",
+        "requestedQuery": "images.findMultiColors 颜色字符串 #RRGGBB",
+        "transport": "MCP JSON-RPC tools/call",
+        "tool": "api_docs",
+        "arguments": {
+          "op": "index",
+          "engine": "rhino",
+          "q": "images.findMultiColors 颜色字符串 #RRGGBB"
+        },
+        "rawFile": "mcp-query-06.raw.txt",
+        "rawSseResponse": ":\n\nid: 57\nevent: message\ndata: {\"id\":106,\"result\":{\"content\":[{\"text\":\"{\\\"ok\\\":true,\\\"op\\\":\\\"index\\\",\\\"defaultEngine\\\":\\\"rhino\\\",\\\"engine\\\":{\\\"id\\\":\\\"rhino\\\",\\\"label\\\":\\\"Rhino\\\",\\\"recommended\\\":true,\\\"executableByMcp\\\":true,\\\"execution\\\":{\\\"inline\\\":true,\\\"file\\\":true},\\\"baseUrl\\\":\\\"https://docs.botjs.org/rhino/api/\\\",\\\"docsHome\\\":\\\"https://docs.botjs.org/rhino/\\\",\\\"searchHint\\\":\\\"site:docs.botjs.org/rhino <API 名称>\\\"},\\\"count\\\":0,\\\"pages\\\":[]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}},\"jsonrpc\":\"2.0\"}\n\n",
+        "parsedResponse": [
+          {
+            "id": 106,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "ok": true,
+                "op": "index",
+                "defaultEngine": "rhino",
+                "engine": {
+                  "id": "rhino",
+                  "label": "Rhino",
+                  "recommended": true,
+                  "executableByMcp": true,
+                  "execution": {
+                    "inline": true,
+                    "file": true
+                  },
+                  "baseUrl": "https://docs.botjs.org/rhino/api/",
+                  "docsHome": "https://docs.botjs.org/rhino/",
+                  "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+                },
+                "count": 0,
+                "pages": []
+              }
+            },
+            "jsonrpc": "2.0"
+          }
+        ],
+        "httpNote": "HTTP 200; SSE response captured verbatim by Mcp-Post"
+      },
+      {
+        "index": 7,
+        "label": "resolve-module-url",
+        "requestedQuery": null,
+        "transport": "MCP JSON-RPC tools/call",
+        "tool": "api_docs",
+        "arguments": {
+          "op": "url",
+          "engine": "rhino",
+          "module": "images"
+        },
+        "rawFile": "mcp-query-07.raw.txt",
+        "rawSseResponse": ":\n\nid: 58\nevent: message\ndata: {\"id\":107,\"result\":{\"content\":[{\"text\":\"{\\\"ok\\\":true,\\\"op\\\":\\\"url\\\",\\\"engine\\\":{\\\"id\\\":\\\"rhino\\\",\\\"label\\\":\\\"Rhino\\\",\\\"recommended\\\":true,\\\"executableByMcp\\\":true,\\\"execution\\\":{\\\"inline\\\":true,\\\"file\\\":true},\\\"baseUrl\\\":\\\"https://docs.botjs.org/rhino/api/\\\",\\\"docsHome\\\":\\\"https://docs.botjs.org/rhino/\\\",\\\"searchHint\\\":\\\"site:docs.botjs.org/rhino <API 名称>\\\"},\\\"module\\\":\\\"images\\\",\\\"title\\\":\\\"images - 图片处理\\\",\\\"url\\\":\\\"https://docs.botjs.org/rhino/api/images.html\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ok\":true,\"op\":\"url\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"module\":\"images\",\"title\":\"images - 图片处理\",\"url\":\"https://docs.botjs.org/rhino/api/images.html\"}},\"jsonrpc\":\"2.0\"}\n\n",
+        "parsedResponse": [
+          {
+            "id": 107,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"ok\":true,\"op\":\"url\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"module\":\"images\",\"title\":\"images - 图片处理\",\"url\":\"https://docs.botjs.org/rhino/api/images.html\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "ok": true,
+                "op": "url",
+                "engine": {
+                  "id": "rhino",
+                  "label": "Rhino",
+                  "recommended": true,
+                  "executableByMcp": true,
+                  "execution": {
+                    "inline": true,
+                    "file": true
+                  },
+                  "baseUrl": "https://docs.botjs.org/rhino/api/",
+                  "docsHome": "https://docs.botjs.org/rhino/",
+                  "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+                },
+                "module": "images",
+                "title": "images - 图片处理",
+                "url": "https://docs.botjs.org/rhino/api/images.html"
+              }
+            },
+            "jsonrpc": "2.0"
+          }
+        ],
+        "httpNote": "HTTP 200; SSE response captured verbatim by Mcp-Post"
+      },
+      {
+        "index": 8,
+        "label": "resolve-tool-doc",
+        "requestedQuery": null,
+        "transport": "MCP JSON-RPC tools/call",
+        "tool": "api_docs",
+        "arguments": {
+          "op": "for",
+          "engine": "rhino",
+          "tool": "images"
+        },
+        "rawFile": "mcp-query-08.raw.txt",
+        "rawSseResponse": ":\n\nid: 59\nevent: message\ndata: {\"id\":108,\"result\":{\"content\":[{\"text\":\"{\\\"ok\\\":true,\\\"op\\\":\\\"for\\\",\\\"tool\\\":\\\"images\\\",\\\"prefix\\\":\\\"images\\\",\\\"engine\\\":{\\\"id\\\":\\\"rhino\\\",\\\"label\\\":\\\"Rhino\\\",\\\"recommended\\\":true,\\\"executableByMcp\\\":true,\\\"execution\\\":{\\\"inline\\\":true,\\\"file\\\":true},\\\"baseUrl\\\":\\\"https://docs.botjs.org/rhino/api/\\\",\\\"docsHome\\\":\\\"https://docs.botjs.org/rhino/\\\",\\\"searchHint\\\":\\\"site:docs.botjs.org/rhino <API 名称>\\\"},\\\"count\\\":1,\\\"pages\\\":[{\\\"module\\\":\\\"images\\\",\\\"title\\\":\\\"images - 图片处理\\\",\\\"url\\\":\\\"https://docs.botjs.org/rhino/api/images.html\\\"}]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ok\":true,\"op\":\"for\",\"tool\":\"images\",\"prefix\":\"images\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":1,\"pages\":[{\"module\":\"images\",\"title\":\"images - 图片处理\",\"url\":\"https://docs.botjs.org/rhino/api/images.html\"}]}},\"jsonrpc\":\"2.0\"}\n\n",
+        "parsedResponse": [
+          {
+            "id": 108,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"ok\":true,\"op\":\"for\",\"tool\":\"images\",\"prefix\":\"images\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":1,\"pages\":[{\"module\":\"images\",\"title\":\"images - 图片处理\",\"url\":\"https://docs.botjs.org/rhino/api/images.html\"}]}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "ok": true,
+                "op": "for",
+                "tool": "images",
+                "prefix": "images",
+                "engine": {
+                  "id": "rhino",
+                  "label": "Rhino",
+                  "recommended": true,
+                  "executableByMcp": true,
+                  "execution": {
+                    "inline": true,
+                    "file": true
+                  },
+                  "baseUrl": "https://docs.botjs.org/rhino/api/",
+                  "docsHome": "https://docs.botjs.org/rhino/",
+                  "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+                },
+                "count": 1,
+                "pages": [
+                  {
+                    "module": "images",
+                    "title": "images - 图片处理",
+                    "url": "https://docs.botjs.org/rhino/api/images.html"
+                  }
+                ]
+              }
+            },
+            "jsonrpc": "2.0"
+          }
+        ],
+        "httpNote": "HTTP 200; SSE response captured verbatim by Mcp-Post"
+      },
+      {
+        "index": 9,
+        "label": "list-engines",
+        "requestedQuery": null,
+        "transport": "MCP JSON-RPC tools/call",
+        "tool": "api_docs",
+        "arguments": {
+          "op": "engines"
+        },
+        "rawFile": "mcp-query-09.raw.txt",
+        "rawSseResponse": ":\n\nid: 60\nevent: message\ndata: {\"id\":109,\"result\":{\"content\":[{\"text\":\"{\\\"ok\\\":true,\\\"op\\\":\\\"engines\\\",\\\"defaultEngine\\\":\\\"rhino\\\",\\\"engines\\\":[{\\\"id\\\":\\\"rhino\\\",\\\"label\\\":\\\"Rhino\\\",\\\"recommended\\\":true,\\\"executableByMcp\\\":true,\\\"execution\\\":{\\\"inline\\\":true,\\\"file\\\":true},\\\"baseUrl\\\":\\\"https://docs.botjs.org/rhino/api/\\\",\\\"docsHome\\\":\\\"https://docs.botjs.org/rhino/\\\",\\\"searchHint\\\":\\\"site:docs.botjs.org/rhino <API 名称>\\\"},{\\\"id\\\":\\\"node\\\",\\\"label\\\":\\\"Node.js\\\",\\\"recommended\\\":false,\\\"executableByMcp\\\":true,\\\"execution\\\":{\\\"inline\\\":false,\\\"file\\\":true,\\\"hint\\\":\\\"Node.js 只能通过 script_run_file 执行；inline 会报 StringScriptSource cannot be cast\\\"},\\\"baseUrl\\\":\\\"https://docs.botjs.org/nodejs/api/modules/\\\",\\\"docsHome\\\":\\\"https://docs.botjs.org/nodejs/\\\",\\\"searchHint\\\":\\\"site:docs.botjs.org/nodejs <API 名称>\\\"}]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ok\":true,\"op\":\"engines\",\"defaultEngine\":\"rhino\",\"engines\":[{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},{\"id\":\"node\",\"label\":\"Node.js\",\"recommended\":false,\"executableByMcp\":true,\"execution\":{\"inline\":false,\"file\":true,\"hint\":\"Node.js 只能通过 script_run_file 执行；inline 会报 StringScriptSource cannot be cast\"},\"baseUrl\":\"https://docs.botjs.org/nodejs/api/modules/\",\"docsHome\":\"https://docs.botjs.org/nodejs/\",\"searchHint\":\"site:docs.botjs.org/nodejs <API 名称>\"}]}},\"jsonrpc\":\"2.0\"}\n\n",
+        "parsedResponse": [
+          {
+            "id": 109,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"ok\":true,\"op\":\"engines\",\"defaultEngine\":\"rhino\",\"engines\":[{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},{\"id\":\"node\",\"label\":\"Node.js\",\"recommended\":false,\"executableByMcp\":true,\"execution\":{\"inline\":false,\"file\":true,\"hint\":\"Node.js 只能通过 script_run_file 执行；inline 会报 StringScriptSource cannot be cast\"},\"baseUrl\":\"https://docs.botjs.org/nodejs/api/modules/\",\"docsHome\":\"https://docs.botjs.org/nodejs/\",\"searchHint\":\"site:docs.botjs.org/nodejs <API 名称>\"}]}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "ok": true,
+                "op": "engines",
+                "defaultEngine": "rhino",
+                "engines": [
+                  {
+                    "id": "rhino",
+                    "label": "Rhino",
+                    "recommended": true,
+                    "executableByMcp": true,
+                    "execution": {
+                      "inline": true,
+                      "file": true
+                    },
+                    "baseUrl": "https://docs.botjs.org/rhino/api/",
+                    "docsHome": "https://docs.botjs.org/rhino/",
+                    "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+                  },
+                  {
+                    "id": "node",
+                    "label": "Node.js",
+                    "recommended": false,
+                    "executableByMcp": true,
+                    "execution": {
+                      "inline": false,
+                      "file": true,
+                      "hint": "Node.js 只能通过 script_run_file 执行；inline 会报 StringScriptSource cannot be cast"
+                    },
+                    "baseUrl": "https://docs.botjs.org/nodejs/api/modules/",
+                    "docsHome": "https://docs.botjs.org/nodejs/",
+                    "searchHint": "site:docs.botjs.org/nodejs <API 名称>"
+                  }
+                ]
+              }
+            },
+            "jsonrpc": "2.0"
+          }
+        ],
+        "httpNote": "HTTP 200; SSE response captured verbatim by Mcp-Post"
+      }
+    ],
+    "observations": [
+      "api_docs 的 schema 仅有 op / engine / module / tool / q；没有独立的自由文本 API 参数查询字段。",
+      "六项任务书查询使用 op=index + engine=rhino + q=查询词；当前索引只匹配页面/模块标题，不索引单个 API 方法或参数名，六项均返回 count=0。",
+      "api_docs op=url engine=rhino module=images 返回官方页面 https://docs.botjs.org/rhino/api/images.html。",
+      "api_docs op=for engine=rhino tool=images 同样返回该官方页面。"
+    ]
+  },
+  "officialDocumentation": {
+    "url": "https://docs.botjs.org/rhino/api/images.html",
+    "title": "images - 图片处理与截图、找图找色功能详解 | Bot.js Pro 文档",
+    "retrievedVia": [
+      "web_fetch(mode=content, url=https://docs.botjs.org/rhino/api/images.html)",
+      "PowerShell Invoke-WebRequest GET (static file capture to workspace official-images-page.html)"
+    ],
+    "retrievedAtLocal": "2027-01-01T11:45:27+08:00",
+    "httpStatus": 200,
+    "pageHtmlBytes": 309493,
+    "pageHtmlChars": 286016,
+    "pageHtmlSha256": "82f36ecd27f5b0f853ad4bca12dfb8e16f8855d8be3d02f15352e02343567612",
+    "primarySection": {
+      "anchorId": "images-findmulticolors-img-firstcolor-colors-options",
+      "heading": "images.findMultiColors(img, firstColor, colors[, options])",
+      "rawHtml": "<h2 id=\"images-findmulticolors-img-firstcolor-colors-options\" tabindex=\"-1\">images.findMultiColors(img, firstColor, colors[, options]) <a class=\"header-anchor\" href=\"#images-findmulticolors-img-firstcolor-colors-options\" aria-label=\"Permalink to &quot;images.findMultiColors(img, firstColor, colors\\[, options\\])&quot;\">​</a></h2><ul><li><code>img</code> {<a href=\"./images.html#image\">Image</a>} 要找色的图片</li><li><code>firstColor</code> {number} | {string} 第一个点的颜色</li><li><code>colors</code> {Array} 表示剩下的点相对于第一个点的位置和颜色的数组，数组的每个元素为[x, y, color]</li><li><code>options</code> {Object} 选项，包括： <ul><li><code>region</code> {Array} 找色区域。是一个两个或四个元素的数组。(region[0], region[1])表示找色区域的左上角；region[2]*region[3]表示找色区域的宽高。如果只有region只有两个元素，则找色区域为(region[0], region[1])到图片右下角。如果不指定region选项，则找色区域为整张图片。</li><li><code>threshold</code> {number} 找色时颜色相似度的临界值，范围为0 ~ 255（越小越相似，0为颜色相等，255为任何颜色都能匹配）。默认为4。threshold和浮点数相似度(0.0~1.0)的换算为 similarity = (255 - threshold) / 255.</li></ul></li></ul><p>多点找色，类似于按键精灵的多点找色，其过程如下：</p><ol><li>在图片img中找到颜色firstColor的位置(x0, y0)</li><li>对于数组colors的每个元素[x, y, color]，检查图片img在位置(x + x0, y + y0)上的像素是否是颜色color，是的话返回(x0, y0)，否则继续寻找firstColor的位置，重新执行第1步</li><li>整张图片都找不到时返回<code>null</code></li></ol><p>例如，对于代码<code>images.findMultiColors(img, &quot;#123456&quot;, [[10, 20, &quot;#ffffff&quot;], [30, 40, &quot;#000000&quot;]])</code>，假设图片在(100, 200)的位置的颜色为#123456, 这时如果(110, 220)的位置的颜色为#fffff且(130, 240)的位置的颜色为#000000，则函数返回点(100, 200)。</p><p>如果要指定找色区域，则在options中指定，例如:</p><div class=\"language-js vp-adaptive-theme line-numbers-mode\"><button title=\"Copy Code\" class=\"copy\"></button><span class=\"lang\">js</span><pre class=\"shiki shiki-themes github-light github-dark vp-code\" tabindex=\"0\"><code><span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">var</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\"> p </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\"> images.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">findMultiColors</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(img, </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">&quot;#123456&quot;</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">, [[</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">10</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">, </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">20</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">, </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">&quot;#ffffff&quot;</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">], [</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">30</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">, </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">40</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">, </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">&quot;#000000&quot;</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">]], {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">    region: [</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">0</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">, </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">960</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">, </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">1080</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">, </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">960</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">]</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">});</span></span></code></pre><div class=\"line-numbers-wrapper\" aria-hidden=\"true\"><span class=\"line-number\">1</span><br><span class=\"line-number\">2</span><br><span class=\"line-number\">3</span><br></div></div>",
+      "plainText": "images.findMultiColors(img, firstColor, colors[, options]) ​\n\n- img {Image} 要找色的图片\n\n- firstColor {number} | {string} 第一个点的颜色\n\n- colors {Array} 表示剩下的点相对于第一个点的位置和颜色的数组，数组的每个元素为[x, y, color]\n\n- options {Object} 选项，包括：\n\n- region {Array} 找色区域。是一个两个或四个元素的数组。(region[0], region[1])表示找色区域的左上角；region[2]*region[3]表示找色区域的宽高。如果只有region只有两个元素，则找色区域为(region[0], region[1])到图片右下角。如果不指定region选项，则找色区域为整张图片。\n\n- threshold {number} 找色时颜色相似度的临界值，范围为0 ~ 255（越小越相似，0为颜色相等，255为任何颜色都能匹配）。默认为4。threshold和浮点数相似度(0.0~1.0)的换算为 similarity = (255 - threshold) / 255.\n\n多点找色，类似于按键精灵的多点找色，其过程如下：\n\n- 在图片img中找到颜色firstColor的位置(x0, y0)\n\n- 对于数组colors的每个元素[x, y, color]，检查图片img在位置(x + x0, y + y0)上的像素是否是颜色color，是的话返回(x0, y0)，否则继续寻找firstColor的位置，重新执行第1步\n\n- 整张图片都找不到时返回null\n\n例如，对于代码images.findMultiColors(img, \"#123456\", [[10, 20, \"#ffffff\"], [30, 40, \"#000000\"]])，假设图片在(100, 200)的位置的颜色为#123456, 这时如果(110, 220)的位置的颜色为#fffff且(130, 240)的位置的颜色为#000000，则函数返回点(100, 200)。\n\n如果要指定找色区域，则在options中指定，例如:\n\njs\nvar p = images.findMultiColors(img, \"#123456\", [[10, 20, \"#ffffff\"], [30, 40, \"#000000\"]], {\n    region: [0, 960, 1080, 960]\n});\n\n1\n2\n3",
+      "rawHtmlSha256": "923c73a504638c4ba3d416234386226e02f7c5740b09408fe09563021498759e"
+    },
+    "supportingSections": {
+      "Image": {
+        "anchorId": "image",
+        "heading": "Image",
+        "rawHtml": "<h2 id=\"image\" tabindex=\"-1\">Image <a class=\"header-anchor\" href=\"#image\" aria-label=\"Permalink to &quot;Image&quot;\">​</a></h2><p>表示一张图片，可以是截图的图片，或者本地读取的图片，或者从网络获取的图片。</p><h3 id=\"image-getwidth\" tabindex=\"-1\">Image.getWidth() <a class=\"header-anchor\" href=\"#image-getwidth\" aria-label=\"Permalink to &quot;Image.getWidth()&quot;\">​</a></h3><p>返回以像素为单位图片宽度。</p><h3 id=\"image-getheight\" tabindex=\"-1\">Image.getHeight() <a class=\"header-anchor\" href=\"#image-getheight\" aria-label=\"Permalink to &quot;Image.getHeight()&quot;\">​</a></h3><p>返回以像素为单位的图片高度。</p><h3 id=\"image-getbitmap\" tabindex=\"-1\">Image.getBitmap() <a class=\"header-anchor\" href=\"#image-getbitmap\" aria-label=\"Permalink to &quot;Image.getBitmap()&quot;\">​</a></h3><ul><li>返回 {Bitmap} 返回图片对应的 <code>Bitmap</code> 对象，即图片在内存中的<strong>原始位图数据</strong>。</li></ul><p>可用于 <code>Canvas</code> 绘制、像素级处理、以及 OpenCV / YOLO 等图像推理场景。</p><h3 id=\"image-recycle\" tabindex=\"-1\">Image.recycle() <a class=\"header-anchor\" href=\"#image-recycle\" aria-label=\"Permalink to &quot;Image.recycle()&quot;\">​</a></h3><p>释放当前 <code>Image</code> 对象所占用的内存资源。</p><p><strong>⚠️ 回收规则总览</strong></p><table tabindex=\"0\"><thead><tr><th>Image 来源</th><th>是否需要手动 <code>recycle()</code></th></tr></thead><tbody><tr><td><code>images.captureScreen()</code></td><td>❌ <strong>禁止</strong></td></tr><tr><td>本地文件加载</td><td>✅ <strong>必须</strong></td></tr><tr><td>网络图片</td><td>✅ <strong>必须</strong></td></tr><tr><td>图像处理生成的新 Image</td><td>✅ <strong>必须</strong></td></tr><tr><td>YOLO 绘制结果 Image</td><td>✅ <strong>必须</strong></td></tr></tbody></table><hr><p><strong>自动回收机制（重要）</strong></p><p>由 <code>images.captureScreen()</code> 获取的 <code>Image</code> 对象属于<strong>自动回收资源</strong>， <strong>不需要，也不建议</strong>手动调用 <code>recycle()</code>。</p><p>在连续或循环截图的场景中，如果屏幕画面没有发生变化， <code>images.captureScreen()</code> <strong>可能会返回同一个 <code>Image</code> 对象实例</strong>（共享对象）。</p><p>如果你在上一帧截图后调用了 <code>recycle()</code>， 下一次获取到的仍然是这个<strong>已被释放的 Image 对象</strong>， 将导致后续图像操作抛出异常或直接崩溃。</p><p>👉 <strong>结论：对 <code>images.captureScreen()</code> 返回的 Image，请勿手动回收。</strong></p><hr><p><strong>需要手动回收的情况</strong></p><p>以下方式创建的 <code>Image</code> 对象，<strong>在使用完毕后必须调用 <code>recycle()</code></strong>， 否则可能导致内存持续占用，最终引发内存泄漏：</p><ul><li>从本地文件读取的图片</li><li>从网络加载的图片</li><li>通过裁剪、缩放、复制等图像处理接口生成的新 <code>Image</code></li><li>通过<strong>非 <code>images.captureScreen()</code></strong> 的其他方式获取的截图</li></ul><hr><h3 id=\"image-saveto-path\" tabindex=\"-1\">Image.saveTo(path) <a class=\"header-anchor\" href=\"#image-saveto-path\" aria-label=\"Permalink to &quot;Image.saveTo(path)&quot;\">​</a></h3><ul><li><code>path</code> {string} 路径</li></ul><p>把图片保存到路径path。（如果文件存在则覆盖）</p><h3 id=\"image-pixel-x-y\" tabindex=\"-1\">Image.pixel(x, y) <a class=\"header-anchor\" href=\"#image-pixel-x-y\" aria-label=\"Permalink to &quot;Image.pixel(x, y)&quot;\">​</a></h3><ul><li><code>x</code> {number} 横坐标</li><li><code>y</code> {number} 纵坐标</li></ul><p>返回图片image在点(x, y)处的像素的ARGB值。</p><p>该值的格式为0xAARRGGBB，是一个&quot;32位整数&quot;(虽然JavaScript中并不区分整数类型和其他数值类型)。</p><p>坐标系以图片左上角为原点。以图片左侧边为y轴，上侧边为x轴。</p>",
+        "plainText": "Image ​\n\n表示一张图片，可以是截图的图片，或者本地读取的图片，或者从网络获取的图片。\n\nImage.getWidth() ​\n\n返回以像素为单位图片宽度。\n\nImage.getHeight() ​\n\n返回以像素为单位的图片高度。\n\nImage.getBitmap() ​\n\n- 返回 {Bitmap} 返回图片对应的 Bitmap 对象，即图片在内存中的原始位图数据。\n\n可用于 Canvas 绘制、像素级处理、以及 OpenCV / YOLO 等图像推理场景。\n\nImage.recycle() ​\n\n释放当前 Image 对象所占用的内存资源。\n\n⚠️ 回收规则总览\n\nImage 来源是否需要手动 recycle()\n\nimages.captureScreen()❌ 禁止\n\n本地文件加载✅ 必须\n\n网络图片✅ 必须\n\n图像处理生成的新 Image✅ 必须\n\nYOLO 绘制结果 Image✅ 必须\n\n自动回收机制（重要）\n\n由 images.captureScreen() 获取的 Image 对象属于自动回收资源， 不需要，也不建议手动调用 recycle()。\n\n在连续或循环截图的场景中，如果屏幕画面没有发生变化， images.captureScreen() 可能会返回同一个 Image 对象实例（共享对象）。\n\n如果你在上一帧截图后调用了 recycle()， 下一次获取到的仍然是这个已被释放的 Image 对象， 将导致后续图像操作抛出异常或直接崩溃。\n\n👉 结论：对 images.captureScreen() 返回的 Image，请勿手动回收。\n\n需要手动回收的情况\n\n以下方式创建的 Image 对象，在使用完毕后必须调用 recycle()， 否则可能导致内存持续占用，最终引发内存泄漏：\n\n- 从本地文件读取的图片\n\n- 从网络加载的图片\n\n- 通过裁剪、缩放、复制等图像处理接口生成的新 Image\n\n- 通过非 images.captureScreen() 的其他方式获取的截图\n\nImage.saveTo(path) ​\n\n- path {string} 路径\n\n把图片保存到路径path。（如果文件存在则覆盖）\n\nImage.pixel(x, y) ​\n\n- x {number} 横坐标\n\n- y {number} 纵坐标\n\n返回图片image在点(x, y)处的像素的ARGB值。\n\n该值的格式为0xAARRGGBB，是一个\"32位整数\"(虽然JavaScript中并不区分整数类型和其他数值类型)。\n\n坐标系以图片左上角为原点。以图片左侧边为y轴，上侧边为x轴。",
+        "rawHtmlSha256": "51f249ea546199f9da41df9484b979d2fa85acb3fa61648e012583c1db745ad7"
+      },
+      "Point": {
+        "anchorId": "point",
+        "heading": "Point",
+        "rawHtml": "<h2 id=\"point\" tabindex=\"-1\">Point <a class=\"header-anchor\" href=\"#point\" aria-label=\"Permalink to &quot;Point&quot;\">​</a></h2><p>findColor, findImage返回的对象。表示一个点（坐标）。</p><h3 id=\"point-x\" tabindex=\"-1\">Point.x <a class=\"header-anchor\" href=\"#point-x\" aria-label=\"Permalink to &quot;Point.x&quot;\">​</a></h3><p>横坐标。</p><h3 id=\"point-y\" tabindex=\"-1\">Point.y <a class=\"header-anchor\" href=\"#point-y\" aria-label=\"Permalink to &quot;Point.y&quot;\">​</a></h3><p>纵坐标。</p>",
+        "plainText": "Point ​\n\nfindColor, findImage返回的对象。表示一个点（坐标）。\n\nPoint.x ​\n\n横坐标。\n\nPoint.y ​\n\n纵坐标。",
+        "rawHtmlSha256": "50760907366646897f6587cc1583a804e31a106b7d34da83631f2a24673e9dbc"
+      },
+      "images.captureScreen()": {
+        "anchorId": "images-capturescreen",
+        "heading": "images.captureScreen()",
+        "rawHtml": "<h2 id=\"images-capturescreen\" tabindex=\"-1\">images.captureScreen() <a class=\"header-anchor\" href=\"#images-capturescreen\" aria-label=\"Permalink to &quot;images.captureScreen()&quot;\">​</a></h2><ul><li>返回 {<a href=\"./images.html#image\">Image</a>}</li></ul><p>截取当前屏幕并返回一个Image对象，此对象不需要<code>Image.recycle()</code>手动回收。</p><p>没有截图权限时执行该函数会抛出SecurityException。</p><p>该函数不会返回null，两次调用可能返回相同的Image对象。这是因为设备截图的更新需要一定的时间，短时间内（一般来说是16ms）连续调用则会返回同一张截图。</p><p>截图需要转换为Bitmap格式，从而该函数执行需要一定的时间(0~20ms)。</p><p>另外在requestScreenCapture()执行成功后需要一定时间后才有截图可用，因此如果立即调用captureScreen()，会等待一定时间后(一般为几百ms)才返回截图。</p><p>例子:</p><div class=\"language-js vp-adaptive-theme line-numbers-mode\"><button title=\"Copy Code\" class=\"copy\"></button><span class=\"lang\">js</span><pre class=\"shiki shiki-themes github-light github-dark vp-code\" tabindex=\"0\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D;\">// 请求横屏截图</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">requestScreenCapture</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">true</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">);</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D;\">// 截图</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">var</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\"> img </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">=</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\"> captureScreen</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">();</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D;\">// 获取在点(100, 100)的颜色值</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">var</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\"> color </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\"> images.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">pixel</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(img, </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">100</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">, </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">100</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">);</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D;\">// 显示该颜色值</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">toastLog</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(colors.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">toString</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(color));</span></span></code></pre><div class=\"line-numbers-wrapper\" aria-hidden=\"true\"><span class=\"line-number\">1</span><br><span class=\"line-number\">2</span><br><span class=\"line-number\">3</span><br><span class=\"line-number\">4</span><br><span class=\"line-number\">5</span><br><span class=\"line-number\">6</span><br><span class=\"line-number\">7</span><br><span class=\"line-number\">8</span><br></div></div><p>该函数也可以作为全局函数使用。</p>",
+        "plainText": "images.captureScreen() ​\n\n- 返回 {Image}\n\n截取当前屏幕并返回一个Image对象，此对象不需要Image.recycle()手动回收。\n\n没有截图权限时执行该函数会抛出SecurityException。\n\n该函数不会返回null，两次调用可能返回相同的Image对象。这是因为设备截图的更新需要一定的时间，短时间内（一般来说是16ms）连续调用则会返回同一张截图。\n\n截图需要转换为Bitmap格式，从而该函数执行需要一定的时间(0~20ms)。\n\n另外在requestScreenCapture()执行成功后需要一定时间后才有截图可用，因此如果立即调用captureScreen()，会等待一定时间后(一般为几百ms)才返回截图。\n\n例子:\n\njs\n// 请求横屏截图\nrequestScreenCapture(true);\n// 截图\nvar img = captureScreen();\n// 获取在点(100, 100)的颜色值\nvar color = images.pixel(img, 100, 100);\n// 显示该颜色值\ntoastLog(colors.toString(color));\n\n1\n2\n3\n4\n5\n6\n7\n8\n\n该函数也可以作为全局函数使用。",
+        "rawHtmlSha256": "daae409f0313f286955bb3852aaaf03a6e48fcf25bbaa55825847e7b92d3dac1"
+      },
+      "images.requestScreenCapture([landscape])": {
+        "anchorId": "images-requestscreencapture-landscape",
+        "heading": "images.requestScreenCapture([landscape])",
+        "rawHtml": "<h2 id=\"images-requestscreencapture-landscape\" tabindex=\"-1\">images.requestScreenCapture([landscape]) <a class=\"header-anchor\" href=\"#images-requestscreencapture-landscape\" aria-label=\"Permalink to &quot;images.requestScreenCapture(\\[landscape\\])&quot;\">​</a></h2><ul><li><code>landscape</code> {boolean} 布尔值， 表示将要执行的截屏是否为横屏。如果landscape为false, 则表示竖屏截图; true为横屏截图。</li></ul><p>向系统申请屏幕截图权限，返回是否请求成功。</p><p>第一次使用该函数会弹出截图权限请求，建议选择“总是允许”。（某些系统没有总是允许选项）</p><p>这个函数只是申请截图权限，并不会真正执行截图，真正的截图函数是<code>captureScreen()</code>。</p><p>该函数在截图脚本中只需执行一次，而无需每次调用<code>captureScreen()</code>都调用一次；若已有截图权限，则抛出异常。</p><p><strong>如果不指定landscape值，则截图方向由当前设备屏幕方向决定</strong>，因此务必注意执行该函数时的屏幕</p><p>截图权限无法在脚本引擎之间共享。</p><p>建议在本软件界面运行该函数，在其他软件界面运行时容易出现一闪而过的黑屏现象；另外，<strong>某些定制ROM或者高版本Android不允许在后台弹出界面，在后台运行此函数时可能会一直阻塞</strong>。</p><p>示例:</p><div class=\"language-js vp-adaptive-theme line-numbers-mode\"><button title=\"Copy Code\" class=\"copy\"></button><span class=\"lang\">js</span><pre class=\"shiki shiki-themes github-light github-dark vp-code\" tabindex=\"0\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D;\">// 请求截图</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">if</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">!</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">requestScreenCapture</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">()){</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">    toastLog</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">&quot;请求截图失败&quot;</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">);</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">    exit</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">();</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">}</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D;\">// 连续截图10张图片(间隔1秒)并保存到存储卡目录</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">for</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">var</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\"> i </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">=</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\"> 0</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">; i </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">&lt;</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\"> 10</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">; i</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">++</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">){</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">    captureScreen</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">&quot;/sdcard/screen_capture_&quot;</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\"> +</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\"> i </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">+</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\"> &quot;.png&quot;</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">);</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">    sleep</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">1000</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">);</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">}</span></span></code></pre><div class=\"line-numbers-wrapper\" aria-hidden=\"true\"><span class=\"line-number\">1</span><br><span class=\"line-number\">2</span><br><span class=\"line-number\">3</span><br><span class=\"line-number\">4</span><br><span class=\"line-number\">5</span><br><span class=\"line-number\">6</span><br><span class=\"line-number\">7</span><br><span class=\"line-number\">8</span><br><span class=\"line-number\">9</span><br><span class=\"line-number\">10</span><br></div></div><p>该函数也可以作为全局函数使用。</p>",
+        "plainText": "images.requestScreenCapture([landscape]) ​\n\n- landscape {boolean} 布尔值， 表示将要执行的截屏是否为横屏。如果landscape为false, 则表示竖屏截图; true为横屏截图。\n\n向系统申请屏幕截图权限，返回是否请求成功。\n\n第一次使用该函数会弹出截图权限请求，建议选择“总是允许”。（某些系统没有总是允许选项）\n\n这个函数只是申请截图权限，并不会真正执行截图，真正的截图函数是captureScreen()。\n\n该函数在截图脚本中只需执行一次，而无需每次调用captureScreen()都调用一次；若已有截图权限，则抛出异常。\n\n如果不指定landscape值，则截图方向由当前设备屏幕方向决定，因此务必注意执行该函数时的屏幕\n\n截图权限无法在脚本引擎之间共享。\n\n建议在本软件界面运行该函数，在其他软件界面运行时容易出现一闪而过的黑屏现象；另外，某些定制ROM或者高版本Android不允许在后台弹出界面，在后台运行此函数时可能会一直阻塞。\n\n示例:\n\njs\n// 请求截图\nif(!requestScreenCapture()){\n    toastLog(\"请求截图失败\");\n    exit();\n}\n// 连续截图10张图片(间隔1秒)并保存到存储卡目录\nfor(var i = 0; i < 10; i++){\n    captureScreen(\"/sdcard/screen_capture_\" + i + \".png\");\n    sleep(1000);\n}\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n\n该函数也可以作为全局函数使用。",
+        "rawHtmlSha256": "c90b038cf2be080248f93641c5a083a13c55e4333ce787608fb88c6f0215e7ef"
+      }
+    }
+  }
+}

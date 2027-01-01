@@ -1,0 +1,482 @@
+{
+  "schemaVersion": "phase-3.4.9-result.v1",
+  "phase": "3.4.9",
+  "taskName": "多点找色原生 API 参数契约核查与授权截图时序分析",
+  "executedAtLocal": "2027-01-01T11:45:27+08:00",
+  "mode": "STATIC_ANALYSIS_ONLY",
+  "verdict": "NEEDS ANALYSIS",
+  "verdictCode": "NEEDS_ANALYSIS",
+  "verdictSummary": "已完成 MCP 官方文档查询原文留存、四个源码文件的静态数据流核对、Phase 3.4.7/3.4.8 授权截图时序分析，并提出不增加复杂结构的最小修正方案。官方文档支持 #RRGGBB 字符串直接作为颜色参数（firstColor 明确 number|string，偏移颜色示例为字符串；偏移颜色未单独标注类型），未要求颜色转换；因此 image.js 缺少转换不能依据官方文档直接判为缺陷。但实际运行中原生 images.findMultiColors 对 #92dd48 抛出 IllegalArgumentException: illegal color，官方资料不足以解释原因，阶段判定 NEEDS ANALYSIS，不猜测、不改代码、不把颜色转整数。",
+  "baseline": {
+    "repository": "habppygh/botjs-color-scaffold",
+    "branch": "main",
+    "headAtStart": "fd73a62ad6a034ff601bd48b16539d3933054a38",
+    "sourceFiles": {
+      "main.js": {
+        "bytes": 9269,
+        "md5": "6832e0f5908df813cc100e58e5d97375",
+        "sha256": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020"
+      },
+      "button.js": {
+        "bytes": 5161,
+        "md5": "689cc55456fa35b8da9ff54f31defff8",
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+      },
+      "image.js": {
+        "bytes": 15476,
+        "md5": "aae74d0e8fbebd6b88cb7132fb2ef7ee",
+        "sha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f"
+      },
+      "auto.js": {
+        "bytes": 2865,
+        "md5": "c97cce8673c9369d2e05a6e4181c3c87",
+        "sha256": "a8cb20ae97fa98dd5e1c38d3fb6f93541d3d3dc5e2e5c2d658049c882e2bd5f9"
+      }
+    }
+  },
+  "scopeAndBoundaries": {
+    "deviceConnectedForTask": false,
+    "enginesRunFile": 0,
+    "deviceScriptsExecuted": 0,
+    "imagesFindMultiColorsCalls": 0,
+    "screenCapturePermissionRequests": 0,
+    "adbCommands": 0,
+    "adbInput": 0,
+    "systemSettingsChanges": 0,
+    "productionFileModifications": 0,
+    "existingFileModifications": 0,
+    "zipCreated": false,
+    "notes": "仅做 MCP 只读文档查询、官方页面静态抓取和本地源码/历史证据读取；未连接设备，未运行任何脚本，未修改生产代码或 Helper。"
+  },
+  "officialApiContract": {
+    "mcpTool": "api_docs",
+    "mcpSchemaSummary": "op: engines/index/url/for；engine: rhino/node；module: 模块路径；tool: MCP 工具名；q: index 过滤关键字（maxLength 64）。",
+    "rawEvidenceFile": "evidence/phase-3.4.9-api-docs.raw.json",
+    "mcpLookup": {
+      "requestedQueries": [
+        "images.findMultiColors",
+        "images.findMultiColors 参数类型",
+        "images.findMultiColors colors 参数格式",
+        "images.findMultiColors firstColor 参数格式",
+        "images.findMultiColors threshold region",
+        "images.findMultiColors 颜色字符串 #RRGGBB"
+      ],
+      "method": "MCP tools/call api_docs {op:'index', engine:'rhino', q:'<查询词>'}",
+      "result": "六项 op=index 查询均返回 count=0（当前 api_docs 索引只匹配页面/模块标题，不索引具体方法名或参数名）。",
+      "documentResolution": "api_docs {op:'url', engine:'rhino', module:'images'} 与 {op:'for', engine:'rhino', tool:'images'} 均返回官方页面 https://docs.botjs.org/rhino/api/images.html。",
+      "pageBodyRetrieval": "api_docs 未返回页面正文，因此按该官方 URL 以静态 HTTPS GET / web_fetch 抓取页面；raw.json 保留页面 HTML SHA-256、images.findMultiColors 章节原始 HTML 与转换后的原文，以及 Image / Point / captureScreen / requestScreenCapture 相关原文。",
+      "officialPage": {
+        "url": "https://docs.botjs.org/rhino/api/images.html",
+        "title": "images - 图片处理与截图、找图找色功能详解 | Bot.js Pro 文档",
+        "httpStatus": 200,
+        "pageHtmlBytes": 309493,
+        "pageHtmlChars": 286030,
+        "pageHtmlSha256": "82f36ecd27f5b0f853ad4bca12dfb8e16f8855d8be3d02f15352e02343567612",
+        "primarySectionAnchor": "images-findmulticolors-img-firstcolor-colors-options"
+      }
+    },
+    "officialQuotes": [
+      "images.findMultiColors(img, firstColor, colors[, options])",
+      "img {Image} 要找色的图片",
+      "firstColor {number} | {string} 第一个点的颜色",
+      "colors {Array} 表示剩下的点相对于第一个点的位置和颜色的数组，数组的每个元素为[x, y, color]",
+      "options {Object} 选项，包括： region {Array} ... (region[0], region[1])表示找色区域的左上角；region[2]*region[3]表示找色区域的宽高。如果只有region只有两个元素，则找色区域为(region[0], region[1])到图片右下角。如果不指定region选项，则找色区域为整张图片。",
+      "threshold {number} 找色时颜色相似度的临界值，范围为0 ~ 255（越小越相似，0为颜色相等，255为任何颜色都能匹配）。默认为4。threshold和浮点数相似度(0.0~1.0)的换算为 similarity = (255 - threshold) / 255.",
+      "对于数组colors的每个元素[x, y, color]，检查图片img在位置(x + x0, y + y0)上的像素是否是颜色color，是的话返回(x0, y0)，否则继续寻找firstColor的位置，重新执行第1步；整张图片都找不到时返回null",
+      "例如，对于代码images.findMultiColors(img, \"#123456\", [[10, 20, \"#ffffff\"], [30, 40, \"#000000\"]])，假设图片在(100, 200)的位置的颜色为#123456, 这时如果(110, 220)的位置的颜色为#fffff且(130, 240)的位置的颜色为#000000，则函数返回点(100, 200)。"
+    ],
+    "parameterContract": [
+      {
+        "parameter": "img",
+        "officialType": "{Image}",
+        "officialDescription": "要找色的图片",
+        "contract": "Image 对象（模块定义：表示一张图片，可以是截图、本地读取或网络获取的图片）。",
+        "status": "CONFIRMED"
+      },
+      {
+        "parameter": "firstColor",
+        "officialType": "{number} | {string}",
+        "officialDescription": "第一个点的颜色",
+        "contract": "明确支持 number 或 string 两种类型；官方示例直接使用 \"#123456\" 这样的 #RRGGBB 字符串。",
+        "status": "CONFIRMED"
+      },
+      {
+        "parameter": "colors",
+        "officialType": "{Array}",
+        "officialDescription": "剩下的点相对于第一个点的位置和颜色的数组，每个元素为[x, y, color]",
+        "contract": "数组，每个元素为三元组 [x, y, color]；表示相对第一个点的位置和颜色。",
+        "status": "CONFIRMED",
+        "gaps": [
+          "官方该节未说明空数组时的行为。"
+        ]
+      },
+      {
+        "parameter": "colors[i][0] (x / dx)",
+        "officialType": "OFFICIAL_DOC_NOT_SPECIFIED（未单独给出 {number} 标注）",
+        "officialDescription": "数组元素为 [x, y, color]；算法检查位置 (x + x0, y + y0)；示例使用整数 10/30。",
+        "contract": "官方将其描述为相对位置 x 并与起始坐标相加，示例为整数；未单独声明 JS 类型/是否允许小数。",
+        "status": "OFFICIAL_DOC_NOT_SPECIFIED"
+      },
+      {
+        "parameter": "colors[i][1] (y / dy)",
+        "officialType": "OFFICIAL_DOC_NOT_SPECIFIED（未单独给出 {number} 标注）",
+        "officialDescription": "数组元素为 [x, y, color]；算法检查位置 (x + x0, y + y0)；示例使用整数 20/40。",
+        "contract": "官方将其描述为相对位置 y 并与起始坐标相加，示例为整数；未单独声明 JS 类型/是否允许小数。",
+        "status": "OFFICIAL_DOC_NOT_SPECIFIED"
+      },
+      {
+        "parameter": "colors[i][2] (color)",
+        "officialType": "OFFICIAL_DOC_NOT_SPECIFIED（未单独标注类型）",
+        "officialDescription": "数组元素为 [x, y, color]；官方示例偏移颜色使用 \"#ffffff\"、\"#000000\" 字符串。",
+        "contract": "不能假定与 firstColor 的 {number}|{string} 声明完全相同；官方未对 colors[i][2] 单独写类型，但示例直接使用 #RRGGBB 字符串。",
+        "status": "OFFICIAL_DOC_NOT_SPECIFIED"
+      },
+      {
+        "parameter": "options.region",
+        "officialType": "{Array}",
+        "officialDescription": "两个或四个元素的数组；(region[0], region[1]) 为左上角；region[2]*region[3] 为宽高；两个元素时从左上角到图片右下角；不指定时为整张图片。",
+        "contract": "支持 2 元素或 4 元素数组；我们的 [240,870,240,110] 为 4 元素 x=240,y=870,w=240,h=110，符合结构。",
+        "status": "CONFIRMED_STRUCTURE",
+        "gaps": [
+          "该节未显式写出单位“像素/px”，但坐标语义为图片坐标；单位明确文字标记 OFFICIAL_DOC_NOT_SPECIFIED。"
+        ]
+      },
+      {
+        "parameter": "options.threshold",
+        "officialType": "{number}",
+        "officialDescription": "范围为 0 ~ 255；越小越相似，0 为颜色相等，255 为任何颜色都能匹配；默认 4；similarity = (255 - threshold) / 255。",
+        "contract": "数字，0~255；本次传入 50 在合法范围内。",
+        "status": "CONFIRMED"
+      },
+      {
+        "parameter": "return value",
+        "officialType": "返回匹配点 (x0, y0) 或 null；正式 {Point}/{null} 类型标注未在该节单独给出",
+        "officialDescription": "匹配成功返回 (x0, y0)，整张图片找不到时返回 null；Point 章节描述 Point.x/Point.y 为坐标。",
+        "contract": "匹配时返回匹配起始点坐标对象（可使用 point.x / point.y；button.js 已按此使用）；未找到返回 null。",
+        "status": "CONFIRMED_BEHAVIOR_ONLY",
+        "gaps": [
+          "该节未显式写出返回类型注解 {Point}；Point 章节文字仅列举 findColor、findImage。"
+        ]
+      }
+    ],
+    "colorParameterAnswers": {
+      "firstColorSupportedTypes": "官方明确 {number} | {string}；示例直接使用 \"#123456\"。",
+      "offsetColorSupportedTypes": "官方未单独标注 colors[i][2] 类型（OFFICIAL_DOC_NOT_SPECIFIED）；但该节示例直接使用 \"#ffffff\"、\"#000000\" 字符串。不能假定与 firstColor 规则完全相同，也不能断言只支持整数。",
+      "isHexRRGGBBSupportedDirectly": "官方示例直接使用 #RRGGBB 字符串（firstColor \"#123456\"；偏移颜色 \"#ffffff\"、\"#000000\"），文档未展示任何转换步骤；按文档示例，字符串可直接传入。",
+      "decimalHexIntegerRequirement": "官方该节未要求转换为十进制整数或十六进制整数；firstColor 允许 number|string；对 number 的具体进制/范围编码该节未展开（OFFICIAL_DOC_NOT_SPECIFIED）；示例使用 #RRGGBB 字符串。",
+      "officialConversionMethod": "OFFICIAL_DOC_NOT_SPECIFIED：该节没有规定颜色转换方法，也没有要求把 #RRGGBB 转成整数；示例直接传字符串。",
+      "why92dd48ThrewNativeException": "OFFICIAL_DOC_NOT_SPECIFIED / 无法确定。官方文档示例支持 #RRGGBB 字符串且未要求转换，因此官方资料不足以解释为何本次原生 images.findMultiColors 对第一个偏移颜色 #92dd48 抛出 IllegalArgumentException: illegal color: #92dd48。不能仅凭异常断言 #92dd48 本身非法，也不能推断是 native 缺陷、字符串类型问题或特定颜色值问题；需 ChatGPT 决定下一步，不得猜测或自行转换。"
+    }
+  },
+  "codeDataFlow": {
+    "chain": [
+      "main.js:12 ENTER_THRESHOLD_OVERRIDE = 50",
+      "main.js:15 ENTER_GAME_HELPER 原始格式 2 字符串：\"#55b335\",[[2,-27,\"#92dd48\"],...],{region:[240,870,240,110],threshold:[26]}",
+      "main.js:129 buttonTools.click(beforeImage, ENTER_GAME_HELPER, {threshold: 50})",
+      "button.js:70-82 resolveConfig(data): typeof data === 'string' → imageTools.parseHelperFormat(data)",
+      "image.js:472-496 parseHelperFormat(text): trim、去末尾分号；以双引号开头 → parseFormat2(source)",
+      "image.js:361-469 parseFormat2(text): 解析 firstColor，颜色点正则匹配 [dx,dy,\"color\"]；normalizeHexColor 统一为小写 #rrggbb 字符串；dx/dy parseInt 十进制整数；validateColorPoints；解析 options.region 与 threshold；返回 {firstColor, colors, region, threshold, meta}",
+      "button.js:120-136 findButton: resolveThreshold 得到原始 26、实际 50；调用 imageTools.findMultiColors(img, config.firstColor, config.colors, {region: config.region, threshold: thresholds.actual})",
+      "image.js:183-199 findMultiColors: 仅做 img 非空、validateFirstColor、validateColorPoints、validateOptions 校验和日志；随后原样调用 images.findMultiColors(img, firstColor, colors, options)"
+    ],
+    "parsedActualValues": {
+      "firstColor": "#55b335 (string)",
+      "colors": [
+        [
+          2,
+          -27,
+          "#92dd48"
+        ],
+        [
+          -87,
+          -32,
+          "#caf069"
+        ],
+        [
+          88,
+          22,
+          "#8fcf48"
+        ],
+        [
+          -80,
+          36,
+          "#127410"
+        ],
+        [
+          49,
+          0,
+          "#51ab32"
+        ],
+        [
+          50,
+          72,
+          "#89323a"
+        ],
+        [
+          -154,
+          35,
+          "#bfb361"
+        ],
+        [
+          -112,
+          -43,
+          "#827542"
+        ]
+      ],
+      "options": {
+        "region": [
+          240,
+          870,
+          240,
+          110
+        ],
+        "threshold": 50
+      }
+    },
+    "nativeCallActualArguments": "images.findMultiColors(img, \"#55b335\", [[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]], {region:[240,870,240,110], threshold:50})",
+    "validationPerformed": {
+      "isValidColor": "image.js:36-49：number 必须是 0..0xFFFFFF 的整数，或 string 匹配 /^#?[0-9a-fA-F]{6}$/；只校验，不转换。",
+      "normalizeHexColor": "image.js:52-68：只做字符串 trim、补/保留 #、转小写；不转数字。Enter Helper 颜色原本已是小写，因此输出与输入文本相同。",
+      "validateColorPoints": "image.js:137-161：检查 colors 非空、每项数组长度3、dx/dy 为有限整数、item[2] isValidColor；不修改颜色值。",
+      "validateFirstColor": "image.js:130-134：isValidColor(firstColor)；不修改颜色值。",
+      "validateOptions": "image.js:164-180：region 必须 4 个整数且位于 720x1280 内，threshold 必须是 0~255 数字；不转换颜色。"
+    },
+    "answers": {
+      "doesImageJsOnlyValidateStringsAndPassOriginalToNative": true,
+      "explanation": "是（更精确地说：normalizeHexColor 做字符串规范化，确保小写并带 #；除此以外不做数字/整数转换；findMultiColors 将 firstColor、colors、options 原样传给原生 images.findMultiColors）。本次颜色原本已是 #rrggbb 小写字符串，规范化后值不变，原生实际收到 \"#92dd48\" 字符串。",
+      "doesImageJsLackRequiredColorConversion": "依据当前官方文档无法判定为缺失：官方示例直接传 #RRGGBB 字符串且未规定转换方法。但官方文档与原生运行结果不一致，原因未知；在 ChatGPT 明确决定前，不修改 image.js，不自行把颜色转成整数。",
+      "firstColorVsOffsetColorFormalContract": "firstColor 明确 {number}|{string}；colors[i][2] 未单独标注类型（OFFICIAL_DOC_NOT_SPECIFIED），但官方示例偏移颜色也直接使用 #RRGGBB 字符串。不能假定两者类型规则完全相同，也不能假定偏移只接受 number。",
+      "exceptionPinpoint": "原生异常信息 illegal color: #92dd48 指向 Helper 第一个偏移颜色点 [2,-27,\"#92dd48\"]；异常发生在原生调用阶段。是否 firstColor 或后续偏移颜色被原生以何种方式解析，官方资料不足，不能确定。"
+    }
+  },
+  "authorizationTimingAnalysis": {
+    "autoJsCurrentImplementation": {
+      "file": "auto.js",
+      "steps": [
+        "line 15 auto.waitFor()：等待无障碍服务可用",
+        "line 18-20 auto.setWindowFilter(function(w){return true;})：搜索所有窗口（含系统弹窗）",
+        "line 23-33 $images.getScreenCaptureOptions()：已有截图权限则跳过申请并 return true",
+        "line 40-69 threads.start：子线程 textMatches(/允许|立即开始|统一/).findOne(AUTH_WAIT_MS=20000) → btn.click()（失败再 btn.clickCenter()）→ clickDone = clicked===true",
+        "line 72 sleep(300)",
+        "line 77 main requestScreenCapture()",
+        "line 80 worker.join(3000)",
+        "line 82-95 检查 clickError/clickDone/granted，打印“截屏权限请求成功”，return true"
+      ],
+      "currentReturnCondition": "只要 granted === true 即 return true；clickError 仅记录日志不阻止返回，clickDone 仅记录日志不参与返回判断，且未验证系统授权弹窗控件/窗口已消失。"
+    },
+    "phase347": {
+      "evidence": [
+        "reports/phase-3.4.7-screen-capture.md",
+        "evidence/phase-3.4.7-botjs.png",
+        "workspace p347/console-exec1.json"
+      ],
+      "timestampsFromConsole": [
+        {
+          "id": 8,
+          "timeLocal": "11:27:42.620",
+          "text": "开始运行[phase-3.4.7-screen-capture.js]"
+        },
+        {
+          "id": 13,
+          "timeLocal": "11:29:55.409",
+          "text": "[AUTO] 等待系统授权按钮（最多 20000ms）"
+        },
+        {
+          "id": 14,
+          "timeLocal": "11:29:55.708",
+          "text": "[AUTO] 请求截屏权限"
+        },
+        {
+          "id": 15,
+          "timeLocal": "11:29:56.370",
+          "text": "[AUTO] 找到授权按钮: 立即开始"
+        },
+        {
+          "id": 16,
+          "timeLocal": "11:29:56.373",
+          "text": "[AUTO] 点击结果: true"
+        },
+        {
+          "id": 17,
+          "timeLocal": "11:29:56.557",
+          "text": "[AUTO] 子线程点击状态: true"
+        },
+        {
+          "id": 18,
+          "timeLocal": "11:29:56.558",
+          "text": "[AUTO] 截屏权限请求成功"
+        },
+        {
+          "id": 19,
+          "timeLocal": "11:29:56.558",
+          "text": "[P347] SCREEN_CAPTURE_PERMISSION_GRANTED"
+        },
+        {
+          "id": 34,
+          "timeLocal": "11:29:57.349",
+          "text": "[P347] LAUNCH_RESULT: success=true, waitMs=20000"
+        },
+        {
+          "id": 39,
+          "timeLocal": "11:30:17.458",
+          "text": "[P347] CAPTURE_SCREEN_NON_NULL"
+        },
+        {
+          "id": 40,
+          "timeLocal": "11:30:19.238",
+          "text": "[P347] IMAGE_SAVE_RESULT: true"
+        }
+      ],
+      "intervalsMs": {
+        "clickResultToPermissionSuccess": 185,
+        "permissionSuccessToCaptureScreenNonNull": 20900,
+        "captureScreenNonNullToImageSaveResult": 1780
+      },
+      "screenshot": {
+        "file": "evidence/phase-3.4.7-botjs.png",
+        "containsSystemPermissionDialog": false,
+        "cleanGameLoginScreen": true,
+        "notes": "真实游戏登录画面，可辨认‘进入游戏’按钮；无系统截屏授权弹窗。"
+      },
+      "interpretation": "auto 返回成功后先启动游戏并等待约 20 秒，直到 11:30:17.458 才得到 captureScreen 图像；20.9 秒间隔远大于 3.4.8 的 37ms，授权弹窗有充足时间关闭/刷新；结果与‘等待弹窗消失后截图’一致，但该阶段并非专门控制变量的时序实验。"
+    },
+    "phase348": {
+      "evidence": [
+        "reports/phase-3.4.8-button-find.md",
+        "evidence/phase-3.4.8-screen.png",
+        "evidence/phase-3.4.8-button-find.raw.json"
+      ],
+      "timestampsFromConsole": [
+        {
+          "id": 45,
+          "timeLocal": "11:38:23.495",
+          "text": "开始运行[phase-3.4.8-button-find.js]"
+        },
+        {
+          "id": 50,
+          "timeLocal": "11:38:23.811",
+          "text": "[AUTO] 请求截屏权限"
+        },
+        {
+          "id": 51,
+          "timeLocal": "11:38:24.443",
+          "text": "[AUTO] 找到授权按钮: 立即开始"
+        },
+        {
+          "id": 52,
+          "timeLocal": "11:38:24.450",
+          "text": "[AUTO] 点击结果: true"
+        },
+        {
+          "id": 53,
+          "timeLocal": "11:38:24.584",
+          "text": "[AUTO] 子线程点击状态: true"
+        },
+        {
+          "id": 54,
+          "timeLocal": "11:38:24.585",
+          "text": "[AUTO] 截屏权限请求成功"
+        },
+        {
+          "id": 55,
+          "timeLocal": "11:38:24.585",
+          "text": "[P348] SCREEN_CAPTURE_PERMISSION_GRANTED"
+        },
+        {
+          "id": 56,
+          "timeLocal": "11:38:24.618",
+          "text": "[P348] BUTTON_FIND_FUNCTION_OK"
+        },
+        {
+          "id": 57,
+          "timeLocal": "11:38:24.622",
+          "text": "[P348] CAPTURE_SCREEN_NON_NULL"
+        },
+        {
+          "id": 58,
+          "timeLocal": "11:38:24.946",
+          "text": "[P348] IMAGE_SAVE_RESULT: true"
+        }
+      ],
+      "intervalsMs": {
+        "requestPermissionToFoundButton": 632,
+        "foundButtonToClickResult": 7,
+        "clickResultToPermissionSuccess": 135,
+        "permissionSuccessToCaptureScreenNonNull": 37,
+        "clickResultToCaptureScreenNonNull": 172,
+        "captureScreenNonNullToImageSaveResult": 324
+      },
+      "screenshot": {
+        "file": "evidence/phase-3.4.8-screen.png",
+        "containsSystemPermissionDialog": true,
+        "cleanGameLoginScreen": false,
+        "notes": "中央仍显示系统弹窗‘要开始使用Bot.js录制或投射内容吗？’（含取消/立即开始），后方游戏登录页被压暗。"
+      },
+      "interpretation": "auto.js 返回 true 后仅 37ms 即记录 CAPTURE_SCREEN_NON_NULL，距点击结果日志约 172ms；无任何‘弹窗已消失’确认。截图内容实际仍包含系统授权弹窗，直接证明点击/权限申请返回成功不等于弹窗已从截图画面消失。"
+    },
+    "requiredTimelineDiagram": [
+      "requestScreenCapture()",
+      "↓ 系统授权弹窗",
+      "↓ auto.js 找到按钮（立即开始）",
+      "↓ btn.click() 返回 true",
+      "↓ requestScreenCapture() 返回 granted=true",
+      "↓ worker.join(3000) 返回（仅等待子线程结束）",
+      "↓ auto.js 返回 true（当前无弹窗消失确认）",
+      "↓ captureScreen()",
+      "↓ images.save()"
+    ],
+    "missingStateConfirmation": [
+      "缺少：点击后确认系统授权弹窗已经从窗口/屏幕消失（同一授权按钮选择器不再匹配，或授权弹窗窗口不存在）。",
+      "btn.click() === true 仅证明控件点击调用返回成功，不代表窗口已关闭或画面已刷新。",
+      "requestScreenCapture() === true 仅证明权限申请成功，不证明截图画面中弹窗已经消失。",
+      "worker.join(3000) 只等待子线程结束，不是弹窗关闭状态检查。",
+      "captureScreen()/images.save() 紧随 autoGrant() 返回；3.4.8 中仅 37ms 后截图，截图仍含弹窗。"
+    ],
+    "minimalFixSuggestion": {
+      "appliedInThisPhase": false,
+      "targetFileIfApprovedLater": "auto.js",
+      "idea": "在 granted === true 且点击线程结束后，用现有同一文本选择器做有限时间轮询，确认系统授权按钮已不再存在，再返回 true；若超时则返回 false，让上层不继续截图。",
+      "steps": [
+        "保留现有子线程自动查找/点击系统授权按钮逻辑，不要求用户手动点击。",
+        "requestScreenCapture() 返回 granted=true 且 worker.join(3000) 完成后，仅在 granted && clickDone && clickError==null 时继续确认。",
+        "在有限时间（例如最多 3000ms，sleep(100/200) 轮询）内反复检查 textMatches(/允许|立即开始|统一/).findOnce() == null（必要时同时检查弹窗标题文本不存在）。",
+        "仅在确认弹窗已消失后打印确认日志并 return true；若等待超时，打印明确错误并 return false（避免带着弹窗直接截图）。",
+        "不增加新模块、不引入复杂状态机、不无限等待、不改变调用方权限申请与自动授权责任。"
+      ],
+      "boundedWait": "建议 3000ms 上限（可调，但必须有上限），比无限等待可控，也大于 3.4.8 中观察到的 172ms 到弹窗仍存在的窗口。",
+      "riskNotes": [
+        "findOnce() 可能受无障碍节点刷新延迟影响；轮询前可先 sleep 100ms 左右，且保留超时返回 false，避免假阳性。",
+        "本阶段只提建议，不修改 auto.js；待 ChatGPT 审核批准后再改并做独立设备验证。"
+      ]
+    }
+  },
+  "openQuestions": [
+    "官方文档说不清为何原生 images.findMultiColors 对 #92dd48 抛出 IllegalArgumentException: illegal color；是原生实现对偏移颜色字符串处理有缺陷、对某些颜色参数有未文档化要求，还是其他调用参数/桥接问题？",
+    "colors[i][2] 未单独声明 JS 类型且示例使用字符串，是否合法契约应视作与 firstColor 相同的 string|number？官方页面未明确。",
+    "options.region 的单位在该节未单独写“px/像素”（OFFICIAL_DOC_NOT_SPECIFIED）；需以官方补充说明或后续批准的最小验证确认。",
+    "是否批准修改 auto.js 增加授权弹窗消失确认（有限轮询）以及如何验证，需 ChatGPT 决定；当前未改代码、未做设备验证。"
+  ],
+  "operationCounts": {
+    "mcpToolsListCalls": 1,
+    "mcpApiDocsCallsTotal": 24,
+    "mcpApiDocsCallsArchivedInRawJson": 9,
+    "enginesRunFile": 0,
+    "deviceScriptExecutions": 0,
+    "imagesFindMultiColorsCalls": 0,
+    "screenCaptureCalls": 0,
+    "screenCapturePermissionRequests": 0,
+    "adbCommands": 0,
+    "adbInput": 0,
+    "systemSettingChanges": 0,
+    "productionCodeModifications": 0,
+    "existingRepoFileModifications": 0,
+    "repoFilesAdded": 3,
+    "zipCreated": false,
+    "notes": "MCP api_docs 调用包括工具 schema 探测、参数校验探测及最终归档查询；所有调用均为只读文档查询，未调用任何设备执行工具。"
+  },
+  "newFiles": [
+    "evidence/phase-3.4.9-api-docs.raw.json",
+    "evidence/phase-3.4.9-result.json",
+    "reports/phase-3.4.9-api-contract-analysis.md"
+  ]
+}
