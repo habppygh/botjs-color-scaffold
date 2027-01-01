@@ -32,6 +32,11 @@ let EXPECTED_SCREEN_WIDTH = 720;
 let EXPECTED_SCREEN_HEIGHT = 1280;
 let CLICK_POST_WAIT_MS = 5000;
 
+// Phase 3.4.28.9：默认无点击预检安全锁（必须保持 true；本阶段禁止改为允许点击状态）
+let PREFLIGHT_ONLY = true;
+let PREFLIGHT_MODE_NAME = "PREFLIGHT_ONLY";
+let lastStructuredPreflightResult = null;
+
 function stringifySafe(value) {
     try {
         if (value === undefined) {
@@ -87,6 +92,10 @@ function validateStaticConfig(imageTools, buttonTools, ocrTools, inputTools, lau
 
     if (typeof inputTools !== "function") {
         return "input.js 未导出函数";
+    }
+
+    if (PREFLIGHT_ONLY !== true || PREFLIGHT_MODE_NAME !== "PREFLIGHT_ONLY") {
+        return "无点击预检安全锁配置非法：默认必须 PREFLIGHT_ONLY=true";
     }
 
     let parsed;
@@ -487,8 +496,19 @@ function evaluateOcrResults(ocrResults) {
 function runMain() {
     log("================================");
     log("Bot.js Color Scaffold");
-    log("Phase 3.4.28.8 - Single Click Safety Gate (Static Implementation Only)");
+    log("Phase 3.4.28.9 - Single Click Safety Gate (Preflight Lock Static Implementation)");
     log("[MAIN] 工作目录: " + dir);
+
+    let gateStatus = {
+        G0: false,
+        G1: false,
+        G2: false,
+        G3: false,
+        G4: false,
+        G5: false,
+        G6: false,
+        G7: false
+    };
 
     let imageTools = null;
     let buttonTools = null;
@@ -515,7 +535,8 @@ function runMain() {
         return "STOPPED_NO_CLICK_CONFIG_INVALID";
     }
 
-    log("[MAIN] G0 静态配置校验通过: 5 点 Helper、region=[240,870,240,110]、threshold=26、OCR=[260,890,200,76]、目标文本=进入游戏");
+    log("[MAIN] G0 静态配置校验通过: 5 点 Helper、region=[240,870,240,110]、threshold=26、OCR=[260,890,200,76]、目标文本=进入游戏、PREFLIGHT_ONLY=true");
+    gateStatus.G0 = true;
 
     // 启动游戏（沿用 app.js，等待时间来自 launchResult.waitMs）
     let launchResult;
@@ -550,6 +571,8 @@ function runMain() {
         return "STOPPED_NO_CLICK_PACKAGE_MISMATCH_OR_ERROR";
     }
 
+    gateStatus.G1 = true;
+
     // G2：沿用已验证的 image.js 统一截图权限门禁，调用恰好 1 次
     let authAllowed = false;
 
@@ -576,6 +599,8 @@ function runMain() {
         log("[MAIN] ERROR: G2 授权后前台包名复核失败，流程停止");
         return "STOPPED_NO_CLICK_AUTH_OR_PACKAGE_GATE_FAILED";
     }
+
+    gateStatus.G2 = true;
 
     // G3：新鲜截图恰好 1 次（captureScreenOnce 只调用 captureScreen，不重复权限门禁）
     let beforeImage = null;
@@ -613,6 +638,8 @@ function runMain() {
         return "STOPPED_NO_CLICK_CAPTURE_FAILED";
     }
 
+    gateStatus.G3 = true;
+
     // G4：只查找按钮，不点击；不传 options，保留原始 threshold 26
     let enterResult = null;
     let findError = null;
@@ -640,6 +667,7 @@ function runMain() {
 
     let clickX = enterResult.x;
     let clickY = enterResult.y;
+    gateStatus.G4 = true;
 
     log("[MAIN] G4 按钮定位通过: clickX=" + clickX + ", clickY=" + clickY);
 
@@ -650,6 +678,8 @@ function runMain() {
     let ocrStatus = "STOPPED_NO_CLICK_OCR_ERROR";
     let ocrEvaluation = null;
     let releaseErrors = [];
+    let cropRecycleStatus = "NOT_ATTEMPTED";
+    let ocrSessionReleaseStatus = "NOT_ATTEMPTED";
 
     try {
         try {
@@ -708,8 +738,10 @@ function runMain() {
                     throw new Error("crop 缺少 recycle()");
                 }
                 cropToRecycle.recycle();
+                cropRecycleStatus = "RELEASED_OK";
                 log("[MAIN] G6 已释放 OCR 裁剪图片");
             } catch (eCropRecycle) {
+                cropRecycleStatus = "ERROR: " + eCropRecycle;
                 releaseErrors.push("crop.recycle: " + eCropRecycle);
                 log("[MAIN] ERROR: G6 释放裁剪图片失败: " + eCropRecycle);
             }
@@ -723,8 +755,10 @@ function runMain() {
                     throw new Error("ocrSession 缺少 release()");
                 }
                 sessionToRelease.release();
+                ocrSessionReleaseStatus = "RELEASED_OK";
                 log("[MAIN] G6 已释放 OCR 会话");
             } catch (eOcrRelease) {
+                ocrSessionReleaseStatus = "ERROR: " + eOcrRelease;
                 releaseErrors.push("ocrSession.release: " + eOcrRelease);
                 log("[MAIN] ERROR: G6 释放 OCR 会话失败: " + eOcrRelease);
             }
@@ -741,6 +775,9 @@ function runMain() {
         return ocrStatus;
     }
 
+    gateStatus.G5 = true;
+    gateStatus.G6 = true;
+
     // G7：紧邻点击前再次 currentPackage() 门禁
     let g7Package = readCurrentPackageSafe();
 
@@ -750,6 +787,66 @@ function runMain() {
     if (!g7Package.ok || g7Package.packageName !== TARGET_PACKAGE) {
         log("[MAIN] ERROR: G7 点击前包名门禁失败，不点击");
         return "STOPPED_NO_CLICK_FINAL_PACKAGE_GATE_FAILED";
+    }
+
+    gateStatus.G7 = true;
+
+    // Phase 3.4.28.9：默认无点击预检安全锁。G7 通过后、G8 之前立即返回结构化预检结果。
+    // 预检模式不执行 G8、不调用 inputTools、不执行 G9 等待/观察。
+    if (PREFLIGHT_ONLY === true) {
+        let preflightResult = {
+            mode: PREFLIGHT_MODE_NAME,
+            status: "PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK",
+            realClickAuthorized: false,
+            gameClickCount: 0,
+            gates: {
+                G0: { passed: gateStatus.G0 === true },
+                G1: { passed: gateStatus.G1 === true },
+                G2: { passed: gateStatus.G2 === true },
+                G3: { passed: gateStatus.G3 === true },
+                G4: { passed: gateStatus.G4 === true },
+                G5: { passed: gateStatus.G5 === true },
+                G6: { passed: gateStatus.G6 === true },
+                G7: { passed: gateStatus.G7 === true }
+            },
+            screenshotSize: {
+                width: imageWidth,
+                height: imageHeight
+            },
+            findColor: {
+                found: enterResult.found === true,
+                clicked: enterResult.clicked === false,
+                x: clickX,
+                y: clickY
+            },
+            ocr: {
+                targetText: ocrEvaluation != null ? ocrEvaluation.targetText : "",
+                resultCount: ocrEvaluation != null ? ocrEvaluation.resultCount : null,
+                exactMatchCount: ocrEvaluation != null ? ocrEvaluation.exactMatchCount : null,
+                confidence: ocrEvaluation != null ? ocrEvaluation.confidence : null,
+                boundsLocal: ocrEvaluation != null ? ocrEvaluation.boundsLocal : null,
+                boundsScreen: ocrEvaluation != null ? ocrEvaluation.boundsScreen : null
+            },
+            resources: {
+                cropRecycleStatus: cropRecycleStatus,
+                ocrSessionReleaseStatus: ocrSessionReleaseStatus,
+                cropReleased: cropRecycleStatus === "RELEASED_OK",
+                ocrSessionReleased: ocrSessionReleaseStatus === "RELEASED_OK",
+                releaseErrors: releaseErrors
+            },
+            g7PackageRecheck: {
+                passed: true,
+                packageName: g7Package.packageName,
+                expectedPackage: TARGET_PACKAGE
+            },
+            g8Executed: false,
+            g9Executed: false
+        };
+
+        lastStructuredPreflightResult = preflightResult;
+        log("[MAIN] G7 后进入无点击预检安全锁 PREFLIGHT_ONLY=true：不执行 G8、不调用 inputTools、不执行 G9");
+        log("[MAIN] STRUCTURED_PREFLIGHT_RESULT: " + stringifySafe(preflightResult));
+        return "PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK";
     }
 
     // G8：唯一一次真实点击调用点；坐标只来自本次 G4；不重试、不补点

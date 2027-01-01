@@ -1,13 +1,13 @@
 {
   "phase": "3.4.28",
-  "revision": "3.4.28.8",
-  "revision_name": "Phase 3.4.28.8 G0–G9 进入游戏按钮单次点击安全门禁生产代码实现（仅静态实现与离线静态验证，禁止真实点击）",
-  "previous_revision": "3.4.28.7.1",
-  "previous_revision_name": "Phase 3.4.28.7.1 审计证据元数据一致性修正",
-  "previous_status": "STATIC_AUDIT_COMPLETED_NOT_READY_FOR_REAL_CLICK_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
-  "name": "进入游戏按钮单次点击安全门禁 G0–G9 生产代码实现（Phase 3.4.28.8 静态实现，禁止真实点击）",
-  "status": "STATIC_IMPLEMENTATION_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
-  "verdict_scope": "STATIC_IMPLEMENTATION_ONLY_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
+  "revision": "3.4.28.9",
+  "revision_name": "Phase 3.4.28.9 进入游戏单次点击链路无点击预检安全锁（静态实现，默认 PREFLIGHT_ONLY=true，禁止真实点击）",
+  "previous_revision": "3.4.28.8",
+  "previous_revision_name": "Phase 3.4.28.8 G0–G9 进入游戏按钮单次点击安全门禁生产代码实现（静态实现）",
+  "previous_status": "STATIC_IMPLEMENTATION_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
+  "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
+  "status": "PREFLIGHT_SAFETY_LOCK_STATIC_IMPLEMENTATION_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
+  "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
     "repository": "habppygh/botjs-color-scaffold",
     "branch": "main",
@@ -32,7 +32,7 @@
     "phase_34284_final_head": "e114065c945eb04915d7fb61b2d74cc6dc9e81c5",
     "phase_34285_baseline_head": "e114065c945eb04915d7fb61b2d74cc6dc9e81c5",
     "phase_34285_baseline_note": "Phase 3.4.28.5 实现基线为 Phase 3.4.28.4 最终 HEAD e114065c945eb04915d7fb61b2d74cc6dc9e81c5；历史基线字段保留不覆盖",
-    "current_phase_baseline_head": "25715787b22da9ae1359e7ebf9323d9c9b574bd5",
+    "current_phase_baseline_head": "3aad2c9da81b0009ab898c24d44caabeb8a66124",
     "phase_34285_final_head": "7de0194bff1665e87a3194fb0aa2e7f8baaacc47",
     "phase_342851_baseline_head": "7de0194bff1665e87a3194fb0aa2e7f8baaacc47",
     "phase_342851_baseline_note": "Phase 3.4.28.5.1 修复基线为 Phase 3.4.28.5 最终提交 7de0194bff1665e87a3194fb0aa2e7f8baaacc47；历史基线字段保留不覆盖",
@@ -41,7 +41,10 @@
     "phase_34287_baseline_note": "Phase 3.4.28.7 静态审计基线为 Phase 3.4.28.6.1 最终 HEAD ad3db6001e69880ffd8c816e412b40638206d9cf；Phase 3.4.28.6 最终提交为 e19ceb480f81f7b0ed49f9879d038095161983a1，3.4.28.6.1 仅修正证据 JSON 顶层 scope 后得到基线提交；历史基线字段保留不覆盖",
     "phase_342871_final_head": "25715787b22da9ae1359e7ebf9323d9c9b574bd5",
     "phase_34288_baseline_head": "25715787b22da9ae1359e7ebf9323d9c9b574bd5",
-    "phase_34288_baseline_note": "Phase 3.4.28.8 基线为 Phase 3.4.28.7.1 元数据一致性修正最终提交 25715787b22da9ae1359e7ebf9323d9c9b574bd5；Phase 3.4.28.7 静态审计基线为 ad3db6001e69880ffd8c816e412b40638206d9cf；历史字段保留不覆盖"
+    "phase_34288_baseline_note": "Phase 3.4.28.8 基线为 Phase 3.4.28.7.1 元数据一致性修正最终提交 25715787b22da9ae1359e7ebf9323d9c9b574bd5；Phase 3.4.28.7 静态审计基线为 ad3db6001e69880ffd8c816e412b40638206d9cf；历史字段保留不覆盖",
+    "phase_34288_final_head": "3aad2c9da81b0009ab898c24d44caabeb8a66124",
+    "phase_34289_baseline_head": "3aad2c9da81b0009ab898c24d44caabeb8a66124",
+    "phase_34289_baseline_note": "Phase 3.4.28.9 基线为 Phase 3.4.28.8 最终提交 3aad2c9da81b0009ab898c24d44caabeb8a66124（已由 ChatGPT 审核 PASS）；Phase 3.4.28.8 基线 25715787b22da9ae1359e7ebf9323d9c9b574bd5 及更早历史基线保留不覆盖"
   },
   "scope": {
     "device_script_executed": false,
@@ -56,21 +59,17 @@
     "game_click_count": 0,
     "production_code_modified": true,
     "production_auto_js_modified": false,
-    "production_image_js_modified": true,
+    "production_image_js_modified": false,
     "production_main_js_modified": true,
     "existing_files_modified": true,
     "new_files_added_in_revision": [],
     "modified_files_only": [
       "main.js",
-      "image.js",
-      "ocr.js",
       "reports/phase-3.4.28-click-safety-design.md",
       "evidence/phase-3.4.28-click-safety-design.json"
     ],
     "all_files_changed_in_revision": [
       "main.js",
-      "image.js",
-      "ocr.js",
       "reports/phase-3.4.28-click-safety-design.md",
       "evidence/phase-3.4.28-click-safety-design.json"
     ],
@@ -97,7 +96,7 @@
     "phase_34287_production_code_modified": false,
     "phase_34287_new_files_added": false,
     "phase_34287_only_allowed_two_files_modified": true,
-    "production_ocr_js_modified": true,
+    "production_ocr_js_modified": false,
     "production_button_js_modified": false,
     "production_input_js_modified": false,
     "production_app_js_modified": false,
@@ -107,7 +106,18 @@
     "phase_34288_real_click_authorized": false,
     "phase_34288_production_code_modified": true,
     "phase_34288_new_files_added": false,
-    "phase_34288_only_allowed_files_modified": true
+    "phase_34288_only_allowed_files_modified": true,
+    "phase_34289_static_implementation_only": true,
+    "phase_34289_device_execution_authorized": false,
+    "phase_34289_device_execution_performed": false,
+    "phase_34289_real_click_authorized": false,
+    "phase_34289_production_code_modified": true,
+    "phase_34289_new_files_added": false,
+    "phase_34289_only_allowed_three_files_modified": true,
+    "phase_34289_default_preflight_only": true,
+    "phase_34289_input_js_called": false,
+    "phase_34289_game_click_count": 0,
+    "phase_34289_g9_executed_in_preflight": false
   },
   "reused_verified_inputs": {
     "helper_raw_string": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
@@ -2895,5 +2905,232 @@
       "F_静态验证": "7 文件 node --check 通过；const/var 0；关键调用点扫描符合；工作区离线 Node VM 静态模拟 25/25 PASS；仅 5 允许文件修改；无设备执行"
     },
     "prohibited_and_boundary_statement": "Phase 3.4.28.8 仅静态实现与静态验证，未执行任何设备脚本/ADB/启动游戏/系统授权弹窗触发/系统授权点击/input.js 实际调用/OCR 业务点击/真实游戏点击；未修改 auto.js/button.js/input.js/app.js；未新增文件/未创建 ZIP；真实游戏点击继续禁止，等待 ChatGPT 审核，不自行进入设备测试或真实点击测试。"
+  },
+  "phase_34289_preflight_safety_lock": {
+    "phase": "3.4.28.9",
+    "name": "进入游戏单次点击链路无点击预检安全锁（静态实现）",
+    "baseline_head": "3aad2c9da81b0009ab898c24d44caabeb8a66124",
+    "status": "PREFLIGHT_SAFETY_LOCK_STATIC_IMPLEMENTATION_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
+    "scope": {
+      "static_implementation_only": true,
+      "device_script_executed": false,
+      "device_commands_executed": false,
+      "adb_commands_executed": false,
+      "system_auth_dialog_triggered": false,
+      "system_auth_click_occurred": false,
+      "device_request_screen_capture_called": false,
+      "device_auto_grant_called": false,
+      "device_capture_screen_called": false,
+      "input_js_called": false,
+      "game_input_count": 0,
+      "game_click_count": 0,
+      "real_click_authorized": false,
+      "real_click_phase_prohibited": true,
+      "zip_created": false,
+      "new_files_added_in_revision": [],
+      "new_framework_created": false,
+      "new_production_abstraction_created": false,
+      "new_test_script_created": false,
+      "workspace_temp_static_mock_scripts_used": true,
+      "workspace_temp_static_mock_scripts_not_committed": true
+    },
+    "modified_files": [
+      {
+        "path": "main.js",
+        "baseline_sha256": "ba76cbc905e9d0f9d07281a67f8ec2cb8a8ba63d7c891170f61956b73a6510b4",
+        "modified_sha256": "615cf02799766ede4d7337ab34ec54920f80715e9347ef3c4b5d92d34a3aa4af",
+        "bytes": 31992,
+        "lines": 950,
+        "change_summary": "新增默认 PREFLIGHT_ONLY=true 安全锁；G0 校验安全锁配置；G7 通过后、G8 之前立即返回结构化预检结果；保留 G8 唯一 inputTools 调用位置与 G9 代码但不进入"
+      },
+      {
+        "path": "reports/phase-3.4.28-click-safety-design.md",
+        "change_summary": "顶部摘要同步 Phase 3.4.28.9；追加第 20 节预检安全锁实现与静态证明；历史第 1–19 节保留"
+      },
+      {
+        "path": "evidence/phase-3.4.28-click-safety-design.json",
+        "change_summary": "顶层元数据同步 Phase 3.4.28.9；新增 phase_34289_preflight_safety_lock；历史对象保留"
+      }
+    ],
+    "unchanged_files": [
+      {
+        "path": "image.js",
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "bytes": 20367,
+        "lines": 681
+      },
+      {
+        "path": "ocr.js",
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+        "bytes": 3123,
+        "lines": 104
+      },
+      {
+        "path": "button.js",
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "bytes": 5161,
+        "lines": 184
+      },
+      {
+        "path": "input.js",
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "bytes": 258,
+        "lines": 14
+      },
+      {
+        "path": "auto.js",
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "bytes": 23124,
+        "lines": 663
+      },
+      {
+        "path": "app.js",
+        "sha256": "185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099",
+        "bytes": 5257,
+        "lines": 146
+      }
+    ],
+    "preflight_lock": {
+      "constant_location": "main.js:35–37",
+      "preflight_only_default": true,
+      "preflight_only_assignment_count": 1,
+      "preflight_only_false_assignment_count": 0,
+      "mode_name": "PREFLIGHT_ONLY",
+      "locked_true_only": true,
+      "g0_validation_location": "main.js:97–99 validateStaticConfig()",
+      "g0_validation_rule": "PREFLIGHT_ONLY !== true || PREFLIGHT_MODE_NAME !== \"PREFLIGHT_ONLY\" -> STOPPED_NO_CLICK_CONFIG_INVALID",
+      "g0_failure_stops_before_launch": true,
+      "g7_post_gate_branch_location": "main.js:794–850",
+      "g7_post_gate_branch_condition": "if (PREFLIGHT_ONLY === true)",
+      "g7_post_gate_return_status": "PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK",
+      "g7_post_gate_return_line": 849,
+      "structured_result_log_marker": "[MAIN] STRUCTURED_PREFLIGHT_RESULT: ",
+      "structured_result_object_saved_in": "lastStructuredPreflightResult",
+      "g8_executed_in_preflight": false,
+      "g9_executed_in_preflight": false,
+      "input_js_called_in_preflight": false
+    },
+    "structured_preflight_result_fields": {
+      "mode": "PREFLIGHT_ONLY",
+      "status": "PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK",
+      "realClickAuthorized": false,
+      "gameClickCount": 0,
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "gates_each_passed_recorded": true,
+      "screenshotSize": {
+        "width_field": "imageWidth",
+        "height_field": "imageHeight"
+      },
+      "findColor": {
+        "found_field": "enterResult.found",
+        "clicked_field": "enterResult.clicked",
+        "x_field": "clickX",
+        "y_field": "clickY"
+      },
+      "ocr": {
+        "targetText": "ocrEvaluation.targetText",
+        "resultCount": "ocrEvaluation.resultCount",
+        "exactMatchCount": "ocrEvaluation.exactMatchCount",
+        "confidence": "ocrEvaluation.confidence",
+        "boundsLocal": "ocrEvaluation.boundsLocal",
+        "boundsScreen": "ocrEvaluation.boundsScreen"
+      },
+      "resources": {
+        "cropRecycleStatus": "cropRecycleStatus",
+        "ocrSessionReleaseStatus": "ocrSessionReleaseStatus",
+        "cropReleased": "cropRecycleStatus === RELEASED_OK",
+        "ocrSessionReleased": "ocrSessionReleaseStatus === RELEASED_OK",
+        "releaseErrors": "releaseErrors"
+      },
+      "g7PackageRecheck": {
+        "passed": true,
+        "packageName": "g7Package.packageName",
+        "expectedPackage": "com.ninestudio.qycs.cn"
+      },
+      "g8Executed": false,
+      "g9Executed": false,
+      "logged_as_json_not_only_plain_text": true
+    },
+    "gate_order_unchanged_proof": {
+      "order": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "existing_gate_conditions_unchanged": true,
+      "existing_failure_statuses_unchanged": true,
+      "helper_region_threshold_unchanged": true,
+      "ocr_crop_target_inner_box_unchanged": true,
+      "screenshot_720x1280_check_unchanged": true,
+      "ensureScreenCapture_call_count_unchanged": 1,
+      "captureScreenOnce_g3_count": 1,
+      "main_diff_only_additive_preflight_lock_and_status_tracking": true,
+      "production_files_other_than_main_unchanged": true
+    },
+    "static_proof": {
+      "preflight_only_true_assignments": 1,
+      "preflight_only_false_assignments": 0,
+      "preflight_mode_name_assignments": 1,
+      "g0_lock_checks": 1,
+      "g7_post_gate_branch_count": 1,
+      "g8_unique_inputTools_syntax_calls": 1,
+      "g8_call_line": 860,
+      "g9_sleep_call_lines": [
+        874
+      ],
+      "preflight_return_before_g8": true,
+      "preflight_return_before_g9": true,
+      "input_js_calls_in_preflight_mock": 0,
+      "g9_executed_in_preflight_mock": false,
+      "capture_calls_in_preflight_mock": 1,
+      "capture_calls_in_click_path_when_authorized_in_future": 2,
+      "sleep_sequence_in_preflight_mock": [
+        0
+      ],
+      "node_check_main_js": "PASS",
+      "const_count_main_js": 0,
+      "var_count_main_js": 0,
+      "workspace_static_mock": {
+        "total": 26,
+        "pass": 26,
+        "failed": 0,
+        "result": "P34289_STATIC_MOCK_CHECKS_OK",
+        "not_device_execution": true,
+        "script_not_committed": true
+      },
+      "json_parse": "PASS",
+      "git_diff_check": "PASS",
+      "only_three_allowed_files_changed": true,
+      "prohibited_files_unchanged": true,
+      "new_repo_files_added": false,
+      "zip_created": false
+    },
+    "acceptance_mapping": {
+      "默认安全锁状态为预检模式": "main.js:36 let PREFLIGHT_ONLY = true（唯一赋值）；PREFLIGHT_ONLY=false 0 处；G0 main.js:97–99 校验非 true 即失败",
+      "G7 通过后预检立即返回": "main.js:794–850 G7 设 true 后 if (PREFLIGHT_ONLY===true) 立即构造 preflightResult 并 return main.js:849",
+      "预检模式 inputTools 调用次数 0": "语法调用仅 main.js:860 位于返回之后；离线模拟 input=0（即使 input mock 会抛异常也 0）",
+      "原 G8 唯一点击位置保留仅后续授权阶段进入": "main.js:852–869 保留原 G8 inputTools(clickX,clickY) 唯一调用点 main.js:860，无重试/补点；本阶段未改 PREFLIGHT_ONLY 为 false",
+      "预检出口不执行 G9": "sleep(CLICK_POST_WAIT_MS) 仅 main.js:874（G8 之后）；返回在 main.js:849；离线模拟 sleep=[0] 无 5000、capture 仅 G3 1 次；结果 g9Executed=false",
+      "G0–G7 原顺序未改变": "diff 仅追加安全锁/状态记录/预检分支；G0–G7 调用顺序、条件、失败状态和 Helper/OCR/内区/尺寸/权限门禁调用次数未改",
+      "释放失败仍阻断预检通过": "gateStatus.G5/G6 仅在 ocrGatePassed 且 releaseErrors.length===0 后置 true；释放异常先返回 STOPPED_NO_CLICK_RESOURCE_RELEASE_FAILED（main.js:768–771）",
+      "结构化预检结果": "main.js:797–848 构造 preflightResult 对象（含 mode/status/realClickAuthorized/gameClickCount/gates/screenshotSize/findColor/ocr/resources/g7PackageRecheck/g8Executed/g9Executed）并输出 STRUCTURED_PREFLIGHT_RESULT JSON；离线模拟解析校验通过",
+      "静态检查": "node --check main.js PASS；const=0/var=0；JSON 解析成功；git diff --check 通过；Compare 仅 main.js/报告/证据 JSON 3 文件；离线模拟 26/26 PASS",
+      "禁止事项": "无设备脚本/ADB/启动游戏/系统授权弹窗/授权点击/input.js 实际调用/OCR 业务点击/真实点击；未新增测试脚本/ZIP；未修改 image.js/ocr.js/button.js/input.js/auto.js/app.js"
+    },
+    "prohibited_and_boundary_statement": "Phase 3.4.28.9 仅静态实现无点击预检安全锁与静态验证；未执行任何设备脚本/ADB/启动游戏/系统授权弹窗触发/授权点击/input.js 实际调用/OCR 业务点击/真实游戏点击；未修改除 main.js、报告、证据 JSON 外的任何文件；未新增文件/未创建 ZIP；真实游戏点击继续禁止，等待 ChatGPT 审核，不自行进入设备测试或真实点击测试。"
   }
 }

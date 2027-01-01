@@ -1,13 +1,13 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（Phase 3.4.28.8 已完成 G0–G9 生产代码静态实现，禁止真实游戏点击；历史 Phase 3.4.28.1–3.4.28.7.1 审计/设备验证记录完整保留）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.9 已完成无点击预检安全锁静态实现，默认 PREFLIGHT_ONLY=true，真实游戏点击继续禁止；历史 Phase 3.4.28.1–3.4.28.8 记录完整保留）
 
-- **当前阶段**：Phase 3.4.28.8 G0–G9 进入游戏按钮单次点击安全门禁生产代码实现（仅静态实现与本地离线模拟验证，不执行设备操作与真实点击）。
-- **当前基线 HEAD**：`25715787b22da9ae1359e7ebf9323d9c9b574bd5`（Phase 3.4.28.7.1 元数据一致性修正最终提交）；历史 Phase 3.4.28.7 静态审计基线 `ad3db6001e69880ffd8c816e412b40638206d9cf` 及更早基线保留于第 12–18 节与 JSON 历史对象。
-- **当前阶段状态**：`STATIC_IMPLEMENTATION_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED`（静态实现完成，等待 ChatGPT 静态审核；真实游戏点击继续禁止，未获设备执行或真实点击授权）。
-- **本阶段修改文件（仅 5 个现有文件，未新增文件）**：`main.js`、`image.js`、`ocr.js`、`reports/phase-3.4.28-click-safety-design.md`（本文件）、`evidence/phase-3.4.28-click-safety-design.json`。
-- **本阶段禁止修改且哈希未变的文件**：`auto.js`、`button.js`、`input.js`、`app.js`；未新增生产模块、测试脚本、抽象层或配置系统；未创建 ZIP。
-- **本阶段无设备操作声明**：未执行设备脚本、未执行 ADB、未启动游戏、未触发系统授权弹窗、未调用设备侧 `requestScreenCapture()`/`autoGrant()`/`captureScreen()`、未调用 `input.js`、未执行 OCR 业务点击或真实游戏点击；仅完成静态代码修改与工作区离线 Node 逻辑模拟（不进入仓库、不访问设备）。
-- **当前真实点击结论**：Phase 3.4.28.8 静态实现已按任务书落实 G0–G9；但尚未经 ChatGPT 静态审核与后续单独设备任务书授权，**真实游戏点击继续禁止**，不得自行进入真实点击测试。
-- **历史记录保留**：第 1–18 节全部历史设计、审计与设备验证事实保留不改写；JSON 历史阶段对象完整保留。
+- **当前阶段**：Phase 3.4.28.9 进入游戏单次点击链路无点击预检安全锁（仅静态实现与离线静态验证，禁止设备操作、禁止 input.js 实际调用与真实游戏点击）。
+- **当前基线 HEAD**：`3aad2c9da81b0009ab898c24d44caabeb8a66124`（Phase 3.4.28.8 静态实现最终提交，已由 ChatGPT 审核 PASS）。
+- **当前阶段状态**：`PREFLIGHT_SAFETY_LOCK_STATIC_IMPLEMENTATION_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED`（默认无点击预检锁定，等待 ChatGPT 审核；真实游戏点击继续禁止）。
+- **本阶段修改文件（仅 3 个现有文件，未新增文件）**：`main.js`（新增默认无点击预检安全锁与结构化预检结果）、`reports/phase-3.4.28-click-safety-design.md`（本文件）、`evidence/phase-3.4.28-click-safety-design.json`。
+- **本阶段禁止修改且哈希未变的文件**：`image.js`、`ocr.js`、`button.js`、`input.js`、`auto.js`、`app.js`；未新增生产模块、测试脚本、配置系统或抽象层；未创建 ZIP。
+- **本阶段无设备操作声明**：未执行设备脚本、未执行 ADB、未启动游戏、未触发或点击系统授权弹窗、未调用设备侧 `requestScreenCapture()`/`autoGrant()`/`captureScreen()`、未调用 `input.js`、未执行 OCR 业务点击或真实游戏点击；仅完成静态代码修改与工作区离线 Node 模拟（不进入仓库、不访问设备）。
+- **当前预检结论**：`PREFLIGHT_ONLY = true` 为默认且唯一锁定状态；G7 通过后立即返回 `PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK` 与结构化 `STRUCTURED_PREFLIGHT_RESULT`，绝不调用 `inputTools()`、不执行 G8/G9；任何 G0–G7 失败仍立即停止。
+- **真实点击授权**：**未获授权且当前明确禁止真实游戏点击**；本阶段完成后仅等待 ChatGPT 审核，不自行进入设备测试或真实点击测试；历史第 1–19 节全部内容保留。
 
 ---
 
@@ -1636,5 +1636,103 @@ function cleanupWorker() {
 | 未授权设备操作 | 本阶段无设备脚本/ADB/启动游戏/授权触发/系统点击/`input.js` 实际调用/OCR 业务点击/真实点击；`INPUT_JS_CALLS_DEVICE=0`、`GAME_CLICK_COUNT=0`、`ZIP_CREATED=false` |
 
 **Phase 3.4.28.8 声明**：已完成 G0–G9 的静态生产代码实现与工作区离线静态验证；未执行任何设备操作、未触发系统授权弹窗、未执行真实游戏点击；`button.js`/`input.js`/`auto.js`/`app.js` 未修改；未创建 ZIP；真实游戏点击继续禁止，等待 ChatGPT 对代码与报告进行静态审批以及后续单独设备任务书授权。
+
+---
+
+## 20. Phase 3.4.28.9 进入游戏单次点击链路无点击预检安全锁（仅静态实现）
+
+### 20.1 阶段边界、基线、修改文件与哈希
+
+- **阶段名称**：Phase 3.4.28.9 — 为现有 G0–G7 链路增加明确的无点击预检安全锁（静态实现与静态验证）。
+- **基线 HEAD**：`3aad2c9da81b0009ab898c24d44caabeb8a66124`（Phase 3.4.28.8 最终提交，ChatGPT 已审核 PASS）。
+- **阶段性质**：只修改 `main.js` + 报告 + 证据 JSON；**不执行设备操作、ADB、启动游戏、系统授权触发/点击、`input.js` 实际调用、OCR 业务点击或真实游戏点击**；真实点击继续禁止。
+- **修改文件清单（仅 3 个现有文件，无新增）**：
+
+| 文件 | 基线 SHA-256 | 当前 SHA-256 | 当前大小/行数 | 修改摘要 |
+|---|---|---|---|---|
+| `main.js` | `ba76cbc905e9d0f9d07281a67f8ec2cb8a8ba63d7c891170f61956b73a6510b4` | `615cf02799766ede4d7337ab34ec54920f80715e9347ef3c4b5d92d34a3aa4af` | 31992 bytes / 950 行 | 新增默认 `PREFLIGHT_ONLY=true` 安全锁、G0 安全锁配置校验、G7 后立即返回结构化预检结果，不执行 G8/G9；保留原 G8 唯一 `inputTools` 调用位置与 G9 代码 |
+| `reports/phase-3.4.28-click-safety-design.md` | Phase 3.4.28.8 提交版本 | 本文件（顶部摘要同步 + 追加第 20 节） | 本文件 | 记录预检安全锁实现与静态证明；第 1–19 节历史内容保留 |
+| `evidence/phase-3.4.28-click-safety-design.json` | Phase 3.4.28.8 提交版本 | 本文件（顶层元数据更新 + 新增 `phase_34289_preflight_safety_lock`） | 本文件 | 记录预检锁位置、调用扫描、G9 不执行证明、静态验证结果；历史对象保留 |
+
+- **未修改且哈希保持不变的文件（全部 6 个）**：
+  - `image.js`：`dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04`（20367 bytes / 681 行）
+  - `ocr.js`：`5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42`（3123 bytes / 104 行）
+  - `button.js`：`3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079`（5161 bytes / 184 行）
+  - `input.js`：`1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8`（258 bytes / 14 行）
+  - `auto.js`：`4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b`（23124 bytes / 663 行）
+  - `app.js`：`185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099`（5257 bytes / 146 行）
+- **禁止新增生产模块/测试脚本/配置系统/抽象层**：均未新增；工作区离线模拟脚本未入仓；未创建 ZIP。
+
+### 20.2 无点击预检安全锁实现位置与返回逻辑
+
+1. **默认安全锁**：
+   - `main.js:35–38`
+     - `let PREFLIGHT_ONLY = true;`（唯一赋值，默认且锁定为无点击预检模式）
+     - `let PREFLIGHT_MODE_NAME = "PREFLIGHT_ONLY";`
+     - `let lastStructuredPreflightResult = null;`（保存最近一次结构化预检对象）
+   - 全文件不存在 `PREFLIGHT_ONLY = false` 或其他动态开关/参数/环境变量；不依赖执行人员记忆。
+2. **G0 校验安全锁配置**：
+   - `main.js:97–99`（位于 `validateStaticConfig()` 内，在既有模块/Helper/区域/阈值/OCR/尺寸常量检查之后）：
+     `if (PREFLIGHT_ONLY !== true || PREFLIGHT_MODE_NAME !== "PREFLIGHT_ONLY") return "无点击预检安全锁配置非法：默认必须 PREFLIGHT_ONLY=true";`
+   - 配置不合法时 G0 失败返回 `STOPPED_NO_CLICK_CONFIG_INVALID`，不启动游戏、不截图、不找色、不 OCR、不点击。
+3. **G0–G7 顺序保持不变**：
+   - 仍严格为 G0 静态配置 → 启动/等待 → G1 首次包名 → G2 统一权限门禁 + 授权后包名复核 → G3 新鲜截图/720×1280 → G4 五点只读 find/坐标内区 → G5 固定裁剪/无参 OCR/精确文本/bounds 几何 → G6 资源释放异常阻断 → G7 点击前包名复核。
+   - 原有失败状态码、门禁条件、Helper/阈值/OCR/按钮内区/尺寸常量、`imageTools.ensureScreenCapture()` 调用 1 次、`captureScreenOnce()` G3 1 次均未改变；新增仅是安全锁常量、`gateStatus` 记录、G0 安全锁检查、释放状态记录及 G7 后预检分支。
+4. **G7 后预检立即返回**：
+   - `main.js:794–850`：G7 通过并设 `gateStatus.G7 = true` 后立即判断 `if (PREFLIGHT_ONLY === true)`；
+   - 构建 `preflightResult` 对象，赋值 `lastStructuredPreflightResult`，输出 `[MAIN] STRUCTURED_PREFLIGHT_RESULT: <JSON>`，并 `return "PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK"`（`main.js:849`）；
+   - 该分支位于 G8 唯一调用点 `main.js:860` 之前、G9 等待 `main.js:874` 之前；因此默认预检模式下：
+     - `inputTools` 调用次数 0；
+     - G8 不执行；
+     - G9 的 `sleep(5000)`、点击后 `currentPackage()/currentActivity()` 只读观察、点击后可读截图均不执行；
+     - 不添加任何额外等待或点击路径。
+5. **G8/G9 保留仅由后续明确授权阶段进入**：
+   - `main.js:852–869` 保留原 G8 唯一实际调用点 `clickResult = inputTools(clickX, clickY)`（`main.js:860`），坐标仍只来自本次 G4，无重试/补点；
+   - `main.js:871–942` 保留原 G9 固定 5000ms 等待与只读观察代码；
+   - 本阶段未把 `PREFLIGHT_ONLY` 改为 false，也未新增绕过 G0/G7 的点击入口；未来若进入点击阶段必须另行获得任务书并显式调整安全锁配置与 G0 校验。
+6. **结构化预检结果字段**（`preflightResult`，见 `main.js:797–846`）：
+   - `mode: "PREFLIGHT_ONLY"`；
+   - `status: "PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK"`；
+   - `realClickAuthorized: false`；
+   - `gameClickCount: 0`；
+   - `gates`：`G0`–`G7` 每项 `{ passed: true }`（由 `gateStatus` 逐门禁记录）；
+   - `screenshotSize: { width: imageWidth, height: imageHeight }`（要求 720×1280）；
+   - `findColor: { found, clicked, x, y }`（本次 G4 坐标）；
+   - `ocr: { targetText, resultCount, exactMatchCount, confidence, boundsLocal, boundsScreen }`；
+   - `resources: { cropRecycleStatus, ocrSessionReleaseStatus, cropReleased, ocrSessionReleased, releaseErrors }`；
+   - `g7PackageRecheck: { passed, packageName, expectedPackage }`；
+   - `g8Executed: false`、`g9Executed: false`；
+   - 不只写普通日志文本，而是先构造 JS 对象并输出可解析 JSON 行 `STRUCTURED_PREFLIGHT_RESULT`。
+7. **失败路径**：
+   - 任一 G0–G7 失败仍按原逻辑立即 `return` 对应失败状态，不会到达预检结果返回/点击路径；
+   - G5 非精确/多条/bounds 越界/异常、G6 任一释放异常继续阻止 G5/G6 通过：`gateStatus.G5/G6` 仅在 OCR 通过且 `releaseErrors.length === 0` 后才设为 true，释放异常在 `main.js:768–771` 处先返回 `STOPPED_NO_CLICK_RESOURCE_RELEASE_FAILED`。
+
+### 20.3 静态验收证明
+
+1. **默认安全锁与配置校验**：
+   - `PREFLIGHT_ONLY = true` 出现 1 次（`main.js:36`）；`PREFLIGHT_ONLY = false` 出现 0 次；`PREFLIGHT_ONLY === true` 分支 1 处（`main.js:796`）；`PREFLIGHT_ONLY !== true` G0 校验 1 处（`main.js:97`）。
+   - `PREFLIGHT_MODE_NAME = "PREFLIGHT_ONLY"` 1 处（`main.js:37`）。
+2. **预检模式零输入调用**：
+   - `main.js` 中 `inputTools(` 语法调用仅 1 处（`main.js:860`，位于预检返回 `main.js:849` 之后）；
+   - 默认 `PREFLIGHT_ONLY=true` 时，任何成功路径在 `main.js:849` 返回，不达到 `main.js:860`；工作区离线模拟中 `inputTools` 调用次数 0（含模拟 input.js 会抛异常/返回 false 的场景仍为 0）。
+3. **预检出口不执行 G9**：
+   - `sleep(CLICK_POST_WAIT_MS)` 仅 1 处（`main.js:874`，位于 G8 之后）；`main.js:849` 已返回，默认预检不会执行；
+   - 工作区离线模拟中 `sleep` 调用序列仅为 `[0]`（launchResult.waitMs=0 的启动等待），不含 5000ms；`captureScreenOnce` 调用次数 1（仅 G3），无 G9 后置截图；
+   - 预检结果对象显式 `g8Executed: false`、`g9Executed: false`。
+4. **G0–G7 原逻辑未改变**：
+   - `git diff` 仅 `main.js` + 报告 + 证据 JSON 3 个文件；`main.js` 相对 Phase 3.4.28.8 只在以下位置改动：文件头阶段文字、顶部安全锁常量、`validateStaticConfig()` 追加安全锁校验、runMain 初始化 `gateStatus`、各门禁通过后追加 `gateStatus.Gx=true`、G6 释放状态变量赋值、G7 后追加预检分支；原有 Helper/OCR/内区/尺寸常量、门禁条件、失败状态与调用顺序未改动；
+   - `image.js`/`ocr.js`/`button.js`/`input.js`/`auto.js`/`app.js` 均未修改且哈希与 Phase 3.4.28.8 一致。
+5. **结构化结果模拟校验**：
+   - 工作区离线 Node VM 静态模拟 26/26 PASS（不访问设备、未入仓）：成功路径返回 `PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK`，`STRUCTURED_PREFLIGHT_RESULT` JSON 解析成功且包含 `mode=PREFLIGHT_ONLY`、`realClickAuthorized=false`、`gameClickCount=0`、G0–G7 `passed=true`、screenshot 720×1280、findColor(357,928)、ocr exactMatchCount=1、confidence=0.517578125、boundsLocal/boundsScreen、resources cropReleased/ocrSessionReleased=true、g7PackageRecheck passed=true、g8Executed/g9Executed=false；原有 G1–G7 失败场景状态不变且均未调用 `inputTools`；G6 释放异常仍阻断预检通过。
+6. **语法/格式/差异/JSON 检查**：
+   - `node --check main.js` 通过；`main.js` `const` 计数 0、`var` 计数 0（均为 `let`）；
+   - 生产文件仅 `main.js` 变更，`git diff --check` 通过；
+   - 报告与证据 JSON 交付前复核 CRLF 与解析；JSON 可正常解析；
+   - 未新增仓库文件；未创建 ZIP；未执行设备脚本/ADB/启动游戏/系统授权弹窗/授权点击/`input.js` 实际调用/OCR 业务点击/真实游戏点击（均为 0）。
+7. **风险与限制**：
+   - 本阶段只证明静态实现与离线模拟；MLKitOCR 字段依赖历史 Phase 3.2 设备实测的限制仍保留；真实设备预检验证需待 ChatGPT 单独任务书；
+   - 真实游戏点击继续禁止，`PREFLIGHT_ONLY=true` 为当前默认及锁定状态。
+
+**Phase 3.4.28.9 声明**：仅修改 `main.js`、报告与证据 JSON；默认无点击预检安全锁已生效；G7 通过后立即返回结构化预检结果，不调用 `inputTools`、不执行 G8/G9；未执行任何设备操作或真实游戏点击；未创建 ZIP；`realClickAuthorized=false`、`gameClickCount=0`；等待 ChatGPT 审核，不自行进入设备测试或真实点击测试。
 
 ---
