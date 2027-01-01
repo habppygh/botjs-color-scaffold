@@ -247,16 +247,16 @@
       {
         "case": "authorization_needed_or_dialog_present",
         "label": "需要授权 / 系统授权弹窗出现",
-        "trigger": "auto.js 内部未发现已授权对象（$images.getScreenCaptureOptions() 返回 null/对象判断不成立，查询方法不可用或查询抛异常）",
-        "internal_behavior": "启动等待线程，按文本 /允许|立即开始|统一/ findOne(20000ms) 查找系统授权按钮，优先 btn.click()，失败再 btn.clickCenter()；主线程 sleep(300ms) 后调用 requestScreenCapture()，worker.join(3000ms)；要求线程无异常、requestScreenCapture() 返回 true、点击成功（clickDone===true）；随后最多 3000ms、150ms 间隔确认授权按钮连续 2 次查询为空（requiredConsecutiveNull=2）",
-        "return_value": "上述全部成功返回 true；任一失败返回 false",
+        "trigger": "autoGrant() 内部权限预检查调用 $images.getScreenCaptureOptions() 严格返回 null（NOT_GRANTED），进入自动授权流程",
+        "internal_behavior": "权限预检查为 NOT_GRANTED 后，创建状态锁与状态机状态（cancel=false, phase=SEARCHING, clickDone=false, workerFinished=false）；启动授权等待线程：在状态锁保护下按 cancel/phase 判断是否继续，每 100ms 用 textMatches(/允许|立即开始|统一/).findOnce() 查找授权按钮，最长 20000ms；命中后在状态锁保护下确认 cancel=false 且 phase=SEARCHING，置 phase=CLICKING 后释放锁执行点击，优先 btn.click()，失败再 btn.clickCenter()，随后置 phase=DONE、记录 clickDone/clickError，finally 标记 workerFinished=true；主线程 sleep(300ms) 后先检查 worker.isAlive()===true，再调用 requestScreenCapture()；随后统一调用 cleanupWorker：设置 cancel=true，调用 worker.join(0)，再以 worker.isAlive()===false 确认 terminated，且要求 cleanup.terminated===true、cleanup.error===\"\" 后才继续；worker 句柄异常和 threads.start() 创建异常路径均走统一 cleanup 并 fail-closed 返回 false；成功路径还要求 requestGranted===true、clickError 为 null、phase===DONE、clickDone===true、workerFinished===true；随后最多 3000ms、150ms 间隔确认授权按钮连续 2 次查询为空（requiredConsecutiveNull=2），最后调用 queryScreenCapturePermission() 复查必须返回 GRANTED",
+        "return_value": "上述全部成功返回 true；任一检查/收尾/点击/弹窗消失确认/最终权限复查失败返回 false（查询 API 不可用、返回非法类型或查询异常同样 fail-closed 返回 false，不进入授权请求流程）",
         "system_auth_click": "可能自动点击 1 次系统截屏授权按钮；属于系统授权，不是游戏输入",
         "external_action": "返回严格 === true 后仍必须执行授权后 currentPackage() 复核，复核通过后进入 G3；若返回 false 则直接终止不点击"
       },
       {
         "case": "authorization_failed_or_unconfirmed",
         "label": "授权失败 / 无法确认",
-        "trigger": "等待线程异常；requestScreenCapture() 返回非 true；授权按钮未找到；btn.click()/btn.clickCenter() 失败（clickDone 非 true）；或授权弹窗未在确认窗口内连续 2 次确认消失（超时）",
+        "trigger": "权限预检查 API 不可用/查询异常/返回非法类型；或等待线程异常；requestScreenCapture() 返回非 true；授权按钮未找到；btn.click()/btn.clickCenter() 失败（clickDone 非 true）；cleanup 后 terminated 非 true 或 error 非空；或授权弹窗未在确认窗口内连续 2 次确认消失（超时）；或最终 queryScreenCapturePermission() 复查非 GRANTED",
         "internal_behavior": "返回 false",
         "return_value": false,
         "system_auth_click": "内部可能已尝试点击系统授权按钮，但整体失败按 false 处理",
@@ -265,7 +265,7 @@
     ],
     "after_any_authorization_processing_recheck_package": true,
     "recheck_activity_policy": "currentActivity() 仅记录诊断，不作为阻塞条件",
-    "thread_lifecycle_caveat": "以上仅说明 autoGrant() 调用/返回语义；Phase 3.4.28.2 审计发现当前 auto.js 的 worker.join(3000) 不保证 worker 终止，autoGrant() 返回 false 或抛异常后后台授权等待线程仍可能存活并点击系统授权按钮；当前 G2 不能保证失败后不再发生系统授权点击，详见 thread_lifecycle_audit；真实点击阶段禁止",
+    "thread_lifecycle_caveat": "以上仅说明 autoGrant() 调用/返回语义。Phase 3.4.28.2 对旧版 auto.js（154 行、worker.join(3000)、无 isAlive/取消标志）的审计指出旧实现失败返回后线程可能残留点击风险，该历史结论保留于 thread_lifecycle_audit；当前生产 auto.js 已在 Phase 3.4.28.5/3.4.28.5.1 修复为取消标志 + join(0) + isAlive()===false 严格收尾，句柄/创建异常路径统一 cleanup，并由 Phase 3.4.28.6 T4/T5 历史设备验证线程退出与授权弹窗消失；threads 官方稳定性仍为 1-Experiment，join(0) 极端卡死可能无限等待（可用性风险）；当前真实游戏点击仍禁止（当前进入游戏按钮安全门禁不满足，见报告第 18 节与 phase_34287_click_safety_static_audit）",
     "pseudocode_consistency_note": "G2 门禁表、报告 3.3 节、JSON 本节与伪代码 G2 完全一致：G1 通过后无条件调用 autoGrant() 恰好一次，由函数内部判断是否已授权/是否需要请求弹窗与点击系统授权按钮；不再使用按需调用或外部预判表述"
   },
   "thread_lifecycle_audit": {
@@ -463,11 +463,11 @@
     {
       "id": "G2",
       "name": "系统截屏授权（单次调用、内部判断）与授权后包名复核",
-      "rule": "G1 通过后调用现有 auto.js 默认导出函数 autoGrant() 恰好一次（后续脚本用 let autoGrant = require(\"auto.js\") 取得默认导出；autoGrant 为本地命名，不是新增 API）；外部脚本不预判授权状态、不做外部前置判断，不自行调用 $images.getScreenCaptureOptions() 或 requestScreenCapture()；是否已有授权、是否需要请求系统弹窗、是否点击系统授权按钮全部由 auto.js 内部判断：已授权时内部跳过并返回 true；需要授权时内部请求弹窗并自动点击系统授权按钮，成功返回 true，失败返回 false；仅当严格返回 true 才继续；调用返回后必须再次调用 currentPackage() 检查目标包名（不把陈旧 Activity 当阻塞条件，currentActivity() 仅诊断）；auto.js 内部只可能点击系统截屏授权按钮，不是游戏输入。Phase 3.4.28.2 审计补充：当前 auto.js 的 worker.join(3000) 不代表 worker 终止，返回 false 或抛异常后后台授权等待线程仍可能存活并点击系统授权按钮；当前 G2 不能保证失败后不再发生系统授权点击，详见 thread_lifecycle_audit；真实点击阶段禁止",
+      "rule": "G1 通过后调用现有 auto.js 默认导出函数 autoGrant() 恰好一次（后续脚本用 let autoGrant = require(\"auto.js\") 取得默认导出；autoGrant 为本地命名，不是新增 API）；外部脚本不预判授权状态、不做外部前置判断，不自行调用 $images.getScreenCaptureOptions() 或 requestScreenCapture()；是否已有授权、是否需要请求系统弹窗、是否点击系统授权按钮全部由 auto.js 内部判断：已授权时内部跳过并返回 true；需要授权时内部请求弹窗并自动点击系统授权按钮，成功返回 true，失败返回 false；仅当严格返回 true 才继续；调用返回后必须再次调用 currentPackage() 检查目标包名（不把陈旧 Activity 当阻塞条件，currentActivity() 仅诊断）；auto.js 内部只可能点击系统截屏授权按钮，不是游戏输入。Phase 3.4.28.2 历史审计补充针对旧版 auto.js（worker.join(3000) 不保证终止、失败返回后线程可能残留）；当前生产 auto.js 已由 Phase 3.4.28.5/3.4.28.5.1 修复为取消标志 + join(0) + isAlive()===false 严格收尾，异常句柄/线程创建路径统一 cleanup，并经 Phase 3.4.28.6 T4/T5 历史设备验证线程退出及授权弹窗消失；threads 官方仍标 1-Experiment，join(0) 极端卡死可能无限等待（可用性风险）；当前进入游戏按钮真实点击仍禁止（点击前安全门禁不满足，见报告第 18 节）",
       "fail_outcome": "STOPPED_NO_CLICK_AUTH_OR_PACKAGE_GATE_FAILED",
       "click_count": 0,
-      "post_failure_system_auth_click_guaranteed_stopped": false,
-      "unresolved_thread_lifecycle_risk_ref": "thread_lifecycle_audit"
+      "post_failure_system_auth_click_guaranteed_stopped": true,
+      "unresolved_thread_lifecycle_risk_ref": "当前线程生命周期收尾已按 Phase 3.4.28.5/3.4.28.5.1 与 auto.js 当前实现落实（取消标志 + join(0) + isAlive()===false 严格确认，句柄/创建异常统一 cleanup），经 Phase 3.4.28.6 T4/T5 历史设备验证；历史 Phase 3.4.28.2 旧实现审计保留于 thread_lifecycle_audit；剩余可用性风险为 threads 1-Experiment 与 join(0) 极端阻塞（见报告第 18 节）"
     },
     {
       "id": "G3",
@@ -579,10 +579,10 @@
     {
       "condition": "autoGrant() 返回非 true、抛异常，或授权处理返回 true 后 currentPackage() 复核失败/异常",
       "gate": "G2",
-      "action": "记录 autoGrant 原始返回值/异常或复核包名；不调用 captureScreen()、不找色/OCR、不点击游戏、不重试 autoGrant()；终止。注意：当前 auto.js 可能遗留后台授权等待线程，其仍可能稍后点击系统授权按钮；详见 thread_lifecycle_audit；真实点击阶段禁止",
+      "action": "记录 autoGrant 原始返回值/异常或复核包名；不调用 captureScreen()、不找色/OCR、不点击游戏、不重试 autoGrant()；终止。历史 Phase 3.4.28.2 曾指出旧版 auto.js 可能遗留后台授权等待线程；当前生产 auto.js 已采用取消标志 + join(0) + isAlive()===false 严格收尾并经 Phase 3.4.28.6 T4/T5 历史设备验证线程退出与弹窗消失；threads 仍标 1-Experiment，join(0) 极端卡死可能无限等待（可用性风险）；当前真实点击仍禁止（见报告第 18 节）",
       "click_count": 0,
       "status": "STOPPED_NO_CLICK_AUTH_OR_PACKAGE_GATE_FAILED",
-      "unresolved_risk_ref": "thread_lifecycle_audit"
+      "unresolved_risk_ref": "当前线程生命周期收尾已按 Phase 3.4.28.5/3.4.28.5.1 与 auto.js 当前实现落实，并经 Phase 3.4.28.6 T4/T5 历史设备验证；历史旧实现审计保留于 thread_lifecycle_audit；剩余可用性风险为 threads 1-Experiment 与 join(0) 极端阻塞（见报告第 18 节）"
     },
     {
       "condition": "captureScreen 异常、返回 null 或截图不可用",
@@ -1395,8 +1395,8 @@
     ]
   },
   "acceptance_mapping": {
-    "thread_lifecycle_audit_conclusion": "当前 G2 不能保证失败后不再发生系统授权点击：auto.js 的 worker.join(3000) 不证明 worker 终止，且无 isAlive/interrupt/shutDownAll/取消标志；详见 thread_lifecycle_audit；明确禁止进入真实点击阶段",
-    "click_precondition_package_gate": "G1、G2（单次调用 autoGrant()，由内部判断是否已授权/需要弹窗/点击系统授权按钮；返回 true 后复核 currentPackage）、G7 点击前复核（均仅 currentPackage() 阻塞，currentActivity() 仅诊断）；注意 G2 线程生命周期风险未解决",
+    "thread_lifecycle_audit_conclusion": "当前生产 auto.js 已采用取消标志；正常收尾调用 worker.join(0)；随后通过 worker.isAlive() === false 确认线程结束；worker 句柄异常与 threads.start() 线程创建异常路径均有统一 cleanupWorker 收尾处理；Phase 3.4.28.6 的 T4/T5 历史设备验证支持线程退出及授权弹窗消失确认；threads 官方稳定性仍标记为 1-Experiment；join(0) 在极端阻塞时可能一直等待，属于可用性风险，不能再描述为当前线程可能在 join(3000) 超时后继续运行。历史 Phase 3.4.28.2 对旧版 auto.js（154 行、worker.join(3000)）的原始审计结论完整保留于 thread_lifecycle_audit，未改写",
+    "click_precondition_package_gate": "G1、G2（单次调用 autoGrant()，由内部判断是否已授权/需要弹窗/点击系统授权按钮；返回 true 后复核 currentPackage；当前 auto.js 已采用取消标志 + join(0) + isAlive()===false 严格收尾，异常路径统一 cleanup，并经 Phase 3.4.28.6 T4/T5 历史设备验证）、G7 点击前复核（均仅 currentPackage() 阻塞，currentActivity() 仅诊断）；threads 官方 1-Experiment 与 join(0) 极端阻塞属可用性风险（见报告第 18 节）；当前进入游戏按钮真实点击仍禁止",
     "color_and_ocr_dual_confirmation": "G4 五点找色 + G5 单条精确「进入游戏」OCR 同时通过才允许进入 G8",
     "ocr_bounds_inside_button": "G5 校验局部 bounds 合法并按 +cropOrigin(260,890) 映射屏幕坐标，要求完全位于按钮内区 [256,887,464,964]",
     "failure_and_exception_handling": "failure_handling_matrix 覆盖找色失败、OCR 异常/不匹配、边界越界、包名不符、截图/裁剪/资源释放异常和无法确认，全部 fail-closed 不点击",

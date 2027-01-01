@@ -1,17 +1,18 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（静态审核，不执行设备点击；含 Phase 3.4.28.1 G2 授权调用语义修订、Phase 3.4.28.2 授权线程生命周期静态审计、Phase 3.4.28.3 统一截图权限门禁与授权线程安全收尾方案设计、Phase 3.4.28.4 Rhino 第一代线程同步与安全收尾原语设备验证、Phase 3.4.28.5 统一截图权限门禁与授权线程安全收尾生产代码实现静态验证、Phase 3.4.28.5.1 worker 异常创建路径统一收尾修复静态验证）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（静态审核，不执行设备点击；含 Phase 3.4.28.1 G2 授权调用语义修订、Phase 3.4.28.2 授权线程生命周期静态审计、Phase 3.4.28.3 统一截图权限门禁与授权线程安全收尾方案设计、Phase 3.4.28.4 Rhino 第一代线程同步与安全收尾原语设备验证、Phase 3.4.28.5 统一截图权限门禁与授权线程安全收尾生产代码实现静态验证、Phase 3.4.28.5.1 worker 异常创建路径统一收尾修复静态验证、Phase 3.4.28.6/3.4.28.6.1 受控设备授权门禁验证与元数据修正、Phase 3.4.28.7 进入游戏按钮点击安全门禁静态审计、Phase 3.4.28.7.1 审计证据元数据一致性修正）
 
-- **阶段性质**：静态设计 + 静态审核 + 静态审计 + 静态架构设计 + Phase 3.4.28.4 无输入线程原语设备验证 + Phase 3.4.28.5 生产代码实现与静态验证 + Phase 3.4.28.5.1 worker 异常创建路径统一收尾修复与静态验证；Phase 3.4.28.5.1 仅修改允许的 3 个文件（`auto.js`、本报告、证据 JSON）并执行本地语法/静态扫描/非设备静态模拟校验，**不执行设备脚本、不执行 ADB、不启动游戏、不调用真实 `requestScreenCapture()`/`autoGrant()`/`captureScreen()`、不触发或点击系统授权弹窗、不执行游戏输入、不创建 ZIP、不新建测试框架或新模块**。
-- **阶段标的状态**：`PRODUCTION_IMPL_CLEANUP_FIX_STATIC_VERIFIED_PENDING_CHATGPT_REVIEW_NO_DEVICE_EXECUTION_REAL_CLICK_PROHIBITED`（Phase 3.4.28.5 初次提交审核结论为 NEEDS CHANGES；Phase 3.4.28.5.1 已修复 worker 异常创建/非法句柄路径的统一收尾并完成静态模拟验证，等待 ChatGPT 复核；未做设备执行/真机验证，**真实游戏点击继续禁止**）
-- **历史阶段记录保留**：Phase 3.4.28.5 初次提交 `7de0194bff1665e87a3194fb0aa2e7f8baaacc47` 及其静态实现记录保留于第 15 节（ChatGPT 审核结论 NEEDS CHANGES 与 3.4.28.5.1 任务书见第 16 节）；Phase 3.4.28.4 阶段状态 `DEVICE_PROBE_T1_T9_PASS_PRODUCTION_UNCHANGED_REAL_CLICK_PROHIBITED`、基线 `8c8c3af4e1fb9a65b0b87741f723a14513809940` 与 T1–T9 全部记录保留于第 14 节；Phase 3.4.28.2 原状态与基线保留于第 12 节；Phase 3.4.28.3 原状态与设计基线保留于第 13 节；所有历史设计、审计、哈希与阶段结论均保留，不删除或覆盖。
-- **当前修订基线 HEAD**：`7de0194bff1665e87a3194fb0aa2e7f8baaacc47`（Phase 3.4.28.5.1 修复基线，即 Phase 3.4.28.5 最终提交；Phase 3.4.28.5 实现基线 `e114065c945eb04915d7fb61b2d74cc6dc9e81c5`；Phase 3.4.28.4 设备验证基线 `8c8c3af4e1fb9a65b0b87741f723a14513809940`；Phase 3.4.28.3 设计基线 `e7ee695abf87eaa7a63db2d6438d88e1e8c0f079`；Phase 3.4.28.2 最终 HEAD `aa550a9eb8a410ea224fdfac3d446ede3c994082`；Phase 3.4.28.1 修订提交 `a2592ca85b0ce647b07404c0e8ac63c56faace63`；Phase 3.4.28 设计提交 `86b258337ef39476fbcd428844cb1a387acd90d6`；原设计基线 `ebbd28ac06e8775e2273aff2a75f1867dec96231`）
+- **当前审核阶段**：Phase 3.4.28.7 进入游戏按钮单次点击安全门禁静态审计（本轮 Phase 3.4.28.7.1 仅修正证据元数据一致性；不改变 Phase 3.4.28.7 的 A–E 技术结论）。
+- **阶段性质**：Phase 3.4.28.7 为仅静态审计阶段；Phase 3.4.28.7.1 仅修正报告顶部摘要及证据 JSON 中与当前生产 `auto.js` 线程实现不一致的当前状态映射。**只修改** `reports/phase-3.4.28-click-safety-design.md`（本文件）与 `evidence/phase-3.4.28-click-safety-design.json`，**不新增文件**；不执行设备测试，不修改任何生产代码。
+- **当前阶段状态**：`STATIC_AUDIT_COMPLETED_NOT_READY_FOR_REAL_CLICK_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED`（Phase 3.4.28.7 技术审计结论不变：进入游戏真实点击链路不满足安全门禁，**不具备进入下一阶段真实点击测试条件**）。
+- **当前基线**：Phase 3.4.28.7 审核基线为 `ad3db6001e69880ffd8c816e412b40638206d9cf`（Phase 3.4.28.6.1 最终提交）；Phase 3.4.28.7.1 证据元数据修正基于 Phase 3.4.28.7 最终提交 `93270160190933eb55888df2286404be796114f4`，本轮最终 HEAD 将在交付回报中给出。历史提交还包括 Phase 3.4.28.6 `e19ceb480f81f7b0ed49f9879d038095161983a1`、Phase 3.4.28.5.2 `c2489336430ce7984c1250f092305e64c1b87a99`、Phase 3.4.28.5.1 `7de0194bff1665e87a3194fb0aa2e7f8baaacc47` 等；历史基线详见第 12–18 节及 JSON 历史对象
 - **仓库 / 分支**：`habppygh/botjs-color-scaffold` / `main`
-- **设备基线**：MuMu / Android 12 / 720×1280；Bot.js 1.0.5 / 10005，第一代 Rhino
+- **设备基线**：MuMu / Android 12 / 720×1280；Bot.js 1.0.5 / 10005，第一代 Rhino（历史设备验证记录；本阶段无设备操作）
 - **目标游戏**：`com.ninestudio.qycs.cn` / `com.cocos.game.AppActivity`
 - **目标按钮**：登录页「进入游戏」
-- **Phase 3.4.28.5.1 允许修改文件（仅三个；不新增其他文件）**：`auto.js`、`reports/phase-3.4.28-click-safety-design.md`（本文件）、`evidence/phase-3.4.28-click-safety-design.json`；禁止修改 `image.js`、`main.js`、`button.js`、`input.js`、`ocr.js`、`app.js`，禁止新增其他文件。Phase 3.4.28.5 初次提交的 5 文件记录保留于第 15 节。
-- **真实点击授权**：**未获授权且当前明确禁止进入真实点击阶段**；Phase 3.4.28.5.1 只做 `auto.js` 异常创建路径统一收尾修复与静态验证，**不执行设备脚本/ADB/游戏启动/真实授权点击/游戏输入/真实游戏点击**。
-- **沿用已验证结果**：Phase 3.4.25/3.4.27 五点 Helper 原文、threshold 26、Phase 3.4.27 OCR 裁剪区域 `[260,890,200,76]`、精确目标文本「进入游戏」、`boundsScreen = cropOrigin + boundsLocal`、Phase 3.4.27 报告 SHA-256 `587eb33de7589bca211c74059d394444ddbe192852308af393133ceb1d0a4145`。
-- **Phase 3.4.28.5.1 不引入新生产抽象**：只调整 `auto.js` 的 `cleanupWorker()` 与 worker 句柄异常/`threads.start()` 异常路径；不重新设计状态机、不重写权限门禁、不改授权按钮匹配规则/findOnce 轮询间隔/点击顺序/正常 cleanup 顺序/弹窗确认/最终权限复查，不修改 `image.js`/`main.js`，不新增模块/线程/通用库/测试框架。
+- **本阶段允许修改文件（仅两个；不新增其他文件）**：`reports/phase-3.4.28-click-safety-design.md`（本文件）、`evidence/phase-3.4.28-click-safety-design.json`；禁止修改 `auto.js`、`image.js`、`main.js`、`button.js`、`input.js`、`ocr.js`、`app.js`，禁止修改测试脚本/截图，禁止新增文件。
+- **真实点击授权**：**未获授权且当前明确禁止真实游戏点击**；本阶段仅静态修正元数据，**不执行设备脚本、不执行 ADB、不启动游戏、不触发系统授权弹窗、不点击系统或游戏按钮、不调用 `input.js`、不执行 OCR 业务点击、不执行真实游戏点击**。
+- **本阶段无设备操作声明**：未执行设备脚本、未执行 ADB、未启动游戏、未触发系统授权弹窗、未调用 `input.js`、未执行任何真实游戏点击；7 个生产文件均未修改且哈希与基线一致。
+- **当前真实点击结论**：Phase 3.4.28.7 静态审计结论保持不变——当前「进入游戏」按钮链路缺少点击前 OCR 精确确认、唯一候选、坐标/几何门禁与点击前二次确认，且点击后可能自动触发奖励按钮第二次游戏点击；**不具备进入下一阶段真实点击测试条件，真实游戏点击继续禁止**。
+- **历史阶段记录保留**：第 1–17 节全部历史设计/审计/设备验证内容及第 18 节 Phase 3.4.28.7 技术审计内容均保留，不删除或改写历史事实；JSON 历史对象（包括 `thread_lifecycle_audit` 对 Phase 3.4.28.2 旧实现的原始审计结论）保留。
 
 ---
 
