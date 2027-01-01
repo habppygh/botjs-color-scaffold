@@ -140,11 +140,6 @@ function cleanupWorker(lock, state, worker) {
         workerFinished: false
     };
 
-    if (worker == null) {
-        result.error = "WORKER_NULL";
-        return result;
-    }
-
     try {
         lock.lock();
         try {
@@ -158,32 +153,81 @@ function cleanupWorker(lock, state, worker) {
         log("[AUTO] ERROR: 设置取消标志失败: " + eCancel);
     }
 
-    try {
-        worker.join(0);
-        result.joined = true;
-    } catch (eJoin) {
+    if (worker == null) {
         if (result.error === "") {
-            result.error = "JOIN_FAILED: " + eJoin;
+            result.error = "WORKER_NULL";
+        } else {
+            result.error = result.error + "; WORKER_NULL";
         }
-        log("[AUTO] ERROR: worker.join(0) 异常: " + eJoin);
+        log("[AUTO] ERROR: worker 为 null: WORKER_NULL，无法确认线程终止");
+        return result;
+    }
+
+    let joinAvailable = false;
+    let aliveAvailable = false;
+
+    try {
+        joinAvailable = typeof worker.join === "function";
+    } catch (eJoinCheck) {
+        joinAvailable = false;
     }
 
     try {
-        let alive = worker.isAlive();
-        result.aliveChecked = true;
-        if (alive === false && result.joined && result.cancelSet && result.error === "") {
-            result.terminated = true;
-        } else if (alive !== false) {
+        aliveAvailable = typeof worker.isAlive === "function";
+    } catch (eAliveCheck) {
+        aliveAvailable = false;
+    }
+
+    if (joinAvailable) {
+        try {
+            worker.join(0);
+            result.joined = true;
+        } catch (eJoin) {
             if (result.error === "") {
-                result.error = "THREAD_STILL_ALIVE: isAlive=" + alive;
+                result.error = "JOIN_FAILED: " + eJoin;
+            } else {
+                result.error = result.error + "; JOIN_FAILED: " + eJoin;
             }
-            log("[AUTO] ERROR: worker 仍存活: isAlive=" + alive);
+            log("[AUTO] ERROR: worker.join(0) 异常: " + eJoin);
         }
-    } catch (eAlive) {
+    } else {
         if (result.error === "") {
-            result.error = "IS_ALIVE_FAILED: " + eAlive;
+            result.error = "WORKER_MISSING_JOIN";
+        } else {
+            result.error = result.error + "; WORKER_MISSING_JOIN";
         }
-        log("[AUTO] ERROR: worker.isAlive() 异常: " + eAlive);
+        log("[AUTO] ERROR: worker 缺少 join() 方法: WORKER_MISSING_JOIN，无法确认线程终止");
+    }
+
+    if (aliveAvailable) {
+        try {
+            let alive = worker.isAlive();
+            result.aliveChecked = true;
+            if (alive === false && result.joined && result.cancelSet && result.error === "" && joinAvailable && aliveAvailable) {
+                result.terminated = true;
+            } else if (alive !== false) {
+                if (result.error === "") {
+                    result.error = "THREAD_STILL_ALIVE: isAlive=" + alive;
+                } else {
+                    result.error = result.error + "; THREAD_STILL_ALIVE: isAlive=" + alive;
+                }
+                log("[AUTO] ERROR: worker 仍存活: isAlive=" + alive);
+            }
+        } catch (eAlive) {
+            if (result.error === "") {
+                result.error = "IS_ALIVE_FAILED: " + eAlive;
+            } else {
+                result.error = result.error + "; IS_ALIVE_FAILED: " + eAlive;
+            }
+            log("[AUTO] ERROR: worker.isAlive() 异常: " + eAlive);
+        }
+    } else {
+        if (result.error === "") {
+            result.error = "WORKER_MISSING_IS_ALIVE";
+        } else {
+            result.error = result.error + "; WORKER_MISSING_IS_ALIVE";
+        }
+        log("[AUTO] ERROR: worker 缺少 isAlive() 方法: WORKER_MISSING_IS_ALIVE，无法确认线程终止");
     }
 
     if (result.terminated) {
@@ -430,12 +474,54 @@ module.exports = function () {
         });
     } catch (eStart) {
         log("[AUTO] ERROR: 启动授权 worker 异常: " + eStart);
+
+        let startCleanup = null;
+
+        try {
+            startCleanup = cleanupWorker(lock, state, null);
+        } catch (eStartCleanup) {
+            log("[AUTO] ERROR: WORKER_HANDLE_UNAVAILABLE: threads.start 异常且设置取消状态失败: " + eStartCleanup);
+            log("[AUTO] ERROR: THREAD_TERMINATION_UNCONFIRMED: WORKER_HANDLE_UNAVAILABLE");
+            log("[AUTO] 最终返回: false");
+            return false;
+        }
+
+        log("[AUTO] ERROR: WORKER_HANDLE_UNAVAILABLE: threads.start 异常，未取得 worker 句柄，cancelSet=" + startCleanup.cancelSet + ", cleanupError=" + startCleanup.error);
+        log("[AUTO] ERROR: THREAD_TERMINATION_UNCONFIRMED: WORKER_HANDLE_UNAVAILABLE");
         log("[AUTO] 最终返回: false");
         return false;
     }
 
-    if (worker == null || typeof worker.join !== "function" || typeof worker.isAlive !== "function") {
-        log("[AUTO] ERROR: 启动授权 worker 返回对象不合法，无法确认线程收尾");
+    let workerHandleError = "";
+
+    if (worker == null) {
+        workerHandleError = "WORKER_NULL";
+    } else {
+        try {
+            if (typeof worker.join !== "function") {
+                workerHandleError = "WORKER_MISSING_JOIN";
+            } else if (typeof worker.isAlive !== "function") {
+                workerHandleError = "WORKER_MISSING_IS_ALIVE";
+            }
+        } catch (eWorkerHandle) {
+            workerHandleError = "WORKER_HANDLE_CHECK_EXCEPTION: " + eWorkerHandle;
+        }
+    }
+
+    if (workerHandleError !== "") {
+        log("[AUTO] ERROR: 启动授权 worker 返回句柄不合法: " + workerHandleError);
+
+        let invalidCleanup = null;
+
+        try {
+            invalidCleanup = cleanupWorker(lock, state, worker);
+        } catch (eInvalidCleanup) {
+            log("[AUTO] ERROR: THREAD_TERMINATION_UNCONFIRMED: 句柄不合法且 cleanup 异常: " + eInvalidCleanup);
+            log("[AUTO] 最终返回: false");
+            return false;
+        }
+
+        log("[AUTO] ERROR: THREAD_TERMINATION_UNCONFIRMED: " + invalidCleanup.error + ", cancelSet=" + invalidCleanup.cancelSet + ", joined=" + invalidCleanup.joined + ", aliveChecked=" + invalidCleanup.aliveChecked);
         log("[AUTO] 最终返回: false");
         return false;
     }

@@ -1,13 +1,13 @@
 {
   "phase": "3.4.28",
-  "revision": "3.4.28.5",
-  "revision_name": "统一截图权限门禁与授权线程安全收尾生产代码实现（仅静态验证）",
-  "previous_revision": "3.4.28.4",
-  "previous_revision_name": "Rhino 第一代线程同步与安全收尾原语设备验证",
-  "previous_status": "DEVICE_PROBE_T1_T9_PASS_PRODUCTION_UNCHANGED_REAL_CLICK_PROHIBITED",
+  "revision": "3.4.28.5.1",
+  "revision_name": "worker 异常创建路径统一收尾修复（仅静态验证）",
+  "previous_revision": "3.4.28.5",
+  "previous_revision_name": "统一截图权限门禁与授权线程安全收尾生产代码实现（仅静态验证）",
+  "previous_status": "PRODUCTION_IMPLEMENTATION_STATIC_VERIFIED_PENDING_CHATGPT_REVIEW_NO_DEVICE_EXECUTION_REAL_CLICK_PROHIBITED",
   "name": "进入游戏按钮单次点击前安全门禁设计与静态审核（含 Phase 3.4.28.5 统一截图权限门禁与授权线程安全收尾生产实现）",
-  "status": "PRODUCTION_IMPLEMENTATION_STATIC_VERIFIED_PENDING_CHATGPT_REVIEW_NO_DEVICE_EXECUTION_REAL_CLICK_PROHIBITED",
-  "verdict_scope": "Phase 3.4.28.5 仅修改允许的 5 个文件（auto.js、image.js、main.js、报告、证据 JSON）并完成静态验证；统一截图权限门禁与 auto.js 授权线程安全收尾已写入生产代码；未执行设备脚本/ADB/游戏/设备截图/系统授权点击/游戏输入/真实点击；未创建 ZIP 或新框架；等待 ChatGPT 审核，真实点击阶段继续禁止",
+  "status": "PRODUCTION_IMPL_CLEANUP_FIX_STATIC_VERIFIED_PENDING_CHATGPT_REVIEW_NO_DEVICE_EXECUTION_REAL_CLICK_PROHIBITED",
+  "verdict_scope": "Phase 3.4.28.5 审核结论 NEEDS CHANGES；Phase 3.4.28.5.1 仅修改 auto.js、报告、证据 JSON 三个允许文件，修复 cleanupWorker 取消顺序与 worker 句柄缺失/threads.start 异常路径统一收尾；13 项工作区静态模拟全部通过；未执行设备/ADB/游戏/设备截图/系统授权点击/游戏输入/真实点击；未创建 ZIP 或新框架；等待 ChatGPT 复核",
   "baseline": {
     "repository": "habppygh/botjs-color-scaffold",
     "branch": "main",
@@ -32,7 +32,10 @@
     "phase_34284_final_head": "e114065c945eb04915d7fb61b2d74cc6dc9e81c5",
     "phase_34285_baseline_head": "e114065c945eb04915d7fb61b2d74cc6dc9e81c5",
     "phase_34285_baseline_note": "Phase 3.4.28.5 实现基线为 Phase 3.4.28.4 最终 HEAD e114065c945eb04915d7fb61b2d74cc6dc9e81c5；历史基线字段保留不覆盖",
-    "current_phase_baseline_head": "e114065c945eb04915d7fb61b2d74cc6dc9e81c5"
+    "current_phase_baseline_head": "7de0194bff1665e87a3194fb0aa2e7f8baaacc47",
+    "phase_34285_final_head": "7de0194bff1665e87a3194fb0aa2e7f8baaacc47",
+    "phase_342851_baseline_head": "7de0194bff1665e87a3194fb0aa2e7f8baaacc47",
+    "phase_342851_baseline_note": "Phase 3.4.28.5.1 修复基线为 Phase 3.4.28.5 最终提交 7de0194bff1665e87a3194fb0aa2e7f8baaacc47；历史基线字段保留不覆盖"
   },
   "scope": {
     "device_script_executed": false,
@@ -47,25 +50,23 @@
     "game_click_count": 0,
     "production_code_modified": true,
     "production_auto_js_modified": true,
-    "production_image_js_modified": true,
-    "production_main_js_modified": true,
+    "production_image_js_modified": false,
+    "production_main_js_modified": false,
     "existing_files_modified": true,
     "new_files_added_in_revision": [],
     "modified_files_only": [
       "auto.js",
-      "image.js",
-      "main.js",
       "reports/phase-3.4.28-click-safety-design.md",
       "evidence/phase-3.4.28-click-safety-design.json"
     ],
     "all_files_changed_in_revision": [
       "auto.js",
-      "image.js",
-      "main.js",
       "reports/phase-3.4.28-click-safety-design.md",
       "evidence/phase-3.4.28-click-safety-design.json"
     ],
     "prohibited_files_unchanged": [
+      "image.js",
+      "main.js",
       "button.js",
       "input.js",
       "ocr.js",
@@ -83,10 +84,10 @@
     "static_revision_only": true,
     "static_audit_only": true,
     "device_execution_authorized": false,
-    "phase_34285_production_code_modified": true,
-    "phase_34285_device_execution_authorized": false,
-    "phase_34285_device_execution_performed": false,
-    "phase_34285_only_allowed_five_files_modified": true
+    "phase_342851_production_code_modified": true,
+    "phase_342851_device_execution_authorized": false,
+    "phase_342851_device_execution_performed": false,
+    "phase_342851_only_allowed_three_files_modified": true
   },
   "reused_verified_inputs": {
     "helper_raw_string": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
@@ -1404,7 +1405,9 @@
     "phase_34284_thread_probe_all_pass": "T1-T9 全部通过（executionId=18，durationMs=2832，summary.allPassed=true）；详见 phase_34284_thread_safety_device_probe.results/summary",
     "phase_34284_delivery_scope": "仅新增 tests/phase-3.4.28.4-thread-safety-probe.js 并更新报告与证据 JSON；生产代码零修改；无 ZIP；无 ADB；无系统授权弹窗/点击/游戏输入；真实点击继续禁止",
     "phase_34285_unified_permission_gate_implementation": "已完成允许的 5 个文件实现与静态验证：auto.js 权限预检查 fail-closed + 单锁状态机 + findOnce 短轮询 + 统一 cleanup + 最终权限复查；image.js 新增 ensureScreenCapture/captureScreenChecked；main.js 删除开头无条件 autoGrant 并将两处 captureScreen 替换为 captureScreenChecked；button.js/input.js/ocr.js/app.js 哈希未变；未执行设备/ADB/授权点击/游戏输入/ZIP；详见 phase_34285_unified_permission_gate_implementation",
-    "phase_34285_delivery_scope": "仅修改 auto.js、image.js、main.js、报告、证据 JSON 五个文件；无新增仓库文件；无设备执行；无系统授权弹窗/点击/游戏输入；无 ZIP；真实点击继续禁止；等待 ChatGPT 审核"
+    "phase_34285_delivery_scope": "仅修改 auto.js、image.js、main.js、报告、证据 JSON 五个文件；无新增仓库文件；无设备执行；无系统授权弹窗/点击/游戏输入；无 ZIP；真实点击继续禁止；等待 ChatGPT 审核",
+    "phase_342851_worker_handle_cleanup_fix": "已修复 Phase 3.4.28.5 审核问题：cleanupWorker 先设置取消再判空/检查 join/isAlive；句柄不合法分支与 threads.start 异常分支均统一走 cleanup 并记录 WORKER_HANDLE_UNAVAILABLE/WORKER_NULL/WORKER_MISSING_JOIN/WORKER_MISSING_IS_ALIVE/THREAD_TERMINATION_UNCONFIRMED 后返回 false；13 项工作区静态模拟全部通过；仅修改 auto.js、报告、证据 JSON；未执行设备操作；等待 ChatGPT 复核",
+    "phase_342851_delivery_scope": "仅修改 auto.js、reports/phase-3.4.28-click-safety-design.md、evidence/phase-3.4.28-click-safety-design.json 三个文件；image.js/main.js/button.js/input.js/ocr.js/app.js 哈希未变；无新增仓库文件；无设备执行/无授权点击/无游戏输入/无 ZIP；真实点击继续禁止"
   },
   "phase_34284_scope_preserved": {
     "device_script_executed": true,
@@ -1452,7 +1455,7 @@
     "name": "统一截图权限门禁与授权线程安全收尾生产代码实现（仅静态验证）",
     "phase_nature": "production_code_implementation_and_static_verification_only_no_device_execution",
     "baseline_head": "e114065c945eb04915d7fb61b2d74cc6dc9e81c5",
-    "final_head": "pending_git_commit_after_report_evidence_update",
+    "final_head": "7de0194bff1665e87a3194fb0aa2e7f8baaacc47",
     "allowed_modified_files": [
       "auto.js",
       "image.js",
@@ -1740,5 +1743,288 @@
       "main_two_capture_replacements": "main.js:35-40,95-107,135-147; 15.6",
       "static_checks_no_device": "15.7; scope"
     }
+  },
+  "phase_34285_scope_preserved": {
+    "device_script_executed": false,
+    "device_commands_executed": false,
+    "adb_commands_executed": false,
+    "system_auth_dialog_triggered": false,
+    "system_auth_click_occurred": false,
+    "device_request_screen_capture_called": false,
+    "device_auto_grant_called": false,
+    "device_capture_screen_called": false,
+    "game_input_count": 0,
+    "game_click_count": 0,
+    "production_code_modified": true,
+    "production_auto_js_modified": true,
+    "production_image_js_modified": true,
+    "production_main_js_modified": true,
+    "existing_files_modified": true,
+    "new_files_added_in_revision": [],
+    "modified_files_only": [
+      "auto.js",
+      "image.js",
+      "main.js",
+      "reports/phase-3.4.28-click-safety-design.md",
+      "evidence/phase-3.4.28-click-safety-design.json"
+    ],
+    "all_files_changed_in_revision": [
+      "auto.js",
+      "image.js",
+      "main.js",
+      "reports/phase-3.4.28-click-safety-design.md",
+      "evidence/phase-3.4.28-click-safety-design.json"
+    ],
+    "prohibited_files_unchanged": [
+      "button.js",
+      "input.js",
+      "ocr.js",
+      "app.js"
+    ],
+    "zip_created": false,
+    "new_framework_created": false,
+    "new_production_abstraction_created": false,
+    "new_test_script_created": false,
+    "repo_new_test_script_created": false,
+    "workspace_temp_static_mock_scripts_used": true,
+    "workspace_temp_static_mock_scripts_not_committed": true,
+    "real_click_authorized": false,
+    "real_click_phase_prohibited": true,
+    "static_revision_only": true,
+    "static_audit_only": true,
+    "device_execution_authorized": false,
+    "phase_34285_production_code_modified": true,
+    "phase_34285_device_execution_authorized": false,
+    "phase_34285_device_execution_performed": false,
+    "phase_34285_only_allowed_five_files_modified": true
+  },
+  "phase_342851_worker_handle_cleanup_fix": {
+    "phase": "3.4.28.5.1",
+    "name": "worker 异常创建路径统一收尾修复（仅静态验证）",
+    "trigger": "ChatGPT Phase 3.4.28.5 审核 NEEDS CHANGES：worker 句柄不合法分支直接 return false 绕过 cleanup；threads.start 异常分支直接 return false 未设置取消状态；cleanupWorker 对 worker==null 提前返回未先设置 cancel",
+    "phase_nature": "production_cleanup_fix_and_static_verification_only_no_device_execution",
+    "baseline_head": "7de0194bff1665e87a3194fb0aa2e7f8baaacc47",
+    "final_head": "pending_git_commit_after_report_evidence_update",
+    "allowed_modified_files": [
+      "auto.js",
+      "reports/phase-3.4.28-click-safety-design.md",
+      "evidence/phase-3.4.28-click-safety-design.json"
+    ],
+    "new_files_added": [],
+    "prohibited_files_hash_verified_unchanged": {
+      "image.js": {
+        "baseline_sha256": "edf8108e3640450b5cb6dc8e3c5dd65039934d1aac91dbbd353acb7055479981",
+        "current_sha256": "edf8108e3640450b5cb6dc8e3c5dd65039934d1aac91dbbd353acb7055479981",
+        "unchanged": true
+      },
+      "main.js": {
+        "baseline_sha256": "c69d8735210b7f8ec1bc7ff47b071a746128ebab483f9c8d3c27ba58cdf2a432",
+        "current_sha256": "c69d8735210b7f8ec1bc7ff47b071a746128ebab483f9c8d3c27ba58cdf2a432",
+        "unchanged": true
+      },
+      "button.js": {
+        "baseline_sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "current_sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "unchanged": true
+      },
+      "input.js": {
+        "baseline_sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "current_sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "unchanged": true
+      },
+      "ocr.js": {
+        "baseline_sha256": "104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9",
+        "current_sha256": "104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9",
+        "unchanged": true
+      },
+      "app.js": {
+        "baseline_sha256": "185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099",
+        "current_sha256": "185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099",
+        "unchanged": true
+      }
+    },
+    "production_hashes": {
+      "auto.js": {
+        "baseline_sha256": "29e297874c97aa1a846472576c69bf984d4ca65c447e87e4ba2d891897c34b19",
+        "current_sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "current_bytes": 23124,
+        "current_lines": 663
+      }
+    },
+    "cleanupWorker_before_after": {
+      "before": [
+        "worker==null returned WORKER_NULL immediately before setting state.cancel=true",
+        "called worker.join(0) and worker.isAlive() directly without checking typeof function",
+        "missing methods fell into generic JOIN_FAILED/IS_ALIVE_FAILED",
+        "terminated=true when alive===false && joined && cancelSet && error===''"
+      ],
+      "after": [
+        "first attempt lock.lock() -> try state.cancel=true/cancelSet=true finally lock.unlock(); failure SET_CANCEL_FAILED retained",
+        "worker==null after cancel attempt: append WORKER_NULL, log cannot confirm thread termination, terminated=false return",
+        "check joinAvailable and aliveAvailable via typeof inside try/catch",
+        "missing join: append WORKER_MISSING_JOIN, log cannot confirm, still check isAlive if available, joined false, terminated false",
+        "missing isAlive: still call join(0) if available, append WORKER_MISSING_IS_ALIVE, log cannot confirm, aliveChecked false, terminated false",
+        "join exception appends JOIN_FAILED; isAlive exception appends IS_ALIVE_FAILED; alive non-false appends THREAD_STILL_ALIVE",
+        "terminated=true only if alive===false && joined && cancelSet && error==='' && joinAvailable && aliveAvailable; snapshot only when terminated; snapshot exception resets terminated=false STATE_SNAPSHOT_FAILED",
+        "errors appended with '; ' to retain all failure reasons; all locks try/finally"
+      ]
+    },
+    "worker_handle_abnormal_branch": {
+      "removed_direct_return": "if (worker == null || typeof worker.join !== 'function' || typeof worker.isAlive !== 'function') direct return false",
+      "new_flow": [
+        "compute workerHandleError: WORKER_NULL / WORKER_MISSING_JOIN / WORKER_MISSING_IS_ALIVE / WORKER_HANDLE_CHECK_EXCEPTION",
+        "log invalid handle error",
+        "call cleanupWorker(lock, state, worker) inside try/catch",
+        "cleanup first attempts state.cancel=true under lock",
+        "missing join/isAlive explicitly recorded as unable to confirm termination",
+        "cleanup exception -> log THREAD_TERMINATION_UNCONFIRMED and return false",
+        "cleanup result -> log THREAD_TERMINATION_UNCONFIRMED with error/cancelSet/joined/aliveChecked and return false",
+        "never calls requestScreenCapture, never returns true"
+      ]
+    },
+    "threads_start_exception_branch": {
+      "new_flow": [
+        "log start exception",
+        "call cleanupWorker(lock, state, null) inside try/catch to attempt state.cancel=true",
+        "if cleanup throws: log WORKER_HANDLE_UNAVAILABLE and THREAD_TERMINATION_UNCONFIRMED, return false",
+        "otherwise log WORKER_HANDLE_UNAVAILABLE with cancelSet and cleanupError=WORKER_NULL, log THREAD_TERMINATION_UNCONFIRMED: WORKER_HANDLE_UNAVAILABLE, return false",
+        "does not log confirmed worker exit and does not return true"
+      ]
+    },
+    "preserved_behavior": [
+      "permission precheck fail-closed",
+      "button match regex /允许|立即开始|统一/",
+      "findOnce polling 100ms interval and 20000ms total wait",
+      "SEARCHING/CLICKING/DONE/CANCELLED state machine and single lock",
+      "findOnce/sleep/click/clickCenter outside lock",
+      "btn.click() then fallback btn.clickCenter() order",
+      "normal cleanup cancel -> join(0) -> isAlive(fallback)",
+      "dialog gone confirmation",
+      "final permission re-query",
+      "image.js and main.js call relationships unchanged"
+    ],
+    "static_mock_checks": {
+      "workspace_only_not_committed": true,
+      "result": "P342851_STATIC_MOCK_CHECKS_OK",
+      "cases_count": 13,
+      "lock_balance_checked": true,
+      "no_fake_terminated_true": true,
+      "cases": [
+        {
+          "id": "C1",
+          "scenario": "normal worker handle",
+          "expected": "original cleanup normal, terminated=true and state snapshot",
+          "actual": "cancelSet=true, joined=true, aliveChecked=true, terminated=true, error='', snapshot ok, lock balanced",
+          "pass": true
+        },
+        {
+          "id": "C2",
+          "scenario": "worker null",
+          "expected": "set cancel, record WORKER_NULL, unconfirmed failure",
+          "actual": "state.cancel=true, cancelSet=true, joined=false, aliveChecked=false, terminated=false, error=WORKER_NULL",
+          "pass": true
+        },
+        {
+          "id": "C3",
+          "scenario": "worker missing join",
+          "expected": "set cancel, record WORKER_MISSING_JOIN, unable confirm",
+          "actual": "state.cancel=true, cancelSet=true, joined=false, aliveChecked=true, terminated=false, error=WORKER_MISSING_JOIN",
+          "pass": true
+        },
+        {
+          "id": "C4",
+          "scenario": "worker missing isAlive",
+          "expected": "set cancel, call join(0) if available, record WORKER_MISSING_IS_ALIVE",
+          "actual": "state.cancel=true, cancelSet=true, joined=true joinArg=0, aliveChecked=false, terminated=false, error=WORKER_MISSING_IS_ALIVE",
+          "pass": true
+        },
+        {
+          "id": "C5",
+          "scenario": "join throws",
+          "expected": "return false, terminated not true, JOIN_FAILED retained",
+          "actual": "state.cancel=true, terminated=false, error contains JOIN_FAILED, isAlive still checked, lock balanced",
+          "pass": true
+        },
+        {
+          "id": "C6",
+          "scenario": "isAlive throws",
+          "expected": "return false, terminated not true, IS_ALIVE_FAILED retained",
+          "actual": "joined=true, aliveChecked=false, terminated=false, error contains IS_ALIVE_FAILED, lock balanced",
+          "pass": true
+        },
+        {
+          "id": "C7",
+          "scenario": "cancel during click simulation",
+          "expected": "cancel set before join(0), join waits click finish, isAlive false then terminated",
+          "actual": "join confirmed state.cancel=true and timeout=0; simulatedClickFinished true before isAlive false; cancelSet=true, joined=true, aliveChecked=true, terminated=true, error='', lock balanced",
+          "pass": true
+        },
+        {
+          "id": "C8",
+          "scenario": "worker still alive after join",
+          "expected": "never terminated=true",
+          "actual": "joined=true, aliveChecked=true, terminated=false, error contains THREAD_STILL_ALIVE",
+          "pass": true
+        },
+        {
+          "id": "C9",
+          "scenario": "normal click complete full flow mock",
+          "expected": "autoGrant()===true, original success conditions intact",
+          "actual": "autoGrant() true; requestScreenCapture 1; btn.click 1; clickCenter 0; worker.join(0) 1; lock balanced; final true log present",
+          "pass": true
+        },
+        {
+          "id": "C10",
+          "scenario": "threads.start throws",
+          "expected": "log start exception, set cancel, WORKER_HANDLE_UNAVAILABLE, unconfirmed, return false",
+          "actual": "autoGrant() false; requestScreenCapture 0; logs start exception/WORKER_HANDLE_UNAVAILABLE/THREAD_TERMINATION_UNCONFIRMED/cancelSet=true; lock balanced",
+          "pass": true
+        },
+        {
+          "id": "C11",
+          "scenario": "worker handle null full flow",
+          "expected": "run cleanup, set cancel, log WORKER_NULL and unconfirmed, return false",
+          "actual": "autoGrant() false; requestScreenCapture 0; logs WORKER_NULL/THREAD_TERMINATION_UNCONFIRMED/cancelSet=true; lock balanced",
+          "pass": true
+        },
+        {
+          "id": "C12",
+          "scenario": "worker handle missing join full flow",
+          "expected": "run cleanup, set cancel, log WORKER_MISSING_JOIN and unconfirmed, return false",
+          "actual": "autoGrant() false; requestScreenCapture 0; logs WORKER_MISSING_JOIN/THREAD_TERMINATION_UNCONFIRMED/cancelSet=true; isAlive attempted 1; lock balanced",
+          "pass": true
+        },
+        {
+          "id": "C13",
+          "scenario": "worker handle missing isAlive full flow",
+          "expected": "run cleanup, set cancel, call join(0), log WORKER_MISSING_IS_ALIVE and unconfirmed, return false",
+          "actual": "autoGrant() false; requestScreenCapture 0; logs WORKER_MISSING_IS_ALIVE/THREAD_TERMINATION_UNCONFIRMED/cancelSet=true; join(0) called 1; lock balanced",
+          "pass": true
+        }
+      ]
+    },
+    "static_checks": {
+      "node_check_auto_js": "SYNTAX_OK",
+      "auto_js_const": 0,
+      "auto_js_var": 0,
+      "new_node_api_or_unknown_api": false,
+      "new_module_thread_or_test_framework": false,
+      "all_locks_try_finally": true,
+      "all_exception_creation_paths_explicit_failure": true,
+      "unconfirmed_termination_never_returns_true": true,
+      "normal_authorization_flow_unchanged": true,
+      "prohibited_files_unchanged": true,
+      "diff_check_passed": true
+    },
+    "not_executed_statement": [
+      "未执行设备脚本",
+      "未执行 ADB",
+      "未启动游戏",
+      "未调用设备侧 requestScreenCapture()/autoGrant()/captureScreen()",
+      "未触发系统截图授权弹窗",
+      "未点击系统授权按钮",
+      "未执行游戏输入或真实游戏点击",
+      "未创建 ZIP"
+    ]
   }
 }

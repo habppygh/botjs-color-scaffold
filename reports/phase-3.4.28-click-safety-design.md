@@ -1,17 +1,17 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（静态审核，不执行设备点击；含 Phase 3.4.28.1 G2 授权调用语义修订、Phase 3.4.28.2 授权线程生命周期静态审计、Phase 3.4.28.3 统一截图权限门禁与授权线程安全收尾方案设计、Phase 3.4.28.4 Rhino 第一代线程同步与安全收尾原语设备验证、Phase 3.4.28.5 统一截图权限门禁与授权线程安全收尾生产代码实现静态验证）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（静态审核，不执行设备点击；含 Phase 3.4.28.1 G2 授权调用语义修订、Phase 3.4.28.2 授权线程生命周期静态审计、Phase 3.4.28.3 统一截图权限门禁与授权线程安全收尾方案设计、Phase 3.4.28.4 Rhino 第一代线程同步与安全收尾原语设备验证、Phase 3.4.28.5 统一截图权限门禁与授权线程安全收尾生产代码实现静态验证、Phase 3.4.28.5.1 worker 异常创建路径统一收尾修复静态验证）
 
-- **阶段性质**：静态设计 + 静态审核 + 静态审计 + 静态架构设计 + Phase 3.4.28.4 无输入线程原语设备验证 + Phase 3.4.28.5 生产代码实现与静态验证；Phase 3.4.28.5 仅修改允许的 5 个文件（`auto.js`、`image.js`、`main.js`、本报告、证据 JSON）并执行本地语法/静态扫描/非设备模拟校验，**不执行设备脚本、不执行 ADB、不启动游戏、不调用真实 `requestScreenCapture()`/`autoGrant()`/`captureScreen()`、不触发或点击系统授权弹窗、不执行游戏输入、不创建 ZIP、不新建测试框架或新模块**。
-- **阶段标的状态**：`PRODUCTION_IMPLEMENTATION_STATIC_VERIFIED_PENDING_CHATGPT_REVIEW_NO_DEVICE_EXECUTION_REAL_CLICK_PROHIBITED`（Phase 3.4.28.5 已完成允许文件的代码修改与静态验证，等待 ChatGPT 审核；未做设备执行/真机验证，**真实游戏点击继续禁止**）
-- **历史阶段记录保留**：Phase 3.4.28.4 阶段状态 `DEVICE_PROBE_T1_T9_PASS_PRODUCTION_UNCHANGED_REAL_CLICK_PROHIBITED`、基线 `8c8c3af4e1fb9a65b0b87741f723a14513809940` 与 T1–T9 全部记录保留于第 14 节；Phase 3.4.28.2 原状态 `DESIGN_ONLY_STATIC_AUDIT_THREAD_LIFECYCLE_RISK_UNRESOLVED_REAL_CLICK_PROHIBITED` 与原基线 `a2592ca85b0ce647b07404c0e8ac63c56faace63` 保留于第 12 节；Phase 3.4.28.3 原状态 `DESIGN_ONLY_STATIC_ARCHITECTURE_AUDIT_UNIFIED_PERMISSION_GATE_REAL_CLICK_PROHIBITED` 与设计基线 `e7ee695abf87eaa7a63db2d6438d88e1e8c0f079` 保留于第 13 节；Phase 3.4.28 / 3.4.28.1 / 3.4.28.2 / 3.4.28.3 / 3.4.28.4 的历史设计、审计、哈希与阶段结论均保留，不删除或覆盖。
-- **当前修订基线 HEAD**：`e114065c945eb04915d7fb61b2d74cc6dc9e81c5`（Phase 3.4.28.5 实现基线，即 Phase 3.4.28.4 最终提交；Phase 3.4.28.4 设备验证基线 `8c8c3af4e1fb9a65b0b87741f723a14513809940`；Phase 3.4.28.3 设计基线 `e7ee695abf87eaa7a63db2d6438d88e1e8c0f079`；Phase 3.4.28.2 最终 HEAD `aa550a9eb8a410ea224fdfac3d446ede3c994082`；Phase 3.4.28.1 修订提交 `a2592ca85b0ce647b07404c0e8ac63c56faace63`；Phase 3.4.28 设计提交 `86b258337ef39476fbcd428844cb1a387acd90d6`；原设计基线 `ebbd28ac06e8775e2273aff2a75f1867dec96231`）
+- **阶段性质**：静态设计 + 静态审核 + 静态审计 + 静态架构设计 + Phase 3.4.28.4 无输入线程原语设备验证 + Phase 3.4.28.5 生产代码实现与静态验证 + Phase 3.4.28.5.1 worker 异常创建路径统一收尾修复与静态验证；Phase 3.4.28.5.1 仅修改允许的 3 个文件（`auto.js`、本报告、证据 JSON）并执行本地语法/静态扫描/非设备静态模拟校验，**不执行设备脚本、不执行 ADB、不启动游戏、不调用真实 `requestScreenCapture()`/`autoGrant()`/`captureScreen()`、不触发或点击系统授权弹窗、不执行游戏输入、不创建 ZIP、不新建测试框架或新模块**。
+- **阶段标的状态**：`PRODUCTION_IMPL_CLEANUP_FIX_STATIC_VERIFIED_PENDING_CHATGPT_REVIEW_NO_DEVICE_EXECUTION_REAL_CLICK_PROHIBITED`（Phase 3.4.28.5 初次提交审核结论为 NEEDS CHANGES；Phase 3.4.28.5.1 已修复 worker 异常创建/非法句柄路径的统一收尾并完成静态模拟验证，等待 ChatGPT 复核；未做设备执行/真机验证，**真实游戏点击继续禁止**）
+- **历史阶段记录保留**：Phase 3.4.28.5 初次提交 `7de0194bff1665e87a3194fb0aa2e7f8baaacc47` 及其静态实现记录保留于第 15 节（ChatGPT 审核结论 NEEDS CHANGES 与 3.4.28.5.1 任务书见第 16 节）；Phase 3.4.28.4 阶段状态 `DEVICE_PROBE_T1_T9_PASS_PRODUCTION_UNCHANGED_REAL_CLICK_PROHIBITED`、基线 `8c8c3af4e1fb9a65b0b87741f723a14513809940` 与 T1–T9 全部记录保留于第 14 节；Phase 3.4.28.2 原状态与基线保留于第 12 节；Phase 3.4.28.3 原状态与设计基线保留于第 13 节；所有历史设计、审计、哈希与阶段结论均保留，不删除或覆盖。
+- **当前修订基线 HEAD**：`7de0194bff1665e87a3194fb0aa2e7f8baaacc47`（Phase 3.4.28.5.1 修复基线，即 Phase 3.4.28.5 最终提交；Phase 3.4.28.5 实现基线 `e114065c945eb04915d7fb61b2d74cc6dc9e81c5`；Phase 3.4.28.4 设备验证基线 `8c8c3af4e1fb9a65b0b87741f723a14513809940`；Phase 3.4.28.3 设计基线 `e7ee695abf87eaa7a63db2d6438d88e1e8c0f079`；Phase 3.4.28.2 最终 HEAD `aa550a9eb8a410ea224fdfac3d446ede3c994082`；Phase 3.4.28.1 修订提交 `a2592ca85b0ce647b07404c0e8ac63c56faace63`；Phase 3.4.28 设计提交 `86b258337ef39476fbcd428844cb1a387acd90d6`；原设计基线 `ebbd28ac06e8775e2273aff2a75f1867dec96231`）
 - **仓库 / 分支**：`habppygh/botjs-color-scaffold` / `main`
 - **设备基线**：MuMu / Android 12 / 720×1280；Bot.js 1.0.5 / 10005，第一代 Rhino
 - **目标游戏**：`com.ninestudio.qycs.cn` / `com.cocos.game.AppActivity`
 - **目标按钮**：登录页「进入游戏」
-- **Phase 3.4.28.5 允许修改文件（仅五个；不新增其他文件）**：`auto.js`、`image.js`、`main.js`、`reports/phase-3.4.28-click-safety-design.md`（本文件）、`evidence/phase-3.4.28-click-safety-design.json`；禁止修改 `button.js`、`input.js`、`ocr.js`、`app.js`，禁止新增其他文件。Phase 3.4.28.4 历史允许文件（`tests/phase-3.4.28.4-thread-safety-probe.js` 等）保留于第 14 节。
-- **真实点击授权**：**未获授权且当前明确禁止进入真实点击阶段**；Phase 3.4.28.5 只做代码修改与静态验证，**不执行设备脚本/ADB/游戏启动/真实授权点击/游戏输入/真实游戏点击**。
+- **Phase 3.4.28.5.1 允许修改文件（仅三个；不新增其他文件）**：`auto.js`、`reports/phase-3.4.28-click-safety-design.md`（本文件）、`evidence/phase-3.4.28-click-safety-design.json`；禁止修改 `image.js`、`main.js`、`button.js`、`input.js`、`ocr.js`、`app.js`，禁止新增其他文件。Phase 3.4.28.5 初次提交的 5 文件记录保留于第 15 节。
+- **真实点击授权**：**未获授权且当前明确禁止进入真实点击阶段**；Phase 3.4.28.5.1 只做 `auto.js` 异常创建路径统一收尾修复与静态验证，**不执行设备脚本/ADB/游戏启动/真实授权点击/游戏输入/真实游戏点击**。
 - **沿用已验证结果**：Phase 3.4.25/3.4.27 五点 Helper 原文、threshold 26、Phase 3.4.27 OCR 裁剪区域 `[260,890,200,76]`、精确目标文本「进入游戏」、`boundsScreen = cropOrigin + boundsLocal`、Phase 3.4.27 报告 SHA-256 `587eb33de7589bca211c74059d394444ddbe192852308af393133ceb1d0a4145`。
-- **Phase 3.4.28.5 不引入新生产抽象**：只重写 `auto.js` 授权流程与线程收尾，并在 `image.js` 增加 `ensureScreenCapture()`/`captureScreenChecked()` 两个简单入口；不新增模块/框架/通用线程库，不改 `button.js`/`input.js`/`ocr.js`/`app.js`，不引入 Node.js 第二代 API。
+- **Phase 3.4.28.5.1 不引入新生产抽象**：只调整 `auto.js` 的 `cleanupWorker()` 与 worker 句柄异常/`threads.start()` 异常路径；不重新设计状态机、不重写权限门禁、不改授权按钮匹配规则/findOnce 轮询间隔/点击顺序/正常 cleanup 顺序/弹窗确认/最终权限复查，不修改 `image.js`/`main.js`，不新增模块/线程/通用库/测试框架。
 
 ---
 
@@ -835,7 +835,7 @@ function cleanupWorker() {
 
 - **阶段名称**：Rhino 第一代线程同步与安全收尾原语设备验证。
 - **基线 HEAD**：`8c8c3af4e1fb9a65b0b87741f723a14513809940`（Phase 3.4.28.3 最终提交）。
-- **阶段性质**：静态设计 + 静态审核 + 静态审计 + 静态架构设计 + Phase 3.4.28.4 无输入线程原语设备验证 + Phase 3.4.28.5 生产代码实现与静态验证；Phase 3.4.28.5 仅修改允许的 5 个文件（`auto.js`、`image.js`、`main.js`、本报告、证据 JSON）并执行本地语法/静态扫描/非设备模拟校验，**不执行设备脚本、不执行 ADB、不启动游戏、不调用真实 `requestScreenCapture()`/`autoGrant()`/`captureScreen()`、不触发或点击系统授权弹窗、不执行游戏输入、不创建 ZIP、不新建测试框架或新模块**。
+- **阶段性质**：静态设计 + 静态审核 + 静态审计 + 静态架构设计 + Phase 3.4.28.4 无输入线程原语设备验证 + Phase 3.4.28.5 生产代码实现与静态验证 + Phase 3.4.28.5.1 worker 异常创建路径统一收尾修复与静态验证；Phase 3.4.28.5.1 仅修改允许的 3 个文件（`auto.js`、本报告、证据 JSON）并执行本地语法/静态扫描/非设备静态模拟校验，**不执行设备脚本、不执行 ADB、不启动游戏、不调用真实 `requestScreenCapture()`/`autoGrant()`/`captureScreen()`、不触发或点击系统授权弹窗、不执行游戏输入、不创建 ZIP、不新建测试框架或新模块**。
 - **允许修改的三个文件**：
   1. `tests/phase-3.4.28.4-thread-safety-probe.js`（新增；唯一新增文件）
   2. `reports/phase-3.4.28-click-safety-design.md`（本文件）
@@ -907,8 +907,8 @@ function cleanupWorker() {
 
 - **阶段名称**：Phase 3.4.28.5 统一截图权限门禁与授权线程安全收尾生产代码实现（仅代码修改与静态验证）。
 - **基线 HEAD**：`e114065c945eb04915d7fb61b2d74cc6dc9e81c5`（Phase 3.4.28.4 最终提交）。
-- **阶段性质**：生产代码实现 + 静态验证；**不允许设备执行**。本阶段未调用 `requestScreenCapture()`、`autoGrant()`、`captureScreen()`（设备侧）、未执行 ADB、未启动游戏、未触发/点击系统授权按钮、未执行游戏输入或真实游戏点击，未创建 ZIP。
-- **最终 HEAD**：本阶段 5 个文件提交后的提交哈希由 Git 生成；交付回报中给出最终 HEAD 与 Compare 链接（报告写入时尚未提交，不在文件内伪造最终提交哈希）。
+- **阶段性质**：静态设计 + 静态审核 + 静态审计 + 静态架构设计 + Phase 3.4.28.4 无输入线程原语设备验证 + Phase 3.4.28.5 生产代码实现与静态验证 + Phase 3.4.28.5.1 worker 异常创建路径统一收尾修复与静态验证；Phase 3.4.28.5.1 仅修改允许的 3 个文件（`auto.js`、本报告、证据 JSON）并执行本地语法/静态扫描/非设备静态模拟校验，**不执行设备脚本、不执行 ADB、不启动游戏、不调用真实 `requestScreenCapture()`/`autoGrant()`/`captureScreen()`、不触发或点击系统授权弹窗、不执行游戏输入、不创建 ZIP、不新建测试框架或新模块**。
+- **最终 HEAD（Phase 3.4.28.5 实现提交）**：`7de0194bff1665e87a3194fb0aa2e7f8baaacc47`（该提交已推送并由 ChatGPT 审核确认；Phase 3.4.28.5 审核结论 NEEDS CHANGES，修复转入第 16 节 Phase 3.4.28.5.1）。
 - **允许并实际修改的文件（仅 5 个，无新增文件）**：
 
 | 文件 | 改动类型 | 基线 SHA-256（e114065） | 修改后 SHA-256 | 说明 |
@@ -1079,3 +1079,122 @@ function cleanupWorker() {
 | 明确声明无设备执行/无系统授权点击/无游戏输入 | 15.1、15.7 第 6 项、本节声明 |
 
 **本阶段声明**：Phase 3.4.28.5 仅完成允许的 5 个文件的代码修改与静态验证（含工作区非仓库本地静态模拟校验）；未执行设备脚本、ADB、游戏启动、设备侧权限申请/截图、系统授权点击、游戏输入或真实游戏点击；未创建 ZIP；真实游戏点击继续禁止。`
+
+---
+
+## 16. Phase 3.4.28.5.1 worker 异常创建路径统一收尾修复（仅静态验证）
+
+### 16.1 阶段边界、基线、文件清单与哈希
+
+- **阶段名称**：Phase 3.4.28.5.1 worker 异常创建路径统一收尾修复（仅静态验证）。
+- **基线 HEAD**：`7de0194bff1665e87a3194fb0aa2e7f8baaacc47`（Phase 3.4.28.5 最终提交，也是本轮修复基线）。
+- **触发原因**：ChatGPT 审核 Phase 3.4.28.5 裁定 **NEEDS CHANGES**，指出 worker 创建后返回对象不合法时直接返回，绕过 `cleanupWorker()`；`threads.start()` 抛异常的 catch 分支也直接返回，未尝试设置取消状态与记录句柄不可用。若 `threads.start()` 返回已启动但接口不完整的句柄，worker 仍可能继续轮询并稍后点击系统授权按钮，违反“不能绕过收尾”的核心安全要求。
+- **修复目标**：只修复 worker 创建/线程句柄异常路径与 `cleanupWorker()` 取消/句柄检查；不重新设计状态机，不重写已通过审核的权限门禁，不增加新抽象。
+- **允许并实际修改文件（仅 3 个，无新增文件）**：
+  1. `auto.js`
+  2. `reports/phase-3.4.28-click-safety-design.md`（本文件）
+  3. `evidence/phase-3.4.28-click-safety-design.json`
+- **禁止修改且保持哈希不变的文件**：`image.js`、`main.js`、`button.js`、`input.js`、`ocr.js`、`app.js` 均未修改（哈希与 Phase 3.4.28.5 完全一致）。
+
+| 文件 | 基线 SHA-256（7de0194） | 修改后 SHA-256 | 当前大小/行数 |
+|---|---|---|---|
+| `auto.js` | `29e297874c97aa1a846472576c69bf984d4ca65c447e87e4ba2d891897c34b19` | `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` | 23124 bytes / 663 行 |
+| `image.js` | `edf8108e3640450b5cb6dc8e3c5dd65039934d1aac91dbbd353acb7055479981` | 未变化 | 20060 bytes / 674 行 |
+| `main.js` | `c69d8735210b7f8ec1bc7ff47b071a746128ebab483f9c8d3c27ba58cdf2a432` | 未变化 | 9220 bytes / 272 行 |
+| `reports/phase-3.4.28-click-safety-design.md` | Phase 3.4.28.5 提交版本 | 本文件（追加第 16 节） | 本文件 |
+| `evidence/phase-3.4.28-click-safety-design.json` | Phase 3.4.28.5 提交版本 | 本文件（新增 3.4.28.5.1 对象） | 本文件 |
+
+- **最终 HEAD**：本轮 3 个文件提交后的提交哈希由 Git 生成，交付回报中给出最终 HEAD 与 Compare 链接；不在报告内伪造最终提交哈希。
+- **阶段性质**：仅代码修复 + 静态验证；**未执行任何设备操作**，未执行设备脚本、未执行 ADB、未启动游戏、未调用设备侧 `requestScreenCapture()`/`autoGrant()`/`captureScreen()`、未触发或点击系统授权弹窗、未执行游戏输入或真实游戏点击、未创建 ZIP、未新增仓库测试文件/复杂 mock 框架（仅使用工作区临时静态模拟脚本，不进入仓库）。
+
+### 16.2 `cleanupWorker()` 修改前后差异
+
+**修改前（Phase 3.4.28.5）**：
+- `worker == null` 时在设置取消标志之前直接返回 `error = "WORKER_NULL"`，没有执行 `state.cancel = true`；
+- 未检查 `join`/`isAlive` 是否为 function，直接调用 `worker.join(0)` 与 `worker.isAlive()`；缺少方法时只落入通用异常 `JOIN_FAILED` / `IS_ALIVE_FAILED`，无法明确区分句柄缺少必要方法；
+- `terminated=true` 条件为 `alive === false && result.joined && result.cancelSet && result.error === ""`。
+
+**修改后（当前 Phase 3.4.28.5.1）**：
+1. **首先尝试设置取消标志**：不论 worker 是否为 null，先执行 `lock.lock(); try { state.cancel = true; result.cancelSet = true; } finally { lock.unlock(); }`；锁异常记录 `SET_CANCEL_FAILED`（保留错误串并继续后续检查，但不允许后续 `terminated=true`）。
+2. **worker 为 null**：取消尝试之后判断，记录/追加 `WORKER_NULL`，日志 `worker 为 null: WORKER_NULL，无法确认线程终止`，返回 `terminated:false`，不认定线程已结束。
+3. **检查 join/isAlive 可用性**：以 `typeof worker.join === "function"` / `typeof worker.isAlive === "function"` 分别判断（检查本身放 try/catch 防属性访问异常）。
+4. **缺少 join()**：不调用 join；记录/追加 `WORKER_MISSING_JOIN`，日志明确“缺少 join() 方法，无法确认线程终止”；若 `isAlive` 存在仍尝试调用以记录状态，但 `joined` 保持 false，`terminated` 绝不可能为 true。
+5. **缺少 isAlive()**：若 `join` 存在仍调用 `join(0)` 等待可等待的句柄；记录/追加 `WORKER_MISSING_IS_ALIVE`，日志明确“缺少 isAlive() 方法，无法确认线程终止”；`aliveChecked` 保持 false，`terminated` 绝不可能为 true。
+6. **join 异常**：追加 `JOIN_FAILED`，`joined` 保持 false；`isAlive` 存在时仍调用记录状态。
+7. **isAlive 异常**：追加 `IS_ALIVE_FAILED`，`aliveChecked` 保持 false。
+8. **isAlive 非 false**：追加 `THREAD_STILL_ALIVE: isAlive=...`，并记录日志。
+9. **终止条件收紧**：只有 `alive === false && result.joined && result.cancelSet && result.error === "" && joinAvailable && aliveAvailable` 且先前无任何取消/状态错误时，才允许 `result.terminated = true`；只有 terminated 为 true 才在锁内快照 `phase/clickDone/clickError/workerFinished`，快照异常重新置 terminated=false 并记 `STATE_SNAPSHOT_FAILED`。
+10. 错误串采用追加方式（`旧错误 + "; " + 新错误`），保留全部失败原因，不会覆盖已有异常；所有锁仍使用 try/finally 释放，未新增任何 API/模块/线程/测试框架。
+
+### 16.3 worker 句柄异常分支处理说明
+
+删除原 `if (worker == null || typeof worker.join !== "function" || typeof worker.isAlive !== "function") { log; return false; }` 直接返回。当前逻辑：
+1. 计算 `workerHandleError`：
+   - `worker == null` → `WORKER_NULL`；
+   - 缺少 `join` → `WORKER_MISSING_JOIN`；
+   - 缺少 `isAlive` → `WORKER_MISSING_IS_ALIVE`；
+   - 检查属性异常 → `WORKER_HANDLE_CHECK_EXCEPTION: ...`。
+2. `workerHandleError !== ""` 时先记录“启动授权 worker 返回句柄不合法: ...”；
+3. **调用统一 `cleanupWorker(lock, state, worker)`**：因此一定会先尝试锁内设置 `state.cancel = true`；缺少 join/isAlive 时由 cleanup 明确记录 `WORKER_MISSING_JOIN` / `WORKER_MISSING_IS_ALIVE` 并日志“无法确认线程终止”；
+4. 若 cleanup 自身抛异常：记录 `THREAD_TERMINATION_UNCONFIRMED: 句柄不合法且 cleanup 异常: ...`，返回 false；
+5. 若 cleanup 正常返回：记录 `THREAD_TERMINATION_UNCONFIRMED: <cleanup.error>, cancelSet=..., joined=..., aliveChecked=...`，返回 false；
+6. 该分支绝不会调用 `requestScreenCapture()`，绝不会返回 true，绝不会把不完整句柄当作已确认退出。
+
+### 16.4 `threads.start()` 异常分支处理说明
+
+当前 `threads.start(function () { ... })` 的 catch 分支：
+1. 记录启动异常日志 `启动授权 worker 异常: ...`；
+2. 在 try/catch 中调用 `cleanupWorker(lock, state, null)`：先尝试锁保护设置 `state.cancel = true`（由于未取得句柄，cleanup 随后返回 `WORKER_NULL`）；
+3. 若 cleanup 自身异常：记录 `WORKER_HANDLE_UNAVAILABLE: threads.start 异常且设置取消状态失败: ...` 与 `THREAD_TERMINATION_UNCONFIRMED: WORKER_HANDLE_UNAVAILABLE`，返回 false；
+4. 若 cleanup 完成取消尝试：记录 `WORKER_HANDLE_UNAVAILABLE: threads.start 异常，未取得 worker 句柄，cancelSet=..., cleanupError=...`，随后记录 `THREAD_TERMINATION_UNCONFIRMED: WORKER_HANDLE_UNAVAILABLE`，返回 false；
+5. 不记录“已确认 worker 退出”，不返回 true；未取得句柄时无法调用 join/isAlive，按未确认失败处理。
+
+### 16.5 保持不变的既有行为
+
+以下均未修改，仍与 Phase 3.4.28.5 审核通过部分一致：
+- 权限预检查 fail-closed（有效对象直接 true、null 进入申请、API 不可用/异常/非法返回直接 false）；
+- 授权按钮匹配规则 `/允许|立即开始|统一/`、`btn.click()` 失败再 `btn.clickCenter()` 顺序；
+- `findOnce()` 短轮询间隔 `AUTH_POLL_INTERVAL_MS = 100ms`、总等待 `AUTH_WAIT_MS = 20000ms`；
+- `SEARCHING / CLICKING / DONE / CANCELLED` 状态机与单锁保护、`findOnce/sleep/点击` 不持锁；
+- 正常 cleanup 的 `cancel → join(0) → isAlive() === false` 顺序与成功条件、授权弹窗消失确认、最终权限复查；
+- `image.js` 的 `ensureScreenCapture()`/`captureScreenChecked()` 与 `main.js` 两处统一截图入口调用关系完全未改。
+
+### 16.6 静态模拟验证结果（工作区临时脚本，非设备执行）
+
+临时脚本仅在工作区使用（不进入仓库、不提交、不是通用测试框架），结果：`P342851_STATIC_MOCK_CHECKS_OK`，`P342851_CASES=13`。其中 `cleanupWorker()` 直接场景通过临时读取源码暴露内部函数进行静态模拟；`threads.start()` 异常与句柄非法分支通过模块级 mock 调用实际 `autoGrant()` 流程验证。所有场景均校验锁 `lockCalls === unlockCalls`，没有伪造 `terminated=true`。
+
+| 编号 | 场景 | 静态模拟预期 | 实际结果 |
+|---|---|---|---|
+| C1 | 正常 worker 句柄 | 原有 cleanup 正常：设置 cancel，join(0)，isAlive false，terminated=true 并快照状态 | cancelSet=true, joined=true, aliveChecked=true, terminated=true, error="", phase/clickDone/workerFinished 快照正常；锁平衡 |
+| C2 | worker 为 null | 先设置 cancel，记录 WORKER_NULL，未确认失败 | state.cancel=true, cancelSet=true, joined=false, aliveChecked=false, terminated=false, error="WORKER_NULL" |
+| C3 | worker 缺少 join | 设置 cancel，记录 WORKER_MISSING_JOIN，明确无法确认终止，返回未确认失败 | state.cancel=true, cancelSet=true, joined=false, aliveChecked=true（尝试 isAlive）, terminated=false, error="WORKER_MISSING_JOIN" |
+| C4 | worker 缺少 isAlive | 设置 cancel，调用可用的 join(0)，记录 WORKER_MISSING_IS_ALIVE，未确认失败 | state.cancel=true, cancelSet=true, joined=true（joinArg=0）, aliveChecked=false, terminated=false, error="WORKER_MISSING_IS_ALIVE" |
+| C5 | join 抛异常 | 返回 false，terminated 不得为 true，保留 JOIN_FAILED | state.cancel=true, terminated=false, error 含 JOIN_FAILED，isAlive 仍被检查；锁平衡 |
+| C6 | isAlive 抛异常 | 返回 false，terminated 不得为 true，保留 IS_ALIVE_FAILED | joined=true, aliveChecked=false, terminated=false, error 含 IS_ALIVE_FAILED；锁平衡 |
+| C7 | 点击期间取消 | cancel 先设置，join(0) 等待点击结束，isAlive false 后才 terminated | 模拟 worker join(0) 内确认 state.cancel===true 且 timeout===0，等待 simulatedClickFinished 后 isAlive false；cancelSet=true, joined=true, aliveChecked=true, terminated=true, error=""；锁平衡 |
+| C8 | worker join 后仍存活 | 即使 join 返回也绝不能 terminated=true | joined=true, aliveChecked=true, terminated=false, error 含 THREAD_STILL_ALIVE |
+| C9 | 正常点击完成（全流程 mock） | 原有成功条件不变，autoGrant()===true | autoGrant() 返回 true；requestScreenCapture 调用 1 次；btn.click 1 次、clickCenter 0 次；worker.join(0) 调用 1 次；锁平衡；日志含最终返回 true |
+| C10 | threads.start 抛异常 | 记录启动异常、设置 cancel、记录 WORKER_HANDLE_UNAVAILABLE 与未确认，返回 false | autoGrant() 返回 false；requestScreenCapture 调用 0 次；日志含启动异常、WORKER_HANDLE_UNAVAILABLE、THREAD_TERMINATION_UNCONFIRMED、cancelSet=true；锁平衡 |
+| C11 | worker 句柄为 null（全流程） | 走 cleanup，设置 cancel，记录 WORKER_NULL 与未确认，返回 false | autoGrant() 返回 false；requestScreenCapture 调用 0 次；日志含 WORKER_NULL、THREAD_TERMINATION_UNCONFIRMED、cancelSet=true；锁平衡 |
+| C12 | worker 句柄缺少 join（全流程） | 走 cleanup，设置 cancel，记录 WORKER_MISSING_JOIN 与未确认，返回 false | autoGrant() 返回 false；requestScreenCapture 调用 0 次；日志含 WORKER_MISSING_JOIN、THREAD_TERMINATION_UNCONFIRMED、cancelSet=true；isAlive 被尝试 1 次；锁平衡 |
+| C13 | worker 句柄缺少 isAlive（全流程） | 走 cleanup，设置 cancel，调用 join(0)，记录 WORKER_MISSING_IS_ALIVE 与未确认，返回 false | autoGrant() 返回 false；requestScreenCapture 调用 0 次；日志含 WORKER_MISSING_IS_ALIVE、THREAD_TERMINATION_UNCONFIRMED、cancelSet=true；join(0) 被调用 1 次；锁平衡 |
+
+**说明**：C7 为静态模拟“取消发生在点击期间”时 cleanup 对 `join(0)` 的等待顺序与 `terminated` 判断（不执行真实 UI 点击）；C9 使用同步 mock 执行 worker 流程验证成功条件未被修复破坏。全部 13 项通过，无任何场景以伪造 terminated 方式通过。
+
+### 16.7 静态检查结果
+
+1. `node --check auto.js` → `SYNTAX_OK`。
+2. `auto.js` 正则计数：`const=0`、`var=0`，全部 `let`；未引入 Node.js API；未增加模块、线程或测试框架。
+3. 锁检查：`cleanupWorker()` 内所有 `lock.lock()` 均紧跟 `try/finally lock.unlock()`；静态模拟 C1–C13 均验证 `lockCalls === unlockCalls`。
+4. 未增加未经核实 API：仍仅使用 `threads.lock()`/`lock()`/`unlock()`、`threads.start()`、`worker.join(0)`、`worker.isAlive()`、`findOnce()`、`sleep()`、`$images.getScreenCaptureOptions()` 等已核实 API。
+5. 所有异常创建/句柄路径均有明确失败记录：`WORKER_NULL`、`WORKER_MISSING_JOIN`、`WORKER_MISSING_IS_ALIVE`、`WORKER_HANDLE_UNAVAILABLE`、`THREAD_TERMINATION_UNCONFIRMED`、`THREAD_STILL_ALIVE`、`JOIN_FAILED`、`IS_ALIVE_FAILED`、`SET_CANCEL_FAILED`、`STATE_SNAPSHOT_FAILED` 等。
+6. 无法确认线程退出的路径全部返回 false 且不可能返回 true（`terminated !== true || error !== ""` 即返回 false；`terminated=true` 需所有必要条件成立）。
+7. 正常授权流程未改变（C9 验证成功条件仍返回 true；状态机/轮询/匹配规则/点击顺序/弹窗确认/最终权限复查均未修改）。
+8. 工作树核对：仅 `auto.js`、报告、证据 JSON 三个允许文件修改；`image.js`/`main.js`/`button.js`/`input.js`/`ocr.js`/`app.js` 哈希与基线一致；无新增仓库文件、无 ZIP；`git diff --check` 通过。
+9. 新 `auto.js` SHA-256：`4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b`。
+
+### 16.8 本阶段声明
+
+- 本阶段为 **Phase 3.4.28.5.1 worker 异常创建路径统一收尾修复（仅静态验证）**，仅修改允许的 3 个文件。
+- **没有执行任何设备操作**：未执行设备脚本、未执行 ADB、未启动游戏、未调用 `requestScreenCapture()`、未调用 `autoGrant()`、未调用 `captureScreen()`（设备侧）、未点击系统授权按钮、未执行游戏输入或真实游戏点击、未创建 ZIP。
+- 临时静态模拟脚本仅存在于工作区、未进入仓库、非设备执行；所有模拟检查通过不代表真机验证通过，等待 ChatGPT 复核全部 worker 退出路径后再决定是否批准受控设备授权门禁验证；当前仍不允许真实游戏点击。
