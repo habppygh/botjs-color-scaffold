@@ -1,34 +1,34 @@
 {
-  "phase": "3.4.28.10",
-  "revision": "3.4.28.10",
-  "revision_name": "Phase 3.4.28.10 真实设备 G0–G7 无点击预检验证",
+  "phase": "3.4.28.10.1",
+  "revision": "3.4.28.10.1",
+  "revision_name": "Phase 3.4.28.10.1 结构化预检结果布尔字段修正与静态复核",
   "previous_revision": "3.4.28.8",
   "previous_revision_name": "Phase 3.4.28.8 G0–G9 进入游戏按钮单次点击安全门禁生产代码实现（静态实现）",
   "previous_status": "STATIC_IMPLEMENTATION_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "PREFLIGHT_ONLY_DEVICE_G0_G7_PASSED_WITH_STRUCTURED_FIELD_DISCREPANCY_ZERO_CLICK_VERIFIED_PENDING_CHATGPT_REVIEW",
+  "status": "STRUCTURED_PREFLIGHT_CLICKED_FIELD_STATIC_FIX_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
   "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
     "head": "4313a7e4d0deeba8836a49d820efcb4c6a32105e",
     "note": "Phase 3.4.28.9 PASS baseline; current phase modifies only report and evidence JSON"
   },
   "scope": {
-    "device_script_executed": true,
-    "device_script_run_count": 1,
-    "adb_commands_executed": true,
+    "device_script_executed": false,
+    "device_script_run_count": 0,
+    "adb_commands_executed": false,
     "adb_scope": "read-only baseline/deploy verification, pre/post screenshots, CPU/memory observation; no ADB input or safety-lock bypass",
-    "system_auth_dialog_triggered": true,
-    "system_auth_click_occurred": true,
+    "system_auth_dialog_triggered": false,
+    "system_auth_click_occurred": false,
     "system_auth_click_actor": "existing auto.js validated auto-grant module (clicked 立即开始)",
-    "device_request_screen_capture_called": true,
-    "device_auto_grant_called": true,
-    "device_capture_screen_called": true,
+    "device_request_screen_capture_called": false,
+    "device_auto_grant_called": false,
+    "device_capture_screen_called": false,
     "game_input_count": 0,
     "game_click_count": 0,
-    "production_code_modified": false,
+    "production_code_modified": true,
     "production_auto_js_modified": false,
     "production_image_js_modified": false,
-    "production_main_js_modified": false,
+    "production_main_js_modified": true,
     "existing_test_scripts_modified": false,
     "new_test_scripts_added": false,
     "zip_created": false
@@ -3329,5 +3329,47 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-01T17:45:00+08:00"
+  "generated_at": "2027-01-01T17:45:00+08:00",
+  "phase_3428101_structured_field_fix": {
+    "phase": "3.4.28.10.1",
+    "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
+    "status": "STRUCTURED_PREFLIGHT_CLICKED_FIELD_STATIC_FIX_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
+    "original_expression": "clicked: enterResult.clicked === false,",
+    "fixed_expression": "clicked: enterResult.clicked,",
+    "reason": "直接保留 G4 enterResult.clicked 原始布尔值，修复结构化结果 clicked 字段与原始定位结果矛盾",
+    "modified_files": [
+      "main.js",
+      "reports/phase-3.4.28-click-safety-design.md",
+      "evidence/phase-3.4.28-click-safety-design.json"
+    ],
+    "main_js_after": {
+      "sha256": "1faef6a7358264712cd3b0cce98b1044c965fb254dd1c031172058b61ea6d39e",
+      "size_bytes": 31982,
+      "lines": 951
+    },
+    "static_validation": {
+      "node_check": "PASS",
+      "const_count": 0,
+      "var_count": 0,
+      "old_expression_count": 0,
+      "new_expression_count": 1,
+      "simulate_clicked_false": "false",
+      "simulate_clicked_true": "true",
+      "preflight_only_true_count": 1,
+      "preflight_only_false_count": 0,
+      "preflight_return_line": 849,
+      "inputTools_line": 860,
+      "inputTools_after_preflight_return": true,
+      "g0_g7_conditions_order_unchanged": true,
+      "json_parse": "PASS",
+      "git_diff_check": "PASS"
+    },
+    "device_script_executed": false,
+    "device_execution_count": 0,
+    "adb_commands": 0,
+    "game_input_count": 0,
+    "game_click_count": 0,
+    "real_click_authorized": false,
+    "note": "本次是代码修正，未重新执行设备预检；Phase 3.4.28.10 原始设备记录保留不变"
+  }
 }

@@ -815,7 +815,7 @@ function runMain() {
             },
             findColor: {
                 found: enterResult.found === true,
-                clicked: enterResult.clicked === false,
+                clicked: enterResult.clicked,
                 x: clickX,
                 y: clickY
             },

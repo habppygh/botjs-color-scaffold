@@ -1,11 +1,11 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.10 真实设备 G0–G7 无点击预检验证完成，默认 PREFLIGHT_ONLY=true，真实游戏点击继续禁止；历史 Phase 3.4.28.1–3.4.28.9 记录完整保留）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.10.1 结构化预检字段静态修正完成，默认 PREFLIGHT_ONLY=true，真实游戏点击继续禁止；历史 Phase 3.4.28.1–3.4.28.10 记录完整保留）
 
-- **当前阶段**：Phase 3.4.28.10 真实设备 G0–G7 无点击预检验证（真实设备 G0–G7 无点击预检验证；禁止真实点击、禁止 G8/G9、禁止 inputTools 实际调用）。
-- **当前基线 HEAD**：`4313a7e4d0deeba8836a49d820efcb4c6a32105e`（Phase 3.4.28.9 无点击预检安全锁提交）。
-- **当前阶段状态**：`PREFLIGHT_ONLY_DEVICE_G0_G7_PASSED_WITH_STRUCTURED_FIELD_DISCREPANCY_ZERO_CLICK_VERIFIED_PENDING_CHATGPT_REVIEW`（预检执行 PASS，零点击验证通过；附带结构化字段 `findColor.clicked` 错报异常待架构师裁定）。
-- **本阶段修改文件（仅 2 个现有文件，未新增文件）**：`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；生产代码 7 个文件哈希未变，未创建 ZIP。
-- **本阶段执行记录**：MCP 仅执行 `main.js` 1 次（executionId=21，durationMs=27792），G0–G7 全部通过，系统截图授权弹窗由现有 `auto.js` 自动点击“立即开始”处理；真实点击 0，G8/G9 未执行。
-- **真实点击授权**：**未获授权且当前明确禁止真实游戏点击**；本阶段只完成设备无点击预检并等待 ChatGPT 审核。
+- **当前阶段**：Phase 3.4.28.10.1 结构化预检结果布尔字段修正与静态复核（仅静态修改，禁止设备执行；修复 `findColor.clicked` 错报）。
+- **当前基线 HEAD**：`3ee7551ef5628245109d7be64760029873b88a62`（Phase 3.4.28.10 设备预检记录提交；ChatGPT 复核 NEEDS CHANGES）。
+- **当前阶段状态**：`STRUCTURED_PREFLIGHT_CLICKED_FIELD_STATIC_FIX_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED`。
+- **本阶段修改文件（仅允许的 3 个既有文件，未新增文件）**：`main.js`、`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；未创建 ZIP。
+- **本阶段执行记录**：仅静态修改 `main.js` 第 818 行 `clicked: enterResult.clicked === false,` → `clicked: enterResult.clicked,`；设备执行 0、ADB 操作 0、游戏输入/点击 0；未重新执行设备预检；保留 Phase 3.4.28.10 原始记录。
+- **真实点击授权**：**未获授权且当前明确禁止真实游戏点击**；等待 ChatGPT 独立复核 GitHub，不自行进入真实点击阶段。
 
 ---
 
@@ -1924,3 +1924,37 @@ function cleanupWorker() {
 
 - **阶段结论**：`PASS`（设备 G0–G7 无点击预检全部真实通过、返回 `PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK`、零点击硬条件全部满足）；**同时保留 1 项非点击类结构化字段缺陷声明**：`STRUCTURED_PREFLIGHT_RESULT.findColor.clicked` 错报 `true`，与 G4 日志 `clicked=false` 矛盾，需 ChatGPT 架构师裁定是否在下一阶段前修正 `main.js` 结构化组装字段；本阶段严格不重跑、不改生产代码。
 - **真实点击授权**：本阶段仅证明 G0–G7 设备预检通过；真实点击继续禁止，`PREFLIGHT_ONLY=true` 保持锁定，是否批准下一阶段真实点击由 ChatGPT 另行审核决定。
+
+---
+
+## 22. Phase 3.4.28.10.1 结构化预检结果布尔字段修正与静态复核
+
+### 22.1 范围与基线
+
+- **阶段名称**：Phase 3.4.28.10.1 结构化预检结果布尔字段修正与静态复核（仅静态修改，禁止设备执行）。
+- **基线 HEAD**：`3ee7551ef5628245109d7be64760029873b88a62`（Phase 3.4.28.10 设备预检记录提交；ChatGPT 复核裁定 NEEDS CHANGES）。
+- **最终 HEAD**：本报告与证据 JSON 更新随本阶段交付提交入库（见交付回报中的最终 HEAD 与 Compare）。
+- **修改文件（仅允许的 3 个既有文件，无新增、无 ZIP）**：`main.js`、`reports/phase-3.4.28-click-safety-design.md`（本文件）、`evidence/phase-3.4.28-click-safety-design.json`。
+- **生产代码修改范围**：仅修改 `main.js` 第 818 行结构化结果组装中的 1 处布尔表达式，无其他逻辑调整。修复后 `main.js` SHA-256=`1faef6a7358264712cd3b0cce98b1044c965fb254dd1c031172058b61ea6d39e`，大小 31982 bytes / 951 行。
+- **原始错误表达式**：`clicked: enterResult.clicked === false,`
+- **修正表达式**：`clicked: enterResult.clicked,`
+- **修复原因**：`enterResult.clicked` 在 G4 实测中为 `false`（只定位未点击），原表达式 `enterResult.clicked === false` 被计算为 `true`，导致 `STRUCTURED_PREFLIGHT_RESULT.findColor.clicked` 与 G4 原始结果矛盾；修正后直接保留原始布尔值，保证机器可读审计记录与真实定位结果一致。
+- **设备执行声明**：本阶段设备执行次数 0、ADB 操作 0、未启动游戏、未触发授权弹窗、未调用 input.js、游戏输入 0、游戏点击 0、真实点击授权 false；**未重新执行设备预检**，`PREFLIGHT_ONLY = true` 保持不变且唯一。
+
+### 22.2 静态验证结果（10 项）
+
+1. `node --check main.js` 通过。
+2. `const` 数量 0，`var` 数量 0。
+3. 结构化字段直接保留 `enterResult.clicked`：`clicked: enterResult.clicked,` 出现 1 次，旧表达式 `enterResult.clicked === false` 出现 0 次。
+4. 静态模拟 `enterResult.clicked=false`：结构化字段结果为 `false`。
+5. 静态模拟 `enterResult.clicked=true`：结构化字段结果为 `true`。
+6. `PREFLIGHT_ONLY = true` 计数 1；`PREFLIGHT_ONLY = false` 计数 0。
+7. 预检返回 `return "PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK"` 在 main.js 第 849 行；唯一 `inputTools(clickX, clickY)` 调用在第 860 行，仍位于预检 return 之后。
+8. G0–G7 条件与执行顺序未改动（git diff 仅第 818 行表达式）。
+9. 证据 JSON 可正常解析。
+10. `git diff --check` 通过；提交后 Compare 仅含允许的 3 个既有文件。
+
+### 22.3 历史记录保留与结论
+
+- Phase 3.4.28.10 的第 21 节与 `phase_342810_device_preflight_validation` 原始设备执行记录完整保留，未改写历史结果；明确本次仅为代码修正，尚未重新设备预检。
+- **阶段结论**：静态修正与静态验证完成，等待 ChatGPT 独立复核 GitHub；真实点击继续禁止，不自行进入真实点击阶段。
