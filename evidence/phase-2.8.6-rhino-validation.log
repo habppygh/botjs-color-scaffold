@@ -1,0 +1,10 @@
+开始运行[/storage/emulated/0/botjs/mcp/tests/phase-2.8.5-permission-status.js]
+[TEST] PASS: 全局对象 $images 存在
+[TEST] PASS: 接口 $images.getScreenCaptureOptions 存在且为 function
+[TEST] 开始调用 $images.getScreenCaptureOptions()（只调用一次）
+[TEST] PASS: $images.getScreenCaptureOptions() 调用未抛异常
+[TEST] 当前引擎未申请截图权限
+[TEST] PASS: 返回值符合官方定义：null（未申请截图权限）或 object（截图配置对象）
+[TEST] getScreenCaptureOptions 调用次数: 1
+[TEST] 通过: 4，失败: 0
+[TEST] PHASE 2.8.5 PERMISSION STATUS SUCCESS
