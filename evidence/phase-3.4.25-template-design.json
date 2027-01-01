@@ -1,0 +1,972 @@
+{
+  "phase": "3.4.25",
+  "title": "按钮内部稳定采样点候选模板设计",
+  "mode": "offline design only; no device operations; production not modified",
+  "generatedDate": "2027-01-01",
+  "baseline": {
+    "repository": "habppygh/botjs-color-scaffold",
+    "branch": "main",
+    "head": "22cd75cfa4d780fd5331c1a9931a2ee1c68e3af5"
+  },
+  "inputs": {
+    "source": "GitHub raw files read at baseline commit 22cd75cfa4d780fd5331c1a9931a2ee1c68e3af5",
+    "rawBaseUrl": "https://raw.githubusercontent.com/habppygh/botjs-color-scaffold/22cd75cfa4d780fd5331c1a9931a2ee1c68e3af5/",
+    "mainJs": {
+      "path": "main.js",
+      "bytes": 9269,
+      "expectedBytes": 9269,
+      "sha256": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020",
+      "expectedSha256": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020",
+      "sha256Match": true,
+      "helperDeclarationLine": "let ENTER_GAME_HELPER = '\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}';",
+      "rawHelperString": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}",
+      "rawHelperStringSha256": "0050ed7638a3d972e438ba721316e65cca94d7233be661bcf6e6485e852f8aa1",
+      "helperDeclarationLineSha256": "17c05aa37ca97fa48aa8392973c33d7a739ddc88a1cf9d94564aa1a78ff3d887",
+      "thresholdOverrideLine": "let ENTER_THRESHOLD_OVERRIDE = 50;"
+    },
+    "screenshots": {
+      "3.4.22": {
+        "path": "evidence/phase-3.4.22-screen.png",
+        "bytes": 1095818,
+        "expectedBytes": 1095818,
+        "sha256": "b177de06b6eab670904c00952e43f3134f9a1da3728556abc7538b1fbbc30bcd",
+        "expectedSha256": "b177de06b6eab670904c00952e43f3134f9a1da3728556abc7538b1fbbc30bcd",
+        "sha256Match": true,
+        "decodable": true,
+        "format": "PNG",
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1280
+      },
+      "3.4.23": {
+        "path": "evidence/phase-3.4.23-screen.png",
+        "bytes": 1125849,
+        "expectedBytes": 1125849,
+        "sha256": "a5ef286072e30062abd0a8bf8e16f230ee7fd47c04460a699d45e4c895756240",
+        "expectedSha256": "a5ef286072e30062abd0a8bf8e16f230ee7fd47c04460a699d45e4c895756240",
+        "sha256Match": true,
+        "decodable": true,
+        "format": "PNG",
+        "mode": "RGBA",
+        "width": 720,
+        "height": 1280
+      }
+    },
+    "integrityChecks": {
+      "bothScreenshotsSha256MatchHistory": true,
+      "mainJsSha256MatchesBaseline": true,
+      "helperRawTextFoundInBaselineMainJs": true,
+      "helperDeclarationLineFoundExactInBaselineMainJs": true,
+      "noRescreenshotOrCompressedImagesUsed": true
+    }
+  },
+  "originalHelper": {
+    "firstColor": {
+      "hex": "#55b335",
+      "rgb": [
+        85,
+        179,
+        53
+      ]
+    },
+    "region": [
+      240,
+      870,
+      240,
+      110
+    ],
+    "regionSemantics": "region [x, y, width, height] restricts anchor search to x 240..479, y 870..979 inclusive; offsets may lie outside region/bbox",
+    "thresholdOriginalInHelper": 26,
+    "thresholdOverrideUsedPreviouslyInPhase3423": 50,
+    "helperModifiedInThisPhase": false
+  },
+  "buttonGeometry": {
+    "greenButtonBBoxInclusive": [
+      255,
+      886,
+      464,
+      969
+    ],
+    "bboxSource": "Phase 3.4.24 static analysis (HSV heuristic segmentation, same both screenshots)",
+    "currentAnchor": {
+      "x": 358,
+      "y": 929,
+      "colorHex": "#55b335",
+      "rgb": [
+        85,
+        179,
+        53
+      ]
+    }
+  },
+  "eightPointAnalysis": {
+    "metricDefinition": "deltaRgb = actualRgb - expectedRgb; absChannelDiff = abs(deltaRgb); euclideanDistance = sqrt(dr^2+dg^2+db^2). All are offline RGB descriptive metrics, not native images.findMultiColors threshold behavior.",
+    "points": [
+      {
+        "point": 1,
+        "dx": 2,
+        "dy": -27,
+        "absoluteX": 360,
+        "absoluteY": 902,
+        "expectedHex": "#92dd48",
+        "expectedRgb": [
+          146,
+          221,
+          72
+        ],
+        "insideGreenButtonBBox": true,
+        "insideSearchRegion": true,
+        "phase3422": {
+          "actualRgb": [
+            146,
+            221,
+            72
+          ],
+          "expectedRgb": [
+            146,
+            221,
+            72
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "absChannelDiff": [
+            0,
+            0,
+            0
+          ],
+          "maxChannelDiff": 0,
+          "euclideanDistance": 0.0,
+          "exact": true
+        },
+        "phase3423": {
+          "actualRgb": [
+            146,
+            221,
+            72
+          ],
+          "expectedRgb": [
+            146,
+            221,
+            72
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "absChannelDiff": [
+            0,
+            0,
+            0
+          ],
+          "maxChannelDiff": 0,
+          "euclideanDistance": 0.0,
+          "exact": true
+        },
+        "exactBothImages": true,
+        "selection": "retained"
+      },
+      {
+        "point": 2,
+        "dx": -87,
+        "dy": -32,
+        "absoluteX": 271,
+        "absoluteY": 897,
+        "expectedHex": "#caf069",
+        "expectedRgb": [
+          202,
+          240,
+          105
+        ],
+        "insideGreenButtonBBox": true,
+        "insideSearchRegion": true,
+        "phase3422": {
+          "actualRgb": [
+            202,
+            240,
+            105
+          ],
+          "expectedRgb": [
+            202,
+            240,
+            105
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "absChannelDiff": [
+            0,
+            0,
+            0
+          ],
+          "maxChannelDiff": 0,
+          "euclideanDistance": 0.0,
+          "exact": true
+        },
+        "phase3423": {
+          "actualRgb": [
+            202,
+            240,
+            105
+          ],
+          "expectedRgb": [
+            202,
+            240,
+            105
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "absChannelDiff": [
+            0,
+            0,
+            0
+          ],
+          "maxChannelDiff": 0,
+          "euclideanDistance": 0.0,
+          "exact": true
+        },
+        "exactBothImages": true,
+        "selection": "retained"
+      },
+      {
+        "point": 3,
+        "dx": 88,
+        "dy": 22,
+        "absoluteX": 446,
+        "absoluteY": 951,
+        "expectedHex": "#8fcf48",
+        "expectedRgb": [
+          143,
+          207,
+          72
+        ],
+        "insideGreenButtonBBox": true,
+        "insideSearchRegion": true,
+        "phase3422": {
+          "actualRgb": [
+            143,
+            207,
+            72
+          ],
+          "expectedRgb": [
+            143,
+            207,
+            72
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "absChannelDiff": [
+            0,
+            0,
+            0
+          ],
+          "maxChannelDiff": 0,
+          "euclideanDistance": 0.0,
+          "exact": true
+        },
+        "phase3423": {
+          "actualRgb": [
+            143,
+            207,
+            72
+          ],
+          "expectedRgb": [
+            143,
+            207,
+            72
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "absChannelDiff": [
+            0,
+            0,
+            0
+          ],
+          "maxChannelDiff": 0,
+          "euclideanDistance": 0.0,
+          "exact": true
+        },
+        "exactBothImages": true,
+        "selection": "retained"
+      },
+      {
+        "point": 4,
+        "dx": -80,
+        "dy": 36,
+        "absoluteX": 278,
+        "absoluteY": 965,
+        "expectedHex": "#127410",
+        "expectedRgb": [
+          18,
+          116,
+          16
+        ],
+        "insideGreenButtonBBox": true,
+        "insideSearchRegion": true,
+        "phase3422": {
+          "actualRgb": [
+            18,
+            116,
+            16
+          ],
+          "expectedRgb": [
+            18,
+            116,
+            16
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "absChannelDiff": [
+            0,
+            0,
+            0
+          ],
+          "maxChannelDiff": 0,
+          "euclideanDistance": 0.0,
+          "exact": true
+        },
+        "phase3423": {
+          "actualRgb": [
+            18,
+            116,
+            16
+          ],
+          "expectedRgb": [
+            18,
+            116,
+            16
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "absChannelDiff": [
+            0,
+            0,
+            0
+          ],
+          "maxChannelDiff": 0,
+          "euclideanDistance": 0.0,
+          "exact": true
+        },
+        "exactBothImages": true,
+        "selection": "retained"
+      },
+      {
+        "point": 5,
+        "dx": 49,
+        "dy": 0,
+        "absoluteX": 407,
+        "absoluteY": 929,
+        "expectedHex": "#51ab32",
+        "expectedRgb": [
+          81,
+          171,
+          50
+        ],
+        "insideGreenButtonBBox": true,
+        "insideSearchRegion": true,
+        "phase3422": {
+          "actualRgb": [
+            81,
+            171,
+            50
+          ],
+          "expectedRgb": [
+            81,
+            171,
+            50
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "absChannelDiff": [
+            0,
+            0,
+            0
+          ],
+          "maxChannelDiff": 0,
+          "euclideanDistance": 0.0,
+          "exact": true
+        },
+        "phase3423": {
+          "actualRgb": [
+            81,
+            171,
+            50
+          ],
+          "expectedRgb": [
+            81,
+            171,
+            50
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "absChannelDiff": [
+            0,
+            0,
+            0
+          ],
+          "maxChannelDiff": 0,
+          "euclideanDistance": 0.0,
+          "exact": true
+        },
+        "exactBothImages": true,
+        "selection": "retained"
+      },
+      {
+        "point": 6,
+        "dx": 50,
+        "dy": 72,
+        "absoluteX": 408,
+        "absoluteY": 1001,
+        "expectedHex": "#89323a",
+        "expectedRgb": [
+          137,
+          50,
+          58
+        ],
+        "insideGreenButtonBBox": false,
+        "insideSearchRegion": false,
+        "phase3422": {
+          "actualRgb": [
+            144,
+            53,
+            61
+          ],
+          "expectedRgb": [
+            137,
+            50,
+            58
+          ],
+          "deltaRgb": [
+            7,
+            3,
+            3
+          ],
+          "absChannelDiff": [
+            7,
+            3,
+            3
+          ],
+          "maxChannelDiff": 7,
+          "euclideanDistance": 8.1854,
+          "exact": false
+        },
+        "phase3423": {
+          "actualRgb": [
+            118,
+            43,
+            49
+          ],
+          "expectedRgb": [
+            137,
+            50,
+            58
+          ],
+          "deltaRgb": [
+            -19,
+            -7,
+            -9
+          ],
+          "absChannelDiff": [
+            19,
+            7,
+            9
+          ],
+          "maxChannelDiff": 19,
+          "euclideanDistance": 22.1585,
+          "exact": false
+        },
+        "exactBothImages": false,
+        "selection": "excluded"
+      },
+      {
+        "point": 7,
+        "dx": -154,
+        "dy": 35,
+        "absoluteX": 204,
+        "absoluteY": 964,
+        "expectedHex": "#bfb361",
+        "expectedRgb": [
+          191,
+          179,
+          97
+        ],
+        "insideGreenButtonBBox": false,
+        "insideSearchRegion": false,
+        "phase3422": {
+          "actualRgb": [
+            191,
+            179,
+            97
+          ],
+          "expectedRgb": [
+            191,
+            179,
+            97
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "absChannelDiff": [
+            0,
+            0,
+            0
+          ],
+          "maxChannelDiff": 0,
+          "euclideanDistance": 0.0,
+          "exact": true
+        },
+        "phase3423": {
+          "actualRgb": [
+            191,
+            191,
+            132
+          ],
+          "expectedRgb": [
+            191,
+            179,
+            97
+          ],
+          "deltaRgb": [
+            0,
+            12,
+            35
+          ],
+          "absChannelDiff": [
+            0,
+            12,
+            35
+          ],
+          "maxChannelDiff": 35,
+          "euclideanDistance": 37.0,
+          "exact": false
+        },
+        "exactBothImages": false,
+        "selection": "excluded"
+      },
+      {
+        "point": 8,
+        "dx": -112,
+        "dy": -43,
+        "absoluteX": 246,
+        "absoluteY": 886,
+        "expectedHex": "#827542",
+        "expectedRgb": [
+          130,
+          117,
+          66
+        ],
+        "insideGreenButtonBBox": false,
+        "insideSearchRegion": true,
+        "phase3422": {
+          "actualRgb": [
+            54,
+            75,
+            98
+          ],
+          "expectedRgb": [
+            130,
+            117,
+            66
+          ],
+          "deltaRgb": [
+            -76,
+            -42,
+            32
+          ],
+          "absChannelDiff": [
+            76,
+            42,
+            32
+          ],
+          "maxChannelDiff": 76,
+          "euclideanDistance": 92.5419,
+          "exact": false
+        },
+        "phase3423": {
+          "actualRgb": [
+            40,
+            50,
+            71
+          ],
+          "expectedRgb": [
+            130,
+            117,
+            66
+          ],
+          "deltaRgb": [
+            -90,
+            -67,
+            5
+          ],
+          "absChannelDiff": [
+            90,
+            67,
+            5
+          ],
+          "maxChannelDiff": 90,
+          "euclideanDistance": 112.3121,
+          "exact": false
+        },
+        "exactBothImages": false,
+        "selection": "excluded"
+      }
+    ],
+    "summary": {
+      "insideButtonAndExactBothImages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "outsideButton": [
+        6,
+        7,
+        8
+      ],
+      "outsideRegion": [
+        6,
+        7
+      ],
+      "retainedPoints": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "excludedPoints": [
+        6,
+        7,
+        8
+      ]
+    }
+  },
+  "candidateTemplate": {
+    "status": "design record only; not written to main.js, image.js, or any production file",
+    "selectionBasis": "Retain original points 1-5 (all inside green button bbox and exact in both screenshots); exclude points 6-8 (all outside bbox and unstable/far in Phase 3.4.23). Anchor color, offsets, colors, region, and Helper original threshold are unchanged from original Helper.",
+    "firstColor": {
+      "hex": "#55b335",
+      "rgb": [
+        85,
+        179,
+        53
+      ]
+    },
+    "offsets": [
+      {
+        "retainedPoint": 1,
+        "dx": 2,
+        "dy": -27,
+        "colorHex": "#92dd48",
+        "colorRgb": [
+          146,
+          221,
+          72
+        ]
+      },
+      {
+        "retainedPoint": 2,
+        "dx": -87,
+        "dy": -32,
+        "colorHex": "#caf069",
+        "colorRgb": [
+          202,
+          240,
+          105
+        ]
+      },
+      {
+        "retainedPoint": 3,
+        "dx": 88,
+        "dy": 22,
+        "colorHex": "#8fcf48",
+        "colorRgb": [
+          143,
+          207,
+          72
+        ]
+      },
+      {
+        "retainedPoint": 4,
+        "dx": -80,
+        "dy": 36,
+        "colorHex": "#127410",
+        "colorRgb": [
+          18,
+          116,
+          16
+        ]
+      },
+      {
+        "retainedPoint": 5,
+        "dx": 49,
+        "dy": 0,
+        "colorHex": "#51ab32",
+        "colorRgb": [
+          81,
+          171,
+          50
+        ]
+      }
+    ],
+    "region": [
+      240,
+      870,
+      240,
+      110
+    ],
+    "threshold": 26,
+    "rawHelperString": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
+    "rawHelperStringSha256": "43760b2bc52407c3887f2677b8ba969cb1067fc47087b391661b8d1cbb04072b",
+    "candidateDeclarationLine": "let ENTER_GAME_HELPER_5PT_CANDIDATE = '\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}';",
+    "candidateDeclarationLineSha256": "7ecc394cc1f50be11e2c96242a55d874dbc4ff5654ccc849f7bda0c2981e677b",
+    "notIncludedPoints": [
+      6,
+      7,
+      8
+    ],
+    "designOnly": true
+  },
+  "offlineVerification": {
+    "exactStaticDefinition": "A candidate anchor in region [240,870,240,110] where the anchor pixel RGB exactly equals #55b335 and all five retained offset pixels exactly equal their expected RGB values. This is exact static pixel counting only; it does not run and does not emulate native images.findMultiColors() threshold behavior.",
+    "perImage": {
+      "3.4.22": {
+        "region": [
+          240,
+          870,
+          240,
+          110
+        ],
+        "anchorSearchRangeInclusive": {
+          "x": [
+            240,
+            479
+          ],
+          "y": [
+            870,
+            979
+          ]
+        },
+        "anchorPixelsExactlyBase55b335": 991,
+        "perOffsetExactPixelCountsAcrossAllAnchorPositions": [
+          3202,
+          317,
+          31,
+          728,
+          2,
+          3,
+          10,
+          0
+        ],
+        "anchorsWithFiveOffsetsExactIgnoringAnchorBaseColor": {
+          "count": 1,
+          "coordinates": [
+            [
+              358,
+              929
+            ]
+          ]
+        },
+        "fivePointTemplateExactMatches": {
+          "definition": "anchor RGB exactly #55b335 AND all five retained offset pixels exactly equal their expected RGB values",
+          "count": 1,
+          "coordinates": [
+            [
+              358,
+              929
+            ]
+          ],
+          "distribution": {
+            "isSingleton": true,
+            "uniqueCount": 1,
+            "minX": 358,
+            "maxX": 358,
+            "minY": 929,
+            "maxY": 929
+          },
+          "containsCurrentAnchor": true
+        },
+        "eightPointTemplateExactMatches": {
+          "definition": "anchor RGB exactly #55b335 AND all eight original offset pixels exactly equal their expected RGB values",
+          "count": 0,
+          "coordinates": []
+        }
+      },
+      "3.4.23": {
+        "region": [
+          240,
+          870,
+          240,
+          110
+        ],
+        "anchorSearchRangeInclusive": {
+          "x": [
+            240,
+            479
+          ],
+          "y": [
+            870,
+            979
+          ]
+        },
+        "anchorPixelsExactlyBase55b335": 991,
+        "perOffsetExactPixelCountsAcrossAllAnchorPositions": [
+          3202,
+          317,
+          31,
+          728,
+          2,
+          3,
+          2,
+          0
+        ],
+        "anchorsWithFiveOffsetsExactIgnoringAnchorBaseColor": {
+          "count": 1,
+          "coordinates": [
+            [
+              358,
+              929
+            ]
+          ]
+        },
+        "fivePointTemplateExactMatches": {
+          "definition": "anchor RGB exactly #55b335 AND all five retained offset pixels exactly equal their expected RGB values",
+          "count": 1,
+          "coordinates": [
+            [
+              358,
+              929
+            ]
+          ],
+          "distribution": {
+            "isSingleton": true,
+            "uniqueCount": 1,
+            "minX": 358,
+            "maxX": 358,
+            "minY": 929,
+            "maxY": 929
+          },
+          "containsCurrentAnchor": true
+        },
+        "eightPointTemplateExactMatches": {
+          "definition": "anchor RGB exactly #55b335 AND all eight original offset pixels exactly equal their expected RGB values",
+          "count": 0,
+          "coordinates": []
+        }
+      }
+    },
+    "crossImageSummary": {
+      "fivePointMatchCount3422": 1,
+      "fivePointMatchCount3423": 1,
+      "fivePointCoordinates3422": [
+        [
+          358,
+          929
+        ]
+      ],
+      "fivePointCoordinates3423": [
+        [
+          358,
+          929
+        ]
+      ],
+      "sameFivePointMatchSetBothImages": true,
+      "eightPointMatchCount3422": 0,
+      "eightPointMatchCount3423": 0
+    }
+  },
+  "designComparison": {
+    "eightPointScheme": {
+      "constraints": "base color + 8 offsets",
+      "observedExactMatchCount3422": 0,
+      "observedExactMatchCount3423": 0,
+      "issue": "Points 6/7/8 are outside button bbox; they sample animated/background region and change between frames; point 8 far from expected in both frames."
+    },
+    "fivePointScheme": {
+      "constraints": "base color + 5 offsets (original points 1-5)",
+      "observedExactMatchCount3422": 1,
+      "observedExactMatchCount3423": 1,
+      "matchedCoordinatesBothImages": [
+        [
+          358,
+          929
+        ]
+      ],
+      "advantage": "Removes three unstable outside-button samples; all five retained samples are inside the button bbox and exact in both frames; only one exact static match in the region in each frame."
+    },
+    "advantages": [
+      "Eliminates the three outside-button background samples that fail or change across 3.4.22 and 3.4.23.",
+      "Retains five interior points that are RGB-identical and exactly match expected values in both screenshots.",
+      "Preserves the original anchor color, offsets, colors, region, and Helper threshold without inventing new color data.",
+      "Within the small region, exact static match count is 1 in both frames (the current anchor), so no extra exact-match coordinates appeared in these two frames."
+    ],
+    "disadvantagesAndRisks": [
+      "Fewer constraints (5 offsets instead of 8) lowers template specificity; another green UI element or background pattern in the region could match the five colors more easily.",
+      "Dropping the three outside-button points removes surrounding context, so if the button moves, scales, changes theme, or another similar green button appears, the template may false-positive or false-negative.",
+      "Only two screenshots from one 720x1280 device/game state are tested; stability across all animation frames, resolutions, devices, pressed/hover states, and future UI changes is not proven.",
+      "Exact static match counts are not native matches: native threshold 26 in Helper or a later runtime override could accept approximate colors and produce more candidates than exact-count 1.",
+      "Five retained colors only sample one interior pattern; if game graphics/theme change interior gradients, matching could fail."
+    ],
+    "nativeApiDisclaimer": "No native images.findMultiColors(), buttonTools.find(), MCP run_file, ADB, or device script was invoked. The static counts and distances are offline pixel facts only and cannot be presented as native API results."
+  },
+  "boundaries": {
+    "deviceScriptsRun": 0,
+    "mcpRunFileCalls": 0,
+    "adbCommands": 0,
+    "screenTaps": 0,
+    "captureAuthorizationRequests": 0,
+    "productionHelperModified": false,
+    "productionCodeModified": false,
+    "testFilesModified": false,
+    "existingFilesModified": false,
+    "zipCreated": false,
+    "newFilesAllowed": [
+      "evidence/phase-3.4.25-template-design.json",
+      "reports/phase-3.4.25-template-design.md"
+    ],
+    "newFilesAdded": [
+      "evidence/phase-3.4.25-template-design.json",
+      "reports/phase-3.4.25-template-design.md"
+    ]
+  },
+  "acceptance": {
+    "inputScreenshotHashesMatchHistory": true,
+    "eightPointGeometryColorsOffsetsCorrect": true,
+    "fivePointCandidateContainsOnlyInteriorPoints1To5": true,
+    "candidateCountsBothImagesProvided": true,
+    "staticVsNativeClearlyDistinguished": true,
+    "falseMatchRisksExplained": true,
+    "jsonParseable": true,
+    "reportAndJsonConsistent": true,
+    "verdict": "PASS (offline template design)"
+  }
+}
