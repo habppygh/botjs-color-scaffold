@@ -1,0 +1,1995 @@
+{
+  "schemaVersion": "1.0",
+  "phase": "3.4.26.1",
+  "title": "前台门禁误拦截修正与五点模板单次原生验证",
+  "generatedAtLocal": "2027-01-01T13:29:40+08:00",
+  "verdict": "PASS",
+  "verdictReason": "修订后的包名门禁正确放行，生产 buttonTools.find() 在同一张游戏截图上以原始 threshold 26 和覆盖 threshold 50 各执行一次，均真实返回 found=true、clicked=false；无异常、无游戏输入、无生产代码修改。",
+  "priorPhaseContext": {
+    "phase": "3.4.26",
+    "ruling": "BLOCKED",
+    "reason": "第一阶段脚本将 currentActivity() 作为硬性前台判据，返回陈旧的 com.android.systemui.media.MediaProjectionPermissionActivity，触发 FOREGROUND_MISMATCH；ADB 证明游戏实际在前台。",
+    "executionId": 15,
+    "runFileCount": 1,
+    "nativeFindCount": 0,
+    "captureCount": 0,
+    "autoGrantCount": 0,
+    "gameInputCount": 0,
+    "note": "按架构师裁定，本次中止事实仅作为本阶段报告与 JSON 的诊断背景，不单独提交失败证据包。"
+  },
+  "baseline": {
+    "repository": "https://github.com/habppygh/botjs-color-scaffold",
+    "branch": "main",
+    "head": "e7a22ffae1fe8683b140b92de3e0ef0c3cf29202",
+    "headShort": "e7a22ff"
+  },
+  "device": {
+    "name": "MuMu 模拟器",
+    "adbSerial": "127.0.0.1:16384",
+    "android": "12 / SDK 32",
+    "screen": "720x1280",
+    "botjsVersionName": "1.0.5",
+    "botjsVersionCode": 10005,
+    "engine": "rhino (第一代)",
+    "targetPackage": "com.ninestudio.qycs.cn",
+    "targetActivity": "com.cocos.game.AppActivity",
+    "gamePid": 4631,
+    "accessibilityEnabled": true
+  },
+  "environmentChecks": {
+    "preExecutionAdbAndEngines": [
+      "=== ADB DEVICES ===",
+      "List of devices attached",
+      "127.0.0.1:16384\tdevice",
+      "emulator-5554\tdevice",
+      "",
+      "=== TOP RESUMED ===",
+      "    topResumedActivity=ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+      "  ResumedActivity: ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+      "=== FOCUS ===",
+      "  mCurrentFocus=null",
+      "  mFocusedApp=null",
+      "  mCurrentFocus=Window{c27eb70 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity}",
+      "  mFocusedApp=ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+      "=== PID ===",
+      "4631",
+      "=== SIZE ===",
+      "Physical size: 720x1280",
+      "=== OUTPUT PRE-EXISTS ===",
+      "ls: /storage/emulated/0/botjs/mcp/phase-3.4.26.1-screen.png: No such file or directory",
+      "=== MCP ===",
+      "SID=3ba1c720-e255-470e-858f-2712ae9ecec6",
+      "{\"count\":0,\"executions\":[]}"
+    ],
+    "preExecutionGate": {
+      "topResumedActivity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397",
+      "resumedActivity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397",
+      "mCurrentFocus": "Window{c27eb70 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity}",
+      "mFocusedApp": "ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+      "gamePid": 4631,
+      "enginesList": {
+        "count": 0,
+        "executions": []
+      },
+      "passed": true
+    },
+    "productionModuleSha256": {
+      "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "image.js": "496716b6ea7b643c0db9722fa67290227239dc9d3b297cc16906f8516e669146",
+      "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "main.js": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020"
+    },
+    "deviceProductionHashLines": [
+      "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2  auto.js",
+      "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079  button.js",
+      "496716b6ea7b643c0db9722fa67290227239dc9d3b297cc16906f8516e669146  image.js",
+      "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8  input.js",
+      "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020  main.js"
+    ],
+    "deviceProductionHashesUnchanged": true
+  },
+  "helper": {
+    "raw": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
+    "sha256": "43760b2bc52407c3887f2677b8ba969cb1067fc47087b391661b8d1cbb04072b",
+    "rawLength": 145,
+    "exactMatchPhase3425Candidate": true,
+    "firstColor": "#55b335",
+    "colors": [
+      [
+        2,
+        -27,
+        [
+          146,
+          221,
+          72
+        ]
+      ],
+      [
+        -87,
+        -32,
+        [
+          202,
+          240,
+          105
+        ]
+      ],
+      [
+        88,
+        22,
+        [
+          143,
+          207,
+          72
+        ]
+      ],
+      [
+        -80,
+        36,
+        [
+          18,
+          116,
+          16
+        ]
+      ],
+      [
+        49,
+        0,
+        [
+          81,
+          171,
+          50
+        ]
+      ]
+    ],
+    "region": [
+      240,
+      870,
+      240,
+      110
+    ],
+    "thresholdOriginal": 26,
+    "thresholdOverride": 50,
+    "metaFormat": "autojs"
+  },
+  "probeScript": {
+    "repoPath": "tests/phase-3.4.26-native-find-5pt.js",
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+    "bytes": 11457,
+    "sha256": "02fbc44dffc1ca42f8e25259996fca54954f519626e1a696aad03a151ab8de42",
+    "deviceSha256": "02fbc44dffc1ca42f8e25259996fca54954f519626e1a696aad03a151ab8de42",
+    "deviceSha256MatchesLocal": true,
+    "staticChecks": {
+      "nodeSyntaxCheck": "PASS",
+      "letDeclarations": 38,
+      "varDeclarations": 0,
+      "constDeclarations": 0,
+      "buttonToolsFindCallSites": 2,
+      "buttonToolsClickCallSites": 0,
+      "captureScreenCallSites": 1,
+      "imagesSaveCallSites": 1,
+      "autoGrantCallSites": 1
+    },
+    "gateRevision": "脚本内仅以 currentPackage() 作为阻塞性前台包名门禁；currentActivity() 仅记录诊断，不再单独阻塞；授权后再检查一次 currentPackage()；第一次找色抛异常时不执行第二次找色。"
+  },
+  "execution": {
+    "tool": "MCP engines.run_file",
+    "request": {
+      "op": "run_file",
+      "path": "phase-3.4.26-native-find-5pt.js",
+      "timeoutMs": 60000
+    },
+    "callCount": 1,
+    "retryCount": 0,
+    "mcpIsError": false,
+    "executionId": 16,
+    "scriptExecutionId": 16,
+    "name": "phase-3.4.26-native-find-5pt.js",
+    "engine": "rhino",
+    "workingDirectory": "/storage/emulated/0/botjs/mcp",
+    "status": "finished",
+    "waited": true,
+    "waitMs": 60000,
+    "durationMs": 5133,
+    "resultReported": false,
+    "consoleCount": 79,
+    "consoleTruncated": false,
+    "postEnginesList": {
+      "count": 0,
+      "executions": []
+    },
+    "finalConsoleStatus": "TEST_COMPLETED",
+    "consoleLines": [
+      {
+        "id": 377,
+        "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]"
+      },
+      {
+        "id": 378,
+        "text": "[P3426.1] START"
+      },
+      {
+        "id": 379,
+        "text": "[P3426.1] HELPER_RAW: \"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}"
+      },
+      {
+        "id": 380,
+        "text": "[P3426.1] HELPER_RAW_LENGTH: 145"
+      },
+      {
+        "id": 381,
+        "text": "[P3426.1] THRESHOLD_ORIGINAL_EXPECTED: 26"
+      },
+      {
+        "id": 382,
+        "text": "[P3426.1] THRESHOLD_OVERRIDE: 50"
+      },
+      {
+        "id": 383,
+        "text": "[P3426.1] EXPECTED_PACKAGE: com.ninestudio.qycs.cn"
+      },
+      {
+        "id": 384,
+        "text": "[P3426.1] EXPECTED_ACTIVITY: com.cocos.game.AppActivity"
+      },
+      {
+        "id": 385,
+        "text": "[P3426.1] BEFORE_AUTH_PACKAGE: com.ninestudio.qycs.cn"
+      },
+      {
+        "id": 386,
+        "text": "[P3426.1] BEFORE_AUTH_ACTIVITY: com.android.systemui.media.MediaProjectionPermissionActivity"
+      },
+      {
+        "id": 387,
+        "text": "[P3426.1] BEFORE_AUTH_PACKAGE_ERROR: none"
+      },
+      {
+        "id": 388,
+        "text": "[P3426.1] BEFORE_AUTH_ACTIVITY_ERROR: none"
+      },
+      {
+        "id": 389,
+        "text": "[P3426.1] PACKAGE_GATE_BEFORE_AUTH: TARGET_GAME"
+      },
+      {
+        "id": 390,
+        "text": "[P3426.1] ACTIVITY_DIAGNOSTIC_BEFORE_AUTH: com.android.systemui.media.MediaProjectionPermissionActivity | activityError=none | diagnostic only, not blocking"
+      },
+      {
+        "id": 391,
+        "text": "[P3426.1] AUTO_EXPORT_TYPE: function"
+      },
+      {
+        "id": 392,
+        "text": "[AUTO] 开始自动授权"
+      },
+      {
+        "id": 393,
+        "text": "[AUTO] 等待系统授权按钮（最多 20000ms）"
+      },
+      {
+        "id": 394,
+        "text": "[AUTO] 请求截屏权限"
+      },
+      {
+        "id": 395,
+        "text": "[AUTO] 找到授权按钮: 立即开始"
+      },
+      {
+        "id": 396,
+        "text": "[AUTO] 点击结果: true"
+      },
+      {
+        "id": 397,
+        "text": "[AUTO] 子线程点击状态: true"
+      },
+      {
+        "id": 398,
+        "text": "[AUTO] 截屏权限请求成功"
+      },
+      {
+        "id": 399,
+        "text": "[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2"
+      },
+      {
+        "id": 400,
+        "text": "[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=62"
+      },
+      {
+        "id": 401,
+        "text": "[AUTO] CONFIRM_QUERY: index=2, elapsedMs=216, result=null, consecutiveNull=2, queryCostMs=52"
+      },
+      {
+        "id": 402,
+        "text": "[AUTO] 授权弹窗已消失确认: elapsedMs=268, queries=2, consecutiveNull=2, requiredConsecutiveNull=2"
+      },
+      {
+        "id": 403,
+        "text": "[AUTO] 最终返回: true"
+      },
+      {
+        "id": 404,
+        "text": "[P3426.1] AUTH_RESULT: true"
+      },
+      {
+        "id": 405,
+        "text": "[P3426.1] AUTH_RESULT_TYPE: boolean"
+      },
+      {
+        "id": 406,
+        "text": "[P3426.1] AUTH_OK"
+      },
+      {
+        "id": 407,
+        "text": "[P3426.1] WAIT_AFTER_AUTH_MS: 1000"
+      },
+      {
+        "id": 408,
+        "text": "[P3426.1] AFTER_AUTH_PACKAGE: com.ninestudio.qycs.cn"
+      },
+      {
+        "id": 409,
+        "text": "[P3426.1] AFTER_AUTH_ACTIVITY: com.android.systemui.media.MediaProjectionPermissionActivity"
+      },
+      {
+        "id": 410,
+        "text": "[P3426.1] AFTER_AUTH_PACKAGE_ERROR: none"
+      },
+      {
+        "id": 411,
+        "text": "[P3426.1] AFTER_AUTH_ACTIVITY_ERROR: none"
+      },
+      {
+        "id": 412,
+        "text": "[P3426.1] PACKAGE_GATE_AFTER_AUTH: TARGET_GAME"
+      },
+      {
+        "id": 413,
+        "text": "[P3426.1] ACTIVITY_DIAGNOSTIC_AFTER_AUTH: com.android.systemui.media.MediaProjectionPermissionActivity | activityError=none | diagnostic only, not blocking"
+      },
+      {
+        "id": 414,
+        "text": "[P3426.1] CAPTURE_WIDTH: 720"
+      },
+      {
+        "id": 415,
+        "text": "[P3426.1] CAPTURE_HEIGHT: 1280"
+      },
+      {
+        "id": 416,
+        "text": "[P3426.1] CAPTURE_SCREEN_NON_NULL"
+      },
+      {
+        "id": 417,
+        "text": "[P3426.1] CAPTURE_DIMENSION_OK: 720x1280"
+      },
+      {
+        "id": 418,
+        "text": "[P3426.1] BUTTON_EXPORT_FIND_TYPE: function"
+      },
+      {
+        "id": 419,
+        "text": "[P3426.1] FIND_1_CALL_START: original threshold"
+      },
+      {
+        "id": 420,
+        "text": "[BUTTON] 原始 threshold: 26, 实际 threshold: 26"
+      },
+      {
+        "id": 421,
+        "text": "[IMAGE] 多点找色开始"
+      },
+      {
+        "id": 422,
+        "text": "[IMAGE] 多点找色找到坐标: (357, 928)"
+      },
+      {
+        "id": 423,
+        "text": "[P3426.1] FIND_1_EXCEPTION: false"
+      },
+      {
+        "id": 424,
+        "text": "[P3426.1] FIND_1_ERROR: none"
+      },
+      {
+        "id": 425,
+        "text": "[P3426.1] FIND_1_RESULT_JSON: {\"found\":true,\"clicked\":false,\"x\":357,\"y\":928,\"point\":\"{\\\"x\\\":357.0,\\\"y\\\":928.0}\"}"
+      },
+      {
+        "id": 426,
+        "text": "[P3426.1] FIND_1_FOUND: true"
+      },
+      {
+        "id": 427,
+        "text": "[P3426.1] FIND_1_CLICKED: false"
+      },
+      {
+        "id": 428,
+        "text": "[P3426.1] FIND_1_X: 357"
+      },
+      {
+        "id": 429,
+        "text": "[P3426.1] FIND_1_Y: 928"
+      },
+      {
+        "id": 430,
+        "text": "[P3426.1] FIND_1_POINT_IS_NULL: false"
+      },
+      {
+        "id": 431,
+        "text": "[P3426.1] FIND_1_POINT_X: 357"
+      },
+      {
+        "id": 432,
+        "text": "[P3426.1] FIND_1_POINT_Y: 928"
+      },
+      {
+        "id": 433,
+        "text": "[P3426.1] FIND_2_CALL_START: override threshold 50"
+      },
+      {
+        "id": 434,
+        "text": "[BUTTON] 原始 threshold: 26, 实际 threshold: 50"
+      },
+      {
+        "id": 435,
+        "text": "[IMAGE] 多点找色开始"
+      },
+      {
+        "id": 436,
+        "text": "[IMAGE] 多点找色找到坐标: (357, 928)"
+      },
+      {
+        "id": 437,
+        "text": "[P3426.1] FIND_2_EXCEPTION: false"
+      },
+      {
+        "id": 438,
+        "text": "[P3426.1] FIND_2_ERROR: none"
+      },
+      {
+        "id": 439,
+        "text": "[P3426.1] FIND_2_RESULT_JSON: {\"found\":true,\"clicked\":false,\"x\":357,\"y\":928,\"point\":\"{\\\"x\\\":357.0,\\\"y\\\":928.0}\"}"
+      },
+      {
+        "id": 440,
+        "text": "[P3426.1] FIND_2_FOUND: true"
+      },
+      {
+        "id": 441,
+        "text": "[P3426.1] FIND_2_CLICKED: false"
+      },
+      {
+        "id": 442,
+        "text": "[P3426.1] FIND_2_X: 357"
+      },
+      {
+        "id": 443,
+        "text": "[P3426.1] FIND_2_Y: 928"
+      },
+      {
+        "id": 444,
+        "text": "[P3426.1] FIND_2_POINT_IS_NULL: false"
+      },
+      {
+        "id": 445,
+        "text": "[P3426.1] FIND_2_POINT_X: 357"
+      },
+      {
+        "id": 446,
+        "text": "[P3426.1] FIND_2_POINT_Y: 928"
+      },
+      {
+        "id": 447,
+        "text": "[P3426.1] FIND_1_CALLED: true"
+      },
+      {
+        "id": 448,
+        "text": "[P3426.1] FIND_2_CALLED: true"
+      },
+      {
+        "id": 449,
+        "text": "[P3426.1] IMAGE_SAVE_RESULT: true"
+      },
+      {
+        "id": 450,
+        "text": "[P3426.1] IMAGE_SAVE_PATH: /storage/emulated/0/botjs/mcp/phase-3.4.26.1-screen.png"
+      },
+      {
+        "id": 451,
+        "text": "[P3426.1] SAVED_FILE_EXISTS: true"
+      },
+      {
+        "id": 452,
+        "text": "[P3426.1] SAVED_FILE_BYTES: 1094484"
+      },
+      {
+        "id": 453,
+        "text": "[P3426.1] RESOURCE_RELEASE: captureScreen image is auto-managed and must not be recycled; no other recyclable resources created"
+      },
+      {
+        "id": 454,
+        "text": "[P3426.1] STATUS: TEST_COMPLETED"
+      },
+      {
+        "id": 455,
+        "text": "[P3426.1] END"
+      }
+    ],
+    "rawResponse": {
+      "executionId": 16,
+      "scriptExecutionId": 16,
+      "name": "phase-3.4.26-native-find-5pt.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 5133,
+      "resultReported": false,
+      "console": [
+        {
+          "id": 377,
+          "time": 1798781275192,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 378,
+          "time": 1798781275204,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] START",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 379,
+          "time": 1798781275205,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] HELPER_RAW: \"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 380,
+          "time": 1798781275206,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] HELPER_RAW_LENGTH: 145",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 381,
+          "time": 1798781275207,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] THRESHOLD_ORIGINAL_EXPECTED: 26",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 382,
+          "time": 1798781275208,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] THRESHOLD_OVERRIDE: 50",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 383,
+          "time": 1798781275209,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] EXPECTED_PACKAGE: com.ninestudio.qycs.cn",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 384,
+          "time": 1798781275210,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] EXPECTED_ACTIVITY: com.cocos.game.AppActivity",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 385,
+          "time": 1798781275215,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] BEFORE_AUTH_PACKAGE: com.ninestudio.qycs.cn",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 386,
+          "time": 1798781275216,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] BEFORE_AUTH_ACTIVITY: com.android.systemui.media.MediaProjectionPermissionActivity",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 387,
+          "time": 1798781275218,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] BEFORE_AUTH_PACKAGE_ERROR: none",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 388,
+          "time": 1798781275219,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] BEFORE_AUTH_ACTIVITY_ERROR: none",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 389,
+          "time": 1798781275220,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] PACKAGE_GATE_BEFORE_AUTH: TARGET_GAME",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 390,
+          "time": 1798781275221,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] ACTIVITY_DIAGNOSTIC_BEFORE_AUTH: com.android.systemui.media.MediaProjectionPermissionActivity | activityError=none | diagnostic only, not blocking",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 391,
+          "time": 1798781275245,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] AUTO_EXPORT_TYPE: function",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 392,
+          "time": 1798781275246,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 开始自动授权",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 393,
+          "time": 1798781275252,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 等待系统授权按钮（最多 20000ms）",
+          "thread": "Script-16 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 394,
+          "time": 1798781275551,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 请求截屏权限",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 395,
+          "time": 1798781276394,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 找到授权按钮: 立即开始",
+          "thread": "Script-16 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 396,
+          "time": 1798781276442,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 点击结果: true",
+          "thread": "Script-16 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 397,
+          "time": 1798781276752,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 子线程点击状态: true",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 398,
+          "time": 1798781276752,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 截屏权限请求成功",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 399,
+          "time": 1798781276753,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 400,
+          "time": 1798781276816,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=62",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 401,
+          "time": 1798781277022,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] CONFIRM_QUERY: index=2, elapsedMs=216, result=null, consecutiveNull=2, queryCostMs=52",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 402,
+          "time": 1798781277023,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 授权弹窗已消失确认: elapsedMs=268, queries=2, consecutiveNull=2, requiredConsecutiveNull=2",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 403,
+          "time": 1798781277023,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 最终返回: true",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 404,
+          "time": 1798781277024,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] AUTH_RESULT: true",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 405,
+          "time": 1798781277025,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] AUTH_RESULT_TYPE: boolean",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 406,
+          "time": 1798781277041,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] AUTH_OK",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 407,
+          "time": 1798781278044,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] WAIT_AFTER_AUTH_MS: 1000",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 408,
+          "time": 1798781278054,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] AFTER_AUTH_PACKAGE: com.ninestudio.qycs.cn",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 409,
+          "time": 1798781278055,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] AFTER_AUTH_ACTIVITY: com.android.systemui.media.MediaProjectionPermissionActivity",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 410,
+          "time": 1798781278056,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] AFTER_AUTH_PACKAGE_ERROR: none",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 411,
+          "time": 1798781278057,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] AFTER_AUTH_ACTIVITY_ERROR: none",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 412,
+          "time": 1798781278058,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] PACKAGE_GATE_AFTER_AUTH: TARGET_GAME",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 413,
+          "time": 1798781278058,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] ACTIVITY_DIAGNOSTIC_AFTER_AUTH: com.android.systemui.media.MediaProjectionPermissionActivity | activityError=none | diagnostic only, not blocking",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 414,
+          "time": 1798781278063,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] CAPTURE_WIDTH: 720",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 415,
+          "time": 1798781278065,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] CAPTURE_HEIGHT: 1280",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 416,
+          "time": 1798781278065,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] CAPTURE_SCREEN_NON_NULL",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 417,
+          "time": 1798781278066,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] CAPTURE_DIMENSION_OK: 720x1280",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 418,
+          "time": 1798781278153,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] BUTTON_EXPORT_FIND_TYPE: function",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 419,
+          "time": 1798781278155,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_1_CALL_START: original threshold",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 420,
+          "time": 1798781278214,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[BUTTON] 原始 threshold: 26, 实际 threshold: 26",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 421,
+          "time": 1798781278224,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 多点找色开始",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 422,
+          "time": 1798781278381,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 多点找色找到坐标: (357, 928)",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 423,
+          "time": 1798781278387,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_1_EXCEPTION: false",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 424,
+          "time": 1798781278389,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_1_ERROR: none",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 425,
+          "time": 1798781278403,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_1_RESULT_JSON: {\"found\":true,\"clicked\":false,\"x\":357,\"y\":928,\"point\":\"{\\\"x\\\":357.0,\\\"y\\\":928.0}\"}",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 426,
+          "time": 1798781278404,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_1_FOUND: true",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 427,
+          "time": 1798781278405,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_1_CLICKED: false",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 428,
+          "time": 1798781278406,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_1_X: 357",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 429,
+          "time": 1798781278407,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_1_Y: 928",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 430,
+          "time": 1798781278408,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_1_POINT_IS_NULL: false",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 431,
+          "time": 1798781278409,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_1_POINT_X: 357",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 432,
+          "time": 1798781278410,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_1_POINT_Y: 928",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 433,
+          "time": 1798781278411,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_2_CALL_START: override threshold 50",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 434,
+          "time": 1798781278424,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[BUTTON] 原始 threshold: 26, 实际 threshold: 50",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 435,
+          "time": 1798781278434,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 多点找色开始",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 436,
+          "time": 1798781278443,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 多点找色找到坐标: (357, 928)",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 437,
+          "time": 1798781278444,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_2_EXCEPTION: false",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 438,
+          "time": 1798781278445,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_2_ERROR: none",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 439,
+          "time": 1798781278448,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_2_RESULT_JSON: {\"found\":true,\"clicked\":false,\"x\":357,\"y\":928,\"point\":\"{\\\"x\\\":357.0,\\\"y\\\":928.0}\"}",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 440,
+          "time": 1798781278449,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_2_FOUND: true",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 441,
+          "time": 1798781278450,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_2_CLICKED: false",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 442,
+          "time": 1798781278451,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_2_X: 357",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 443,
+          "time": 1798781278451,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_2_Y: 928",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 444,
+          "time": 1798781278452,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_2_POINT_IS_NULL: false",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 445,
+          "time": 1798781278452,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_2_POINT_X: 357",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 446,
+          "time": 1798781278453,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_2_POINT_Y: 928",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 447,
+          "time": 1798781278453,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_1_CALLED: true",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 448,
+          "time": 1798781278454,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] FIND_2_CALLED: true",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 449,
+          "time": 1798781279750,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] IMAGE_SAVE_RESULT: true",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 450,
+          "time": 1798781279750,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] IMAGE_SAVE_PATH: /storage/emulated/0/botjs/mcp/phase-3.4.26.1-screen.png",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 451,
+          "time": 1798781279751,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] SAVED_FILE_EXISTS: true",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 452,
+          "time": 1798781279752,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] SAVED_FILE_BYTES: 1094484",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 453,
+          "time": 1798781279752,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] RESOURCE_RELEASE: captureScreen image is auto-managed and must not be recycled; no other recyclable resources created",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 454,
+          "time": 1798781279753,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] STATUS: TEST_COMPLETED",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        },
+        {
+          "id": 455,
+          "time": 1798781279753,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3426.1] END",
+          "thread": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "threadName": "Script-16 Main [/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.26-native-find-5pt.js",
+          "scriptExecutionId": 16
+        }
+      ],
+      "consoleCount": 79,
+      "consoleTruncated": false
+    }
+  },
+  "autoAuthorization": {
+    "autoGrantCalled": true,
+    "foundAuthorizationButtonText": "立即开始",
+    "authorizationButtonClickResult": true,
+    "permissionGranted": true,
+    "dialogGoneQueries": 2,
+    "dialogGoneElapsedMs": 268,
+    "autoGrantFinalReturn": true,
+    "waitAfterAuthMs": 1000,
+    "note": "auto.js 自动点击的是 Android 系统截屏授权按钮「立即开始」，不是游戏按钮；游戏输入次数为 0。"
+  },
+  "foregroundGate": {
+    "beforeAuth": {
+      "currentPackage": "com.ninestudio.qycs.cn",
+      "currentActivityDiagnostic": "com.android.systemui.media.MediaProjectionPermissionActivity",
+      "packageError": "none",
+      "activityError": "none",
+      "packageGate": "TARGET_GAME",
+      "activityBlocking": false
+    },
+    "afterAuth": {
+      "currentPackage": "com.ninestudio.qycs.cn",
+      "currentActivityDiagnostic": "com.android.systemui.media.MediaProjectionPermissionActivity",
+      "packageError": "none",
+      "activityError": "none",
+      "packageGate": "TARGET_GAME",
+      "activityBlocking": false
+    },
+    "bothPackageGatesPassed": true,
+    "activityValueStaleButNonBlocking": true
+  },
+  "captureAndSave": {
+    "captureScreenCallCount": 1,
+    "capturedImageNonNull": true,
+    "width": 720,
+    "height": 1280,
+    "dimensionCheck": "PASS 720x1280",
+    "sameImageObjectUsedForFind1Find2AndSave": true,
+    "imagesSaveCallCount": 1,
+    "imagesSaveResult": true,
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.26.1-screen.png",
+    "savedFileExists": true,
+    "savedFileBytes": 1094484
+  },
+  "nativeFind": {
+    "callChain": "buttonTools.find() -> button.js -> image.js findMultiColors() -> images.findMultiColors()",
+    "sameScreenshotForBothCalls": true,
+    "buttonToolsClickCallCount": 0,
+    "inputJsCallCount": 0,
+    "find1": {
+      "label": "原始 threshold 26",
+      "options": null,
+      "originalThreshold": 26,
+      "actualThreshold": 26,
+      "productionThresholdLog": "[BUTTON] 原始 threshold: 26, 实际 threshold: 26",
+      "called": true,
+      "exceptionOccurred": false,
+      "errorMessage": "none",
+      "found": true,
+      "clicked": false,
+      "x": 357,
+      "y": 928,
+      "pointIsNull": false,
+      "point": {
+        "x": 357.0,
+        "y": 928.0
+      },
+      "resultJsonLog": "{\"found\":true,\"clicked\":false,\"x\":357,\"y\":928,\"point\":\"{\\\"x\\\":357.0,\\\"y\\\":928.0}\"}"
+    },
+    "find2": {
+      "label": "options 覆盖 threshold 50",
+      "options": {
+        "threshold": 50
+      },
+      "originalThreshold": 26,
+      "actualThreshold": 50,
+      "productionThresholdLog": "[BUTTON] 原始 threshold: 26, 实际 threshold: 50",
+      "called": true,
+      "exceptionOccurred": false,
+      "errorMessage": "none",
+      "found": true,
+      "clicked": false,
+      "x": 357,
+      "y": 928,
+      "pointIsNull": false,
+      "point": {
+        "x": 357.0,
+        "y": 928.0
+      },
+      "resultJsonLog": "{\"found\":true,\"clicked\":false,\"x\":357,\"y\":928,\"point\":\"{\\\"x\\\":357.0,\\\"y\\\":928.0}\"}"
+    },
+    "bothReturnedSameCoordinates": true,
+    "bothClickedFalse": true
+  },
+  "screenshot": {
+    "repoPath": "evidence/phase-3.4.26.1-screen.png",
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.26.1-screen.png",
+    "bytes": 1094484,
+    "sha256": "207b1089cc0bf5a4eea9f53d189d720fc04b0829ab839d3bfdc92f965b9deb7d",
+    "deviceSha256": "207b1089cc0bf5a4eea9f53d189d720fc04b0829ab839d3bfdc92f965b9deb7d",
+    "deviceSha256MatchesLocal": true,
+    "pngSignatureHex": "89504e470d0a1a0a",
+    "decodable": true,
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 720,
+    "height": 1280,
+    "manualInspection": "完整 720x1280 PNG；画面为《次神：光之觉醒》登录页，绿色「进入游戏」按钮清晰，无系统截屏授权弹窗，无模态遮罩；左上角 MCP 运行面板、顶部调试条、右侧 BJ 按钮为常驻非模态调试浮层，与历史截图同类，未遮挡目标按钮。"
+  },
+  "postRunOfflinePixelObservation": {
+    "note": "以下仅为执行后对证据 PNG 的离线 Pillow 像素观察，用于解释原生返回坐标与历史静态精确候选的 1px 差异，不参与原生判定，也未触发重试。",
+    "region": [
+      240,
+      870,
+      240,
+      110
+    ],
+    "exactAnchorColor": "#55b335",
+    "exactAnchorPixelCount": 991,
+    "exactFivePointMatchCount": 1,
+    "exactFivePointCoordinates": [
+      [
+        358,
+        929
+      ]
+    ],
+    "nativeReturnedAnchorCheck": {
+      "anchor": [
+        357,
+        928
+      ],
+      "maxPointDistance": 20.0499,
+      "points": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "coord": [
+            357,
+            928
+          ],
+          "expectedRgb": [
+            85,
+            179,
+            53
+          ],
+          "actualRgb": [
+            101,
+            190,
+            58
+          ],
+          "deltaRgb": [
+            16,
+            11,
+            5
+          ],
+          "euclideanDistance": 20.0499
+        },
+        {
+          "dx": 2,
+          "dy": -27,
+          "coord": [
+            359,
+            901
+          ],
+          "expectedRgb": [
+            146,
+            221,
+            72
+          ],
+          "actualRgb": [
+            146,
+            221,
+            72
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "euclideanDistance": 0.0
+        },
+        {
+          "dx": -87,
+          "dy": -32,
+          "coord": [
+            270,
+            896
+          ],
+          "expectedRgb": [
+            202,
+            240,
+            105
+          ],
+          "actualRgb": [
+            202,
+            240,
+            105
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "euclideanDistance": 0.0
+        },
+        {
+          "dx": 88,
+          "dy": 22,
+          "coord": [
+            445,
+            950
+          ],
+          "expectedRgb": [
+            143,
+            207,
+            72
+          ],
+          "actualRgb": [
+            143,
+            207,
+            72
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "euclideanDistance": 0.0
+        },
+        {
+          "dx": -80,
+          "dy": 36,
+          "coord": [
+            277,
+            964
+          ],
+          "expectedRgb": [
+            18,
+            116,
+            16
+          ],
+          "actualRgb": [
+            18,
+            116,
+            16
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "euclideanDistance": 0.0
+        },
+        {
+          "dx": 49,
+          "dy": 0,
+          "coord": [
+            406,
+            928
+          ],
+          "expectedRgb": [
+            81,
+            171,
+            50
+          ],
+          "actualRgb": [
+            87,
+            160,
+            52
+          ],
+          "deltaRgb": [
+            6,
+            -11,
+            2
+          ],
+          "euclideanDistance": 12.6886
+        }
+      ]
+    },
+    "historicalExactCandidateAnchorCheck": {
+      "anchor": [
+        358,
+        929
+      ],
+      "maxPointDistance": 0.0,
+      "points": [
+        {
+          "dx": 0,
+          "dy": 0,
+          "coord": [
+            358,
+            929
+          ],
+          "expectedRgb": [
+            85,
+            179,
+            53
+          ],
+          "actualRgb": [
+            85,
+            179,
+            53
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "euclideanDistance": 0.0
+        },
+        {
+          "dx": 2,
+          "dy": -27,
+          "coord": [
+            360,
+            902
+          ],
+          "expectedRgb": [
+            146,
+            221,
+            72
+          ],
+          "actualRgb": [
+            146,
+            221,
+            72
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "euclideanDistance": 0.0
+        },
+        {
+          "dx": -87,
+          "dy": -32,
+          "coord": [
+            271,
+            897
+          ],
+          "expectedRgb": [
+            202,
+            240,
+            105
+          ],
+          "actualRgb": [
+            202,
+            240,
+            105
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "euclideanDistance": 0.0
+        },
+        {
+          "dx": 88,
+          "dy": 22,
+          "coord": [
+            446,
+            951
+          ],
+          "expectedRgb": [
+            143,
+            207,
+            72
+          ],
+          "actualRgb": [
+            143,
+            207,
+            72
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "euclideanDistance": 0.0
+        },
+        {
+          "dx": -80,
+          "dy": 36,
+          "coord": [
+            278,
+            965
+          ],
+          "expectedRgb": [
+            18,
+            116,
+            16
+          ],
+          "actualRgb": [
+            18,
+            116,
+            16
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "euclideanDistance": 0.0
+        },
+        {
+          "dx": 49,
+          "dy": 0,
+          "coord": [
+            407,
+            929
+          ],
+          "expectedRgb": [
+            81,
+            171,
+            50
+          ],
+          "actualRgb": [
+            81,
+            171,
+            50
+          ],
+          "deltaRgb": [
+            0,
+            0,
+            0
+          ],
+          "euclideanDistance": 0.0
+        }
+      ]
+    },
+    "explanation": "原生返回 (357,928)，与历史静态精确五点候选 (358,929) 相差 (-1,-1)。在 (357,928) 处锚点 RGB 为 (101,190,58)，与 #55b335 欧氏距离 20.0499（<=26）；第2至第5个点精确匹配，第6个点（偏移 [49,0]）欧氏距离 12.6886（<=26），因此 threshold 26 与 50 均先命中 (357,928)。历史精确候选 (358,929) 仍存在且六点全为 0 距离。"
+  },
+  "resourceRelease": {
+    "captureScreenImageRecycled": false,
+    "recyclePolicy": "images.captureScreen() 返回的 Image 属于自动回收资源，禁止手动 recycle()。",
+    "otherRecyclableResourcesCreated": false,
+    "note": "本脚本只调用 captureScreen()，未 images.read()/clip()/findImage() 或创建 OCR 会话/线程；无其他可释放资源。日志已记录 RESOURCE_RELEASE 说明；执行后 engines.list 为空，脚本正常结束。"
+  },
+  "postRun": {
+    "adbReadOnlyEvidence": [
+      "=== TOP RESUMED ===",
+      "    topResumedActivity=ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+      "  ResumedActivity: ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+      "=== FOCUS ===",
+      "  mCurrentFocus=null",
+      "  mFocusedApp=null",
+      "  mCurrentFocus=Window{c27eb70 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity}",
+      "  mFocusedApp=ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+      "=== PID ===",
+      "4631",
+      "=== OUTPUT ===",
+      "-rw-rw---- 1 u0_a39 media_rw 1094484 2027-01-01 13:27 /storage/emulated/0/botjs/mcp/phase-3.4.26.1-screen.png"
+    ],
+    "topResumedActivity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397",
+    "mCurrentFocus": "Window{c27eb70 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity}",
+    "gamePid": 4631,
+    "pidUnchanged": true,
+    "enginesList": {
+      "count": 0,
+      "executions": []
+    },
+    "deviceScreenshotBytes": 1094484,
+    "deviceScreenshotSha256": "207b1089cc0bf5a4eea9f53d189d720fc04b0829ab839d3bfdc92f965b9deb7d",
+    "deviceScreenshotMatchesLocal": true
+  },
+  "operationCounts": {
+    "phase34261McpInitialize": 2,
+    "phase34261McpEnginesList": 2,
+    "phase34261RunFile": 1,
+    "runFileRetry": 0,
+    "adbPush": 1,
+    "adbPull": 1,
+    "adbReadOnlyChecks": "多次（仅 dumpsys/ls/sha256sum/pidof/wm size，不改变设备状态）",
+    "autoGrantCall": 1,
+    "systemAuthorizationButtonAutoClick": 1,
+    "gameButtonClick": 0,
+    "gameInput": 0,
+    "captureScreen": 1,
+    "buttonToolsFind": 2,
+    "buttonToolsClick": 0,
+    "inputJs": 0,
+    "imagesSave": 1,
+    "ocr": 0,
+    "gameLaunchStopSwitch": 0,
+    "botjsRestart": 0,
+    "systemSettingChange": 0,
+    "productionCodeModification": 0,
+    "existingFileModification": 0,
+    "zip": 0
+  },
+  "priorPhaseAbortCounts": {
+    "phase3426RunFile": 1,
+    "phase3426AutoGrant": 0,
+    "phase3426Capture": 0,
+    "phase3426Find": 0,
+    "phase3426GameInput": 0
+  },
+  "acceptanceEvidence": {
+    "fivePointHelperExactMatchPhase3425": true,
+    "usedProductionButtonToolsFindCallChain": true,
+    "bothNativeCallsUsedSameScreenshot": true,
+    "threshold26And50RealNativeResultsRecorded": true,
+    "noGameButtonClickOrInput": true,
+    "noUnauthorizedDeviceOperations": true,
+    "pngValidAndRecognizable": true,
+    "jsonParseable": true,
+    "productionCodeChanges": 0
+  }
+}
