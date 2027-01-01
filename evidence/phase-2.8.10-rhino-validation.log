@@ -1,0 +1,24 @@
+executionId=11 scriptExecutionId=11 engine=rhino status=finished durationMs=1922 consoleCount=23 consoleTruncated=False resultReported=False
+1798769028373 TRACE [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] 开始运行[/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]
+1798769028377 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [TEST] 开始 Phase 2.8.10.1 auto.js 授权幂等性验证
+1798769028383 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [TEST] PASS: 模块加载：require('auto.js') 成功且为 function
+1798769028384 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [TEST] 第一次调用 auto.js
+1798769028384 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [AUTO] 开始自动授权
+1798769028386 DEBUG [Script-11 Spawn-1 [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [AUTO] 等待系统授权按钮（最多 20000ms）
+1798769028687 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [AUTO] 请求截屏权限
+1798769029299 DEBUG [Script-11 Spawn-1 [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [AUTO] 找到授权按钮: 立即开始
+1798769029351 DEBUG [Script-11 Spawn-1 [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [AUTO] 点击结果: true
+1798769029587 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [AUTO] 子线程点击状态: true
+1798769029587 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [AUTO] 截屏权限请求成功
+1798769029588 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [TEST] PASS: 第一次授权返回严格 true
+1798769029589 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [TEST] PASS: 第一次调用后 getScreenCaptureOptions 返回 object
+1798769029589 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [TEST] 第二次调用 auto.js
+1798769029590 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [AUTO] 开始自动授权
+1798769029590 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [AUTO] 当前引擎已有截图权限，跳过申请
+1798769029590 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [TEST] PASS: 第二次调用返回严格 true
+1798769029591 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [TEST] PASS: 第二次调用后 getScreenCaptureOptions 返回 object
+1798769030074 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [TEST] 已调用 img.recycle()
+1798769030074 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [TEST] 幂等验证截图尺寸: 720x1280
+1798769030074 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [TEST] PASS: 截图非 null 且尺寸为 720x1280
+1798769030075 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [TEST] 通过: 6，失败: 0
+1798769030075 DEBUG [Script-11 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.10-auto-auth-idempotent.js]] [TEST] PHASE 2.8.10 AUTO_AUTH_IDEMPOTENT_SUCCESS
