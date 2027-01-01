@@ -1,0 +1,150 @@
+{
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "{\"executionId\":7,\"scriptExecutionId\":7,\"name\":\"phase-2.8.7-request-permission.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"running\",\"waited\":true,\"waitMs\":60000,\"durationMs\":60075,\"resultReported\":false,\"console\":[{\"id\":201,\"time\":1798767653827,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"scriptExecutionId\":7},{\"id\":202,\"time\":1798767653835,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: 全局对象 $images 存在\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"scriptExecutionId\":7},{\"id\":203,\"time\":1798767653836,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: 接口 $images.getScreenCaptureOptions 存在且为 function\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"scriptExecutionId\":7},{\"id\":204,\"time\":1798767653837,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: 接口 $images.requestScreenCapture 存在且为 function\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"scriptExecutionId\":7},{\"id\":205,\"time\":1798767653838,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] 开始调用 $images.getScreenCaptureOptions()（只调用一次）\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"scriptExecutionId\":7},{\"id\":206,\"time\":1798767653839,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: $images.getScreenCaptureOptions() 调用未抛异常\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"scriptExecutionId\":7},{\"id\":207,\"time\":1798767653840,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] 查询结果: null（当前引擎未申请截图权限）\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"scriptExecutionId\":7},{\"id\":208,\"time\":1798767653840,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: 查询结果符合预期（null 或 object）\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"scriptExecutionId\":7},{\"id\":209,\"time\":1798767653841,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] 开始调用 $images.requestScreenCapture(options)（只调用一次）\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"scriptExecutionId\":7},{\"id\":210,\"time\":1798767653842,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] 申请参数: orientation=1（竖屏）, async=false（非异步）\",\"thread\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"threadName\":\"Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js\",\"scriptExecutionId\":7}],\"consoleCount\":10,\"consoleTruncated\":false,\"hint\":\"still running after 60000 ms; script_stop with executionId 7 stops it\"}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "executionId": 7,
+      "scriptExecutionId": 7,
+      "name": "phase-2.8.7-request-permission.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "running",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 60075,
+      "resultReported": false,
+      "console": [
+        {
+          "id": 201,
+          "time": 1798767653827,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "开始运行[/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "source": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 202,
+          "time": 1798767653835,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: 全局对象 $images 存在",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "source": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 203,
+          "time": 1798767653836,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: 接口 $images.getScreenCaptureOptions 存在且为 function",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "source": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 204,
+          "time": 1798767653837,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: 接口 $images.requestScreenCapture 存在且为 function",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "source": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 205,
+          "time": 1798767653838,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] 开始调用 $images.getScreenCaptureOptions()（只调用一次）",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "source": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 206,
+          "time": 1798767653839,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: $images.getScreenCaptureOptions() 调用未抛异常",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "source": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 207,
+          "time": 1798767653840,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] 查询结果: null（当前引擎未申请截图权限）",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "source": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 208,
+          "time": 1798767653840,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: 查询结果符合预期（null 或 object）",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "source": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 209,
+          "time": 1798767653841,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] 开始调用 $images.requestScreenCapture(options)（只调用一次）",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "source": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "scriptExecutionId": 7
+        },
+        {
+          "id": 210,
+          "time": 1798767653842,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] 申请参数: orientation=1（竖屏）, async=false（非异步）",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]",
+          "source": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js",
+          "scriptExecutionId": 7
+        }
+      ],
+      "consoleCount": 10,
+      "consoleTruncated": false,
+      "hint": "still running after 60000 ms; script_stop with executionId 7 stops it"
+    }
+  },
+  "jsonrpc": "2.0"
+}

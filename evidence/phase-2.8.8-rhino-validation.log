@@ -1,0 +1,10 @@
+开始运行[/storage/emulated/0/botjs/mcp/tests/phase-2.8.7-request-permission.js]
+[TEST] PASS: 全局对象 $images 存在
+[TEST] PASS: 接口 $images.getScreenCaptureOptions 存在且为 function
+[TEST] PASS: 接口 $images.requestScreenCapture 存在且为 function
+[TEST] 开始调用 $images.getScreenCaptureOptions()（只调用一次）
+[TEST] PASS: $images.getScreenCaptureOptions() 调用未抛异常
+[TEST] 查询结果: null（当前引擎未申请截图权限）
+[TEST] PASS: 查询结果符合预期（null 或 object）
+[TEST] 开始调用 $images.requestScreenCapture(options)（只调用一次）
+[TEST] 申请参数: orientation=1（竖屏）, async=false（非异步）
