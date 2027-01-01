@@ -1,7 +1,7 @@
 # Bot.js 图色游戏脚手架（第一代 Rhino 最小版）
 
 这是一个给 **Bot.js Pro（第一代 Rhino 引擎）** 用的最小图色游戏脚手架。  
-目标很简单：**能启动游戏、能截图、能找颜色、能找图、能点坐标**，而且每个文件都很短，方便你直接改。
+目标很简单：**能启动游戏、能截图、能找颜色、能找图、能点坐标、能 OCR 文字并按按钮数据条件点击**，而且每个文件都很短，方便你直接改。
 
 ---
 
@@ -21,12 +21,16 @@
 - 命名模板定点比色：按 `COLOR_TEMPLATES` 模板名在指定坐标做多点比色（`detectsByName`，已通过 Phase 2.5.2 设备实测）
 - 模板找图：拿一张小图（模板）到大图里找它在哪里
 - 按坐标点击一次
+- 按钮级封装：`button.js` 提供 `find` / `click`，支持 Helper 字符串解析、默认保留原始 threshold、仅允许 `options.threshold` 覆盖（Phase 3.1 离线测试通过）
+- OCR 会话封装：`ocr.js` 加载官方 MLKitOCR 插件，`detect(crop)` 原样返回原生数组，`release()` 幂等释放（Phase 3.2 设备运行时探测通过）
+- 完整业务链示例：`main.js` 串联「启动游戏 → 点击进入游戏 → 等待 5000ms → 裁剪 OCR → 判断放置/奖励 → 条件点击奖励按钮」（Phase 3.3 已静态实现并通过离线测试，真实设备流程待审核后实测）
 
 **现在不能做 / 没做：**
 
 - 不依赖 Node.js 第二代 API，全部走第一代 Rhino API
-- 不做自动识别文字、OCR、自动打怪、自动任务
+- 不做 OCR 置信度过滤、文字纠错、坐标换算或自动降级到内置 `$ocr`
 - 不做「游戏是否加载完成」的自动轮询（目前就是固定等待 `LAUNCH_WAIT_MS`）
+- 不做「进入游戏」或「奖励按钮」的循环重试（按 Phase 3.3 要求只查找/点击一次）
 - 不做多分辨率自动适配（本脚手架按 720×1280 的 MuMu 模拟器验证）
 - 换游戏时 `APP_NAME`、`PACKAGE_NAME`、模板图、颜色、坐标需要你自己改（都很集中，见下面说明）
 
@@ -38,19 +42,22 @@
 2. **MuMu 模拟器 / 安卓设备**（本项目验证环境：MuMu 模拟器，Android 12，720×1280）
 3. **开启 Bot.js 的无障碍服务**（点击坐标、读取前台包名和 Activity 都靠它）
 4. 目标游戏，例如「次神：光之觉醒」
-5. 如果用 Bot.js 的 MCP 工作目录跑脚本，把 `main.js`、`auto.js`、`app.js`、`input.js`、`image.js` 放在同一个目录（例如 `/storage/emulated/0/botjs/mcp/`）
+5. **MLKitOCR 插件**（完整业务链的 OCR 必需）：按 Bot.js 官方文档 `https://docs.botjs.org/rhino/api/plugins/mlkit.html` 安装官方插件，包名 `org.autojs.autojspro.plugin.mlkit.ocr`。本项目的 Phase 3.2 运行时探测已在该包 versionName 1.1 / versionCode 2 上通过；该 APK 的 native 库只有 ARM（arm64-v8a / armeabi-v7a），在 MuMu x86_64 + ARM 转译环境可用，纯 x86_64 且无 ARM 转译的设备尚未验证。
+6. 如果用 Bot.js 的 MCP 工作目录跑脚本，把 `main.js`、`auto.js`、`app.js`、`input.js`、`image.js`、`button.js`、`ocr.js` 放在同一个目录（例如 `/storage/emulated/0/botjs/mcp/`）
 
 ---
 
-## 3. 五个 JS 文件分别干什么
+## 3. 七个 JS 文件分别干什么
 
 | 文件 | 作用 | 你什么时候需要改它 |
 |---|---|---|
-| `main.js` | **总入口**：串起「授权 → 截图 → 启动 → 等待 → 截图 → 读状态」的完整流程，也是你看写法的地方 | 想改主流程时 |
+| `main.js` | **总入口**：串起「自动授权 → 启动 → 等待 → 点击进入游戏 → 等待 5000ms → 裁剪 OCR → 关键词判断 → 条件点击奖励按钮」的完整流程 | 想改主流程时 |
 | `auto.js` | 自动点掉系统截图授权弹窗，拿到截图权限 | 一般不用改 |
 | `app.js` | 启动游戏：顶部配置应用名/包名/等待时间；先按名字启动，失败再按包名降级 | **换游戏时改这里** |
 | `input.js` | 坐标点击：调用官方 `click(x, y)`，只负责点，不负责找坐标 | 一般不用改 |
 | `image.js` | 图像识别：多点找色 `findMultiColors`、定点多点比色 `detectsMultiColors`、按名称找色 `findByName`、按模板名定点比色 `detectsByName`、综合图色助手格式解析 `parseHelperFormat`、模板找图 `findImage` | 新增按钮颜色模板、改颜色参数时改这里 |
+| `button.js` | 按钮级封装：`find(img, data, options)` / `click(img, data, options)`，复用 `image.js` + `input.js`，支持 Helper 字符串和 `options.threshold` 覆盖，找不到不点击 | 一般不用改 |
+| `ocr.js` | OCR 会话封装：`create()` 加载官方 MLKitOCR 插件，`detect(crop)` 返回原生识别数组，`release()` 释放会话 | 一般不用改 |
 
 ---
 
@@ -506,7 +513,84 @@ if (matched) {
 
 ---
 
-## 9. 常见失败情况和排查
+## 9. OCR 与完整业务流程（Phase 3.3）
+
+### 9.1 准备 MLKitOCR 插件
+
+OCR 使用 Bot.js 官方 **MLKitOCR** 插件，不从项目内置 `$ocr` 自动降级：
+
+- 官方文档与下载：`https://docs.botjs.org/rhino/api/plugins/mlkit.html`
+- 插件包名：`org.autojs.autojspro.plugin.mlkit.ocr`
+- 本项目 Phase 3.2 已验证版本：versionName `1.1` / versionCode `2`
+- 设备与架构说明见第 2 节第 5 条；Phase 3.3 仅完成静态实现与离线测试，真实设备业务流程尚未执行。
+
+### 9.2 OCR 会话基本用法
+
+`ocr.js` 的接口保持最小：
+
+```js
+let ocrTools = require("ocr.js");
+let afterImage = captureScreen(); // captureScreen() 返回的图片不要 recycle
+let crop = images.clip(afterImage, 290, 290, 140, 50);
+let session = null;
+
+try {
+    session = ocrTools.create();
+    let results = session.detect(crop); // 返回原生 OCRResult 数组
+
+    for (let i = 0; i < results.length; i++) {
+        log("OCR[" + i + "] text=" + results[i].text + ", confidence=" + results[i].confidence);
+    }
+} finally {
+    if (crop != null) {
+        crop.recycle(); // images.clip 返回的图片必须释放
+    }
+    if (session != null) {
+        session.release(); // 会话释放，幂等
+    }
+}
+```
+
+约定与边界：
+
+- `detect(img)` 直接调用 `nativeOcr.detect(img)`，原样返回原生数组，不构造新结构。
+- 原生返回非数组或抛异常时明确报 `[OCR]` 错误，不伪装成功。
+- 已释放的会话不能继续 `detect()`；`release()` 可重复调用。
+- `region` 不传给 MLKitOCR 的 `detect()`，而是调用方先用 `images.clip()` 裁剪再传入。
+- 设备实测的返回数组每项包含 `text`、`confidence`、`bounds`（`android.graphics.Rect`）、`rotation`、`rotationConfidence`、`javaObject`；对裁剪图识别时 `bounds` 是裁剪图局部坐标。
+- 不增加置信度过滤、文字纠错、坐标转换，也不直接调用内置 `$ocr`。
+
+### 9.3 `main.js` 完整业务流程
+
+Phase 3.3 的 `main.js` 按以下顺序执行：
+
+1. 调用 `auto.js` 自动处理截图权限。
+2. 调用 `app.js` 启动游戏，检查 `launchResult.success === true`，按 `launchResult.waitMs` 等待（默认 20000ms）。
+3. 检查当前前台包名等于 `launchResult.packageName`。
+4. 截图并用 `button.js` 点击「进入游戏」：原始 Helper 的 `threshold` 仍为 `26`，仅通过 `options` 传入 `{ threshold: 50 }` 覆盖本次实际阈值；`found === true` 且 `clicked === true` 才继续。
+5. 点击成功后固定 `sleep(5000)`，不重试、不循环。
+6. 重新截图，`images.clip(afterImage, 290, 290, 140, 50)`，用 `ocr.js` 识别；遍历结果记录每项 `text` / `confidence`，判断任意项文字包含「放置」或「奖励」（OR）。
+7. 只有 OCR 命中关键词，才用 `button.js` 点击第二组奖励按钮：使用原始 Helper、默认 `threshold` 26，不改阈值、不循环搜索、不重复点击。
+8. `finally` 中始终回收 `images.clip()` 返回的裁剪图并 `release()` OCR 会话；`captureScreen()` 返回的图片不 `recycle()`。
+
+最终日志以 `[MAIN] STATUS: <状态>` 明确区分：
+
+| 状态 | 含义 |
+|---|---|
+| `ENTER_BUTTON_NOT_FOUND` | 未找到「进入游戏」按钮，立即停止，不 OCR |
+| `ENTER_BUTTON_CLICK_FAILED` | 找到「进入游戏」但点击结果不是 `true`，立即停止，不 OCR |
+| `OCR_FAILED` | OCR 创建、裁剪、识别或返回结构异常 |
+| `OCR_KEYWORD_NOT_FOUND` | OCR 成功但所有项都不包含「放置」或「奖励」，不点击第二按钮 |
+| `REWARD_BUTTON_NOT_FOUND` | OCR 命中但未找到第二组奖励按钮，不报成功 |
+| `REWARD_BUTTON_CLICK_FAILED` | OCR 命中但第二组按钮点击失败，不报成功 |
+| `FLOW_SUCCESS` | 「进入游戏」点击成功、OCR 命中、第二组按钮点击成功，三者全部满足 |
+| `AUTO_AUTH_FAILED` / `LAUNCH_FAILED` / `PACKAGE_MISMATCH` | 授权、启动、前台包名等前置步骤失败 |
+
+Phase 3.3 离线测试：`tests/phase-3.3-offline-test.js`，仅用 Node 内置 `vm` + mock，不调用设备 API，覆盖 OCR 返回/异常/释放、关键词 OR、两组按钮阈值、5000ms 等待、失败停止和清理路径，共 **25 PASS / 0 FAIL**。
+
+---
+
+## 10. 常见失败情况和排查
 
 | 现象 | 可能原因 | 怎么处理 |
 |---|---|---|
@@ -523,7 +607,7 @@ if (matched) {
 
 ---
 
-## 10. 目前验证过的环境
+## 11. 目前验证过的环境
 
 - 设备：MuMu 模拟器，Android 12 / SDK 32，720×1280，density 320，竖屏
 - 引擎：Bot.js Pro 第一代 Rhino（engine=rhino）；历史图色验证在 1.0.4；Phase 2.8.6–2.8.9 的截图权限状态查询、自动授权和实际截图验证实际运行在宿主 1.0.5（versionCode 10005），不能把 1.0.5 的结果写成 1.0.4 实测
@@ -531,11 +615,13 @@ if (matched) {
 - 定点多点比色封装 `detectsMultiColors`：Phase 2.4.1 设备验证通过，16 项通过 / 0 失败
 - 命名模板定点比色 `detectsByName`：Phase 2.5.2 Rhino 设备实测通过，11 项通过 / 0 失败（返回原生 `boolean`）
 - 命名模板搜索 `findByName`：Phase 2.6.1 Rhino 设备实测通过，17 项通过 / 0 失败（使用历史 PNG 返回有效 `Point`）
+- 官方 MLKitOCR 插件：Phase 3.2 在 MuMu 模拟器（Android 12 / SDK 32，720×1280，宿主 1.0.5 / 10005，x86_64 + ARM 转译）完成运行时探测，插件 versionName 1.1 / versionCode 2；全屏与裁剪图识别均返回原生数组，裁剪 `[290,290,140,50]` 实测识别到「放置奖励」
+- Phase 3.3 完整业务流程：已完成 `ocr.js` 真实 `detect()`、`main.js` 流程串联、`button.js` 现有封装复用、`README.md` 和离线测试（25 PASS / 0 FAIL）；**尚未执行真实设备业务流程测试**
 - 变量统一使用 `let`（已在 Bot.js Pro 1.0.4 默认 Rhino 引擎实测 `let` 的顶层、函数内、块级作用域、for 循环和重新赋值均正常；官方文档说明 Rhino 1.7.14 仅支持部分 ES6 特性，其他 ES6 语法未逐一验证），未使用 Node.js 第二代 API
 
 ---
 
-## 11. var / let 使用边界（重要）
+## 12. var / let 使用边界（重要）
 
 - `var` 属于 ES5；`let`、`const` 属于 ES6（ES2015）。
 - Bot.js Pro 第一代 Rhino 1.7.14 官方只支持 ES5 和**部分 ES6**。本机实测 `let` 的基本声明、块级作用域、同名遮蔽、`for (let i...)` 基本语法、重新赋值和模块内使用均正常。
@@ -545,10 +631,10 @@ if (matched) {
   - **适合/必须用 var**：需要兼容纯 ES5 环境；需要函数作用域或变量提升；需要 `for` 循环闭包捕获每轮变量（传统做法：`var` + 立即执行函数）；需要顶层 `var` 挂到全局对象上。
   - **不要依赖**：`let` 的 TDZ 报错；`for (let i...)` 中闭包自动捕获每轮不同的 `i`。
   - `const` 在 Rhino 1.7.14 语义不完整，本脚手架不使用。
-- 本脚手架五个 JS 已按以上边界排查：没有 TDZ 依赖、没有 `for` 循环闭包捕获、没有重复声明、没有依赖全局对象属性；除 `let` 外没有使用箭头函数、模板字符串、`class`、展开运算符等 ES6+ 语法。因此按“非必要不用 var、优先 `let`”统一使用 `let`。
+- 本脚手架所有 JS 文件已按以上边界排查：没有 TDZ 依赖、没有 `for` 循环闭包捕获、没有重复声明、没有依赖全局对象属性；除 `let` 外没有使用箭头函数、模板字符串、`class`、展开运算符等 ES6+ 语法。因此按“非必要不用 var、优先 `let`”统一使用 `let`。
 
 ---
 
-## 12. 一句话总结
+## 13. 一句话总结
 
-**换游戏：改 `app.js` 顶部三项配置 → 按新游戏需要准备模板图/颜色/坐标 → 照着第 6 节示范拼你自己的 `main.js` 就行。**
+**换游戏：改 `app.js` 顶部三项配置 → 按新游戏需要准备模板图/颜色/坐标 → 照着第 6 节示范和第 9 节 OCR 流程拼你自己的 `main.js` 就行。**

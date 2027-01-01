@@ -1,66 +1,19 @@
 /**
  * ocr.js
  * Bot.js 第一代 Rhino
- * OCR 最小骨架：MLKitOCR 会话式封装
+ * MLKitOCR 会话式封装：加载、识别、释放
  *
- * Phase 3.1 只建立加载、释放和参数校验边界；
- * MLKitOCR 运行时返回结构尚未设备实测，detect() 暂不可用于业务判断。
+ * Phase 3.3：按 Phase 3.2 设备实测结果接入真实 detect()。
+ * - 只通过官方 MLKitOCR 插件识别；
+ * - detect(img) 直接返回原生 OCRResult 数组；
+ * - 不直接调用内置 $ocr，不自动降级；
+ * - 不增加置信度过滤、文字纠错或坐标转换。
  */
 
 let PLUGIN_PACKAGE = "org.autojs.autojspro.plugin.mlkit.ocr";
 
 function makeError(message) {
     return new Error("[OCR] " + message);
-}
-
-function isFiniteInteger(value) {
-    return typeof value === "number" && isFinite(value) && Math.floor(value) === value;
-}
-
-function validateRegion(img, region) {
-    if (!Array.isArray(region) || region.length !== 4) {
-        throw makeError("region 必须是 [x, y, width, height]");
-    }
-
-    for (let i = 0; i < 4; i++) {
-        if (!isFiniteInteger(region[i])) {
-            throw makeError("region 必须是四个整数");
-        }
-    }
-
-    if (region[0] < 0 || region[1] < 0 || region[2] <= 0 || region[3] <= 0) {
-        throw makeError("region 坐标或宽高不合法");
-    }
-
-    if (typeof img.getWidth === "function" && typeof img.getHeight === "function") {
-        let imgWidth = img.getWidth();
-        let imgHeight = img.getHeight();
-
-        if (region[0] + region[2] > imgWidth || region[1] + region[3] > imgHeight) {
-            throw makeError("region 超出图片范围: " + imgWidth + "x" + imgHeight);
-        }
-    }
-}
-
-function validateKeywords(keywords) {
-    if (!Array.isArray(keywords) || keywords.length === 0) {
-        throw makeError("keywords 必须是非空数组");
-    }
-
-    for (let i = 0; i < keywords.length; i++) {
-        if (typeof keywords[i] !== "string" || keywords[i].length === 0) {
-            throw makeError("keywords 第 " + (i + 1) + " 项必须是非空字符串");
-        }
-    }
-}
-
-function validateDetectOptions(img, options) {
-    if (options == null || typeof options !== "object" || Array.isArray(options)) {
-        throw makeError("options 必须是对象");
-    }
-
-    validateRegion(img, options.region);
-    validateKeywords(options.keywords);
 }
 
 function createOcr() {
@@ -91,18 +44,33 @@ function createOcr() {
     let released = false;
 
     let session = {
-        detect: function (img, options) {
+        detect: function (img) {
             if (released) {
                 throw makeError("OCR 会话已释放，不能继续识别");
+            }
+
+            if (nativeOcr == null) {
+                throw makeError("OCR 实例不可用");
             }
 
             if (img == null) {
                 throw makeError("img 不能为空");
             }
 
-            validateDetectOptions(img, options);
+            let result;
 
-            throw makeError("MLKitOCR 运行时返回结构尚未核实，detect 暂不可用（需 Phase 3.2 设备实测后再接入）");
+            try {
+                result = nativeOcr.detect(img);
+            } catch (eDetect) {
+                throw makeError("MLKitOCR 识别失败: " + eDetect);
+            }
+
+            if (!Array.isArray(result)) {
+                let resultType = result === null ? "null" : typeof result;
+                throw makeError("MLKitOCR 返回值不是数组（实际类型: " + resultType + "）");
+            }
+
+            return result;
         },
         release: function () {
             if (released) {
