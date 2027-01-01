@@ -1,0 +1,464 @@
+{
+  "schemaVersion": "phase-3.4.10-color-probe.raw.v1",
+  "phase": "3.4.10",
+  "title": "多点找色颜色参数隔离探测 — 原始执行证据",
+  "generatedAtLocal": "2027-01-01T11:52:19+08:00",
+  "baselineHead": "7445c22bcbfd55eb483a9e5bac51cab098364c46",
+  "script": {
+    "path": "tests/phase-3.4.10-color-contract-probe.js",
+    "bytes": 2422,
+    "md5": "395e9181a3dfbf8b95f23a3441aeb90e",
+    "sha256": "8fa40b6e6f8505ffca24b592755cbd8cb8348e4617995c0dda27cc8c620c46fc",
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+    "deviceBytes": 2422,
+    "deviceMd5": "395e9181a3dfbf8b95f23a3441aeb90e",
+    "deviceSha256": "8fa40b6e6f8505ffca24b592755cbd8cb8348e4617995c0dda27cc8c620c46fc"
+  },
+  "precheck": {
+    "enginesListBefore": {
+      "count": 0,
+      "executions": []
+    },
+    "deviceScreenshotBefore": {
+      "path": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "bytes": 615829,
+      "sha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "repoEvidenceFile": "evidence/phase-3.4.8-screen.png",
+      "repoBytes": 615829,
+      "repoSha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "matchesCommittedEvidence": true
+    },
+    "precheckDeviceText": "ADB_STATE=device LS=-rw-rw---- 1 u0_a39 media_rw 615829 2027-01-01 11:38 /storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png SHA256=ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1  /storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png SIZE=615829",
+    "hostChecksPassed": true
+  },
+  "execution": {
+    "mcpSessionId": "e876940a-ce2d-4b22-ae9f-3a105ce25ac8",
+    "runFileRequest": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "method": "tools/call",
+      "params": {
+        "name": "engines",
+        "arguments": {
+          "path": "phase-3.4.10-color-contract-probe.js",
+          "op": "run_file"
+        }
+      }
+    },
+    "rawSseResponse": ":\n\nid: 72\nevent: message\ndata: {\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"executionId\\\":3,\\\"scriptExecutionId\\\":3,\\\"name\\\":\\\"phase-3.4.10-color-contract-probe.js\\\",\\\"engine\\\":\\\"rhino\\\",\\\"workingDirectory\\\":\\\"/storage/emulated/0/botjs/mcp\\\",\\\"status\\\":\\\"finished\\\",\\\"waited\\\":true,\\\"waitMs\\\":60000,\\\"durationMs\\\":1078,\\\"resultReported\\\":false,\\\"console\\\":[{\\\"id\\\":66,\\\"time\\\":1798775504461,\\\"level\\\":\\\"trace\\\",\\\"levelName\\\":\\\"TRACE\\\",\\\"text\\\":\\\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"thread\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"threadName\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"scriptExecutionId\\\":3},{\\\"id\\\":67,\\\"time\\\":1798775504475,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3410] START\\\",\\\"thread\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"threadName\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"scriptExecutionId\\\":3},{\\\"id\\\":68,\\\"time\\\":1798775504564,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3410] IMAGE_READ_OK: /storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"thread\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"threadName\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"scriptExecutionId\\\":3},{\\\"id\\\":69,\\\"time\\\":1798775504633,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3410] CASE: {\\\\\\\"name\\\\\\\":\\\\\\\"A\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#123456\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[10,20,\\\\\\\"#ffffff\\\\\\\"],[30,40,\\\\\\\"#000000\\\\\\\"]],\\\\\\\"offsetColorTypes\\\\\\\":[\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\"],\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\"}\\\",\\\"thread\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"threadName\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"scriptExecutionId\\\":3},{\\\"id\\\":70,\\\"time\\\":1798775504641,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3410] CASE: {\\\\\\\"name\\\\\\\":\\\\\\\"B\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"]],\\\\\\\"offsetColorTypes\\\\\\\":[\\\\\\\"string\\\\\\\"],\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\"}\\\",\\\"thread\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"threadName\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"scriptExecutionId\\\":3},{\\\"id\\\":71,\\\"time\\\":1798775504647,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3410] CASE: {\\\\\\\"name\\\\\\\":\\\\\\\"C\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,9624904]],\\\\\\\"offsetColorTypes\\\\\\\":[\\\\\\\"number\\\\\\\"],\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\"}\\\",\\\"thread\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"threadName\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"scriptExecutionId\\\":3},{\\\"id\\\":72,\\\"time\\\":1798775504652,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3410] CASE: {\\\\\\\"name\\\\\\\":\\\\\\\"D\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#ffffff\\\\\\\"]],\\\\\\\"offsetColorTypes\\\\\\\":[\\\\\\\"string\\\\\\\"],\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\"}\\\",\\\"thread\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"threadName\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"scriptExecutionId\\\":3},{\\\"id\\\":73,\\\"time\\\":1798775504660,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3410] CASE: {\\\\\\\"name\\\\\\\":\\\\\\\"E\\\\\\\",\\\\\\\"firstColor\\\\\\\":5616437,\\\\\\\"firstColorType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"]],\\\\\\\"offsetColorTypes\\\\\\\":[\\\\\\\"string\\\\\\\"],\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\"}\\\",\\\"thread\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"threadName\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"scriptExecutionId\\\":3},{\\\"id\\\":74,\\\"time\\\":1798775504663,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3410] IMAGE_RECYCLED\\\",\\\"thread\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"threadName\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"scriptExecutionId\\\":3},{\\\"id\\\":75,\\\"time\\\":1798775504664,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3410] STATUS: ALL_CASES_DONE\\\",\\\"thread\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"threadName\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"scriptExecutionId\\\":3},{\\\"id\\\":76,\\\"time\\\":1798775504665,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3410] END\\\",\\\"thread\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"threadName\\\":\\\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\\\",\\\"scriptExecutionId\\\":3}],\\\"consoleCount\\\":11,\\\"consoleTruncated\\\":false}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"executionId\":3,\"scriptExecutionId\":3,\"name\":\"phase-3.4.10-color-contract-probe.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":1078,\"resultReported\":false,\"console\":[{\"id\":66,\"time\":1798775504461,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":67,\"time\":1798775504475,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] START\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":68,\"time\":1798775504564,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] IMAGE_READ_OK: /storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":69,\"time\":1798775504633,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] CASE: {\\\"name\\\":\\\"A\\\",\\\"firstColor\\\":\\\"#123456\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[10,20,\\\"#ffffff\\\"],[30,40,\\\"#000000\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\",\\\"string\\\"],\\\"status\\\":\\\"RETURN_NULL\\\"}\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":70,\"time\":1798775504641,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] CASE: {\\\"name\\\":\\\"B\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"status\\\":\\\"RETURN_NULL\\\"}\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":71,\"time\":1798775504647,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] CASE: {\\\"name\\\":\\\"C\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,9624904]],\\\"offsetColorTypes\\\":[\\\"number\\\"],\\\"status\\\":\\\"RETURN_NULL\\\"}\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":72,\"time\":1798775504652,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] CASE: {\\\"name\\\":\\\"D\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#ffffff\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"status\\\":\\\"RETURN_NULL\\\"}\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":73,\"time\":1798775504660,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] CASE: {\\\"name\\\":\\\"E\\\",\\\"firstColor\\\":5616437,\\\"firstColorType\\\":\\\"number\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"status\\\":\\\"RETURN_NULL\\\"}\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":74,\"time\":1798775504663,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] IMAGE_RECYCLED\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":75,\"time\":1798775504664,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] STATUS: ALL_CASES_DONE\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":76,\"time\":1798775504665,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] END\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3}],\"consoleCount\":11,\"consoleTruncated\":false}},\"jsonrpc\":\"2.0\"}\n\n",
+    "parsedResponse": {
+      "events": [
+        {
+          "id": 3,
+          "result": {
+            "content": [
+              {
+                "text": "{\"executionId\":3,\"scriptExecutionId\":3,\"name\":\"phase-3.4.10-color-contract-probe.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":1078,\"resultReported\":false,\"console\":[{\"id\":66,\"time\":1798775504461,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":67,\"time\":1798775504475,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] START\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":68,\"time\":1798775504564,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] IMAGE_READ_OK: /storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":69,\"time\":1798775504633,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] CASE: {\\\"name\\\":\\\"A\\\",\\\"firstColor\\\":\\\"#123456\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[10,20,\\\"#ffffff\\\"],[30,40,\\\"#000000\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\",\\\"string\\\"],\\\"status\\\":\\\"RETURN_NULL\\\"}\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":70,\"time\":1798775504641,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] CASE: {\\\"name\\\":\\\"B\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"status\\\":\\\"RETURN_NULL\\\"}\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":71,\"time\":1798775504647,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] CASE: {\\\"name\\\":\\\"C\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,9624904]],\\\"offsetColorTypes\\\":[\\\"number\\\"],\\\"status\\\":\\\"RETURN_NULL\\\"}\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":72,\"time\":1798775504652,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] CASE: {\\\"name\\\":\\\"D\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#ffffff\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"status\\\":\\\"RETURN_NULL\\\"}\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":73,\"time\":1798775504660,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] CASE: {\\\"name\\\":\\\"E\\\",\\\"firstColor\\\":5616437,\\\"firstColorType\\\":\\\"number\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"status\\\":\\\"RETURN_NULL\\\"}\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":74,\"time\":1798775504663,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] IMAGE_RECYCLED\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":75,\"time\":1798775504664,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] STATUS: ALL_CASES_DONE\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3},{\"id\":76,\"time\":1798775504665,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3410] END\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js\",\"scriptExecutionId\":3}],\"consoleCount\":11,\"consoleTruncated\":false}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "executionId": 3,
+              "scriptExecutionId": 3,
+              "name": "phase-3.4.10-color-contract-probe.js",
+              "engine": "rhino",
+              "workingDirectory": "/storage/emulated/0/botjs/mcp",
+              "status": "finished",
+              "waited": true,
+              "waitMs": 60000,
+              "durationMs": 1078,
+              "resultReported": false,
+              "console": [
+                {
+                  "id": 66,
+                  "time": 1798775504461,
+                  "level": "trace",
+                  "levelName": "TRACE",
+                  "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "scriptExecutionId": 3
+                },
+                {
+                  "id": 67,
+                  "time": 1798775504475,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[P3410] START",
+                  "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "scriptExecutionId": 3
+                },
+                {
+                  "id": 68,
+                  "time": 1798775504564,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[P3410] IMAGE_READ_OK: /storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+                  "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "scriptExecutionId": 3
+                },
+                {
+                  "id": 69,
+                  "time": 1798775504633,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[P3410] CASE: {\"name\":\"A\",\"firstColor\":\"#123456\",\"firstColorType\":\"string\",\"colors\":[[10,20,\"#ffffff\"],[30,40,\"#000000\"]],\"offsetColorTypes\":[\"string\",\"string\"],\"status\":\"RETURN_NULL\"}",
+                  "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "scriptExecutionId": 3
+                },
+                {
+                  "id": 70,
+                  "time": 1798775504641,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[P3410] CASE: {\"name\":\"B\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"]],\"offsetColorTypes\":[\"string\"],\"status\":\"RETURN_NULL\"}",
+                  "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "scriptExecutionId": 3
+                },
+                {
+                  "id": 71,
+                  "time": 1798775504647,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[P3410] CASE: {\"name\":\"C\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,9624904]],\"offsetColorTypes\":[\"number\"],\"status\":\"RETURN_NULL\"}",
+                  "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "scriptExecutionId": 3
+                },
+                {
+                  "id": 72,
+                  "time": 1798775504652,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[P3410] CASE: {\"name\":\"D\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#ffffff\"]],\"offsetColorTypes\":[\"string\"],\"status\":\"RETURN_NULL\"}",
+                  "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "scriptExecutionId": 3
+                },
+                {
+                  "id": 73,
+                  "time": 1798775504660,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[P3410] CASE: {\"name\":\"E\",\"firstColor\":5616437,\"firstColorType\":\"number\",\"colors\":[[2,-27,\"#92dd48\"]],\"offsetColorTypes\":[\"string\"],\"status\":\"RETURN_NULL\"}",
+                  "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "scriptExecutionId": 3
+                },
+                {
+                  "id": 74,
+                  "time": 1798775504663,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[P3410] IMAGE_RECYCLED",
+                  "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "scriptExecutionId": 3
+                },
+                {
+                  "id": 75,
+                  "time": 1798775504664,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[P3410] STATUS: ALL_CASES_DONE",
+                  "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "scriptExecutionId": 3
+                },
+                {
+                  "id": 76,
+                  "time": 1798775504665,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[P3410] END",
+                  "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+                  "scriptExecutionId": 3
+                }
+              ],
+              "consoleCount": 11,
+              "consoleTruncated": false
+            }
+          },
+          "jsonrpc": "2.0"
+        }
+      ]
+    },
+    "executionSummary": {
+      "executionId": 3,
+      "scriptExecutionId": 3,
+      "name": "phase-3.4.10-color-contract-probe.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 1078,
+      "resultReported": false,
+      "consoleCount": 11,
+      "consoleTruncated": false,
+      "isError": false
+    },
+    "console": [
+      {
+        "id": 66,
+        "time": 1798775504461,
+        "level": "trace",
+        "levelName": "TRACE",
+        "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "scriptExecutionId": 3
+      },
+      {
+        "id": 67,
+        "time": 1798775504475,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3410] START",
+        "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "scriptExecutionId": 3
+      },
+      {
+        "id": 68,
+        "time": 1798775504564,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3410] IMAGE_READ_OK: /storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "scriptExecutionId": 3
+      },
+      {
+        "id": 69,
+        "time": 1798775504633,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3410] CASE: {\"name\":\"A\",\"firstColor\":\"#123456\",\"firstColorType\":\"string\",\"colors\":[[10,20,\"#ffffff\"],[30,40,\"#000000\"]],\"offsetColorTypes\":[\"string\",\"string\"],\"status\":\"RETURN_NULL\"}",
+        "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "scriptExecutionId": 3
+      },
+      {
+        "id": 70,
+        "time": 1798775504641,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3410] CASE: {\"name\":\"B\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"]],\"offsetColorTypes\":[\"string\"],\"status\":\"RETURN_NULL\"}",
+        "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "scriptExecutionId": 3
+      },
+      {
+        "id": 71,
+        "time": 1798775504647,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3410] CASE: {\"name\":\"C\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,9624904]],\"offsetColorTypes\":[\"number\"],\"status\":\"RETURN_NULL\"}",
+        "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "scriptExecutionId": 3
+      },
+      {
+        "id": 72,
+        "time": 1798775504652,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3410] CASE: {\"name\":\"D\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#ffffff\"]],\"offsetColorTypes\":[\"string\"],\"status\":\"RETURN_NULL\"}",
+        "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "scriptExecutionId": 3
+      },
+      {
+        "id": 73,
+        "time": 1798775504660,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3410] CASE: {\"name\":\"E\",\"firstColor\":5616437,\"firstColorType\":\"number\",\"colors\":[[2,-27,\"#92dd48\"]],\"offsetColorTypes\":[\"string\"],\"status\":\"RETURN_NULL\"}",
+        "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "scriptExecutionId": 3
+      },
+      {
+        "id": 74,
+        "time": 1798775504663,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3410] IMAGE_RECYCLED",
+        "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "scriptExecutionId": 3
+      },
+      {
+        "id": 75,
+        "time": 1798775504664,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3410] STATUS: ALL_CASES_DONE",
+        "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "scriptExecutionId": 3
+      },
+      {
+        "id": 76,
+        "time": 1798775504665,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3410] END",
+        "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+        "scriptExecutionId": 3
+      }
+    ],
+    "cases": [
+      {
+        "name": "A",
+        "firstColor": "#123456",
+        "firstColorType": "string",
+        "colors": [
+          [
+            10,
+            20,
+            "#ffffff"
+          ],
+          [
+            30,
+            40,
+            "#000000"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string",
+          "string"
+        ],
+        "status": "RETURN_NULL"
+      },
+      {
+        "name": "B",
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string"
+        ],
+        "status": "RETURN_NULL"
+      },
+      {
+        "name": "C",
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            9624904
+          ]
+        ],
+        "offsetColorTypes": [
+          "number"
+        ],
+        "status": "RETURN_NULL"
+      },
+      {
+        "name": "D",
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#ffffff"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string"
+        ],
+        "status": "RETURN_NULL"
+      },
+      {
+        "name": "E",
+        "firstColor": 5616437,
+        "firstColorType": "number",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string"
+        ],
+        "status": "RETURN_NULL"
+      }
+    ]
+  },
+  "postcheck": {
+    "enginesListAfter": {
+      "count": 0,
+      "executions": []
+    },
+    "deviceScreenshotAfter": {
+      "path": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "bytes": 615829,
+      "sha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "unchanged": true
+    }
+  }
+}

@@ -1,0 +1,470 @@
+{
+  "schemaVersion": "phase-3.4.10-api-docs.raw.v1",
+  "phase": "3.4.10",
+  "title": "多点找色颜色参数隔离探测与授权选择器 API 核实 — MCP 官方文档原始结果",
+  "generatedAtLocal": "2027-01-01T11:52:19+08:00",
+  "note": "保存 MCP api_docs 对 findOnce/textMatches 等查询的原始 SSE 响应。api_docs 只返回索引/URL 元数据，不返回页面正文；随后按 api_docs 返回的官方 URL 抓取官方页面并原样保留相关章节 rawHtml + plainText。",
+  "mcp": {
+    "clientName": "verify-agent",
+    "sessionId": "3503a4f7-75d6-4a68-8400-62a7d12886e0",
+    "tool": "api_docs",
+    "apiDocsCalls": [
+      {
+        "index": 1,
+        "label": "query-01",
+        "requestedQuery": "findOnce",
+        "transport": "MCP JSON-RPC tools/call",
+        "tool": "api_docs",
+        "arguments": {
+          "op": "index",
+          "engine": "rhino",
+          "q": "findOnce"
+        },
+        "rawFile": "mcp-doc-1.raw.txt",
+        "rawSseResponse": ":\n\nid: 62\nevent: message\ndata: {\"id\":201,\"result\":{\"content\":[{\"text\":\"{\\\"ok\\\":true,\\\"op\\\":\\\"index\\\",\\\"defaultEngine\\\":\\\"rhino\\\",\\\"engine\\\":{\\\"id\\\":\\\"rhino\\\",\\\"label\\\":\\\"Rhino\\\",\\\"recommended\\\":true,\\\"executableByMcp\\\":true,\\\"execution\\\":{\\\"inline\\\":true,\\\"file\\\":true},\\\"baseUrl\\\":\\\"https://docs.botjs.org/rhino/api/\\\",\\\"docsHome\\\":\\\"https://docs.botjs.org/rhino/\\\",\\\"searchHint\\\":\\\"site:docs.botjs.org/rhino <API 名称>\\\"},\\\"count\\\":0,\\\"pages\\\":[]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}},\"jsonrpc\":\"2.0\"}\n\n",
+        "parsedResponse": [
+          {
+            "id": 201,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "ok": true,
+                "op": "index",
+                "defaultEngine": "rhino",
+                "engine": {
+                  "id": "rhino",
+                  "label": "Rhino",
+                  "recommended": true,
+                  "executableByMcp": true,
+                  "execution": {
+                    "inline": true,
+                    "file": true
+                  },
+                  "baseUrl": "https://docs.botjs.org/rhino/api/",
+                  "docsHome": "https://docs.botjs.org/rhino/",
+                  "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+                },
+                "count": 0,
+                "pages": []
+              }
+            },
+            "jsonrpc": "2.0"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "label": "query-02",
+        "requestedQuery": "textMatches",
+        "transport": "MCP JSON-RPC tools/call",
+        "tool": "api_docs",
+        "arguments": {
+          "op": "index",
+          "engine": "rhino",
+          "q": "textMatches"
+        },
+        "rawFile": "mcp-doc-2.raw.txt",
+        "rawSseResponse": ":\n\nid: 63\nevent: message\ndata: {\"id\":202,\"result\":{\"content\":[{\"text\":\"{\\\"ok\\\":true,\\\"op\\\":\\\"index\\\",\\\"defaultEngine\\\":\\\"rhino\\\",\\\"engine\\\":{\\\"id\\\":\\\"rhino\\\",\\\"label\\\":\\\"Rhino\\\",\\\"recommended\\\":true,\\\"executableByMcp\\\":true,\\\"execution\\\":{\\\"inline\\\":true,\\\"file\\\":true},\\\"baseUrl\\\":\\\"https://docs.botjs.org/rhino/api/\\\",\\\"docsHome\\\":\\\"https://docs.botjs.org/rhino/\\\",\\\"searchHint\\\":\\\"site:docs.botjs.org/rhino <API 名称>\\\"},\\\"count\\\":0,\\\"pages\\\":[]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}},\"jsonrpc\":\"2.0\"}\n\n",
+        "parsedResponse": [
+          {
+            "id": 202,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "ok": true,
+                "op": "index",
+                "defaultEngine": "rhino",
+                "engine": {
+                  "id": "rhino",
+                  "label": "Rhino",
+                  "recommended": true,
+                  "executableByMcp": true,
+                  "execution": {
+                    "inline": true,
+                    "file": true
+                  },
+                  "baseUrl": "https://docs.botjs.org/rhino/api/",
+                  "docsHome": "https://docs.botjs.org/rhino/",
+                  "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+                },
+                "count": 0,
+                "pages": []
+              }
+            },
+            "jsonrpc": "2.0"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "label": "query-03",
+        "requestedQuery": "textMatches findOnce",
+        "transport": "MCP JSON-RPC tools/call",
+        "tool": "api_docs",
+        "arguments": {
+          "op": "index",
+          "engine": "rhino",
+          "q": "textMatches findOnce"
+        },
+        "rawFile": "mcp-doc-3.raw.txt",
+        "rawSseResponse": ":\n\nid: 64\nevent: message\ndata: {\"id\":203,\"result\":{\"content\":[{\"text\":\"{\\\"ok\\\":true,\\\"op\\\":\\\"index\\\",\\\"defaultEngine\\\":\\\"rhino\\\",\\\"engine\\\":{\\\"id\\\":\\\"rhino\\\",\\\"label\\\":\\\"Rhino\\\",\\\"recommended\\\":true,\\\"executableByMcp\\\":true,\\\"execution\\\":{\\\"inline\\\":true,\\\"file\\\":true},\\\"baseUrl\\\":\\\"https://docs.botjs.org/rhino/api/\\\",\\\"docsHome\\\":\\\"https://docs.botjs.org/rhino/\\\",\\\"searchHint\\\":\\\"site:docs.botjs.org/rhino <API 名称>\\\"},\\\"count\\\":0,\\\"pages\\\":[]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}},\"jsonrpc\":\"2.0\"}\n\n",
+        "parsedResponse": [
+          {
+            "id": 203,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "ok": true,
+                "op": "index",
+                "defaultEngine": "rhino",
+                "engine": {
+                  "id": "rhino",
+                  "label": "Rhino",
+                  "recommended": true,
+                  "executableByMcp": true,
+                  "execution": {
+                    "inline": true,
+                    "file": true
+                  },
+                  "baseUrl": "https://docs.botjs.org/rhino/api/",
+                  "docsHome": "https://docs.botjs.org/rhino/",
+                  "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+                },
+                "count": 0,
+                "pages": []
+              }
+            },
+            "jsonrpc": "2.0"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "label": "query-04",
+        "requestedQuery": "AccessibilitySelector findOnce",
+        "transport": "MCP JSON-RPC tools/call",
+        "tool": "api_docs",
+        "arguments": {
+          "op": "index",
+          "engine": "rhino",
+          "q": "AccessibilitySelector findOnce"
+        },
+        "rawFile": "mcp-doc-4.raw.txt",
+        "rawSseResponse": ":\n\nid: 65\nevent: message\ndata: {\"id\":204,\"result\":{\"content\":[{\"text\":\"{\\\"ok\\\":true,\\\"op\\\":\\\"index\\\",\\\"defaultEngine\\\":\\\"rhino\\\",\\\"engine\\\":{\\\"id\\\":\\\"rhino\\\",\\\"label\\\":\\\"Rhino\\\",\\\"recommended\\\":true,\\\"executableByMcp\\\":true,\\\"execution\\\":{\\\"inline\\\":true,\\\"file\\\":true},\\\"baseUrl\\\":\\\"https://docs.botjs.org/rhino/api/\\\",\\\"docsHome\\\":\\\"https://docs.botjs.org/rhino/\\\",\\\"searchHint\\\":\\\"site:docs.botjs.org/rhino <API 名称>\\\"},\\\"count\\\":0,\\\"pages\\\":[]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}},\"jsonrpc\":\"2.0\"}\n\n",
+        "parsedResponse": [
+          {
+            "id": 204,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":0,\"pages\":[]}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "ok": true,
+                "op": "index",
+                "defaultEngine": "rhino",
+                "engine": {
+                  "id": "rhino",
+                  "label": "Rhino",
+                  "recommended": true,
+                  "executableByMcp": true,
+                  "execution": {
+                    "inline": true,
+                    "file": true
+                  },
+                  "baseUrl": "https://docs.botjs.org/rhino/api/",
+                  "docsHome": "https://docs.botjs.org/rhino/",
+                  "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+                },
+                "count": 0,
+                "pages": []
+              }
+            },
+            "jsonrpc": "2.0"
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "label": "resolve-module-url",
+        "requestedQuery": null,
+        "transport": "MCP JSON-RPC tools/call",
+        "tool": "api_docs",
+        "arguments": {
+          "op": "url",
+          "engine": "rhino",
+          "module": "auto/selector"
+        },
+        "rawFile": "mcp-doc-5.raw.txt",
+        "rawSseResponse": ":\n\nid: 66\nevent: message\ndata: {\"id\":205,\"result\":{\"content\":[{\"text\":\"{\\\"ok\\\":true,\\\"op\\\":\\\"url\\\",\\\"engine\\\":{\\\"id\\\":\\\"rhino\\\",\\\"label\\\":\\\"Rhino\\\",\\\"recommended\\\":true,\\\"executableByMcp\\\":true,\\\"execution\\\":{\\\"inline\\\":true,\\\"file\\\":true},\\\"baseUrl\\\":\\\"https://docs.botjs.org/rhino/api/\\\",\\\"docsHome\\\":\\\"https://docs.botjs.org/rhino/\\\",\\\"searchHint\\\":\\\"site:docs.botjs.org/rhino <API 名称>\\\"},\\\"module\\\":\\\"auto/selector\\\",\\\"title\\\":\\\"选择器\\\",\\\"url\\\":\\\"https://docs.botjs.org/rhino/api/auto/selector.html\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ok\":true,\"op\":\"url\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"module\":\"auto/selector\",\"title\":\"选择器\",\"url\":\"https://docs.botjs.org/rhino/api/auto/selector.html\"}},\"jsonrpc\":\"2.0\"}\n\n",
+        "parsedResponse": [
+          {
+            "id": 205,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"ok\":true,\"op\":\"url\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"module\":\"auto/selector\",\"title\":\"选择器\",\"url\":\"https://docs.botjs.org/rhino/api/auto/selector.html\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "ok": true,
+                "op": "url",
+                "engine": {
+                  "id": "rhino",
+                  "label": "Rhino",
+                  "recommended": true,
+                  "executableByMcp": true,
+                  "execution": {
+                    "inline": true,
+                    "file": true
+                  },
+                  "baseUrl": "https://docs.botjs.org/rhino/api/",
+                  "docsHome": "https://docs.botjs.org/rhino/",
+                  "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+                },
+                "module": "auto/selector",
+                "title": "选择器",
+                "url": "https://docs.botjs.org/rhino/api/auto/selector.html"
+              }
+            },
+            "jsonrpc": "2.0"
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "label": "index-selector",
+        "requestedQuery": "selector",
+        "transport": "MCP JSON-RPC tools/call",
+        "tool": "api_docs",
+        "arguments": {
+          "op": "index",
+          "engine": "rhino",
+          "q": "selector"
+        },
+        "rawFile": "mcp-doc-6.raw.txt",
+        "rawSseResponse": ":\n\nid: 67\nevent: message\ndata: {\"id\":206,\"result\":{\"content\":[{\"text\":\"{\\\"ok\\\":true,\\\"op\\\":\\\"index\\\",\\\"defaultEngine\\\":\\\"rhino\\\",\\\"engine\\\":{\\\"id\\\":\\\"rhino\\\",\\\"label\\\":\\\"Rhino\\\",\\\"recommended\\\":true,\\\"executableByMcp\\\":true,\\\"execution\\\":{\\\"inline\\\":true,\\\"file\\\":true},\\\"baseUrl\\\":\\\"https://docs.botjs.org/rhino/api/\\\",\\\"docsHome\\\":\\\"https://docs.botjs.org/rhino/\\\",\\\"searchHint\\\":\\\"site:docs.botjs.org/rhino <API 名称>\\\"},\\\"count\\\":2,\\\"pages\\\":[{\\\"module\\\":\\\"auto/selector\\\",\\\"title\\\":\\\"选择器\\\",\\\"url\\\":\\\"https://docs.botjs.org/rhino/api/auto/selector.html\\\"},{\\\"module\\\":\\\"auto/selector-mode-comparison\\\",\\\"title\\\":\\\"三种控件模式 API 差异\\\",\\\"url\\\":\\\"https://docs.botjs.org/rhino/api/auto/selector-mode-comparison.html\\\"}]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":2,\"pages\":[{\"module\":\"auto/selector\",\"title\":\"选择器\",\"url\":\"https://docs.botjs.org/rhino/api/auto/selector.html\"},{\"module\":\"auto/selector-mode-comparison\",\"title\":\"三种控件模式 API 差异\",\"url\":\"https://docs.botjs.org/rhino/api/auto/selector-mode-comparison.html\"}]}},\"jsonrpc\":\"2.0\"}\n\n",
+        "parsedResponse": [
+          {
+            "id": 206,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"ok\":true,\"op\":\"index\",\"defaultEngine\":\"rhino\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":2,\"pages\":[{\"module\":\"auto/selector\",\"title\":\"选择器\",\"url\":\"https://docs.botjs.org/rhino/api/auto/selector.html\"},{\"module\":\"auto/selector-mode-comparison\",\"title\":\"三种控件模式 API 差异\",\"url\":\"https://docs.botjs.org/rhino/api/auto/selector-mode-comparison.html\"}]}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "ok": true,
+                "op": "index",
+                "defaultEngine": "rhino",
+                "engine": {
+                  "id": "rhino",
+                  "label": "Rhino",
+                  "recommended": true,
+                  "executableByMcp": true,
+                  "execution": {
+                    "inline": true,
+                    "file": true
+                  },
+                  "baseUrl": "https://docs.botjs.org/rhino/api/",
+                  "docsHome": "https://docs.botjs.org/rhino/",
+                  "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+                },
+                "count": 2,
+                "pages": [
+                  {
+                    "module": "auto/selector",
+                    "title": "选择器",
+                    "url": "https://docs.botjs.org/rhino/api/auto/selector.html"
+                  },
+                  {
+                    "module": "auto/selector-mode-comparison",
+                    "title": "三种控件模式 API 差异",
+                    "url": "https://docs.botjs.org/rhino/api/auto/selector-mode-comparison.html"
+                  }
+                ]
+              }
+            },
+            "jsonrpc": "2.0"
+          }
+        ]
+      },
+      {
+        "index": 7,
+        "label": "resolve-tool-doc",
+        "requestedQuery": null,
+        "transport": "MCP JSON-RPC tools/call",
+        "tool": "api_docs",
+        "arguments": {
+          "op": "for",
+          "engine": "rhino",
+          "tool": "accessibility"
+        },
+        "rawFile": "mcp-doc-7.raw.txt",
+        "rawSseResponse": ":\n\nid: 68\nevent: message\ndata: {\"id\":207,\"result\":{\"content\":[{\"text\":\"{\\\"ok\\\":true,\\\"op\\\":\\\"for\\\",\\\"tool\\\":\\\"accessibility\\\",\\\"prefix\\\":\\\"accessibility\\\",\\\"engine\\\":{\\\"id\\\":\\\"rhino\\\",\\\"label\\\":\\\"Rhino\\\",\\\"recommended\\\":true,\\\"executableByMcp\\\":true,\\\"execution\\\":{\\\"inline\\\":true,\\\"file\\\":true},\\\"baseUrl\\\":\\\"https://docs.botjs.org/rhino/api/\\\",\\\"docsHome\\\":\\\"https://docs.botjs.org/rhino/\\\",\\\"searchHint\\\":\\\"site:docs.botjs.org/rhino <API 名称>\\\"},\\\"count\\\":3,\\\"pages\\\":[{\\\"module\\\":\\\"auto/selector\\\",\\\"title\\\":\\\"选择器\\\",\\\"url\\\":\\\"https://docs.botjs.org/rhino/api/auto/selector.html\\\"},{\\\"module\\\":\\\"auto/uiobject\\\",\\\"title\\\":\\\"控件和控件集合\\\",\\\"url\\\":\\\"https://docs.botjs.org/rhino/api/auto/uiobject.html\\\"},{\\\"module\\\":\\\"auto/assistant\\\",\\\"title\\\":\\\"assistant - 数字助理\\\",\\\"url\\\":\\\"https://docs.botjs.org/rhino/api/auto/assistant.html\\\"}]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ok\":true,\"op\":\"for\",\"tool\":\"accessibility\",\"prefix\":\"accessibility\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":3,\"pages\":[{\"module\":\"auto/selector\",\"title\":\"选择器\",\"url\":\"https://docs.botjs.org/rhino/api/auto/selector.html\"},{\"module\":\"auto/uiobject\",\"title\":\"控件和控件集合\",\"url\":\"https://docs.botjs.org/rhino/api/auto/uiobject.html\"},{\"module\":\"auto/assistant\",\"title\":\"assistant - 数字助理\",\"url\":\"https://docs.botjs.org/rhino/api/auto/assistant.html\"}]}},\"jsonrpc\":\"2.0\"}\n\n",
+        "parsedResponse": [
+          {
+            "id": 207,
+            "result": {
+              "content": [
+                {
+                  "text": "{\"ok\":true,\"op\":\"for\",\"tool\":\"accessibility\",\"prefix\":\"accessibility\",\"engine\":{\"id\":\"rhino\",\"label\":\"Rhino\",\"recommended\":true,\"executableByMcp\":true,\"execution\":{\"inline\":true,\"file\":true},\"baseUrl\":\"https://docs.botjs.org/rhino/api/\",\"docsHome\":\"https://docs.botjs.org/rhino/\",\"searchHint\":\"site:docs.botjs.org/rhino <API 名称>\"},\"count\":3,\"pages\":[{\"module\":\"auto/selector\",\"title\":\"选择器\",\"url\":\"https://docs.botjs.org/rhino/api/auto/selector.html\"},{\"module\":\"auto/uiobject\",\"title\":\"控件和控件集合\",\"url\":\"https://docs.botjs.org/rhino/api/auto/uiobject.html\"},{\"module\":\"auto/assistant\",\"title\":\"assistant - 数字助理\",\"url\":\"https://docs.botjs.org/rhino/api/auto/assistant.html\"}]}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "ok": true,
+                "op": "for",
+                "tool": "accessibility",
+                "prefix": "accessibility",
+                "engine": {
+                  "id": "rhino",
+                  "label": "Rhino",
+                  "recommended": true,
+                  "executableByMcp": true,
+                  "execution": {
+                    "inline": true,
+                    "file": true
+                  },
+                  "baseUrl": "https://docs.botjs.org/rhino/api/",
+                  "docsHome": "https://docs.botjs.org/rhino/",
+                  "searchHint": "site:docs.botjs.org/rhino <API 名称>"
+                },
+                "count": 3,
+                "pages": [
+                  {
+                    "module": "auto/selector",
+                    "title": "选择器",
+                    "url": "https://docs.botjs.org/rhino/api/auto/selector.html"
+                  },
+                  {
+                    "module": "auto/uiobject",
+                    "title": "控件和控件集合",
+                    "url": "https://docs.botjs.org/rhino/api/auto/uiobject.html"
+                  },
+                  {
+                    "module": "auto/assistant",
+                    "title": "assistant - 数字助理",
+                    "url": "https://docs.botjs.org/rhino/api/auto/assistant.html"
+                  }
+                ]
+              }
+            },
+            "jsonrpc": "2.0"
+          }
+        ]
+      }
+    ],
+    "observations": [
+      "四项任务书查询使用 op=index, engine=rhino, q=查询词；均返回 count=0（索引只匹配页面/模块标题）。",
+      "api_docs op=url engine=rhino module=auto/selector 返回官方页面 https://docs.botjs.org/rhino/api/auto/selector.html，title=选择器。",
+      "api_docs op=index q=selector 返回 auto/selector、auto/selector-mode-comparison 两页。",
+      "api_docs op=for engine=rhino tool=accessibility 返回 auto/selector、auto/uiobject、auto/assistant 三页。"
+    ]
+  },
+  "officialDocumentation": {
+    "url": "https://docs.botjs.org/rhino/api/auto/selector.html",
+    "title": "Bot.js 自动化脚本选择器详解 | UiSelector 控件定位与操作指南 | Bot.js Pro 文档",
+    "retrievedVia": [
+      "PowerShell Invoke-WebRequest static GET",
+      "official HTML saved in workspace official-selector-page.html"
+    ],
+    "retrievedAtLocal": "2027-01-01T11:52:19+08:00",
+    "httpStatus": 200,
+    "pageHtmlBytes": 174753,
+    "pageHtmlChars": 158458,
+    "pageHtmlSha256": "97151eeeeb067e1af61d949114a383905c57948ec9a59331f9a7c00b2b9a0836",
+    "sections": {
+      "selector()": {
+        "anchorId": "selector",
+        "found": true,
+        "heading": "selector()",
+        "rawHtml": "<h2 id=\"selector\" tabindex=\"-1\">selector() <a class=\"header-anchor\" href=\"#selector\" aria-label=\"Permalink to &quot;selector()&quot;\">​</a></h2><ul><li UiSelector=\"\">返回</li></ul><p>创建一个新的无障碍模式选择器。但一般情况不需要使用该函数，因为可以直接用相应条件的语句创建选择器。</p><p>由于历史遗留原因，本不应该这样设计(不应该让<code>id()</code>, <code>text()</code>等作为全局函数，而是应该用<code>By.id()</code>, <code>By.text()</code>)，但为了后向兼容性只能保留这个设计。</p><p>这样的API设计会污染全局变量，后续可能会支持&quot;去掉这些全局函数而使用By.***&quot;的选项。</p>",
+        "plainText": "selector() ​\n\n- 返回\n\n创建一个新的无障碍模式选择器。但一般情况不需要使用该函数，因为可以直接用相应条件的语句创建选择器。\n\n由于历史遗留原因，本不应该这样设计(不应该让id(), text()等作为全局函数，而是应该用By.id(), By.text())，但为了后向兼容性只能保留这个设计。\n\n这样的API设计会污染全局变量，后续可能会支持\"去掉这些全局函数而使用By.***\"的选项。",
+        "rawHtmlSha256": "4ada9986822a45e7964c4472da65c9fbaa5e1f28545b2e5a65291c81b5ff0e6e"
+      },
+      "UiSelector.textMatches(reg)": {
+        "anchorId": "uiselector-textmatches-reg",
+        "found": true,
+        "heading": "UiSelector.textMatches(reg)",
+        "rawHtml": "<h2 id=\"uiselector-textmatches-reg\" tabindex=\"-1\">UiSelector.textMatches(reg) <a class=\"header-anchor\" href=\"#uiselector-textmatches-reg\" aria-label=\"Permalink to &quot;UiSelector.textMatches(reg)&quot;\">​</a></h2><ul><li><code>reg</code> {string} | {Regex} 要满足的正则表达式。</li></ul><p>为当前选择器附加控件&quot;text需要满足正则表达式reg&quot;的条件。</p><p>有关正则表达式，可以查看<a href=\"https://www.runoob.com/jsref/jsref-obj-regexp.html\" target=\"_blank\" rel=\"noreferrer\">正则表达式 - 菜鸟教程 </a>。</p><p>需要注意的是，如果正则表达式是字符串，则需要使用<code>\\\\</code>来表达<code>\\</code>(也即Java正则表达式的形式)，例如<code>textMatches(&quot;\\\\d+&quot;)</code>匹配多位数字；但如果使用JavaScript语法的正则表达式则不需要，例如<code>textMatches(/\\d+/)</code>。但如果使用字符串的正则表达式则该字符串不能以&quot;/&quot;同时以&quot;/&quot;结束，也即不能写诸如<code>textMatches(&quot;/\\\\d+/&quot;)</code>的表达式，否则会被开头的&quot;/&quot;和结尾的&quot;/&quot;会被忽略。</p><h3 id=\"单行匹配文本\" tabindex=\"-1\">单行匹配文本 <a class=\"header-anchor\" href=\"#单行匹配文本\" aria-label=\"Permalink to &quot;单行匹配文本&quot;\">​</a></h3><p>默认正则是单行模式，<code>.</code> 不会匹配换行符，因此无法匹配跨行文本。</p><p>示例：匹配包含“赞，123”这类格式的文本：</p><div class=\"language-js vp-adaptive-theme line-numbers-mode\"><button title=\"Copy Code\" class=\"copy\"></button><span class=\"lang\">js</span><pre class=\"shiki shiki-themes github-light github-dark vp-code\" tabindex=\"0\"><code><span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">textMatches</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">new</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\"> RegExp</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">&quot;赞，(</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">\\\\</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">d+)&quot;</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">))</span></span></code></pre><div class=\"line-numbers-wrapper\" aria-hidden=\"true\"><span class=\"line-number\">1</span><br></div></div><p>示例：匹配包含“强”或“停”或“结”或“行”任一字的文本：</p><div class=\"language-js vp-adaptive-theme line-numbers-mode\"><button title=\"Copy Code\" class=\"copy\"></button><span class=\"lang\">js</span><pre class=\"shiki shiki-themes github-light github-dark vp-code\" tabindex=\"0\"><code><span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">textMatches</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">/</span><span style=\"--shiki-light:#032F62;--shiki-dark:#DBEDFF;\">(</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">.</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">*</span><span style=\"--shiki-light:#032F62;--shiki-dark:#DBEDFF;\">强</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">.</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">*|</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">.</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">*</span><span style=\"--shiki-light:#032F62;--shiki-dark:#DBEDFF;\">停</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">.</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">*|</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">.</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">*</span><span style=\"--shiki-light:#032F62;--shiki-dark:#DBEDFF;\">结</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">.</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">*|</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">.</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">*</span><span style=\"--shiki-light:#032F62;--shiki-dark:#DBEDFF;\">行</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">.</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">*</span><span style=\"--shiki-light:#032F62;--shiki-dark:#DBEDFF;\">)</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">/</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">)</span></span></code></pre><div class=\"line-numbers-wrapper\" aria-hidden=\"true\"><span class=\"line-number\">1</span><br></div></div><h3 id=\"跨多行匹配文本\" tabindex=\"-1\">跨多行匹配文本 <a class=\"header-anchor\" href=\"#跨多行匹配文本\" aria-label=\"Permalink to &quot;跨多行匹配文本&quot;\">​</a></h3><p>如果目标文本中可能含有换行符，建议使用 <code>&quot;[\\\\s\\\\S]&quot;</code> 表达“任意字符”（包括空白和非空白），替代 <code>.</code>，否则会匹配不到。</p><p><strong>示例：匹配文本中包含 &quot;km&quot; 的任意内容，支持换行符：</strong></p><div class=\"language-js vp-adaptive-theme line-numbers-mode\"><button title=\"Copy Code\" class=\"copy\"></button><span class=\"lang\">js</span><pre class=\"shiki shiki-themes github-light github-dark vp-code\" tabindex=\"0\"><code><span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">textMatches</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">new</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\"> RegExp</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">&quot;[</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">\\\\</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">s</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">\\\\</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">S]*km[</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">\\\\</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">s</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">\\\\</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">S]*&quot;</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">))</span></span></code></pre><div class=\"line-numbers-wrapper\" aria-hidden=\"true\"><span class=\"line-number\">1</span><br></div></div><p>或构造形式写法更易理解：</p><div class=\"language-js vp-adaptive-theme line-numbers-mode\"><button title=\"Copy Code\" class=\"copy\"></button><span class=\"lang\">js</span><pre class=\"shiki shiki-themes github-light github-dark vp-code\" tabindex=\"0\"><code><span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">new</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\"> RegExp</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(       </span><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D;\">// 构造函数方式创建正则</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">  &quot;[</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">\\\\</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">s</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">\\\\</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">S]&quot;</span><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D;\">      // 匹配任意字符（包括换行符）</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">  +</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\"> &quot;*&quot;</span><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D;\">           // 前导字符出现0次或多次  </span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">  +</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\"> &quot;km&quot;</span><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D;\">          // 关键匹配文本</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">  +</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\"> &quot;[</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">\\\\</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">s</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">\\\\</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">S]*&quot;</span><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D;\">   // 后续任意字符</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">)</span></span></code></pre><div class=\"line-numbers-wrapper\" aria-hidden=\"true\"><span class=\"line-number\">1</span><br><span class=\"line-number\">2</span><br><span class=\"line-number\">3</span><br><span class=\"line-number\">4</span><br><span class=\"line-number\">5</span><br><span class=\"line-number\">6</span><br></div></div>",
+        "plainText": "UiSelector.textMatches(reg) ​\n\n- reg {string} | {Regex} 要满足的正则表达式。\n\n为当前选择器附加控件\"text需要满足正则表达式reg\"的条件。\n\n有关正则表达式，可以查看正则表达式 - 菜鸟教程 。\n\n需要注意的是，如果正则表达式是字符串，则需要使用\\\\来表达\\(也即Java正则表达式的形式)，例如textMatches(\"\\\\d+\")匹配多位数字；但如果使用JavaScript语法的正则表达式则不需要，例如textMatches(/\\d+/)。但如果使用字符串的正则表达式则该字符串不能以\"/\"同时以\"/\"结束，也即不能写诸如textMatches(\"/\\\\d+/\")的表达式，否则会被开头的\"/\"和结尾的\"/\"会被忽略。\n\n单行匹配文本 ​\n\n默认正则是单行模式，. 不会匹配换行符，因此无法匹配跨行文本。\n\n示例：匹配包含“赞，123”这类格式的文本：\n\njs\ntextMatches(new RegExp(\"赞，(\\\\d+)\"))\n\n1\n\n示例：匹配包含“强”或“停”或“结”或“行”任一字的文本：\n\njs\ntextMatches(/(.*强.*|.*停.*|.*结.*|.*行.*)/)\n\n1\n\n跨多行匹配文本 ​\n\n如果目标文本中可能含有换行符，建议使用 \"[\\\\s\\\\S]\" 表达“任意字符”（包括空白和非空白），替代 .，否则会匹配不到。\n\n示例：匹配文本中包含 \"km\" 的任意内容，支持换行符：\n\njs\ntextMatches(new RegExp(\"[\\\\s\\\\S]*km[\\\\s\\\\S]*\"))\n\n1\n\n或构造形式写法更易理解：\n\njs\nnew RegExp(       // 构造函数方式创建正则\n  \"[\\\\s\\\\S]\"      // 匹配任意字符（包括换行符）\n  + \"*\"           // 前导字符出现0次或多次\n  + \"km\"          // 关键匹配文本\n  + \"[\\\\s\\\\S]*\"   // 后续任意字符\n)\n\n1\n2\n3\n4\n5\n6",
+        "rawHtmlSha256": "717ebbbd9eac314e467f4cd01e3d842a73c69dcac4e70ea9732240986fd3a7bd"
+      },
+      "UiSelector.findOnce()": {
+        "anchorId": "uiselector-findonce",
+        "found": true,
+        "heading": "UiSelector.findOnce()",
+        "rawHtml": "<h2 id=\"uiselector-findonce\" tabindex=\"-1\">UiSelector.findOnce() <a class=\"header-anchor\" href=\"#uiselector-findonce\" aria-label=\"Permalink to &quot;UiSelector.findOnce()&quot;\">​</a></h2><ul><li>返回 {<a href=\"./uiobject.html\">UiObject</a>}</li></ul><p>根据当前的选择器所确定的筛选条件，对屏幕上的控件进行搜索，如果找到符合条件的控件则返回该控件；否则返回<code>null</code>。</p>",
+        "plainText": "UiSelector.findOnce() ​\n\n- 返回 {UiObject}\n\n根据当前的选择器所确定的筛选条件，对屏幕上的控件进行搜索，如果找到符合条件的控件则返回该控件；否则返回null。",
+        "rawHtmlSha256": "85b9a6abec507d0606697e64fe94779ea522154f4e2fb3308dbda9bdced65c05"
+      },
+      "UiSelector.findOnce(i)": {
+        "anchorId": "uiselector-findonce-i",
+        "found": true,
+        "heading": "UiSelector.findOnce(i)",
+        "rawHtml": "<h2 id=\"uiselector-findonce-i\" tabindex=\"-1\">UiSelector.findOnce(i) <a class=\"header-anchor\" href=\"#uiselector-findonce-i\" aria-label=\"Permalink to &quot;UiSelector.findOnce(i)&quot;\">​</a></h2><ul><li><code>i</code> {number} 索引</li></ul><p>根据当前的选择器所确定的筛选条件，对屏幕上的控件进行搜索，并返回第 i + 1 个符合条件的控件；如果没有找到符合条件的控件，或者符合条件的控件个数 &lt; i, 则返回<code>null</code>。</p><p>注意这里的控件次序，是搜索算法深度优先搜索(DSF)决定的。</p>",
+        "plainText": "UiSelector.findOnce(i) ​\n\n- i {number} 索引\n\n根据当前的选择器所确定的筛选条件，对屏幕上的控件进行搜索，并返回第 i + 1 个符合条件的控件；如果没有找到符合条件的控件，或者符合条件的控件个数 < i, 则返回null。\n\n注意这里的控件次序，是搜索算法深度优先搜索(DSF)决定的。",
+        "rawHtmlSha256": "9e1d583e56331fb0c5890211995f0b1b15d4b1bc16afd2cfd58df374eb43717c"
+      },
+      "UiSelector.findOne()": {
+        "anchorId": "uiselector-findone",
+        "found": true,
+        "heading": "UiSelector.findOne()",
+        "rawHtml": "<h2 id=\"uiselector-findone\" tabindex=\"-1\">UiSelector.findOne() <a class=\"header-anchor\" href=\"#uiselector-findone\" aria-label=\"Permalink to &quot;UiSelector.findOne()&quot;\">​</a></h2><ul><li>返回 {<a href=\"./uiobject.html\">UiObject</a>}</li></ul><p>根据当前的选择器所确定的筛选条件，对屏幕上的控件进行搜索，直到屏幕上出现满足条件的一个控件为止，并返回该控件。如果找不到控件，当屏幕内容发生变化时会重新寻找，直至找到。</p><p>需要注意的是，如果屏幕上一直没有出现所描述的控件，则该函数会阻塞，直至所描述的控件出现为止。因此此函数不会返回<code>null</code>。</p><p>该函数本来应该命名为<code>untilFindOne()</code>，但由于历史遗留原因已经无法修改。如果想要只在屏幕上搜索一次而不是一直搜索，请使用<code>findOnce()</code>。</p><p>另外，如果屏幕上有多个满足条件的控件，<code>findOne()</code>采用深度优先搜索(DFS)，会返回该搜索算法找到的第一个控件。注意控件找到的顺序有时会起到作用。</p>",
+        "plainText": "UiSelector.findOne() ​\n\n- 返回 {UiObject}\n\n根据当前的选择器所确定的筛选条件，对屏幕上的控件进行搜索，直到屏幕上出现满足条件的一个控件为止，并返回该控件。如果找不到控件，当屏幕内容发生变化时会重新寻找，直至找到。\n\n需要注意的是，如果屏幕上一直没有出现所描述的控件，则该函数会阻塞，直至所描述的控件出现为止。因此此函数不会返回null。\n\n该函数本来应该命名为untilFindOne()，但由于历史遗留原因已经无法修改。如果想要只在屏幕上搜索一次而不是一直搜索，请使用findOnce()。\n\n另外，如果屏幕上有多个满足条件的控件，findOne()采用深度优先搜索(DFS)，会返回该搜索算法找到的第一个控件。注意控件找到的顺序有时会起到作用。",
+        "rawHtmlSha256": "80738484b269face89ad7bb6190f185ae2d82cfd93ff1a158418552ae5302974"
+      },
+      "UiSelector.findOne(timeout)": {
+        "anchorId": "uiselector-findone-timeout",
+        "found": true,
+        "heading": "UiSelector.findOne(timeout)",
+        "rawHtml": "<h2 id=\"uiselector-findone-timeout\" tabindex=\"-1\">UiSelector.findOne(timeout) <a class=\"header-anchor\" href=\"#uiselector-findone-timeout\" aria-label=\"Permalink to &quot;UiSelector.findOne(timeout)&quot;\">​</a></h2><ul><li><code>timeout</code> {number} 搜索的超时时间，单位毫秒</li><li>返回 {<a href=\"./uiobject.html\">UiObject</a>}</li></ul><p>根据当前的选择器所确定的筛选条件，对屏幕上的控件进行搜索，直到屏幕上出现满足条件的一个控件为止，并返回该控件；如果在timeout毫秒的时间内没有找到符合条件的控件，则终止搜索并返回<code>null</code>。</p><p>该函数类似于不加参数的<code>findOne()</code>，只不过加上了时间限制。</p><p>示例：</p><div class=\"language-js vp-adaptive-theme line-numbers-mode\"><button title=\"Copy Code\" class=\"copy\"></button><span class=\"lang\">js</span><pre class=\"shiki shiki-themes github-light github-dark vp-code\" tabindex=\"0\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D;\">//启动Bot.js</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">launchApp</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">&quot;Bot.js&quot;</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">);</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D;\">//在6秒内找出脚本管理的控件</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">var</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\"> w </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">=</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\"> desc</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">&quot;脚本管理&quot;</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">).</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">findOne</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\">6000</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">);</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D;\">//如果找到控件则点击</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">if</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(w </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">!=</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF;\"> null</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">){</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">    w.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">click</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">();</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">}</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">else</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">{</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D;\">    //否则提示没有找到</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">    toastLog</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">&quot;没有找到脚本管理控件&quot;</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">);</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">}</span></span></code></pre><div class=\"line-numbers-wrapper\" aria-hidden=\"true\"><span class=\"line-number\">1</span><br><span class=\"line-number\">2</span><br><span class=\"line-number\">3</span><br><span class=\"line-number\">4</span><br><span class=\"line-number\">5</span><br><span class=\"line-number\">6</span><br><span class=\"line-number\">7</span><br><span class=\"line-number\">8</span><br><span class=\"line-number\">9</span><br><span class=\"line-number\">10</span><br><span class=\"line-number\">11</span><br></div></div>",
+        "plainText": "UiSelector.findOne(timeout) ​\n\n- timeout {number} 搜索的超时时间，单位毫秒\n\n- 返回 {UiObject}\n\n根据当前的选择器所确定的筛选条件，对屏幕上的控件进行搜索，直到屏幕上出现满足条件的一个控件为止，并返回该控件；如果在timeout毫秒的时间内没有找到符合条件的控件，则终止搜索并返回null。\n\n该函数类似于不加参数的findOne()，只不过加上了时间限制。\n\n示例：\n\njs\n//启动Bot.js\nlaunchApp(\"Bot.js\");\n//在6秒内找出脚本管理的控件\nvar w = desc(\"脚本管理\").findOne(6000);\n//如果找到控件则点击\nif(w != null){\n    w.click();\n}else{\n    //否则提示没有找到\n    toastLog(\"没有找到脚本管理控件\");\n}\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11",
+        "rawHtmlSha256": "e141d90f995148226a069670c44ea1da6b07c4b15f9d43c7542c6f3c3ff9e324"
+      },
+      "UiSelector.exists()": {
+        "anchorId": "uiselector-exists",
+        "found": true,
+        "heading": "UiSelector.exists()",
+        "rawHtml": "<h2 id=\"uiselector-exists\" tabindex=\"-1\">UiSelector.exists() <a class=\"header-anchor\" href=\"#uiselector-exists\" aria-label=\"Permalink to &quot;UiSelector.exists()&quot;\">​</a></h2><ul><li>返回 {Boolean}</li></ul><p>判断屏幕上是否存在控件符合选择器所确定的条件。例如要判断某个文本出现就执行某个动作，可以用：</p><div class=\"language-js vp-adaptive-theme line-numbers-mode\"><button title=\"Copy Code\" class=\"copy\"></button><span class=\"lang\">js</span><pre class=\"shiki shiki-themes github-light github-dark vp-code\" tabindex=\"0\"><code><span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583;\">if</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">text</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF;\">&quot;某个文本&quot;</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">).</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0;\">exists</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">()){</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D;\">    //要支持的动作</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8;\">}</span></span></code></pre><div class=\"line-numbers-wrapper\" aria-hidden=\"true\"><span class=\"line-number\">1</span><br><span class=\"line-number\">2</span><br><span class=\"line-number\">3</span><br></div></div>",
+        "plainText": "UiSelector.exists() ​\n\n- 返回 {Boolean}\n\n判断屏幕上是否存在控件符合选择器所确定的条件。例如要判断某个文本出现就执行某个动作，可以用：\n\njs\nif(text(\"某个文本\").exists()){\n    //要支持的动作\n}\n\n1\n2\n3",
+        "rawHtmlSha256": "ba97629455f294efb94f7ef2bb42f4509c97e0abdda8a6f3efc60dd954b953af"
+      },
+      "UiSelector.untilFind()": {
+        "anchorId": "uiselector-untilfind",
+        "found": true,
+        "heading": "UiSelector.untilFind()",
+        "rawHtml": "<h2 id=\"uiselector-untilfind\" tabindex=\"-1\">UiSelector.untilFind() <a class=\"header-anchor\" href=\"#uiselector-untilfind\" aria-label=\"Permalink to &quot;UiSelector.untilFind()&quot;\">​</a></h2><ul><li>返回 {<a href=\"./uiobject.html#uicollection\">UiCollection</a>}</li></ul><p>根据当前的选择器所确定的筛选条件，对屏幕上的控件进行搜索，直到找到至少一个满足条件的控件为止，并返回所有满足条件的控件集合。</p><p>该函数与<code>find()</code>函数的区别在于，该函数永远不会返回空集合；但是，如果屏幕上一直没有出现满足条件的控件，则该函数会保持阻塞。</p>",
+        "plainText": "UiSelector.untilFind() ​\n\n- 返回 {UiCollection}\n\n根据当前的选择器所确定的筛选条件，对屏幕上的控件进行搜索，直到找到至少一个满足条件的控件为止，并返回所有满足条件的控件集合。\n\n该函数与find()函数的区别在于，该函数永远不会返回空集合；但是，如果屏幕上一直没有出现满足条件的控件，则该函数会保持阻塞。",
+        "rawHtmlSha256": "66154605b1ac722ec7bf5f54ebd801a198e72bd9fdb2b6dfca0415a36a66fcd1"
+      }
+    }
+  }
+}

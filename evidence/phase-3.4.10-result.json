@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "phase-3.4.10-result.v1",
+  "phase": "3.4.10",
+  "taskName": "多点找色颜色参数隔离探测与选择器 API 核实",
+  "executedAtLocal": "2027-01-01T11:52:19+08:00",
+  "mode": "READ_ONLY_DEVICE_DIAGNOSTIC_PLUS_STATIC_API_DOC_CHECK",
+  "baseline": {
+    "repository": "habppygh/botjs-color-scaffold",
+    "branch": "main",
+    "headAtStart": "7445c22bcbfd55eb483a9e5bac51cab098364c46",
+    "device": "Bot.js Pro 1.0.5 / Rhino 第一代 / Android 12 SDK32 / 720x1280",
+    "screenCaptureEvidence": "evidence/phase-3.4.8-screen.png",
+    "screenCaptureBytes": 615829,
+    "screenCaptureSha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1"
+  },
+  "executionSummary": {
+    "stageExecutionStatus": "COMPLETED",
+    "diagnosticOutcome": "ALL_CASES_RETURNED_NULL_NO_EXCEPTION",
+    "exceptionStablyReproduced": false,
+    "verdictSummary": "五组颜色参数隔离探测均正常执行完成（A/B/C/D/E 全部未抛异常，均返回 null）；按任务书规则：五组全部成功，本次非法颜色的异常暂时不能稳定复现，不能据此宣布问题解决，也不能从本次结果直接判定是颜色值问题还是颜色参数类型问题。",
+    "colorIssueResolved": false,
+    "productionCodeModified": false
+  },
+  "precheck": {
+    "enginesListBefore": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListBeforeCount": 0,
+    "deviceScreenshotExists": true,
+    "deviceScreenshotBytes": 615829,
+    "deviceScreenshotSha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+    "repoEvidenceBytes": 615829,
+    "repoEvidenceSha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+    "hashMatchesCommittedPhase348Evidence": true,
+    "screenshotNotOverwrittenOrRecaptured": true
+  },
+  "probeScript": {
+    "path": "tests/phase-3.4.10-color-contract-probe.js",
+    "bytes": 2422,
+    "md5": "395e9181a3dfbf8b95f23a3441aeb90e",
+    "sha256": "8fa40b6e6f8505ffca24b592755cbd8cb8348e4617995c0dda27cc8c620c46fc",
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.10-color-contract-probe.js",
+    "deviceBytes": 2422,
+    "deviceMd5": "395e9181a3dfbf8b95f23a3441aeb90e",
+    "deviceSha256": "8fa40b6e6f8505ffca24b592755cbd8cb8348e4617995c0dda27cc8c620c46fc"
+  },
+  "colorProbe": {
+    "deviceMethod": "images.read(existing phase-3.4.8 PNG) → five independent images.findMultiColors() calls → img.recycle() once",
+    "inputPath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+    "commonOptions": {
+      "region": [
+        240,
+        870,
+        240,
+        110
+      ],
+      "threshold": 50
+    },
+    "execution": {
+      "executionId": 3,
+      "scriptExecutionId": 3,
+      "name": "phase-3.4.10-color-contract-probe.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 1078,
+      "resultReported": false,
+      "consoleCount": 11,
+      "consoleTruncated": false,
+      "isError": false
+    },
+    "mcpConsoleLogCount": 11,
+    "mcpConsoleTruncated": false,
+    "ranInSameExecution": true,
+    "sameExecutionId": 3,
+    "sameScriptExecutionId": 3,
+    "imageReadOk": true,
+    "imageRecycledOnce": true,
+    "rawEvidenceFile": "evidence/phase-3.4.10-color-probe.raw.json",
+    "cases": [
+      {
+        "name": "A",
+        "purpose": "官方文档示例字符串对照",
+        "firstColor": "#123456",
+        "firstColorType": "string",
+        "colors": [
+          [
+            10,
+            20,
+            "#ffffff"
+          ],
+          [
+            30,
+            40,
+            "#000000"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string",
+          "string"
+        ],
+        "status": "RETURN_NULL",
+        "returnType": "null",
+        "exception": null
+      },
+      {
+        "name": "B",
+        "purpose": "原异常最小复现",
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string"
+        ],
+        "status": "RETURN_NULL",
+        "returnType": "null",
+        "exception": null
+      },
+      {
+        "name": "C",
+        "purpose": "检查数字偏移颜色能否通过",
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            9624904
+          ]
+        ],
+        "offsetColorDecimal": 9624904,
+        "offsetColorTypes": [
+          "number"
+        ],
+        "status": "RETURN_NULL",
+        "returnType": "null",
+        "exception": null
+      },
+      {
+        "name": "D",
+        "purpose": "检查其他字符串偏移颜色",
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#ffffff"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string"
+        ],
+        "status": "RETURN_NULL",
+        "returnType": "null",
+        "exception": null
+      },
+      {
+        "name": "E",
+        "purpose": "检查数字 firstColor 与字符串偏移颜色组合",
+        "firstColor": 5616437,
+        "firstColorDecimal": 5616437,
+        "firstColorType": "number",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string"
+        ],
+        "status": "RETURN_NULL",
+        "returnType": "null",
+        "exception": null
+      }
+    ],
+    "caseOutcomeCounts": {
+      "RETURN_POINT": 0,
+      "RETURN_NULL": 5,
+      "THREW": 0
+    },
+    "interpretationPerTaskRules": {
+      "ruleApplied": "五组全部成功（五组均未抛出异常，均返回 null；null 是正常返回结果，不能当作异常）：本次异常暂时不能稳定复现，不能据此宣布问题解决。",
+      "A": "调用成功返回 null：支持官方示例的字符串形式在本机本次直接调用中未抛异常；返回 null 仅表示该区域无匹配点，不能证明颜色解析所有情况都正常。",
+      "B": "原异常最小复现（firstColor=#55b335，偏移颜色 #92dd48，单点 [2,-27]）未抛出 illegal color 异常，返回 null：说明该异常在当前直接单点调用中无法稳定复现；不能据此断言 Phase 3.4.8 的异常已解决。",
+      "C": "数字偏移颜色 0x92dd48 调用未抛异常并返回 null：支持本机该次直接调用接受该 number 参数；数字颜色测试仅实验，不代表官方承诺支持该类型，也不能直接修改生产代码。",
+      "D": "其他字符串偏移颜色 #ffffff 调用未抛异常并返回 null：支持本机该次直接调用接受该字符串；不能据此笼统认定所有字符串在任意调用路径都正常。",
+      "E": "数字 firstColor 0x55b335 + 字符串偏移颜色 #92dd48 调用未抛异常并返回 null：支持该组合在本机该次直接调用中可执行；不能据此推断生产代码应做转换。"
+    },
+    "whatResultsSupport": [
+      "在当前设备、当前 Rhino 环境、读取 Phase 3.4.8 已有截图的这一次脚本执行中，直接调用 images.findMultiColors() 五次（A-E）全部没有抛出异常，全部正常返回 null。",
+      "A/B/D 表明字符串偏移颜色 #ffffff、#92dd48、#000000 在对应参数组合下未触发原生异常；#92dd48 不再像 Phase 3.4.8 那样在直接单点调用中抛出 illegal color。",
+      "C/E 表明数字颜色 0x92dd48（偏移）与 0x55b335（firstColor）在该次直接调用中也未触发异常，说明本机该次调用接受 number 与 string 两种表示。",
+      "所有调用都在同一 Image 对象上完成并按脚本要求最后统一 recycle()；Image 读取成功。"
+    ],
+    "whatResultsCannotSupport": [
+      "不能宣布 Phase 3.4.8 的异常已经解决：本次只是没有复现（五组全部返回 null），按任务书规则不能据此宣布问题解决。",
+      "不能区分 Phase 3.4.8 的异常是颜色值问题还是颜色参数类型问题：本次没有任何一组抛出异常，缺少可区分的失败样本。",
+      "不能证明所有颜色字符串/数字在所有数组长度、所有 region、所有图片内容下都可用。",
+      "不能证明原生 API 对偏移颜色 number 的官方契约：3.4.9 官方文档未单独标注 colors[i][2] 类型，本阶段只是实验观察。",
+      "不能解释为何 Phase 3.4.8 通过 button.find → image.js 包装路径时出现 JavaException: IllegalArgumentException: illegal color: #92dd48，而本阶段直接单点调用未复现；该差异仍是待解问题。",
+      "返回 null 只表示该次搜索未找到匹配点（图片为含系统授权弹窗的 Phase 3.4.8 截图，区域 [240,870,240,110]），不能说明颜色匹配算法有问题或没有问题。"
+    ]
+  },
+  "selectorApiVerification": {
+    "mcpQueriesRequested": [
+      "findOnce",
+      "textMatches",
+      "textMatches findOnce",
+      "AccessibilitySelector findOnce"
+    ],
+    "mcpQueryMethod": "MCP tools/call api_docs {op:'index', engine:'rhino', q:'<查询词>'}；另调用 op=url module='auto/selector'、op=index q='selector'、op=for tool='accessibility'",
+    "mcpQueryObservation": "四项关键词 op=index 均返回 count=0（索引只匹配页面/模块标题）；op=url module=auto/selector 返回官方页面 https://docs.botjs.org/rhino/api/auto/selector.html（title=选择器），已保存全部 MCP 原始 SSE 并静态抓取该页面原始 HTML。",
+    "rawEvidenceFile": "evidence/phase-3.4.10-api-docs.raw.json",
+    "officialPage": {
+      "url": "https://docs.botjs.org/rhino/api/auto/selector.html",
+      "title": "Bot.js 自动化脚本选择器详解 | UiSelector 控件定位与操作指南 | Bot.js Pro 文档",
+      "httpStatus": 200,
+      "pageHtmlBytes": 174753,
+      "pageHtmlChars": 158458,
+      "pageHtmlSha256": "97151eeeeb067e1af61d949114a383905c57948ec9a59331f9a7c00b2b9a0836"
+    },
+    "answers": {
+      "textMatchesReturnObjectType": {
+        "status": "PARTIAL / 官方明确列为 UiSelector 方法；显式返回类型标注 OFFICIAL_DOC_NOT_SPECIFIED",
+        "officialHeading": "UiSelector.textMatches(reg)",
+        "officialSignature": "UiSelector.textMatches(reg)",
+        "regType": "{string} | {Regex} 要满足的正则表达式",
+        "officialText": "为当前选择器附加控件\"text需要满足正则表达式reg\"的条件。",
+        "functionalConclusion": "官方文档把它列在 UiSelector 的方法下，示例包括 textMatches(new RegExp(...))、textMatches(/(.*强.*|...)/) 并可链式调用 .find()/findOnce()，因此它返回/作用于 UiSelector 选择器对象（选择器对象类型为 UiSelector）。但该章节没有像 findOnce() 那样单独写出“返回 {UiSelector}”的显式类型标注，严格显式返回类型声明标记为 OFFICIAL_DOC_NOT_SPECIFIED。",
+        "globalShorthandNote": "selector() 官方说明：创建一个新的无障碍模式选择器，一般情况不需要使用该函数，因为可以直接用相应条件的语句创建选择器；官方示例直接使用 textMatches(...) 全局形式。"
+      },
+      "findOnceBelongsToObject": {
+        "status": "CONFIRMED",
+        "officialHeading": "UiSelector.findOnce()",
+        "answer": "是，findOnce() 属于 UiSelector（官方章节标题为 UiSelector.findOnce()；另有 UiSelector.findOnce(i)）。"
+      },
+      "findOnceNotFoundReturnValue": {
+        "status": "CONFIRMED",
+        "returnType": "{UiObject}",
+        "officialText": "根据当前的选择器所确定的筛选条件，对屏幕上的控件进行搜索，如果找到符合条件的控件则返回该控件；否则返回null。",
+        "answer": "找到返回匹配控件 UiObject；未找到返回 null。"
+      },
+      "findOnceRepeatedCalls": {
+        "status": "OFFICIAL_DOC_NOT_SPECIFIED",
+        "answer": "官方文档没有明确说明 findOnce() 是否支持/保证重复调用。文档只描述一次对屏幕上控件进行搜索（找到返回控件，否则返回 null），并指出 findOne() 会等待出现而 findOnce() 是只在屏幕上搜索一次。未明确写“可重复调用”或“只能调用一次”；重复调用保证标记 OFFICIAL_DOC_NOT_SPECIFIED。"
+      },
+      "officialBasisForConfirmingAuthButtonDisappeared": {
+        "status": "PARTIAL / 通用控件存在性语义有官方说明；系统授权弹窗/重复轮询无专门官方说明（OFFICIAL_DOC_NOT_SPECIFIED）",
+        "officialGeneralSemantics": [
+          "UiSelector.findOnce()：一次搜索屏幕控件，未找到返回 null。",
+          "UiSelector.exists()：返回 {Boolean}，判断屏幕上是否存在控件符合选择器所确定的条件。",
+          "UiSelector.findOne()：阻塞等待直到出现，不会返回 null；官方建议只在屏幕搜索一次而不是一直搜索时使用 findOnce()。",
+          "UiSelector.textMatches(reg)：为当前选择器附加 text 满足正则表达式 reg 的条件；当前 auto.js 使用的正则字面量 /允许|立即开始|统一/ 符合官方 Regex 用法示例。"
+        ],
+        "officialSystemDialogText": "OFFICIAL_DOC_NOT_SPECIFIED：官方选择器文档没有专门提到 Android 系统截屏授权弹窗，也没有说明弹窗关闭动画期间查询的时序行为。",
+        "conclusion": "官方文档可支持“findOnce() 未匹配返回 null / exists() 返回布尔值”的通用存在性语义，但没有专门说明可用于确认系统授权按钮消失，也没有明确说明重复调用保证。因此不能仅凭现有官方文档把轮询选择器直接写入生产代码；需 ChatGPT 根据本核实结果决定是否进行后续授权确认方案或独立验证。"
+      }
+    }
+  },
+  "postcheck": {
+    "enginesListAfter": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListAfterCount": 0,
+    "phase348ScreenshotAfter": {
+      "path": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "bytes": 615829,
+      "sha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "unchanged": true
+    },
+    "screenshotUnchanged": true
+  },
+  "operationCounts": {
+    "enginesRunFileCalls": 1,
+    "enginesListCalls": 2,
+    "imagesReadCalls": 1,
+    "imagesFindMultiColorsCalls": 5,
+    "imageRecycleCalls": 1,
+    "captureScreenCalls": 0,
+    "requestScreenCaptureCalls": 0,
+    "mainJsRuns": 0,
+    "buttonFindCalls": 0,
+    "buttonClickCalls": 0,
+    "ocrCalls": 0,
+    "adbInputCalls": 0,
+    "adbPushProbeScript": 1,
+    "adbReadOnlyChecks": 4,
+    "gameLaunchStopSwitch": 0,
+    "systemSettingChanges": 0,
+    "productionFileModifications": 0,
+    "existingRepoFileModifications": 0,
+    "secondEnginesRunFileAttempts": 0,
+    "zipCreated": false,
+    "mcpApiDocsCalls": 7,
+    "officialPageStaticGets": 1
+  },
+  "openQuestions": [
+    "五组全部未抛异常且返回 null：Phase 3.4.8 的 IllegalArgumentException: illegal color: #92dd48 在直接单点调用中未复现；为何包装路径（button.find → image.js）当时抛异常，需要进一步隔离（例如数组长度/其余颜色/包装参数差异）后由 ChatGPT 裁定。",
+    "本次返回 null 仅表示在含授权弹窗的已有截图与指定 region 中没找到匹配点；不能据此判断颜色匹配能力或宣布异常解决。",
+    "colors[i][2] 官方未单独标注类型；数字偏移颜色 0x92dd48 本次直接调用可用仅属实验观察，不是官方契约承诺。",
+    "findOnce() 重复调用保证与系统授权弹窗消失确认缺少官方专门说明；是否/如何修改 auto.js 需 ChatGPT 裁定，当前未修改生产代码。"
+  ],
+  "newFiles": [
+    "tests/phase-3.4.10-color-contract-probe.js",
+    "evidence/phase-3.4.10-api-docs.raw.json",
+    "evidence/phase-3.4.10-color-probe.raw.json",
+    "evidence/phase-3.4.10-result.json",
+    "reports/phase-3.4.10-diagnostic.md"
+  ],
+  "listedFilesNote": "任务书文字写“只新增以下四个文件”，但清单实际列出 5 个文件；本阶段按清单新增全部 5 个文件，未新增其他仓库文件。"
+}
