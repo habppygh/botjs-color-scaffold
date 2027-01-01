@@ -1,0 +1,424 @@
+{
+  "phase": "3.4.6",
+  "capturedAt": "2027-01-01T11:25:03+08:00",
+  "status": "PASS",
+  "verdictNote": "Sub Agent 交付判定：Rhino 模块加载探测唯一一次 run_file 正常完成，全部成功标记出现；最终审核由 ChatGPT 判定。",
+  "baselineHead": "0b0481774cd82838c63326dfc90709a5b8e977f3",
+  "task": "Phase 3.4.6 Rhino 设备模块加载独立验证",
+  "device": {
+    "serial": "127.0.0.1:16384",
+    "android": "12",
+    "sdk": 32,
+    "botjsPackage": "org.botjs.app",
+    "botjsVersionName": "1.0.5",
+    "botjsVersionCode": 10005,
+    "rhino": "第一代 Rhino",
+    "mcpWorkingDirectory": "/storage/emulated/0/botjs/mcp"
+  },
+  "precheck": {
+    "mcp": {
+      "initOk": true,
+      "clientName": "verify-agent",
+      "sessionId": "85744d2c-ac86-45e9-9b81-c774743ba28d",
+      "enginesListBeforeCount": 0,
+      "enginesListBeforeExecutions": [],
+      "enginesListBeforeResponseText": "{\"count\":0,\"executions\":[]}",
+      "noAbnormalRunningScript": true
+    },
+    "processes": {
+      "mainPid": 5756,
+      "scriptPid": 5722,
+      "otherPids": [
+        {
+          "pid": 5834,
+          "name": "org.botjs.app:inputmethod"
+        },
+        {
+          "pid": 5884,
+          "name": "org.botjs.app:remote"
+        }
+      ],
+      "rawLines": [
+        "MAIN_PIDOF=5756",
+        "SCRIPT_PIDOF=5722",
+        " 5722  1095 u0_a52       S<    11:19:30    04:25 org.botjs.app:script",
+        " 5756  1095 u0_a52       S     11:19:31    04:24 org.botjs.app",
+        " 5834  1095 u0_a52       S     11:19:33    04:22 org.botjs.app:inputmethod",
+        " 5884  1095 u0_a52       S     11:19:35    04:20 org.botjs.app:remote"
+      ]
+    },
+    "activity": {
+      "topResumedActivity": "ActivityRecord{6ad50a6 u0 org.botjs.app/.feature.workspace.MainActivity t398}",
+      "mCurrentFocus": "Window{3f368a8 u0 org.botjs.app/org.botjs.app.feature.workspace.MainActivity}"
+    },
+    "productionFiles": {
+      "buttonJs": {
+        "expectedGitHubBlobSha": "db061347393adb9c301e4586317ae08123ed380d",
+        "local": {
+          "path": "D:\\botjs\\rhino\\button.js",
+          "bytes": 5161,
+          "md5": "689cc55456fa35b8da9ff54f31defff8",
+          "gitBlobSha": "db061347393adb9c301e4586317ae08123ed380d"
+        },
+        "devicePath": "/storage/emulated/0/botjs/mcp/button.js",
+        "deviceBefore": {
+          "path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p346\\device-button.js",
+          "bytes": 5157,
+          "md5": "9653aade4b774dee636a9e4563495935",
+          "gitBlobSha": "8ea1f00a0ff3718959361b7a4a8946ae3e1928ec"
+        },
+        "contentDiffers": true,
+        "syncRequired": true,
+        "syncPerformed": true,
+        "deviceAfter": {
+          "path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p346\\after-button.js",
+          "bytes": 5161,
+          "md5": "689cc55456fa35b8da9ff54f31defff8",
+          "gitBlobSha": "db061347393adb9c301e4586317ae08123ed380d"
+        },
+        "afterMatchesBaseline": true,
+        "note": "设备旧版 MD5 9653aade...（bytes=5157，blob 8ea1f00a...）与基线不一致；仅同步此文件一次，同步后 MD5 689cc554.../blob db061347... 与 GitHub 基线一致。"
+      },
+      "imageJs": {
+        "expectedGitHubBlobSha": "5f901222fcbe8944fa557a147c84bea8480776c3",
+        "local": {
+          "path": "D:\\botjs\\rhino\\image.js",
+          "bytes": 15476,
+          "md5": "aae74d0e8fbebd6b88cb7132fb2ef7ee",
+          "gitBlobSha": "5f901222fcbe8944fa557a147c84bea8480776c3"
+        },
+        "devicePath": "/storage/emulated/0/botjs/mcp/image.js",
+        "deviceBefore": {
+          "path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p346\\device-image.js",
+          "bytes": 15476,
+          "md5": "aae74d0e8fbebd6b88cb7132fb2ef7ee",
+          "gitBlobSha": "5f901222fcbe8944fa557a147c84bea8480776c3"
+        },
+        "contentDiffers": false,
+        "syncRequired": false,
+        "syncPerformed": false,
+        "note": "同步前设备文件与基线完全一致，按任务书未重复同步。"
+      },
+      "inputJs": {
+        "expectedGitHubBlobSha": "c7e184f28731d80587b55746ffa1c04f15bfd18d",
+        "local": {
+          "path": "D:\\botjs\\rhino\\input.js",
+          "bytes": 258,
+          "md5": "4277d8065fc64ca1f6d142d604cb6908",
+          "gitBlobSha": "c7e184f28731d80587b55746ffa1c04f15bfd18d"
+        },
+        "devicePath": "/storage/emulated/0/botjs/mcp/input.js",
+        "deviceBefore": {
+          "path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p346\\device-input.js",
+          "bytes": 258,
+          "md5": "4277d8065fc64ca1f6d142d604cb6908",
+          "gitBlobSha": "c7e184f28731d80587b55746ffa1c04f15bfd18d"
+        },
+        "contentDiffers": false,
+        "syncRequired": false,
+        "syncPerformed": false,
+        "note": "同步前设备文件与基线完全一致，按任务书未重复同步。"
+      }
+    },
+    "probeScript": {
+      "repoPath": "tests/phase-3.4.2-module-load.js",
+      "local": {
+        "path": "D:\\botjs\\rhino\\tests\\phase-3.4.2-module-load.js",
+        "bytes": 999,
+        "md5": "1af5baa6702545e68d89387321eb0e8f",
+        "gitBlobSha": "fb29fa30ece4786908af22d5ff27ed8a26b932dd"
+      },
+      "deployPath": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+      "deviceBeforeExists": false,
+      "deviceAfter": {
+        "path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p346\\after-phase-3.4.2-module-load.js",
+        "bytes": 999,
+        "md5": "1af5baa6702545e68d89387321eb0e8f",
+        "gitBlobSha": "fb29fa30ece4786908af22d5ff27ed8a26b932dd"
+      },
+      "contentMatchesGitHubBaseline": true,
+      "requiredRequireLinePresent": true,
+      "localContentRaw": "/**\n * Phase 3.4.2：Rhino 设备模块加载独立探测脚本\n *\n * 计划实际部署路径：\n *   /storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\n *\n * 依据 Bot.js 官方 Rhino engines 文档：脚本文件执行时 ScriptEngine.cwd()\n * 为脚本所在目录；因此将本脚本放在 MCP 根目录，并使用 ./button.js\n * 从同一目录加载 button.js，避免 tests 子目录带来的相对路径歧义。\n *\n * 注意：本阶段因预检旧脚本未能停止而 BLOCKED；本文件未部署、未执行。\n */\n\nlog(\"[P342] START\");\n\nlet buttonTools = require(\"./button.js\");\n\nlog(\"[P342] button module loaded\");\nlog(\"[P342] find type: \" + typeof buttonTools.find);\nlog(\"[P342] click type: \" + typeof buttonTools.click);\n\nif (typeof buttonTools.find !== \"function\") {\n    throw new Error(\"button.find is not a function\");\n}\n\nif (typeof buttonTools.click !== \"function\") {\n    throw new Error(\"button.click is not a function\");\n}\n\nlog(\"[P342] STATUS: MODULE_LOAD_SUCCESS\");\n",
+      "note": "部署到 MCP 根目录而非 tests 子目录；部署前后本地内容未修改。"
+    }
+  },
+  "deployment": {
+    "syncPerformedFiles": [
+      "/storage/emulated/0/botjs/mcp/button.js"
+    ],
+    "pushButtonCommand": "adb -s 127.0.0.1:16384 push D:\\botjs\\rhino\\button.js /storage/emulated/0/botjs/mcp/button.js",
+    "pushButtonExitCode": 0,
+    "pushButtonRawOutput": "D:\\botjs\\rhino\\button.js: 1 file pushed, 0 skipped. 11.9 MB/s (5161 bytes in 0.000s)",
+    "pushProbeCommand": "adb -s 127.0.0.1:16384 push D:\\botjs\\rhino\\tests\\phase-3.4.2-module-load.js /storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+    "pushProbeExitCode": 0,
+    "pushProbeRawOutput": "D:\\botjs\\rhino\\tests\\phase-3.4.2-module-load.js: 1 file pushed, 0 skipped. 1.3 MB/s (999 bytes in 0.001s)",
+    "deviceVerifyRawLines": [
+      "-rw-rw---- 1 u0_a39 media_rw  5161 2027-01-01 11:01 /storage/emulated/0/botjs/mcp/button.js",
+      "-rw-rw---- 1 u0_a39 media_rw 15476 2027-01-01 09:11 /storage/emulated/0/botjs/mcp/image.js",
+      "-rw-rw---- 1 u0_a39 media_rw   258 2026-12-30 16:05 /storage/emulated/0/botjs/mcp/input.js",
+      "-rw-rw---- 1 u0_a39 media_rw   999 2027-01-01 11:07 /storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+      "689cc55456fa35b8da9ff54f31defff8  /storage/emulated/0/botjs/mcp/button.js",
+      "aae74d0e8fbebd6b88cb7132fb2ef7ee  /storage/emulated/0/botjs/mcp/image.js",
+      "4277d8065fc64ca1f6d142d604cb6908  /storage/emulated/0/botjs/mcp/input.js",
+      "1af5baa6702545e68d89387321eb0e8f  /storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+      "7:let imageTools = require(\"./image.js\");",
+      "8:let inputTools = require(\"./input.js\");"
+    ]
+  },
+  "execution": {
+    "runFileCallCount": 1,
+    "retryCount": 0,
+    "mcpInitSessionId": "ec16f49a-7d31-4864-bb97-902dcf7503c9",
+    "requestRawJsonString": "{\"params\":{\"arguments\":{\"op\":\"run_file\",\"path\":\"phase-3.4.2-module-load.js\"},\"name\":\"engines\"},\"method\":\"tools/call\",\"jsonrpc\":\"2.0\",\"id\":3}",
+    "httpStatus": 200,
+    "responseRawText": ":\n\nid: 6\nevent: message\ndata: {\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"executionId\\\":0,\\\"scriptExecutionId\\\":0,\\\"name\\\":\\\"phase-3.4.2-module-load.js\\\",\\\"engine\\\":\\\"rhino\\\",\\\"workingDirectory\\\":\\\"/storage/emulated/0/botjs/mcp\\\",\\\"status\\\":\\\"finished\\\",\\\"waited\\\":true,\\\"waitMs\\\":60000,\\\"durationMs\\\":1746,\\\"resultReported\\\":false,\\\"console\\\":[{\\\"id\\\":1,\\\"time\\\":1798773872237,\\\"level\\\":\\\"trace\\\",\\\"levelName\\\":\\\"TRACE\\\",\\\"text\\\":\\\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\\\",\\\"thread\\\":\\\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\\\",\\\"threadName\\\":\\\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\\\",\\\"scriptExecutionId\\\":0},{\\\"id\\\":2,\\\"time\\\":1798773872245,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P342] START\\\",\\\"thread\\\":\\\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\\\",\\\"threadName\\\":\\\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\\\",\\\"scriptExecutionId\\\":0},{\\\"id\\\":3,\\\"time\\\":1798773872288,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P342] button module loaded\\\",\\\"thread\\\":\\\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\\\",\\\"threadName\\\":\\\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\\\",\\\"scriptExecutionId\\\":0},{\\\"id\\\":4,\\\"time\\\":1798773872289,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P342] find type: function\\\",\\\"thread\\\":\\\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\\\",\\\"threadName\\\":\\\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\\\",\\\"scriptExecutionId\\\":0},{\\\"id\\\":5,\\\"time\\\":1798773872289,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P342] click type: function\\\",\\\"thread\\\":\\\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\\\",\\\"threadName\\\":\\\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\\\",\\\"scriptExecutionId\\\":0},{\\\"id\\\":6,\\\"time\\\":1798773872290,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P342] STATUS: MODULE_LOAD_SUCCESS\\\",\\\"thread\\\":\\\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\\\",\\\"threadName\\\":\\\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\\\",\\\"scriptExecutionId\\\":0}],\\\"consoleCount\\\":6,\\\"consoleTruncated\\\":false}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"executionId\":0,\"scriptExecutionId\":0,\"name\":\"phase-3.4.2-module-load.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":1746,\"resultReported\":false,\"console\":[{\"id\":1,\"time\":1798773872237,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\",\"scriptExecutionId\":0},{\"id\":2,\"time\":1798773872245,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P342] START\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\",\"scriptExecutionId\":0},{\"id\":3,\"time\":1798773872288,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P342] button module loaded\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\",\"scriptExecutionId\":0},{\"id\":4,\"time\":1798773872289,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P342] find type: function\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\",\"scriptExecutionId\":0},{\"id\":5,\"time\":1798773872289,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P342] click type: function\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\",\"scriptExecutionId\":0},{\"id\":6,\"time\":1798773872290,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P342] STATUS: MODULE_LOAD_SUCCESS\",\"thread\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\",\"threadName\":\"Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js\",\"scriptExecutionId\":0}],\"consoleCount\":6,\"consoleTruncated\":false}},\"jsonrpc\":\"2.0\"}\n\n",
+    "responseParsedJsonOrdered": {
+      "id": 3,
+      "jsonrpc": "2.0",
+      "result": {
+        "isError": false,
+        "structuredContent": {
+          "executionId": 0,
+          "scriptExecutionId": 0,
+          "name": "phase-3.4.2-module-load.js",
+          "engine": "rhino",
+          "workingDirectory": "/storage/emulated/0/botjs/mcp",
+          "status": "finished",
+          "waited": true,
+          "waitMs": 60000,
+          "durationMs": 1746,
+          "resultReported": false,
+          "console": [
+            {
+              "id": 1,
+              "time": 1798773872237,
+              "level": "trace",
+              "levelName": "TRACE",
+              "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+              "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+              "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+              "scriptExecutionId": 0
+            },
+            {
+              "id": 2,
+              "time": 1798773872245,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P342] START",
+              "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+              "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+              "scriptExecutionId": 0
+            },
+            {
+              "id": 3,
+              "time": 1798773872288,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P342] button module loaded",
+              "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+              "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+              "scriptExecutionId": 0
+            },
+            {
+              "id": 4,
+              "time": 1798773872289,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P342] find type: function",
+              "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+              "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+              "scriptExecutionId": 0
+            },
+            {
+              "id": 5,
+              "time": 1798773872289,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P342] click type: function",
+              "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+              "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+              "scriptExecutionId": 0
+            },
+            {
+              "id": 6,
+              "time": 1798773872290,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P342] STATUS: MODULE_LOAD_SUCCESS",
+              "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+              "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+              "scriptExecutionId": 0
+            }
+          ],
+          "consoleCount": 6,
+          "consoleTruncated": false
+        }
+      }
+    },
+    "executionId": 0,
+    "scriptExecutionId": 0,
+    "name": "phase-3.4.2-module-load.js",
+    "engine": "rhino",
+    "workingDirectory": "/storage/emulated/0/botjs/mcp",
+    "status": "finished",
+    "waited": true,
+    "waitMs": 60000,
+    "durationMs": 1746,
+    "resultReported": false,
+    "consoleCount": 6,
+    "consoleTruncated": false,
+    "completeConsole": [
+      {
+        "id": 1,
+        "time": 1798773872237,
+        "level": "trace",
+        "levelName": "TRACE",
+        "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+        "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+        "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+        "scriptExecutionId": 0
+      },
+      {
+        "id": 2,
+        "time": 1798773872245,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P342] START",
+        "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+        "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+        "scriptExecutionId": 0
+      },
+      {
+        "id": 3,
+        "time": 1798773872288,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P342] button module loaded",
+        "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+        "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+        "scriptExecutionId": 0
+      },
+      {
+        "id": 4,
+        "time": 1798773872289,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P342] find type: function",
+        "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+        "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+        "scriptExecutionId": 0
+      },
+      {
+        "id": 5,
+        "time": 1798773872289,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P342] click type: function",
+        "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+        "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+        "scriptExecutionId": 0
+      },
+      {
+        "id": 6,
+        "time": 1798773872290,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P342] STATUS: MODULE_LOAD_SUCCESS",
+        "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+        "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+        "scriptExecutionId": 0
+      }
+    ],
+    "markers": {
+      "start": true,
+      "buttonModuleLoaded": true,
+      "findTypeFunction": true,
+      "clickTypeFunction": true,
+      "moduleLoadSuccess": true
+    }
+  },
+  "postcheck": {
+    "enginesListPostRawMcpResponse": "{\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"count\\\":0,\\\"executions\\\":[]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"count\":0,\"executions\":[]}},\"jsonrpc\":\"2.0\"}\r\n",
+    "enginesListPostStructuredContent": {
+      "count": 0,
+      "executions": []
+    },
+    "noLingeringOrOtherScripts": true,
+    "deviceMd5RawLines": [
+      "689cc55456fa35b8da9ff54f31defff8  /storage/emulated/0/botjs/mcp/button.js",
+      "aae74d0e8fbebd6b88cb7132fb2ef7ee  /storage/emulated/0/botjs/mcp/image.js",
+      "4277d8065fc64ca1f6d142d604cb6908  /storage/emulated/0/botjs/mcp/input.js",
+      "1af5baa6702545e68d89387321eb0e8f  /storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js"
+    ],
+    "mainPid": 5756,
+    "scriptPid": 5722,
+    "topResumedActivity": "ActivityRecord{6ad50a6 u0 org.botjs.app/.feature.workspace.MainActivity t398}",
+    "currentFocus": "Window{3f368a8 u0 org.botjs.app/org.botjs.app.feature.workspace.MainActivity}",
+    "devicePostRawLines": [
+      "689cc55456fa35b8da9ff54f31defff8  /storage/emulated/0/botjs/mcp/button.js",
+      "aae74d0e8fbebd6b88cb7132fb2ef7ee  /storage/emulated/0/botjs/mcp/image.js",
+      "4277d8065fc64ca1f6d142d604cb6908  /storage/emulated/0/botjs/mcp/input.js",
+      "1af5baa6702545e68d89387321eb0e8f  /storage/emulated/0/botjs/mcp/phase-3.4.2-module-load.js",
+      "MAIN_PIDOF=5756",
+      "SCRIPT_PIDOF=5722",
+      "    topResumedActivity=ActivityRecord{6ad50a6 u0 org.botjs.app/.feature.workspace.MainActivity t398}",
+      "  mCurrentFocus=Window{3f368a8 u0 org.botjs.app/org.botjs.app.feature.workspace.MainActivity}"
+    ]
+  },
+  "actions": {
+    "scriptsExecutedTotal": 1,
+    "runFileCallCount": 1,
+    "executedScripts": [
+      "phase-3.4.2-module-load.js"
+    ],
+    "otherScriptsExecuted": 0,
+    "mainJsExecuted": false,
+    "screenInputCount": 0,
+    "adbInputCount": 0,
+    "buttonFindCallCount": 0,
+    "buttonClickCallCount": 0,
+    "clickCallCount": 0,
+    "pressCallCount": 0,
+    "swipeCallCount": 0,
+    "captureScreenCallCount": 0,
+    "requestScreenCaptureCallCount": 0,
+    "ocrCallCount": 0,
+    "imageRecognitionCallCount": 0,
+    "gameTouched": false,
+    "gameStartStopSwitchCount": 0,
+    "botjsRestarted": false,
+    "emulatorRestarted": false,
+    "botjsOrEmulatorKilled": false,
+    "deviceProductionFilesSynced": 1,
+    "deviceProbeFilesDeployed": 1,
+    "productionCodeModified": false,
+    "deviceScriptsDeletedOrModifiedOtherwise": 0,
+    "pluginChangeCount": 0,
+    "secondRunFilePerformed": false,
+    "pathChangedOrRequireRetried": false
+  }
+}
