@@ -32,6 +32,15 @@ function throwsError(fn) {
     }
 }
 
+function passes(fn) {
+    try {
+        fn();
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
 function sameArray(a, b) {
     return JSON.stringify(a) === JSON.stringify(b);
 }
@@ -170,6 +179,45 @@ check("参数检查：region 超出屏幕报错", throwsError(function () {
         region: [700, 1200, 100, 100],
         threshold: 10
     });
+}));
+
+check("参数检查：dx=Infinity 报错", throwsError(function () {
+    imageTools.findMultiColors(img, "#55b435", [[Infinity, 0, "#55b435"]], { threshold: 0 });
+}));
+
+check("参数检查：dx=-Infinity 报错", throwsError(function () {
+    imageTools.findMultiColors(img, "#55b435", [[-Infinity, 0, "#55b435"]], { threshold: 0 });
+}));
+
+check("参数检查：dy=Infinity 报错", throwsError(function () {
+    imageTools.findMultiColors(img, "#55b435", [[0, Infinity, "#55b435"]], { threshold: 0 });
+}));
+
+check("参数检查：dy=-Infinity 报错", throwsError(function () {
+    imageTools.findMultiColors(img, "#55b435", [[0, -Infinity, "#55b435"]], { threshold: 0 });
+}));
+
+check("参数检查：dx=1.5 报错", throwsError(function () {
+    imageTools.findMultiColors(img, "#55b435", [[1.5, 0, "#55b435"]], { threshold: 0 });
+}));
+
+check("参数检查：dy=1.5 报错", throwsError(function () {
+    imageTools.findMultiColors(img, "#55b435", [[0, 1.5, "#55b435"]], { threshold: 0 });
+}));
+
+// dx/dy = -1 通过 parseHelperFormat 验证（内部复用 validateColorPoints），不触发真实图像识别 API
+check("参数检查：dx=-1 正常通过参数校验", passes(function () {
+    let config = imageTools.parseHelperFormat('new array("test","0,0,20,20","55b435","-1|0|55b435",1,0)');
+    if (config.colors[0][0] !== -1) {
+        throw new Error("dx 不等于 -1");
+    }
+}));
+
+check("参数检查：dy=-1 正常通过参数校验", passes(function () {
+    let config = imageTools.parseHelperFormat('new array("test","0,0,20,20","55b435","0|-1|55b435",1,0)');
+    if (config.colors[0][1] !== -1) {
+        throw new Error("dy 不等于 -1");
+    }
 }));
 
 // ============================================================

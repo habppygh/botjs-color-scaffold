@@ -131,12 +131,12 @@ function validateColorPoints(colors) {
             throw new Error("[IMAGE] 第 " + (i + 1) + " 个偏移点必须是 [dx, dy, color]");
         }
 
-        if (typeof item[0] !== "number" || Math.floor(item[0]) !== item[0]) {
-            throw new Error("[IMAGE] 第 " + (i + 1) + " 个偏移点的 dx 必须是整数");
+        if (typeof item[0] !== "number" || !isFinite(item[0]) || Math.floor(item[0]) !== item[0]) {
+            throw new Error("[IMAGE] 第 " + (i + 1) + " 个偏移点的 dx 必须是有限整数");
         }
 
-        if (typeof item[1] !== "number" || Math.floor(item[1]) !== item[1]) {
-            throw new Error("[IMAGE] 第 " + (i + 1) + " 个偏移点的 dy 必须是整数");
+        if (typeof item[1] !== "number" || !isFinite(item[1]) || Math.floor(item[1]) !== item[1]) {
+            throw new Error("[IMAGE] 第 " + (i + 1) + " 个偏移点的 dy 必须是有限整数");
         }
 
         if (!isValidColor(item[2])) {
