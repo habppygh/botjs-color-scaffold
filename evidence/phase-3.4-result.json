@@ -3,7 +3,7 @@
   "verdict": "FAILED_MAIN_ERROR",
   "baselineHead": "e627b2822f6c3ed04e469fe14b7765a2e7fae7ca",
   "codeCommit": "05499b6c8940a077f2c317fd033f144bc25ca30b",
-  "reportCommit": "e627b2822f6c3ed04e469fe14b7765a2e7fae7ca",
+  "reportCommit": "c7c7479f26b56a3dbe03e67818b253eca0097f04",
   "executionCount": 1,
   "device": {
     "serial": "127.0.0.1:16384",

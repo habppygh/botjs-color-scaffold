@@ -4,8 +4,8 @@
  * 按钮级封装：复用 image.js 多点找色 + input.js 坐标点击
  */
 
-let imageTools = require("image.js");
-let inputTools = require("input.js");
+let imageTools = require("./image.js");
+let inputTools = require("./input.js");
 
 function isFiniteInteger(value) {
     return typeof value === "number" && isFinite(value) && Math.floor(value) === value;
