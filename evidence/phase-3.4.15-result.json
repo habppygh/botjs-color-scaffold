@@ -1,0 +1,894 @@
+{
+  "schemaVersion": "phase-3.4.15-result.v1",
+  "phase": "3.4.15",
+  "taskName": "colors 与 region 单独来源隔离",
+  "executedAtLocal": "2027-01-01T12:15:56.704+08:00",
+  "baseline": {
+    "repository": "habppygh/botjs-color-scaffold",
+    "branch": "main",
+    "headAtStart": "85f504bfab66a0a7c6870cc58b7676459a75986d",
+    "device": "Bot.js Pro 1.0.5 / Rhino 第一代 / Android 12 SDK32 / MuMu 720x1280"
+  },
+  "validationOutcome": "PASS_CONDITIONS_MET",
+  "summary": "parseHelperFormat 成功，parsed/rebuilt 已生成；五组均直接调用 imageTools.findMultiColors（统一 firstColor #55b335、threshold 50，无 button.js）。A（literal colors + literal region）RETURN_NULL；B（parsed.colors + literal region）THREW 原始 JavaException illegal color: #92dd48；C（literal colors + parsed.region）RETURN_NULL；D（rebuiltColors + literal region）THREW 同源同栈异常；E（literal colors + rebuiltRegion）RETURN_NULL。结论：在本轮隔离矩阵中，colors 单独替换即可触发异常（parsed 与 rebuilt 均触发），region 单独替换为 parsed 或 rebuilt 均未触发异常；普通重建 colors 数组未改变异常结果。五组各自独立 images.read 和 recycle 全部成功；未修改生产代码。",
+  "parsedHelper": {
+    "logRef": {
+      "consoleId": 162,
+      "timeLocal": "2027-01-01 12:15:56.595"
+    },
+    "summary": {
+      "parseOk": true,
+      "parseError": null,
+      "rawHelperUnchanged": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}",
+      "firstColor": "#55b335",
+      "firstColorType": "string",
+      "colorsType": "array",
+      "colorsLength": 8,
+      "colors": [
+        [
+          2,
+          -27,
+          "#92dd48"
+        ],
+        [
+          -87,
+          -32,
+          "#caf069"
+        ],
+        [
+          88,
+          22,
+          "#8fcf48"
+        ],
+        [
+          -80,
+          36,
+          "#127410"
+        ],
+        [
+          49,
+          0,
+          "#51ab32"
+        ],
+        [
+          50,
+          72,
+          "#89323a"
+        ],
+        [
+          -154,
+          35,
+          "#bfb361"
+        ],
+        [
+          -112,
+          -43,
+          "#827542"
+        ]
+      ],
+      "regionType": "array",
+      "regionLength": 4,
+      "region": [
+        240,
+        870,
+        240,
+        110
+      ],
+      "thresholdType": "number",
+      "thresholdValue": 26
+    }
+  },
+  "rebuiltArrays": {
+    "logRef": {
+      "consoleId": 163,
+      "timeLocal": "2027-01-01 12:15:56.596"
+    },
+    "summary": {
+      "rebuildOk": true,
+      "rebuildError": null,
+      "rebuiltColors": [
+        [
+          2,
+          -27,
+          "#92dd48"
+        ],
+        [
+          -87,
+          -32,
+          "#caf069"
+        ],
+        [
+          88,
+          22,
+          "#8fcf48"
+        ],
+        [
+          -80,
+          36,
+          "#127410"
+        ],
+        [
+          49,
+          0,
+          "#51ab32"
+        ],
+        [
+          50,
+          72,
+          "#89323a"
+        ],
+        [
+          -154,
+          35,
+          "#bfb361"
+        ],
+        [
+          -112,
+          -43,
+          "#827542"
+        ]
+      ],
+      "rebuiltRegion": [
+        240,
+        870,
+        240,
+        110
+      ]
+    }
+  },
+  "productionBaseline": {
+    "image.js": {
+      "repoSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "deviceSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "modified": false
+    },
+    "button.js": {
+      "repoSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "deviceSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "modified": false
+    },
+    "auto.js": {
+      "repoSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "deviceSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "modified": false
+    },
+    "main.js": {
+      "repoSha256": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020",
+      "modified": false
+    }
+  },
+  "inputImage": {
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+    "bytes": 615829,
+    "sha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+    "repoEvidencePath": "evidence/phase-3.4.8-screen.png",
+    "matchesPhase348Evidence": true,
+    "preCheckMatched": true,
+    "postCheckMatched": true,
+    "overwritten": false,
+    "imagesReadCalls": 5,
+    "independentImagePerGroup": true
+  },
+  "probeScript": {
+    "local": {
+      "path": "tests/phase-3.4.15-colors-region-isolation.js",
+      "bytes": 14109,
+      "md5": "febe5e7c247969e95d1ee3432b682a43",
+      "sha256": "0989fc4eba18639d310468c3323be562efd79dd93d0d8b653c7b068b39457112",
+      "blob": "ed78d1822085a9cf8683b52b8cc62d45431c1fd1"
+    },
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+    "deviceBytes": 14109,
+    "deviceMd5": "febe5e7c247969e95d1ee3432b682a43",
+    "deviceSha256": "0989fc4eba18639d310468c3323be562efd79dd93d0d8b653c7b068b39457112",
+    "deviceMatchesLocal": true,
+    "syntaxCheck": "node --check PASS",
+    "declarationCheck": "no const / var; let only",
+    "forbiddenSyntaxCheck": "no arrow function / template string / optional chaining / spread; only require image.js"
+  },
+  "precheck": {
+    "enginesListBefore": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListBeforeCount": 0,
+    "deviceReadOnlyChecks": {
+      "phase348PngBytes": 615829,
+      "phase348PngSha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "imageJsSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "buttonJsSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "autoJsSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2"
+    },
+    "deployment": "ADB push tests/phase-3.4.15-colors-region-isolation.js to /storage/emulated/0/botjs/mcp/; sha256sum/md5sum/ls verified equal to local; no production files pushed or modified"
+  },
+  "execution": {
+    "summary": {
+      "executionId": 8,
+      "scriptExecutionId": 8,
+      "name": "phase-3.4.15-colors-region-isolation.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 268,
+      "resultReported": false,
+      "consoleCount": 22,
+      "consoleTruncated": false,
+      "isError": false
+    },
+    "mcpSessionId": "3b39dc26-0e57-4073-a43c-718f0f7aa911",
+    "rawRuntimeEvidence": "evidence/phase-3.4.15-colors-region.raw.json",
+    "rawSseBytes": 43987,
+    "consoleCount": 22,
+    "consoleTruncated": false,
+    "isError": false
+  },
+  "groups": [
+    {
+      "caseId": "A",
+      "seq": 1,
+      "purpose": "baseline: literal colors + literal region",
+      "changedVariable": "none",
+      "sources": {
+        "firstColor": "handwrittenLiteral",
+        "colors": "handwrittenLiteral",
+        "region": "handwrittenLiteral"
+      },
+      "actualParams": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "colorsType": "array",
+        "colorsLength": 8,
+        "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        },
+        "optionsRegionType": "array",
+        "optionsRegionLength": 4,
+        "optionsRegionJson": "[240,870,240,110]",
+        "optionsThreshold": 50,
+        "optionsThresholdType": "number"
+      },
+      "callPath": "imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})",
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "RETURN_NULL",
+      "caughtAt": "probe wrapper around imageTools.findMultiColors (A)",
+      "error": null,
+      "x": null,
+      "y": null,
+      "pointText": null,
+      "consoleId": 166,
+      "logTimeLocal": "2027-01-01 12:15:56.620"
+    },
+    {
+      "caseId": "B",
+      "seq": 2,
+      "purpose": "isolate parsed.colors only; region stays literal",
+      "changedVariable": "colors: parsed",
+      "sources": {
+        "firstColor": "handwrittenLiteral",
+        "colors": "parsed",
+        "region": "handwrittenLiteral"
+      },
+      "actualParams": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "colorsType": "array",
+        "colorsLength": 8,
+        "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        },
+        "optionsRegionType": "array",
+        "optionsRegionLength": 4,
+        "optionsRegionJson": "[240,870,240,110]",
+        "optionsThreshold": 50,
+        "optionsThresholdType": "number"
+      },
+      "callPath": "imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})",
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "THREW",
+      "caughtAt": "image.js.findMultiColors (B)",
+      "error": {
+        "text": "JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "name": "JavaException",
+        "message": "java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "stack": "\tat file:///android_asset/modules/__images__.js:444\n\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:331\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:232 (runGroup)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:327\n"
+      },
+      "x": null,
+      "y": null,
+      "pointText": null,
+      "consoleId": 169,
+      "logTimeLocal": "2027-01-01 12:15:56.641"
+    },
+    {
+      "caseId": "C",
+      "seq": 3,
+      "purpose": "isolate parsed.region only; colors stay literal",
+      "changedVariable": "region: parsed",
+      "sources": {
+        "firstColor": "handwrittenLiteral",
+        "colors": "handwrittenLiteral",
+        "region": "parsed"
+      },
+      "actualParams": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "colorsType": "array",
+        "colorsLength": 8,
+        "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        },
+        "optionsRegionType": "array",
+        "optionsRegionLength": 4,
+        "optionsRegionJson": "[240,870,240,110]",
+        "optionsThreshold": 50,
+        "optionsThresholdType": "number"
+      },
+      "callPath": "imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})",
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "RETURN_NULL",
+      "caughtAt": "probe wrapper around imageTools.findMultiColors (C)",
+      "error": null,
+      "x": null,
+      "y": null,
+      "pointText": null,
+      "consoleId": 172,
+      "logTimeLocal": "2027-01-01 12:15:56.661"
+    },
+    {
+      "caseId": "D",
+      "seq": 4,
+      "purpose": "isolate rebuiltColors only; region stays literal",
+      "changedVariable": "colors: rebuilt",
+      "sources": {
+        "firstColor": "handwrittenLiteral",
+        "colors": "rebuilt",
+        "region": "handwrittenLiteral"
+      },
+      "actualParams": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "colorsType": "array",
+        "colorsLength": 8,
+        "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        },
+        "optionsRegionType": "array",
+        "optionsRegionLength": 4,
+        "optionsRegionJson": "[240,870,240,110]",
+        "optionsThreshold": 50,
+        "optionsThresholdType": "number"
+      },
+      "callPath": "imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})",
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "THREW",
+      "caughtAt": "image.js.findMultiColors (D)",
+      "error": {
+        "text": "JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "name": "JavaException",
+        "message": "java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "stack": "\tat file:///android_asset/modules/__images__.js:444\n\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:415\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:232 (runGroup)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:411\n"
+      },
+      "x": null,
+      "y": null,
+      "pointText": null,
+      "consoleId": 175,
+      "logTimeLocal": "2027-01-01 12:15:56.679"
+    },
+    {
+      "caseId": "E",
+      "seq": 5,
+      "purpose": "isolate rebuiltRegion only; colors stay literal",
+      "changedVariable": "region: rebuilt",
+      "sources": {
+        "firstColor": "handwrittenLiteral",
+        "colors": "handwrittenLiteral",
+        "region": "rebuilt"
+      },
+      "actualParams": {
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "colorsType": "array",
+        "colorsLength": 8,
+        "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        },
+        "optionsRegionType": "array",
+        "optionsRegionLength": 4,
+        "optionsRegionJson": "[240,870,240,110]",
+        "optionsThreshold": 50,
+        "optionsThresholdType": "number"
+      },
+      "callPath": "imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})",
+      "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageReadError": null,
+      "imageRecycleAttempted": true,
+      "imageRecycleOk": true,
+      "recycleError": null,
+      "status": "RETURN_NULL",
+      "caughtAt": "probe wrapper around imageTools.findMultiColors (E)",
+      "error": null,
+      "x": null,
+      "y": null,
+      "pointText": null,
+      "consoleId": 178,
+      "logTimeLocal": "2027-01-01 12:15:56.703"
+    }
+  ],
+  "groupSummary": {
+    "totalGroups": 5,
+    "statusesById": {
+      "A": "RETURN_NULL",
+      "B": "THREW",
+      "C": "RETURN_NULL",
+      "D": "THREW",
+      "E": "RETURN_NULL"
+    },
+    "imageReadOkById": {
+      "A": true,
+      "B": true,
+      "C": true,
+      "D": true,
+      "E": true
+    },
+    "imageRecycleOkById": {
+      "A": true,
+      "B": true,
+      "C": true,
+      "D": true,
+      "E": true
+    },
+    "sourcesById": {
+      "A": {
+        "firstColor": "handwrittenLiteral",
+        "colors": "handwrittenLiteral",
+        "region": "handwrittenLiteral"
+      },
+      "B": {
+        "firstColor": "handwrittenLiteral",
+        "colors": "parsed",
+        "region": "handwrittenLiteral"
+      },
+      "C": {
+        "firstColor": "handwrittenLiteral",
+        "colors": "handwrittenLiteral",
+        "region": "parsed"
+      },
+      "D": {
+        "firstColor": "handwrittenLiteral",
+        "colors": "rebuilt",
+        "region": "handwrittenLiteral"
+      },
+      "E": {
+        "firstColor": "handwrittenLiteral",
+        "colors": "handwrittenLiteral",
+        "region": "rebuilt"
+      }
+    },
+    "changedVariableById": {
+      "A": "none",
+      "B": "colors: parsed",
+      "C": "region: parsed",
+      "D": "colors: rebuilt",
+      "E": "region: rebuilt"
+    },
+    "allGroupsHaveIndependentResult": true,
+    "allImagesReadOk": true,
+    "allImagesRecycledOk": true,
+    "allFirstColorLiteral": true,
+    "allThresholdFifty": true
+  },
+  "isolationJudgement": {
+    "questions": {
+      "parsedColorsAloneWithLiteralRegion": {
+        "group": "B",
+        "result": "THREW",
+        "throws": true,
+        "answer": "是；单独使用 parsed.colors、保持 literalRegion 时抛出 JavaException illegal color: #92dd48。"
+      },
+      "parsedRegionAloneWithLiteralColors": {
+        "group": "C",
+        "result": "RETURN_NULL",
+        "throws": false,
+        "answer": "否；单独使用 parsed.region、保持 literalColors 时未抛异常，返回 null。"
+      },
+      "rebuiltColorsAloneWithLiteralRegion": {
+        "group": "D",
+        "result": "THREW",
+        "throws": true,
+        "answer": "是；单独使用 rebuiltColors、保持 literalRegion 时抛出同源同栈异常。"
+      },
+      "rebuiltRegionAloneWithLiteralColors": {
+        "group": "E",
+        "result": "RETURN_NULL",
+        "throws": false,
+        "answer": "否；单独使用 rebuiltRegion、保持 literalColors 时未抛异常，返回 null。"
+      }
+    },
+    "matrixConsistent": true,
+    "singleVariableChangedPerGroup": true,
+    "supportedConclusions": [
+      "五组统一使用 firstColor 手写字符串 #55b335、threshold 50，实际参数值记录显示 colors JSON 与 region JSON 在五组中相同；来源矩阵为 A 全 literal、B colors=parsed、C region=parsed、D colors=rebuilt、E region=rebuilt，每组相对 A 只改一个变量来源。",
+      "A 基准组（literal colors + literal region）RETURN_NULL，无异常。",
+      "B（parsed.colors + literalRegion）抛出 JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48，栈顶 __images__.js:444，随后 image.js:194 (findMultiColors)；该组没有解析 region，也没有 button.js。",
+      "C（literalColors + parsed.region）RETURN_NULL，无异常；单独使用 parsed.region 未触发异常。",
+      "D（rebuiltColors + literalRegion）抛出与 B 同源、同调用栈的 JavaException；rebuiltColors 与 parsed.colors 在异常结果上表现相同，普通重建 colors 未改变异常。",
+      "E（literalColors + rebuiltRegion）RETURN_NULL，无异常；rebuiltRegion 与 literalRegion 在异常结果上表现相同，普通重建 region 未触发异常。",
+      "在本轮最小变量隔离矩阵中，异常与 colors 参数来源对应：换 parsed.colors 或 rebuiltColors（保持其他 literal）均抛异常；单独换 parsed.region 或 rebuiltRegion 均不抛异常。可把下一步范围缩小到 colors 数组及其内层元素/颜色字符串，而不是 region。",
+      "五组各自独立 images.read() 与 recycle() 全部成功；唯一一次执行完成；执行后无残留；生产代码未修改。"
+    ],
+    "notYetProven": [
+      "尚未定位 colors 内部的最小触发点：不能区分是外层 colors 数组构造、内层点数组构造、某个/所有颜色字符串（如 #92dd48）、元素类型/内部表示还是原生转换中的哪一项导致非法颜色。",
+      "C/E 返回 null 只表示没有找到匹配点，不能证明颜色参数语义正确；亦不能推断 region 在所有条件下都无影响，只证明本轮这两组在 literalColors 下未抛异常。",
+      "不能据此给出生产修复方案；未修改 image.js/button.js，未转换颜色字符串为数字，未修改 Helper 或 threshold。",
+      "D 与 B 同结果只说明该普通重建 colors 方法未改变异常，不排除其他构造方式或逐元素处理会有不同表现。"
+    ],
+    "errorMessage": "JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48"
+  },
+  "imageLifecycle": {
+    "imagesReadCalls": 5,
+    "imageRecycleCalls": 5,
+    "perGroup": {
+      "A": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      },
+      "B": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      },
+      "C": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      },
+      "D": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      },
+      "E": {
+        "readOk": true,
+        "recycleOk": true,
+        "readError": null,
+        "recycleError": null
+      }
+    },
+    "allRecycledExactlyOnce": true
+  },
+  "criteriaCheck": {
+    "fiveGroupsMatchMatrix": true,
+    "eachGroupChangesOnlyOneVariableSource": true,
+    "fiveGroupsHaveIndependentResults": true,
+    "fiveImageReadsAndReleasesSucceeded": true,
+    "rawLogsParamsAndStacksComplete": true,
+    "onlyOneRunFileFinishedNormally": true,
+    "noResidualExecution": true,
+    "noInputOrProductionModification": true,
+    "compareLinksAndFourFilesReady": true,
+    "allPassCriteriaMet": true
+  },
+  "postcheck": {
+    "enginesListAfter": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListAfterCount": 0,
+    "deviceHashesAfter": {
+      "phase-3.4.8-screen.png": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "phase-3.4.15-colors-region-isolation.js": "0989fc4eba18639d310468c3323be562efd79dd93d0d8b653c7b068b39457112",
+      "image.js": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2"
+    },
+    "residualScripts": 0
+  },
+  "operationCounts": {
+    "enginesRunFileCalls": 1,
+    "enginesListCalls": 2,
+    "imagesReadCalls": 5,
+    "imageRecycleCalls": 5,
+    "parseHelperFormatCalls": 1,
+    "imageJsFindMultiColorsInvocations": 5,
+    "nativeFindMultiColorsInvocations": 5,
+    "buttonJsFindInvocations": 0,
+    "buttonJsClickInvocations": 0,
+    "buttonJsRequired": false,
+    "inputJsInvocations": 0,
+    "captureScreenCalls": 0,
+    "requestScreenCaptureCalls": 0,
+    "autoJsInvocations": 0,
+    "mainJsRuns": 0,
+    "gameLaunchSwitchStop": 0,
+    "ocrCalls": 0,
+    "adbPushFiles": 1,
+    "adbInputCalls": 0,
+    "systemSettingsChanges": 0,
+    "botjsRestarts": 0,
+    "productionFilesModified": 0,
+    "zipCreated": false
+  },
+  "newFiles": [
+    "tests/phase-3.4.15-colors-region-isolation.js",
+    "evidence/phase-3.4.15-colors-region.raw.json",
+    "evidence/phase-3.4.15-result.json",
+    "reports/phase-3.4.15-colors-region-isolation.md"
+  ],
+  "modifiedFiles": [],
+  "unresolvedItems": [
+    "已将本轮异常范围缩小到 colors 参数：parsed.colors 与 rebuiltColors 单独均可触发；parsed.region 与 rebuiltRegion 单独均未触发。colors 内部具体触发点尚未隔离。",
+    "未修改生产代码、未转换颜色字符串、未进行真实游戏点击或完整 main.js；按要求暂停等待 ChatGPT 审核。"
+  ]
+}

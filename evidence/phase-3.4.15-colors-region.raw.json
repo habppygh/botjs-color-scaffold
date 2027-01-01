@@ -1,0 +1,1299 @@
+{
+  "schemaVersion": "phase-3.4.15-colors-region.raw.v1",
+  "phase": "3.4.15",
+  "title": "colors 与 region 单独来源隔离 — 原始执行证据",
+  "generatedAtLocal": "2027-01-01T12:15:56.704+08:00",
+  "baselineHead": "85f504bfab66a0a7c6870cc58b7676459a75986d",
+  "environment": {
+    "botjs": "Bot.js Pro 1.0.5 / Rhino 第一代",
+    "android": "Android 12 / SDK32",
+    "emulator": "MuMu 720x1280",
+    "accessibilityModified": false,
+    "botjsRestarted": false
+  },
+  "inputImage": {
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+    "bytes": 615829,
+    "sha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+    "repoEvidencePath": "evidence/phase-3.4.8-screen.png",
+    "matchesPhase348Evidence": true,
+    "preCheckMatched": true,
+    "postCheckMatched": true,
+    "overwritten": false,
+    "imagesReadCalls": 5,
+    "independentImagePerGroup": true
+  },
+  "probeScript": {
+    "local": {
+      "path": "tests/phase-3.4.15-colors-region-isolation.js",
+      "bytes": 14109,
+      "md5": "febe5e7c247969e95d1ee3432b682a43",
+      "sha256": "0989fc4eba18639d310468c3323be562efd79dd93d0d8b653c7b068b39457112",
+      "blob": "ed78d1822085a9cf8683b52b8cc62d45431c1fd1"
+    },
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+    "deviceBytes": 14109,
+    "deviceMd5": "febe5e7c247969e95d1ee3432b682a43",
+    "deviceSha256": "0989fc4eba18639d310468c3323be562efd79dd93d0d8b653c7b068b39457112",
+    "deviceMatchesLocal": true,
+    "syntaxCheck": "node --check PASS",
+    "declarationCheck": "no const / var; let only",
+    "forbiddenSyntaxCheck": "no arrow function / template string / optional chaining / spread; only require image.js"
+  },
+  "productionBaseline": {
+    "image.js": {
+      "repoSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "deviceSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "modified": false
+    },
+    "button.js": {
+      "repoSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "deviceSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "modified": false
+    },
+    "auto.js": {
+      "repoSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "deviceSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "modified": false
+    },
+    "main.js": {
+      "repoSha256": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020",
+      "modified": false
+    }
+  },
+  "precheck": {
+    "enginesListBefore": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListBeforeCount": 0,
+    "deviceReadOnlyChecks": {
+      "phase348PngBytes": 615829,
+      "phase348PngSha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "imageJsSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "buttonJsSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "autoJsSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2"
+    },
+    "deployment": "ADB push tests/phase-3.4.15-colors-region-isolation.js to /storage/emulated/0/botjs/mcp/; sha256sum/md5sum/ls verified equal to local; no production files pushed or modified"
+  },
+  "execution": {
+    "mcpSessionId": "3b39dc26-0e57-4073-a43c-718f0f7aa911",
+    "runFileRequest": {
+      "params": {
+        "arguments": {
+          "op": "run_file",
+          "path": "phase-3.4.15-colors-region-isolation.js",
+          "timeoutMs": 60000
+        },
+        "name": "engines"
+      },
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call"
+    },
+    "rawSseResponse": ":\n\nid: 99\nevent: message\ndata: {\"id\":8,\"result\":{\"content\":[{\"text\":\"{\\\"executionId\\\":8,\\\"scriptExecutionId\\\":8,\\\"name\\\":\\\"phase-3.4.15-colors-region-isolation.js\\\",\\\"engine\\\":\\\"rhino\\\",\\\"workingDirectory\\\":\\\"/storage/emulated/0/botjs/mcp\\\",\\\"status\\\":\\\"finished\\\",\\\"waited\\\":true,\\\"waitMs\\\":60000,\\\"durationMs\\\":268,\\\"resultReported\\\":false,\\\"console\\\":[{\\\"id\\\":160,\\\"time\\\":1798776956571,\\\"level\\\":\\\"trace\\\",\\\"levelName\\\":\\\"TRACE\\\",\\\"text\\\":\\\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":161,\\\"time\\\":1798776956577,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3415] START\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":162,\\\"time\\\":1798776956595,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3415] PARSED: {\\\\\\\"parseOk\\\\\\\":true,\\\\\\\"parseError\\\\\\\":null,\\\\\\\"rawHelperUnchanged\\\\\\\":\\\\\\\"\\\\\\\\\\\\\\\"#55b335\\\\\\\\\\\\\\\",[[2,-27,\\\\\\\\\\\\\\\"#92dd48\\\\\\\\\\\\\\\"],[-87,-32,\\\\\\\\\\\\\\\"#caf069\\\\\\\\\\\\\\\"],[88,22,\\\\\\\\\\\\\\\"#8fcf48\\\\\\\\\\\\\\\"],[-80,36,\\\\\\\\\\\\\\\"#127410\\\\\\\\\\\\\\\"],[49,0,\\\\\\\\\\\\\\\"#51ab32\\\\\\\\\\\\\\\"],[50,72,\\\\\\\\\\\\\\\"#89323a\\\\\\\\\\\\\\\"],[-154,35,\\\\\\\\\\\\\\\"#bfb361\\\\\\\\\\\\\\\"],[-112,-43,\\\\\\\\\\\\\\\"#827542\\\\\\\\\\\\\\\"]],{region:[240,870,240,110],threshold:[26]}\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colorsType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"colorsLength\\\\\\\":8,\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"regionType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"regionLength\\\\\\\":4,\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"thresholdType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"thresholdValue\\\\\\\":26}\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":163,\\\"time\\\":1798776956596,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3415] REBUILT: {\\\\\\\"rebuildOk\\\\\\\":true,\\\\\\\"rebuildError\\\\\\\":null,\\\\\\\"rebuiltColors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"rebuiltRegion\\\\\\\":[240,870,240,110]}\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":164,\\\"time\\\":1798776956615,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色开始\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":165,\\\"time\\\":1798776956619,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色未找到\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":166,\\\"time\\\":1798776956620,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3415] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"A\\\\\\\",\\\\\\\"seq\\\\\\\":1,\\\\\\\"purpose\\\\\\\":\\\\\\\"baseline: literal colors + literal region\\\\\\\",\\\\\\\"changedVariable\\\\\\\":\\\\\\\"none\\\\\\\",\\\\\\\"sources\\\\\\\":{\\\\\\\"firstColor\\\\\\\":\\\\\\\"handwrittenLiteral\\\\\\\",\\\\\\\"colors\\\\\\\":\\\\\\\"handwrittenLiteral\\\\\\\",\\\\\\\"region\\\\\\\":\\\\\\\"handwrittenLiteral\\\\\\\"},\\\\\\\"actualParams\\\\\\\":{\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"colorsType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"colorsLength\\\\\\\":8,\\\\\\\"colorsJson\\\\\\\":\\\\\\\"[[2,-27,\\\\\\\\\\\\\\\"#92dd48\\\\\\\\\\\\\\\"],[-87,-32,\\\\\\\\\\\\\\\"#caf069\\\\\\\\\\\\\\\"],[88,22,\\\\\\\\\\\\\\\"#8fcf48\\\\\\\\\\\\\\\"],[-80,36,\\\\\\\\\\\\\\\"#127410\\\\\\\\\\\\\\\"],[49,0,\\\\\\\\\\\\\\\"#51ab32\\\\\\\\\\\\\\\"],[50,72,\\\\\\\\\\\\\\\"#89323a\\\\\\\\\\\\\\\"],[-154,35,\\\\\\\\\\\\\\\"#bfb361\\\\\\\\\\\\\\\"],[-112,-43,\\\\\\\\\\\\\\\"#827542\\\\\\\\\\\\\\\"]]\\\\\\\",\\\\\\\"options\\\\\\\":{\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":50},\\\\\\\"optionsRegionType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"optionsRegionLength\\\\\\\":4,\\\\\\\"optionsRegionJson\\\\\\\":\\\\\\\"[240,870,240,110]\\\\\\\",\\\\\\\"optionsThreshold\\\\\\\":50,\\\\\\\"optionsThresholdType\\\\\\\":\\\\\\\"number\\\\\\\"},\\\\\\\"callPath\\\\\\\":\\\\\\\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\\\\\\\",\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"imageReadOk\\\\\\\":true,\\\\\\\"imageReadError\\\\\\\":null,\\\\\\\"imageRecycleAttempted\\\\\\\":true,\\\\\\\"imageRecycleOk\\\\\\\":true,\\\\\\\"recycleError\\\\\\\":null,\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\",\\\\\\\"caughtAt\\\\\\\":\\\\\\\"probe wrapper around imageTools.findMultiColors (A)\\\\\\\",\\\\\\\"error\\\\\\\":null,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null,\\\\\\\"pointText\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":167,\\\"time\\\":1798776956639,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色开始\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":168,\\\"time\\\":1798776956640,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3415] CASE_EXCEPTION: caseId=B, caughtAt=image.js.findMultiColors (B), name=JavaException, message=java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":169,\\\"time\\\":1798776956641,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3415] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"B\\\\\\\",\\\\\\\"seq\\\\\\\":2,\\\\\\\"purpose\\\\\\\":\\\\\\\"isolate parsed.colors only; region stays literal\\\\\\\",\\\\\\\"changedVariable\\\\\\\":\\\\\\\"colors: parsed\\\\\\\",\\\\\\\"sources\\\\\\\":{\\\\\\\"firstColor\\\\\\\":\\\\\\\"handwrittenLiteral\\\\\\\",\\\\\\\"colors\\\\\\\":\\\\\\\"parsed\\\\\\\",\\\\\\\"region\\\\\\\":\\\\\\\"handwrittenLiteral\\\\\\\"},\\\\\\\"actualParams\\\\\\\":{\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"colorsType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"colorsLength\\\\\\\":8,\\\\\\\"colorsJson\\\\\\\":\\\\\\\"[[2,-27,\\\\\\\\\\\\\\\"#92dd48\\\\\\\\\\\\\\\"],[-87,-32,\\\\\\\\\\\\\\\"#caf069\\\\\\\\\\\\\\\"],[88,22,\\\\\\\\\\\\\\\"#8fcf48\\\\\\\\\\\\\\\"],[-80,36,\\\\\\\\\\\\\\\"#127410\\\\\\\\\\\\\\\"],[49,0,\\\\\\\\\\\\\\\"#51ab32\\\\\\\\\\\\\\\"],[50,72,\\\\\\\\\\\\\\\"#89323a\\\\\\\\\\\\\\\"],[-154,35,\\\\\\\\\\\\\\\"#bfb361\\\\\\\\\\\\\\\"],[-112,-43,\\\\\\\\\\\\\\\"#827542\\\\\\\\\\\\\\\"]]\\\\\\\",\\\\\\\"options\\\\\\\":{\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":50},\\\\\\\"optionsRegionType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"optionsRegionLength\\\\\\\":4,\\\\\\\"optionsRegionJson\\\\\\\":\\\\\\\"[240,870,240,110]\\\\\\\",\\\\\\\"optionsThreshold\\\\\\\":50,\\\\\\\"optionsThresholdType\\\\\\\":\\\\\\\"number\\\\\\\"},\\\\\\\"callPath\\\\\\\":\\\\\\\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\\\\\\\",\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"imageReadOk\\\\\\\":true,\\\\\\\"imageReadError\\\\\\\":null,\\\\\\\"imageRecycleAttempted\\\\\\\":true,\\\\\\\"imageRecycleOk\\\\\\\":true,\\\\\\\"recycleError\\\\\\\":null,\\\\\\\"status\\\\\\\":\\\\\\\"THREW\\\\\\\",\\\\\\\"caughtAt\\\\\\\":\\\\\\\"image.js.findMultiColors (B)\\\\\\\",\\\\\\\"error\\\\\\\":{\\\\\\\"text\\\\\\\":\\\\\\\"JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"JavaException\\\\\\\",\\\\\\\"message\\\\\\\":\\\\\\\"java.lang.IllegalArgumentException: illegal color: #92dd48\\\\\\\",\\\\\\\"stack\\\\\\\":\\\\\\\"\\\\\\\\tat file:///android_asset/modules/__images__.js:444\\\\\\\\n\\\\\\\\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\\\\\\\\n\\\\\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:331\\\\\\\\n\\\\\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:232 (runGroup)\\\\\\\\n\\\\\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:327\\\\\\\\n\\\\\\\"},\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null,\\\\\\\"pointText\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":170,\\\"time\\\":1798776956658,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色开始\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":171,\\\"time\\\":1798776956660,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色未找到\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":172,\\\"time\\\":1798776956661,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3415] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"C\\\\\\\",\\\\\\\"seq\\\\\\\":3,\\\\\\\"purpose\\\\\\\":\\\\\\\"isolate parsed.region only; colors stay literal\\\\\\\",\\\\\\\"changedVariable\\\\\\\":\\\\\\\"region: parsed\\\\\\\",\\\\\\\"sources\\\\\\\":{\\\\\\\"firstColor\\\\\\\":\\\\\\\"handwrittenLiteral\\\\\\\",\\\\\\\"colors\\\\\\\":\\\\\\\"handwrittenLiteral\\\\\\\",\\\\\\\"region\\\\\\\":\\\\\\\"parsed\\\\\\\"},\\\\\\\"actualParams\\\\\\\":{\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"colorsType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"colorsLength\\\\\\\":8,\\\\\\\"colorsJson\\\\\\\":\\\\\\\"[[2,-27,\\\\\\\\\\\\\\\"#92dd48\\\\\\\\\\\\\\\"],[-87,-32,\\\\\\\\\\\\\\\"#caf069\\\\\\\\\\\\\\\"],[88,22,\\\\\\\\\\\\\\\"#8fcf48\\\\\\\\\\\\\\\"],[-80,36,\\\\\\\\\\\\\\\"#127410\\\\\\\\\\\\\\\"],[49,0,\\\\\\\\\\\\\\\"#51ab32\\\\\\\\\\\\\\\"],[50,72,\\\\\\\\\\\\\\\"#89323a\\\\\\\\\\\\\\\"],[-154,35,\\\\\\\\\\\\\\\"#bfb361\\\\\\\\\\\\\\\"],[-112,-43,\\\\\\\\\\\\\\\"#827542\\\\\\\\\\\\\\\"]]\\\\\\\",\\\\\\\"options\\\\\\\":{\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":50},\\\\\\\"optionsRegionType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"optionsRegionLength\\\\\\\":4,\\\\\\\"optionsRegionJson\\\\\\\":\\\\\\\"[240,870,240,110]\\\\\\\",\\\\\\\"optionsThreshold\\\\\\\":50,\\\\\\\"optionsThresholdType\\\\\\\":\\\\\\\"number\\\\\\\"},\\\\\\\"callPath\\\\\\\":\\\\\\\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\\\\\\\",\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"imageReadOk\\\\\\\":true,\\\\\\\"imageReadError\\\\\\\":null,\\\\\\\"imageRecycleAttempted\\\\\\\":true,\\\\\\\"imageRecycleOk\\\\\\\":true,\\\\\\\"recycleError\\\\\\\":null,\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\",\\\\\\\"caughtAt\\\\\\\":\\\\\\\"probe wrapper around imageTools.findMultiColors (C)\\\\\\\",\\\\\\\"error\\\\\\\":null,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null,\\\\\\\"pointText\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":173,\\\"time\\\":1798776956678,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色开始\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":174,\\\"time\\\":1798776956678,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3415] CASE_EXCEPTION: caseId=D, caughtAt=image.js.findMultiColors (D), name=JavaException, message=java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":175,\\\"time\\\":1798776956679,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3415] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"D\\\\\\\",\\\\\\\"seq\\\\\\\":4,\\\\\\\"purpose\\\\\\\":\\\\\\\"isolate rebuiltColors only; region stays literal\\\\\\\",\\\\\\\"changedVariable\\\\\\\":\\\\\\\"colors: rebuilt\\\\\\\",\\\\\\\"sources\\\\\\\":{\\\\\\\"firstColor\\\\\\\":\\\\\\\"handwrittenLiteral\\\\\\\",\\\\\\\"colors\\\\\\\":\\\\\\\"rebuilt\\\\\\\",\\\\\\\"region\\\\\\\":\\\\\\\"handwrittenLiteral\\\\\\\"},\\\\\\\"actualParams\\\\\\\":{\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"colorsType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"colorsLength\\\\\\\":8,\\\\\\\"colorsJson\\\\\\\":\\\\\\\"[[2,-27,\\\\\\\\\\\\\\\"#92dd48\\\\\\\\\\\\\\\"],[-87,-32,\\\\\\\\\\\\\\\"#caf069\\\\\\\\\\\\\\\"],[88,22,\\\\\\\\\\\\\\\"#8fcf48\\\\\\\\\\\\\\\"],[-80,36,\\\\\\\\\\\\\\\"#127410\\\\\\\\\\\\\\\"],[49,0,\\\\\\\\\\\\\\\"#51ab32\\\\\\\\\\\\\\\"],[50,72,\\\\\\\\\\\\\\\"#89323a\\\\\\\\\\\\\\\"],[-154,35,\\\\\\\\\\\\\\\"#bfb361\\\\\\\\\\\\\\\"],[-112,-43,\\\\\\\\\\\\\\\"#827542\\\\\\\\\\\\\\\"]]\\\\\\\",\\\\\\\"options\\\\\\\":{\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":50},\\\\\\\"optionsRegionType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"optionsRegionLength\\\\\\\":4,\\\\\\\"optionsRegionJson\\\\\\\":\\\\\\\"[240,870,240,110]\\\\\\\",\\\\\\\"optionsThreshold\\\\\\\":50,\\\\\\\"optionsThresholdType\\\\\\\":\\\\\\\"number\\\\\\\"},\\\\\\\"callPath\\\\\\\":\\\\\\\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\\\\\\\",\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"imageReadOk\\\\\\\":true,\\\\\\\"imageReadError\\\\\\\":null,\\\\\\\"imageRecycleAttempted\\\\\\\":true,\\\\\\\"imageRecycleOk\\\\\\\":true,\\\\\\\"recycleError\\\\\\\":null,\\\\\\\"status\\\\\\\":\\\\\\\"THREW\\\\\\\",\\\\\\\"caughtAt\\\\\\\":\\\\\\\"image.js.findMultiColors (D)\\\\\\\",\\\\\\\"error\\\\\\\":{\\\\\\\"text\\\\\\\":\\\\\\\"JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"JavaException\\\\\\\",\\\\\\\"message\\\\\\\":\\\\\\\"java.lang.IllegalArgumentException: illegal color: #92dd48\\\\\\\",\\\\\\\"stack\\\\\\\":\\\\\\\"\\\\\\\\tat file:///android_asset/modules/__images__.js:444\\\\\\\\n\\\\\\\\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\\\\\\\\n\\\\\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:415\\\\\\\\n\\\\\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:232 (runGroup)\\\\\\\\n\\\\\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:411\\\\\\\\n\\\\\\\"},\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null,\\\\\\\"pointText\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":176,\\\"time\\\":1798776956699,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色开始\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":177,\\\"time\\\":1798776956702,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色未找到\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":178,\\\"time\\\":1798776956703,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3415] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"E\\\\\\\",\\\\\\\"seq\\\\\\\":5,\\\\\\\"purpose\\\\\\\":\\\\\\\"isolate rebuiltRegion only; colors stay literal\\\\\\\",\\\\\\\"changedVariable\\\\\\\":\\\\\\\"region: rebuilt\\\\\\\",\\\\\\\"sources\\\\\\\":{\\\\\\\"firstColor\\\\\\\":\\\\\\\"handwrittenLiteral\\\\\\\",\\\\\\\"colors\\\\\\\":\\\\\\\"handwrittenLiteral\\\\\\\",\\\\\\\"region\\\\\\\":\\\\\\\"rebuilt\\\\\\\"},\\\\\\\"actualParams\\\\\\\":{\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"colorsType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"colorsLength\\\\\\\":8,\\\\\\\"colorsJson\\\\\\\":\\\\\\\"[[2,-27,\\\\\\\\\\\\\\\"#92dd48\\\\\\\\\\\\\\\"],[-87,-32,\\\\\\\\\\\\\\\"#caf069\\\\\\\\\\\\\\\"],[88,22,\\\\\\\\\\\\\\\"#8fcf48\\\\\\\\\\\\\\\"],[-80,36,\\\\\\\\\\\\\\\"#127410\\\\\\\\\\\\\\\"],[49,0,\\\\\\\\\\\\\\\"#51ab32\\\\\\\\\\\\\\\"],[50,72,\\\\\\\\\\\\\\\"#89323a\\\\\\\\\\\\\\\"],[-154,35,\\\\\\\\\\\\\\\"#bfb361\\\\\\\\\\\\\\\"],[-112,-43,\\\\\\\\\\\\\\\"#827542\\\\\\\\\\\\\\\"]]\\\\\\\",\\\\\\\"options\\\\\\\":{\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":50},\\\\\\\"optionsRegionType\\\\\\\":\\\\\\\"array\\\\\\\",\\\\\\\"optionsRegionLength\\\\\\\":4,\\\\\\\"optionsRegionJson\\\\\\\":\\\\\\\"[240,870,240,110]\\\\\\\",\\\\\\\"optionsThreshold\\\\\\\":50,\\\\\\\"optionsThresholdType\\\\\\\":\\\\\\\"number\\\\\\\"},\\\\\\\"callPath\\\\\\\":\\\\\\\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\\\\\\\",\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"imageReadOk\\\\\\\":true,\\\\\\\"imageReadError\\\\\\\":null,\\\\\\\"imageRecycleAttempted\\\\\\\":true,\\\\\\\"imageRecycleOk\\\\\\\":true,\\\\\\\"recycleError\\\\\\\":null,\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\",\\\\\\\"caughtAt\\\\\\\":\\\\\\\"probe wrapper around imageTools.findMultiColors (E)\\\\\\\",\\\\\\\"error\\\\\\\":null,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null,\\\\\\\"pointText\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":179,\\\"time\\\":1798776956703,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3415] GROUP_COUNT: 5\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":180,\\\"time\\\":1798776956703,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3415] STATUS: ALL_GROUPS_DONE\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8},{\\\"id\\\":181,\\\"time\\\":1798776956704,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3415] END\\\",\\\"thread\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"threadName\\\":\\\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\\\",\\\"scriptExecutionId\\\":8}],\\\"consoleCount\\\":22,\\\"consoleTruncated\\\":false}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"executionId\":8,\"scriptExecutionId\":8,\"name\":\"phase-3.4.15-colors-region-isolation.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":268,\"resultReported\":false,\"console\":[{\"id\":160,\"time\":1798776956571,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":161,\"time\":1798776956577,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] START\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":162,\"time\":1798776956595,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] PARSED: {\\\"parseOk\\\":true,\\\"parseError\\\":null,\\\"rawHelperUnchanged\\\":\\\"\\\\\\\"#55b335\\\\\\\",[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],{region:[240,870,240,110],threshold:[26]}\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colorsType\\\":\\\"array\\\",\\\"colorsLength\\\":8,\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"regionType\\\":\\\"array\\\",\\\"regionLength\\\":4,\\\"region\\\":[240,870,240,110],\\\"thresholdType\\\":\\\"number\\\",\\\"thresholdValue\\\":26}\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":163,\"time\":1798776956596,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] REBUILT: {\\\"rebuildOk\\\":true,\\\"rebuildError\\\":null,\\\"rebuiltColors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"rebuiltRegion\\\":[240,870,240,110]}\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":164,\"time\":1798776956615,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":165,\"time\":1798776956619,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色未找到\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":166,\"time\":1798776956620,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] CASE: {\\\"caseId\\\":\\\"A\\\",\\\"seq\\\":1,\\\"purpose\\\":\\\"baseline: literal colors + literal region\\\",\\\"changedVariable\\\":\\\"none\\\",\\\"sources\\\":{\\\"firstColor\\\":\\\"handwrittenLiteral\\\",\\\"colors\\\":\\\"handwrittenLiteral\\\",\\\"region\\\":\\\"handwrittenLiteral\\\"},\\\"actualParams\\\":{\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"colorsType\\\":\\\"array\\\",\\\"colorsLength\\\":8,\\\"colorsJson\\\":\\\"[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]]\\\",\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50},\\\"optionsRegionType\\\":\\\"array\\\",\\\"optionsRegionLength\\\":4,\\\"optionsRegionJson\\\":\\\"[240,870,240,110]\\\",\\\"optionsThreshold\\\":50,\\\"optionsThresholdType\\\":\\\"number\\\"},\\\"callPath\\\":\\\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\\\",\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":\\\"probe wrapper around imageTools.findMultiColors (A)\\\",\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null,\\\"pointText\\\":null}\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":167,\"time\":1798776956639,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":168,\"time\":1798776956640,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] CASE_EXCEPTION: caseId=B, caughtAt=image.js.findMultiColors (B), name=JavaException, message=java.lang.IllegalArgumentException: illegal color: #92dd48\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":169,\"time\":1798776956641,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] CASE: {\\\"caseId\\\":\\\"B\\\",\\\"seq\\\":2,\\\"purpose\\\":\\\"isolate parsed.colors only; region stays literal\\\",\\\"changedVariable\\\":\\\"colors: parsed\\\",\\\"sources\\\":{\\\"firstColor\\\":\\\"handwrittenLiteral\\\",\\\"colors\\\":\\\"parsed\\\",\\\"region\\\":\\\"handwrittenLiteral\\\"},\\\"actualParams\\\":{\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"colorsType\\\":\\\"array\\\",\\\"colorsLength\\\":8,\\\"colorsJson\\\":\\\"[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]]\\\",\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50},\\\"optionsRegionType\\\":\\\"array\\\",\\\"optionsRegionLength\\\":4,\\\"optionsRegionJson\\\":\\\"[240,870,240,110]\\\",\\\"optionsThreshold\\\":50,\\\"optionsThresholdType\\\":\\\"number\\\"},\\\"callPath\\\":\\\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\\\",\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"THREW\\\",\\\"caughtAt\\\":\\\"image.js.findMultiColors (B)\\\",\\\"error\\\":{\\\"text\\\":\\\"JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"name\\\":\\\"JavaException\\\",\\\"message\\\":\\\"java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"stack\\\":\\\"\\\\tat file:///android_asset/modules/__images__.js:444\\\\n\\\\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:331\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:232 (runGroup)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:327\\\\n\\\"},\\\"x\\\":null,\\\"y\\\":null,\\\"pointText\\\":null}\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":170,\"time\":1798776956658,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":171,\"time\":1798776956660,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色未找到\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":172,\"time\":1798776956661,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] CASE: {\\\"caseId\\\":\\\"C\\\",\\\"seq\\\":3,\\\"purpose\\\":\\\"isolate parsed.region only; colors stay literal\\\",\\\"changedVariable\\\":\\\"region: parsed\\\",\\\"sources\\\":{\\\"firstColor\\\":\\\"handwrittenLiteral\\\",\\\"colors\\\":\\\"handwrittenLiteral\\\",\\\"region\\\":\\\"parsed\\\"},\\\"actualParams\\\":{\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"colorsType\\\":\\\"array\\\",\\\"colorsLength\\\":8,\\\"colorsJson\\\":\\\"[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]]\\\",\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50},\\\"optionsRegionType\\\":\\\"array\\\",\\\"optionsRegionLength\\\":4,\\\"optionsRegionJson\\\":\\\"[240,870,240,110]\\\",\\\"optionsThreshold\\\":50,\\\"optionsThresholdType\\\":\\\"number\\\"},\\\"callPath\\\":\\\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\\\",\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":\\\"probe wrapper around imageTools.findMultiColors (C)\\\",\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null,\\\"pointText\\\":null}\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":173,\"time\":1798776956678,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":174,\"time\":1798776956678,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] CASE_EXCEPTION: caseId=D, caughtAt=image.js.findMultiColors (D), name=JavaException, message=java.lang.IllegalArgumentException: illegal color: #92dd48\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":175,\"time\":1798776956679,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] CASE: {\\\"caseId\\\":\\\"D\\\",\\\"seq\\\":4,\\\"purpose\\\":\\\"isolate rebuiltColors only; region stays literal\\\",\\\"changedVariable\\\":\\\"colors: rebuilt\\\",\\\"sources\\\":{\\\"firstColor\\\":\\\"handwrittenLiteral\\\",\\\"colors\\\":\\\"rebuilt\\\",\\\"region\\\":\\\"handwrittenLiteral\\\"},\\\"actualParams\\\":{\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"colorsType\\\":\\\"array\\\",\\\"colorsLength\\\":8,\\\"colorsJson\\\":\\\"[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]]\\\",\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50},\\\"optionsRegionType\\\":\\\"array\\\",\\\"optionsRegionLength\\\":4,\\\"optionsRegionJson\\\":\\\"[240,870,240,110]\\\",\\\"optionsThreshold\\\":50,\\\"optionsThresholdType\\\":\\\"number\\\"},\\\"callPath\\\":\\\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\\\",\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"THREW\\\",\\\"caughtAt\\\":\\\"image.js.findMultiColors (D)\\\",\\\"error\\\":{\\\"text\\\":\\\"JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"name\\\":\\\"JavaException\\\",\\\"message\\\":\\\"java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"stack\\\":\\\"\\\\tat file:///android_asset/modules/__images__.js:444\\\\n\\\\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:415\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:232 (runGroup)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:411\\\\n\\\"},\\\"x\\\":null,\\\"y\\\":null,\\\"pointText\\\":null}\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":176,\"time\":1798776956699,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":177,\"time\":1798776956702,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色未找到\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":178,\"time\":1798776956703,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] CASE: {\\\"caseId\\\":\\\"E\\\",\\\"seq\\\":5,\\\"purpose\\\":\\\"isolate rebuiltRegion only; colors stay literal\\\",\\\"changedVariable\\\":\\\"region: rebuilt\\\",\\\"sources\\\":{\\\"firstColor\\\":\\\"handwrittenLiteral\\\",\\\"colors\\\":\\\"handwrittenLiteral\\\",\\\"region\\\":\\\"rebuilt\\\"},\\\"actualParams\\\":{\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"colorsType\\\":\\\"array\\\",\\\"colorsLength\\\":8,\\\"colorsJson\\\":\\\"[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]]\\\",\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50},\\\"optionsRegionType\\\":\\\"array\\\",\\\"optionsRegionLength\\\":4,\\\"optionsRegionJson\\\":\\\"[240,870,240,110]\\\",\\\"optionsThreshold\\\":50,\\\"optionsThresholdType\\\":\\\"number\\\"},\\\"callPath\\\":\\\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\\\",\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":\\\"probe wrapper around imageTools.findMultiColors (E)\\\",\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null,\\\"pointText\\\":null}\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":179,\"time\":1798776956703,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] GROUP_COUNT: 5\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":180,\"time\":1798776956703,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] STATUS: ALL_GROUPS_DONE\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":181,\"time\":1798776956704,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] END\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8}],\"consoleCount\":22,\"consoleTruncated\":false}},\"jsonrpc\":\"2.0\"}\n\n",
+    "parsedResponse": {
+      "id": 8,
+      "result": {
+        "content": [
+          {
+            "text": "{\"executionId\":8,\"scriptExecutionId\":8,\"name\":\"phase-3.4.15-colors-region-isolation.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":268,\"resultReported\":false,\"console\":[{\"id\":160,\"time\":1798776956571,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":161,\"time\":1798776956577,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] START\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":162,\"time\":1798776956595,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] PARSED: {\\\"parseOk\\\":true,\\\"parseError\\\":null,\\\"rawHelperUnchanged\\\":\\\"\\\\\\\"#55b335\\\\\\\",[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],{region:[240,870,240,110],threshold:[26]}\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colorsType\\\":\\\"array\\\",\\\"colorsLength\\\":8,\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"regionType\\\":\\\"array\\\",\\\"regionLength\\\":4,\\\"region\\\":[240,870,240,110],\\\"thresholdType\\\":\\\"number\\\",\\\"thresholdValue\\\":26}\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":163,\"time\":1798776956596,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] REBUILT: {\\\"rebuildOk\\\":true,\\\"rebuildError\\\":null,\\\"rebuiltColors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"rebuiltRegion\\\":[240,870,240,110]}\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":164,\"time\":1798776956615,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":165,\"time\":1798776956619,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色未找到\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":166,\"time\":1798776956620,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] CASE: {\\\"caseId\\\":\\\"A\\\",\\\"seq\\\":1,\\\"purpose\\\":\\\"baseline: literal colors + literal region\\\",\\\"changedVariable\\\":\\\"none\\\",\\\"sources\\\":{\\\"firstColor\\\":\\\"handwrittenLiteral\\\",\\\"colors\\\":\\\"handwrittenLiteral\\\",\\\"region\\\":\\\"handwrittenLiteral\\\"},\\\"actualParams\\\":{\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"colorsType\\\":\\\"array\\\",\\\"colorsLength\\\":8,\\\"colorsJson\\\":\\\"[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]]\\\",\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50},\\\"optionsRegionType\\\":\\\"array\\\",\\\"optionsRegionLength\\\":4,\\\"optionsRegionJson\\\":\\\"[240,870,240,110]\\\",\\\"optionsThreshold\\\":50,\\\"optionsThresholdType\\\":\\\"number\\\"},\\\"callPath\\\":\\\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\\\",\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":\\\"probe wrapper around imageTools.findMultiColors (A)\\\",\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null,\\\"pointText\\\":null}\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":167,\"time\":1798776956639,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":168,\"time\":1798776956640,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] CASE_EXCEPTION: caseId=B, caughtAt=image.js.findMultiColors (B), name=JavaException, message=java.lang.IllegalArgumentException: illegal color: #92dd48\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":169,\"time\":1798776956641,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] CASE: {\\\"caseId\\\":\\\"B\\\",\\\"seq\\\":2,\\\"purpose\\\":\\\"isolate parsed.colors only; region stays literal\\\",\\\"changedVariable\\\":\\\"colors: parsed\\\",\\\"sources\\\":{\\\"firstColor\\\":\\\"handwrittenLiteral\\\",\\\"colors\\\":\\\"parsed\\\",\\\"region\\\":\\\"handwrittenLiteral\\\"},\\\"actualParams\\\":{\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"colorsType\\\":\\\"array\\\",\\\"colorsLength\\\":8,\\\"colorsJson\\\":\\\"[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]]\\\",\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50},\\\"optionsRegionType\\\":\\\"array\\\",\\\"optionsRegionLength\\\":4,\\\"optionsRegionJson\\\":\\\"[240,870,240,110]\\\",\\\"optionsThreshold\\\":50,\\\"optionsThresholdType\\\":\\\"number\\\"},\\\"callPath\\\":\\\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\\\",\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"THREW\\\",\\\"caughtAt\\\":\\\"image.js.findMultiColors (B)\\\",\\\"error\\\":{\\\"text\\\":\\\"JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"name\\\":\\\"JavaException\\\",\\\"message\\\":\\\"java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"stack\\\":\\\"\\\\tat file:///android_asset/modules/__images__.js:444\\\\n\\\\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:331\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:232 (runGroup)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:327\\\\n\\\"},\\\"x\\\":null,\\\"y\\\":null,\\\"pointText\\\":null}\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":170,\"time\":1798776956658,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":171,\"time\":1798776956660,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色未找到\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":172,\"time\":1798776956661,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] CASE: {\\\"caseId\\\":\\\"C\\\",\\\"seq\\\":3,\\\"purpose\\\":\\\"isolate parsed.region only; colors stay literal\\\",\\\"changedVariable\\\":\\\"region: parsed\\\",\\\"sources\\\":{\\\"firstColor\\\":\\\"handwrittenLiteral\\\",\\\"colors\\\":\\\"handwrittenLiteral\\\",\\\"region\\\":\\\"parsed\\\"},\\\"actualParams\\\":{\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"colorsType\\\":\\\"array\\\",\\\"colorsLength\\\":8,\\\"colorsJson\\\":\\\"[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]]\\\",\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50},\\\"optionsRegionType\\\":\\\"array\\\",\\\"optionsRegionLength\\\":4,\\\"optionsRegionJson\\\":\\\"[240,870,240,110]\\\",\\\"optionsThreshold\\\":50,\\\"optionsThresholdType\\\":\\\"number\\\"},\\\"callPath\\\":\\\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\\\",\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":\\\"probe wrapper around imageTools.findMultiColors (C)\\\",\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null,\\\"pointText\\\":null}\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":173,\"time\":1798776956678,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":174,\"time\":1798776956678,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] CASE_EXCEPTION: caseId=D, caughtAt=image.js.findMultiColors (D), name=JavaException, message=java.lang.IllegalArgumentException: illegal color: #92dd48\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":175,\"time\":1798776956679,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] CASE: {\\\"caseId\\\":\\\"D\\\",\\\"seq\\\":4,\\\"purpose\\\":\\\"isolate rebuiltColors only; region stays literal\\\",\\\"changedVariable\\\":\\\"colors: rebuilt\\\",\\\"sources\\\":{\\\"firstColor\\\":\\\"handwrittenLiteral\\\",\\\"colors\\\":\\\"rebuilt\\\",\\\"region\\\":\\\"handwrittenLiteral\\\"},\\\"actualParams\\\":{\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"colorsType\\\":\\\"array\\\",\\\"colorsLength\\\":8,\\\"colorsJson\\\":\\\"[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]]\\\",\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50},\\\"optionsRegionType\\\":\\\"array\\\",\\\"optionsRegionLength\\\":4,\\\"optionsRegionJson\\\":\\\"[240,870,240,110]\\\",\\\"optionsThreshold\\\":50,\\\"optionsThresholdType\\\":\\\"number\\\"},\\\"callPath\\\":\\\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\\\",\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"THREW\\\",\\\"caughtAt\\\":\\\"image.js.findMultiColors (D)\\\",\\\"error\\\":{\\\"text\\\":\\\"JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"name\\\":\\\"JavaException\\\",\\\"message\\\":\\\"java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"stack\\\":\\\"\\\\tat file:///android_asset/modules/__images__.js:444\\\\n\\\\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:415\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:232 (runGroup)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:411\\\\n\\\"},\\\"x\\\":null,\\\"y\\\":null,\\\"pointText\\\":null}\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":176,\"time\":1798776956699,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":177,\"time\":1798776956702,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色未找到\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":178,\"time\":1798776956703,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] CASE: {\\\"caseId\\\":\\\"E\\\",\\\"seq\\\":5,\\\"purpose\\\":\\\"isolate rebuiltRegion only; colors stay literal\\\",\\\"changedVariable\\\":\\\"region: rebuilt\\\",\\\"sources\\\":{\\\"firstColor\\\":\\\"handwrittenLiteral\\\",\\\"colors\\\":\\\"handwrittenLiteral\\\",\\\"region\\\":\\\"rebuilt\\\"},\\\"actualParams\\\":{\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"colorsType\\\":\\\"array\\\",\\\"colorsLength\\\":8,\\\"colorsJson\\\":\\\"[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]]\\\",\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50},\\\"optionsRegionType\\\":\\\"array\\\",\\\"optionsRegionLength\\\":4,\\\"optionsRegionJson\\\":\\\"[240,870,240,110]\\\",\\\"optionsThreshold\\\":50,\\\"optionsThresholdType\\\":\\\"number\\\"},\\\"callPath\\\":\\\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\\\",\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageReadError\\\":null,\\\"imageRecycleAttempted\\\":true,\\\"imageRecycleOk\\\":true,\\\"recycleError\\\":null,\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":\\\"probe wrapper around imageTools.findMultiColors (E)\\\",\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null,\\\"pointText\\\":null}\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":179,\"time\":1798776956703,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] GROUP_COUNT: 5\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":180,\"time\":1798776956703,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] STATUS: ALL_GROUPS_DONE\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8},{\"id\":181,\"time\":1798776956704,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3415] END\",\"thread\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"threadName\":\"Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js\",\"scriptExecutionId\":8}],\"consoleCount\":22,\"consoleTruncated\":false}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "executionId": 8,
+          "scriptExecutionId": 8,
+          "name": "phase-3.4.15-colors-region-isolation.js",
+          "engine": "rhino",
+          "workingDirectory": "/storage/emulated/0/botjs/mcp",
+          "status": "finished",
+          "waited": true,
+          "waitMs": 60000,
+          "durationMs": 268,
+          "resultReported": false,
+          "console": [
+            {
+              "id": 160,
+              "time": 1798776956571,
+              "level": "trace",
+              "levelName": "TRACE",
+              "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 161,
+              "time": 1798776956577,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3415] START",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 162,
+              "time": 1798776956595,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3415] PARSED: {\"parseOk\":true,\"parseError\":null,\"rawHelperUnchanged\":\"\\\"#55b335\\\",[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],{region:[240,870,240,110],threshold:[26]}\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colorsType\":\"array\",\"colorsLength\":8,\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"regionType\":\"array\",\"regionLength\":4,\"region\":[240,870,240,110],\"thresholdType\":\"number\",\"thresholdValue\":26}",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 163,
+              "time": 1798776956596,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3415] REBUILT: {\"rebuildOk\":true,\"rebuildError\":null,\"rebuiltColors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"rebuiltRegion\":[240,870,240,110]}",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 164,
+              "time": 1798776956615,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色开始",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 165,
+              "time": 1798776956619,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色未找到",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 166,
+              "time": 1798776956620,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3415] CASE: {\"caseId\":\"A\",\"seq\":1,\"purpose\":\"baseline: literal colors + literal region\",\"changedVariable\":\"none\",\"sources\":{\"firstColor\":\"handwrittenLiteral\",\"colors\":\"handwrittenLiteral\",\"region\":\"handwrittenLiteral\"},\"actualParams\":{\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"colorsType\":\"array\",\"colorsLength\":8,\"colorsJson\":\"[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]]\",\"options\":{\"region\":[240,870,240,110],\"threshold\":50},\"optionsRegionType\":\"array\",\"optionsRegionLength\":4,\"optionsRegionJson\":\"[240,870,240,110]\",\"optionsThreshold\":50,\"optionsThresholdType\":\"number\"},\"callPath\":\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\",\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"RETURN_NULL\",\"caughtAt\":\"probe wrapper around imageTools.findMultiColors (A)\",\"error\":null,\"x\":null,\"y\":null,\"pointText\":null}",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 167,
+              "time": 1798776956639,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色开始",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 168,
+              "time": 1798776956640,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3415] CASE_EXCEPTION: caseId=B, caughtAt=image.js.findMultiColors (B), name=JavaException, message=java.lang.IllegalArgumentException: illegal color: #92dd48",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 169,
+              "time": 1798776956641,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3415] CASE: {\"caseId\":\"B\",\"seq\":2,\"purpose\":\"isolate parsed.colors only; region stays literal\",\"changedVariable\":\"colors: parsed\",\"sources\":{\"firstColor\":\"handwrittenLiteral\",\"colors\":\"parsed\",\"region\":\"handwrittenLiteral\"},\"actualParams\":{\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"colorsType\":\"array\",\"colorsLength\":8,\"colorsJson\":\"[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]]\",\"options\":{\"region\":[240,870,240,110],\"threshold\":50},\"optionsRegionType\":\"array\",\"optionsRegionLength\":4,\"optionsRegionJson\":\"[240,870,240,110]\",\"optionsThreshold\":50,\"optionsThresholdType\":\"number\"},\"callPath\":\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\",\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"THREW\",\"caughtAt\":\"image.js.findMultiColors (B)\",\"error\":{\"text\":\"JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"name\":\"JavaException\",\"message\":\"java.lang.IllegalArgumentException: illegal color: #92dd48\",\"stack\":\"\\tat file:///android_asset/modules/__images__.js:444\\n\\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:331\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:232 (runGroup)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:327\\n\"},\"x\":null,\"y\":null,\"pointText\":null}",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 170,
+              "time": 1798776956658,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色开始",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 171,
+              "time": 1798776956660,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色未找到",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 172,
+              "time": 1798776956661,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3415] CASE: {\"caseId\":\"C\",\"seq\":3,\"purpose\":\"isolate parsed.region only; colors stay literal\",\"changedVariable\":\"region: parsed\",\"sources\":{\"firstColor\":\"handwrittenLiteral\",\"colors\":\"handwrittenLiteral\",\"region\":\"parsed\"},\"actualParams\":{\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"colorsType\":\"array\",\"colorsLength\":8,\"colorsJson\":\"[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]]\",\"options\":{\"region\":[240,870,240,110],\"threshold\":50},\"optionsRegionType\":\"array\",\"optionsRegionLength\":4,\"optionsRegionJson\":\"[240,870,240,110]\",\"optionsThreshold\":50,\"optionsThresholdType\":\"number\"},\"callPath\":\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\",\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"RETURN_NULL\",\"caughtAt\":\"probe wrapper around imageTools.findMultiColors (C)\",\"error\":null,\"x\":null,\"y\":null,\"pointText\":null}",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 173,
+              "time": 1798776956678,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色开始",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 174,
+              "time": 1798776956678,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3415] CASE_EXCEPTION: caseId=D, caughtAt=image.js.findMultiColors (D), name=JavaException, message=java.lang.IllegalArgumentException: illegal color: #92dd48",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 175,
+              "time": 1798776956679,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3415] CASE: {\"caseId\":\"D\",\"seq\":4,\"purpose\":\"isolate rebuiltColors only; region stays literal\",\"changedVariable\":\"colors: rebuilt\",\"sources\":{\"firstColor\":\"handwrittenLiteral\",\"colors\":\"rebuilt\",\"region\":\"handwrittenLiteral\"},\"actualParams\":{\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"colorsType\":\"array\",\"colorsLength\":8,\"colorsJson\":\"[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]]\",\"options\":{\"region\":[240,870,240,110],\"threshold\":50},\"optionsRegionType\":\"array\",\"optionsRegionLength\":4,\"optionsRegionJson\":\"[240,870,240,110]\",\"optionsThreshold\":50,\"optionsThresholdType\":\"number\"},\"callPath\":\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\",\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"THREW\",\"caughtAt\":\"image.js.findMultiColors (D)\",\"error\":{\"text\":\"JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"name\":\"JavaException\",\"message\":\"java.lang.IllegalArgumentException: illegal color: #92dd48\",\"stack\":\"\\tat file:///android_asset/modules/__images__.js:444\\n\\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:415\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:232 (runGroup)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:411\\n\"},\"x\":null,\"y\":null,\"pointText\":null}",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 176,
+              "time": 1798776956699,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色开始",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 177,
+              "time": 1798776956702,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色未找到",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 178,
+              "time": 1798776956703,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3415] CASE: {\"caseId\":\"E\",\"seq\":5,\"purpose\":\"isolate rebuiltRegion only; colors stay literal\",\"changedVariable\":\"region: rebuilt\",\"sources\":{\"firstColor\":\"handwrittenLiteral\",\"colors\":\"handwrittenLiteral\",\"region\":\"rebuilt\"},\"actualParams\":{\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"colorsType\":\"array\",\"colorsLength\":8,\"colorsJson\":\"[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]]\",\"options\":{\"region\":[240,870,240,110],\"threshold\":50},\"optionsRegionType\":\"array\",\"optionsRegionLength\":4,\"optionsRegionJson\":\"[240,870,240,110]\",\"optionsThreshold\":50,\"optionsThresholdType\":\"number\"},\"callPath\":\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\",\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"RETURN_NULL\",\"caughtAt\":\"probe wrapper around imageTools.findMultiColors (E)\",\"error\":null,\"x\":null,\"y\":null,\"pointText\":null}",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 179,
+              "time": 1798776956703,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3415] GROUP_COUNT: 5",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 180,
+              "time": 1798776956703,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3415] STATUS: ALL_GROUPS_DONE",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            },
+            {
+              "id": 181,
+              "time": 1798776956704,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3415] END",
+              "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+              "scriptExecutionId": 8
+            }
+          ],
+          "consoleCount": 22,
+          "consoleTruncated": false
+        }
+      },
+      "jsonrpc": "2.0"
+    },
+    "executionSummary": {
+      "executionId": 8,
+      "scriptExecutionId": 8,
+      "name": "phase-3.4.15-colors-region-isolation.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 268,
+      "resultReported": false,
+      "consoleCount": 22,
+      "consoleTruncated": false,
+      "isError": false
+    },
+    "consoleWithLocalTime": [
+      {
+        "id": 160,
+        "time": 1798776956571,
+        "level": "trace",
+        "levelName": "TRACE",
+        "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.571"
+      },
+      {
+        "id": 161,
+        "time": 1798776956577,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3415] START",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.577"
+      },
+      {
+        "id": 162,
+        "time": 1798776956595,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3415] PARSED: {\"parseOk\":true,\"parseError\":null,\"rawHelperUnchanged\":\"\\\"#55b335\\\",[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],{region:[240,870,240,110],threshold:[26]}\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colorsType\":\"array\",\"colorsLength\":8,\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"regionType\":\"array\",\"regionLength\":4,\"region\":[240,870,240,110],\"thresholdType\":\"number\",\"thresholdValue\":26}",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.595"
+      },
+      {
+        "id": 163,
+        "time": 1798776956596,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3415] REBUILT: {\"rebuildOk\":true,\"rebuildError\":null,\"rebuiltColors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"rebuiltRegion\":[240,870,240,110]}",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.596"
+      },
+      {
+        "id": 164,
+        "time": 1798776956615,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色开始",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.615"
+      },
+      {
+        "id": 165,
+        "time": 1798776956619,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色未找到",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.619"
+      },
+      {
+        "id": 166,
+        "time": 1798776956620,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3415] CASE: {\"caseId\":\"A\",\"seq\":1,\"purpose\":\"baseline: literal colors + literal region\",\"changedVariable\":\"none\",\"sources\":{\"firstColor\":\"handwrittenLiteral\",\"colors\":\"handwrittenLiteral\",\"region\":\"handwrittenLiteral\"},\"actualParams\":{\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"colorsType\":\"array\",\"colorsLength\":8,\"colorsJson\":\"[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]]\",\"options\":{\"region\":[240,870,240,110],\"threshold\":50},\"optionsRegionType\":\"array\",\"optionsRegionLength\":4,\"optionsRegionJson\":\"[240,870,240,110]\",\"optionsThreshold\":50,\"optionsThresholdType\":\"number\"},\"callPath\":\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\",\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"RETURN_NULL\",\"caughtAt\":\"probe wrapper around imageTools.findMultiColors (A)\",\"error\":null,\"x\":null,\"y\":null,\"pointText\":null}",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.620"
+      },
+      {
+        "id": 167,
+        "time": 1798776956639,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色开始",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.639"
+      },
+      {
+        "id": 168,
+        "time": 1798776956640,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3415] CASE_EXCEPTION: caseId=B, caughtAt=image.js.findMultiColors (B), name=JavaException, message=java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.640"
+      },
+      {
+        "id": 169,
+        "time": 1798776956641,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3415] CASE: {\"caseId\":\"B\",\"seq\":2,\"purpose\":\"isolate parsed.colors only; region stays literal\",\"changedVariable\":\"colors: parsed\",\"sources\":{\"firstColor\":\"handwrittenLiteral\",\"colors\":\"parsed\",\"region\":\"handwrittenLiteral\"},\"actualParams\":{\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"colorsType\":\"array\",\"colorsLength\":8,\"colorsJson\":\"[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]]\",\"options\":{\"region\":[240,870,240,110],\"threshold\":50},\"optionsRegionType\":\"array\",\"optionsRegionLength\":4,\"optionsRegionJson\":\"[240,870,240,110]\",\"optionsThreshold\":50,\"optionsThresholdType\":\"number\"},\"callPath\":\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\",\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"THREW\",\"caughtAt\":\"image.js.findMultiColors (B)\",\"error\":{\"text\":\"JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"name\":\"JavaException\",\"message\":\"java.lang.IllegalArgumentException: illegal color: #92dd48\",\"stack\":\"\\tat file:///android_asset/modules/__images__.js:444\\n\\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:331\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:232 (runGroup)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:327\\n\"},\"x\":null,\"y\":null,\"pointText\":null}",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.641"
+      },
+      {
+        "id": 170,
+        "time": 1798776956658,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色开始",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.658"
+      },
+      {
+        "id": 171,
+        "time": 1798776956660,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色未找到",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.660"
+      },
+      {
+        "id": 172,
+        "time": 1798776956661,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3415] CASE: {\"caseId\":\"C\",\"seq\":3,\"purpose\":\"isolate parsed.region only; colors stay literal\",\"changedVariable\":\"region: parsed\",\"sources\":{\"firstColor\":\"handwrittenLiteral\",\"colors\":\"handwrittenLiteral\",\"region\":\"parsed\"},\"actualParams\":{\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"colorsType\":\"array\",\"colorsLength\":8,\"colorsJson\":\"[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]]\",\"options\":{\"region\":[240,870,240,110],\"threshold\":50},\"optionsRegionType\":\"array\",\"optionsRegionLength\":4,\"optionsRegionJson\":\"[240,870,240,110]\",\"optionsThreshold\":50,\"optionsThresholdType\":\"number\"},\"callPath\":\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\",\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"RETURN_NULL\",\"caughtAt\":\"probe wrapper around imageTools.findMultiColors (C)\",\"error\":null,\"x\":null,\"y\":null,\"pointText\":null}",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.661"
+      },
+      {
+        "id": 173,
+        "time": 1798776956678,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色开始",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.678"
+      },
+      {
+        "id": 174,
+        "time": 1798776956678,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3415] CASE_EXCEPTION: caseId=D, caughtAt=image.js.findMultiColors (D), name=JavaException, message=java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.678"
+      },
+      {
+        "id": 175,
+        "time": 1798776956679,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3415] CASE: {\"caseId\":\"D\",\"seq\":4,\"purpose\":\"isolate rebuiltColors only; region stays literal\",\"changedVariable\":\"colors: rebuilt\",\"sources\":{\"firstColor\":\"handwrittenLiteral\",\"colors\":\"rebuilt\",\"region\":\"handwrittenLiteral\"},\"actualParams\":{\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"colorsType\":\"array\",\"colorsLength\":8,\"colorsJson\":\"[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]]\",\"options\":{\"region\":[240,870,240,110],\"threshold\":50},\"optionsRegionType\":\"array\",\"optionsRegionLength\":4,\"optionsRegionJson\":\"[240,870,240,110]\",\"optionsThreshold\":50,\"optionsThresholdType\":\"number\"},\"callPath\":\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\",\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"THREW\",\"caughtAt\":\"image.js.findMultiColors (D)\",\"error\":{\"text\":\"JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"name\":\"JavaException\",\"message\":\"java.lang.IllegalArgumentException: illegal color: #92dd48\",\"stack\":\"\\tat file:///android_asset/modules/__images__.js:444\\n\\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:415\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:232 (runGroup)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:411\\n\"},\"x\":null,\"y\":null,\"pointText\":null}",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.679"
+      },
+      {
+        "id": 176,
+        "time": 1798776956699,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色开始",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.699"
+      },
+      {
+        "id": 177,
+        "time": 1798776956702,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色未找到",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.702"
+      },
+      {
+        "id": 178,
+        "time": 1798776956703,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3415] CASE: {\"caseId\":\"E\",\"seq\":5,\"purpose\":\"isolate rebuiltRegion only; colors stay literal\",\"changedVariable\":\"region: rebuilt\",\"sources\":{\"firstColor\":\"handwrittenLiteral\",\"colors\":\"handwrittenLiteral\",\"region\":\"rebuilt\"},\"actualParams\":{\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"colorsType\":\"array\",\"colorsLength\":8,\"colorsJson\":\"[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]]\",\"options\":{\"region\":[240,870,240,110],\"threshold\":50},\"optionsRegionType\":\"array\",\"optionsRegionLength\":4,\"optionsRegionJson\":\"[240,870,240,110]\",\"optionsThreshold\":50,\"optionsThresholdType\":\"number\"},\"callPath\":\"imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})\",\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageReadError\":null,\"imageRecycleAttempted\":true,\"imageRecycleOk\":true,\"recycleError\":null,\"status\":\"RETURN_NULL\",\"caughtAt\":\"probe wrapper around imageTools.findMultiColors (E)\",\"error\":null,\"x\":null,\"y\":null,\"pointText\":null}",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.703"
+      },
+      {
+        "id": 179,
+        "time": 1798776956703,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3415] GROUP_COUNT: 5",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.703"
+      },
+      {
+        "id": 180,
+        "time": 1798776956703,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3415] STATUS: ALL_GROUPS_DONE",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.703"
+      },
+      {
+        "id": 181,
+        "time": 1798776956704,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3415] END",
+        "thread": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "threadName": "Script-8 Main [/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js",
+        "scriptExecutionId": 8,
+        "timeLocal": "2027-01-01 12:15:56.704"
+      }
+    ]
+  },
+  "parsedHelper": {
+    "logRef": {
+      "consoleId": 162,
+      "timeLocal": "2027-01-01 12:15:56.595"
+    },
+    "summary": {
+      "parseOk": true,
+      "parseError": null,
+      "rawHelperUnchanged": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}",
+      "firstColor": "#55b335",
+      "firstColorType": "string",
+      "colorsType": "array",
+      "colorsLength": 8,
+      "colors": [
+        [
+          2,
+          -27,
+          "#92dd48"
+        ],
+        [
+          -87,
+          -32,
+          "#caf069"
+        ],
+        [
+          88,
+          22,
+          "#8fcf48"
+        ],
+        [
+          -80,
+          36,
+          "#127410"
+        ],
+        [
+          49,
+          0,
+          "#51ab32"
+        ],
+        [
+          50,
+          72,
+          "#89323a"
+        ],
+        [
+          -154,
+          35,
+          "#bfb361"
+        ],
+        [
+          -112,
+          -43,
+          "#827542"
+        ]
+      ],
+      "regionType": "array",
+      "regionLength": 4,
+      "region": [
+        240,
+        870,
+        240,
+        110
+      ],
+      "thresholdType": "number",
+      "thresholdValue": 26
+    }
+  },
+  "rebuiltArrays": {
+    "logRef": {
+      "consoleId": 163,
+      "timeLocal": "2027-01-01 12:15:56.596"
+    },
+    "summary": {
+      "rebuildOk": true,
+      "rebuildError": null,
+      "rebuiltColors": [
+        [
+          2,
+          -27,
+          "#92dd48"
+        ],
+        [
+          -87,
+          -32,
+          "#caf069"
+        ],
+        [
+          88,
+          22,
+          "#8fcf48"
+        ],
+        [
+          -80,
+          36,
+          "#127410"
+        ],
+        [
+          49,
+          0,
+          "#51ab32"
+        ],
+        [
+          50,
+          72,
+          "#89323a"
+        ],
+        [
+          -154,
+          35,
+          "#bfb361"
+        ],
+        [
+          -112,
+          -43,
+          "#827542"
+        ]
+      ],
+      "rebuiltRegion": [
+        240,
+        870,
+        240,
+        110
+      ]
+    }
+  },
+  "groupsParsed": [
+    {
+      "consoleId": 166,
+      "timeLocal": "2027-01-01 12:15:56.620",
+      "case": {
+        "caseId": "A",
+        "seq": 1,
+        "purpose": "baseline: literal colors + literal region",
+        "changedVariable": "none",
+        "sources": {
+          "firstColor": "handwrittenLiteral",
+          "colors": "handwrittenLiteral",
+          "region": "handwrittenLiteral"
+        },
+        "actualParams": {
+          "firstColor": "#55b335",
+          "firstColorType": "string",
+          "colors": [
+            [
+              2,
+              -27,
+              "#92dd48"
+            ],
+            [
+              -87,
+              -32,
+              "#caf069"
+            ],
+            [
+              88,
+              22,
+              "#8fcf48"
+            ],
+            [
+              -80,
+              36,
+              "#127410"
+            ],
+            [
+              49,
+              0,
+              "#51ab32"
+            ],
+            [
+              50,
+              72,
+              "#89323a"
+            ],
+            [
+              -154,
+              35,
+              "#bfb361"
+            ],
+            [
+              -112,
+              -43,
+              "#827542"
+            ]
+          ],
+          "colorsType": "array",
+          "colorsLength": 8,
+          "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+          "options": {
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 50
+          },
+          "optionsRegionType": "array",
+          "optionsRegionLength": 4,
+          "optionsRegionJson": "[240,870,240,110]",
+          "optionsThreshold": 50,
+          "optionsThresholdType": "number"
+        },
+        "callPath": "imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})",
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "imageReadOk": true,
+        "imageReadError": null,
+        "imageRecycleAttempted": true,
+        "imageRecycleOk": true,
+        "recycleError": null,
+        "status": "RETURN_NULL",
+        "caughtAt": "probe wrapper around imageTools.findMultiColors (A)",
+        "error": null,
+        "x": null,
+        "y": null,
+        "pointText": null
+      }
+    },
+    {
+      "consoleId": 169,
+      "timeLocal": "2027-01-01 12:15:56.641",
+      "case": {
+        "caseId": "B",
+        "seq": 2,
+        "purpose": "isolate parsed.colors only; region stays literal",
+        "changedVariable": "colors: parsed",
+        "sources": {
+          "firstColor": "handwrittenLiteral",
+          "colors": "parsed",
+          "region": "handwrittenLiteral"
+        },
+        "actualParams": {
+          "firstColor": "#55b335",
+          "firstColorType": "string",
+          "colors": [
+            [
+              2,
+              -27,
+              "#92dd48"
+            ],
+            [
+              -87,
+              -32,
+              "#caf069"
+            ],
+            [
+              88,
+              22,
+              "#8fcf48"
+            ],
+            [
+              -80,
+              36,
+              "#127410"
+            ],
+            [
+              49,
+              0,
+              "#51ab32"
+            ],
+            [
+              50,
+              72,
+              "#89323a"
+            ],
+            [
+              -154,
+              35,
+              "#bfb361"
+            ],
+            [
+              -112,
+              -43,
+              "#827542"
+            ]
+          ],
+          "colorsType": "array",
+          "colorsLength": 8,
+          "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+          "options": {
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 50
+          },
+          "optionsRegionType": "array",
+          "optionsRegionLength": 4,
+          "optionsRegionJson": "[240,870,240,110]",
+          "optionsThreshold": 50,
+          "optionsThresholdType": "number"
+        },
+        "callPath": "imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})",
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "imageReadOk": true,
+        "imageReadError": null,
+        "imageRecycleAttempted": true,
+        "imageRecycleOk": true,
+        "recycleError": null,
+        "status": "THREW",
+        "caughtAt": "image.js.findMultiColors (B)",
+        "error": {
+          "text": "JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+          "name": "JavaException",
+          "message": "java.lang.IllegalArgumentException: illegal color: #92dd48",
+          "stack": "\tat file:///android_asset/modules/__images__.js:444\n\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:331\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:232 (runGroup)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:327\n"
+        },
+        "x": null,
+        "y": null,
+        "pointText": null
+      }
+    },
+    {
+      "consoleId": 172,
+      "timeLocal": "2027-01-01 12:15:56.661",
+      "case": {
+        "caseId": "C",
+        "seq": 3,
+        "purpose": "isolate parsed.region only; colors stay literal",
+        "changedVariable": "region: parsed",
+        "sources": {
+          "firstColor": "handwrittenLiteral",
+          "colors": "handwrittenLiteral",
+          "region": "parsed"
+        },
+        "actualParams": {
+          "firstColor": "#55b335",
+          "firstColorType": "string",
+          "colors": [
+            [
+              2,
+              -27,
+              "#92dd48"
+            ],
+            [
+              -87,
+              -32,
+              "#caf069"
+            ],
+            [
+              88,
+              22,
+              "#8fcf48"
+            ],
+            [
+              -80,
+              36,
+              "#127410"
+            ],
+            [
+              49,
+              0,
+              "#51ab32"
+            ],
+            [
+              50,
+              72,
+              "#89323a"
+            ],
+            [
+              -154,
+              35,
+              "#bfb361"
+            ],
+            [
+              -112,
+              -43,
+              "#827542"
+            ]
+          ],
+          "colorsType": "array",
+          "colorsLength": 8,
+          "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+          "options": {
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 50
+          },
+          "optionsRegionType": "array",
+          "optionsRegionLength": 4,
+          "optionsRegionJson": "[240,870,240,110]",
+          "optionsThreshold": 50,
+          "optionsThresholdType": "number"
+        },
+        "callPath": "imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})",
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "imageReadOk": true,
+        "imageReadError": null,
+        "imageRecycleAttempted": true,
+        "imageRecycleOk": true,
+        "recycleError": null,
+        "status": "RETURN_NULL",
+        "caughtAt": "probe wrapper around imageTools.findMultiColors (C)",
+        "error": null,
+        "x": null,
+        "y": null,
+        "pointText": null
+      }
+    },
+    {
+      "consoleId": 175,
+      "timeLocal": "2027-01-01 12:15:56.679",
+      "case": {
+        "caseId": "D",
+        "seq": 4,
+        "purpose": "isolate rebuiltColors only; region stays literal",
+        "changedVariable": "colors: rebuilt",
+        "sources": {
+          "firstColor": "handwrittenLiteral",
+          "colors": "rebuilt",
+          "region": "handwrittenLiteral"
+        },
+        "actualParams": {
+          "firstColor": "#55b335",
+          "firstColorType": "string",
+          "colors": [
+            [
+              2,
+              -27,
+              "#92dd48"
+            ],
+            [
+              -87,
+              -32,
+              "#caf069"
+            ],
+            [
+              88,
+              22,
+              "#8fcf48"
+            ],
+            [
+              -80,
+              36,
+              "#127410"
+            ],
+            [
+              49,
+              0,
+              "#51ab32"
+            ],
+            [
+              50,
+              72,
+              "#89323a"
+            ],
+            [
+              -154,
+              35,
+              "#bfb361"
+            ],
+            [
+              -112,
+              -43,
+              "#827542"
+            ]
+          ],
+          "colorsType": "array",
+          "colorsLength": 8,
+          "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+          "options": {
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 50
+          },
+          "optionsRegionType": "array",
+          "optionsRegionLength": 4,
+          "optionsRegionJson": "[240,870,240,110]",
+          "optionsThreshold": 50,
+          "optionsThresholdType": "number"
+        },
+        "callPath": "imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})",
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "imageReadOk": true,
+        "imageReadError": null,
+        "imageRecycleAttempted": true,
+        "imageRecycleOk": true,
+        "recycleError": null,
+        "status": "THREW",
+        "caughtAt": "image.js.findMultiColors (D)",
+        "error": {
+          "text": "JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+          "name": "JavaException",
+          "message": "java.lang.IllegalArgumentException: illegal color: #92dd48",
+          "stack": "\tat file:///android_asset/modules/__images__.js:444\n\tat file:/storage/emulated/0/botjs/mcp/image.js:194 (findMultiColors)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:415\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:232 (runGroup)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.15-colors-region-isolation.js:411\n"
+        },
+        "x": null,
+        "y": null,
+        "pointText": null
+      }
+    },
+    {
+      "consoleId": 178,
+      "timeLocal": "2027-01-01 12:15:56.703",
+      "case": {
+        "caseId": "E",
+        "seq": 5,
+        "purpose": "isolate rebuiltRegion only; colors stay literal",
+        "changedVariable": "region: rebuilt",
+        "sources": {
+          "firstColor": "handwrittenLiteral",
+          "colors": "handwrittenLiteral",
+          "region": "rebuilt"
+        },
+        "actualParams": {
+          "firstColor": "#55b335",
+          "firstColorType": "string",
+          "colors": [
+            [
+              2,
+              -27,
+              "#92dd48"
+            ],
+            [
+              -87,
+              -32,
+              "#caf069"
+            ],
+            [
+              88,
+              22,
+              "#8fcf48"
+            ],
+            [
+              -80,
+              36,
+              "#127410"
+            ],
+            [
+              49,
+              0,
+              "#51ab32"
+            ],
+            [
+              50,
+              72,
+              "#89323a"
+            ],
+            [
+              -154,
+              35,
+              "#bfb361"
+            ],
+            [
+              -112,
+              -43,
+              "#827542"
+            ]
+          ],
+          "colorsType": "array",
+          "colorsLength": 8,
+          "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+          "options": {
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 50
+          },
+          "optionsRegionType": "array",
+          "optionsRegionLength": 4,
+          "optionsRegionJson": "[240,870,240,110]",
+          "optionsThreshold": 50,
+          "optionsThresholdType": "number"
+        },
+        "callPath": "imageTools.findMultiColors(img, firstColor, colors, {region: region, threshold: threshold})",
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "imageReadOk": true,
+        "imageReadError": null,
+        "imageRecycleAttempted": true,
+        "imageRecycleOk": true,
+        "recycleError": null,
+        "status": "RETURN_NULL",
+        "caughtAt": "probe wrapper around imageTools.findMultiColors (E)",
+        "error": null,
+        "x": null,
+        "y": null,
+        "pointText": null
+      }
+    }
+  ],
+  "postcheck": {
+    "enginesListAfter": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListAfterCount": 0,
+    "deviceHashesAfter": {
+      "phase-3.4.8-screen.png": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "phase-3.4.15-colors-region-isolation.js": "0989fc4eba18639d310468c3323be562efd79dd93d0d8b653c7b068b39457112",
+      "image.js": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2"
+    },
+    "residualScripts": 0
+  }
+}
