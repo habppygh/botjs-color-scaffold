@@ -1,0 +1,1377 @@
+{
+  "schemaVersion": "phase-3.4.12-color-path.raw.v1",
+  "phase": "3.4.12",
+  "title": "多点找色异常：原始 8 点参数与包装调用路径对照探测 — 原始执行证据",
+  "generatedAtLocal": "2027-01-01T12:01:06.213+08:00",
+  "baselineHead": "3b800ea81c5ae6a30cbdb14c56b0a037a051b987",
+  "environment": {
+    "botjs": "Bot.js Pro 1.0.5 / Rhino 第一代",
+    "android": "Android 12 / SDK32",
+    "emulator": "MuMu 720x1280",
+    "accessibilityModified": false,
+    "botjsRestarted": false
+  },
+  "inputImage": {
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+    "bytes": 615829,
+    "sha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+    "repoEvidencePath": "evidence/phase-3.4.8-screen.png",
+    "matchesPhase348Evidence": true,
+    "preCheckMatched": true,
+    "postCheckMatched": true,
+    "overwritten": false
+  },
+  "probeScript": {
+    "local": {
+      "path": "tests/phase-3.4.12-color-path-probe.js",
+      "bytes": 7687,
+      "md5": "df560127a6f685f5cb29917ce15050da",
+      "sha256": "47b67335b0d3a314531bd18c356f5209669c5011b7af7491c4378f38076b0871",
+      "blob": "b2068eb7ec870737d3bc81d6f4478a3db278fff0"
+    },
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+    "deviceBytes": 7687,
+    "deviceMd5": "df560127a6f685f5cb29917ce15050da",
+    "deviceSha256": "47b67335b0d3a314531bd18c356f5209669c5011b7af7491c4378f38076b0871",
+    "deviceMatchesLocal": true,
+    "syntaxCheck": "node --check PASS",
+    "declarationCheck": "no const / var; let only"
+  },
+  "precheck": {
+    "enginesListBefore": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListBeforeCount": 0,
+    "deviceReadOnlyChecks": {
+      "phase348PngBytes": 615829,
+      "phase348PngSha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "autoJsBytes": 5459,
+      "autoJsSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2"
+    },
+    "deployment": "ADB push tests/phase-3.4.12-color-path-probe.js to /storage/emulated/0/botjs/mcp/; md5sum/sha256sum/ls verified equal to local; no production files pushed or modified"
+  },
+  "execution": {
+    "mcpSessionId": "758e3fc8-c4a2-4297-a743-4d06bd5d6232",
+    "runFileRequest": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "engines",
+        "arguments": {
+          "op": "run_file",
+          "path": "phase-3.4.12-color-path-probe.js",
+          "timeoutMs": 60000
+        }
+      }
+    },
+    "rawSseResponse": ":\n\nid: 84\nevent: message\ndata: {\"id\":5,\"result\":{\"content\":[{\"text\":\"{\\\"executionId\\\":5,\\\"scriptExecutionId\\\":5,\\\"name\\\":\\\"phase-3.4.12-color-path-probe.js\\\",\\\"engine\\\":\\\"rhino\\\",\\\"workingDirectory\\\":\\\"/storage/emulated/0/botjs/mcp\\\",\\\"status\\\":\\\"finished\\\",\\\"waited\\\":true,\\\"waitMs\\\":60000,\\\"durationMs\\\":1642,\\\"resultReported\\\":false,\\\"console\\\":[{\\\"id\\\":96,\\\"time\\\":1798776065336,\\\"level\\\":\\\"trace\\\",\\\"levelName\\\":\\\"TRACE\\\",\\\"text\\\":\\\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":97,\\\"time\\\":1798776065351,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3412] START\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":98,\\\"time\\\":1798776065610,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3412] IMAGE_READ_OK: /storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":99,\\\"time\\\":1798776065681,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3412] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"A\\\\\\\",\\\\\\\"seq\\\\\\\":1,\\\\\\\"path\\\\\\\":\\\\\\\"native images.findMultiColors\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"offsetColorTypes\\\\\\\":[\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\"],\\\\\\\"inputParams\\\\\\\":{\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"options\\\\\\\":{\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":50}},\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\",\\\\\\\"caughtAt\\\\\\\":null,\\\\\\\"error\\\\\\\":null,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":100,\\\"time\\\":1798776065728,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色开始\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":101,\\\"time\\\":1798776065734,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色未找到\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":102,\\\"time\\\":1798776065741,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3412] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"B\\\\\\\",\\\\\\\"seq\\\\\\\":2,\\\\\\\"path\\\\\\\":\\\\\\\"image.js.findMultiColors\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"offsetColorTypes\\\\\\\":[\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\"],\\\\\\\"inputParams\\\\\\\":{\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"options\\\\\\\":{\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":50}},\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\",\\\\\\\"caughtAt\\\\\\\":null,\\\\\\\"error\\\\\\\":null,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":103,\\\"time\\\":1798776065851,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[BUTTON] 原始 threshold: 26, 实际 threshold: 50\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":104,\\\"time\\\":1798776065911,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色开始\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":105,\\\"time\\\":1798776065919,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3412] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"C\\\\\\\",\\\\\\\"seq\\\\\\\":3,\\\\\\\"path\\\\\\\":\\\\\\\"button.js.find -> image.js.findMultiColors -> native images.findMultiColors\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"offsetColorTypes\\\\\\\":[\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\",\\\\\\\"string\\\\\\\"],\\\\\\\"inputParams\\\\\\\":{\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"rawHelper\\\\\\\":\\\\\\\"\\\\\\\\\\\\\\\"#55b335\\\\\\\\\\\\\\\",[[2,-27,\\\\\\\\\\\\\\\"#92dd48\\\\\\\\\\\\\\\"],[-87,-32,\\\\\\\\\\\\\\\"#caf069\\\\\\\\\\\\\\\"],[88,22,\\\\\\\\\\\\\\\"#8fcf48\\\\\\\\\\\\\\\"],[-80,36,\\\\\\\\\\\\\\\"#127410\\\\\\\\\\\\\\\"],[49,0,\\\\\\\\\\\\\\\"#51ab32\\\\\\\\\\\\\\\"],[50,72,\\\\\\\\\\\\\\\"#89323a\\\\\\\\\\\\\\\"],[-154,35,\\\\\\\\\\\\\\\"#bfb361\\\\\\\\\\\\\\\"],[-112,-43,\\\\\\\\\\\\\\\"#827542\\\\\\\\\\\\\\\"]],{region:[240,870,240,110],threshold:[26]}\\\\\\\",\\\\\\\"options\\\\\\\":{\\\\\\\"threshold\\\\\\\":50}},\\\\\\\"status\\\\\\\":\\\\\\\"THREW\\\\\\\",\\\\\\\"caughtAt\\\\\\\":\\\\\\\"button.js.find\\\\\\\",\\\\\\\"error\\\\\\\":{\\\\\\\"text\\\\\\\":\\\\\\\"Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"Error\\\\\\\",\\\\\\\"message\\\\\\\":\\\\\\\"[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\\\\\",\\\\\\\"stack\\\\\\\":\\\\\\\"\\\\\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\\\\\\\\n\\\\\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\\\\\\\\n\\\\\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js:232\\\\\\\\n\\\\\\\"},\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null,\\\\\\\"buttonResult\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":106,\\\"time\\\":1798776065932,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3412] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"D1\\\\\\\",\\\\\\\"seq\\\\\\\":4,\\\\\\\"path\\\\\\\":\\\\\\\"native images.findMultiColors\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"]],\\\\\\\"offsetColorTypes\\\\\\\":[\\\\\\\"string\\\\\\\"],\\\\\\\"inputParams\\\\\\\":{\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"colors\\\\\\\":[[2,-27,\\\\\\\"#92dd48\\\\\\\"]],\\\\\\\"options\\\\\\\":{\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":50}},\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\",\\\\\\\"caughtAt\\\\\\\":null,\\\\\\\"error\\\\\\\":null,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":107,\\\"time\\\":1798776065942,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3412] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"D2\\\\\\\",\\\\\\\"seq\\\\\\\":5,\\\\\\\"path\\\\\\\":\\\\\\\"native images.findMultiColors\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[-87,-32,\\\\\\\"#caf069\\\\\\\"]],\\\\\\\"offsetColorTypes\\\\\\\":[\\\\\\\"string\\\\\\\"],\\\\\\\"inputParams\\\\\\\":{\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"colors\\\\\\\":[[-87,-32,\\\\\\\"#caf069\\\\\\\"]],\\\\\\\"options\\\\\\\":{\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":50}},\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\",\\\\\\\"caughtAt\\\\\\\":null,\\\\\\\"error\\\\\\\":null,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":108,\\\"time\\\":1798776065949,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3412] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"D3\\\\\\\",\\\\\\\"seq\\\\\\\":6,\\\\\\\"path\\\\\\\":\\\\\\\"native images.findMultiColors\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[88,22,\\\\\\\"#8fcf48\\\\\\\"]],\\\\\\\"offsetColorTypes\\\\\\\":[\\\\\\\"string\\\\\\\"],\\\\\\\"inputParams\\\\\\\":{\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"colors\\\\\\\":[[88,22,\\\\\\\"#8fcf48\\\\\\\"]],\\\\\\\"options\\\\\\\":{\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":50}},\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\",\\\\\\\"caughtAt\\\\\\\":null,\\\\\\\"error\\\\\\\":null,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":109,\\\"time\\\":1798776066013,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3412] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"D4\\\\\\\",\\\\\\\"seq\\\\\\\":7,\\\\\\\"path\\\\\\\":\\\\\\\"native images.findMultiColors\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[-80,36,\\\\\\\"#127410\\\\\\\"]],\\\\\\\"offsetColorTypes\\\\\\\":[\\\\\\\"string\\\\\\\"],\\\\\\\"inputParams\\\\\\\":{\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"colors\\\\\\\":[[-80,36,\\\\\\\"#127410\\\\\\\"]],\\\\\\\"options\\\\\\\":{\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":50}},\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\",\\\\\\\"caughtAt\\\\\\\":null,\\\\\\\"error\\\\\\\":null,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":110,\\\"time\\\":1798776066024,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3412] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"D5\\\\\\\",\\\\\\\"seq\\\\\\\":8,\\\\\\\"path\\\\\\\":\\\\\\\"native images.findMultiColors\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[49,0,\\\\\\\"#51ab32\\\\\\\"]],\\\\\\\"offsetColorTypes\\\\\\\":[\\\\\\\"string\\\\\\\"],\\\\\\\"inputParams\\\\\\\":{\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"colors\\\\\\\":[[49,0,\\\\\\\"#51ab32\\\\\\\"]],\\\\\\\"options\\\\\\\":{\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":50}},\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\",\\\\\\\"caughtAt\\\\\\\":null,\\\\\\\"error\\\\\\\":null,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":111,\\\"time\\\":1798776066094,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3412] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"D6\\\\\\\",\\\\\\\"seq\\\\\\\":9,\\\\\\\"path\\\\\\\":\\\\\\\"native images.findMultiColors\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[50,72,\\\\\\\"#89323a\\\\\\\"]],\\\\\\\"offsetColorTypes\\\\\\\":[\\\\\\\"string\\\\\\\"],\\\\\\\"inputParams\\\\\\\":{\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"colors\\\\\\\":[[50,72,\\\\\\\"#89323a\\\\\\\"]],\\\\\\\"options\\\\\\\":{\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":50}},\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\",\\\\\\\"caughtAt\\\\\\\":null,\\\\\\\"error\\\\\\\":null,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":112,\\\"time\\\":1798776066112,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3412] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"D7\\\\\\\",\\\\\\\"seq\\\\\\\":10,\\\\\\\"path\\\\\\\":\\\\\\\"native images.findMultiColors\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[-154,35,\\\\\\\"#bfb361\\\\\\\"]],\\\\\\\"offsetColorTypes\\\\\\\":[\\\\\\\"string\\\\\\\"],\\\\\\\"inputParams\\\\\\\":{\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"colors\\\\\\\":[[-154,35,\\\\\\\"#bfb361\\\\\\\"]],\\\\\\\"options\\\\\\\":{\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":50}},\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\",\\\\\\\"caughtAt\\\\\\\":null,\\\\\\\"error\\\\\\\":null,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":113,\\\"time\\\":1798776066143,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3412] CASE: {\\\\\\\"caseId\\\\\\\":\\\\\\\"D8\\\\\\\",\\\\\\\"seq\\\\\\\":11,\\\\\\\"path\\\\\\\":\\\\\\\"native images.findMultiColors\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colors\\\\\\\":[[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"offsetColorTypes\\\\\\\":[\\\\\\\"string\\\\\\\"],\\\\\\\"inputParams\\\\\\\":{\\\\\\\"imagePath\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"colors\\\\\\\":[[-112,-43,\\\\\\\"#827542\\\\\\\"]],\\\\\\\"options\\\\\\\":{\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":50}},\\\\\\\"status\\\\\\\":\\\\\\\"RETURN_NULL\\\\\\\",\\\\\\\"caughtAt\\\\\\\":null,\\\\\\\"error\\\\\\\":null,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":114,\\\"time\\\":1798776066210,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3412] IMAGE_RECYCLED\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":115,\\\"time\\\":1798776066212,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3412] TOTAL_CASES: 11\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":116,\\\"time\\\":1798776066213,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3412] STATUS: ALL_CASES_DONE\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5},{\\\"id\\\":117,\\\"time\\\":1798776066213,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3412] END\\\",\\\"thread\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"threadName\\\":\\\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\\\",\\\"scriptExecutionId\\\":5}],\\\"consoleCount\\\":22,\\\"consoleTruncated\\\":false}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"executionId\":5,\"scriptExecutionId\":5,\"name\":\"phase-3.4.12-color-path-probe.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":1642,\"resultReported\":false,\"console\":[{\"id\":96,\"time\":1798776065336,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":97,\"time\":1798776065351,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] START\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":98,\"time\":1798776065610,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] IMAGE_READ_OK: /storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":99,\"time\":1798776065681,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"A\\\",\\\"seq\\\":1,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":100,\"time\":1798776065728,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":101,\"time\":1798776065734,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色未找到\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":102,\"time\":1798776065741,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"B\\\",\\\"seq\\\":2,\\\"path\\\":\\\"image.js.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":103,\"time\":1798776065851,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[BUTTON] 原始 threshold: 26, 实际 threshold: 50\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":104,\"time\":1798776065911,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":105,\"time\":1798776065919,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"C\\\",\\\"seq\\\":3,\\\"path\\\":\\\"button.js.find -> image.js.findMultiColors -> native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"rawHelper\\\":\\\"\\\\\\\"#55b335\\\\\\\",[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],{region:[240,870,240,110],threshold:[26]}\\\",\\\"options\\\":{\\\"threshold\\\":50}},\\\"status\\\":\\\"THREW\\\",\\\"caughtAt\\\":\\\"button.js.find\\\",\\\"error\\\":{\\\"text\\\":\\\"Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"name\\\":\\\"Error\\\",\\\"message\\\":\\\"[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"stack\\\":\\\"\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\\\\n\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js:232\\\\n\\\"},\\\"x\\\":null,\\\"y\\\":null,\\\"buttonResult\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":106,\"time\":1798776065932,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"D1\\\",\\\"seq\\\":4,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":107,\"time\":1798776065942,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"D2\\\",\\\"seq\\\":5,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[-87,-32,\\\"#caf069\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[-87,-32,\\\"#caf069\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":108,\"time\":1798776065949,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"D3\\\",\\\"seq\\\":6,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[88,22,\\\"#8fcf48\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[88,22,\\\"#8fcf48\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":109,\"time\":1798776066013,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"D4\\\",\\\"seq\\\":7,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[-80,36,\\\"#127410\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[-80,36,\\\"#127410\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":110,\"time\":1798776066024,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"D5\\\",\\\"seq\\\":8,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[49,0,\\\"#51ab32\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[49,0,\\\"#51ab32\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":111,\"time\":1798776066094,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"D6\\\",\\\"seq\\\":9,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[50,72,\\\"#89323a\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[50,72,\\\"#89323a\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":112,\"time\":1798776066112,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"D7\\\",\\\"seq\\\":10,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[-154,35,\\\"#bfb361\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[-154,35,\\\"#bfb361\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":113,\"time\":1798776066143,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"D8\\\",\\\"seq\\\":11,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[-112,-43,\\\"#827542\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[-112,-43,\\\"#827542\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":114,\"time\":1798776066210,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] IMAGE_RECYCLED\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":115,\"time\":1798776066212,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] TOTAL_CASES: 11\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":116,\"time\":1798776066213,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] STATUS: ALL_CASES_DONE\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":117,\"time\":1798776066213,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] END\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5}],\"consoleCount\":22,\"consoleTruncated\":false}},\"jsonrpc\":\"2.0\"}\n\n",
+    "parsedResponse": {
+      "id": 5,
+      "result": {
+        "content": [
+          {
+            "text": "{\"executionId\":5,\"scriptExecutionId\":5,\"name\":\"phase-3.4.12-color-path-probe.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":1642,\"resultReported\":false,\"console\":[{\"id\":96,\"time\":1798776065336,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":97,\"time\":1798776065351,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] START\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":98,\"time\":1798776065610,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] IMAGE_READ_OK: /storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":99,\"time\":1798776065681,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"A\\\",\\\"seq\\\":1,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":100,\"time\":1798776065728,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":101,\"time\":1798776065734,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色未找到\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":102,\"time\":1798776065741,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"B\\\",\\\"seq\\\":2,\\\"path\\\":\\\"image.js.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":103,\"time\":1798776065851,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[BUTTON] 原始 threshold: 26, 实际 threshold: 50\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":104,\"time\":1798776065911,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":105,\"time\":1798776065919,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"C\\\",\\\"seq\\\":3,\\\"path\\\":\\\"button.js.find -> image.js.findMultiColors -> native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\",\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"rawHelper\\\":\\\"\\\\\\\"#55b335\\\\\\\",[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],{region:[240,870,240,110],threshold:[26]}\\\",\\\"options\\\":{\\\"threshold\\\":50}},\\\"status\\\":\\\"THREW\\\",\\\"caughtAt\\\":\\\"button.js.find\\\",\\\"error\\\":{\\\"text\\\":\\\"Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"name\\\":\\\"Error\\\",\\\"message\\\":\\\"[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\\\",\\\"stack\\\":\\\"\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\\\\n\\\\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\\\\n\\\\tat /storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js:232\\\\n\\\"},\\\"x\\\":null,\\\"y\\\":null,\\\"buttonResult\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":106,\"time\":1798776065932,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"D1\\\",\\\"seq\\\":4,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[2,-27,\\\"#92dd48\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":107,\"time\":1798776065942,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"D2\\\",\\\"seq\\\":5,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[-87,-32,\\\"#caf069\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[-87,-32,\\\"#caf069\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":108,\"time\":1798776065949,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"D3\\\",\\\"seq\\\":6,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[88,22,\\\"#8fcf48\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[88,22,\\\"#8fcf48\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":109,\"time\":1798776066013,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"D4\\\",\\\"seq\\\":7,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[-80,36,\\\"#127410\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[-80,36,\\\"#127410\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":110,\"time\":1798776066024,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"D5\\\",\\\"seq\\\":8,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[49,0,\\\"#51ab32\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[49,0,\\\"#51ab32\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":111,\"time\":1798776066094,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"D6\\\",\\\"seq\\\":9,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[50,72,\\\"#89323a\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[50,72,\\\"#89323a\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":112,\"time\":1798776066112,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"D7\\\",\\\"seq\\\":10,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[-154,35,\\\"#bfb361\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[-154,35,\\\"#bfb361\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":113,\"time\":1798776066143,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] CASE: {\\\"caseId\\\":\\\"D8\\\",\\\"seq\\\":11,\\\"path\\\":\\\"native images.findMultiColors\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"colors\\\":[[-112,-43,\\\"#827542\\\"]],\\\"offsetColorTypes\\\":[\\\"string\\\"],\\\"inputParams\\\":{\\\"imagePath\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"firstColor\\\":\\\"#55b335\\\",\\\"colors\\\":[[-112,-43,\\\"#827542\\\"]],\\\"options\\\":{\\\"region\\\":[240,870,240,110],\\\"threshold\\\":50}},\\\"status\\\":\\\"RETURN_NULL\\\",\\\"caughtAt\\\":null,\\\"error\\\":null,\\\"x\\\":null,\\\"y\\\":null}\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":114,\"time\":1798776066210,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] IMAGE_RECYCLED\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":115,\"time\":1798776066212,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] TOTAL_CASES: 11\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":116,\"time\":1798776066213,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] STATUS: ALL_CASES_DONE\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5},{\"id\":117,\"time\":1798776066213,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3412] END\",\"thread\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"threadName\":\"Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js\",\"scriptExecutionId\":5}],\"consoleCount\":22,\"consoleTruncated\":false}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "executionId": 5,
+          "scriptExecutionId": 5,
+          "name": "phase-3.4.12-color-path-probe.js",
+          "engine": "rhino",
+          "workingDirectory": "/storage/emulated/0/botjs/mcp",
+          "status": "finished",
+          "waited": true,
+          "waitMs": 60000,
+          "durationMs": 1642,
+          "resultReported": false,
+          "console": [
+            {
+              "id": 96,
+              "time": 1798776065336,
+              "level": "trace",
+              "levelName": "TRACE",
+              "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 97,
+              "time": 1798776065351,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3412] START",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 98,
+              "time": 1798776065610,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3412] IMAGE_READ_OK: /storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 99,
+              "time": 1798776065681,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3412] CASE: {\"caseId\":\"A\",\"seq\":1,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"offsetColorTypes\":[\"string\",\"string\",\"string\",\"string\",\"string\",\"string\",\"string\",\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 100,
+              "time": 1798776065728,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色开始",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 101,
+              "time": 1798776065734,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色未找到",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 102,
+              "time": 1798776065741,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3412] CASE: {\"caseId\":\"B\",\"seq\":2,\"path\":\"image.js.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"offsetColorTypes\":[\"string\",\"string\",\"string\",\"string\",\"string\",\"string\",\"string\",\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 103,
+              "time": 1798776065851,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[BUTTON] 原始 threshold: 26, 实际 threshold: 50",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 104,
+              "time": 1798776065911,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色开始",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 105,
+              "time": 1798776065919,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3412] CASE: {\"caseId\":\"C\",\"seq\":3,\"path\":\"button.js.find -> image.js.findMultiColors -> native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"offsetColorTypes\":[\"string\",\"string\",\"string\",\"string\",\"string\",\"string\",\"string\",\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"rawHelper\":\"\\\"#55b335\\\",[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],{region:[240,870,240,110],threshold:[26]}\",\"options\":{\"threshold\":50}},\"status\":\"THREW\",\"caughtAt\":\"button.js.find\",\"error\":{\"text\":\"Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"name\":\"Error\",\"message\":\"[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"stack\":\"\\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\\n\\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js:232\\n\"},\"x\":null,\"y\":null,\"buttonResult\":null}",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 106,
+              "time": 1798776065932,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3412] CASE: {\"caseId\":\"D1\",\"seq\":4,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"]],\"offsetColorTypes\":[\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[2,-27,\"#92dd48\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 107,
+              "time": 1798776065942,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3412] CASE: {\"caseId\":\"D2\",\"seq\":5,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[-87,-32,\"#caf069\"]],\"offsetColorTypes\":[\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[-87,-32,\"#caf069\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 108,
+              "time": 1798776065949,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3412] CASE: {\"caseId\":\"D3\",\"seq\":6,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[88,22,\"#8fcf48\"]],\"offsetColorTypes\":[\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[88,22,\"#8fcf48\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 109,
+              "time": 1798776066013,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3412] CASE: {\"caseId\":\"D4\",\"seq\":7,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[-80,36,\"#127410\"]],\"offsetColorTypes\":[\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[-80,36,\"#127410\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 110,
+              "time": 1798776066024,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3412] CASE: {\"caseId\":\"D5\",\"seq\":8,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[49,0,\"#51ab32\"]],\"offsetColorTypes\":[\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[49,0,\"#51ab32\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 111,
+              "time": 1798776066094,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3412] CASE: {\"caseId\":\"D6\",\"seq\":9,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[50,72,\"#89323a\"]],\"offsetColorTypes\":[\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[50,72,\"#89323a\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 112,
+              "time": 1798776066112,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3412] CASE: {\"caseId\":\"D7\",\"seq\":10,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[-154,35,\"#bfb361\"]],\"offsetColorTypes\":[\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[-154,35,\"#bfb361\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 113,
+              "time": 1798776066143,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3412] CASE: {\"caseId\":\"D8\",\"seq\":11,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[-112,-43,\"#827542\"]],\"offsetColorTypes\":[\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[-112,-43,\"#827542\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 114,
+              "time": 1798776066210,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3412] IMAGE_RECYCLED",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 115,
+              "time": 1798776066212,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3412] TOTAL_CASES: 11",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 116,
+              "time": 1798776066213,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3412] STATUS: ALL_CASES_DONE",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            },
+            {
+              "id": 117,
+              "time": 1798776066213,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3412] END",
+              "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+              "scriptExecutionId": 5
+            }
+          ],
+          "consoleCount": 22,
+          "consoleTruncated": false
+        }
+      },
+      "jsonrpc": "2.0"
+    },
+    "executionSummary": {
+      "executionId": 5,
+      "scriptExecutionId": 5,
+      "name": "phase-3.4.12-color-path-probe.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 1642,
+      "resultReported": false,
+      "consoleCount": 22,
+      "consoleTruncated": false,
+      "isError": false
+    },
+    "consoleWithLocalTime": [
+      {
+        "id": 96,
+        "time": 1798776065336,
+        "level": "trace",
+        "levelName": "TRACE",
+        "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:05.336"
+      },
+      {
+        "id": 97,
+        "time": 1798776065351,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3412] START",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:05.351"
+      },
+      {
+        "id": 98,
+        "time": 1798776065610,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3412] IMAGE_READ_OK: /storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:05.610"
+      },
+      {
+        "id": 99,
+        "time": 1798776065681,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3412] CASE: {\"caseId\":\"A\",\"seq\":1,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"offsetColorTypes\":[\"string\",\"string\",\"string\",\"string\",\"string\",\"string\",\"string\",\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:05.681"
+      },
+      {
+        "id": 100,
+        "time": 1798776065728,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色开始",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:05.728"
+      },
+      {
+        "id": 101,
+        "time": 1798776065734,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色未找到",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:05.734"
+      },
+      {
+        "id": 102,
+        "time": 1798776065741,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3412] CASE: {\"caseId\":\"B\",\"seq\":2,\"path\":\"image.js.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"offsetColorTypes\":[\"string\",\"string\",\"string\",\"string\",\"string\",\"string\",\"string\",\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:05.741"
+      },
+      {
+        "id": 103,
+        "time": 1798776065851,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[BUTTON] 原始 threshold: 26, 实际 threshold: 50",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:05.851"
+      },
+      {
+        "id": 104,
+        "time": 1798776065911,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色开始",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:05.911"
+      },
+      {
+        "id": 105,
+        "time": 1798776065919,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3412] CASE: {\"caseId\":\"C\",\"seq\":3,\"path\":\"button.js.find -> image.js.findMultiColors -> native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],\"offsetColorTypes\":[\"string\",\"string\",\"string\",\"string\",\"string\",\"string\",\"string\",\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"rawHelper\":\"\\\"#55b335\\\",[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],{region:[240,870,240,110],threshold:[26]}\",\"options\":{\"threshold\":50}},\"status\":\"THREW\",\"caughtAt\":\"button.js.find\",\"error\":{\"text\":\"Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"name\":\"Error\",\"message\":\"[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48\",\"stack\":\"\\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\\n\\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\\n\\tat /storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js:232\\n\"},\"x\":null,\"y\":null,\"buttonResult\":null}",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:05.919"
+      },
+      {
+        "id": 106,
+        "time": 1798776065932,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3412] CASE: {\"caseId\":\"D1\",\"seq\":4,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[2,-27,\"#92dd48\"]],\"offsetColorTypes\":[\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[2,-27,\"#92dd48\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:05.932"
+      },
+      {
+        "id": 107,
+        "time": 1798776065942,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3412] CASE: {\"caseId\":\"D2\",\"seq\":5,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[-87,-32,\"#caf069\"]],\"offsetColorTypes\":[\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[-87,-32,\"#caf069\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:05.942"
+      },
+      {
+        "id": 108,
+        "time": 1798776065949,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3412] CASE: {\"caseId\":\"D3\",\"seq\":6,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[88,22,\"#8fcf48\"]],\"offsetColorTypes\":[\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[88,22,\"#8fcf48\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:05.949"
+      },
+      {
+        "id": 109,
+        "time": 1798776066013,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3412] CASE: {\"caseId\":\"D4\",\"seq\":7,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[-80,36,\"#127410\"]],\"offsetColorTypes\":[\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[-80,36,\"#127410\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:06.013"
+      },
+      {
+        "id": 110,
+        "time": 1798776066024,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3412] CASE: {\"caseId\":\"D5\",\"seq\":8,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[49,0,\"#51ab32\"]],\"offsetColorTypes\":[\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[49,0,\"#51ab32\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:06.024"
+      },
+      {
+        "id": 111,
+        "time": 1798776066094,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3412] CASE: {\"caseId\":\"D6\",\"seq\":9,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[50,72,\"#89323a\"]],\"offsetColorTypes\":[\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[50,72,\"#89323a\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:06.094"
+      },
+      {
+        "id": 112,
+        "time": 1798776066112,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3412] CASE: {\"caseId\":\"D7\",\"seq\":10,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[-154,35,\"#bfb361\"]],\"offsetColorTypes\":[\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[-154,35,\"#bfb361\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:06.112"
+      },
+      {
+        "id": 113,
+        "time": 1798776066143,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3412] CASE: {\"caseId\":\"D8\",\"seq\":11,\"path\":\"native images.findMultiColors\",\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"colors\":[[-112,-43,\"#827542\"]],\"offsetColorTypes\":[\"string\"],\"inputParams\":{\"imagePath\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"firstColor\":\"#55b335\",\"colors\":[[-112,-43,\"#827542\"]],\"options\":{\"region\":[240,870,240,110],\"threshold\":50}},\"status\":\"RETURN_NULL\",\"caughtAt\":null,\"error\":null,\"x\":null,\"y\":null}",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:06.143"
+      },
+      {
+        "id": 114,
+        "time": 1798776066210,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3412] IMAGE_RECYCLED",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:06.210"
+      },
+      {
+        "id": 115,
+        "time": 1798776066212,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3412] TOTAL_CASES: 11",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:06.212"
+      },
+      {
+        "id": 116,
+        "time": 1798776066213,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3412] STATUS: ALL_CASES_DONE",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:06.213"
+      },
+      {
+        "id": 117,
+        "time": 1798776066213,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3412] END",
+        "thread": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "threadName": "Script-5 Main [/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+        "scriptExecutionId": 5,
+        "timeLocal": "2027-01-01 12:01:06.213"
+      }
+    ]
+  },
+  "casesParsed": [
+    {
+      "consoleId": 99,
+      "timeLocal": "2027-01-01 12:01:05.681",
+      "case": {
+        "caseId": "A",
+        "seq": 1,
+        "path": "native images.findMultiColors",
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string"
+        ],
+        "inputParams": {
+          "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+          "firstColor": "#55b335",
+          "colors": [
+            [
+              2,
+              -27,
+              "#92dd48"
+            ],
+            [
+              -87,
+              -32,
+              "#caf069"
+            ],
+            [
+              88,
+              22,
+              "#8fcf48"
+            ],
+            [
+              -80,
+              36,
+              "#127410"
+            ],
+            [
+              49,
+              0,
+              "#51ab32"
+            ],
+            [
+              50,
+              72,
+              "#89323a"
+            ],
+            [
+              -154,
+              35,
+              "#bfb361"
+            ],
+            [
+              -112,
+              -43,
+              "#827542"
+            ]
+          ],
+          "options": {
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 50
+          }
+        },
+        "status": "RETURN_NULL",
+        "caughtAt": null,
+        "error": null,
+        "x": null,
+        "y": null
+      }
+    },
+    {
+      "consoleId": 102,
+      "timeLocal": "2027-01-01 12:01:05.741",
+      "case": {
+        "caseId": "B",
+        "seq": 2,
+        "path": "image.js.findMultiColors",
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string"
+        ],
+        "inputParams": {
+          "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+          "firstColor": "#55b335",
+          "colors": [
+            [
+              2,
+              -27,
+              "#92dd48"
+            ],
+            [
+              -87,
+              -32,
+              "#caf069"
+            ],
+            [
+              88,
+              22,
+              "#8fcf48"
+            ],
+            [
+              -80,
+              36,
+              "#127410"
+            ],
+            [
+              49,
+              0,
+              "#51ab32"
+            ],
+            [
+              50,
+              72,
+              "#89323a"
+            ],
+            [
+              -154,
+              35,
+              "#bfb361"
+            ],
+            [
+              -112,
+              -43,
+              "#827542"
+            ]
+          ],
+          "options": {
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 50
+          }
+        },
+        "status": "RETURN_NULL",
+        "caughtAt": null,
+        "error": null,
+        "x": null,
+        "y": null
+      }
+    },
+    {
+      "consoleId": 105,
+      "timeLocal": "2027-01-01 12:01:05.919",
+      "case": {
+        "caseId": "C",
+        "seq": 3,
+        "path": "button.js.find -> image.js.findMultiColors -> native images.findMultiColors",
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string",
+          "string"
+        ],
+        "inputParams": {
+          "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+          "rawHelper": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}",
+          "options": {
+            "threshold": 50
+          }
+        },
+        "status": "THREW",
+        "caughtAt": "button.js.find",
+        "error": {
+          "text": "Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+          "name": "Error",
+          "message": "[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+          "stack": "\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\n\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js:232\n"
+        },
+        "x": null,
+        "y": null,
+        "buttonResult": null
+      }
+    },
+    {
+      "consoleId": 106,
+      "timeLocal": "2027-01-01 12:01:05.932",
+      "case": {
+        "caseId": "D1",
+        "seq": 4,
+        "path": "native images.findMultiColors",
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string"
+        ],
+        "inputParams": {
+          "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+          "firstColor": "#55b335",
+          "colors": [
+            [
+              2,
+              -27,
+              "#92dd48"
+            ]
+          ],
+          "options": {
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 50
+          }
+        },
+        "status": "RETURN_NULL",
+        "caughtAt": null,
+        "error": null,
+        "x": null,
+        "y": null
+      }
+    },
+    {
+      "consoleId": 107,
+      "timeLocal": "2027-01-01 12:01:05.942",
+      "case": {
+        "caseId": "D2",
+        "seq": 5,
+        "path": "native images.findMultiColors",
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            -87,
+            -32,
+            "#caf069"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string"
+        ],
+        "inputParams": {
+          "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+          "firstColor": "#55b335",
+          "colors": [
+            [
+              -87,
+              -32,
+              "#caf069"
+            ]
+          ],
+          "options": {
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 50
+          }
+        },
+        "status": "RETURN_NULL",
+        "caughtAt": null,
+        "error": null,
+        "x": null,
+        "y": null
+      }
+    },
+    {
+      "consoleId": 108,
+      "timeLocal": "2027-01-01 12:01:05.949",
+      "case": {
+        "caseId": "D3",
+        "seq": 6,
+        "path": "native images.findMultiColors",
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            88,
+            22,
+            "#8fcf48"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string"
+        ],
+        "inputParams": {
+          "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+          "firstColor": "#55b335",
+          "colors": [
+            [
+              88,
+              22,
+              "#8fcf48"
+            ]
+          ],
+          "options": {
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 50
+          }
+        },
+        "status": "RETURN_NULL",
+        "caughtAt": null,
+        "error": null,
+        "x": null,
+        "y": null
+      }
+    },
+    {
+      "consoleId": 109,
+      "timeLocal": "2027-01-01 12:01:06.013",
+      "case": {
+        "caseId": "D4",
+        "seq": 7,
+        "path": "native images.findMultiColors",
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            -80,
+            36,
+            "#127410"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string"
+        ],
+        "inputParams": {
+          "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+          "firstColor": "#55b335",
+          "colors": [
+            [
+              -80,
+              36,
+              "#127410"
+            ]
+          ],
+          "options": {
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 50
+          }
+        },
+        "status": "RETURN_NULL",
+        "caughtAt": null,
+        "error": null,
+        "x": null,
+        "y": null
+      }
+    },
+    {
+      "consoleId": 110,
+      "timeLocal": "2027-01-01 12:01:06.024",
+      "case": {
+        "caseId": "D5",
+        "seq": 8,
+        "path": "native images.findMultiColors",
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            49,
+            0,
+            "#51ab32"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string"
+        ],
+        "inputParams": {
+          "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+          "firstColor": "#55b335",
+          "colors": [
+            [
+              49,
+              0,
+              "#51ab32"
+            ]
+          ],
+          "options": {
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 50
+          }
+        },
+        "status": "RETURN_NULL",
+        "caughtAt": null,
+        "error": null,
+        "x": null,
+        "y": null
+      }
+    },
+    {
+      "consoleId": 111,
+      "timeLocal": "2027-01-01 12:01:06.094",
+      "case": {
+        "caseId": "D6",
+        "seq": 9,
+        "path": "native images.findMultiColors",
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            50,
+            72,
+            "#89323a"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string"
+        ],
+        "inputParams": {
+          "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+          "firstColor": "#55b335",
+          "colors": [
+            [
+              50,
+              72,
+              "#89323a"
+            ]
+          ],
+          "options": {
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 50
+          }
+        },
+        "status": "RETURN_NULL",
+        "caughtAt": null,
+        "error": null,
+        "x": null,
+        "y": null
+      }
+    },
+    {
+      "consoleId": 112,
+      "timeLocal": "2027-01-01 12:01:06.112",
+      "case": {
+        "caseId": "D7",
+        "seq": 10,
+        "path": "native images.findMultiColors",
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            -154,
+            35,
+            "#bfb361"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string"
+        ],
+        "inputParams": {
+          "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+          "firstColor": "#55b335",
+          "colors": [
+            [
+              -154,
+              35,
+              "#bfb361"
+            ]
+          ],
+          "options": {
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 50
+          }
+        },
+        "status": "RETURN_NULL",
+        "caughtAt": null,
+        "error": null,
+        "x": null,
+        "y": null
+      }
+    },
+    {
+      "consoleId": 113,
+      "timeLocal": "2027-01-01 12:01:06.143",
+      "case": {
+        "caseId": "D8",
+        "seq": 11,
+        "path": "native images.findMultiColors",
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "colors": [
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "offsetColorTypes": [
+          "string"
+        ],
+        "inputParams": {
+          "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+          "firstColor": "#55b335",
+          "colors": [
+            [
+              -112,
+              -43,
+              "#827542"
+            ]
+          ],
+          "options": {
+            "region": [
+              240,
+              870,
+              240,
+              110
+            ],
+            "threshold": 50
+          }
+        },
+        "status": "RETURN_NULL",
+        "caughtAt": null,
+        "error": null,
+        "x": null,
+        "y": null
+      }
+    }
+  ],
+  "postcheck": {
+    "enginesListAfter": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListAfterCount": 0,
+    "deviceHashesAfter": {
+      "phase-3.4.8-screen.png": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "phase-3.4.12-color-path-probe.js": "47b67335b0d3a314531bd18c356f5209669c5011b7af7491c4378f38076b0871",
+      "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2"
+    },
+    "residualScripts": 0
+  }
+}

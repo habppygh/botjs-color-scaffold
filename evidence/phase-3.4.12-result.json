@@ -1,0 +1,887 @@
+{
+  "schemaVersion": "phase-3.4.12-result.v1",
+  "phase": "3.4.12",
+  "taskName": "多点找色异常：原始 8 点参数与包装调用路径对照探测",
+  "executedAtLocal": "2027-01-01T12:01:06.213+08:00",
+  "baseline": {
+    "repository": "habppygh/botjs-color-scaffold",
+    "branch": "main",
+    "headAtStart": "3b800ea81c5ae6a30cbdb14c56b0a037a051b987",
+    "device": "Bot.js Pro 1.0.5 / Rhino 第一代 / Android 12 SDK32 / MuMu 720x1280"
+  },
+  "validationOutcome": "PASS_CONDITIONS_MET",
+  "summary": "同一 images.read() Image 对象上完成 11 组独立调用：A 原生完整 8 点返回 RETURN_NULL；B image.js.findMultiColors 完整 8 点返回 RETURN_NULL；C button.js.find 原始 Helper + threshold 50 抛出与 Phase 3.4.8 相同的 JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48（在 button.js.find 层被捕获）；D1-D8 单偏移点原生调用全部 RETURN_NULL。本轮成功复现 Phase 3.4.8 异常，异常集中在 button.js.find 路径；未修改任何生产代码。",
+  "inputImage": {
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+    "bytes": 615829,
+    "sha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+    "repoEvidencePath": "evidence/phase-3.4.8-screen.png",
+    "matchesPhase348Evidence": true,
+    "preCheckMatched": true,
+    "postCheckMatched": true,
+    "overwritten": false
+  },
+  "probeScript": {
+    "local": {
+      "path": "tests/phase-3.4.12-color-path-probe.js",
+      "bytes": 7687,
+      "md5": "df560127a6f685f5cb29917ce15050da",
+      "sha256": "47b67335b0d3a314531bd18c356f5209669c5011b7af7491c4378f38076b0871",
+      "blob": "b2068eb7ec870737d3bc81d6f4478a3db278fff0"
+    },
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js",
+    "deviceBytes": 7687,
+    "deviceMd5": "df560127a6f685f5cb29917ce15050da",
+    "deviceSha256": "47b67335b0d3a314531bd18c356f5209669c5011b7af7491c4378f38076b0871",
+    "deviceMatchesLocal": true,
+    "syntaxCheck": "node --check PASS",
+    "declarationCheck": "no const / var; let only"
+  },
+  "environment": {
+    "botjs": "Bot.js Pro 1.0.5 / Rhino 第一代",
+    "android": "Android 12 / SDK32",
+    "emulator": "MuMu 720x1280",
+    "accessibilityModified": false,
+    "botjsRestarted": false
+  },
+  "precheck": {
+    "enginesListBefore": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListBeforeCount": 0,
+    "deviceReadOnlyChecks": {
+      "phase348PngBytes": 615829,
+      "phase348PngSha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "autoJsBytes": 5459,
+      "autoJsSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2"
+    },
+    "deployment": "ADB push tests/phase-3.4.12-color-path-probe.js to /storage/emulated/0/botjs/mcp/; md5sum/sha256sum/ls verified equal to local; no production files pushed or modified"
+  },
+  "execution": {
+    "summary": {
+      "executionId": 5,
+      "scriptExecutionId": 5,
+      "name": "phase-3.4.12-color-path-probe.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 1642,
+      "resultReported": false,
+      "consoleCount": 22,
+      "consoleTruncated": false,
+      "isError": false
+    },
+    "mcpSessionId": "758e3fc8-c4a2-4297-a743-4d06bd5d6232",
+    "rawRuntimeEvidence": "evidence/phase-3.4.12-color-path.raw.json",
+    "rawSseBytes": 37535,
+    "consoleCount": 22,
+    "consoleTruncated": false,
+    "isError": false
+  },
+  "cases": [
+    {
+      "caseId": "A",
+      "seq": 1,
+      "path": "native images.findMultiColors",
+      "firstColor": "#55b335",
+      "firstColorType": "string",
+      "colors": [
+        [
+          2,
+          -27,
+          "#92dd48"
+        ],
+        [
+          -87,
+          -32,
+          "#caf069"
+        ],
+        [
+          88,
+          22,
+          "#8fcf48"
+        ],
+        [
+          -80,
+          36,
+          "#127410"
+        ],
+        [
+          49,
+          0,
+          "#51ab32"
+        ],
+        [
+          50,
+          72,
+          "#89323a"
+        ],
+        [
+          -154,
+          35,
+          "#bfb361"
+        ],
+        [
+          -112,
+          -43,
+          "#827542"
+        ]
+      ],
+      "offsetColorTypes": [
+        "string",
+        "string",
+        "string",
+        "string",
+        "string",
+        "string",
+        "string",
+        "string"
+      ],
+      "inputParams": {
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "firstColor": "#55b335",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        }
+      },
+      "status": "RETURN_NULL",
+      "caughtAt": null,
+      "error": null,
+      "x": null,
+      "y": null,
+      "consoleId": 99,
+      "logTimeLocal": "2027-01-01 12:01:05.681"
+    },
+    {
+      "caseId": "B",
+      "seq": 2,
+      "path": "image.js.findMultiColors",
+      "firstColor": "#55b335",
+      "firstColorType": "string",
+      "colors": [
+        [
+          2,
+          -27,
+          "#92dd48"
+        ],
+        [
+          -87,
+          -32,
+          "#caf069"
+        ],
+        [
+          88,
+          22,
+          "#8fcf48"
+        ],
+        [
+          -80,
+          36,
+          "#127410"
+        ],
+        [
+          49,
+          0,
+          "#51ab32"
+        ],
+        [
+          50,
+          72,
+          "#89323a"
+        ],
+        [
+          -154,
+          35,
+          "#bfb361"
+        ],
+        [
+          -112,
+          -43,
+          "#827542"
+        ]
+      ],
+      "offsetColorTypes": [
+        "string",
+        "string",
+        "string",
+        "string",
+        "string",
+        "string",
+        "string",
+        "string"
+      ],
+      "inputParams": {
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "firstColor": "#55b335",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ],
+          [
+            -87,
+            -32,
+            "#caf069"
+          ],
+          [
+            88,
+            22,
+            "#8fcf48"
+          ],
+          [
+            -80,
+            36,
+            "#127410"
+          ],
+          [
+            49,
+            0,
+            "#51ab32"
+          ],
+          [
+            50,
+            72,
+            "#89323a"
+          ],
+          [
+            -154,
+            35,
+            "#bfb361"
+          ],
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        }
+      },
+      "status": "RETURN_NULL",
+      "caughtAt": null,
+      "error": null,
+      "x": null,
+      "y": null,
+      "consoleId": 102,
+      "logTimeLocal": "2027-01-01 12:01:05.741"
+    },
+    {
+      "caseId": "C",
+      "seq": 3,
+      "path": "button.js.find -> image.js.findMultiColors -> native images.findMultiColors",
+      "firstColor": "#55b335",
+      "firstColorType": "string",
+      "colors": [
+        [
+          2,
+          -27,
+          "#92dd48"
+        ],
+        [
+          -87,
+          -32,
+          "#caf069"
+        ],
+        [
+          88,
+          22,
+          "#8fcf48"
+        ],
+        [
+          -80,
+          36,
+          "#127410"
+        ],
+        [
+          49,
+          0,
+          "#51ab32"
+        ],
+        [
+          50,
+          72,
+          "#89323a"
+        ],
+        [
+          -154,
+          35,
+          "#bfb361"
+        ],
+        [
+          -112,
+          -43,
+          "#827542"
+        ]
+      ],
+      "offsetColorTypes": [
+        "string",
+        "string",
+        "string",
+        "string",
+        "string",
+        "string",
+        "string",
+        "string"
+      ],
+      "inputParams": {
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "rawHelper": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}",
+        "options": {
+          "threshold": 50
+        }
+      },
+      "status": "THREW",
+      "caughtAt": "button.js.find",
+      "error": {
+        "text": "Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "name": "Error",
+        "message": "[BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+        "stack": "\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\n\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js:232\n"
+      },
+      "x": null,
+      "y": null,
+      "buttonResult": null,
+      "consoleId": 105,
+      "logTimeLocal": "2027-01-01 12:01:05.919"
+    },
+    {
+      "caseId": "D1",
+      "seq": 4,
+      "path": "native images.findMultiColors",
+      "firstColor": "#55b335",
+      "firstColorType": "string",
+      "colors": [
+        [
+          2,
+          -27,
+          "#92dd48"
+        ]
+      ],
+      "offsetColorTypes": [
+        "string"
+      ],
+      "inputParams": {
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "firstColor": "#55b335",
+        "colors": [
+          [
+            2,
+            -27,
+            "#92dd48"
+          ]
+        ],
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        }
+      },
+      "status": "RETURN_NULL",
+      "caughtAt": null,
+      "error": null,
+      "x": null,
+      "y": null,
+      "consoleId": 106,
+      "logTimeLocal": "2027-01-01 12:01:05.932"
+    },
+    {
+      "caseId": "D2",
+      "seq": 5,
+      "path": "native images.findMultiColors",
+      "firstColor": "#55b335",
+      "firstColorType": "string",
+      "colors": [
+        [
+          -87,
+          -32,
+          "#caf069"
+        ]
+      ],
+      "offsetColorTypes": [
+        "string"
+      ],
+      "inputParams": {
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "firstColor": "#55b335",
+        "colors": [
+          [
+            -87,
+            -32,
+            "#caf069"
+          ]
+        ],
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        }
+      },
+      "status": "RETURN_NULL",
+      "caughtAt": null,
+      "error": null,
+      "x": null,
+      "y": null,
+      "consoleId": 107,
+      "logTimeLocal": "2027-01-01 12:01:05.942"
+    },
+    {
+      "caseId": "D3",
+      "seq": 6,
+      "path": "native images.findMultiColors",
+      "firstColor": "#55b335",
+      "firstColorType": "string",
+      "colors": [
+        [
+          88,
+          22,
+          "#8fcf48"
+        ]
+      ],
+      "offsetColorTypes": [
+        "string"
+      ],
+      "inputParams": {
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "firstColor": "#55b335",
+        "colors": [
+          [
+            88,
+            22,
+            "#8fcf48"
+          ]
+        ],
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        }
+      },
+      "status": "RETURN_NULL",
+      "caughtAt": null,
+      "error": null,
+      "x": null,
+      "y": null,
+      "consoleId": 108,
+      "logTimeLocal": "2027-01-01 12:01:05.949"
+    },
+    {
+      "caseId": "D4",
+      "seq": 7,
+      "path": "native images.findMultiColors",
+      "firstColor": "#55b335",
+      "firstColorType": "string",
+      "colors": [
+        [
+          -80,
+          36,
+          "#127410"
+        ]
+      ],
+      "offsetColorTypes": [
+        "string"
+      ],
+      "inputParams": {
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "firstColor": "#55b335",
+        "colors": [
+          [
+            -80,
+            36,
+            "#127410"
+          ]
+        ],
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        }
+      },
+      "status": "RETURN_NULL",
+      "caughtAt": null,
+      "error": null,
+      "x": null,
+      "y": null,
+      "consoleId": 109,
+      "logTimeLocal": "2027-01-01 12:01:06.013"
+    },
+    {
+      "caseId": "D5",
+      "seq": 8,
+      "path": "native images.findMultiColors",
+      "firstColor": "#55b335",
+      "firstColorType": "string",
+      "colors": [
+        [
+          49,
+          0,
+          "#51ab32"
+        ]
+      ],
+      "offsetColorTypes": [
+        "string"
+      ],
+      "inputParams": {
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "firstColor": "#55b335",
+        "colors": [
+          [
+            49,
+            0,
+            "#51ab32"
+          ]
+        ],
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        }
+      },
+      "status": "RETURN_NULL",
+      "caughtAt": null,
+      "error": null,
+      "x": null,
+      "y": null,
+      "consoleId": 110,
+      "logTimeLocal": "2027-01-01 12:01:06.024"
+    },
+    {
+      "caseId": "D6",
+      "seq": 9,
+      "path": "native images.findMultiColors",
+      "firstColor": "#55b335",
+      "firstColorType": "string",
+      "colors": [
+        [
+          50,
+          72,
+          "#89323a"
+        ]
+      ],
+      "offsetColorTypes": [
+        "string"
+      ],
+      "inputParams": {
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "firstColor": "#55b335",
+        "colors": [
+          [
+            50,
+            72,
+            "#89323a"
+          ]
+        ],
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        }
+      },
+      "status": "RETURN_NULL",
+      "caughtAt": null,
+      "error": null,
+      "x": null,
+      "y": null,
+      "consoleId": 111,
+      "logTimeLocal": "2027-01-01 12:01:06.094"
+    },
+    {
+      "caseId": "D7",
+      "seq": 10,
+      "path": "native images.findMultiColors",
+      "firstColor": "#55b335",
+      "firstColorType": "string",
+      "colors": [
+        [
+          -154,
+          35,
+          "#bfb361"
+        ]
+      ],
+      "offsetColorTypes": [
+        "string"
+      ],
+      "inputParams": {
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "firstColor": "#55b335",
+        "colors": [
+          [
+            -154,
+            35,
+            "#bfb361"
+          ]
+        ],
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        }
+      },
+      "status": "RETURN_NULL",
+      "caughtAt": null,
+      "error": null,
+      "x": null,
+      "y": null,
+      "consoleId": 112,
+      "logTimeLocal": "2027-01-01 12:01:06.112"
+    },
+    {
+      "caseId": "D8",
+      "seq": 11,
+      "path": "native images.findMultiColors",
+      "firstColor": "#55b335",
+      "firstColorType": "string",
+      "colors": [
+        [
+          -112,
+          -43,
+          "#827542"
+        ]
+      ],
+      "offsetColorTypes": [
+        "string"
+      ],
+      "inputParams": {
+        "imagePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+        "firstColor": "#55b335",
+        "colors": [
+          [
+            -112,
+            -43,
+            "#827542"
+          ]
+        ],
+        "options": {
+          "region": [
+            240,
+            870,
+            240,
+            110
+          ],
+          "threshold": 50
+        }
+      },
+      "status": "RETURN_NULL",
+      "caughtAt": null,
+      "error": null,
+      "x": null,
+      "y": null,
+      "consoleId": 113,
+      "logTimeLocal": "2027-01-01 12:01:06.143"
+    }
+  ],
+  "caseSummary": {
+    "totalCases": 11,
+    "returnNullCount": 10,
+    "returnPointCount": 0,
+    "threwCount": 1,
+    "foundCount": 0,
+    "statusesById": {
+      "A": "RETURN_NULL",
+      "B": "RETURN_NULL",
+      "C": "THREW",
+      "D1": "RETURN_NULL",
+      "D2": "RETURN_NULL",
+      "D3": "RETURN_NULL",
+      "D4": "RETURN_NULL",
+      "D5": "RETURN_NULL",
+      "D6": "RETURN_NULL",
+      "D7": "RETURN_NULL",
+      "D8": "RETURN_NULL"
+    },
+    "allCasesHaveIndependentResult": true
+  },
+  "pathComparison": {
+    "A_native_full_8_points": {
+      "status": "RETURN_NULL",
+      "exception": null,
+      "conclusion": "原生 images.findMultiColors 使用完整 8 个偏移点、region [240,870,240,110]、threshold 50，在本次 Image 上返回 null，未抛异常。"
+    },
+    "B_image_js_full_8_points": {
+      "status": "RETURN_NULL",
+      "exception": null,
+      "conclusion": "image.js.findMultiColors 包装使用同样完整 8 点与同样 options，在本次 Image 上返回 null，未抛异常。"
+    },
+    "C_button_js_find_raw_helper": {
+      "status": "THREW",
+      "caughtAt": "button.js.find",
+      "errorText": "Error: [BUTTON] 多点找色失败: JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48",
+      "errorStack": "\tat file:/storage/emulated/0/botjs/mcp/button.js:15 (makeError)\n\tat file:/storage/emulated/0/botjs/mcp/button.js:138 (findButton)\n\tat /storage/emulated/0/botjs/mcp/phase-3.4.12-color-path-probe.js:232\n",
+      "conclusion": "button.js.find 使用与 Phase 3.4.8 完全一致的原始 Helper 字符串 + threshold 50 覆盖，抛出的错误文本与 Phase 3.4.8 相同：JavaException: java.lang.IllegalArgumentException: illegal color: #92dd48；在 button.js.find catch 中包装为 [BUTTON] 多点找色失败。"
+    },
+    "D_single_offset_points": {
+      "statuses": {
+        "D1": "RETURN_NULL",
+        "D2": "RETURN_NULL",
+        "D3": "RETURN_NULL",
+        "D4": "RETURN_NULL",
+        "D5": "RETURN_NULL",
+        "D6": "RETURN_NULL",
+        "D7": "RETURN_NULL",
+        "D8": "RETURN_NULL"
+      },
+      "conclusion": "D1-D8 每次仅传 1 个偏移点，均返回 null 且均无异常；未出现某一个特定颜色单独调用即抛异常的结果。"
+    },
+    "direct_comparison": "A（原生完整 8 点）与 B（image.js 包装完整 8 点）均正常返回 null；C（button.js.find 原始 Helper 路径）抛异常；D1-D8 单点原生调用全部返回 null。异常在本轮可复现，且复现集中在 button.js.find 完整路径，而不是 A 的直接原生完整 8 点调用或 B 的直接 image.js 包装调用。",
+    "causeBoundary": "当前证据可定位到 button.js.find 路径与直接调用路径的行为差异，但尚不能定位具体是 parseHelperFormat 产物、参数类型/对象传递、还是原生调用对 C 参数的具体反应导致；本阶段不修改 image.js/button.js，不把字符串颜色转数字，不宣称已修复。",
+    "forbidden_inferencesRespected": [
+      "未因为任何 null 结果认为对应颜色正确。",
+      "未因为 D1-D8 单点正常而推断完整 8 点组合必然正常（实际 C 已抛异常，A/B 为 null）。",
+      "未在没有进一步定位证据时把字符串颜色转换成数字。",
+      "未为了让测试通过修改 image.js/button.js。",
+      "未修改 Helper 参数或 threshold。"
+    ]
+  },
+  "imageLifecycle": {
+    "imagesReadCalls": 1,
+    "imageRecycleCalls": 1,
+    "imageRecycled": true,
+    "recycleLog": "[P3412] IMAGE_RECYCLED"
+  },
+  "criteriaCheck": {
+    "elevenIndependentResultsComplete": true,
+    "threePathsCompared": true,
+    "specificColorTriggerIdentifiedOrUnableToReproduceDocumented": true,
+    "specificColorTriggerFinding": "D1-D8 单独调用全部 RETURN_NULL；本轮未发现某一特定颜色单独触发异常；但 C 完整路径抛异常，已成功复现原始异常。",
+    "onlyOneRunFile": true,
+    "noInputOrSystemModification": true,
+    "noProductionCodeModified": true,
+    "imageRecycledNormally": true,
+    "allPassCriteriaMet": true
+  },
+  "postcheck": {
+    "enginesListAfter": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListAfterCount": 0,
+    "deviceHashesAfter": {
+      "phase-3.4.8-screen.png": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "phase-3.4.12-color-path-probe.js": "47b67335b0d3a314531bd18c356f5209669c5011b7af7491c4378f38076b0871",
+      "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2"
+    },
+    "residualScripts": 0
+  },
+  "operationCounts": {
+    "enginesRunFileCalls": 1,
+    "enginesListCalls": 2,
+    "imagesReadCalls": 1,
+    "probeGroupCalls": 11,
+    "nativeFindMultiColorsInvocations": 11,
+    "imageJsFindMultiColorsInvocations": 2,
+    "buttonJsFindInvocations": 1,
+    "buttonJsClickInvocations": 0,
+    "inputJsInvocations": 0,
+    "captureScreenCalls": 0,
+    "requestScreenCaptureCalls": 0,
+    "autoJsInvocations": 0,
+    "mainJsRuns": 0,
+    "gameLaunchSwitchStop": 0,
+    "ocrCalls": 0,
+    "adbPushFiles": 1,
+    "adbInputCalls": 0,
+    "systemSettingsChanges": 0,
+    "botjsRestarts": 0,
+    "productionFilesModified": 0,
+    "imageRecycleCalls": 1,
+    "zipCreated": false
+  },
+  "newFiles": [
+    "tests/phase-3.4.12-color-path-probe.js",
+    "evidence/phase-3.4.12-color-path.raw.json",
+    "evidence/phase-3.4.12-result.json",
+    "reports/phase-3.4.12-color-path-analysis.md"
+  ],
+  "modifiedFiles": [],
+  "unresolvedItems": [
+    "虽然 C 复现了异常且 A/B 未复现，但具体为什么 button.js.find 路径传入的配置会在原生 images.findMultiColors 触发 illegal color: #92dd48，尚未定位到 parseHelperFormat 输出、参数类型/对象传递或原生调用差异中的哪一层；需要 ChatGPT 审核后决定下一步只读隔离探测。",
+    "本轮 D1-D8 单点均 RETURN_NULL，未证明任何单个颜色有误，也不能据此认为完整 8 点或包装路径正常。",
+    "本轮所有返回均为 null 或异常，没有任何匹配点，未修改生产代码，未进行真实游戏按钮点击或完整 main.js。"
+  ]
+}
