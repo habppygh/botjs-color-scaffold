@@ -1,0 +1,58 @@
+开始运行[/storage/emulated/0/botjs/mcp/phase-2.0-color-engine.js]
+[TEST] PASS: 模块加载：require('image.js') 成功
+[TEST] PASS: 导出接口：findMultiColors 存在
+[TEST] PASS: 导出接口：findImage 存在
+[TEST] PASS: 导出接口：findByName 存在
+[TEST] PASS: 导出接口：parseHelperFormat 存在
+[TEST] PASS: 格式1 基准颜色
+[TEST] PASS: 格式1 颜色点
+[TEST] PASS: 格式1 region 换算 (x2-x1, y2-y1)
+[TEST] PASS: 格式1 threshold 0.9 -> 26
+[TEST] PASS: 格式1 meta.source 保留
+[TEST] PASS: 格式1 meta.extra 保留最后参数 1
+[TEST] PASS: 格式2 基准颜色
+[TEST] PASS: 格式2 颜色点
+[TEST] PASS: 格式2 region 直接使用
+[TEST] PASS: 格式2 threshold:[26] -> 26
+[TEST] PASS: 格式2 meta.format = autojs
+[TEST] PASS: 格式1 与 格式2 标准化结果一致
+[TEST] PASS: 错误格式拒绝：乱码
+[TEST] PASS: 错误格式拒绝：region 超出 720x1280
+[TEST] PASS: 错误格式拒绝：非法颜色
+[TEST] PASS: 错误格式拒绝：颜色点为空
+[TEST] PASS: 错误格式拒绝：非字符串输入
+opencv initializing
+opencv initialized: version 4.5.1
+[TEST] 截图路径: /storage/emulated/0/botjs/mcp/phase-1.1-before-click.png
+[TEST] 截图尺寸: 720x1280
+[TEST] PASS: 验证截图尺寸为 720x1280
+[IMAGE] 多点找色开始
+[IMAGE] 多点找色找到坐标: (262, 924)
+[TEST] PASS: 原始参数正向匹配：找到
+[TEST] PASS: 原始参数正向匹配：坐标 (262,924)
+[IMAGE] 多点找色开始
+[IMAGE] 多点找色未找到
+[TEST] PASS: 原始参数反向匹配：返回 null
+[IMAGE] 多点找色开始
+[IMAGE] 多点找色找到坐标: (262, 924)
+[TEST] PASS: 命名模板读取：找到
+[TEST] PASS: 命名模板读取：坐标与原始参数一致 (262,924)
+[TEST] PASS: 不存在的模板明确报错
+[TEST] PASS: 参数检查：非法基准颜色报错
+[TEST] PASS: 参数检查：空颜色点数组报错
+[TEST] PASS: 参数检查：threshold 超过 255 报错
+[TEST] PASS: 参数检查：region 超出屏幕报错
+[TEST] PASS: 参数检查：dx=Infinity 报错
+[TEST] PASS: 参数检查：dx=-Infinity 报错
+[TEST] PASS: 参数检查：dy=Infinity 报错
+[TEST] PASS: 参数检查：dy=-Infinity 报错
+[TEST] PASS: 参数检查：dx=1.5 报错
+[TEST] PASS: 参数检查：dy=1.5 报错
+[TEST] PASS: 参数检查：dx=-1 正常通过参数校验
+[TEST] PASS: 参数检查：dy=-1 正常通过参数校验
+[TEST] 已调用 img.recycle()
+[TEST] 通过: 41，失败: 0
+[TEST] PHASE 2.0 COLOR ENGINE TEST SUCCESS
+
+------------
+[/storage/emulated/0/botjs/mcp/phase-2.0-color-engine.js]运行结束，用时0.901000秒
