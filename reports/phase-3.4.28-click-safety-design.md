@@ -1,17 +1,18 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（静态审核，不执行设备点击；含 Phase 3.4.28.1 G2 授权调用语义修订、Phase 3.4.28.2 授权线程生命周期静态审计、Phase 3.4.28.3 统一截图权限门禁与授权线程安全收尾方案设计）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（静态审核，不执行设备点击；含 Phase 3.4.28.1 G2 授权调用语义修订、Phase 3.4.28.2 授权线程生命周期静态审计、Phase 3.4.28.3 统一截图权限门禁与授权线程安全收尾方案设计、Phase 3.4.28.4 Rhino 第一代线程同步与安全收尾原语设备验证）
 
-- **阶段性质**：静态设计 + 静态审核 + 静态审计 + 静态架构设计；Phase 3.4.28.1 仅做 G2 截屏授权调用语义澄清；Phase 3.4.28.2 仅做当前生产 `auto.js` 授权等待线程生命周期与超时行为静态审计；Phase 3.4.28.3 仅做统一截图权限门禁与授权线程安全收尾方案设计；**所有阶段均不执行设备脚本、不执行 ADB、不触发系统授权弹窗、不点击游戏、不修改生产代码、不新增文件、不创建 ZIP**。
-- **阶段标的状态**：`DESIGN_ONLY_STATIC_ARCHITECTURE_AUDIT_UNIFIED_PERMISSION_GATE_REAL_CLICK_PROHIBITED`（Phase 3.4.28.2 已确认当前 G2 无法保证失败后不再发生系统授权点击；Phase 3.4.28.3 给出统一权限门禁与线程安全收尾设计；**真实游戏点击继续禁止，等待后续实现与审核**）
-- **历史阶段记录保留**：Phase 3.4.28.2 原阶段标的状态 `DESIGN_ONLY_STATIC_AUDIT_THREAD_LIFECYCLE_RISK_UNRESOLVED_REAL_CLICK_PROHIBITED` 与原基线 HEAD `a2592ca85b0ce647b07404c0e8ac63c56faace63` 完整保留于第 12 节；Phase 3.4.28 / 3.4.28.1 / 3.4.28.2 的历史设计、审计、哈希与阶段结论均保留，不因本次追加第 13 节而删除或覆盖。
-- **当前修订基线 HEAD**：`e7ee695abf87eaa7a63db2d6438d88e1e8c0f079`（Phase 3.4.28.3 设计基线；Phase 3.4.28.2 最终 HEAD 为 `aa550a9eb8a410ea224fdfac3d446ede3c994082`；Phase 3.4.28.1 修订提交 `a2592ca85b0ce647b07404c0e8ac63c56faace63`；Phase 3.4.28 设计提交 `86b258337ef39476fbcd428844cb1a387acd90d6`；原设计基线 `ebbd28ac06e8775e2273aff2a75f1867dec96231`）
+- **阶段性质**：静态设计 + 静态审核 + 静态审计 + 静态架构设计 + Phase 3.4.28.4 无输入线程原语设备验证；Phase 3.4.28.1 仅做 G2 截屏授权调用语义澄清；Phase 3.4.28.2 仅做当前生产 `auto.js` 授权等待线程生命周期与超时行为静态审计；Phase 3.4.28.3 仅做统一截图权限门禁与授权线程安全收尾方案设计；Phase 3.4.28.4 只执行最小无输入线程验证脚本 `tests/phase-3.4.28.4-thread-safety-probe.js`；**所有阶段均不触发系统授权弹窗、不点击系统授权按钮、不执行游戏输入、不执行真实游戏点击、不修改生产代码、不创建 ZIP**（Phase 3.4.28.4 允许执行无输入线程脚本，不执行 ADB，不启动游戏）。
+- **阶段标的状态**：`DEVICE_PROBE_T1_T9_PASS_PRODUCTION_UNCHANGED_REAL_CLICK_PROHIBITED`（Phase 3.4.28.2 已确认当前 G2 无法保证失败后不再发生系统授权点击；Phase 3.4.28.3 已给出统一权限门禁与线程安全收尾设计；Phase 3.4.28.4 线程原语 T1–T9 实测全部通过，但**不代表生产代码已实现或真实点击获授权，真实游戏点击继续禁止**）
+- **历史阶段记录保留**：Phase 3.4.28.2 原状态 `DESIGN_ONLY_STATIC_AUDIT_THREAD_LIFECYCLE_RISK_UNRESOLVED_REAL_CLICK_PROHIBITED` 与原基线 `a2592ca85b0ce647b07404c0e8ac63c56faace63` 保留于第 12 节；Phase 3.4.28.3 原状态 `DESIGN_ONLY_STATIC_ARCHITECTURE_AUDIT_UNIFIED_PERMISSION_GATE_REAL_CLICK_PROHIBITED` 与设计基线 `e7ee695abf87eaa7a63db2d6438d88e1e8c0f079` 保留于第 13 节；Phase 3.4.28 / 3.4.28.1 / 3.4.28.2 / 3.4.28.3 的历史设计、审计、哈希与阶段结论均保留，不删除或覆盖。
+- **当前修订基线 HEAD**：`8c8c3af4e1fb9a65b0b87741f723a14513809940`（Phase 3.4.28.4 设备验证基线，即 Phase 3.4.28.3 最终提交；Phase 3.4.28.3 设计基线 `e7ee695abf87eaa7a63db2d6438d88e1e8c0f079`；Phase 3.4.28.2 最终 HEAD `aa550a9eb8a410ea224fdfac3d446ede3c994082`；Phase 3.4.28.1 修订提交 `a2592ca85b0ce647b07404c0e8ac63c56faace63`；Phase 3.4.28 设计提交 `86b258337ef39476fbcd428844cb1a387acd90d6`；原设计基线 `ebbd28ac06e8775e2273aff2a75f1867dec96231`）
 - **仓库 / 分支**：`habppygh/botjs-color-scaffold` / `main`
 - **设备基线**：MuMu / Android 12 / 720×1280；Bot.js 1.0.5 / 10005，第一代 Rhino
 - **目标游戏**：`com.ninestudio.qycs.cn` / `com.cocos.game.AppActivity`
 - **目标按钮**：登录页「进入游戏」
-- **本轮允许修改文件（仅两个；不新增其他文件）**：
+- **Phase 3.4.28.4 允许修改文件（仅三个；不新增其他文件）**：
+  - `tests/phase-3.4.28.4-thread-safety-probe.js`（新增，最小无输入线程验证脚本）
   - `reports/phase-3.4.28-click-safety-design.md`（本文件）
-  - `evidence/phase-3.4.28-click-safety-design.json`（结构化设计数据）
-- **真实点击授权**：**未获授权且当前明确禁止进入真实点击阶段**；本阶段仍是静态文档审计与修订，不执行真实游戏点击。
+  - `evidence/phase-3.4.28-click-safety-design.json`（结构化设计/验证数据）
+- **真实点击授权**：**未获授权且当前明确禁止进入真实点击阶段**；本阶段执行的是无输入线程原语验证，不执行系统授权申请、系统授权点击、游戏输入或真实游戏点击。
 - **沿用已验证结果**：Phase 3.4.25/3.4.27 五点 Helper 原文、threshold 26、Phase 3.4.27 OCR 裁剪区域 `[260,890,200,76]`、精确目标文本「进入游戏」、`boundsScreen = cropOrigin + boundsLocal`、Phase 3.4.27 报告 SHA-256 `587eb33de7589bca211c74059d394444ddbe192852308af393133ceb1d0a4145`。
 - **不引入新生产抽象**：后续若获授权执行，只直接调用现有生产 `auto.js`、`button.js`、`input.js`、`ocr.js` 及内置 `captureScreen()/images.clip()/crop.recycle()`；不在本阶段创建新框架或修改生产代码。
 
@@ -828,3 +829,75 @@ function cleanupWorker() {
 - **未新增测试脚本、测试框架或辅助模块**；未创建 ZIP。
 - **未执行设备脚本、未执行 ADB、未触发系统截图授权弹窗、未点击系统授权按钮、未执行游戏输入或真实游戏点击**；本阶段不授权设备测试。
 - Phase 3.4.28.3 设计通过仅代表架构方向与静态边界通过，不代表代码已实现，也不代表真实游戏点击获得授权；真实点击继续禁止，等待后续实现、审查和设备测试任务书。
+
+---
+
+## 14. Phase 3.4.28.4 Rhino 第一代线程同步与安全收尾原语设备验证
+
+### 14.1 阶段边界、基线、运行环境与执行前检查
+
+- **阶段名称**：Rhino 第一代线程同步与安全收尾原语设备验证。
+- **基线 HEAD**：`8c8c3af4e1fb9a65b0b87741f723a14513809940`（Phase 3.4.28.3 最终提交）。
+- **阶段性质**：最小设备能力验证；**不修改生产代码、不新增测试框架、不新增通用线程工具库、不创建 ZIP**。
+- **允许修改的三个文件**：
+  1. `tests/phase-3.4.28.4-thread-safety-probe.js`（新增；唯一新增文件）
+  2. `reports/phase-3.4.28-click-safety-design.md`（本文件）
+  3. `evidence/phase-3.4.28-click-safety-design.json`
+- **运行环境确认**：MCP `files op=write` 将脚本写入设备工作目录 `/storage/emulated/0/botjs/mcp`；MCP `engines op=run_file path=/storage/emulated/0/botjs/mcp/phase-3.4.28.4-thread-safety-probe.js waitForCompletion=true captureConsole=true maxConsoleLines=500 timeoutMs=30000` 返回 `engine="rhino"`（第一代 Rhino）、`workingDirectory="/storage/emulated/0/botjs/mcp"`、`status="finished"`、`executionId=18`、`scriptExecutionId=18`、`durationMs=2832`、`exception` 为空、`consoleCount=14`、`consoleTruncated=false`。
+- **执行前静态检查**：脚本全文不含 `const`、不含 `var`，仅使用 `let`；不含任何截图权限申请、自动授权、截图、UI 点击、输入或 `require` 调用；只包含线程原语、`sleep()`、`Date.now()`、`log()` 与普通计数器/状态对象。
+- **本阶段实际执行边界**：执行了上述无输入线程验证脚本（允许），但**未执行 ADB、未启动游戏、未调用 requestScreenCapture()/autoGrant()/captureScreen()/click()/clickCenter()/input.js、未触发系统截图授权弹窗、未点击任何系统授权按钮、未执行任何游戏输入或真实游戏点击、未修改任何生产代码**。
+
+### 14.2 官方 API 文档补充核实结果
+
+本阶段通过 MCP `api_docs`（客户端 `verify-agent`，只读）查询 Rhino 第一代索引并只读获取官方页面：
+
+- `api_docs op=index engine=rhino` 确认 `globals - 全局变量与函数`（`https://docs.botjs.org/rhino/api/globals.html`）、`threads - 多线程`（`https://docs.botjs.org/rhino/api/threads.html`）、`auto/selector`、`auto/uiobject` 等页面存在。
+- `api_docs op=index engine=rhino q=sleep`、`q=threads.lock`、`q=join` 均返回 `count=0`（索引只按页面模块/标题匹配，不按页面内 API 名称匹配，不能据此认为 API 不存在）；随后按模块页读取正文核实。
+- 官方 `threads` 页（页面标注更新 12/21/2026）明确说明 `threads.lock()` 返回 `ReentrantLock`（链接 Java 7 `ReentrantLock` 文档），页内示例为 `lock.lock(); ... lock.unlock();`；官方 `globals` 页明确 `sleep(n)` 暂停运行 n 毫秒。
+
+| API / 项目 | 官方是否明确给出 API 与调用方式 | 官方明确保证 / 说明 | 官方未明确或不能保证 | 本阶段设备验证对应 |
+|---|---|---|---|---|
+| `threads.lock()` | 是；`threads.html` 明确 `threads.lock()`，返回 `ReentrantLock`（Java 7 文档链接） | 新建一个**可重入锁**；示例使用 `lock.lock()` 与 `lock.unlock()` | Bot.js 页未逐条展开 `lock()`/`unlock()`/`tryLock()` 的 Java 方法细节；未给出锁等待超时 API 的 Bot.js 独立说明（仅链接 Java 文档）；本次未单独测试嵌套/重复获取行为 | T1 实际创建成功：`type=object`，`String(lock)=java.util.concurrent.locks.ReentrantLock@... [Unlocked]`，`lock`/`unlock` 均为 function；T2–T9 实际调用成功 |
+| 锁对象的 `lock()` / `unlock()` | 是；`threads.html` 示例 | 获取/释放锁；可重入锁 | 未提供 Bot.js 层锁等待超时 API 说明；未保证死锁检测；未明确嵌套重复获取细节 | T2 顺序获取/释放/再获取成功；T3 两 worker 竞争 600 次计数无丢失；T7/T8/T9 收尾后主线程均可再次获取锁 |
+| 锁是否互斥 | 是（官方称锁用于保证操作原子性并提供示例） | 同一锁保证操作的原子性 | 官方未给出具体调度/性能数值 | T3 两 worker 各 300 次锁内自增，最终 counter=600；真实竞争验证通过 |
+| 是否支持嵌套锁 / 重复获取 | 官方称“可重入锁”，返回 `ReentrantLock`（按名称/链接语义可重入） | 可重入锁名称与类型说明 | Bot.js 页未给出嵌套获取的代码示例或边界说明；本阶段未专门执行同线程嵌套获取测试，不能把测试结果外推为已验证嵌套行为 | 仅记录官方说明；T1/T2/T3 测试的是单次获取/释放与跨线程互斥，未执行嵌套测试 |
+| 是否有锁等待超时 API | 否（Bot.js 页未直接列出 `tryLock(timeout)` 等调用方式；仅链接 Java 7 `ReentrantLock` 文档） | 无 Bot.js 独立保证 | 不假设 `tryLock` 的超时行为；本阶段未使用任何超时锁 API | 未测试锁等待超时；本设计此前方案 A 也未依赖 tryLock 超时 |
+| `threads.start()` | 是；`threads.html` | 启动新线程并返回 `Thread` 对象 | Stability 1-Experiment；未保证未同步共享操作原子性 | T3、T4、T5、T6、T7、T8、T9 均实际启动 worker |
+| `Thread.join(0)` | 是；`threads.html` | `timeout` 为 0 时**一直等待直至该线程执行完成**；否则最多等待 timeout 毫秒 | 若线程内部阻塞（如点击 API 长时间阻塞），join(0) 也可能一直等待；官方未给硬实时上界 | T4/T5/T6/T7/T8/T9 均 `join(0)` 返回；T5 worker sleep(450) 后完成，主线程耗时 454ms；T8 取消后等待 545ms 直至 worker 完成模拟动作再返回 |
+| `Thread.isAlive()` | 是；`threads.html` | 线程未开始或已结束返回 `false`；已开始或正在运行返回 `true` | 未给出阻塞点击中的额外状态细节 | T4/T5/T6/T7/T8/T9 结束后均 `false`；T6 运行期间实际观察到 `true`（observeElapsedMs=0） |
+| `findOnce()` | 是；`auto/selector.html` | 单次搜索，找到返回控件，找不到返回 `null`，不阻塞等待 | 未给硬实时耗时保证；本阶段无 UI 授权测试，未调用 | 本阶段只做线程原语测试，未调用任何 UI 查找/点击 API |
+| `findOne(timeout)` | 是；`auto/selector.html` | 等待控件出现，带 timeout 最多等待 timeout 毫秒，超时返回 null | 未保证 interrupt 能中断其阻塞；本阶段未调用 | 本阶段未调用 |
+| `sleep(n)` | 是；`globals.html` | 暂停运行 n 毫秒，1 秒=1000 毫秒 | 无额外并发/中断保证 | T4 sleep(120)、T5 sleep(450)、T6 sleep(700)、T7/T8 轮询 sleep(10)、T9 sleep(80) 均正常等待并返回 |
+
+**文档边界说明**：官方 `threads.lock()` 给出的是 `ReentrantLock` 类型和 `lock()/unlock()` 示例；本次 T1–T9 实际验证了创建、获取/释放、两线程互斥、异常后释放；未验证嵌套/重复获取、`tryLock` 超时、锁等待死锁风险等细节，报告不把这些未测项说成已由设备证明。
+
+### 14.3 设备验证记录（T1–T9 全部实际执行）
+
+测试脚本：`tests/phase-3.4.28.4-thread-safety-probe.js`（18,135 字节，SHA-256 `6f3cdf102b09b656b1cb8c6df5cf866147cf4a67ce400aed8520434f7bf2a0bf`）。MCP 执行：`executionId=18`，引擎 `rhino`，状态 `finished`，耗时 2832ms，异常为空，console 14 行、未截断。
+
+| 编号 | 测试项目 / 实际执行次数 | 预期结果 | 实际结果 | worker 状态 | 锁是否释放 | 异常信息 | 结果 |
+|---|---|---|---|---|---|---|---|
+| **T1** | `threads.lock()` 创建 / 1 次 | 能创建非空锁对象，且 `lock`/`unlock` 为函数 | `type=object, nonNull=true, lockMethod=function, unlockMethod=function, string=java.util.concurrent.locks.ReentrantLock@b96a86a[Unlocked]` | not-applicable | not-applicable | none | **通过** |
+| **T2** | 锁 `lock()`/`unlock()` 获取与释放 / 1 次 | `lock()`、`unlock()` 正常且释放后可重新获取 | `acquired=true, unlockCalled=true, reacquireOk=true, reacquireError=none` | not-applicable | true | none | **通过** |
+| **T3** | 多线程互斥 / 2 个 worker 各 300 次锁内自增（总 600 次） | counter=600，两 worker 均结束，锁可再获取 | `counter=600, expectedCounter=600, iterationsPerWorker=300, aliveA=false, aliveB=false, lockReacquireOk=true` | `{workerAAlive:false, workerBAlive:false}` | true | none | **通过** |
+| **T4** | worker 自然结束 / 1 次 | 执行完毕后 `isAlive()===false` | `startFlag=true, endFlag=true, isAliveAfterJoin=false` | `{started:true, endFlag:true, isAliveAfterJoin:false}` | not-applicable | none | **通过** |
+| **T5** | `join(0)` 等待 / 1 次（worker sleep 450ms） | 主线程等待 worker 完成而非立即返回；join 返回时 worker 已完成、`isAlive()===false` | `done=true, elapsedMs=454, workerEndTime=1798791905963, joinReturnTime=1798791905964, waitedUntilWorkerEnd=true, isAliveAfterJoin=false` | `{done:true, isAliveAfterJoin:false}` | not-applicable | none | **通过** |
+| **T6** | worker 存活观察 / 1 次（worker sleep 700ms） | 运行期间观察到 `isAlive()===true`，结束后为 false | `observedAliveDuringRun=true, observeElapsedMs=0, done=true, isAliveAfterJoin=false` | `{observedAlive:true, done:true, isAliveAfterJoin:false}` | not-applicable | none | **通过** |
+| **T7** | 取消发生在点击决策之前 / 1 次（仅普通计数器模拟动作） | worker 观察到取消后不执行模拟动作，模拟计数=0，线程结束且锁释放 | `started=true, sawCancel=true, simulatedClickCount=0, done=true, isAliveAfterJoin=false, lockReacquireOk=true` | `{done:true, isAliveAfterJoin:false}` | true | none | **通过** |
+| **T8** | 已进入 `CLICKING` 状态 / 1 次（仅普通计数器模拟动作，worker sleep 550ms） | 主线程在 CLICKING 期间取消后仍等待 worker 完成；模拟计数在返回时为 1，返回时间晚于 worker 完成时间 | `observedClicking=true, cancelSetAt=1798791906710, workerFinishedAt=1798791907254, joinReturnAt=1798791907255, waitAfterCancelMs=545, returnedAfterWorkerEnd=true, simulatedClickCountAtReturn=1, done=true, isAliveAfterJoin=false, lockReacquireOk=true` | `{done:true, isAliveAfterJoin:false, phase:"DONE"}` | true | none | **通过** |
+| **T9** | 异常收尾 / 1 次（worker 内受控异常） | worker 内部发生受控异常后能释放锁并结束线程，锁可被主线程再次获取 | `caught=Error: P3428.4 controlled worker exception, released=true, done=true, isAliveAfterJoin=false, lockReacquireOk=true` | `{done:true, isAliveAfterJoin:false}` | true | worker catch 捕获：`Error: P3428.4 controlled worker exception`；外部测试异常 none | **通过** |
+
+**聚合结果**：`SUMMARY_JSON={"total":9,"passed":9,"failed":0,"failedIds":[],"allPassed":true}`；`ALL_PASSED: true`。全过程无死锁、无 join(0) 不返回、无线程无法退出、无锁无法释放；测试脚本执行一次完成，无超时、无脚本异常。
+
+### 14.4 结论、边界与下一步决策规则
+
+1. **T1–T9 全部通过**：`threads.lock()` 在本设备 Rhino 第一代中实际返回 `java.util.concurrent.locks.ReentrantLock`，`lock()`/`unlock()` 可用；两 worker 真实竞争 600 次锁内自增结果正确（counter=600）；`join(0)` 实际等待了 450ms 的 worker 完成（elapsedMs=454，join 返回时间晚于 worker 完成时间）；`isAlive()` 可区分运行中 true 与已结束 false；取消发生在决策前模拟动作计数=0；已进入 CLICKING 后取消，主线程仍等待 545ms 至 worker 完成并返回（返回时间晚于 worker 完成时间）；异常后锁释放且线程结束。
+2. **已验证的保证边界**：
+   - 本阶段只证明线程锁/取消/join(0)/isAlive/异常收尾在**无输入、普通计数器模拟动作**下的设备行为；没有调用真实 UI 的 `btn.click()` / `btn.clickCenter()`，因此**不能证明点击 API 永不阻塞，也不能证明 `join(0)` 在点击永久阻塞时一定返回**；按任务书原则，若点击已阻塞，宁可继续等待，也不能返回可信 true 或假定 worker 已结束。
+   - 本阶段未验证锁的嵌套/重复获取、`tryLock` 超时、锁等待死锁等细节；官方仅说明 `threads.lock()` 为可重入锁并链接 Java `ReentrantLock`；后续方案 A 实现前若使用这些特性，仍需单独确认。
+   - 本阶段通过只证明方案 A 依赖的线程原语可行性，不表示 `auto.js` 已修改，也不等于真实游戏点击获授权。
+3. **下一步决策规则（沿用 ChatGPT 任务书）**：
+   - T1–T9 全部通过 → 交由 ChatGPT 审核方案 A 的具体实现细节，再下发生产代码修改任务书；本阶段不自行修改生产代码。
+   - 若后续任意关键线程测试失败 → 不进入 `auto.js` 修改，重新设计线程收尾方案。
+   - 若线程能正常等待但点击阻塞时无法保证结束 → 继续禁止真实游戏点击，不以超时返回代替线程终止证明。
+4. **本阶段声明**：新增的唯一测试脚本只包含线程测试；未修改 `auto.js`、`image.js`、`main.js`、`button.js`、`input.js`、`ocr.js` 或其他生产代码；未创建测试框架或通用线程工具库；未创建 ZIP；未执行 ADB；未调用截图权限申请、自动授权、截图、系统授权点击、UI 点击或游戏输入；未触发系统授权弹窗。

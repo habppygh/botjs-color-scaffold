@@ -1,13 +1,13 @@
 {
   "phase": "3.4.28",
-  "revision": "3.4.28.3",
-  "revision_name": "统一截图权限门禁与授权线程安全收尾方案设计",
-  "previous_revision": "3.4.28.2",
-  "previous_revision_name": "auto.js 授权等待线程生命周期与超时行为静态审计",
-  "previous_status": "DESIGN_ONLY_STATIC_AUDIT_THREAD_LIFECYCLE_RISK_UNRESOLVED_REAL_CLICK_PROHIBITED",
+  "revision": "3.4.28.4",
+  "revision_name": "Rhino 第一代线程同步与安全收尾原语设备验证",
+  "previous_revision": "3.4.28.3",
+  "previous_revision_name": "统一截图权限门禁与授权线程安全收尾方案设计",
+  "previous_status": "DESIGN_ONLY_STATIC_ARCHITECTURE_AUDIT_UNIFIED_PERMISSION_GATE_REAL_CLICK_PROHIBITED",
   "name": "进入游戏按钮单次点击前安全门禁设计与静态审核",
-  "status": "DESIGN_ONLY_STATIC_ARCHITECTURE_AUDIT_UNIFIED_PERMISSION_GATE_REAL_CLICK_PROHIBITED",
-  "verdict_scope": "仅提交/修订静态安全设计、线程生命周期静态审计及 Phase 3.4.28.3 统一截图权限门禁与授权线程安全收尾方案设计；不执行设备脚本/ADB/系统授权触发/游戏输入；当前设计给出权限门禁和方案 A 线程收尾方向，但生产代码尚未实现且线程 API 实机行为待后续验证；真实点击阶段继续禁止",
+  "status": "DEVICE_PROBE_T1_T9_PASS_PRODUCTION_UNCHANGED_REAL_CLICK_PROHIBITED",
+  "verdict_scope": "Phase 3.4.28.4 仅执行无输入线程原语设备验证脚本；T1-T9 实测全部通过（threads.lock/join(0)/isAlive/取消竞态/异常收尾）；未修改生产代码、未触发系统授权弹窗、未执行系统点击或游戏输入；真实点击阶段继续禁止；PASS 不代表生产代码已实现或真实点击获授权",
   "baseline": {
     "repository": "habppygh/botjs-color-scaffold",
     "branch": "main",
@@ -18,6 +18,8 @@
     "phase_34282_final_head": "aa550a9eb8a410ea224fdfac3d446ede3c994082",
     "phase_34283_baseline_head": "e7ee695abf87eaa7a63db2d6438d88e1e8c0f079",
     "phase_34283_baseline_note": "Phase 3.4.28.3 设计基线为当前 HEAD e7ee695abf87eaa7a63db2d6438d88e1e8c0f079（包含 3.4.28.2 之后的 README 提交）；Phase 3.4.28.2 最终 HEAD 为 aa550a9eb8a410ea224fdfac3d446ede3c994082；历史基线字段保留不覆盖",
+    "phase_34284_baseline_head": "8c8c3af4e1fb9a65b0b87741f723a14513809940",
+    "phase_34284_baseline_note": "Phase 3.4.28.4 设备验证基线为 Phase 3.4.28.3 最终 HEAD 8c8c3af4e1fb9a65b0b87741f723a14513809940；历史基线字段保留不覆盖",
     "device": "MuMu / Android 12 / 720x1280",
     "botjs": "1.0.5 / 10005，第一代 Rhino",
     "target_package": "com.ninestudio.qycs.cn",
@@ -29,7 +31,7 @@
     "previous_phase_final_head": "ebbd28ac06e8775e2273aff2a75f1867dec96231"
   },
   "scope": {
-    "device_script_executed": false,
+    "device_script_executed": true,
     "device_commands_executed": false,
     "adb_commands_executed": false,
     "system_auth_dialog_triggered": false,
@@ -39,34 +41,59 @@
     "production_code_modified": false,
     "production_auto_js_modified": false,
     "existing_files_modified": true,
-    "new_files_added_in_revision": [],
+    "new_files_added_in_revision": [
+      "tests/phase-3.4.28.4-thread-safety-probe.js"
+    ],
     "modified_files_only": [
+      "reports/phase-3.4.28-click-safety-design.md",
+      "evidence/phase-3.4.28-click-safety-design.json"
+    ],
+    "all_files_changed_in_revision": [
+      "tests/phase-3.4.28.4-thread-safety-probe.js",
       "reports/phase-3.4.28-click-safety-design.md",
       "evidence/phase-3.4.28-click-safety-design.json"
     ],
     "zip_created": false,
     "new_framework_created": false,
     "new_production_abstraction_created": false,
-    "new_test_script_created": false,
+    "new_test_script_created": true,
     "real_click_authorized": false,
     "real_click_phase_prohibited": true,
-    "static_revision_only": true,
-    "static_audit_only": true,
+    "static_revision_only": false,
+    "static_audit_only": false,
     "mcp_api_docs_readonly_used": true,
     "phase_34283_architecture_design_only": true,
     "phase_34283_device_test_authorized": false,
-    "phase_34283_production_code_modified": false
+    "phase_34283_production_code_modified": false,
+    "phase_34284_device_probe_only": true,
+    "phase_34284_device_test_authorized": true,
+    "phase_34284_thread_probe_script_executed": true,
+    "phase_34284_test_script_only_thread_tests": true,
+    "phase_34284_production_code_modified": false
   },
   "reused_verified_inputs": {
     "helper_raw_string": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
     "helper_source": "Phase 3.4.25 原文；与 Phase 3.4.27 rawHelperString 完全一致",
     "helper_sha256": "43760b2bc52407c3887f2677b8ba969cb1067fc47087b391661b8d1cbb04072b",
-    "helper_region": [240, 870, 240, 110],
+    "helper_region": [
+      240,
+      870,
+      240,
+      110
+    ],
     "threshold_original": 26,
     "threshold_options": null,
     "find_call": "buttonTools.find(capturedImage, ENTER_GAME_HELPER)",
-    "ocr_crop_xywh": [260, 890, 200, 76],
-    "ocr_crop_screen_origin": [260, 890],
+    "ocr_crop_xywh": [
+      260,
+      890,
+      200,
+      76
+    ],
+    "ocr_crop_screen_origin": [
+      260,
+      890
+    ],
     "ocr_crop_screen_bounds": {
       "left": 260,
       "top": 890,
@@ -86,7 +113,12 @@
       "coordinate_system": "屏幕绝对坐标 xyxy",
       "basis": "Phase 3.4.24 历史按钮视觉 bbox [255,886,464,969] 与 Phase 3.4.27 本次绿色像素启发式 bbox [256,887,464,964] 的交集，作为保守按钮内区",
       "not_the_helper_region": true,
-      "helper_region_unchanged": [240, 870, 240, 110]
+      "helper_region_unchanged": [
+        240,
+        870,
+        240,
+        110
+      ]
     },
     "validated_reference_observations": {
       "color_hit_from_phase_3.4.27": {
@@ -233,7 +265,9 @@
       {
         "tool": "api_docs",
         "client_name": "verify-agent",
-        "arguments": {"op": "index"},
+        "arguments": {
+          "op": "index"
+        },
         "ok": true,
         "default_engine": "rhino",
         "count": 77,
@@ -245,7 +279,11 @@
       },
       {
         "tool": "api_docs",
-        "arguments": {"op": "url", "engine": "rhino", "module": "threads"},
+        "arguments": {
+          "op": "url",
+          "engine": "rhino",
+          "module": "threads"
+        },
         "ok": true,
         "title": "threads - 多线程",
         "url": "https://docs.botjs.org/rhino/api/threads.html",
@@ -253,7 +291,10 @@
       },
       {
         "tool": "mcp_docs",
-        "arguments": {"op": "tool", "tool": "api_docs"},
+        "arguments": {
+          "op": "tool",
+          "tool": "api_docs"
+        },
         "documentation_fact": "api_docs 从 assets/docs/api_index.json 读取索引，只返回文档 URL / 模块列表，不抓取或缓存网页正文"
       },
       {
@@ -1006,6 +1047,335 @@
       "meaning_of_pass": "仅代表架构方向与静态边界通过，不代表代码已实现，也不代表真实游戏点击获授权；真实点击继续禁止，等待后续实现、审查和设备测试任务书"
     }
   },
+  "phase_34284_thread_safety_device_probe": {
+    "phase": "3.4.28.4",
+    "title": "Rhino 第一代线程同步与安全收尾原语设备验证",
+    "status": "T1_T9_ALL_PASSED_PRODUCTION_UNCHANGED_REAL_CLICK_PROHIBITED",
+    "baseline_head": "8c8c3af4e1fb9a65b0b87741f723a14513809940",
+    "environment": {
+      "engine": "rhino",
+      "engine_generation": "第一代 Rhino",
+      "runtime": "Bot.js 1.0.5 / 10005",
+      "device": "MuMu / Android 12 / 720x1280",
+      "working_directory": "/storage/emulated/0/botjs/mcp",
+      "execution_tool": "MCP engines op=run_file",
+      "device_script_path": "/storage/emulated/0/botjs/mcp/phase-3.4.28.4-thread-safety-probe.js"
+    },
+    "allowed_files_only": [
+      "tests/phase-3.4.28.4-thread-safety-probe.js",
+      "reports/phase-3.4.28-click-safety-design.md",
+      "evidence/phase-3.4.28-click-safety-design.json"
+    ],
+    "scope": {
+      "device_script_executed": true,
+      "device_test_authorized": true,
+      "adb_commands_executed": false,
+      "game_started": false,
+      "production_code_modified": false,
+      "new_files_added_in_revision": [
+        "tests/phase-3.4.28.4-thread-safety-probe.js"
+      ],
+      "existing_files_modified": [
+        "reports/phase-3.4.28-click-safety-design.md",
+        "evidence/phase-3.4.28-click-safety-design.json"
+      ],
+      "system_auth_dialog_triggered": false,
+      "system_auth_click_occurred": false,
+      "game_input_count": 0,
+      "game_click_count": 0,
+      "real_click_authorized": false,
+      "real_click_phase_prohibited": true,
+      "new_framework_created": false,
+      "new_production_abstraction_created": false,
+      "zip_created": false,
+      "test_script_only_thread_tests": true
+    },
+    "test_script": {
+      "path": "tests/phase-3.4.28.4-thread-safety-probe.js",
+      "bytes": 18135,
+      "sha256": "6f3cdf102b09b656b1cb8c6df5cf866147cf4a67ce400aed8520434f7bf2a0bf",
+      "language_style": "only let; no const; no var",
+      "static_precheck": {
+        "no_const": true,
+        "no_var": true,
+        "no_screenshot_auth_calls": true,
+        "no_auto_grant_calls": true,
+        "no_screen_capture_calls": true,
+        "no_click_or_input_calls": true,
+        "no_require_calls": true,
+        "only_thread_primitive_tests": true
+      }
+    },
+    "run": {
+      "executionId": 18,
+      "scriptExecutionId": 18,
+      "name": "phase-3.4.28.4-thread-safety-probe.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "durationMs": 2832,
+      "exception": null,
+      "consoleCount": 14,
+      "consoleTruncated": false,
+      "waited": true,
+      "waitMs": 30000
+    },
+    "official_api_docs_supplement": {
+      "verified_date": "2027-01-01",
+      "source_pages": [
+        {
+          "module": "threads",
+          "title": "threads - 多线程",
+          "url": "https://docs.botjs.org/rhino/api/threads.html",
+          "page_updated": "12/21/2026"
+        },
+        {
+          "module": "globals",
+          "title": "globals - 全局变量与函数",
+          "url": "https://docs.botjs.org/rhino/api/globals.html",
+          "page_updated": "12/21/2026"
+        }
+      ],
+      "index_query_note": "MCP api_docs op=index engine=rhino q=sleep / q=threads.lock / q=join 均返回 count=0；该索引按页面模块/标题匹配而非页面内 API 名称，不能据此判定 API 不存在；随后按模块页读取 threads.html 与 globals.html 正文核实。",
+      "apis": [
+        {
+          "name": "threads.lock()",
+          "official_api_and_call_explicit": true,
+          "official_guarantee": "threads.html 明确 threads.lock() 返回 ReentrantLock（新建一个可重入锁，链接 Java 7 ReentrantLock 文档）；页内示例使用 lock.lock() 与 lock.unlock()。",
+          "official_not_explicit": "Bot.js 页未逐条展开 Java ReentrantLock 的 tryLock/lockInterruptibly/超时等待方法；未给出 Bot.js 层锁等待超时 API 的独立说明；本次未单独测试嵌套/重复获取。",
+          "device_evidence": "T1 实际创建 type=object, nonNull=true, lockMethod=function, unlockMethod=function, string=java.util.concurrent.locks.ReentrantLock@b96a86a[Unlocked]；T2-T9 实际调用成功。"
+        },
+        {
+          "name": "lock.lock() / lock.unlock()",
+          "official_api_and_call_explicit": true,
+          "official_guarantee": "threads.html 示例为 lock.lock(); ... lock.unlock();，返回类型为 ReentrantLock。",
+          "official_not_explicit": "Bot.js 页未给出锁等待超时 API、死锁检测或嵌套重复获取的独立细节说明。",
+          "device_evidence": "T2 acquired=true, unlockCalled=true, reacquireOk=true；T3/T7/T8/T9 收尾后主线程均成功再次获取锁。"
+        },
+        {
+          "name": "锁是否互斥",
+          "official_api_and_call_explicit": true,
+          "official_guarantee": "官方线程安全章节说明锁用于保证操作原子性；threads.lock() 返回可重入锁。",
+          "official_not_explicit": "官方未给出该环境下具体性能/调度数值。",
+          "device_evidence": "T3 两个 worker 各执行 300 次锁内自增，最终 counter=600、expectedCounter=600，两 worker 均结束。"
+        },
+        {
+          "name": "锁是否支持嵌套锁或重复获取",
+          "official_api_and_call_explicit": false,
+          "official_guarantee": "官方以“可重入锁”描述并返回 ReentrantLock（名称/类型语义可重入），但 Bot.js threads.html 未给出嵌套获取的代码示例或边界说明。",
+          "official_not_explicit": "未给出嵌套获取/重复获取的 Bot.js 独立示例与限制；本阶段未单独执行同线程嵌套获取测试，不能把 T1-T9 结果外推为已验证嵌套行为。",
+          "device_evidence": "not-tested-for-nested-reentrancy；只验证了单次获取/释放、跨线程互斥、取消收尾与异常后再次获取。"
+        },
+        {
+          "name": "是否有锁等待超时 API",
+          "official_api_and_call_explicit": false,
+          "official_guarantee": "Bot.js threads.html 未直接列出 tryLock(timeout) 等锁等待超时调用方式，仅链接 Java 7 ReentrantLock 文档。",
+          "official_not_explicit": "Bot.js 层没有独立的锁等待超时保证；本阶段未使用也未测试任何锁等待超时 API。",
+          "device_evidence": "not-applicable（未调用 tryLock/超时锁）。"
+        },
+        {
+          "name": "threads.start(action)",
+          "official_api_and_call_explicit": true,
+          "official_guarantee": "threads.html 说明 threads.start(action) 启动线程并返回 Thread 对象；标注 Stability 1-Experiment。",
+          "official_not_explicit": "不保证未同步的共享操作原子性；本测试在锁内更新共享计数器。",
+          "device_evidence": "T3、T4、T5、T6、T7、T8、T9 均实际启动 worker 并完成 join/isAlive 检查。"
+        },
+        {
+          "name": "Thread.join(0)",
+          "official_api_and_call_explicit": true,
+          "official_guarantee": "threads.html 明确 timeout 为 0 时会一直等待直至该线程执行完成；否则最多等待 timeout 毫秒。",
+          "official_not_explicit": "若线程内部阻塞（例如点击 API 长时间阻塞），join(0) 也可能一直等待；官方未给硬实时上界；不能假定 join(0) 在 worker 永久阻塞时返回。",
+          "device_evidence": "T5 worker sleep(450) 后完成：elapsedMs=454，workerEndTime=1798791905963，joinReturnTime=1798791905964，waitedUntilWorkerEnd=true，isAliveAfterJoin=false；T8 取消后等待 545ms 直至 worker 完成模拟动作再返回；T4/T6/T7/T9 均 join(0) 返回。"
+        },
+        {
+          "name": "Thread.isAlive()",
+          "official_api_and_call_explicit": true,
+          "official_guarantee": "threads.html 说明线程未开始或已结束返回 false，已开始或运行中返回 true。",
+          "official_not_explicit": "未给出点击阻塞期间的特殊状态保证。",
+          "device_evidence": "T6 运行期间 observedAliveDuringRun=true（observeElapsedMs=0），结束后 isAliveAfterJoin=false；T4/T5/T7/T8/T9 结束均 false。"
+        },
+        {
+          "name": "findOnce()",
+          "official_api_and_call_explicit": true,
+          "official_guarantee": "auto/selector 页提供 findOnce() 单次搜索；找到返回控件，找不到返回 null，不阻塞等待。",
+          "official_not_explicit": "未给出硬实时耗时保证；本阶段无任何 UI 查找/授权测试，未调用。",
+          "device_evidence": "not-called-in-phase-3.4.28.4。"
+        },
+        {
+          "name": "findOne(timeout)",
+          "official_api_and_call_explicit": true,
+          "official_guarantee": "auto/selector 页提供 findOne(timeout) 带超时等待，超时返回 null。",
+          "official_not_explicit": "未保证 interrupt 能中断阻塞中的 findOne；本阶段未调用。",
+          "device_evidence": "not-called-in-phase-3.4.28.4。"
+        },
+        {
+          "name": "sleep(n)",
+          "official_api_and_call_explicit": true,
+          "official_guarantee": "globals.html 明确 sleep(n) 暂停运行 n 毫秒（1 秒=1000 毫秒）。",
+          "official_not_explicit": "无额外并发/中断保证。",
+          "device_evidence": "T4/T5/T6/T7/T8/T9 中实际使用并正常返回；T5 实测 sleep(450) 对应 elapsedMs=454。"
+        }
+      ]
+    },
+    "results": [
+      {
+        "id": "T1",
+        "name": "threads.lock() 创建",
+        "executions": 1,
+        "expected": "能正常创建锁对象，且 lock()/unlock() 为可调用方法",
+        "actual": "type=object, nonNull=true, lockMethod=function, unlockMethod=function, string=java.util.concurrent.locks.ReentrantLock@b96a86a[Unlocked]",
+        "workerState": "not-applicable",
+        "lockReleased": "not-applicable",
+        "exception": "none",
+        "pass": true
+      },
+      {
+        "id": "T2",
+        "name": "锁的获取与释放",
+        "executions": 1,
+        "expected": "lock()、unlock() 调用正常且释放后可再次获取",
+        "actual": "acquired=true, unlockCalled=true, reacquireOk=true, reacquireError=none",
+        "workerState": "not-applicable",
+        "lockReleased": "true",
+        "exception": "none",
+        "pass": true
+      },
+      {
+        "id": "T3",
+        "name": "多线程互斥",
+        "executions": 1,
+        "expected": "两个 worker 各执行 300 次加锁自增，最终 counter=600 且两 worker 均已结束",
+        "actual": "counter=600, expectedCounter=600, iterationsPerWorker=300, aliveA=false, aliveB=false, lockReacquireOk=true, lockReacquireError=none",
+        "workerState": {
+          "workerAAlive": false,
+          "workerBAlive": false
+        },
+        "lockReleased": "true",
+        "exception": "none",
+        "pass": true
+      },
+      {
+        "id": "T4",
+        "name": "worker 自然结束",
+        "executions": 1,
+        "expected": "worker 执行完毕后 isAlive() === false",
+        "actual": "startFlag=true, endFlag=true, isAliveAfterJoin=false",
+        "workerState": {
+          "started": true,
+          "endFlag": true,
+          "isAliveAfterJoin": false
+        },
+        "lockReleased": "not-applicable",
+        "exception": "none",
+        "pass": true
+      },
+      {
+        "id": "T5",
+        "name": "join(0) 等待",
+        "executions": 1,
+        "expected": "主线程等待 worker 完成（sleep 450ms），而不是立即返回；join 返回时 worker 已完成且 isAlive()===false",
+        "actual": "done=true, elapsedMs=454, workerEndTime=1798791905963, joinReturnTime=1798791905964, waitedUntilWorkerEnd=true, isAliveAfterJoin=false",
+        "workerState": {
+          "done": true,
+          "isAliveAfterJoin": false
+        },
+        "lockReleased": "not-applicable",
+        "exception": "none",
+        "pass": true
+      },
+      {
+        "id": "T6",
+        "name": "worker 存活观察",
+        "executions": 1,
+        "expected": "worker 确实运行期间能够观察到 isAlive() === true，结束后为 false",
+        "actual": "observedAliveDuringRun=true, observeElapsedMs=0, done=true, isAliveAfterJoin=false",
+        "workerState": {
+          "observedAlive": true,
+          "done": true,
+          "isAliveAfterJoin": false
+        },
+        "lockReleased": "not-applicable",
+        "exception": "none",
+        "pass": true
+      },
+      {
+        "id": "T7",
+        "name": "取消发生在点击决策之前",
+        "executions": 1,
+        "expected": "worker 在点击决策前观察到 cancel=true 后不执行模拟动作，simulatedClickCount=0，线程结束且锁释放",
+        "actual": "started=true, sawCancel=true, simulatedClickCount=0, done=true, isAliveAfterJoin=false, lockReacquireOk=true, lockReacquireError=none",
+        "workerState": {
+          "done": true,
+          "isAliveAfterJoin": false
+        },
+        "lockReleased": "true",
+        "exception": "none",
+        "pass": true
+      },
+      {
+        "id": "T8",
+        "name": "已进入 CLICKING 状态",
+        "executions": 1,
+        "expected": "主线程在 CLICKING 期间取消后仍等待 worker 完成模拟动作再返回；simulatedClickCountAtReturn=1，返回时间晚于 worker 完成时间",
+        "actual": "observedClicking=true, cancelSetAt=1798791906710, workerFinishedAt=1798791907254, joinReturnAt=1798791907255, waitAfterCancelMs=545, returnedAfterWorkerEnd=true, simulatedClickCountAtReturn=1, done=true, isAliveAfterJoin=false, lockReacquireOk=true, lockReacquireError=none",
+        "workerState": {
+          "done": true,
+          "isAliveAfterJoin": false,
+          "phase": "DONE"
+        },
+        "lockReleased": "true",
+        "exception": "none",
+        "pass": true
+      },
+      {
+        "id": "T9",
+        "name": "异常收尾",
+        "executions": 1,
+        "expected": "worker 内部发生受控异常后，能够释放锁并结束线程；锁可被主线程再次获取",
+        "actual": "caught=Error: P3428.4 controlled worker exception, released=true, done=true, isAliveAfterJoin=false, lockReacquireOk=true, lockReacquireError=none",
+        "workerState": {
+          "done": true,
+          "isAliveAfterJoin": false
+        },
+        "lockReleased": "true",
+        "exception": "none",
+        "pass": true
+      }
+    ],
+    "summary": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "failedIds": [],
+      "allPassed": true,
+      "executionId": 18,
+      "durationMs": 2832,
+      "deadlockObserved": false,
+      "join0HangObserved": false,
+      "threadExitFailureObserved": false,
+      "lockReleaseFailureObserved": false,
+      "scriptException": null
+    },
+    "guarantee_boundary": [
+      "T1-T9 全部通过只证明该设备 Rhino 第一代在无输入、普通计数器模拟动作下 threads.lock()/lock()/unlock()/threads.start()/join(0)/isAlive()/取消收尾/异常收尾行为；没有调用真实 UI 的 btn.click()/clickCenter()，不能证明点击 API 永不阻塞或永久阻塞时 join(0) 一定返回。",
+      "若已进入 CLICKING 后底层点击永久阻塞，宁可继续等待，也不能返回可信 true 或假定 worker 已结束。",
+      "本阶段未验证锁嵌套/重复获取、tryLock 超时、锁等待死锁；官方仅说明 threads.lock() 为可重入锁并链接 Java ReentrantLock；后续实现若依赖这些细节仍需单独确认。",
+      "本阶段通过不代表 auto.js 已修改、统一截图门禁已实现或真实游戏点击已获授权；真实点击继续禁止。"
+    ],
+    "next_decision": {
+      "all_passed_action": "提交 ChatGPT 审核方案 A 具体实现细节，再等待生产代码修改任务书；本阶段不自行修改生产代码。",
+      "any_critical_thread_failure_action": "暂停方案 A，不进入 auto.js 修改，重新设计线程收尾方案。",
+      "blocked_click_action": "若点击阻塞导致无法确认线程结束，继续禁止真实游戏点击，不以超时返回代替线程终止证明。",
+      "production_modification_authorized": false,
+      "real_click_authorized": false
+    },
+    "phase_statement": [
+      "新增的唯一测试脚本 tests/phase-3.4.28.4-thread-safety-probe.js 只包含线程原语测试；未调用截图权限申请、自动授权、截图、系统授权点击、UI 点击、input.js 或 require。",
+      "未修改任何生产代码；仅修改本报告与证据 JSON 两个既有文件；未创建测试框架、通用线程工具库或 ZIP。",
+      "未执行 ADB、未启动游戏、未触发系统截图授权弹窗、未点击任何系统授权按钮、未执行任何游戏输入或真实游戏点击。",
+      "设备执行由 MCP engines op=run_file 触发，engine=rhino（第一代 Rhino），executionId=18，status=finished，durationMs=2832，异常为空，consoleCount=14 且未截断。"
+    ]
+  },
   "acceptance_mapping": {
     "thread_lifecycle_audit_conclusion": "当前 G2 不能保证失败后不再发生系统授权点击：auto.js 的 worker.join(3000) 不证明 worker 终止，且无 isAlive/interrupt/shutDownAll/取消标志；详见 thread_lifecycle_audit；明确禁止进入真实点击阶段",
     "click_precondition_package_gate": "G1、G2（单次调用 autoGrant()，由内部判断是否已授权/需要弹窗/点击系统授权按钮；返回 true 后复核 currentPackage）、G7 点击前复核（均仅 currentPackage() 阻塞，currentActivity() 仅诊断）；注意 G2 线程生命周期风险未解决",
@@ -1013,6 +1383,8 @@
     "ocr_bounds_inside_button": "G5 校验局部 bounds 合法并按 +cropOrigin(260,890) 映射屏幕坐标，要求完全位于按钮内区 [256,887,464,964]",
     "failure_and_exception_handling": "failure_handling_matrix 覆盖找色失败、OCR 异常/不匹配、边界越界、包名不符、截图/裁剪/资源释放异常和无法确认，全部 fail-closed 不点击",
     "single_click_max_once": "G8 唯一词法 inputTools 调用点，无循环/重试/补点；buttonTools.click() 禁用",
-    "post_click_read_only_no_auto_retry": "G9 固定等待后只读 currentPackage/诊断 currentActivity/可选一次截图；不点击、不 OCR 奖励、不自动下一步"
+    "post_click_read_only_no_auto_retry": "G9 固定等待后只读 currentPackage/诊断 currentActivity/可选一次截图；不点击、不 OCR 奖励、不自动下一步",
+    "phase_34284_thread_probe_all_pass": "T1-T9 全部通过（executionId=18，durationMs=2832，summary.allPassed=true）；详见 phase_34284_thread_safety_device_probe.results/summary",
+    "phase_34284_delivery_scope": "仅新增 tests/phase-3.4.28.4-thread-safety-probe.js 并更新报告与证据 JSON；生产代码零修改；无 ZIP；无 ADB；无系统授权弹窗/点击/游戏输入；真实点击继续禁止"
   }
 }
