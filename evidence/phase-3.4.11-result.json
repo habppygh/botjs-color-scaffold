@@ -1,0 +1,301 @@
+{
+  "schemaVersion": "phase-3.4.11-result.v1",
+  "phase": "3.4.11",
+  "taskName": "截图授权弹窗消失确认：有限轮询修正与独立设备验证",
+  "executedAtLocal": "2027-01-01T11:56:36+08:00",
+  "baseline": {
+    "repository": "habppygh/botjs-color-scaffold",
+    "branch": "main",
+    "headAtStart": "f7cc8380aa4282a0129aed4cb8a1d2a34621440b",
+    "device": "Bot.js Pro 1.0.5 / Rhino 第一代 / Android 12 SDK32 / MuMu 720x1280"
+  },
+  "validationOutcome": "PASS_CONDITIONS_MET",
+  "summary": "auto.js 已按任务书增加授权后有限轮询确认；唯一一次设备执行走过了真实系统截屏授权弹窗流程：自动找到并点击“立即开始”成功、requestScreenCapture() 成功、连续两次 findOnce() 返回 null、最终返回 true；确认耗时 498ms。执行后无残留引擎。",
+  "realSystemAuthDialogFlowVerified": true,
+  "existingPermissionSkipPathTaken": false,
+  "modifiedProductionFiles": [
+    "auto.js"
+  ],
+  "otherProductionFilesModified": [],
+  "autoJsChange": {
+    "before": {
+      "path": "auto.js",
+      "bytes": 2865,
+      "md5": "c97cce8673c9369d2e05a6e4181c3c87",
+      "sha256": "a8cb20ae97fa98dd5e1c38d3fb6f93541d3d3dc5e2e5c2d658049c882e2bd5f9"
+    },
+    "after": {
+      "path": "auto.js",
+      "bytes": 5459,
+      "md5": "551d7f2a5db4171273f30808a1dc8010",
+      "sha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "blob": "6def61a3ab19f6af5504fa77992ad237f424c9ce"
+    },
+    "deviceHashMatches": true,
+    "summary": [
+      "新增常量：CONFIRM_TIMEOUT_MS=3000、CONFIRM_INTERVAL_MS=150、CONFIRM_REQUIRED_NULL_COUNT=2（仅 let，无 const/var）。",
+      "保留 auto.waitFor()、setWindowFilter、子线程 textMatches(/允许|立即开始|统一/).findOne(AUTH_WAIT_MS=20000)、优先 btn.click() 失败再 clickCenter()、主线程 sleep(300) 后 requestScreenCapture()、worker.join(3000)。",
+      "仅在 granted===true、clickError==null、clickDone===true 时进入授权弹窗消失确认。",
+      "使用 textMatches(/允许|立即开始|统一/).findOnce() 做有限轮询，单次查询间隔约 150ms，最多等待 3000ms，必须连续两次返回 null 才确认消失；再次找到按钮时连续 null 计数清零；超时返回 false。",
+      "不使用 findOne() 做消失确认，不增加新模块/状态机/配置中心，不无限循环。",
+      "记录确认开始配置、每次 CONFIRM_QUERY 的 index/elapsedMs/result/consecutiveNull/queryCostMs、最终确认耗时及最终返回值。"
+    ],
+    "rawRuntimeEvidence": "evidence/phase-3.4.11-runtime.raw.json"
+  },
+  "testScript": {
+    "path": "tests/phase-3.4.11-auto-dialog-confirm.js",
+    "bytes": 639,
+    "md5": "9daf11f95b4cdbf3d0be754a9c31f986",
+    "sha256": "d2ac72f51db8ceffbd33f1c6132ef01467aaeefaa0b846909024fe2e5b9f0a20",
+    "onlyCallsAutoJs": true,
+    "mainJsRun": false
+  },
+  "precheck": {
+    "enginesListBefore": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListBeforeCount": 0,
+    "autoJsHashLocalEqualsDevice": true,
+    "testScriptHashLocalEqualsDevice": true,
+    "accessibilitySettingsReadOnly": {
+      "enabled_accessibility_services": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher:org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService",
+      "accessibility_enabled": "1",
+      "modified": false
+    },
+    "accessibilityModified": false
+  },
+  "execution": {
+    "summary": {
+      "executionId": 4,
+      "scriptExecutionId": 4,
+      "name": "phase-3.4.11-auto-dialog-confirm.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 3720,
+      "resultReported": false,
+      "consoleCount": 17,
+      "consoleTruncated": false,
+      "isError": false
+    },
+    "mcpSessionId": "5d248514-8f36-4dad-be05-45de16d8d569",
+    "rawRuntimeEvidence": "evidence/phase-3.4.11-runtime.raw.json",
+    "rawSseBytes": 18199,
+    "consoleCount": 17,
+    "consoleTruncated": false
+  },
+  "observedSequence": [
+    {
+      "id": 78,
+      "timeLocal": "11:56:33.420",
+      "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]"
+    },
+    {
+      "id": 79,
+      "timeLocal": "11:56:33.438",
+      "text": "[P3411] START"
+    },
+    {
+      "id": 80,
+      "timeLocal": "11:56:33.467",
+      "text": "[AUTO] 开始自动授权"
+    },
+    {
+      "id": 81,
+      "timeLocal": "11:56:33.480",
+      "text": "[AUTO] 等待系统授权按钮（最多 20000ms）"
+    },
+    {
+      "id": 82,
+      "timeLocal": "11:56:33.777",
+      "text": "[AUTO] 请求截屏权限"
+    },
+    {
+      "id": 83,
+      "timeLocal": "11:56:34.990",
+      "text": "[AUTO] 找到授权按钮: 立即开始"
+    },
+    {
+      "id": 84,
+      "timeLocal": "11:56:35.002",
+      "text": "[AUTO] 点击结果: true"
+    },
+    {
+      "id": 85,
+      "timeLocal": "11:56:35.668",
+      "text": "[AUTO] 子线程点击状态: true"
+    },
+    {
+      "id": 86,
+      "timeLocal": "11:56:35.669",
+      "text": "[AUTO] 截屏权限请求成功"
+    },
+    {
+      "id": 87,
+      "timeLocal": "11:56:35.670",
+      "text": "[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2"
+    },
+    {
+      "id": 88,
+      "timeLocal": "11:56:35.997",
+      "text": "[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=324"
+    },
+    {
+      "id": 89,
+      "timeLocal": "11:56:36.168",
+      "text": "[AUTO] CONFIRM_QUERY: index=2, elapsedMs=481, result=null, consecutiveNull=2, queryCostMs=16"
+    },
+    {
+      "id": 90,
+      "timeLocal": "11:56:36.170",
+      "text": "[AUTO] 授权弹窗已消失确认: elapsedMs=498, queries=2, consecutiveNull=2, requiredConsecutiveNull=2"
+    },
+    {
+      "id": 91,
+      "timeLocal": "11:56:36.170",
+      "text": "[AUTO] 最终返回: true"
+    },
+    {
+      "id": 92,
+      "timeLocal": "11:56:36.171",
+      "text": "[P3411] AUTO_RETURN_VALUE: true"
+    },
+    {
+      "id": 93,
+      "timeLocal": "11:56:36.172",
+      "text": "[P3411] STATUS: AUTO_RETURNED_TRUE"
+    },
+    {
+      "id": 94,
+      "timeLocal": "11:56:36.172",
+      "text": "[P3411] END"
+    }
+  ],
+  "authClick": {
+    "buttonText": "立即开始",
+    "found": true,
+    "clickResult": true,
+    "clickDone": true,
+    "clickError": null,
+    "clickPath": "btn.click() returned true; clickCenter not needed"
+  },
+  "permissionRequest": {
+    "requestScreenCaptureReturnedTrue": true,
+    "evidenceLog": "[AUTO] 截屏权限请求成功",
+    "earlyExistingPermissionSkip": false
+  },
+  "dialogDisappearanceConfirmation": {
+    "queryApi": "textMatches(/允许|立即开始|统一/).findOnce()",
+    "maxWaitMsConfigured": 3000,
+    "intervalMsConfigured": 150,
+    "requiredConsecutiveNull": 2,
+    "queries": [
+      {
+        "index": 1,
+        "elapsedMs": 0,
+        "queryCostMs": 324,
+        "result": "null",
+        "consecutiveNull": 1,
+        "logTimeLocal": "11:56:35.997"
+      },
+      {
+        "index": 2,
+        "elapsedMs": 481,
+        "queryCostMs": 16,
+        "result": "null",
+        "consecutiveNull": 2,
+        "logTimeLocal": "11:56:36.168"
+      }
+    ],
+    "queryCount": 2,
+    "consecutiveNullAchieved": 2,
+    "confirmedDisappeared": true,
+    "confirmElapsedMs": 498,
+    "timeout": false,
+    "usedFindOneForDisappearance": false,
+    "officialGuaranteeNote": "findOnce() 可重复轮询没有官方保证；本结论仅是 Bot.js Pro 1.0.5 / Rhino 第一代 / MuMu 设备上的有限实测结果，不写成官方 API 保证。"
+  },
+  "finalResult": {
+    "autoJsFinalReturn": true,
+    "evidenceLog": "[AUTO] 最终返回: true",
+    "testScriptAutoReturnValue": true,
+    "testScriptStatus": "AUTO_RETURNED_TRUE"
+  },
+  "timingSummary": {
+    "requestPermissionLogToFoundButtonMs": 1213,
+    "foundButtonLogToClickResultMs": 12,
+    "clickResultLogToPermissionSuccessMs": 667,
+    "confirmStartLogToFirstQueryLogMs": 327,
+    "firstQueryLogToSecondQueryLogMs": 171,
+    "confirmElapsedMsFromAutoLog": 498,
+    "autoStartLogToFinalReturnLogMs": 2703,
+    "engineExecutionDurationMs": 3720
+  },
+  "criteriaCheck": {
+    "autoClickAuthButtonSucceeded": true,
+    "requestScreenCaptureReturnedTrue": true,
+    "twoConsecutiveFindOnceReturnedNull": true,
+    "autoJsFinalReturnedTrue": true,
+    "dialogConfirmationElapsedRecorded": true,
+    "dialogConfirmationElapsedMs": 498,
+    "onlyOneRunFile": true,
+    "noResidualScriptsAfterRun": true,
+    "noGameInputOrUnauthorizedOperations": true,
+    "realAuthDialogFlowObserved": true,
+    "allPassCriteriaMet": true
+  },
+  "postcheck": {
+    "enginesListAfter": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListAfterCount": 0,
+    "residualScripts": 0,
+    "deviceHashesAfter": {
+      "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "phase-3.4.11-auto-dialog-confirm.js": "d2ac72f51db8ceffbd33f1c6132ef01467aaeefaa0b846909024fe2e5b9f0a20"
+    }
+  },
+  "operationCounts": {
+    "enginesRunFileCalls": 1,
+    "enginesListCalls": 2,
+    "autoJsInvocation": 1,
+    "requestScreenCaptureViaAutoJs": 1,
+    "findOnceCallsInConfirmation": 2,
+    "captureScreenCalls": 0,
+    "mainJsRuns": 0,
+    "gameLaunchInputStopSwitch": 0,
+    "buttonFindCalls": 0,
+    "buttonClickCalls": 0,
+    "ocrCalls": 0,
+    "adbInputCalls": 0,
+    "adbPushFiles": 2,
+    "systemSettingsChanges": 0,
+    "botjsRestarts": 0,
+    "secondRunFileAttempts": 0,
+    "productionFilesModified": 1,
+    "productionFilesModifiedList": [
+      "auto.js"
+    ],
+    "otherProductionFilesModified": 0,
+    "zipCreated": false
+  },
+  "unresolvedItems": [
+    "多点找色 #92dd48 原生异常仍未解决（Phase 3.4.10 未复现，问题仍开放）；本阶段未修改 image.js/button.js/main.js。",
+    "本阶段未运行 main.js，未点击任何游戏按钮，未进行完整游戏流程验证。",
+    "findOnce() 重复轮询与系统授权弹窗消失确认仅为本次设备实测结果；官方文档未明确保证重复调用或系统弹窗时序。",
+    "若其他设备/系统版本/无障碍节点刷新时序不同，3000ms/150ms/连续两次 null 的参数是否需要调整，需后续需要时由 ChatGPT 决定。"
+  ],
+  "newFiles": [
+    "tests/phase-3.4.11-auto-dialog-confirm.js",
+    "evidence/phase-3.4.11-runtime.raw.json",
+    "evidence/phase-3.4.11-result.json",
+    "reports/phase-3.4.11-auto-dialog-confirm.md"
+  ],
+  "modifiedFiles": [
+    "auto.js"
+  ]
+}

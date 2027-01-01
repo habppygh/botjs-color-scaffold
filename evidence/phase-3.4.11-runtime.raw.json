@@ -1,0 +1,551 @@
+{
+  "schemaVersion": "phase-3.4.11-runtime.raw.v1",
+  "phase": "3.4.11",
+  "title": "截图授权弹窗消失确认：有限轮询修正与独立设备验证 — 原始执行证据",
+  "generatedAtLocal": "2027-01-01T11:56:36+08:00",
+  "baselineHead": "f7cc8380aa4282a0129aed4cb8a1d2a34621440b",
+  "environment": {
+    "botjs": "Bot.js Pro 1.0.5 / Rhino 第一代",
+    "android": "Android 12 / SDK32",
+    "emulator": "MuMu 720x1280",
+    "accessibilityServices": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher:org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService",
+    "accessibilityEnabled": "1",
+    "accessibilityReadOnlyCheckOnly": true,
+    "systemSettingsModified": false,
+    "botjsRestarted": false
+  },
+  "modifiedAutoJs": {
+    "before": {
+      "path": "auto.js",
+      "bytes": 2865,
+      "md5": "c97cce8673c9369d2e05a6e4181c3c87",
+      "sha256": "a8cb20ae97fa98dd5e1c38d3fb6f93541d3d3dc5e2e5c2d658049c882e2bd5f9"
+    },
+    "after": {
+      "path": "auto.js",
+      "bytes": 5459,
+      "md5": "551d7f2a5db4171273f30808a1dc8010",
+      "sha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "blob": "6def61a3ab19f6af5504fa77992ad237f424c9ce"
+    },
+    "devicePath": "/storage/emulated/0/botjs/mcp/auto.js",
+    "deviceBytes": 5459,
+    "deviceMd5": "551d7f2a5db4171273f30808a1dc8010",
+    "deviceSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+    "deviceMatchesLocalAfter": true,
+    "unifiedDiff": "diff --git a/auto.js b/auto.js\nindex c73d13f..6def61a 100644\n--- a/auto.js\n+++ b/auto.js\n@@ -6,6 +6,9 @@\n  */\n \n let AUTH_WAIT_MS = 20000;\n+let CONFIRM_TIMEOUT_MS = 3000;\n+let CONFIRM_INTERVAL_MS = 150;\n+let CONFIRM_REQUIRED_NULL_COUNT = 2;\n \n module.exports = function () {\n \n@@ -25,6 +28,7 @@ module.exports = function () {\n             let existing = $images.getScreenCaptureOptions();\n             if (existing !== null && typeof existing === \"object\") {\n                 log(\"[AUTO] 当前引擎已有截图权限，跳过申请\");\n+                log(\"[AUTO] 最终返回: true\");\n                 return true;\n             }\n         } catch (e) {\n@@ -81,16 +85,70 @@ module.exports = function () {\n \n     if (clickError != null) {\n         log(\"[AUTO] ERROR: 授权点击线程异常: \" + clickError);\n+        log(\"[AUTO] 最终返回: false\");\n+        return false;\n     }\n \n     log(\"[AUTO] 子线程点击状态: \" + clickDone);\n \n     if (!granted) {\n         log(\"[AUTO] ERROR: 截屏权限请求失败\");\n+        log(\"[AUTO] 最终返回: false\");\n+        return false;\n+    }\n+\n+    if (!clickDone) {\n+        log(\"[AUTO] ERROR: 授权按钮点击未成功\");\n+        log(\"[AUTO] 最终返回: false\");\n         return false;\n     }\n \n     log(\"[AUTO] 截屏权限请求成功\");\n+    log(\"[AUTO] 授权弹窗消失确认开始: maxWaitMs=\" + CONFIRM_TIMEOUT_MS + \", intervalMs=\" + CONFIRM_INTERVAL_MS + \", requiredConsecutiveNull=\" + CONFIRM_REQUIRED_NULL_COUNT);\n+\n+    let confirmStart = Date.now();\n+    let confirmQueryIndex = 0;\n+    let consecutiveNull = 0;\n+    let dialogGone = false;\n+\n+    while ((Date.now() - confirmStart) <= CONFIRM_TIMEOUT_MS) {\n+        confirmQueryIndex = confirmQueryIndex + 1;\n+        let queryStart = Date.now();\n+        let elapsedMs = queryStart - confirmStart;\n+        let currentBtn = textMatches(/允许|立即开始|统一/).findOnce();\n+        let queryCostMs = Date.now() - queryStart;\n+\n+        if (currentBtn == null) {\n+            consecutiveNull = consecutiveNull + 1;\n+            log(\"[AUTO] CONFIRM_QUERY: index=\" + confirmQueryIndex + \", elapsedMs=\" + elapsedMs + \", result=null, consecutiveNull=\" + consecutiveNull + \", queryCostMs=\" + queryCostMs);\n+            if (consecutiveNull >= CONFIRM_REQUIRED_NULL_COUNT) {\n+                dialogGone = true;\n+                break;\n+            }\n+        } else {\n+            consecutiveNull = 0;\n+            let btnText = \"\";\n+            try {\n+                btnText = currentBtn.text();\n+            } catch (eText) {\n+                btnText = \"<text_error>\";\n+            }\n+            log(\"[AUTO] CONFIRM_QUERY: index=\" + confirmQueryIndex + \", elapsedMs=\" + elapsedMs + \", result=FOUND, text=\" + btnText + \", consecutiveNull=0, queryCostMs=\" + queryCostMs);\n+        }\n+\n+        if ((Date.now() - confirmStart) + CONFIRM_INTERVAL_MS > CONFIRM_TIMEOUT_MS) {\n+            break;\n+        }\n+        sleep(CONFIRM_INTERVAL_MS);\n+    }\n+\n+    let confirmElapsedMs = Date.now() - confirmStart;\n+    if (!dialogGone) {\n+        log(\"[AUTO] ERROR: 授权弹窗消失确认超时: elapsedMs=\" + confirmElapsedMs + \", queries=\" + confirmQueryIndex + \", consecutiveNull=\" + consecutiveNull + \", finalReturn=false\");\n+        return false;\n+    }\n \n+    log(\"[AUTO] 授权弹窗已消失确认: elapsedMs=\" + confirmElapsedMs + \", queries=\" + confirmQueryIndex + \", consecutiveNull=\" + consecutiveNull + \", requiredConsecutiveNull=\" + CONFIRM_REQUIRED_NULL_COUNT);\n+    log(\"[AUTO] 最终返回: true\");\n     return true;\n };\n"
+  },
+  "testScript": {
+    "local": {
+      "path": "tests/phase-3.4.11-auto-dialog-confirm.js",
+      "bytes": 639,
+      "md5": "9daf11f95b4cdbf3d0be754a9c31f986",
+      "sha256": "d2ac72f51db8ceffbd33f1c6132ef01467aaeefaa0b846909024fe2e5b9f0a20",
+      "blob": "2d0f17b559eca9c8dc270878a09244221d65c577"
+    },
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+    "deviceBytes": 639,
+    "deviceMd5": "9daf11f95b4cdbf3d0be754a9c31f986",
+    "deviceSha256": "d2ac72f51db8ceffbd33f1c6132ef01467aaeefaa0b846909024fe2e5b9f0a20",
+    "deviceMatchesLocal": true
+  },
+  "precheck": {
+    "enginesListBefore": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListBeforeCount": 0,
+    "deployment": "ADB push auto.js and test script to /storage/emulated/0/botjs/mcp/; device ls/md5sum/sha256sum verified equal to local",
+    "readOnlyAccessibilitySettings": {
+      "enabled_accessibility_services": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher:org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService",
+      "accessibility_enabled": "1",
+      "modified": false
+    }
+  },
+  "execution": {
+    "mcpSessionId": "5d248514-8f36-4dad-be05-45de16d8d569",
+    "runFileRequest": {
+      "jsonrpc": "2.0",
+      "method": "tools/call",
+      "params": {
+        "arguments": {
+          "path": "phase-3.4.11-auto-dialog-confirm.js",
+          "op": "run_file"
+        },
+        "name": "engines"
+      },
+      "id": 4
+    },
+    "rawSseResponse": ":\n\nid: 78\nevent: message\ndata: {\"id\":4,\"result\":{\"content\":[{\"text\":\"{\\\"executionId\\\":4,\\\"scriptExecutionId\\\":4,\\\"name\\\":\\\"phase-3.4.11-auto-dialog-confirm.js\\\",\\\"engine\\\":\\\"rhino\\\",\\\"workingDirectory\\\":\\\"/storage/emulated/0/botjs/mcp\\\",\\\"status\\\":\\\"finished\\\",\\\"waited\\\":true,\\\"waitMs\\\":60000,\\\"durationMs\\\":3720,\\\"resultReported\\\":false,\\\"console\\\":[{\\\"id\\\":78,\\\"time\\\":1798775793420,\\\"level\\\":\\\"trace\\\",\\\"levelName\\\":\\\"TRACE\\\",\\\"text\\\":\\\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"thread\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"threadName\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"scriptExecutionId\\\":4},{\\\"id\\\":79,\\\"time\\\":1798775793438,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3411] START\\\",\\\"thread\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"threadName\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"scriptExecutionId\\\":4},{\\\"id\\\":80,\\\"time\\\":1798775793467,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 开始自动授权\\\",\\\"thread\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"threadName\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"scriptExecutionId\\\":4},{\\\"id\\\":81,\\\"time\\\":1798775793480,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 等待系统授权按钮（最多 20000ms）\\\",\\\"thread\\\":\\\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"threadName\\\":\\\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"scriptExecutionId\\\":4},{\\\"id\\\":82,\\\"time\\\":1798775793777,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 请求截屏权限\\\",\\\"thread\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"threadName\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"scriptExecutionId\\\":4},{\\\"id\\\":83,\\\"time\\\":1798775794990,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 找到授权按钮: 立即开始\\\",\\\"thread\\\":\\\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"threadName\\\":\\\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"scriptExecutionId\\\":4},{\\\"id\\\":84,\\\"time\\\":1798775795002,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 点击结果: true\\\",\\\"thread\\\":\\\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"threadName\\\":\\\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"scriptExecutionId\\\":4},{\\\"id\\\":85,\\\"time\\\":1798775795668,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 子线程点击状态: true\\\",\\\"thread\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"threadName\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"scriptExecutionId\\\":4},{\\\"id\\\":86,\\\"time\\\":1798775795669,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 截屏权限请求成功\\\",\\\"thread\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"threadName\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"scriptExecutionId\\\":4},{\\\"id\\\":87,\\\"time\\\":1798775795670,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2\\\",\\\"thread\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"threadName\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"scriptExecutionId\\\":4},{\\\"id\\\":88,\\\"time\\\":1798775795997,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=324\\\",\\\"thread\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"threadName\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"scriptExecutionId\\\":4},{\\\"id\\\":89,\\\"time\\\":1798775796168,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] CONFIRM_QUERY: index=2, elapsedMs=481, result=null, consecutiveNull=2, queryCostMs=16\\\",\\\"thread\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"threadName\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"scriptExecutionId\\\":4},{\\\"id\\\":90,\\\"time\\\":1798775796170,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 授权弹窗已消失确认: elapsedMs=498, queries=2, consecutiveNull=2, requiredConsecutiveNull=2\\\",\\\"thread\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"threadName\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"scriptExecutionId\\\":4},{\\\"id\\\":91,\\\"time\\\":1798775796170,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 最终返回: true\\\",\\\"thread\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"threadName\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"scriptExecutionId\\\":4},{\\\"id\\\":92,\\\"time\\\":1798775796171,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3411] AUTO_RETURN_VALUE: true\\\",\\\"thread\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"threadName\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"scriptExecutionId\\\":4},{\\\"id\\\":93,\\\"time\\\":1798775796172,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3411] STATUS: AUTO_RETURNED_TRUE\\\",\\\"thread\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"threadName\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"scriptExecutionId\\\":4},{\\\"id\\\":94,\\\"time\\\":1798775796172,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3411] END\\\",\\\"thread\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"threadName\\\":\\\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\\\",\\\"scriptExecutionId\\\":4}],\\\"consoleCount\\\":17,\\\"consoleTruncated\\\":false}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"executionId\":4,\"scriptExecutionId\":4,\"name\":\"phase-3.4.11-auto-dialog-confirm.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":3720,\"resultReported\":false,\"console\":[{\"id\":78,\"time\":1798775793420,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":79,\"time\":1798775793438,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3411] START\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":80,\"time\":1798775793467,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 开始自动授权\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":81,\"time\":1798775793480,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 等待系统授权按钮（最多 20000ms）\",\"thread\":\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":82,\"time\":1798775793777,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 请求截屏权限\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":83,\"time\":1798775794990,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 找到授权按钮: 立即开始\",\"thread\":\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":84,\"time\":1798775795002,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 点击结果: true\",\"thread\":\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":85,\"time\":1798775795668,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 子线程点击状态: true\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":86,\"time\":1798775795669,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 截屏权限请求成功\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":87,\"time\":1798775795670,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":88,\"time\":1798775795997,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=324\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":89,\"time\":1798775796168,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] CONFIRM_QUERY: index=2, elapsedMs=481, result=null, consecutiveNull=2, queryCostMs=16\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":90,\"time\":1798775796170,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 授权弹窗已消失确认: elapsedMs=498, queries=2, consecutiveNull=2, requiredConsecutiveNull=2\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":91,\"time\":1798775796170,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 最终返回: true\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":92,\"time\":1798775796171,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3411] AUTO_RETURN_VALUE: true\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":93,\"time\":1798775796172,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3411] STATUS: AUTO_RETURNED_TRUE\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":94,\"time\":1798775796172,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3411] END\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4}],\"consoleCount\":17,\"consoleTruncated\":false}},\"jsonrpc\":\"2.0\"}\n\n",
+    "parsedResponse": {
+      "events": [
+        {
+          "id": 4,
+          "result": {
+            "content": [
+              {
+                "text": "{\"executionId\":4,\"scriptExecutionId\":4,\"name\":\"phase-3.4.11-auto-dialog-confirm.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":3720,\"resultReported\":false,\"console\":[{\"id\":78,\"time\":1798775793420,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":79,\"time\":1798775793438,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3411] START\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":80,\"time\":1798775793467,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 开始自动授权\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":81,\"time\":1798775793480,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 等待系统授权按钮（最多 20000ms）\",\"thread\":\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":82,\"time\":1798775793777,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 请求截屏权限\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":83,\"time\":1798775794990,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 找到授权按钮: 立即开始\",\"thread\":\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":84,\"time\":1798775795002,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 点击结果: true\",\"thread\":\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":85,\"time\":1798775795668,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 子线程点击状态: true\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":86,\"time\":1798775795669,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 截屏权限请求成功\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":87,\"time\":1798775795670,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":88,\"time\":1798775795997,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=324\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":89,\"time\":1798775796168,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] CONFIRM_QUERY: index=2, elapsedMs=481, result=null, consecutiveNull=2, queryCostMs=16\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":90,\"time\":1798775796170,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 授权弹窗已消失确认: elapsedMs=498, queries=2, consecutiveNull=2, requiredConsecutiveNull=2\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":91,\"time\":1798775796170,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 最终返回: true\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":92,\"time\":1798775796171,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3411] AUTO_RETURN_VALUE: true\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":93,\"time\":1798775796172,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3411] STATUS: AUTO_RETURNED_TRUE\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4},{\"id\":94,\"time\":1798775796172,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3411] END\",\"thread\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"threadName\":\"Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js\",\"scriptExecutionId\":4}],\"consoleCount\":17,\"consoleTruncated\":false}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "executionId": 4,
+              "scriptExecutionId": 4,
+              "name": "phase-3.4.11-auto-dialog-confirm.js",
+              "engine": "rhino",
+              "workingDirectory": "/storage/emulated/0/botjs/mcp",
+              "status": "finished",
+              "waited": true,
+              "waitMs": 60000,
+              "durationMs": 3720,
+              "resultReported": false,
+              "console": [
+                {
+                  "id": 78,
+                  "time": 1798775793420,
+                  "level": "trace",
+                  "levelName": "TRACE",
+                  "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "scriptExecutionId": 4
+                },
+                {
+                  "id": 79,
+                  "time": 1798775793438,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[P3411] START",
+                  "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "scriptExecutionId": 4
+                },
+                {
+                  "id": 80,
+                  "time": 1798775793467,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[AUTO] 开始自动授权",
+                  "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "scriptExecutionId": 4
+                },
+                {
+                  "id": 81,
+                  "time": 1798775793480,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[AUTO] 等待系统授权按钮（最多 20000ms）",
+                  "thread": "Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "threadName": "Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "scriptExecutionId": 4
+                },
+                {
+                  "id": 82,
+                  "time": 1798775793777,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[AUTO] 请求截屏权限",
+                  "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "scriptExecutionId": 4
+                },
+                {
+                  "id": 83,
+                  "time": 1798775794990,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[AUTO] 找到授权按钮: 立即开始",
+                  "thread": "Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "threadName": "Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "scriptExecutionId": 4
+                },
+                {
+                  "id": 84,
+                  "time": 1798775795002,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[AUTO] 点击结果: true",
+                  "thread": "Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "threadName": "Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "scriptExecutionId": 4
+                },
+                {
+                  "id": 85,
+                  "time": 1798775795668,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[AUTO] 子线程点击状态: true",
+                  "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "scriptExecutionId": 4
+                },
+                {
+                  "id": 86,
+                  "time": 1798775795669,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[AUTO] 截屏权限请求成功",
+                  "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "scriptExecutionId": 4
+                },
+                {
+                  "id": 87,
+                  "time": 1798775795670,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2",
+                  "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "scriptExecutionId": 4
+                },
+                {
+                  "id": 88,
+                  "time": 1798775795997,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=324",
+                  "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "scriptExecutionId": 4
+                },
+                {
+                  "id": 89,
+                  "time": 1798775796168,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[AUTO] CONFIRM_QUERY: index=2, elapsedMs=481, result=null, consecutiveNull=2, queryCostMs=16",
+                  "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "scriptExecutionId": 4
+                },
+                {
+                  "id": 90,
+                  "time": 1798775796170,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[AUTO] 授权弹窗已消失确认: elapsedMs=498, queries=2, consecutiveNull=2, requiredConsecutiveNull=2",
+                  "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "scriptExecutionId": 4
+                },
+                {
+                  "id": 91,
+                  "time": 1798775796170,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[AUTO] 最终返回: true",
+                  "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "scriptExecutionId": 4
+                },
+                {
+                  "id": 92,
+                  "time": 1798775796171,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[P3411] AUTO_RETURN_VALUE: true",
+                  "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "scriptExecutionId": 4
+                },
+                {
+                  "id": 93,
+                  "time": 1798775796172,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[P3411] STATUS: AUTO_RETURNED_TRUE",
+                  "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "scriptExecutionId": 4
+                },
+                {
+                  "id": 94,
+                  "time": 1798775796172,
+                  "level": "debug",
+                  "levelName": "DEBUG",
+                  "text": "[P3411] END",
+                  "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+                  "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+                  "scriptExecutionId": 4
+                }
+              ],
+              "consoleCount": 17,
+              "consoleTruncated": false
+            }
+          },
+          "jsonrpc": "2.0"
+        }
+      ]
+    },
+    "executionSummary": {
+      "executionId": 4,
+      "scriptExecutionId": 4,
+      "name": "phase-3.4.11-auto-dialog-confirm.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 3720,
+      "resultReported": false,
+      "consoleCount": 17,
+      "consoleTruncated": false,
+      "isError": false
+    },
+    "console": [
+      {
+        "id": 78,
+        "time": 1798775793420,
+        "level": "trace",
+        "levelName": "TRACE",
+        "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "scriptExecutionId": 4
+      },
+      {
+        "id": 79,
+        "time": 1798775793438,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3411] START",
+        "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "scriptExecutionId": 4
+      },
+      {
+        "id": 80,
+        "time": 1798775793467,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[AUTO] 开始自动授权",
+        "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "scriptExecutionId": 4
+      },
+      {
+        "id": 81,
+        "time": 1798775793480,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[AUTO] 等待系统授权按钮（最多 20000ms）",
+        "thread": "Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "threadName": "Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "scriptExecutionId": 4
+      },
+      {
+        "id": 82,
+        "time": 1798775793777,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[AUTO] 请求截屏权限",
+        "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "scriptExecutionId": 4
+      },
+      {
+        "id": 83,
+        "time": 1798775794990,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[AUTO] 找到授权按钮: 立即开始",
+        "thread": "Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "threadName": "Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "scriptExecutionId": 4
+      },
+      {
+        "id": 84,
+        "time": 1798775795002,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[AUTO] 点击结果: true",
+        "thread": "Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "threadName": "Script-4 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "scriptExecutionId": 4
+      },
+      {
+        "id": 85,
+        "time": 1798775795668,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[AUTO] 子线程点击状态: true",
+        "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "scriptExecutionId": 4
+      },
+      {
+        "id": 86,
+        "time": 1798775795669,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[AUTO] 截屏权限请求成功",
+        "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "scriptExecutionId": 4
+      },
+      {
+        "id": 87,
+        "time": 1798775795670,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2",
+        "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "scriptExecutionId": 4
+      },
+      {
+        "id": 88,
+        "time": 1798775795997,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=324",
+        "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "scriptExecutionId": 4
+      },
+      {
+        "id": 89,
+        "time": 1798775796168,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[AUTO] CONFIRM_QUERY: index=2, elapsedMs=481, result=null, consecutiveNull=2, queryCostMs=16",
+        "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "scriptExecutionId": 4
+      },
+      {
+        "id": 90,
+        "time": 1798775796170,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[AUTO] 授权弹窗已消失确认: elapsedMs=498, queries=2, consecutiveNull=2, requiredConsecutiveNull=2",
+        "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "scriptExecutionId": 4
+      },
+      {
+        "id": 91,
+        "time": 1798775796170,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[AUTO] 最终返回: true",
+        "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "scriptExecutionId": 4
+      },
+      {
+        "id": 92,
+        "time": 1798775796171,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3411] AUTO_RETURN_VALUE: true",
+        "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "scriptExecutionId": 4
+      },
+      {
+        "id": 93,
+        "time": 1798775796172,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3411] STATUS: AUTO_RETURNED_TRUE",
+        "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "scriptExecutionId": 4
+      },
+      {
+        "id": 94,
+        "time": 1798775796172,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3411] END",
+        "thread": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "threadName": "Script-4 Main [/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.11-auto-dialog-confirm.js",
+        "scriptExecutionId": 4
+      }
+    ]
+  },
+  "postcheck": {
+    "enginesListAfter": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListAfterCount": 0,
+    "deviceHashesAfter": {
+      "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "phase-3.4.11-auto-dialog-confirm.js": "d2ac72f51db8ceffbd33f1c6132ef01467aaeefaa0b846909024fe2e5b9f0a20"
+    },
+    "residualScripts": 0
+  }
+}

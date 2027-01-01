@@ -6,6 +6,9 @@
  */
 
 let AUTH_WAIT_MS = 20000;
+let CONFIRM_TIMEOUT_MS = 3000;
+let CONFIRM_INTERVAL_MS = 150;
+let CONFIRM_REQUIRED_NULL_COUNT = 2;
 
 module.exports = function () {
 
@@ -25,6 +28,7 @@ module.exports = function () {
             let existing = $images.getScreenCaptureOptions();
             if (existing !== null && typeof existing === "object") {
                 log("[AUTO] 当前引擎已有截图权限，跳过申请");
+                log("[AUTO] 最终返回: true");
                 return true;
             }
         } catch (e) {
@@ -81,16 +85,70 @@ module.exports = function () {
 
     if (clickError != null) {
         log("[AUTO] ERROR: 授权点击线程异常: " + clickError);
+        log("[AUTO] 最终返回: false");
+        return false;
     }
 
     log("[AUTO] 子线程点击状态: " + clickDone);
 
     if (!granted) {
         log("[AUTO] ERROR: 截屏权限请求失败");
+        log("[AUTO] 最终返回: false");
+        return false;
+    }
+
+    if (!clickDone) {
+        log("[AUTO] ERROR: 授权按钮点击未成功");
+        log("[AUTO] 最终返回: false");
         return false;
     }
 
     log("[AUTO] 截屏权限请求成功");
+    log("[AUTO] 授权弹窗消失确认开始: maxWaitMs=" + CONFIRM_TIMEOUT_MS + ", intervalMs=" + CONFIRM_INTERVAL_MS + ", requiredConsecutiveNull=" + CONFIRM_REQUIRED_NULL_COUNT);
 
+    let confirmStart = Date.now();
+    let confirmQueryIndex = 0;
+    let consecutiveNull = 0;
+    let dialogGone = false;
+
+    while ((Date.now() - confirmStart) <= CONFIRM_TIMEOUT_MS) {
+        confirmQueryIndex = confirmQueryIndex + 1;
+        let queryStart = Date.now();
+        let elapsedMs = queryStart - confirmStart;
+        let currentBtn = textMatches(/允许|立即开始|统一/).findOnce();
+        let queryCostMs = Date.now() - queryStart;
+
+        if (currentBtn == null) {
+            consecutiveNull = consecutiveNull + 1;
+            log("[AUTO] CONFIRM_QUERY: index=" + confirmQueryIndex + ", elapsedMs=" + elapsedMs + ", result=null, consecutiveNull=" + consecutiveNull + ", queryCostMs=" + queryCostMs);
+            if (consecutiveNull >= CONFIRM_REQUIRED_NULL_COUNT) {
+                dialogGone = true;
+                break;
+            }
+        } else {
+            consecutiveNull = 0;
+            let btnText = "";
+            try {
+                btnText = currentBtn.text();
+            } catch (eText) {
+                btnText = "<text_error>";
+            }
+            log("[AUTO] CONFIRM_QUERY: index=" + confirmQueryIndex + ", elapsedMs=" + elapsedMs + ", result=FOUND, text=" + btnText + ", consecutiveNull=0, queryCostMs=" + queryCostMs);
+        }
+
+        if ((Date.now() - confirmStart) + CONFIRM_INTERVAL_MS > CONFIRM_TIMEOUT_MS) {
+            break;
+        }
+        sleep(CONFIRM_INTERVAL_MS);
+    }
+
+    let confirmElapsedMs = Date.now() - confirmStart;
+    if (!dialogGone) {
+        log("[AUTO] ERROR: 授权弹窗消失确认超时: elapsedMs=" + confirmElapsedMs + ", queries=" + confirmQueryIndex + ", consecutiveNull=" + consecutiveNull + ", finalReturn=false");
+        return false;
+    }
+
+    log("[AUTO] 授权弹窗已消失确认: elapsedMs=" + confirmElapsedMs + ", queries=" + confirmQueryIndex + ", consecutiveNull=" + consecutiveNull + ", requiredConsecutiveNull=" + CONFIRM_REQUIRED_NULL_COUNT);
+    log("[AUTO] 最终返回: true");
     return true;
 };
