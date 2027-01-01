@@ -1,0 +1,1602 @@
+{
+  "schemaVersion": "phase-3.4.21-helper-geometry-analysis.v1",
+  "phase": "3.4.21",
+  "title": "登录按钮 Helper 与既有截图像素几何关系静态分析",
+  "generatedAtLocal": "2027-01-01T12:48:17+08:00",
+  "baselineHead": "e85495916d6388f3d851806e93d21b0f250e71cf",
+  "analysisType": "local static pixel analysis only; no native images.findMultiColors threshold algorithm simulation",
+  "environment": {
+    "tool": "Python 3 + Pillow 13.0.0",
+    "localOnly": true,
+    "temporaryAnalysisScriptsCommitted": false
+  },
+  "helper": {
+    "raw": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}",
+    "modified": false,
+    "firstColor": "#55b335",
+    "firstColorRgb": [
+      85,
+      179,
+      53
+    ],
+    "colorPointCount": 8,
+    "offsets": [
+      {
+        "index": 1,
+        "dx": 2,
+        "dy": -27,
+        "hex": "#92dd48",
+        "rgb": [
+          146,
+          221,
+          72
+        ]
+      },
+      {
+        "index": 2,
+        "dx": -87,
+        "dy": -32,
+        "hex": "#caf069",
+        "rgb": [
+          202,
+          240,
+          105
+        ]
+      },
+      {
+        "index": 3,
+        "dx": 88,
+        "dy": 22,
+        "hex": "#8fcf48",
+        "rgb": [
+          143,
+          207,
+          72
+        ]
+      },
+      {
+        "index": 4,
+        "dx": -80,
+        "dy": 36,
+        "hex": "#127410",
+        "rgb": [
+          18,
+          116,
+          16
+        ]
+      },
+      {
+        "index": 5,
+        "dx": 49,
+        "dy": 0,
+        "hex": "#51ab32",
+        "rgb": [
+          81,
+          171,
+          50
+        ]
+      },
+      {
+        "index": 6,
+        "dx": 50,
+        "dy": 72,
+        "hex": "#89323a",
+        "rgb": [
+          137,
+          50,
+          58
+        ]
+      },
+      {
+        "index": 7,
+        "dx": -154,
+        "dy": 35,
+        "hex": "#bfb361",
+        "rgb": [
+          191,
+          179,
+          97
+        ]
+      },
+      {
+        "index": 8,
+        "dx": -112,
+        "dy": -43,
+        "hex": "#827542",
+        "rgb": [
+          130,
+          117,
+          66
+        ]
+      }
+    ],
+    "regionRaw": [
+      240,
+      870,
+      240,
+      110
+    ],
+    "regionInclusiveBounds": [
+      240,
+      870,
+      479,
+      979
+    ],
+    "threshold": [
+      26
+    ]
+  },
+  "operationCounts": {
+    "deviceOperations": 0,
+    "mcpCalls": 0,
+    "adbCommands": 0,
+    "enginesRunFileCalls": 0,
+    "deviceScreenshots": 0,
+    "screenshotAuthorizationActions": 0,
+    "gameStartSwitchStop": 0,
+    "gameClicks": 0,
+    "ocrCalls": 0,
+    "systemSettingsChanges": 0,
+    "productionCodeModifications": 0,
+    "existingTestFileModifications": 0,
+    "zipPackages": 0,
+    "targetImagesDecodedSuccessfully": 2
+  },
+  "forbiddenOperationsCheck": {
+    "deviceOperation": false,
+    "mcpOrEnginesRunFile": false,
+    "adb": false,
+    "gameLifecycle": false,
+    "screenshotAuthorizationOrSettings": false,
+    "gameClick": false,
+    "ocr": false,
+    "helperModified": false,
+    "productionCodeModified": false,
+    "existingTestsModified": false,
+    "testFrameworkOrPermanentScriptAdded": false,
+    "zipCreated": false
+  },
+  "images": {
+    "phase-3.4.8-screen.png": {
+      "path": "evidence/phase-3.4.8-screen.png",
+      "decodeSuccess": true,
+      "fileFormat": "PNG",
+      "imageMode": "RGBA",
+      "width": 720,
+      "height": 1280,
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "fileBytes": 615829,
+      "sha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "expectedSha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "sha256MatchesExpected": true,
+      "overlays": {
+        "systemScreenCaptureAuthorizationDialogVisible": true,
+        "dialogVisualSummary": "White system screen-capture consent dialog with 取消 / 立即开始 buttons; modal scrim darkens background including the green login button.",
+        "dialogExactWhiteColor": "#f1f0f4",
+        "dialogExactWhitePixelCountWholeImage": 268669,
+        "dialogExactWhiteBboxInclusive": [
+          50,
+          393,
+          669,
+          886
+        ],
+        "dialogWhitePixelsInsideRegion": 4080,
+        "dialogWhiteBboxInsideRegionInclusive": [
+          240,
+          870,
+          479,
+          886
+        ],
+        "dialogWhiteFractionOfRegion": 0.154545,
+        "buttonVsDialogWhiteIntersection": null,
+        "otherOverlaysOutsideRegion": [
+          "top debug strip (y < ~38)",
+          "system dialog scrim over background"
+        ]
+      },
+      "buttonGeometry": {
+        "maskCriteria": "HSV hue 55..145 deg, saturation >= 0.25, value >= 0.10, green channel >= 28; 4-neighbor largest connected component",
+        "maskPixelCountInLargestComponent": 13293,
+        "componentCount": 13,
+        "bboxInclusive": [
+          255,
+          887,
+          464,
+          968
+        ],
+        "width": 210,
+        "height": 82,
+        "center": [
+          359.5,
+          927.5
+        ],
+        "fullyInsideRegion": true,
+        "marginsToRegionInclusiveBounds": {
+          "left": 15,
+          "top": 17,
+          "right": 15,
+          "bottom": 11
+        }
+      },
+      "regionRelation": {
+        "regionRaw": [
+          240,
+          870,
+          240,
+          110
+        ],
+        "regionInterpretation": "x0,y0,width,height; half-open math covers x 240..479, y 870..979 inclusive pixels; 26400 pixels",
+        "regionInclusiveBounds": [
+          240,
+          870,
+          479,
+          979
+        ],
+        "coversButtonBoundingBox": true
+      },
+      "baseColorAnalysis": {
+        "baseHex": "#55b335",
+        "baseRgb": [
+          85,
+          179,
+          53
+        ],
+        "distanceMetric": "Euclidean RGB distance sqrt((dR)^2+(dG)^2+(dB)^2)",
+        "exactMatchCountInRegion": 0,
+        "exactMatchBboxInclusive": null,
+        "exactMatchPresent": false,
+        "minimumRgbDistanceInRegion": 106.771,
+        "globalNearestPixelCount": 115,
+        "globalNearestPixelSample": {
+          "x": 303,
+          "y": 931,
+          "rgb": [
+            75,
+            75,
+            75
+          ],
+          "hex": "#4b4b4b"
+        },
+        "globalNearestPixelBboxInclusive": [
+          299,
+          931,
+          421,
+          939
+        ],
+        "greenButtonMaskPixelCountInRegion": 13441,
+        "greenButtonNearestToBaseDistance": 120.756,
+        "greenButtonNearestPixelCount": 14,
+        "greenButtonNearestPixelSample": {
+          "x": 267,
+          "y": 902,
+          "rgb": [
+            54,
+            65,
+            28
+          ],
+          "hex": "#36411c"
+        },
+        "greenButtonNearestPixelBboxInclusive": [
+          267,
+          902,
+          276,
+          903
+        ]
+      },
+      "candidateAnchors": {
+        "globalNearestAnchor": [
+          303,
+          931
+        ],
+        "greenButtonNearestAnchor": [
+          267,
+          902
+        ],
+        "sameGeometryAnchorFromPhase347": [
+          358,
+          929
+        ],
+        "method": "No exact #55b335 pixels; record literal global nearest RGB pixel, nearest green-button-mask pixel, and same-coordinate geometry cross-check anchor from Phase 3.4.7."
+      },
+      "offsetSampling": {
+        "primaryGlobalNearestAnchor": {
+          "label": "literal minimum Euclidean RGB distance to #55b335 in region (gray text pixel, not green)",
+          "anchor": [
+            303,
+            931
+          ],
+          "anchorRgb": [
+            75,
+            75,
+            75
+          ],
+          "anchorHex": "#4b4b4b",
+          "allSampleCoordsInBounds": true,
+          "sampleBoundsSummary": {
+            "minSampleX": 149,
+            "maxSampleX": 391,
+            "minSampleY": 888,
+            "maxSampleY": 1003,
+            "imageWidth": 720,
+            "imageHeight": 1280
+          },
+          "exactOffsetMatchCount": 0,
+          "offsetSamples": [
+            {
+              "index": 1,
+              "dx": 2,
+              "dy": -27,
+              "sampleX": 305,
+              "sampleY": 904,
+              "inBounds": true,
+              "expectedHex": "#92dd48",
+              "expectedRgb": [
+                146,
+                221,
+                72
+              ],
+              "actualHex": "#273c13",
+              "actualRgb": [
+                39,
+                60,
+                19
+              ],
+              "channelDeltaActualMinusExpected": [
+                -107,
+                -161,
+                -53
+              ],
+              "absChannelDiffSum": 321,
+              "euclideanRgbDistance": 200.447,
+              "exactMatch": false
+            },
+            {
+              "index": 2,
+              "dx": -87,
+              "dy": -32,
+              "sampleX": 216,
+              "sampleY": 899,
+              "inBounds": true,
+              "expectedHex": "#caf069",
+              "expectedRgb": [
+                202,
+                240,
+                105
+              ],
+              "actualHex": "#18130b",
+              "actualRgb": [
+                24,
+                19,
+                11
+              ],
+              "channelDeltaActualMinusExpected": [
+                -178,
+                -221,
+                -94
+              ],
+              "absChannelDiffSum": 493,
+              "euclideanRgbDistance": 298.933,
+              "exactMatch": false
+            },
+            {
+              "index": 3,
+              "dx": 88,
+              "dy": 22,
+              "sampleX": 391,
+              "sampleY": 953,
+              "inBounds": true,
+              "expectedHex": "#8fcf48",
+              "expectedRgb": [
+                143,
+                207,
+                72
+              ],
+              "actualHex": "#193610",
+              "actualRgb": [
+                25,
+                54,
+                16
+              ],
+              "channelDeltaActualMinusExpected": [
+                -118,
+                -153,
+                -56
+              ],
+              "absChannelDiffSum": 327,
+              "euclideanRgbDistance": 201.169,
+              "exactMatch": false
+            },
+            {
+              "index": 4,
+              "dx": -80,
+              "dy": 36,
+              "sampleX": 223,
+              "sampleY": 967,
+              "inBounds": true,
+              "expectedHex": "#127410",
+              "expectedRgb": [
+                18,
+                116,
+                16
+              ],
+              "actualHex": "#312e1b",
+              "actualRgb": [
+                49,
+                46,
+                27
+              ],
+              "channelDeltaActualMinusExpected": [
+                31,
+                -70,
+                11
+              ],
+              "absChannelDiffSum": 112,
+              "euclideanRgbDistance": 77.343,
+              "exactMatch": false
+            },
+            {
+              "index": 5,
+              "dx": 49,
+              "dy": 0,
+              "sampleX": 352,
+              "sampleY": 931,
+              "inBounds": true,
+              "expectedHex": "#51ab32",
+              "expectedRgb": [
+                81,
+                171,
+                50
+              ],
+              "actualHex": "#302f2f",
+              "actualRgb": [
+                48,
+                47,
+                47
+              ],
+              "channelDeltaActualMinusExpected": [
+                -33,
+                -124,
+                -3
+              ],
+              "absChannelDiffSum": 160,
+              "euclideanRgbDistance": 128.351,
+              "exactMatch": false
+            },
+            {
+              "index": 6,
+              "dx": 50,
+              "dy": 72,
+              "sampleX": 353,
+              "sampleY": 1003,
+              "inBounds": true,
+              "expectedHex": "#89323a",
+              "expectedRgb": [
+                137,
+                50,
+                58
+              ],
+              "actualHex": "#272728",
+              "actualRgb": [
+                39,
+                39,
+                40
+              ],
+              "channelDeltaActualMinusExpected": [
+                -98,
+                -11,
+                -18
+              ],
+              "absChannelDiffSum": 127,
+              "euclideanRgbDistance": 100.245,
+              "exactMatch": false
+            },
+            {
+              "index": 7,
+              "dx": -154,
+              "dy": 35,
+              "sampleX": 149,
+              "sampleY": 966,
+              "inBounds": true,
+              "expectedHex": "#bfb361",
+              "expectedRgb": [
+                191,
+                179,
+                97
+              ],
+              "actualHex": "#0c0d13",
+              "actualRgb": [
+                12,
+                13,
+                19
+              ],
+              "channelDeltaActualMinusExpected": [
+                -179,
+                -166,
+                -78
+              ],
+              "absChannelDiffSum": 423,
+              "euclideanRgbDistance": 256.283,
+              "exactMatch": false
+            },
+            {
+              "index": 8,
+              "dx": -112,
+              "dy": -43,
+              "sampleX": 191,
+              "sampleY": 888,
+              "inBounds": true,
+              "expectedHex": "#827542",
+              "expectedRgb": [
+                130,
+                117,
+                66
+              ],
+              "actualHex": "#322715",
+              "actualRgb": [
+                50,
+                39,
+                21
+              ],
+              "channelDeltaActualMinusExpected": [
+                -80,
+                -78,
+                -45
+              ],
+              "absChannelDiffSum": 203,
+              "euclideanRgbDistance": 120.453,
+              "exactMatch": false
+            }
+          ]
+        },
+        "greenButtonNearestAnchor": {
+          "label": "minimum Euclidean RGB distance to #55b335 among green-button-mask pixels",
+          "anchor": [
+            267,
+            902
+          ],
+          "anchorRgb": [
+            54,
+            65,
+            28
+          ],
+          "anchorHex": "#36411c",
+          "allSampleCoordsInBounds": true,
+          "sampleBoundsSummary": {
+            "minSampleX": 113,
+            "maxSampleX": 355,
+            "minSampleY": 859,
+            "maxSampleY": 974,
+            "imageWidth": 720,
+            "imageHeight": 1280
+          },
+          "exactOffsetMatchCount": 0,
+          "offsetSamples": [
+            {
+              "index": 1,
+              "dx": 2,
+              "dy": -27,
+              "sampleX": 269,
+              "sampleY": 875,
+              "inBounds": true,
+              "expectedHex": "#92dd48",
+              "expectedRgb": [
+                146,
+                221,
+                72
+              ],
+              "actualHex": "#f1f0f4",
+              "actualRgb": [
+                241,
+                240,
+                244
+              ],
+              "channelDeltaActualMinusExpected": [
+                95,
+                19,
+                172
+              ],
+              "absChannelDiffSum": 286,
+              "euclideanRgbDistance": 197.408,
+              "exactMatch": false
+            },
+            {
+              "index": 2,
+              "dx": -87,
+              "dy": -32,
+              "sampleX": 180,
+              "sampleY": 870,
+              "inBounds": true,
+              "expectedHex": "#caf069",
+              "expectedRgb": [
+                202,
+                240,
+                105
+              ],
+              "actualHex": "#f1f0f4",
+              "actualRgb": [
+                241,
+                240,
+                244
+              ],
+              "channelDeltaActualMinusExpected": [
+                39,
+                0,
+                139
+              ],
+              "absChannelDiffSum": 178,
+              "euclideanRgbDistance": 144.368,
+              "exactMatch": false
+            },
+            {
+              "index": 3,
+              "dx": 88,
+              "dy": 22,
+              "sampleX": 355,
+              "sampleY": 924,
+              "inBounds": true,
+              "expectedHex": "#8fcf48",
+              "expectedRgb": [
+                143,
+                207,
+                72
+              ],
+              "actualHex": "#294014",
+              "actualRgb": [
+                41,
+                64,
+                20
+              ],
+              "channelDeltaActualMinusExpected": [
+                -102,
+                -143,
+                -52
+              ],
+              "absChannelDiffSum": 297,
+              "euclideanRgbDistance": 183.186,
+              "exactMatch": false
+            },
+            {
+              "index": 4,
+              "dx": -80,
+              "dy": 36,
+              "sampleX": 187,
+              "sampleY": 938,
+              "inBounds": true,
+              "expectedHex": "#127410",
+              "expectedRgb": [
+                18,
+                116,
+                16
+              ],
+              "actualHex": "#3e3a20",
+              "actualRgb": [
+                62,
+                58,
+                32
+              ],
+              "channelDeltaActualMinusExpected": [
+                44,
+                -58,
+                16
+              ],
+              "absChannelDiffSum": 118,
+              "euclideanRgbDistance": 74.539,
+              "exactMatch": false
+            },
+            {
+              "index": 5,
+              "dx": 49,
+              "dy": 0,
+              "sampleX": 316,
+              "sampleY": 902,
+              "inBounds": true,
+              "expectedHex": "#51ab32",
+              "expectedRgb": [
+                81,
+                171,
+                50
+              ],
+              "actualHex": "#283b13",
+              "actualRgb": [
+                40,
+                59,
+                19
+              ],
+              "channelDeltaActualMinusExpected": [
+                -41,
+                -112,
+                -31
+              ],
+              "absChannelDiffSum": 184,
+              "euclideanRgbDistance": 123.231,
+              "exactMatch": false
+            },
+            {
+              "index": 6,
+              "dx": 50,
+              "dy": 72,
+              "sampleX": 317,
+              "sampleY": 974,
+              "inBounds": true,
+              "expectedHex": "#89323a",
+              "expectedRgb": [
+                137,
+                50,
+                58
+              ],
+              "actualHex": "#07080d",
+              "actualRgb": [
+                7,
+                8,
+                13
+              ],
+              "channelDeltaActualMinusExpected": [
+                -130,
+                -42,
+                -45
+              ],
+              "absChannelDiffSum": 217,
+              "euclideanRgbDistance": 143.837,
+              "exactMatch": false
+            },
+            {
+              "index": 7,
+              "dx": -154,
+              "dy": 35,
+              "sampleX": 113,
+              "sampleY": 937,
+              "inBounds": true,
+              "expectedHex": "#bfb361",
+              "expectedRgb": [
+                191,
+                179,
+                97
+              ],
+              "actualHex": "#3b3a2a",
+              "actualRgb": [
+                59,
+                58,
+                42
+              ],
+              "channelDeltaActualMinusExpected": [
+                -132,
+                -121,
+                -55
+              ],
+              "absChannelDiffSum": 308,
+              "euclideanRgbDistance": 187.323,
+              "exactMatch": false
+            },
+            {
+              "index": 8,
+              "dx": -112,
+              "dy": -43,
+              "sampleX": 155,
+              "sampleY": 859,
+              "inBounds": true,
+              "expectedHex": "#827542",
+              "expectedRgb": [
+                130,
+                117,
+                66
+              ],
+              "actualHex": "#f1f0f4",
+              "actualRgb": [
+                241,
+                240,
+                244
+              ],
+              "channelDeltaActualMinusExpected": [
+                111,
+                123,
+                178
+              ],
+              "absChannelDiffSum": 412,
+              "euclideanRgbDistance": 243.175,
+              "exactMatch": false
+            }
+          ]
+        },
+        "sameGeometryCrossCheckAnchor": {
+          "label": "same coordinate as Phase 3.4.7 representative anchor (358,929), for cross-screenshot geometry check",
+          "anchor": [
+            358,
+            929
+          ],
+          "anchorRgb": [
+            24,
+            52,
+            16
+          ],
+          "anchorHex": "#183410",
+          "allSampleCoordsInBounds": true,
+          "sampleBoundsSummary": {
+            "minSampleX": 204,
+            "maxSampleX": 446,
+            "minSampleY": 886,
+            "maxSampleY": 1001,
+            "imageWidth": 720,
+            "imageHeight": 1280
+          },
+          "exactOffsetMatchCount": 0,
+          "offsetSamples": [
+            {
+              "index": 1,
+              "dx": 2,
+              "dy": -27,
+              "sampleX": 360,
+              "sampleY": 902,
+              "inBounds": true,
+              "expectedHex": "#92dd48",
+              "expectedRgb": [
+                146,
+                221,
+                72
+              ],
+              "actualHex": "#283b13",
+              "actualRgb": [
+                40,
+                59,
+                19
+              ],
+              "channelDeltaActualMinusExpected": [
+                -106,
+                -162,
+                -53
+              ],
+              "absChannelDiffSum": 321,
+              "euclideanRgbDistance": 200.721,
+              "exactMatch": false
+            },
+            {
+              "index": 2,
+              "dx": -87,
+              "dy": -32,
+              "sampleX": 271,
+              "sampleY": 897,
+              "inBounds": true,
+              "expectedHex": "#caf069",
+              "expectedRgb": [
+                202,
+                240,
+                105
+              ],
+              "actualHex": "#343f1b",
+              "actualRgb": [
+                52,
+                63,
+                27
+              ],
+              "channelDeltaActualMinusExpected": [
+                -150,
+                -177,
+                -78
+              ],
+              "absChannelDiffSum": 405,
+              "euclideanRgbDistance": 244.771,
+              "exactMatch": false
+            },
+            {
+              "index": 3,
+              "dx": 88,
+              "dy": 22,
+              "sampleX": 446,
+              "sampleY": 951,
+              "inBounds": true,
+              "expectedHex": "#8fcf48",
+              "expectedRgb": [
+                143,
+                207,
+                72
+              ],
+              "actualHex": "#2b3e15",
+              "actualRgb": [
+                43,
+                62,
+                21
+              ],
+              "channelDeltaActualMinusExpected": [
+                -100,
+                -145,
+                -51
+              ],
+              "absChannelDiffSum": 296,
+              "euclideanRgbDistance": 183.374,
+              "exactMatch": false
+            },
+            {
+              "index": 4,
+              "dx": -80,
+              "dy": 36,
+              "sampleX": 278,
+              "sampleY": 965,
+              "inBounds": true,
+              "expectedHex": "#127410",
+              "expectedRgb": [
+                18,
+                116,
+                16
+              ],
+              "actualHex": "#052305",
+              "actualRgb": [
+                5,
+                35,
+                5
+              ],
+              "channelDeltaActualMinusExpected": [
+                -13,
+                -81,
+                -11
+              ],
+              "absChannelDiffSum": 105,
+              "euclideanRgbDistance": 82.771,
+              "exactMatch": false
+            },
+            {
+              "index": 5,
+              "dx": 49,
+              "dy": 0,
+              "sampleX": 407,
+              "sampleY": 929,
+              "inBounds": true,
+              "expectedHex": "#51ab32",
+              "expectedRgb": [
+                81,
+                171,
+                50
+              ],
+              "actualHex": "#17320f",
+              "actualRgb": [
+                23,
+                50,
+                15
+              ],
+              "channelDeltaActualMinusExpected": [
+                -58,
+                -121,
+                -35
+              ],
+              "absChannelDiffSum": 214,
+              "euclideanRgbDistance": 138.672,
+              "exactMatch": false
+            },
+            {
+              "index": 6,
+              "dx": 50,
+              "dy": 72,
+              "sampleX": 408,
+              "sampleY": 1001,
+              "inBounds": true,
+              "expectedHex": "#89323a",
+              "expectedRgb": [
+                137,
+                50,
+                58
+              ],
+              "actualHex": "#020101",
+              "actualRgb": [
+                2,
+                1,
+                1
+              ],
+              "channelDeltaActualMinusExpected": [
+                -135,
+                -49,
+                -57
+              ],
+              "absChannelDiffSum": 241,
+              "euclideanRgbDistance": 154.515,
+              "exactMatch": false
+            },
+            {
+              "index": 7,
+              "dx": -154,
+              "dy": 35,
+              "sampleX": 204,
+              "sampleY": 964,
+              "inBounds": true,
+              "expectedHex": "#bfb361",
+              "expectedRgb": [
+                191,
+                179,
+                97
+              ],
+              "actualHex": "#39351d",
+              "actualRgb": [
+                57,
+                53,
+                29
+              ],
+              "channelDeltaActualMinusExpected": [
+                -134,
+                -126,
+                -68
+              ],
+              "absChannelDiffSum": 328,
+              "euclideanRgbDistance": 196.102,
+              "exactMatch": false
+            },
+            {
+              "index": 8,
+              "dx": -112,
+              "dy": -43,
+              "sampleX": 246,
+              "sampleY": 886,
+              "inBounds": true,
+              "expectedHex": "#827542",
+              "expectedRgb": [
+                130,
+                117,
+                66
+              ],
+              "actualHex": "#f1f0f4",
+              "actualRgb": [
+                241,
+                240,
+                244
+              ],
+              "channelDeltaActualMinusExpected": [
+                111,
+                123,
+                178
+              ],
+              "absChannelDiffSum": 412,
+              "euclideanRgbDistance": 243.175,
+              "exactMatch": false
+            }
+          ]
+        }
+      }
+    },
+    "phase-3.4.7-botjs.png": {
+      "path": "evidence/phase-3.4.7-botjs.png",
+      "decodeSuccess": true,
+      "fileFormat": "PNG",
+      "imageMode": "RGBA",
+      "width": 720,
+      "height": 1280,
+      "alphaExtrema": [
+        255,
+        255
+      ],
+      "fileBytes": 1103167,
+      "sha256": "c456cb011ccce04d3017fc493915737534c0d0886bba28df82b8f499683995b3",
+      "expectedSha256": "c456cb011ccce04d3017fc493915737534c0d0886bba28df82b8f499683995b3",
+      "sha256MatchesExpected": true,
+      "overlays": {
+        "systemScreenCaptureAuthorizationDialogVisible": false,
+        "dialogVisualSummary": "No system authorization dialog or modal scrim visible; MCP floating panel is at top-left and does not overlap the target region.",
+        "otherOverlaysOutsideRegion": [
+          "MCP floating run panel at top-left (approximately x 58..433, y 28..217; visual estimate)",
+          "top debug strip (y < ~38)"
+        ]
+      },
+      "buttonGeometry": {
+        "maskCriteria": "HSV hue 55..145 deg, saturation >= 0.25, value >= 0.10, green channel >= 28; 4-neighbor largest connected component",
+        "maskPixelCountInLargestComponent": 13915,
+        "componentCount": 15,
+        "bboxInclusive": [
+          255,
+          886,
+          464,
+          969
+        ],
+        "width": 210,
+        "height": 84,
+        "center": [
+          359.5,
+          927.5
+        ],
+        "fullyInsideRegion": true,
+        "marginsToRegionInclusiveBounds": {
+          "left": 15,
+          "top": 16,
+          "right": 15,
+          "bottom": 10
+        }
+      },
+      "regionRelation": {
+        "regionRaw": [
+          240,
+          870,
+          240,
+          110
+        ],
+        "regionInterpretation": "x0,y0,width,height; half-open math covers x 240..479, y 870..979 inclusive pixels; 26400 pixels",
+        "regionInclusiveBounds": [
+          240,
+          870,
+          479,
+          979
+        ],
+        "coversButtonBoundingBox": true
+      },
+      "baseColorAnalysis": {
+        "baseHex": "#55b335",
+        "baseRgb": [
+          85,
+          179,
+          53
+        ],
+        "distanceMetric": "Euclidean RGB distance sqrt((dR)^2+(dG)^2+(dB)^2)",
+        "exactMatchCountInRegion": 991,
+        "exactMatchBboxInclusive": [
+          293,
+          929,
+          426,
+          948
+        ],
+        "exactMatchPresent": true,
+        "minimumRgbDistanceInRegion": 0.0,
+        "globalNearestPixelCount": 991,
+        "globalNearestPixelSample": {
+          "x": 293,
+          "y": 929,
+          "rgb": [
+            85,
+            179,
+            53
+          ],
+          "hex": "#55b335"
+        },
+        "globalNearestPixelBboxInclusive": [
+          293,
+          929,
+          426,
+          948
+        ],
+        "greenButtonMaskPixelCountInRegion": 14233,
+        "greenButtonNearestToBaseDistance": 0.0,
+        "greenButtonNearestPixelCount": 991,
+        "greenButtonNearestPixelSample": {
+          "x": 293,
+          "y": 929,
+          "rgb": [
+            85,
+            179,
+            53
+          ],
+          "hex": "#55b335"
+        },
+        "greenButtonNearestPixelBboxInclusive": [
+          293,
+          929,
+          426,
+          948
+        ]
+      },
+      "candidateAnchors": {
+        "method": "Exact #55b335 pixels only; rank by mean Euclidean RGB distance across base color + 8 offset expected colors (static comparison only; not native threshold algorithm).",
+        "representativeAnchor": [
+          358,
+          929
+        ],
+        "representativeAnchorMeanEuclideanDistance": 16.388,
+        "topExactAnchors": [
+          {
+            "anchor": [
+              358,
+              929
+            ],
+            "meanEuclideanDistance": 16.388
+          },
+          {
+            "anchor": [
+              359,
+              930
+            ],
+            "meanEuclideanDistance": 23.313
+          },
+          {
+            "anchor": [
+              359,
+              931
+            ],
+            "meanEuclideanDistance": 23.526
+          },
+          {
+            "anchor": [
+              358,
+              930
+            ],
+            "meanEuclideanDistance": 25.168
+          },
+          {
+            "anchor": [
+              357,
+              929
+            ],
+            "meanEuclideanDistance": 25.964
+          }
+        ]
+      },
+      "offsetSampling": {
+        "primaryAnchor": {
+          "label": "exact base pixel with best 8-offset static consistency",
+          "anchor": [
+            358,
+            929
+          ],
+          "anchorRgb": [
+            85,
+            179,
+            53
+          ],
+          "anchorHex": "#55b335",
+          "allSampleCoordsInBounds": true,
+          "sampleBoundsSummary": {
+            "minSampleX": 204,
+            "maxSampleX": 446,
+            "minSampleY": 886,
+            "maxSampleY": 1001,
+            "imageWidth": 720,
+            "imageHeight": 1280
+          },
+          "exactOffsetMatchCount": 5,
+          "offsetSamples": [
+            {
+              "index": 1,
+              "dx": 2,
+              "dy": -27,
+              "sampleX": 360,
+              "sampleY": 902,
+              "inBounds": true,
+              "expectedHex": "#92dd48",
+              "expectedRgb": [
+                146,
+                221,
+                72
+              ],
+              "actualHex": "#92dd48",
+              "actualRgb": [
+                146,
+                221,
+                72
+              ],
+              "channelDeltaActualMinusExpected": [
+                0,
+                0,
+                0
+              ],
+              "absChannelDiffSum": 0,
+              "euclideanRgbDistance": 0.0,
+              "exactMatch": true
+            },
+            {
+              "index": 2,
+              "dx": -87,
+              "dy": -32,
+              "sampleX": 271,
+              "sampleY": 897,
+              "inBounds": true,
+              "expectedHex": "#caf069",
+              "expectedRgb": [
+                202,
+                240,
+                105
+              ],
+              "actualHex": "#caf069",
+              "actualRgb": [
+                202,
+                240,
+                105
+              ],
+              "channelDeltaActualMinusExpected": [
+                0,
+                0,
+                0
+              ],
+              "absChannelDiffSum": 0,
+              "euclideanRgbDistance": 0.0,
+              "exactMatch": true
+            },
+            {
+              "index": 3,
+              "dx": 88,
+              "dy": 22,
+              "sampleX": 446,
+              "sampleY": 951,
+              "inBounds": true,
+              "expectedHex": "#8fcf48",
+              "expectedRgb": [
+                143,
+                207,
+                72
+              ],
+              "actualHex": "#8fcf48",
+              "actualRgb": [
+                143,
+                207,
+                72
+              ],
+              "channelDeltaActualMinusExpected": [
+                0,
+                0,
+                0
+              ],
+              "absChannelDiffSum": 0,
+              "euclideanRgbDistance": 0.0,
+              "exactMatch": true
+            },
+            {
+              "index": 4,
+              "dx": -80,
+              "dy": 36,
+              "sampleX": 278,
+              "sampleY": 965,
+              "inBounds": true,
+              "expectedHex": "#127410",
+              "expectedRgb": [
+                18,
+                116,
+                16
+              ],
+              "actualHex": "#127410",
+              "actualRgb": [
+                18,
+                116,
+                16
+              ],
+              "channelDeltaActualMinusExpected": [
+                0,
+                0,
+                0
+              ],
+              "absChannelDiffSum": 0,
+              "euclideanRgbDistance": 0.0,
+              "exactMatch": true
+            },
+            {
+              "index": 5,
+              "dx": 49,
+              "dy": 0,
+              "sampleX": 407,
+              "sampleY": 929,
+              "inBounds": true,
+              "expectedHex": "#51ab32",
+              "expectedRgb": [
+                81,
+                171,
+                50
+              ],
+              "actualHex": "#51ab32",
+              "actualRgb": [
+                81,
+                171,
+                50
+              ],
+              "channelDeltaActualMinusExpected": [
+                0,
+                0,
+                0
+              ],
+              "absChannelDiffSum": 0,
+              "euclideanRgbDistance": 0.0,
+              "exactMatch": true
+            },
+            {
+              "index": 6,
+              "dx": 50,
+              "dy": 72,
+              "sampleX": 408,
+              "sampleY": 1001,
+              "inBounds": true,
+              "expectedHex": "#89323a",
+              "expectedRgb": [
+                137,
+                50,
+                58
+              ],
+              "actualHex": "#90353d",
+              "actualRgb": [
+                144,
+                53,
+                61
+              ],
+              "channelDeltaActualMinusExpected": [
+                7,
+                3,
+                3
+              ],
+              "absChannelDiffSum": 13,
+              "euclideanRgbDistance": 8.185,
+              "exactMatch": false
+            },
+            {
+              "index": 7,
+              "dx": -154,
+              "dy": 35,
+              "sampleX": 204,
+              "sampleY": 964,
+              "inBounds": true,
+              "expectedHex": "#bfb361",
+              "expectedRgb": [
+                191,
+                179,
+                97
+              ],
+              "actualHex": "#bfbf84",
+              "actualRgb": [
+                191,
+                191,
+                132
+              ],
+              "channelDeltaActualMinusExpected": [
+                0,
+                12,
+                35
+              ],
+              "absChannelDiffSum": 47,
+              "euclideanRgbDistance": 37.0,
+              "exactMatch": false
+            },
+            {
+              "index": 8,
+              "dx": -112,
+              "dy": -43,
+              "sampleX": 246,
+              "sampleY": 886,
+              "inBounds": true,
+              "expectedHex": "#827542",
+              "expectedRgb": [
+                130,
+                117,
+                66
+              ],
+              "actualHex": "#333652",
+              "actualRgb": [
+                51,
+                54,
+                82
+              ],
+              "channelDeltaActualMinusExpected": [
+                -79,
+                -63,
+                16
+              ],
+              "absChannelDiffSum": 158,
+              "euclideanRgbDistance": 102.303,
+              "exactMatch": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "crossComparison": {
+    "regionCoverage": {
+      "phase-3.4.8-screen": {
+        "regionRaw": [
+          240,
+          870,
+          240,
+          110
+        ],
+        "regionInterpretation": "x0,y0,width,height; half-open math covers x 240..479, y 870..979 inclusive pixels; 26400 pixels",
+        "regionInclusiveBounds": [
+          240,
+          870,
+          479,
+          979
+        ],
+        "coversButtonBoundingBox": true
+      },
+      "phase-3.4.7-botjs": {
+        "regionRaw": [
+          240,
+          870,
+          240,
+          110
+        ],
+        "regionInterpretation": "x0,y0,width,height; half-open math covers x 240..479, y 870..979 inclusive pixels; 26400 pixels",
+        "regionInclusiveBounds": [
+          240,
+          870,
+          479,
+          979
+        ],
+        "coversButtonBoundingBox": true
+      },
+      "bothButtonsFullyInsideRegion": true
+    },
+    "buttonGeometryComparison": {
+      "phase-3.4.8-screen_bboxInclusive": [
+        255,
+        887,
+        464,
+        968
+      ],
+      "phase-3.4.7-botjs_bboxInclusive": [
+        255,
+        886,
+        464,
+        969
+      ],
+      "sameCenter": true,
+      "sameWidth": true,
+      "heightDeltaPixels": -2,
+      "note": "Approximate green-mask boundaries; 1 px top/bottom differences are consistent with antialias/dimming classification, centers are identical."
+    },
+    "allRegionAnchorsOffsetBoundsCheck": {
+      "allOffsetSamplesInImageBoundsForEveryAnchorInRegion": true,
+      "minPossibleSampleX": 86,
+      "maxPossibleSampleX": 567,
+      "minPossibleSampleY": 827,
+      "maxPossibleSampleY": 1051,
+      "imageWidth": 720,
+      "imageHeight": 1280
+    },
+    "sameGeometryAnchorPixelComparison": {
+      "anchor": [
+        358,
+        929
+      ],
+      "phase-3.4.7-botjs": [
+        85,
+        179,
+        53
+      ],
+      "phase-3.4.8-screen": [
+        24,
+        52,
+        16
+      ],
+      "phase-3.4.7MatchesBaseExactly": true,
+      "phase-3.4.8DistanceToBase": 145.667
+    },
+    "buttonInteriorDimmingEmpiricalStats": {
+      "method": "Same-coordinate ratio p348/p347 for green-button-like pixels in x 255..464, y 887..969 where p347 G>80, G-R>20, G-B>30, channel>=30; empirical observation only, not an API property.",
+      "channels": {
+        "R": {
+          "samplePixelCount": 12338,
+          "p10": 0.255,
+          "median": 0.288,
+          "p90": 0.297
+        },
+        "G": {
+          "samplePixelCount": 13393,
+          "p10": 0.256,
+          "median": 0.291,
+          "p90": 0.301
+        },
+        "B": {
+          "samplePixelCount": 12114,
+          "p10": 0.25,
+          "median": 0.278,
+          "p90": 0.302
+        }
+      }
+    }
+  },
+  "conclusions": {
+    "confirmedFacts": [
+      "Both PNGs decode successfully as 720x1280 RGBA images with opaque alpha and SHA-256 hashes matching the task-provided baselines.",
+      "Raw Helper data was used unmodified: first color #55b335, 8 offset points, region [240,870,240,110], threshold [26].",
+      "The green login button bounding box (HSV green mask largest component) is approximately [255,886,464,969] in phase-3.4.7-botjs and [255,887,464,968] in phase-3.4.8-screen; both centers are (359.5,927.5).",
+      "The region [240,870,240,110] (inclusive pixels x240..479, y870..979) fully covers the green button bounding box in both screenshots with positive margins on all sides.",
+      "phase-3.4.7-botjs contains 991 pixels exactly equal to #55b335 inside the region, bbox [293,929,426,948]; representative exact anchor (358,929) yields 5/8 offset colors exactly equal to Helper expected colors, one near match (distance 8.185), and two larger mismatches (37.000 and 102.303).",
+      "phase-3.4.8-screen contains 0 pixels exactly equal to #55b335 inside the region. The literal global nearest RGB pixel is #4b4b4b at e.g. (303,931), distance 106.771, across 115 gray-text pixels; the nearest green-button-mask pixel is #36411c at (267,902), distance 120.756.",
+      "At the same geometry anchor (358,929), phase-3.4.8 pixel is #183410 (24,52,16), distance 145.667 from #55b335; all 8 offset samples in phase-3.4.8 differ substantially from the Helper expected colors (Euclidean distances 82.771 to 244.771), and one offset sample (-112,-43) maps to y=886 inside the dialog's white rectangle.",
+      "phase-3.4.8-screen visibly contains the white system screen-capture authorization dialog (exact white #f1f0f4 bbox [50,393,669,886]) and a modal scrim; in the region, its white rectangle covers y870..886 inclusive, 4080 of 26400 region pixels (15.45%).",
+      "phase-3.4.7-botjs contains no system authorization dialog or modal scrim; its MCP overlay is in the upper-left and outside the target region.",
+      "All offset sample coordinates for all tested anchors and for every possible anchor inside the region remain within image bounds 0..719 x 0..1279.",
+      "No production code, existing tests, Helper data, or device state was modified; no device/MCP/ADB/click/OCR/ZIP operation was performed."
+    ],
+    "reasonableInferences": [
+      "The region/button geometry is consistent with the Helper's search rectangle: the green button is fully inside the region in both screenshots, so region misalignment is not supported by these two images.",
+      "Phase 3.4.7 shows a layout compatible with much of the Helper (5 exact offset matches, one close match at a strong exact-base anchor), supporting that the Helper is geometrically related to the login button area rather than being wildly misplaced.",
+      "Phase 3.4.19 found:false on phase-3.4.8 is consistent with screenshot-state color distortion: the authorization dialog's modal scrim darkens the button interior to roughly 0.25-0.30 of the reference RGB levels (median ratios R 0.288, G 0.291, B 0.278), removing the exact base color and shifting every button offset color far from Helper expectations.",
+      "Because the target region's top 17 rows are also occupied by white dialog pixels in phase-3.4.8, the screenshot is not a clean login-button image for matching; the button itself starts at y~887 just below the white dialog rectangle, but remains dimmed by the modal overlay."
+    ],
+    "unknownsNotClaimed": [
+      "No native images.findMultiColors() threshold algorithm was simulated or executed in this phase; RGB distances are static pixel evidence only and do not constitute a native API pass/fail result.",
+      "Whether phase-3.4.7 itself would return found:true under the real Bot.js native API was not tested and is not claimed.",
+      "The exact screenshot/frame from which the Helper was originally sampled is not proven; 2 of the 8 offset colors in phase-3.4.7 do not match at the representative anchor, possibly due to scene/animation differences or Helper provenance, and this remains unresolved.",
+      "It is not claimed that fixing the screenshot state alone guarantees a match, nor that changing the Helper/region is authorized in this phase."
+    ]
+  },
+  "validationOutcome": "PASS"
+}
