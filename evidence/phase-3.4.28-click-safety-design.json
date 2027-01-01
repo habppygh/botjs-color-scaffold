@@ -1,13 +1,13 @@
 {
   "phase": "3.4.28",
-  "revision": "3.4.28.7",
-  "revision_name": "Phase 3.4.28.7 「进入游戏」按钮识别、点击安全门禁与调用链静态审计（仅静态审计，不执行设备操作与真实点击）",
-  "previous_revision": "3.4.28.6",
-  "previous_revision_name": "受控设备截图授权门禁与线程收尾验证（不操作游戏）",
-  "previous_status": "CONTROLLED_DEVICE_AUTH_GATE_VALIDATION_ALL_PASS_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
-  "name": "进入游戏按钮单次点击前安全门禁设计与静态审核（含 Phase 3.4.28.5 统一截图权限门禁与授权线程安全收尾生产实现）",
-  "status": "STATIC_AUDIT_COMPLETED_NOT_READY_FOR_REAL_CLICK_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
-  "verdict_scope": "STATIC_AUDIT_ONLY_REAL_CLICK_PROHIBITED_NOT_READY_FOR_REAL_CLICK",
+  "revision": "3.4.28.8",
+  "revision_name": "Phase 3.4.28.8 G0–G9 进入游戏按钮单次点击安全门禁生产代码实现（仅静态实现与离线静态验证，禁止真实点击）",
+  "previous_revision": "3.4.28.7.1",
+  "previous_revision_name": "Phase 3.4.28.7.1 审计证据元数据一致性修正",
+  "previous_status": "STATIC_AUDIT_COMPLETED_NOT_READY_FOR_REAL_CLICK_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
+  "name": "进入游戏按钮单次点击安全门禁 G0–G9 生产代码实现（Phase 3.4.28.8 静态实现，禁止真实点击）",
+  "status": "STATIC_IMPLEMENTATION_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
+  "verdict_scope": "STATIC_IMPLEMENTATION_ONLY_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
     "repository": "habppygh/botjs-color-scaffold",
     "branch": "main",
@@ -32,13 +32,16 @@
     "phase_34284_final_head": "e114065c945eb04915d7fb61b2d74cc6dc9e81c5",
     "phase_34285_baseline_head": "e114065c945eb04915d7fb61b2d74cc6dc9e81c5",
     "phase_34285_baseline_note": "Phase 3.4.28.5 实现基线为 Phase 3.4.28.4 最终 HEAD e114065c945eb04915d7fb61b2d74cc6dc9e81c5；历史基线字段保留不覆盖",
-    "current_phase_baseline_head": "7de0194bff1665e87a3194fb0aa2e7f8baaacc47",
+    "current_phase_baseline_head": "25715787b22da9ae1359e7ebf9323d9c9b574bd5",
     "phase_34285_final_head": "7de0194bff1665e87a3194fb0aa2e7f8baaacc47",
     "phase_342851_baseline_head": "7de0194bff1665e87a3194fb0aa2e7f8baaacc47",
     "phase_342851_baseline_note": "Phase 3.4.28.5.1 修复基线为 Phase 3.4.28.5 最终提交 7de0194bff1665e87a3194fb0aa2e7f8baaacc47；历史基线字段保留不覆盖",
     "phase_342861_final_head": "ad3db6001e69880ffd8c816e412b40638206d9cf",
     "phase_34287_baseline_head": "ad3db6001e69880ffd8c816e412b40638206d9cf",
-    "phase_34287_baseline_note": "Phase 3.4.28.7 静态审计基线为 Phase 3.4.28.6.1 最终 HEAD ad3db6001e69880ffd8c816e412b40638206d9cf；Phase 3.4.28.6 最终提交为 e19ceb480f81f7b0ed49f9879d038095161983a1，3.4.28.6.1 仅修正证据 JSON 顶层 scope 后得到基线提交；历史基线字段保留不覆盖"
+    "phase_34287_baseline_note": "Phase 3.4.28.7 静态审计基线为 Phase 3.4.28.6.1 最终 HEAD ad3db6001e69880ffd8c816e412b40638206d9cf；Phase 3.4.28.6 最终提交为 e19ceb480f81f7b0ed49f9879d038095161983a1，3.4.28.6.1 仅修正证据 JSON 顶层 scope 后得到基线提交；历史基线字段保留不覆盖",
+    "phase_342871_final_head": "25715787b22da9ae1359e7ebf9323d9c9b574bd5",
+    "phase_34288_baseline_head": "25715787b22da9ae1359e7ebf9323d9c9b574bd5",
+    "phase_34288_baseline_note": "Phase 3.4.28.8 基线为 Phase 3.4.28.7.1 元数据一致性修正最终提交 25715787b22da9ae1359e7ebf9323d9c9b574bd5；Phase 3.4.28.7 静态审计基线为 ad3db6001e69880ffd8c816e412b40638206d9cf；历史字段保留不覆盖"
   },
   "scope": {
     "device_script_executed": false,
@@ -51,17 +54,23 @@
     "device_capture_screen_called": false,
     "game_input_count": 0,
     "game_click_count": 0,
-    "production_code_modified": false,
+    "production_code_modified": true,
     "production_auto_js_modified": false,
-    "production_image_js_modified": false,
-    "production_main_js_modified": false,
+    "production_image_js_modified": true,
+    "production_main_js_modified": true,
     "existing_files_modified": true,
     "new_files_added_in_revision": [],
     "modified_files_only": [
+      "main.js",
+      "image.js",
+      "ocr.js",
       "reports/phase-3.4.28-click-safety-design.md",
       "evidence/phase-3.4.28-click-safety-design.json"
     ],
     "all_files_changed_in_revision": [
+      "main.js",
+      "image.js",
+      "ocr.js",
       "reports/phase-3.4.28-click-safety-design.md",
       "evidence/phase-3.4.28-click-safety-design.json"
     ],
@@ -71,12 +80,12 @@
     "new_production_abstraction_created": false,
     "new_test_script_created": false,
     "repo_new_test_script_created": false,
-    "workspace_temp_static_mock_scripts_used": false,
+    "workspace_temp_static_mock_scripts_used": true,
     "workspace_temp_static_mock_scripts_not_committed": true,
     "real_click_authorized": false,
     "real_click_phase_prohibited": true,
-    "static_revision_only": true,
-    "static_audit_only": true,
+    "static_revision_only": false,
+    "static_audit_only": false,
     "device_execution_authorized": false,
     "phase_342851_production_code_modified": true,
     "phase_342851_device_execution_authorized": false,
@@ -87,7 +96,18 @@
     "phase_34287_device_execution_performed": false,
     "phase_34287_production_code_modified": false,
     "phase_34287_new_files_added": false,
-    "phase_34287_only_allowed_two_files_modified": true
+    "phase_34287_only_allowed_two_files_modified": true,
+    "production_ocr_js_modified": true,
+    "production_button_js_modified": false,
+    "production_input_js_modified": false,
+    "production_app_js_modified": false,
+    "phase_34288_static_implementation_only": true,
+    "phase_34288_device_execution_authorized": false,
+    "phase_34288_device_execution_performed": false,
+    "phase_34288_real_click_authorized": false,
+    "phase_34288_production_code_modified": true,
+    "phase_34288_new_files_added": false,
+    "phase_34288_only_allowed_files_modified": true
   },
   "reused_verified_inputs": {
     "helper_raw_string": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
@@ -183,10 +203,10 @@
     {
       "module": "auto.js",
       "export_form": "module.exports = function ()（默认导出函数，无参数，返回 boolean）",
-      "call": "let autoGrant = require(\"auto.js\"); autoGrant()（G1 通过后外部无条件调用恰好 1 次；外部不预判授权状态；是否已授权、是否需要请求弹窗/点击系统授权按钮由 auto.js 内部判断）",
+      "call": "由 image.js 的 ensureScreenCapture() 内部在 $images.getScreenCaptureOptions() 严格返回 null（NOT_GRANTED）时调用 autoGrant() 恰好 1 次；已授权时返回 true 不调用 autoGrant；main.js 不直接 require auto.js，不直接调用 $images.getScreenCaptureOptions()/requestScreenCapture()",
       "max_calls": 1,
       "purpose": "一次性处理 Android 系统截屏授权：函数内部先判断是否已有授权；若已有授权则跳过申请直接返回 true；否则内部请求并自动点击系统授权按钮。系统授权点击不是游戏输入，也不替代任何游戏门禁",
-      "failure_rule": "严格返回 true 才继续；返回非 true、抛异常或授权后 currentPackage() 复核失败 -> 不调用 captureScreen()、不找色/OCR、不点击游戏、不重试 autoGrant()，终止"
+      "failure_rule": "ensureScreenCapture() 非 true 或抛异常 -> 不调用 captureScreenOnce()、不找色/OCR、不点击游戏、不重试 autoGrant()，终止"
     },
     {
       "module": "button.js",
@@ -204,7 +224,7 @@
     },
     {
       "module": "input.js",
-      "call": "inputTools(clickX, clickY)",
+      "call": "inputTools(clickX, clickY)（main.js 唯一词法调用点，恰好 1 次；坐标只来自本次 G4 且所有 G0–G7 门禁通过）",
       "max_calls": 1,
       "purpose": "唯一允许的游戏点击 API，且只能在全部前置门禁通过后按本次找色坐标调用一次",
       "failure_rule": "抛异常或返回非 true：记录原始结果，不重试、不补点、不切换其他点击 API"
@@ -2640,5 +2660,240 @@
       "real_click_authorized": false,
       "real_click_prohibited": true
     }
+  },
+  "phase_34288_click_safety_gate_implementation": {
+    "phase": "3.4.28.8",
+    "name": "Phase 3.4.28.8 G0–G9 进入游戏按钮单次点击安全门禁生产代码实现（仅静态实现，不执行设备操作与真实点击）",
+    "baseline_head": "25715787b22da9ae1359e7ebf9323d9c9b574bd5",
+    "status": "STATIC_IMPLEMENTATION_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
+    "scope": {
+      "static_implementation_only": true,
+      "device_script_executed": false,
+      "device_commands_executed": false,
+      "adb_commands_executed": false,
+      "system_auth_dialog_triggered": false,
+      "system_auth_click_occurred": false,
+      "device_request_screen_capture_called": false,
+      "device_auto_grant_called": false,
+      "device_capture_screen_called": false,
+      "game_input_count": 0,
+      "game_click_count": 0,
+      "real_click_authorized": false,
+      "real_click_phase_prohibited": true,
+      "zip_created": false,
+      "new_files_added_in_revision": [],
+      "new_framework_created": false,
+      "new_production_abstraction_created": false,
+      "new_test_script_created": false,
+      "workspace_temp_static_mock_scripts_used": true,
+      "workspace_temp_static_mock_scripts_not_committed": true
+    },
+    "modified_files": [
+      {
+        "path": "main.js",
+        "baseline_sha256": "c69d8735210b7f8ec1bc7ff47b071a746128ebab483f9c8d3c27ba58cdf2a432",
+        "modified_sha256": "ba76cbc905e9d0f9d07281a67f8ec2cb8a8ba63d7c891170f61956b73a6510b4",
+        "bytes": 28087,
+        "lines": 853,
+        "change_summary": "G0–G9 门禁主流程；恢复五点 Helper/region/threshold 26；只读 find；OCR 精确文本与 bounds 局部/屏幕几何；资源释放门禁；唯一 inputTools 调用；删除奖励 Helper/OCR/点击；点击后只读观察"
+      },
+      {
+        "path": "image.js",
+        "baseline_sha256": "edf8108e3640450b5cb6dc8e3c5dd65039934d1aac91dbbd353acb7055479981",
+        "modified_sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "bytes": 20367,
+        "lines": 681,
+        "change_summary": "新增 captureScreenOnce() 单次原始截图入口并导出；captureScreenChecked() 复用它；不改变 ensureScreenCapture() 权限门禁与 auto.js 授权线程收尾"
+      },
+      {
+        "path": "ocr.js",
+        "baseline_sha256": "104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9",
+        "modified_sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+        "bytes": 3123,
+        "lines": 104,
+        "change_summary": "仅补充 Phase 3.4.28.8 依赖说明（OCRResult.text/confidence/bounds 字段来自历史 Phase 3.2 设备报告；detect 无参；不传未核实 options）；运行行为未改"
+      },
+      {
+        "path": "reports/phase-3.4.28-click-safety-design.md",
+        "change_summary": "顶部摘要同步 Phase 3.4.28.8；追加第 19 节完整实现/静态验证记录；第 1–18 节历史内容保留"
+      },
+      {
+        "path": "evidence/phase-3.4.28-click-safety-design.json",
+        "change_summary": "顶层元数据同步 Phase 3.4.28.8；新增 phase_34288_click_safety_gate_implementation；历史阶段对象保留"
+      }
+    ],
+    "unchanged_prohibited_or_compat_files": [
+      {
+        "path": "auto.js",
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "bytes": 23124,
+        "lines": 663
+      },
+      {
+        "path": "button.js",
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "bytes": 5161,
+        "lines": 184
+      },
+      {
+        "path": "input.js",
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "bytes": 258,
+        "lines": 14
+      },
+      {
+        "path": "app.js",
+        "sha256": "185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099",
+        "bytes": 5257,
+        "lines": 146
+      }
+    ],
+    "config_g0": {
+      "helper_raw_string": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
+      "helper_sha256": "43760b2bc52407c3887f2677b8ba969cb1067fc47087b391661b8d1cbb04072b",
+      "helper_offsets_count": 5,
+      "helper_region": [
+        240,
+        870,
+        240,
+        110
+      ],
+      "threshold_original": 26,
+      "threshold_override_removed": true,
+      "find_call": "buttonTools.find(beforeImage, ENTER_GAME_HELPER) — 仅 2 参数，无 options",
+      "ocr_crop_region_xywh": [
+        260,
+        890,
+        200,
+        76
+      ],
+      "ocr_target_text": "进入游戏",
+      "ocr_text_match": "typeof text === 'string' && text === '进入游戏'",
+      "confidence_policy": "只原样记录，不设置数值阈值，不以 confidence 替代精确文本/几何门禁",
+      "button_inner_box_xyxy": {
+        "left": 256,
+        "top": 887,
+        "right": 464,
+        "bottom": 964
+      },
+      "expected_image_size": {
+        "width": 720,
+        "height": 1280
+      },
+      "post_click_wait_ms": 5000,
+      "validate_static_config_function": "main.js validateStaticConfig() 校验模块接口与上述常量；失败返回 STOPPED_NO_CLICK_CONFIG_INVALID"
+    },
+    "gate_call_sequence": {
+      "g0_static_config": "main.js validateStaticConfig()：校验 image.js/button.js/ocr.js/input.js/app.js 可用、五点 Helper/区域/threshold/OCR 区域/内区/尺寸/等待常量；失败不启动",
+      "launch": "app.js 启动并等待 launchResult.waitMs（保持原启动与 20 秒等待）",
+      "g1_first_package_gate": "readCurrentPackageSafe() 调用 currentPackage() 1 次，严格等于 com.ninestudio.qycs.cn；currentActivity() 仅诊断；异常或不等返回 STOPPED_NO_CLICK_PACKAGE_MISMATCH_OR_ERROR",
+      "g2_auth_gate": "main.js 调用 imageTools.ensureScreenCapture() 恰好 1 次；image.js 内部查询 getScreenCaptureOptions 1 次：GRANTED 直接 true（autoGrant 0 次），NOT_GRANTED 调用现有 auto.js 默认导出 autoGrant() 恰好 1 次并复查；不重复申请；异常或非 true 返回 STOPPED_NO_CLICK_AUTH_OR_PACKAGE_GATE_FAILED",
+      "g2_post_auth_package_recheck": "再次 readCurrentPackageSafe() 严格等于目标包；否则同 G2 失败状态",
+      "g3_fresh_capture": "main.js 调用 imageTools.captureScreenOnce() 恰好 1 次；内部 captureScreen() 1 次（不重复权限门禁）；beforeImage 非空；getWidth()/getHeight() 严格 720/1280；失败返回 STOPPED_NO_CLICK_CAPTURE_FAILED",
+      "g4_find_readonly": "main.js 调用 buttonTools.find(beforeImage, ENTER_GAME_HELPER) 恰好 1 次，无 options；校验 found===true、clicked===false、x/y 有限整数、屏幕范围与按钮内区；不调用 buttonTools.click",
+      "g5_ocr_gate": "images.clip(beforeImage,260,890,200,76) 1 次；ocrTools.create() 1 次；session.detect(crop) 无参 1 次；遍历全部 OCRResult：精确 text==='进入游戏' 必须恰好 1 条；bounds 局部 left/top/right/bottom 可读且有限、位于 [0,200]×[0,76]、宽高>0；屏幕 bounds = 局部 + (260,890) 且完整落入按钮内区 [256,887,464,964]；confidence 只记录",
+      "g6_release_gate": "finally 中 crop.recycle() 与 ocrSession.release() 各尝试 1 次；任一异常记录 releaseErrors 并返回 STOPPED_NO_CLICK_RESOURCE_RELEASE_FAILED，不点击",
+      "g7_pre_click_package_gate": "紧邻点击前 readCurrentPackageSafe() 调用 currentPackage() 1 次严格目标包；异常/不等返回 STOPPED_NO_CLICK_FINAL_PACKAGE_GATE_FAILED",
+      "g8_click_once": "main.js 唯一词法调用点 inputTools(clickX, clickY) 恰好 1 次，坐标来自本次 G4；返回 false 或抛异常只记录，不重试/不补点/不切换 API；仍执行 G9",
+      "g9_post_click_readonly": "固定 sleep(5000)；readCurrentPackageSafe() 只读 1 次；readCurrentActivitySafe() 只读诊断 1 次；可选 imageTools.captureScreenOnce() 1 次只读记录（不 recycle）；无 OCR、无奖励点击、无后续点击；返回 CLICK_PHASE_FINISHED_READ_ONLY_OBSERVED 或 CLICK_ATTEMPTED_ONCE_RETURNED_FALSE_OR_ERROR"
+    },
+    "call_counts_main_js": {
+      "imageTools.ensureScreenCapture": 1,
+      "imageTools.captureScreenOnce": 2,
+      "buttonTools.find_invocation": 1,
+      "buttonTools.click": 0,
+      "images.clip": 1,
+      "ocrTools.create": 1,
+      "ocrSession.detect": 1,
+      "crop.recycle": 1,
+      "ocrSession.release": 1,
+      "inputTools_invocation": 1,
+      "direct_captureScreen": 0,
+      "direct_requestScreenCapture": 0,
+      "direct_getScreenCaptureOptions": 0,
+      "direct_autoGrant": 0,
+      "direct_auto_js_require": 0,
+      "while_loop": 0,
+      "setTimeout_or_setInterval": 0
+    },
+    "button_js_compat_note": "button.js 未修改并保留历史 find/click 导出以兼容已有离线测试；main.js 进入游戏路径仅调用 buttonTools.find，buttonTools.click 调用次数 0；findButton 本就不执行点击，clickButton 不在 runMain 路径中",
+    "ocr_dependency": {
+      "historical_evidence": "reports/phase-3.2-ocr-runtime-probe.md",
+      "historical_device_facts": "OCRResult 数组；字段 text/confidence/bounds/rotation/rotationConfidence/javaObject；bounds 为 android.graphics.Rect 可读取 left/top/right/bottom，裁剪结果 bounds 为裁剪图局部坐标",
+      "used_fields": [
+        "text",
+        "confidence",
+        "bounds.left",
+        "bounds.top",
+        "bounds.right",
+        "bounds.bottom"
+      ],
+      "detect_options_passed": false,
+      "builtin_dollar_ocr_used": false,
+      "official_plugin_docs_limitation": "官方 MLKitOCR 插件页仅示例级说明，未完整文档化 OCRResult/options；本实现不将内置 $ocr 文档混用，不新增未核实 options/字段假设"
+    },
+    "api_verification": {
+      "verified_official_or_historical": [
+        "Image.getWidth()/getHeight() — Rhino images.html 官方文档核实",
+        "captureScreen() 无权限抛异常、不返回 null、Image 禁止手动 recycle() — 官方文档核实",
+        "images.clip() 返回 Image 必须 recycle() — 官方文档；Phase 3.2 历史设备验证",
+        "images.findMultiColors Point/null、threshold 0-255 越小越严格 — 官方文档核实",
+        "click(x,y) 坐标点击 — 官方 coordinatesBasedAutomation.html 与历史设备验证",
+        "MLKitOCR load/new/detect(img) 无参/release 示例与 OCRResult.text/confidence/bounds — 官方示例 + 历史 Phase 3.2 设备实测",
+        "currentPackage()/currentActivity() — 官方 globals.html + 历史验证",
+        "threads.start/join(0)/isAlive() — 官方 threads.html（1-Experiment）；auto.js 未修改，沿用历史批准实现"
+      ],
+      "not_relied_upon_or_not_added": [
+        "MLKitOCR detect options 未在官方页核实，不传 options",
+        "OCRResult rotation/rotationConfidence/javaObject 未使用",
+        "$ocr 内置 PaddleOCR 字段/options 不混用",
+        "findMultiColors 多候选排序/唯一性未靠猜测新增 API",
+        "click 越界/非整数底层行为不假设，调用前自行校验",
+        "threads 1-Experiment 与 join(0) 极端阻塞可用性风险保留记录，不修改 auto.js"
+      ]
+    },
+    "static_verification": {
+      "node_check_all_seven_production_files": "PASS",
+      "const_count_all_zero": true,
+      "var_count_all_zero": true,
+      "main_grep_counts": {
+        "ENTER_THRESHOLD_OVERRIDE": 0,
+        "REWARD_HELPER": 0,
+        "OCR_KEYWORDS": 0,
+        "buttonTools.click": 0,
+        "buttonTools.find_invocation": 1,
+        "inputTools_invocation": 1,
+        "ensureScreenCapture_invocation": 1,
+        "captureScreenOnce_invocation": 2,
+        "direct_captureScreen": 0,
+        "autoGrant": 0,
+        "auto_js": 0,
+        "requestScreenCapture": 0,
+        "getScreenCaptureOptions": 0,
+        "while": 0,
+        "setTimeout_setInterval": 0
+      },
+      "workspace_static_mock": {
+        "total": 25,
+        "pass": 25,
+        "failed": 0,
+        "result": "P34288_STATIC_MOCK_CHECKS_OK",
+        "not_device_execution": true,
+        "script_not_committed": true
+      },
+      "only_allowed_files_modified": true,
+      "prohibited_files_unchanged": true,
+      "new_repo_files_added": false,
+      "zip_created": false
+    },
+    "acceptance_mapping": {
+      "A_修改范围与禁止边界": "仅修改 main.js/image.js/ocr.js/报告/证据 JSON；auto.js/button.js/input.js/app.js 未修改且哈希不变；无新增仓库文件/测试脚本/ZIP；无设备操作/ADB/游戏启动/系统授权触发/input.js 实际调用/OCR 业务点击/真实点击",
+      "B_门禁实现G0_to_G9": "main.js 已按 G0–G9 实现并逐项对应第 19.3 表；G0 配置校验、G1/G2/G7 包名、G2 权限门禁一次、G3 新鲜截图/尺寸、G4 五点只读 find/坐标内区、G5 精确 OCR/bounds 局部与屏幕、G6 资源释放阻断、G8 唯一 inputTools、G9 固定等待只读观察",
+      "C_OCR精确匹配与字段依赖": "严格 text==='进入游戏' 恰好 1 条；bounds 局部有限且在裁剪区域、转换屏幕后完整落入按钮内区；confidence 仅记录；不传 detect options、不混用 $ocr、不新增未核实字段假设",
+      "D_单次点击与无奖励流程": "main.js inputTools 唯一词法调用 1 处；buttonTools.click 0 次；无重试/补点/循环/奖励 Helper/奖励 OCR/奖励点击；点击后无第二次游戏输入",
+      "E_后置只读观察与结构化记录": "G9 固定 sleep(5000) 后只读 currentPackage/currentActivity/可选 captureScreenOnce 1 次；不把 click===true 当成功；记录 STRUCTURED_RESULT；任一步异常均不重试不点击",
+      "F_静态验证": "7 文件 node --check 通过；const/var 0；关键调用点扫描符合；工作区离线 Node VM 静态模拟 25/25 PASS；仅 5 允许文件修改；无设备执行"
+    },
+    "prohibited_and_boundary_statement": "Phase 3.4.28.8 仅静态实现与静态验证，未执行任何设备脚本/ADB/启动游戏/系统授权弹窗触发/系统授权点击/input.js 实际调用/OCR 业务点击/真实游戏点击；未修改 auto.js/button.js/input.js/app.js；未新增文件/未创建 ZIP；真实游戏点击继续禁止，等待 ChatGPT 审核，不自行进入设备测试或真实点击测试。"
   }
 }

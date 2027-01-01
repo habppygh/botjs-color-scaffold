@@ -1,18 +1,13 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（静态审核，不执行设备点击；含 Phase 3.4.28.1 G2 授权调用语义修订、Phase 3.4.28.2 授权线程生命周期静态审计、Phase 3.4.28.3 统一截图权限门禁与授权线程安全收尾方案设计、Phase 3.4.28.4 Rhino 第一代线程同步与安全收尾原语设备验证、Phase 3.4.28.5 统一截图权限门禁与授权线程安全收尾生产代码实现静态验证、Phase 3.4.28.5.1 worker 异常创建路径统一收尾修复静态验证、Phase 3.4.28.6/3.4.28.6.1 受控设备授权门禁验证与元数据修正、Phase 3.4.28.7 进入游戏按钮点击安全门禁静态审计、Phase 3.4.28.7.1 审计证据元数据一致性修正）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（Phase 3.4.28.8 已完成 G0–G9 生产代码静态实现，禁止真实游戏点击；历史 Phase 3.4.28.1–3.4.28.7.1 审计/设备验证记录完整保留）
 
-- **当前审核阶段**：Phase 3.4.28.7 进入游戏按钮单次点击安全门禁静态审计（本轮 Phase 3.4.28.7.1 仅修正证据元数据一致性；不改变 Phase 3.4.28.7 的 A–E 技术结论）。
-- **阶段性质**：Phase 3.4.28.7 为仅静态审计阶段；Phase 3.4.28.7.1 仅修正报告顶部摘要及证据 JSON 中与当前生产 `auto.js` 线程实现不一致的当前状态映射。**只修改** `reports/phase-3.4.28-click-safety-design.md`（本文件）与 `evidence/phase-3.4.28-click-safety-design.json`，**不新增文件**；不执行设备测试，不修改任何生产代码。
-- **当前阶段状态**：`STATIC_AUDIT_COMPLETED_NOT_READY_FOR_REAL_CLICK_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED`（Phase 3.4.28.7 技术审计结论不变：进入游戏真实点击链路不满足安全门禁，**不具备进入下一阶段真实点击测试条件**）。
-- **当前基线**：Phase 3.4.28.7 审核基线为 `ad3db6001e69880ffd8c816e412b40638206d9cf`（Phase 3.4.28.6.1 最终提交）；Phase 3.4.28.7.1 证据元数据修正基于 Phase 3.4.28.7 最终提交 `93270160190933eb55888df2286404be796114f4`，本轮最终 HEAD 将在交付回报中给出。历史提交还包括 Phase 3.4.28.6 `e19ceb480f81f7b0ed49f9879d038095161983a1`、Phase 3.4.28.5.2 `c2489336430ce7984c1250f092305e64c1b87a99`、Phase 3.4.28.5.1 `7de0194bff1665e87a3194fb0aa2e7f8baaacc47` 等；历史基线详见第 12–18 节及 JSON 历史对象
-- **仓库 / 分支**：`habppygh/botjs-color-scaffold` / `main`
-- **设备基线**：MuMu / Android 12 / 720×1280；Bot.js 1.0.5 / 10005，第一代 Rhino（历史设备验证记录；本阶段无设备操作）
-- **目标游戏**：`com.ninestudio.qycs.cn` / `com.cocos.game.AppActivity`
-- **目标按钮**：登录页「进入游戏」
-- **本阶段允许修改文件（仅两个；不新增其他文件）**：`reports/phase-3.4.28-click-safety-design.md`（本文件）、`evidence/phase-3.4.28-click-safety-design.json`；禁止修改 `auto.js`、`image.js`、`main.js`、`button.js`、`input.js`、`ocr.js`、`app.js`，禁止修改测试脚本/截图，禁止新增文件。
-- **真实点击授权**：**未获授权且当前明确禁止真实游戏点击**；本阶段仅静态修正元数据，**不执行设备脚本、不执行 ADB、不启动游戏、不触发系统授权弹窗、不点击系统或游戏按钮、不调用 `input.js`、不执行 OCR 业务点击、不执行真实游戏点击**。
-- **本阶段无设备操作声明**：未执行设备脚本、未执行 ADB、未启动游戏、未触发系统授权弹窗、未调用 `input.js`、未执行任何真实游戏点击；7 个生产文件均未修改且哈希与基线一致。
-- **当前真实点击结论**：Phase 3.4.28.7 静态审计结论保持不变——当前「进入游戏」按钮链路缺少点击前 OCR 精确确认、唯一候选、坐标/几何门禁与点击前二次确认，且点击后可能自动触发奖励按钮第二次游戏点击；**不具备进入下一阶段真实点击测试条件，真实游戏点击继续禁止**。
-- **历史阶段记录保留**：第 1–17 节全部历史设计/审计/设备验证内容及第 18 节 Phase 3.4.28.7 技术审计内容均保留，不删除或改写历史事实；JSON 历史对象（包括 `thread_lifecycle_audit` 对 Phase 3.4.28.2 旧实现的原始审计结论）保留。
+- **当前阶段**：Phase 3.4.28.8 G0–G9 进入游戏按钮单次点击安全门禁生产代码实现（仅静态实现与本地离线模拟验证，不执行设备操作与真实点击）。
+- **当前基线 HEAD**：`25715787b22da9ae1359e7ebf9323d9c9b574bd5`（Phase 3.4.28.7.1 元数据一致性修正最终提交）；历史 Phase 3.4.28.7 静态审计基线 `ad3db6001e69880ffd8c816e412b40638206d9cf` 及更早基线保留于第 12–18 节与 JSON 历史对象。
+- **当前阶段状态**：`STATIC_IMPLEMENTATION_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED`（静态实现完成，等待 ChatGPT 静态审核；真实游戏点击继续禁止，未获设备执行或真实点击授权）。
+- **本阶段修改文件（仅 5 个现有文件，未新增文件）**：`main.js`、`image.js`、`ocr.js`、`reports/phase-3.4.28-click-safety-design.md`（本文件）、`evidence/phase-3.4.28-click-safety-design.json`。
+- **本阶段禁止修改且哈希未变的文件**：`auto.js`、`button.js`、`input.js`、`app.js`；未新增生产模块、测试脚本、抽象层或配置系统；未创建 ZIP。
+- **本阶段无设备操作声明**：未执行设备脚本、未执行 ADB、未启动游戏、未触发系统授权弹窗、未调用设备侧 `requestScreenCapture()`/`autoGrant()`/`captureScreen()`、未调用 `input.js`、未执行 OCR 业务点击或真实游戏点击；仅完成静态代码修改与工作区离线 Node 逻辑模拟（不进入仓库、不访问设备）。
+- **当前真实点击结论**：Phase 3.4.28.8 静态实现已按任务书落实 G0–G9；但尚未经 ChatGPT 静态审核与后续单独设备任务书授权，**真实游戏点击继续禁止**，不得自行进入真实点击测试。
+- **历史记录保留**：第 1–18 节全部历史设计、审计与设备验证事实保留不改写；JSON 历史阶段对象完整保留。
 
 ---
 
@@ -1524,3 +1519,122 @@ function cleanupWorker() {
 | 交付边界 | 仅修改报告与本证据 JSON；7 个生产文件哈希未变；未新增仓库文件；未执行设备/ADB/游戏/输入/OCR 业务点击/真实点击；未创建 ZIP |
 
 - **最终交付回报将给出**：基线 HEAD `ad3db6001e69880ffd8c816e412b40638206d9cf`、本轮最终 HEAD（提交后）、Compare 链接、修改文件 SHA-256、生产文件哈希复核、本报告与证据 JSON 交付声明；**真实点击继续禁止**。
+
+## 19. Phase 3.4.28.8 G0–G9 进入游戏按钮单次点击安全门禁生产代码实现（仅静态验证）
+
+### 19.1 阶段边界、基线、修改文件与哈希
+
+- **阶段名称**：Phase 3.4.28.8 — 将 G0–G9 安全门禁落实到现有生产代码（仅静态实现与静态验证）。
+- **基线 HEAD**：`25715787b22da9ae1359e7ebf9323d9c9b574bd5`（Phase 3.4.28.7.1 最终提交）。
+- **阶段性质**：只修改现有生产与文档文件；**未执行任何设备操作、ADB、启动游戏、系统授权触发/点击、`input.js`、OCR 业务点击或真实游戏点击**；真实点击继续禁止。
+- **允许并实际修改文件（仅 5 个，无新增文件）**：
+
+| 文件 | 基线 SHA-256 | 当前 SHA-256 | 当前大小/行数 | 修改摘要 |
+|---|---|---|---|---|
+| `main.js` | `c69d8735210b7f8ec1bc7ff47b071a746128ebab483f9c8d3c27ba58cdf2a432` | `ba76cbc905e9d0f9d07281a67f8ec2cb8a8ba63d7c891170f61956b73a6510b4` | 28087 bytes / 853 行 | G0–G9 门禁主流程、五点 Helper/阈值 26 恢复、只读 `find`、OCR 精确确认与几何/资源门禁、唯一 `inputTools` 调用、删除奖励 Helper/OCR/点击、点击后只读观察 |
+| `image.js` | `edf8108e3640450b5cb6dc8e3c5dd65039934d1aac91dbbd353acb7055479981` | `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` | 20367 bytes / 681 行 | 抽出单次原始截图 `captureScreenOnce()`；`captureScreenChecked()` 复用该入口；不重复权限门禁/不重复 autoGrant |
+| `ocr.js` | `104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9` | `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` | 3123 bytes / 104 行 | 仅补充 Phase 3.4.28.8 字段依赖说明（依赖历史 Phase 3.2 设备实测的 text/confidence/bounds；只调用无参 detect，不传未核实 options）；行为不变 |
+| `reports/phase-3.4.28-click-safety-design.md` | Phase 3.4.28.7.1 提交版本 | 本文件（顶部摘要同步 + 追加第 19 节） | 本文件 | 记录本阶段实现与静态验证；第 1–18 节历史内容保留 |
+| `evidence/phase-3.4.28-click-safety-design.json` | Phase 3.4.28.7.1 提交版本 | 本文件（顶层元数据更新 + 新增 `phase_34288_click_safety_gate_implementation`） | 本文件 | 记录 G0–G9 实现映射、调用次数、文件哈希、静态验证结果与禁止边界；历史对象保留 |
+
+- **未修改且哈希保持不变的文件**：`button.js`（`3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079`，5161 bytes/184 行）、`input.js`（`1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8`，258 bytes/14 行）、`auto.js`（`4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b`，23124 bytes/663 行）、`app.js`（`185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099`，5257 bytes/146 行）。`button.js` 保留历史 `find`/`click` 导出以兼容既有离线测试，但 `main.js` 进入游戏路径绝不调用组合点击 `buttonTools.click`（调用次数 0）。
+
+### 19.2 修改前与修改后完整主流程调用链
+
+**修改前（Phase 3.4.28.7.1，仍禁止真实点击）**：`main.js` 启动 → 等待 20000ms → `currentPackage()` → `imageTools.captureScreenChecked()` → `buttonTools.click(beforeImage, 9 点 ENTER_GAME_HELPER, {threshold: 50})`（找色后立即 `inputTools`）→ `sleep(5000)` → `captureScreenChecked()` → `images.clip` → OCR 子串匹配「放置/奖励」→ `buttonTools.click(REWARD_HELPER)`（第二次真实游戏点击）→ `FLOW_SUCCESS`。
+
+**修改后（Phase 3.4.28.8，静态实现；未执行）**：
+
+1. `main.js` 加载现有 `image.js`/`button.js`/`ocr.js`/`input.js`/`app.js`（不直接 `require("auto.js")`）并进行 G0 静态配置校验；
+2. `app.js` 启动游戏并读取 `launchResult.waitMs` 等待（保持原启动/20 秒等待机制）；
+3. G1：`readCurrentPackageSafe()` 严格比对 `com.ninestudio.qycs.cn`；`currentActivity()` 仅诊断；
+4. G2：调用 `imageTools.ensureScreenCapture()` **恰好 1 次**（内部复用已验证的权限查询/autoGrant 授权线程门禁：已授权不调用 autoGrant；`NOT_GRANTED` 时内部调用 `autoGrant()` 恰好 1 次并复查；不重复申请）→ 再 `readCurrentPackageSafe()` 复核包名；
+5. G3：调用 `imageTools.captureScreenOnce()` **恰好 1 次**（内部 `captureScreen()` 恰好 1 次，不重复权限门禁）→ `beforeImage` 非空 → `getWidth()/getHeight()` 严格等于 `720×1280`；
+6. G4：`buttonTools.find(beforeImage, ENTER_GAME_HELPER)` **恰好 1 次，无 options**（实际 threshold 26）→ 检查 `found===true`、`clicked===false`、`x/y` 为有限整数、屏幕范围及按钮内区 `[256,887,464,964]`；
+7. G5：`images.clip` 固定裁剪 `[260,890,200,76]` 恰好 1 次 → `ocrTools.create()` 1 次 → `session.detect(crop)` 无参 1 次 → 遍历全部结果，`text === "进入游戏"` 精确命中必须恰好 1 条 → 目标 bounds 局部有限且位于 `[0..200]×[0..76]`、宽高>0 → 屏幕坐标 = 局部 + `(260,890)` 且完整落入按钮内区；confidence 仅原样记录；
+8. G6：`finally` 中 `crop.recycle()` 与 `ocrSession.release()` 各恰好 1 次；任一释放异常都阻止点击并返回 `STOPPED_NO_CLICK_RESOURCE_RELEASE_FAILED`；
+9. G7：紧邻点击前再次 `readCurrentPackageSafe()` 严格复核目标包；
+10. G8：唯一词法调用点 `inputTools(clickX, clickY)` **恰好 1 次**，坐标只来自本次 G4；返回 false 或异常只记录，不重试、不补点、不切换 API；
+11. G9：无论点击结果如何固定 `sleep(5000)`，只读记录 `currentPackage()`（1 次）、`currentActivity()` 诊断（1 次），可选只读调用 `imageTools.captureScreenOnce()` 1 次用于记录（不 recycle，不触发任何后续点击/奖励流程），随后结束。
+
+### 19.3 G0–G9 任务书对照表
+
+| 门禁 | 任务书要求 | 当前实现/行号 | 失败结果 |
+|---|---|---|---|
+| G0 | 静态校验固定数据与模块接口 | `main.js:19` 五点 Helper 原文；`22` OCR 区域；`26–31` 按钮内区/尺寸/等待；`68–187` `validateStaticConfig()`（校验 5 个偏移点、基准色、region、threshold=26、OCR 区域/文本、内区、尺寸、模块函数）；`499–517` G0 执行 | `STOPPED_NO_CLICK_CONFIG_INVALID`（不启动、不找色、不点击） |
+| 启动 | 保持 `app.js` 启动与等待 | `main.js:519–537`；`app.js` 未修改 | `LAUNCH_FAILED` |
+| G1 | 首次 `currentPackage()` 严格目标包；`currentActivity` 仅诊断 | `main.js:540–550`；`readCurrentPackageSafe()` 仅调用一次 `currentPackage()` 并捕获异常；`readCurrentActivitySafe()` 仅日志 | `STOPPED_NO_CLICK_PACKAGE_MISMATCH_OR_ERROR` |
+| G2 | 复用已验证权限门禁，避免重复授权；授权后包名复核 | `main.js:553–577`：`imageTools.ensureScreenCapture()` 恰好 1 次（`main.js:557`）；`g2Package = readCurrentPackageSafe()`（`main.js:561` 附近）复核；不直接查询 `$images`/不直接调用 `autoGrant`/`requestScreenCapture` | `STOPPED_NO_CLICK_AUTH_OR_PACKAGE_GATE_FAILED` |
+| G3 | 新鲜截图非空且尺寸 720×1280 | `main.js:580–613`：`imageTools.captureScreenOnce()` 1 次（`main.js:584`）；`beforeImage != null`；`getWidth()/getHeight()` 严格 720/1280（官方 Rhino Image 文档已核实） | `STOPPED_NO_CLICK_CAPTURE_FAILED` |
+| G4 | 五点助手/region/threshold 26；只读 find；坐标有限整数+内区 | `main.js:616–643`：`buttonTools.find(beforeImage, ENTER_GAME_HELPER)`（`621`，无第三参数/无 threshold 覆盖）；`validateButtonPoint()`（`main.js:225–289`）检查 found/clicked/有限整数/屏幕/按钮内区 | `STOPPED_NO_CLICK_COLOR_NOT_FOUND` / `STOPPED_NO_CLICK_COLOR_ERROR` / `STOPPED_NO_CLICK_COLOR_OUTSIDE_BUTTON`；异常 `STOPPED_NO_CLICK_COLOR_ERROR` |
+| G5 | 单条精确 OCR + bounds 局部/屏幕几何；无置信度阈值；仅使用已核实字段 | `main.js:646–699`：`images.clip` 固定区域 1 次（`656`）；`ocrTools.create()` 1 次（`669`）；`ocrSession.detect(crop)` 无参 1 次（`682`）；`evaluateOcrResults()`/`readBoundsLocal()`/`validateBoundsScreen()`（`292–482`）要求 `text === "进入游戏"` 恰好 1 条、bounds 有限且局部在裁剪范围、屏幕 bounds 完整落入按钮内区、confidence 只记录 | `STOPPED_NO_CLICK_CROP_FAILED` / `STOPPED_NO_CLICK_OCR_ERROR` / `STOPPED_NO_CLICK_OCR_TARGET_NOT_FOUND` / `STOPPED_NO_CLICK_OCR_AMBIGUOUS` / `STOPPED_NO_CLICK_OCR_BOUNDS_OUTSIDE_BUTTON` |
+| G6 | 点击前释放 crop 与 OCR 会话；释放异常阻断点击 | `main.js:700–742`：`finally` 中先 `crop.recycle()` 再 `ocrSession.release()`，各自 try/catch 并记录 `releaseErrors`；`releaseErrors.length > 0` 直接返回（`734–737`） | `STOPPED_NO_CLICK_RESOURCE_RELEASE_FAILED` |
+| G7 | 紧邻点击前再次 `currentPackage()` 严格目标包 | `main.js:744–753`：`g7Package = readCurrentPackageSafe()`（`745`） | `STOPPED_NO_CLICK_FINAL_PACKAGE_GATE_FAILED` |
+| G8 | 唯一一次真实游戏点击；坐标来自本次 G4；不重试/补点/换 API | `main.js:755–774`：唯一调用点 `clickResult = inputTools(clickX, clickY)`（`763`）；无循环/无重试/无其他 `input.js` 调用 | 记录 `CLICK_ATTEMPTED_ONCE_RETURNED_FALSE_OR_ERROR`（仍执行 G9 只读等待） |
+| G9 | 固定等待 5000ms 后只读观察，不把 click=true 当成功，无后续点击 | `main.js:775–846`：`sleep(CLICK_POST_WAIT_MS)`（`777`，5000ms）；`g9Package`/`g9Activity` 只读；`imageTools.captureScreenOnce()` 可选 1 次（`784`）不 recycle；记录 `STRUCTURED_RESULT`；返回 `CLICK_PHASE_FINISHED_READ_ONLY_OBSERVED` 或 `CLICK_ATTEMPTED_ONCE_RETURNED_FALSE_OR_ERROR`，无奖励 OCR/奖励点击 | 读取/截图异常仅记录，不继续点击；真实点击授权仍未获批 |
+
+### 19.4 数据一致性与门禁调用次数静态证明
+
+1. **五点 Helper 原文恢复**：`main.js:19` 为 `"#55b335",[[2,-27,"#92dd48"],[-87,-32,"#caf069"],[88,22,"#8fcf48"],[-80,36,"#127410"],[49,0,"#51ab32"]],{region:[240,870,240,110],threshold:[26]}`，与报告第 2 节/证据 `reused_verified_inputs.helper_raw_string` 完全一致（SHA-256 `43760b2bc52407c3887f2677b8ba969cb1067fc47087b391661b8d1cbb04072b`）；5 个偏移点颜色/偏移/顺序由 G0 运行时校验。
+2. **阈值与 options**：`main.js` 中 `ENTER_THRESHOLD_OVERRIDE`、`REWARD_HELPER`、`OCR_KEYWORDS`、`buttonTools.click`、`autoGrant`、`auto.js` 检索计数均为 0；`buttonTools.find` 实际调用 1 次且仅 2 个参数（`beforeImage, ENTER_GAME_HELPER`），不传 options；实际 threshold 保持 26。
+3. **G2/G3 权限门禁调用顺序与唯一性**：`main.js` 中 `imageTools.ensureScreenCapture()` 1 次（G2）→ 包名复核 → `imageTools.captureScreenOnce()` 1 次（G3）→ G4–G8 → G9 只读 `captureScreenOnce()` 1 次（可选记录）；`main.js` 直接调用 `captureScreen(`、`requestScreenCapture(`、`getScreenCaptureOptions(` 的次数均为 0；`image.js` 中 `captureScreenOnce()` 是唯一 `captureScreen()` 调用点（不含注释/字符串），`ensureScreenCapture()` 内部保留原有已验证的 autoGrant 0/1 次条件调用与授权线程收尾，不重复申请授权。
+4. **资源管理**：G5 的 `images.clip` 1 次、`ocrTools.create()` 1 次、`detect(crop)` 1 次；`finally` 保证 `crop.recycle()` 与 `ocrSession.release()` 各尝试 1 次；即使其中一项释放抛异常也会继续尝试另一项释放，最后任一错误均阻断点击。
+5. **单次点击约束**：`main.js` 中 `inputTools(` 实际调用 1 处（`main.js:763`）；主流程无 `while`、`for` 重试点击、`setTimeout/setInterval` 补点或第二处点击调用；奖励按钮相关常量/OCR 关键字/奖励点击代码已全部删除；`button.js` 的 `click` 导出未被进入游戏路径调用（调用计数 0）。
+
+### 19.5 OCR 字段依赖、精确匹配与坐标几何
+
+- **已核实官方 API**：Rhino `images.html` 确认 `Image.getWidth()/getHeight()` 返回图片尺寸；`captureScreen()` 无权限抛异常、不返回 null、返回 Image 禁止手动 `recycle()`；`images.clip()` 创建独立 Image 必须 `recycle()`；`images.findMultiColors()` 返回 Point/null，threshold 0–255 越小越严格；`click(x,y)` 为坐标点击 API。以上与 `main.js:588–613`（尺寸）、`main.js:656`（裁剪）、`main.js:702–731`（释放）一致。
+- **MLKitOCR 历史依赖**：官方 MLKitOCR 插件页仅示例级，未完整文档化 `OCRResult` 字段/options；本实现依据 `reports/phase-3.2-ocr-runtime-probe.md` 历史设备实测记录读取 `item.text`、`item.confidence` 与 `item.bounds` 的 `left/top/right/bottom`（裁剪图局部坐标），不使用 `rotation/rotationConfidence/javaObject`，不传 detect options，不调用内置 `$ocr`，不套用内置 `$ocr` 字段/options 文档。
+- **精确文本策略**：`evaluateOcrResults()` 严格 `typeof textValue === "string" && textValue === "进入游戏"`；子串、空白差异、相似文本均不命中；遍历全部结果统计 `exactMatchCount`，0 条 → `OCR_TARGET_NOT_FOUND`，>1 条 → `OCR_AMBIGUOUS`，仅 1 条进入 bounds 校验。
+- **bounds 局部与屏幕转换**：`readBoundsLocal()` 要求 bounds 对象存在、`left/top/right/bottom` 均为有限数、位于 `[0,200]×[0,76]`、宽高>0；`validateBoundsScreen()` 仅在 `OCR_CROP_REGION[0]/[1]` 加上局部坐标得到屏幕坐标，并要求 `screenLeft >= 256`、`screenTop >= 887`、`screenRight <= 464`、`screenBottom <= 964` 且宽高>0；不把局部坐标误当屏幕坐标。
+- **confidence**：仅原样记录到日志与 `STRUCTURED_RESULT`，不设置未经任务书给定的数值阈值，不用 confidence 替代精确文本/几何门禁。
+
+### 19.6 点击后只读观察与状态语义
+
+- G8 调用 `inputTools(clickX, clickY)` 仅 1 次；即使返回 false 或抛异常也**不重试、不补点、不切换其他点击 API**。
+- G9 固定 `sleep(5000)` 后只读记录：`currentPackage()` 1 次（严格诊断）、`currentActivity()` 仅诊断、可选 `captureScreenOnce()` 1 次用于记录（不 recycle，不读取其内容触发业务）；不再 OCR、不再点击奖励按钮。
+- 状态语义：`click()` 返回 `true` 仅表示点击 API 返回成功，不代表进入游戏成功；本实现不进行任何页面成功判定，仅返回 `CLICK_PHASE_FINISHED_READ_ONLY_OBSERVED` 或 `CLICK_ATTEMPTED_ONCE_RETURNED_FALSE_OR_ERROR` 并保留 `STRUCTURED_RESULT` 日志（含点击次数、坐标、截图尺寸、OCR 结果数量/精确命中数、confidence、局部/屏幕 bounds、点击返回值/异常、点击后包名/Activity/只读截图状态）。
+
+### 19.7 已核实/未核实 API 清单
+
+| API | 依据 | 本实现使用方式 |
+|---|---|---|
+| `Image.getWidth()` / `Image.getHeight()` | 官方 `https://docs.botjs.org/rhino/api/images.html` | G3 对实际 `beforeImage` 读取尺寸，严格要求 720×1280；G9 只读截图仅记录尺寸 |
+| `captureScreen()` | 官方 images.html；历史 Phase 3.4.28.6 设备验证 | 由 `image.js` `captureScreenOnce()` 在已通过 `ensureScreenCapture()` 后调用；禁止手动 recycle；不把它返回 null 当授权判定 |
+| `images.clip(image,x,y,w,h)` | 官方 images.html；历史 Phase 3.2 设备已验证 | G5 裁剪 `[260,890,200,76]`；G6 `recycle()` 释放 |
+| `images.findMultiColors` / `images.detectsMultiColors` | 官方 images.html；既有 `button.js` 封装 | 沿用 `buttonTools.find` 内部调用；不新增候选唯一性 API 假设；无 `buttonTools.click` |
+| `$plugins.load("org.autojs.autojspro.plugin.mlkit.ocr")` / `new MLKitOCR()` / `detect(img)` 无参 / `release()` | 官方 `plugins/mlkit.html` 示例；历史 Phase 3.2/3.3 设备验证 | `ocr.js` 行为未改；`main.js` 只调用 `detect(crop)` 无参一次；不传 options；不调用内置 `$ocr` |
+| `OCRResult.text/confidence/bounds(left/top/right/bottom)` | 官方插件页未完整文档化；依赖历史 `phase-3.2-ocr-runtime-probe.md` 设备实测 | 仅读取上述已记录字段；bounds 按裁剪图局部坐标处理并转换为屏幕坐标；不假设未核实 options/字段 |
+| `currentPackage()` / `currentActivity()` | 官方 `globals.html`；历史设备验证 | G1/G2/G7/G9 严格包名门禁；`currentActivity()` 仅记录诊断；异常 fail-closed |
+| `click(x,y)`（全局坐标点击） | 官方 `coordinatesBasedAutomation.html`；历史设备验证 | 仅经 `input.js` 的 `inputTools(clickX, clickY)` 调用一次；不假设越界/异常行为，坐标已在调用前验证 |
+| `threads.start` / `join(0)` / `isAlive()` | 官方 `threads.html`（Stability 1-Experiment）；历史 Phase 3.4.28.5/6 验证 | 仅在 `auto.js` 现有已验证门禁内部使用，本阶段不修改 `auto.js`；`join(0)` 极端阻塞仍是已知可用性风险 |
+
+- **未核实/未新增项**：MLKitOCR `detect` options、`OCRResult` 的额外字段语义、`findMultiColors` 多候选排序/唯一性、`click` 越界行为、`$plugins.load` 异常细节等均未在官方文档核实，本实现不凭其他 AutoJS 版本经验新增假设或 options。
+
+### 19.8 静态验证结果
+
+1. **语法检查**：Node.js `node --check` 对 `main.js`、`image.js`、`ocr.js`、`button.js`、`input.js`、`auto.js`、`app.js` 全部通过（退出码 0）。
+2. **声明风格**：7 个生产文件 `const` 计数均为 0、`var` 计数均为 0，全部使用 `let`。
+3. **关键调用点扫描**（`main.js`）：`inputTools(` 实际调用 1 处（`main.js:763`）；`buttonTools.find(` 实际调用 1 处（`main.js:621`，另注释不含调用）；`buttonTools.click` 0 处；`ENTER_THRESHOLD_OVERRIDE` / `REWARD_HELPER` / `OCR_KEYWORDS` 均 0 处；`captureScreen(` / `requestScreenCapture(` / `getScreenCaptureOptions(` / `autoGrant` / `auto.js` 均 0 处；`imageTools.ensureScreenCapture()` 1 次；`captureScreenOnce()` 2 次（G3 与 G9 只读可选各 1 次，均不重复权限门禁）。
+4. **`image.js` 扫描**：`captureScreenOnce()` 为唯一实际 `captureScreen()` 调用点（不含注释/字符串）；`captureScreenChecked()` 复用 `captureScreenOnce()`；`ensureScreenCapture()` 保留既有权限查询/autoGrant 0 或 1 次/复查流程；导出新增仅 `captureScreenOnce`，未删除既有导出。
+5. **工作区离线 Node VM 静态模拟（不进入仓库、不访问设备）**：25 项全部 PASS（`P34288_STATIC_MOCK_CHECKS_OK`，总计 25 / 通过 25 / 失败 0）：
+   - 成功路径：G0 校验通过；`ensureScreenCapture` 1 次；`captureScreenOnce` G3+G9 共 2 次；`buttonTools.find` 1 次且仅 2 参数（无 options）；`images.clip`/`ocr create/detect` 各 1 次；`crop.recycle`/`session.release` 各 1 次；`inputTools(357,928)` 1 次；`sleep=[0,5000]`；状态 `CLICK_PHASE_FINISHED_READ_ONLY_OBSERVED`；`buttonTools.click` 0 次。
+   - 失败路径：G1 包名错误（0 授权/0 点击）；G2 授权 false 或授权后包名错误（0 截图/0 点击）；G3 截图 null 或尺寸非 720×1280（0 找色/0 点击）；G4 找色异常/未找到/clicked 非 false/坐标非整数或越出内区（0 OCR/0 点击）；G5 OCR 非精确/多条精确/bounds 局部越界/屏幕越界/detect 异常（0 点击且资源释放）；G5 clip 异常（`STOPPED_NO_CLICK_CROP_FAILED`）；G6 crop recycle 或 session release 异常（阻断点击）；G7 点击前包名错误（0 点击）；G8 click 返回 false 或抛异常（仅 1 次调用、仍执行 G9 等待/只读观察，不重试）。
+   - 以上为本地静态模拟，不替代设备验证；本阶段没有设备执行。
+6. **文件范围与文档校验**：仅修改 5 个允许文件；`auto.js`/`button.js`/`input.js`/`app.js` 哈希与基线一致；未新增仓库文件；未创建 ZIP；报告与证据 JSON 最终解析成功（交付前核对行尾 CRLF 与 SHA-256，最终数据见交付回报）。
+
+### 19.9 本阶段验收对照与边界声明
+
+| 任务书验收项 | 对应实现/验证 |
+|---|---|
+| 只修改允许文件；不新增生产模块/测试脚本/抽象层/配置系统；`auto.js`/`app.js` 禁止修改 | 修改 `main.js`、`image.js`、`ocr.js` + 报告/证据 JSON；`auto.js`/`button.js`/`input.js`/`app.js` 未修改且哈希不变；无仓库新增文件；工作区临时模拟脚本未入仓 |
+| 沿用已验证 auto.js/image.js 权限门禁，不重新实现授权线程、不删除取消标志/join(0)/isAlive | `auto.js` 未修改；`main.js` 仅调用 `imageTools.ensureScreenCapture()` 1 次；`image.js` 原有 `ensureScreenCapture`/`captureScreenChecked` 保留；新增 `captureScreenOnce` 不重复权限查询/autoGrant |
+| 主流程没有奖励按钮/Ocr 奖励点击；只有一次真实游戏点击 | `main.js` 无 `REWARD_HELPER`/`OCR_KEYWORDS`/奖励 OCR/第二处点击；唯一 `inputTools(clickX, clickY)` 调用点 1 处；无重试/补点/循环 |
+| 恢复五点 Helper、原始 region/threshold 26，不传 options 覆盖 | `main.js:19` 原文精确；G0 校验 5 点/基准色/region/26；`buttonTools.find` 只传 2 参数；`ENTER_THRESHOLD_OVERRIDE` 0 处 |
+| G0–G9 全部实现且 fail-closed | 第 19.3 表逐项映射；静态模拟 25/25 覆盖成功与失败分支；资源释放异常、G7 包名异常、G5 字段/几何异常均阻断点击 |
+| 点击后只读观察，不把 click=true 当成功；不得由后置截图触发点击 | G9 固定 5000ms，只读 currentPackage/currentActivity/可选 captureScreenOnce 1 次；无后续 OCR/奖励/点击；状态仅记录观察结果 |
+| 未授权设备操作 | 本阶段无设备脚本/ADB/启动游戏/授权触发/系统点击/`input.js` 实际调用/OCR 业务点击/真实点击；`INPUT_JS_CALLS_DEVICE=0`、`GAME_CLICK_COUNT=0`、`ZIP_CREATED=false` |
+
+**Phase 3.4.28.8 声明**：已完成 G0–G9 的静态生产代码实现与工作区离线静态验证；未执行任何设备操作、未触发系统授权弹窗、未执行真实游戏点击；`button.js`/`input.js`/`auto.js`/`app.js` 未修改；未创建 ZIP；真实游戏点击继续禁止，等待 ChatGPT 对代码与报告进行静态审批以及后续单独设备任务书授权。
+
+---

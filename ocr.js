@@ -8,6 +8,11 @@
  * - detect(img) 直接返回原生 OCRResult 数组；
  * - 不直接调用内置 $ocr，不自动降级；
  * - 不增加置信度过滤、文字纠错或坐标转换。
+ *
+ * Phase 3.4.28.8 依赖说明：
+ * - 调用方 main.js 依据历史 Phase 3.2 设备实测读取 OCRResult.text、confidence 与 bounds（bounds 为裁剪图局部坐标，
+ *   可读取 left/top/right/bottom）；官方 MLKitOCR 插件页未完整文档化 OCRResult 字段与 detect options，
+ *   本模块继续只调用无参 detect(img)，不添加未经核实的 detect options，也不套用内置 $ocr 的字段契约。
  */
 
 let PLUGIN_PACKAGE = "org.autojs.autojspro.plugin.mlkit.ocr";

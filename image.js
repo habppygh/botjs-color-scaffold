@@ -646,6 +646,12 @@ function captureScreenChecked() {
         return null;
     }
 
+    return captureScreenOnce();
+}
+
+// Phase 3.4.28.8：单次原始截图入口（不重复权限查询/不重复申请授权）
+// 仅由已通过 ensureScreenCapture() 的主流程调用；captureScreen Image 禁止手动 recycle()
+function captureScreenOnce() {
     try {
         let img = captureScreen();
 
@@ -670,5 +676,6 @@ module.exports = {
     findByName: findByName,
     parseHelperFormat: parseHelperFormat,
     ensureScreenCapture: ensureScreenCapture,
-    captureScreenChecked: captureScreenChecked
+    captureScreenChecked: captureScreenChecked,
+    captureScreenOnce: captureScreenOnce
 };
