@@ -16,6 +16,7 @@
 - 截图并保存成 PNG
 - 读取某个坐标的像素颜色、判断某点是不是指定颜色
 - 多点找色：按「基准颜色 + 周围几个点的相对位置和颜色」找坐标
+- 多点找色引擎 V1：命名颜色模板查找、综合图色助手格式 1 / 格式 2 解析导入（Phase 2.0 代码已写好，测试脚本已准备，尚未设备实测）
 - 模板找图：拿一张小图（模板）到大图里找它在哪里
 - 按坐标点击一次
 
@@ -47,7 +48,7 @@
 | `auto.js` | 自动点掉系统截图授权弹窗，拿到截图权限 | 一般不用改 |
 | `app.js` | 启动游戏：顶部配置应用名/包名/等待时间；先按名字启动，失败再按包名降级 | **换游戏时改这里** |
 | `input.js` | 坐标点击：调用官方 `click(x, y)`，只负责点，不负责找坐标 | 一般不用改 |
-| `image.js` | 图像识别：封装 `findMultiColors`（多点找色）和 `findImage`（模板找图） | 一般不用改 |
+| `image.js` | 图像识别：多点找色 `findMultiColors`、按名称找色 `findByName`、综合图色助手格式解析 `parseHelperFormat`、模板找图 `findImage` | 新增按钮颜色模板、改颜色参数时改这里 |
 
 ---
 
@@ -264,7 +265,157 @@ img.recycle(); // 必须释放
 
 ---
 
-## 7. Image 图片释放规则（很重要）
+## 7. 多点找色引擎 V1（Phase 2.0）
+
+> 这一节是 Phase 2.0 新加的多点找色封装。代码已经写好，测试脚本在 `tests/phase-2.0-color-engine.js`，**尚未在设备上运行**，要运行需等 ChatGPT / 用户明确授权。
+
+### 7.1 怎么增加一个命名颜色模板
+
+打开 `image.js` 最上面的 `COLOR_TEMPLATES`，照着已有格式加一项即可：
+
+```js
+let COLOR_TEMPLATES = {
+    "登录按钮_绿": {
+        firstColor: "#55b435",
+        colors: [
+            [1, 0, "#55b435"],
+            [0, 1, "#55b435"],
+            [-1, 0, "#55b435"],
+            [0, -1, "#55b435"]
+        ],
+        region: [0, 0, 720, 1280],
+        threshold: 0
+    },
+    "关闭按钮": {
+        firstColor: "#ff3333",
+        colors: [
+            [10, 0, "#ffffff"],
+            [0, 10, "#000000"],
+            [10, 10, "#ffff00"]
+        ],
+        region: [0, 0, 720, 1280],
+        threshold: 10
+    }
+};
+```
+
+- `firstColor`：基准点颜色，写 `#rrggbb` 或 `0xRRGGBB` 都可以（模板里建议统一写 `#rrggbb`）。
+- `colors`：每个元素是 `[相对基准点的 x 偏移, y 偏移, 颜色]`，不能为空。
+- `region`：`[x, y, width, height]`，四个整数，不能超出 720×1280。
+- `threshold`：0～255 的数字，越小越严格；本阶段不会自动改它。
+- `"关闭按钮"` 只是演示数据，换成你自己的真实颜色点就行。
+
+### 7.2 按名称查找
+
+```js
+let imageTools = require("image.js");
+let img = captureScreen(); // 不要 recycle
+
+let p = imageTools.findByName(img, "登录按钮_绿");
+
+if (p != null) {
+    log("找到，基准点坐标: (" + p.x + ", " + p.y + ")");
+} else {
+    log("没找到");
+}
+```
+
+- 返回原生 `Point` 或 `null`，不自动点击。
+- 模板名字不存在会直接 `throw Error`（明确报错），不会静默返回 `null`。
+
+### 7.3 直接传入颜色参数（原始入口）
+
+```js
+let p = imageTools.findMultiColors(
+    img,
+    "#0059c7",
+    [
+        [58, 16, "#ffffff"],
+        [5, 38, "#0059c7"],
+        [85, 42, "#f1f0fa"]
+    ],
+    {
+        region: [399, 859, 185, 142],
+        threshold: 26
+    }
+);
+```
+
+- 也兼容之前验证过的数字颜色写法（如 `0x55B435`）。
+- `options.region` 可以省略（省略就是整图搜索）；传了就必须是合法 region。
+- `threshold` 按你传的原值使用，不会擅自修改。
+
+### 7.4 导入综合图色助手格式 1（大漠格式）
+
+```js
+let text1 = 'new array("dm/449/909","399,859,584,1001","0059c7","58|16|ffffff,5|38|0059c7,85|42|f1f0fa",0.9,1)';
+let config1 = imageTools.parseHelperFormat(text1);
+```
+
+得到的标准化结果：
+
+```js
+{
+    firstColor: "#0059c7",
+    colors: [
+        [58, 16, "#ffffff"],
+        [5, 38, "#0059c7"],
+        [85, 42, "#f1f0fa"]
+    ],
+    region: [399, 859, 185, 142],
+    threshold: 26,
+    meta: { format: "dm", source: "dm/449/909", extra: "1" }
+}
+```
+
+- **region 换算**：`"399,859,584,1001"` 是左上角 `(399, 859)` 和右下角 `(584, 1001)`，所以宽 = `584 - 399 = 185`，高 = `1001 - 859 = 142`，转成 `[399, 859, 185, 142]`。
+- **threshold 换算**：`0.9` 是相似度，`threshold = round(255 - 0.9 × 255) = 26`。
+- 最后的 `1` 放在 `meta.extra` 里保留，不作为 Bot.js 参数。
+- `dm/449/909` 放在 `meta.source` 里保留，不参与找色。
+
+### 7.5 导入综合图色助手格式 2（Auto.js 风格）
+
+```js
+let text2 = '"#0059c7",[[58,16,"#ffffff"],[5,38,"#0059c7"],[85,42,"#f1f0fa"]],{region:[399,859,185,142],threshold:[26]}';
+let config2 = imageTools.parseHelperFormat(text2);
+```
+
+得到和格式 1 一样的 `firstColor`、`colors`、`region`、`threshold`（`meta.format` 为 `"autojs"`）。
+
+- `region` 已经是 `[x, y, width, height]`，直接使用，不再换算。
+- `threshold:[26]` 会转成数字 `26`。
+- 所有颜色统一成 `#rrggbb`（小写、带 `#`）。
+
+### 7.6 把解析结果直接拿去识别
+
+```js
+let config = imageTools.parseHelperFormat(text1);
+
+let p = imageTools.findMultiColors(
+    img,
+    config.firstColor,
+    config.colors,
+    { region: config.region, threshold: config.threshold }
+);
+```
+
+也可以把 `config` 里的颜色、偏移点、region、threshold 复制进 `COLOR_TEMPLATES`，以后直接：
+
+```js
+let p = imageTools.findByName(img, "你的模板名");
+```
+
+### 7.7 返回值、失败和图片释放
+
+- 找到：返回原生 `Point`（`p.x`、`p.y` 是基准点坐标）；没找到：返回 `null`。
+- 模板名不存在、颜色/偏移坐标/region/threshold 不合法、格式不支持：直接 `throw Error`，错误信息以 `[IMAGE]` 开头，不会返回半成品配置。
+- 本阶段不承诺兼容综合图色助手所有平台输出和所有自定义格式，只支持上面两种格式。
+- 本阶段不使用 `eval()` / `Function()` 执行输入字符串。
+- 图片释放规则不变：`captureScreen()` 不要 `recycle()`；`images.read()` / `images.clip()` 读/裁剪出来的图片用完必须 `.recycle()`（下面第 8 节）。
+
+---
+
+## 8. Image 图片释放规则（很重要）
 
 | 图片来源 | 要不要 `recycle()` |
 |---|---|
@@ -277,7 +428,7 @@ img.recycle(); // 必须释放
 
 ---
 
-## 8. 常见失败情况和排查
+## 9. 常见失败情况和排查
 
 | 现象 | 可能原因 | 怎么处理 |
 |---|---|---|
@@ -289,12 +440,12 @@ img.recycle(); // 必须释放
 | `findImage` 返回 null | 模板截图和当前画面不一致（分辨率不同、按钮动画、被悬浮窗挡住、模板裁得太大或太小） | 用同一台设备重新截一张干净图裁剪模板；先确保模板区域没有会变化的东西；必要时把 `threshold` 从 0.9 略降（如 0.8）再试 |
 | `findMultiColors` 返回 null | 颜色写错、坐标偏移写错、颜色有轻微变化 | 先用 `images.pixel` 确认基准点实际颜色，再把阈值从 0 适当调大，比如 4 或 8 |
 | 像素颜色和预想不一样 | 截到的是别的画面，或坐标不对 | 先把截图保存下来用看图工具确认坐标（截图左上角是 0,0） |
-| 报错提到 recycled / 图片异常 | 对 `images.read` / `images.clip` 的图片忘了回收，或者错误回收了 `captureScreen()` 的图片 | 按第 7 节规则处理 |
+| 报错提到 recycled / 图片异常 | 对 `images.read` / `images.clip` 的图片忘了回收，或者错误回收了 `captureScreen()` 的图片 | 按第 8 节规则处理 |
 | 点击没反应 | 游戏不在前台、坐标不对、无障碍掉线 | 看日志确认 `currentPackage()`；用截图确认坐标；确认无障碍 connected |
 
 ---
 
-## 9. 目前验证过的环境
+## 10. 目前验证过的环境
 
 - 设备：MuMu 模拟器，Android 12 / SDK 32，720×1280，density 320，竖屏
 - 引擎：Bot.js Pro 1.0.4，第一代 Rhino（engine=rhino）
@@ -303,7 +454,7 @@ img.recycle(); // 必须释放
 
 ---
 
-## 10. var / let 使用边界（重要）
+## 11. var / let 使用边界（重要）
 
 - `var` 属于 ES5；`let`、`const` 属于 ES6（ES2015）。
 - Bot.js Pro 第一代 Rhino 1.7.14 官方只支持 ES5 和**部分 ES6**。本机实测 `let` 的基本声明、块级作用域、同名遮蔽、`for (let i...)` 基本语法、重新赋值和模块内使用均正常。
@@ -317,6 +468,6 @@ img.recycle(); // 必须释放
 
 ---
 
-## 11. 一句话总结
+## 12. 一句话总结
 
 **换游戏：改 `app.js` 顶部三项配置 → 按新游戏需要准备模板图/颜色/坐标 → 照着第 6 节示范拼你自己的 `main.js` 就行。**

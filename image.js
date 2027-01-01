@@ -1,11 +1,179 @@
 /**
  * image.js
  * Bot.js 第一代 Rhino
- * 图像识别封装
+ * 图像识别封装（Phase 2.0：多点找色引擎 V1）
  */
 
-// 多点找色
+let SCREEN_WIDTH = 720;
+let SCREEN_HEIGHT = 1280;
+
+// ============================================================
+// 颜色模板配置区
+// 以后新增按钮/目标：只在 COLOR_TEMPLATES 里加一项即可。
+// 格式：
+// "模板名": {
+//     firstColor: "#rrggbb" 或 0xRRGGBB,
+//     colors: [[dx, dy, "#rrggbb"], ...],
+//     region: [x, y, width, height],
+//     threshold: 0~255
+// }
+// ============================================================
+let COLOR_TEMPLATES = {
+    "登录按钮_绿": {
+        firstColor: "#55b435",
+        colors: [
+            [1, 0, "#55b435"],
+            [0, 1, "#55b435"],
+            [-1, 0, "#55b435"],
+            [0, -1, "#55b435"]
+        ],
+        region: [0, 0, 720, 1280],
+        threshold: 0
+    }
+};
+
+// 判断是不是合法的颜色：数字 0x000000~0xFFFFFF 或字符串 #RRGGBB / RRGGBB
+function isValidColor(color) {
+    if (typeof color === "number") {
+        return isFinite(color) &&
+            Math.floor(color) === color &&
+            color >= 0 &&
+            color <= 0xFFFFFF;
+    }
+
+    if (typeof color === "string") {
+        return /^#?[0-9a-fA-F]{6}$/.test(color);
+    }
+
+    return false;
+}
+
+// 把字符串颜色统一成小写 #rrggbb
+function normalizeHexColor(color, fieldName) {
+    if (typeof color !== "string") {
+        throw new Error("[IMAGE] " + fieldName + " 必须是六位 RGB 颜色");
+    }
+
+    let text = color.trim();
+
+    if (text.charAt(0) === "#") {
+        text = text.substring(1);
+    }
+
+    if (!/^[0-9a-fA-F]{6}$/.test(text)) {
+        throw new Error("[IMAGE] " + fieldName + " 必须是合法的六位 RGB 颜色: " + color);
+    }
+
+    return "#" + text.toLowerCase();
+}
+
+// 严格解析整数文本（只允许可选负号 + 数字）
+function parseIntStrict(text, fieldName) {
+    let value = String(text).trim();
+
+    if (!/^-?\d+$/.test(value)) {
+        throw new Error("[IMAGE] " + fieldName + " 必须是整数: " + text);
+    }
+
+    return parseInt(value, 10);
+}
+
+// 检查 region：[x, y, width, height]，四个整数，且不超出 720x1280
+function validateRegion(region) {
+    if (!Array.isArray(region) || region.length !== 4) {
+        throw new Error("[IMAGE] region 必须是四个整数 [x, y, width, height]");
+    }
+
+    for (let i = 0; i < 4; i++) {
+        if (typeof region[i] !== "number" || Math.floor(region[i]) !== region[i]) {
+            throw new Error("[IMAGE] region 必须是四个整数 [x, y, width, height]");
+        }
+    }
+
+    let x = region[0];
+    let y = region[1];
+    let width = region[2];
+    let height = region[3];
+
+    if (x < 0 || y < 0 || width <= 0 || height <= 0) {
+        throw new Error("[IMAGE] region 坐标或宽高不合法: " + region.join(","));
+    }
+
+    if (x + width > SCREEN_WIDTH || y + height > SCREEN_HEIGHT) {
+        throw new Error("[IMAGE] region 超出 " + SCREEN_WIDTH + "x" + SCREEN_HEIGHT + " 屏幕范围: " + region.join(","));
+    }
+}
+
+// 检查 threshold：0~255 的数字
+function validateThreshold(threshold) {
+    if (typeof threshold !== "number" || !isFinite(threshold) || threshold < 0 || threshold > 255) {
+        throw new Error("[IMAGE] threshold 必须是 0~255 的数字");
+    }
+}
+
+// 检查基准颜色
+function validateFirstColor(firstColor) {
+    if (!isValidColor(firstColor)) {
+        throw new Error("[IMAGE] 基准颜色必须是合法的六位 RGB 颜色");
+    }
+}
+
+// 检查偏移点数组：不能为空，每项 [整数dx, 整数dy, 合法颜色]
+function validateColorPoints(colors) {
+    if (!Array.isArray(colors) || colors.length === 0) {
+        throw new Error("[IMAGE] 颜色点数组 colors 不能为空");
+    }
+
+    for (let i = 0; i < colors.length; i++) {
+        let item = colors[i];
+
+        if (!Array.isArray(item) || item.length !== 3) {
+            throw new Error("[IMAGE] 第 " + (i + 1) + " 个偏移点必须是 [dx, dy, color]");
+        }
+
+        if (typeof item[0] !== "number" || Math.floor(item[0]) !== item[0]) {
+            throw new Error("[IMAGE] 第 " + (i + 1) + " 个偏移点的 dx 必须是整数");
+        }
+
+        if (typeof item[1] !== "number" || Math.floor(item[1]) !== item[1]) {
+            throw new Error("[IMAGE] 第 " + (i + 1) + " 个偏移点的 dy 必须是整数");
+        }
+
+        if (!isValidColor(item[2])) {
+            throw new Error("[IMAGE] 第 " + (i + 1) + " 个偏移点的颜色不合法");
+        }
+    }
+}
+
+// 检查 findMultiColors 的 options（region / threshold 可选，但传了就必须合法）
+function validateOptions(options) {
+    if (options == null) {
+        return;
+    }
+
+    if (typeof options !== "object") {
+        throw new Error("[IMAGE] options 必须是对象");
+    }
+
+    if (options.region != null) {
+        validateRegion(options.region);
+    }
+
+    if (options.threshold != null) {
+        validateThreshold(options.threshold);
+    }
+}
+
+// 多点找色（底层统一入口）
 function findMultiColors(img, firstColor, colors, options) {
+    if (img == null) {
+        throw new Error("[IMAGE] img 不能为空");
+    }
+
+    validateFirstColor(firstColor);
+    validateColorPoints(colors);
+    validateOptions(options);
+
     log("[IMAGE] 多点找色开始");
 
     let point = images.findMultiColors(
@@ -22,6 +190,243 @@ function findMultiColors(img, firstColor, colors, options) {
     }
 
     return point;
+}
+
+// 按模板名做多点找色
+function findByName(img, name) {
+    if (typeof name !== "string" || name.length === 0) {
+        throw new Error("[IMAGE] 模板名称不能为空");
+    }
+
+    if (!Object.prototype.hasOwnProperty.call(COLOR_TEMPLATES, name)) {
+        throw new Error("[IMAGE] 不存在的颜色模板: " + name);
+    }
+
+    let template = COLOR_TEMPLATES[name];
+
+    validateFirstColor(template.firstColor);
+    validateColorPoints(template.colors);
+    validateRegion(template.region);
+    validateThreshold(template.threshold);
+
+    return findMultiColors(
+        img,
+        template.firstColor,
+        template.colors,
+        {
+            region: template.region,
+            threshold: template.threshold
+        }
+    );
+}
+
+// 解析格式 1：new array("dm/449/909","399,859,584,1001","0059c7","58|16|ffffff,...",0.9,1)
+function parseFormat1(text) {
+    let match = /^new\s+array\s*\(\s*"([^"]*)"\s*,\s*"([^"]*)"\s*,\s*"([^"]*)"\s*,\s*"([^"]*)"\s*,\s*([0-9]+(?:\.[0-9]+)?)\s*,\s*([^,()]+?)\s*\)$/i.exec(text);
+
+    if (match == null) {
+        throw new Error("[IMAGE] 格式 1 解析失败：不支持的 new array 格式");
+    }
+
+    let source = match[1];
+    let regionText = match[2];
+    let firstColor = normalizeHexColor(match[3], "基准颜色");
+    let pointsText = match[4];
+    let similarity = Number(match[5]);
+    let extra = match[6].trim();
+
+    if (!(similarity >= 0 && similarity <= 1)) {
+        throw new Error("[IMAGE] 格式 1 解析失败：相似度必须在 0~1 之间");
+    }
+
+    let regionParts = regionText.split(",");
+
+    if (regionParts.length !== 4) {
+        throw new Error("[IMAGE] 格式 1 解析失败：region 必须是 x1,y1,x2,y2");
+    }
+
+    let x1 = parseIntStrict(regionParts[0], "region x1");
+    let y1 = parseIntStrict(regionParts[1], "region y1");
+    let x2 = parseIntStrict(regionParts[2], "region x2");
+    let y2 = parseIntStrict(regionParts[3], "region y2");
+    let region = [x1, y1, x2 - x1, y2 - y1];
+    validateRegion(region);
+
+    if (pointsText.trim().length === 0) {
+        throw new Error("[IMAGE] 格式 1 解析失败：颜色点不能为空");
+    }
+
+    let pointParts = pointsText.split(",");
+    let colors = [];
+
+    for (let i = 0; i < pointParts.length; i++) {
+        let segment = pointParts[i].trim();
+        let subParts = segment.split("|");
+
+        if (subParts.length !== 3) {
+            throw new Error("[IMAGE] 格式 1 解析失败：偏移点格式应为 dx|dy|color，实际为 " + segment);
+        }
+
+        let dx = parseIntStrict(subParts[0], "偏移点 dx");
+        let dy = parseIntStrict(subParts[1], "偏移点 dy");
+        let color = normalizeHexColor(subParts[2], "偏移点颜色");
+        colors.push([dx, dy, color]);
+    }
+
+    validateColorPoints(colors);
+
+    let threshold = Math.round(255 - similarity * 255);
+    validateThreshold(threshold);
+
+    return {
+        firstColor: firstColor,
+        colors: colors,
+        region: region,
+        threshold: threshold,
+        meta: {
+            format: "dm",
+            source: source,
+            extra: extra
+        }
+    };
+}
+
+// 解析格式 2："#0059c7",[[58,16,"#ffffff"],...],{region:[399,859,185,142],threshold:[26]}
+function parseFormat2(text) {
+    let headMatch = /^"([^"]*)"\s*,\s*/.exec(text);
+
+    if (headMatch == null) {
+        throw new Error("[IMAGE] 格式 2 解析失败：缺少基准颜色");
+    }
+
+    let firstColor = normalizeHexColor(headMatch[1], "基准颜色");
+    let rest = text.substring(headMatch[0].length);
+
+    if (rest.charAt(0) !== "[") {
+        throw new Error("[IMAGE] 格式 2 解析失败：缺少颜色点数组");
+    }
+
+    let depth = 0;
+    let endIndex = -1;
+
+    for (let i = 0; i < rest.length; i++) {
+        let ch = rest.charAt(i);
+
+        if (ch === "[") {
+            depth++;
+        } else if (ch === "]") {
+            depth--;
+            if (depth === 0) {
+                endIndex = i;
+                break;
+            }
+        }
+    }
+
+    if (endIndex < 0) {
+        throw new Error("[IMAGE] 格式 2 解析失败：颜色点数组括号不匹配");
+    }
+
+    let pointsText = rest.substring(0, endIndex + 1);
+    let tail = rest.substring(endIndex + 1).trim();
+
+    if (tail.charAt(0) !== ",") {
+        throw new Error("[IMAGE] 格式 2 解析失败：缺少 options 对象");
+    }
+
+    tail = tail.substring(1).trim();
+
+    let inner = pointsText.substring(1, pointsText.length - 1).trim();
+
+    if (inner.length === 0) {
+        throw new Error("[IMAGE] 颜色点数组不能为空");
+    }
+
+    let pointRegex = /\[\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*"([^"]*)"\s*\]/g;
+    let pointMatch = pointRegex.exec(inner);
+    let colors = [];
+
+    while (pointMatch != null) {
+        colors.push([
+            parseInt(pointMatch[1], 10),
+            parseInt(pointMatch[2], 10),
+            normalizeHexColor(pointMatch[3], "偏移点颜色")
+        ]);
+        pointMatch = pointRegex.exec(inner);
+    }
+
+    let leftover = inner.replace(/\[\s*-?\d+\s*,\s*-?\d+\s*,\s*"[^"]*"\s*\]/g, "");
+    let commaCount = 0;
+
+    for (let j = 0; j < leftover.length; j++) {
+        if (leftover.charAt(j) === ",") {
+            commaCount++;
+        }
+    }
+
+    let leftoverWithoutComma = leftover.replace(/,/g, "").trim();
+
+    if (colors.length === 0 || leftoverWithoutComma.length !== 0 || commaCount !== colors.length - 1) {
+        throw new Error("[IMAGE] 格式 2 解析失败：颜色点数组格式不正确");
+    }
+
+    validateColorPoints(colors);
+
+    let optionsRegex = /^\{\s*region\s*:\s*\[\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*\]\s*,\s*threshold\s*:\s*(?:\[\s*(-?\d+(?:\.\d+)?)\s*\]|(-?\d+(?:\.\d+)?))\s*\}$/;
+    let optionsMatch = optionsRegex.exec(tail);
+
+    if (optionsMatch == null) {
+        throw new Error("[IMAGE] 格式 2 解析失败：不支持的 options 格式");
+    }
+
+    let region = [
+        parseInt(optionsMatch[1], 10),
+        parseInt(optionsMatch[2], 10),
+        parseInt(optionsMatch[3], 10),
+        parseInt(optionsMatch[4], 10)
+    ];
+    validateRegion(region);
+
+    let thresholdText = optionsMatch[5] != null ? optionsMatch[5] : optionsMatch[6];
+    let threshold = Number(thresholdText);
+    validateThreshold(threshold);
+
+    return {
+        firstColor: firstColor,
+        colors: colors,
+        region: region,
+        threshold: threshold,
+        meta: {
+            format: "autojs"
+        }
+    };
+}
+
+// 解析综合图色助手格式（格式 1 / 格式 2），失败直接抛出明确错误，不返回半成品
+function parseHelperFormat(text) {
+    if (typeof text !== "string") {
+        throw new Error("[IMAGE] 图色助手格式必须是字符串");
+    }
+
+    let source = text.trim();
+
+    if (source.length === 0) {
+        throw new Error("[IMAGE] 图色助手格式不能为空");
+    }
+
+    if (source.charAt(source.length - 1) === ";") {
+        source = source.substring(0, source.length - 1).trim();
+    }
+
+    if (/^new\s+array\s*\(/i.test(source)) {
+        return parseFormat1(source);
+    }
+
+    if (source.charAt(0) === "\"") {
+        return parseFormat2(source);
+    }
+
+    throw new Error("[IMAGE] 不支持的图色助手格式");
 }
 
 // 模板找图
@@ -41,5 +446,7 @@ function findImage(img, template, options) {
 
 module.exports = {
     findMultiColors: findMultiColors,
-    findImage: findImage
+    findImage: findImage,
+    findByName: findByName,
+    parseHelperFormat: parseHelperFormat
 };
