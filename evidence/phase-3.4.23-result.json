@@ -1,0 +1,1136 @@
+{
+  "schemaVersion": "phase-3.4.23.result.v1",
+  "phase": "3.4.23",
+  "title": "真实登录按钮多点找色验证（只查找，不点击）",
+  "generatedAtLocal": "2027-01-01T13:09:04+08:00",
+  "verdict": "PASS",
+  "verdictReason": "唯一一次 MCP engines.run_file 正常结束（executionId=14，status=finished，3053ms，无残留）；当前生产 auto.js 自动点击“立即开始”并严格返回 true；等待 1000ms 后唯一一次 captureScreen() 返回非空 720×1280 图像；当前生产 button.js 正常加载并导出 find 函数；原样 Helper（与 main.js 完全一致，原始 threshold=26）通过唯一一次 buttonTools.find(captured, helper, {threshold:50}) 调用当前 image.js → 原生 images.findMultiColors 路径，未抛异常，正常返回 found=false、clicked=false、x=null、y=null、point=null；同一 captured 对象经唯一一次 images.save() 保存且文件存在（1125849 bytes，SHA-256 a5ef...）。没有调用 buttonTools.click() 或任何输入 API、OCR、重试或修改参数，也没有修改生产代码。按本阶段验收标准，found=false 属于有效技术测试结果，PASS 仅表示生产识别调用路径正常。",
+  "baseline": {
+    "branch": "main",
+    "head": "9be0f32eaab02b28b32d5f94f6308d5417733057"
+  },
+  "device": {
+    "serial": "127.0.0.1:16384",
+    "androidVersion": "12",
+    "sdk": 32,
+    "resolution": "720x1280",
+    "botjsPackage": "org.botjs.app",
+    "botjsVersion": "1.0.5",
+    "botjsVersionCode": 10005,
+    "engine": "rhino",
+    "mcpWorkingDirectory": "/storage/emulated/0/botjs/mcp",
+    "gamePackage": "com.ninestudio.qycs.cn",
+    "gameActivity": "com.cocos.game.AppActivity"
+  },
+  "precheck": {
+    "mcpClientName": "verify-agent",
+    "mcpSessionId": "672c1f31-40c7-4986-bad4-4b619470c35e",
+    "mcpPairingTriggered": false,
+    "enginesBeforeStructured": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesBeforeIsError": false,
+    "activityBeforeRaw": "topResumedActivity=ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}\n  ResumedActivity: ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}\n  mCurrentFocus=Window{c27eb70 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity}\n  mFocusedApp=ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+    "gameForegroundBefore": true,
+    "topResumedActivityBefore": "ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+    "mCurrentFocusBefore": "Window{c27eb70 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity}",
+    "gamePidBefore": 4631,
+    "wmSize": "Physical size: 720x1280",
+    "accessibility": {
+      "accessibilityEnabled": "1",
+      "enabledAccessibilityServices": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher:org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService",
+      "boundServicesRaw": ">      Bound services:{Service[label=AutoJs6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false], \n>                      Service[label=Bot.js, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=251, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}\n>      Enabled services:{{org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService}, {org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher}}\n       Binding services:{}\n       Crashed services:{}\n> [org.botjs.app][com.ninestudio.qycs.cn][org.autojs.autojs6]}]\n  Global Info [ Top focused display Id = 0\n       Active Window Id = 42",
+      "botjsServiceBoundObserved": true,
+      "changedInThisPhase": false
+    },
+    "productionFiles": {
+      "deviceSha256": {
+        "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+        "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "image.js": "496716b6ea7b643c0db9722fa67290227239dc9d3b297cc16906f8516e669146",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+      },
+      "repoSha256": {
+        "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+        "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "image.js": "496716b6ea7b643c0db9722fa67290227239dc9d3b297cc16906f8516e669146",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "main.js": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020"
+      },
+      "matchesBaseline": {
+        "auto.js": true,
+        "button.js": true,
+        "image.js": true,
+        "input.js": true
+      },
+      "allDeviceAndRepoMatchBaseline": true,
+      "mainJsHelperLine": "let ENTER_GAME_HELPER = '\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}';",
+      "mainJsHelperLineSha256": "17c05aa37ca97fa48aa8392973c33d7a739ddc88a1cf9d94564aa1a78ff3d887",
+      "mainJsHelperExactMatch": true
+    },
+    "outputFileBefore": {
+      "path": "/storage/emulated/0/botjs/mcp/phase-3.4.23-screen.png",
+      "exists": false,
+      "raw": "ls: /storage/emulated/0/botjs/mcp/phase-3.4.23-screen.png: No such file or directory\nEXIT_CODE=1"
+    }
+  },
+  "helper": {
+    "raw": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}",
+    "rawSha256": "0050ed7638a3d972e438ba721316e65cca94d7233be661bcf6e6485e852f8aa1",
+    "sourceMainJsLine": "let ENTER_GAME_HELPER = '\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}';",
+    "sourceMainJsLineSha256": "17c05aa37ca97fa48aa8392973c33d7a739ddc88a1cf9d94564aa1a78ff3d887",
+    "exactMatchMainJs": true,
+    "parsed": {
+      "firstColor": "#55b335",
+      "colors": [
+        [
+          2,
+          -27,
+          "#92dd48"
+        ],
+        [
+          -87,
+          -32,
+          "#caf069"
+        ],
+        [
+          88,
+          22,
+          "#8fcf48"
+        ],
+        [
+          -80,
+          36,
+          "#127410"
+        ],
+        [
+          49,
+          0,
+          "#51ab32"
+        ],
+        [
+          50,
+          72,
+          "#89323a"
+        ],
+        [
+          -154,
+          35,
+          "#bfb361"
+        ],
+        [
+          -112,
+          -43,
+          "#827542"
+        ]
+      ],
+      "region": [
+        240,
+        870,
+        240,
+        110
+      ],
+      "threshold": 26,
+      "meta": {
+        "format": "autojs"
+      }
+    },
+    "colorsCount": 8,
+    "firstColor": "#55b335",
+    "region": [
+      240,
+      870,
+      240,
+      110
+    ],
+    "offsetPoints": [
+      [
+        2,
+        -27,
+        "#92dd48"
+      ],
+      [
+        -87,
+        -32,
+        "#caf069"
+      ],
+      [
+        88,
+        22,
+        "#8fcf48"
+      ],
+      [
+        -80,
+        36,
+        "#127410"
+      ],
+      [
+        49,
+        0,
+        "#51ab32"
+      ],
+      [
+        50,
+        72,
+        "#89323a"
+      ],
+      [
+        -154,
+        35,
+        "#bfb361"
+      ],
+      [
+        -112,
+        -43,
+        "#827542"
+      ]
+    ],
+    "thresholdOriginal": 26,
+    "thresholdOverride": 50,
+    "overrideOptions": {
+      "threshold": 50
+    },
+    "helperModified": false,
+    "thresholdModified": false,
+    "colorsModified": false,
+    "regionModified": false
+  },
+  "probeScript": {
+    "repoPath": "tests/phase-3.4.23-find-enter-button.js",
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js",
+    "bytes": 6028,
+    "md5": "8d364efb80f33ed0943e4df20e576721",
+    "sha256": "3f51fe6f1c352c71fb3253743513ac2560ff7fb715d233c883a630866567d853",
+    "gitBlob": "22fd139863bd75d4ccbc87e5c2694de9b1d7b755",
+    "deviceVerifyRaw": "-rw-rw---- 1 u0_a39 media_rw 6028 2027-01-01 13:07 /storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\n3f51fe6f1c352c71fb3253743513ac2560ff7fb715d233c883a630866567d853  /storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\n8d364efb80f33ed0943e4df20e576721  /storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\nLOCAL_SHA256=3f51fe6f1c352c71fb3253743513ac2560ff7fb715d233c883a630866567d853\nLOCAL_MD5=8d364efb80f33ed0943e4df20e576721",
+    "deviceReadbackMatchesRepo": true,
+    "contentEqual": true,
+    "deployedCount": 1,
+    "staticCheck": {
+      "nodeCheckExit": 0,
+      "letCount": 24,
+      "constCount": 0,
+      "varCount": 0,
+      "autoGrantCalls": 1,
+      "captureScreenCalls": 1,
+      "buttonFindCalls": 1,
+      "buttonClickCalls": 0,
+      "imagesSaveCalls": 1,
+      "sleep1000Count": 1,
+      "forbiddenApiCounts": {
+        "buttonTools.click": 0,
+        "click": 0,
+        "press": 0,
+        "swipe": 0,
+        "findImage": 0,
+        "ocr": 0,
+        "inputTools": 0,
+        "recycle": 0,
+        "requestScreenCapture": 0,
+        "images.find": 0
+      },
+      "helperLineEqualsMainJs": true,
+      "helperLineSha256": "17c05aa37ca97fa48aa8392973c33d7a739ddc88a1cf9d94564aa1a78ff3d887"
+    }
+  },
+  "execution": {
+    "runFileCalls": 1,
+    "runFileRetries": 0,
+    "secondRunFileCall": false,
+    "requestJson": {
+      "params": {
+        "name": "engines",
+        "arguments": {
+          "op": "run_file",
+          "timeoutMs": 60000,
+          "path": "phase-3.4.23-find-enter-button.js"
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call"
+    },
+    "httpStatus": 200,
+    "isError": false,
+    "rawSseLength": 47614,
+    "rawSse": ":\n\nid: 128\nevent: message\ndata: {\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"executionId\\\":14,\\\"scriptExecutionId\\\":14,\\\"name\\\":\\\"phase-3.4.23-find-enter-button.js\\\",\\\"engine\\\":\\\"rhino\\\",\\\"workingDirectory\\\":\\\"/storage/emulated/0/botjs/mcp\\\",\\\"status\\\":\\\"finished\\\",\\\"waited\\\":true,\\\"waitMs\\\":60000,\\\"durationMs\\\":3053,\\\"resultReported\\\":false,\\\"console\\\":[{\\\"id\\\":313,\\\"time\\\":1798780088045,\\\"level\\\":\\\"trace\\\",\\\"levelName\\\":\\\"TRACE\\\",\\\"text\\\":\\\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":314,\\\"time\\\":1798780088048,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] START\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":315,\\\"time\\\":1798780088051,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] HELPER_RAW: \\\\\\\"#55b335\\\\\\\",[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],{region:[240,870,240,110],threshold:[26]}\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":316,\\\"time\\\":1798780088052,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] THRESHOLD_ORIGINAL_EXPECTED: 26\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":317,\\\"time\\\":1798780088052,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] THRESHOLD_OVERRIDE: 50\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":318,\\\"time\\\":1798780088052,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] AUTO_EXPORT_TYPE: function\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":319,\\\"time\\\":1798780088052,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 开始自动授权\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":320,\\\"time\\\":1798780088053,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 等待系统授权按钮（最多 20000ms）\\\",\\\"thread\\\":\\\"Script-14 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":321,\\\"time\\\":1798780088355,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 请求截屏权限\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":322,\\\"time\\\":1798780088990,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 找到授权按钮: 立即开始\\\",\\\"thread\\\":\\\"Script-14 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":323,\\\"time\\\":1798780088995,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 点击结果: true\\\",\\\"thread\\\":\\\"Script-14 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":324,\\\"time\\\":1798780089124,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 子线程点击状态: true\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":325,\\\"time\\\":1798780089124,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 截屏权限请求成功\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":326,\\\"time\\\":1798780089125,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":327,\\\"time\\\":1798780089237,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=111\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":328,\\\"time\\\":1798780089507,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] CONFIRM_QUERY: index=2, elapsedMs=263, result=null, consecutiveNull=2, queryCostMs=118\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":329,\\\"time\\\":1798780089507,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 授权弹窗已消失确认: elapsedMs=382, queries=2, consecutiveNull=2, requiredConsecutiveNull=2\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":330,\\\"time\\\":1798780089507,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 最终返回: true\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":331,\\\"time\\\":1798780089507,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] AUTH_RESULT: true\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":332,\\\"time\\\":1798780089507,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] AUTH_RESULT_TYPE: boolean\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":333,\\\"time\\\":1798780089508,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] AUTH_OK\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":334,\\\"time\\\":1798780089508,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] WAIT_AFTER_AUTH_MS: 1000\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":335,\\\"time\\\":1798780090511,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] CAPTURE_WIDTH: 720\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":336,\\\"time\\\":1798780090512,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] CAPTURE_HEIGHT: 1280\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":337,\\\"time\\\":1798780090513,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] CAPTURE_SCREEN_NON_NULL\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":338,\\\"time\\\":1798780090515,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] CAPTURE_DIMENSION_OK: 720x1280\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":339,\\\"time\\\":1798780090544,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] BUTTON_EXPORT_FIND_TYPE: function\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":340,\\\"time\\\":1798780090545,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] FIND_CALL_START\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":341,\\\"time\\\":1798780090551,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[BUTTON] 原始 threshold: 26, 实际 threshold: 50\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":342,\\\"time\\\":1798780090552,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色开始\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":343,\\\"time\\\":1798780090592,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色未找到\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":344,\\\"time\\\":1798780090593,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] FIND_CALLED: true\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":345,\\\"time\\\":1798780090593,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] FIND_EXCEPTION_OCCURRED: false\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":346,\\\"time\\\":1798780090593,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] FIND_ERROR_MESSAGE: none\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":347,\\\"time\\\":1798780090593,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] FIND_FOUND: false\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":348,\\\"time\\\":1798780090594,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] FIND_CLICKED: false\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":349,\\\"time\\\":1798780090594,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] FIND_X: null\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":350,\\\"time\\\":1798780090594,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] FIND_Y: null\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":351,\\\"time\\\":1798780090594,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] FIND_POINT_IS_NULL: true\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":352,\\\"time\\\":1798780090594,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] FIND_POINT_X: null\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":353,\\\"time\\\":1798780090594,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] FIND_POINT_Y: null\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":354,\\\"time\\\":1798780090885,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] IMAGE_SAVE_RESULT: true\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":355,\\\"time\\\":1798780090885,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] IMAGE_SAVE_PATH: /storage/emulated/0/botjs/mcp/phase-3.4.23-screen.png\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":356,\\\"time\\\":1798780090886,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] SAVED_FILE_EXISTS: true\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":357,\\\"time\\\":1798780090886,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] SAVED_FILE_BYTES: 1125849\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":358,\\\"time\\\":1798780090886,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] STATUS: FIND_NOT_FOUND\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14},{\\\"id\\\":359,\\\"time\\\":1798780090887,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3423] END\\\",\\\"thread\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"threadName\\\":\\\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\\\",\\\"scriptExecutionId\\\":14}],\\\"consoleCount\\\":47,\\\"consoleTruncated\\\":false}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"executionId\":14,\"scriptExecutionId\":14,\"name\":\"phase-3.4.23-find-enter-button.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":3053,\"resultReported\":false,\"console\":[{\"id\":313,\"time\":1798780088045,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":314,\"time\":1798780088048,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] START\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":315,\"time\":1798780088051,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] HELPER_RAW: \\\"#55b335\\\",[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],{region:[240,870,240,110],threshold:[26]}\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":316,\"time\":1798780088052,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] THRESHOLD_ORIGINAL_EXPECTED: 26\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":317,\"time\":1798780088052,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] THRESHOLD_OVERRIDE: 50\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":318,\"time\":1798780088052,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] AUTO_EXPORT_TYPE: function\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":319,\"time\":1798780088052,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 开始自动授权\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":320,\"time\":1798780088053,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 等待系统授权按钮（最多 20000ms）\",\"thread\":\"Script-14 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":321,\"time\":1798780088355,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 请求截屏权限\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":322,\"time\":1798780088990,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 找到授权按钮: 立即开始\",\"thread\":\"Script-14 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":323,\"time\":1798780088995,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 点击结果: true\",\"thread\":\"Script-14 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":324,\"time\":1798780089124,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 子线程点击状态: true\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":325,\"time\":1798780089124,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 截屏权限请求成功\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":326,\"time\":1798780089125,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":327,\"time\":1798780089237,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=111\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":328,\"time\":1798780089507,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] CONFIRM_QUERY: index=2, elapsedMs=263, result=null, consecutiveNull=2, queryCostMs=118\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":329,\"time\":1798780089507,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 授权弹窗已消失确认: elapsedMs=382, queries=2, consecutiveNull=2, requiredConsecutiveNull=2\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":330,\"time\":1798780089507,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 最终返回: true\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":331,\"time\":1798780089507,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] AUTH_RESULT: true\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":332,\"time\":1798780089507,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] AUTH_RESULT_TYPE: boolean\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":333,\"time\":1798780089508,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] AUTH_OK\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":334,\"time\":1798780089508,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] WAIT_AFTER_AUTH_MS: 1000\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":335,\"time\":1798780090511,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] CAPTURE_WIDTH: 720\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":336,\"time\":1798780090512,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] CAPTURE_HEIGHT: 1280\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":337,\"time\":1798780090513,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] CAPTURE_SCREEN_NON_NULL\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":338,\"time\":1798780090515,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] CAPTURE_DIMENSION_OK: 720x1280\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":339,\"time\":1798780090544,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] BUTTON_EXPORT_FIND_TYPE: function\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":340,\"time\":1798780090545,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] FIND_CALL_START\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":341,\"time\":1798780090551,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[BUTTON] 原始 threshold: 26, 实际 threshold: 50\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":342,\"time\":1798780090552,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":343,\"time\":1798780090592,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色未找到\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":344,\"time\":1798780090593,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] FIND_CALLED: true\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":345,\"time\":1798780090593,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] FIND_EXCEPTION_OCCURRED: false\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":346,\"time\":1798780090593,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] FIND_ERROR_MESSAGE: none\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":347,\"time\":1798780090593,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] FIND_FOUND: false\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":348,\"time\":1798780090594,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] FIND_CLICKED: false\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":349,\"time\":1798780090594,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] FIND_X: null\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":350,\"time\":1798780090594,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] FIND_Y: null\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":351,\"time\":1798780090594,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] FIND_POINT_IS_NULL: true\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":352,\"time\":1798780090594,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] FIND_POINT_X: null\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":353,\"time\":1798780090594,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] FIND_POINT_Y: null\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":354,\"time\":1798780090885,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] IMAGE_SAVE_RESULT: true\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":355,\"time\":1798780090885,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] IMAGE_SAVE_PATH: /storage/emulated/0/botjs/mcp/phase-3.4.23-screen.png\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":356,\"time\":1798780090886,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] SAVED_FILE_EXISTS: true\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":357,\"time\":1798780090886,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] SAVED_FILE_BYTES: 1125849\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":358,\"time\":1798780090886,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] STATUS: FIND_NOT_FOUND\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14},{\"id\":359,\"time\":1798780090887,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3423] END\",\"thread\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"threadName\":\"Script-14 Main [/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js\",\"scriptExecutionId\":14}],\"consoleCount\":47,\"consoleTruncated\":false}},\"jsonrpc\":\"2.0\"}\n\n",
+    "executionId": 14,
+    "scriptExecutionId": 14,
+    "name": "phase-3.4.23-find-enter-button.js",
+    "engine": "rhino",
+    "workingDirectory": "/storage/emulated/0/botjs/mcp",
+    "status": "finished",
+    "waited": true,
+    "waitMs": 60000,
+    "durationMs": 3053,
+    "resultReported": false,
+    "consoleCount": 47,
+    "consoleTruncated": false,
+    "console": [
+      {
+        "id": 313,
+        "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.23-find-enter-button.js]"
+      },
+      {
+        "id": 314,
+        "text": "[P3423] START"
+      },
+      {
+        "id": 315,
+        "text": "[P3423] HELPER_RAW: \"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}"
+      },
+      {
+        "id": 316,
+        "text": "[P3423] THRESHOLD_ORIGINAL_EXPECTED: 26"
+      },
+      {
+        "id": 317,
+        "text": "[P3423] THRESHOLD_OVERRIDE: 50"
+      },
+      {
+        "id": 318,
+        "text": "[P3423] AUTO_EXPORT_TYPE: function"
+      },
+      {
+        "id": 319,
+        "text": "[AUTO] 开始自动授权"
+      },
+      {
+        "id": 320,
+        "text": "[AUTO] 等待系统授权按钮（最多 20000ms）"
+      },
+      {
+        "id": 321,
+        "text": "[AUTO] 请求截屏权限"
+      },
+      {
+        "id": 322,
+        "text": "[AUTO] 找到授权按钮: 立即开始"
+      },
+      {
+        "id": 323,
+        "text": "[AUTO] 点击结果: true"
+      },
+      {
+        "id": 324,
+        "text": "[AUTO] 子线程点击状态: true"
+      },
+      {
+        "id": 325,
+        "text": "[AUTO] 截屏权限请求成功"
+      },
+      {
+        "id": 326,
+        "text": "[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2"
+      },
+      {
+        "id": 327,
+        "text": "[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=111"
+      },
+      {
+        "id": 328,
+        "text": "[AUTO] CONFIRM_QUERY: index=2, elapsedMs=263, result=null, consecutiveNull=2, queryCostMs=118"
+      },
+      {
+        "id": 329,
+        "text": "[AUTO] 授权弹窗已消失确认: elapsedMs=382, queries=2, consecutiveNull=2, requiredConsecutiveNull=2"
+      },
+      {
+        "id": 330,
+        "text": "[AUTO] 最终返回: true"
+      },
+      {
+        "id": 331,
+        "text": "[P3423] AUTH_RESULT: true"
+      },
+      {
+        "id": 332,
+        "text": "[P3423] AUTH_RESULT_TYPE: boolean"
+      },
+      {
+        "id": 333,
+        "text": "[P3423] AUTH_OK"
+      },
+      {
+        "id": 334,
+        "text": "[P3423] WAIT_AFTER_AUTH_MS: 1000"
+      },
+      {
+        "id": 335,
+        "text": "[P3423] CAPTURE_WIDTH: 720"
+      },
+      {
+        "id": 336,
+        "text": "[P3423] CAPTURE_HEIGHT: 1280"
+      },
+      {
+        "id": 337,
+        "text": "[P3423] CAPTURE_SCREEN_NON_NULL"
+      },
+      {
+        "id": 338,
+        "text": "[P3423] CAPTURE_DIMENSION_OK: 720x1280"
+      },
+      {
+        "id": 339,
+        "text": "[P3423] BUTTON_EXPORT_FIND_TYPE: function"
+      },
+      {
+        "id": 340,
+        "text": "[P3423] FIND_CALL_START"
+      },
+      {
+        "id": 341,
+        "text": "[BUTTON] 原始 threshold: 26, 实际 threshold: 50"
+      },
+      {
+        "id": 342,
+        "text": "[IMAGE] 多点找色开始"
+      },
+      {
+        "id": 343,
+        "text": "[IMAGE] 多点找色未找到"
+      },
+      {
+        "id": 344,
+        "text": "[P3423] FIND_CALLED: true"
+      },
+      {
+        "id": 345,
+        "text": "[P3423] FIND_EXCEPTION_OCCURRED: false"
+      },
+      {
+        "id": 346,
+        "text": "[P3423] FIND_ERROR_MESSAGE: none"
+      },
+      {
+        "id": 347,
+        "text": "[P3423] FIND_FOUND: false"
+      },
+      {
+        "id": 348,
+        "text": "[P3423] FIND_CLICKED: false"
+      },
+      {
+        "id": 349,
+        "text": "[P3423] FIND_X: null"
+      },
+      {
+        "id": 350,
+        "text": "[P3423] FIND_Y: null"
+      },
+      {
+        "id": 351,
+        "text": "[P3423] FIND_POINT_IS_NULL: true"
+      },
+      {
+        "id": 352,
+        "text": "[P3423] FIND_POINT_X: null"
+      },
+      {
+        "id": 353,
+        "text": "[P3423] FIND_POINT_Y: null"
+      },
+      {
+        "id": 354,
+        "text": "[P3423] IMAGE_SAVE_RESULT: true"
+      },
+      {
+        "id": 355,
+        "text": "[P3423] IMAGE_SAVE_PATH: /storage/emulated/0/botjs/mcp/phase-3.4.23-screen.png"
+      },
+      {
+        "id": 356,
+        "text": "[P3423] SAVED_FILE_EXISTS: true"
+      },
+      {
+        "id": 357,
+        "text": "[P3423] SAVED_FILE_BYTES: 1125849"
+      },
+      {
+        "id": 358,
+        "text": "[P3423] STATUS: FIND_NOT_FOUND"
+      },
+      {
+        "id": 359,
+        "text": "[P3423] END"
+      }
+    ],
+    "enginesAfterStructured": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesAfterIsError": false,
+    "noResidualScripts": true
+  },
+  "outcome": {
+    "autoExportTypeFunction": true,
+    "autoAuthFoundButton": true,
+    "autoAuthClickResultTrue": true,
+    "autoAuthConfirmDialogGone": true,
+    "autoAuthReturnedStrictTrue": true,
+    "waitAfterAuth1000msApplied": true,
+    "captureScreenNonEmpty": true,
+    "captureWidth": 720,
+    "captureHeight": 1280,
+    "captureDimensionOk": true,
+    "buttonModuleFindTypeFunction": true,
+    "findCalled": true,
+    "findExceptionOccurred": false,
+    "findError": null,
+    "findFound": false,
+    "findClicked": false,
+    "findX": null,
+    "findY": null,
+    "findPointIsNull": true,
+    "findPointX": null,
+    "findPointY": null,
+    "findResultObject": {
+      "found": false,
+      "clicked": false,
+      "x": null,
+      "y": null,
+      "point": null
+    },
+    "buttonClickApiCalls": 0,
+    "actualButtonClickCalls": 0,
+    "actualInputCalls": 0,
+    "imageSaveResultTrue": true,
+    "savedFileExistsTrue": true,
+    "savedFileBytes": 1125849,
+    "statusLog": "[P3423] STATUS: FIND_NOT_FOUND",
+    "endLog": "[P3423] END",
+    "ocrCalls": 0,
+    "directImagesFindMultiColorsCallsInProbe": 0,
+    "buttonClickCalls": 0
+  },
+  "screenshot": {
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.23-screen.png",
+    "repoPath": "evidence/phase-3.4.23-screen.png",
+    "deviceFileRaw": "-rw-rw---- 1 u0_a39 media_rw 1125849 2027-01-01 13:08 /storage/emulated/0/botjs/mcp/phase-3.4.23-screen.png",
+    "deviceSha256Line": "a5ef286072e30062abd0a8bf8e16f230ee7fd47c04460a699d45e4c895756240  /storage/emulated/0/botjs/mcp/phase-3.4.23-screen.png",
+    "deviceBytes": 1125849,
+    "deviceSha256": "a5ef286072e30062abd0a8bf8e16f230ee7fd47c04460a699d45e4c895756240",
+    "repoBytes": 1125849,
+    "repoMd5": "5b9de06c91aab27adda7945382cb8307",
+    "repoSha256": "a5ef286072e30062abd0a8bf8e16f230ee7fd47c04460a699d45e4c895756240",
+    "sha256DeviceMatchesRepo": true,
+    "pngSignatureOk": true,
+    "decodeOk": true,
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 720,
+    "height": 1280,
+    "totalPixels": 921600,
+    "meanRgb": [
+      83.4471,
+      83.6324,
+      81.2703
+    ],
+    "stdRgb": [
+      78.7493,
+      72.2839,
+      60.9818
+    ],
+    "luminanceMean": 83.3077,
+    "luminanceStd": 69.2959,
+    "allBlackPixels": 15124,
+    "allBlackPct": 1.6411,
+    "alphaMin": 255,
+    "alphaMax": 255,
+    "sameCapturedImageObjectUsedForFindAndSave": true,
+    "sameFrameEvidence": "脚本只有一个截图对象变量 captured：captureScreen() 仅调用一次，buttonTools.find(captured, ENTER_GAME_HELPER, {threshold:50}) 直接传入该对象，随后 images.save(captured, outputPath) 保存同一变量；脚本无第二次 captureScreen()、无第二次 find、无第二次 save。",
+    "captureScreenCallsInRun": 1,
+    "buttonFindCallsInRun": 1,
+    "imagesSaveCallsInRun": 1
+  },
+  "pixelAnalysis": {
+    "region": [
+      240,
+      870,
+      240,
+      110
+    ],
+    "newScreenshot": {
+      "path": "evidence/phase-3.4.23-screen.png",
+      "bytes": 1125849,
+      "sha256": "a5ef286072e30062abd0a8bf8e16f230ee7fd47c04460a699d45e4c895756240",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 720,
+      "height": 1280,
+      "totalPixels": 921600,
+      "meanRgb": [
+        83.4471,
+        83.6324,
+        81.2703
+      ],
+      "stdRgb": [
+        78.7493,
+        72.2839,
+        60.9818
+      ],
+      "luminanceMean": 83.3077,
+      "luminanceStd": 69.2959,
+      "allBlackPixels": 15124,
+      "allBlackPct": 1.6411,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "totalExact55b335": 1039,
+      "regionExact55b335": 991,
+      "regionMeanRGB": [
+        106.193,
+        140.429,
+        70.525
+      ],
+      "regionMeanLuma": 122.224,
+      "greenLargestComponentPixels": 13915,
+      "greenButtonBBox": [
+        255,
+        886,
+        464,
+        969
+      ],
+      "anchor": [
+        358,
+        929
+      ],
+      "anchorCandidatesCount": 991,
+      "anchorMeanDistance": 19.052,
+      "anchorDetails": [
+        {
+          "index": 0,
+          "dx": 0,
+          "dy": 0,
+          "x": 358,
+          "y": 929,
+          "actual": [
+            85,
+            179,
+            53
+          ],
+          "expected": [
+            85,
+            179,
+            53
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 1,
+          "dx": 2,
+          "dy": -27,
+          "x": 360,
+          "y": 902,
+          "actual": [
+            146,
+            221,
+            72
+          ],
+          "expected": [
+            146,
+            221,
+            72
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 2,
+          "dx": -87,
+          "dy": -32,
+          "x": 271,
+          "y": 897,
+          "actual": [
+            202,
+            240,
+            105
+          ],
+          "expected": [
+            202,
+            240,
+            105
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 3,
+          "dx": 88,
+          "dy": 22,
+          "x": 446,
+          "y": 951,
+          "actual": [
+            143,
+            207,
+            72
+          ],
+          "expected": [
+            143,
+            207,
+            72
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 4,
+          "dx": -80,
+          "dy": 36,
+          "x": 278,
+          "y": 965,
+          "actual": [
+            18,
+            116,
+            16
+          ],
+          "expected": [
+            18,
+            116,
+            16
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 5,
+          "dx": 49,
+          "dy": 0,
+          "x": 407,
+          "y": 929,
+          "actual": [
+            81,
+            171,
+            50
+          ],
+          "expected": [
+            81,
+            171,
+            50
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 6,
+          "dx": 50,
+          "dy": 72,
+          "x": 408,
+          "y": 1001,
+          "actual": [
+            118,
+            43,
+            49
+          ],
+          "expected": [
+            137,
+            50,
+            58
+          ],
+          "distance": 22.159,
+          "exact": false
+        },
+        {
+          "index": 7,
+          "dx": -154,
+          "dy": 35,
+          "x": 204,
+          "y": 964,
+          "actual": [
+            191,
+            191,
+            132
+          ],
+          "expected": [
+            191,
+            179,
+            97
+          ],
+          "distance": 37.0,
+          "exact": false
+        },
+        {
+          "index": 8,
+          "dx": -112,
+          "dy": -43,
+          "x": 246,
+          "y": 886,
+          "actual": [
+            40,
+            50,
+            71
+          ],
+          "expected": [
+            130,
+            117,
+            66
+          ],
+          "distance": 112.312,
+          "exact": false
+        }
+      ],
+      "topCandidates": [
+        {
+          "meanDistance": 19.052,
+          "x": 358,
+          "y": 929
+        },
+        {
+          "meanDistance": 23.144,
+          "x": 359,
+          "y": 930
+        },
+        {
+          "meanDistance": 23.793,
+          "x": 359,
+          "y": 931
+        },
+        {
+          "meanDistance": 26.051,
+          "x": 358,
+          "y": 930
+        },
+        {
+          "meanDistance": 26.767,
+          "x": 359,
+          "y": 929
+        }
+      ]
+    },
+    "referencePhase3422": {
+      "path": "evidence/phase-3.4.22-screen.png",
+      "bytes": 1095818,
+      "sha256": "b177de06b6eab670904c00952e43f3134f9a1da3728556abc7538b1fbbc30bcd",
+      "format": "PNG",
+      "mode": "RGBA",
+      "width": 720,
+      "height": 1280,
+      "totalPixels": 921600,
+      "meanRgb": [
+        82.4422,
+        84.275,
+        82.3221
+      ],
+      "stdRgb": [
+        77.569,
+        71.7103,
+        61.2608
+      ],
+      "luminanceMean": 83.5043,
+      "luminanceStd": 68.6143,
+      "allBlackPixels": 15163,
+      "allBlackPct": 1.6453,
+      "alphaMin": 255,
+      "alphaMax": 255,
+      "totalExact55b335": 1039,
+      "regionExact55b335": 991,
+      "regionMeanRGB": [
+        99.417,
+        135.502,
+        70.239
+      ],
+      "regionMeanLuma": 117.273,
+      "greenLargestComponentPixels": 13915,
+      "greenButtonBBox": [
+        255,
+        886,
+        464,
+        969
+      ],
+      "anchor": [
+        358,
+        929
+      ],
+      "anchorCandidatesCount": 991,
+      "anchorMeanDistance": 11.192,
+      "anchorDetails": [
+        {
+          "index": 0,
+          "dx": 0,
+          "dy": 0,
+          "x": 358,
+          "y": 929,
+          "actual": [
+            85,
+            179,
+            53
+          ],
+          "expected": [
+            85,
+            179,
+            53
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 1,
+          "dx": 2,
+          "dy": -27,
+          "x": 360,
+          "y": 902,
+          "actual": [
+            146,
+            221,
+            72
+          ],
+          "expected": [
+            146,
+            221,
+            72
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 2,
+          "dx": -87,
+          "dy": -32,
+          "x": 271,
+          "y": 897,
+          "actual": [
+            202,
+            240,
+            105
+          ],
+          "expected": [
+            202,
+            240,
+            105
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 3,
+          "dx": 88,
+          "dy": 22,
+          "x": 446,
+          "y": 951,
+          "actual": [
+            143,
+            207,
+            72
+          ],
+          "expected": [
+            143,
+            207,
+            72
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 4,
+          "dx": -80,
+          "dy": 36,
+          "x": 278,
+          "y": 965,
+          "actual": [
+            18,
+            116,
+            16
+          ],
+          "expected": [
+            18,
+            116,
+            16
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 5,
+          "dx": 49,
+          "dy": 0,
+          "x": 407,
+          "y": 929,
+          "actual": [
+            81,
+            171,
+            50
+          ],
+          "expected": [
+            81,
+            171,
+            50
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 6,
+          "dx": 50,
+          "dy": 72,
+          "x": 408,
+          "y": 1001,
+          "actual": [
+            144,
+            53,
+            61
+          ],
+          "expected": [
+            137,
+            50,
+            58
+          ],
+          "distance": 8.185,
+          "exact": false
+        },
+        {
+          "index": 7,
+          "dx": -154,
+          "dy": 35,
+          "x": 204,
+          "y": 964,
+          "actual": [
+            191,
+            179,
+            97
+          ],
+          "expected": [
+            191,
+            179,
+            97
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 8,
+          "dx": -112,
+          "dy": -43,
+          "x": 246,
+          "y": 886,
+          "actual": [
+            54,
+            75,
+            98
+          ],
+          "expected": [
+            130,
+            117,
+            66
+          ],
+          "distance": 92.542,
+          "exact": false
+        }
+      ],
+      "topCandidates": [
+        {
+          "meanDistance": 11.192,
+          "x": 358,
+          "y": 929
+        },
+        {
+          "meanDistance": 19.614,
+          "x": 359,
+          "y": 930
+        },
+        {
+          "meanDistance": 20.789,
+          "x": 358,
+          "y": 930
+        },
+        {
+          "meanDistance": 21.895,
+          "x": 359,
+          "y": 931
+        },
+        {
+          "meanDistance": 22.057,
+          "x": 357,
+          "y": 929
+        }
+      ]
+    },
+    "diffPhase3423VsPhase3422": {
+      "differentPixels": 580982,
+      "differentPct": 63.0406,
+      "buttonRegionDifferentPixels": 6564,
+      "buttonRegionDifferentPct": 24.8636
+    },
+    "note": "静态 Pillow 像素观察仅供后续分析参考，不代表原生 images.findMultiColors 的 threshold 判定。新图区域仍有 991 个精确 #55b335 像素、bbox [255,886,464,969]、锚点 (358,929) RGB (85,179,53)；锚点及偏移点 1-5 精确匹配，偏移点 6/7/8 静态距离 22.159/37.0/112.312。未据此修改任何参数。"
+  },
+  "manualInspection": {
+    "method": "Read 工具直接查看拉回的 evidence/phase-3.4.23-screen.png（完整 720×1280）",
+    "validPng": true,
+    "resolution720x1280": true,
+    "gameLoginPageVisible": true,
+    "systemScreenCaptureAuthDialogVisible": false,
+    "modalDimOverlayVisible": false,
+    "greenEnterGameButtonClearlyVisible": true,
+    "buttonRegionUnobstructed": true,
+    "persistentNonModalDebugOverlaysVisible": true,
+    "persistentOverlayDescription": "左上角常驻 MCP 运行面板（含 3 条 engines 调用记录）、顶部调试条及右侧 BJ 悬浮按钮，非模态，不覆盖 [240,870,240,110] 与 bbox [255,886,464,969]。",
+    "observedContents": "游戏登录页：次神/光之觉醒标题、绿色进入游戏按钮、右侧隐私政策、底部健康游戏忠告与版号信息均清晰；画面无系统授权弹窗、无模态遮罩。",
+    "note": "本阶段人工检查用于确认截图有效；识别结果以生产 buttonTools.find() 返回 found=false 为准。"
+  },
+  "postRun": {
+    "activityAfterRaw": "topResumedActivity=ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}\n  ResumedActivity: ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}\n  mCurrentFocus=Window{c27eb70 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity}\n  mFocusedApp=ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+    "topResumedActivityAfter": "ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+    "mCurrentFocusAfter": "Window{c27eb70 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity}",
+    "gameForegroundAfter": true,
+    "gamePidAfter": 4631,
+    "gameProcessUnchanged": true,
+    "accessibilityEnabledAfter": "1",
+    "enginesAfter": {
+      "count": 0,
+      "executions": []
+    },
+    "noResidualScripts": true,
+    "deviceOutputFilePresent": true
+  },
+  "operationCounts": {
+    "mcpInitialize": 1,
+    "mcpEnginesList": 2,
+    "mcpRunFile": 1,
+    "mcpRetries": 0,
+    "adbPushScript": 1,
+    "adbPullScreenshot": 1,
+    "adbReadOnlyChecks": "multiple",
+    "autoJsGrantCalls": 1,
+    "captureScreenCalls": 1,
+    "buttonToolsFindCalls": 1,
+    "buttonToolsClickCalls": 0,
+    "imagesSaveCalls": 1,
+    "ocrCalls": 0,
+    "actualGameInputCalls": 0,
+    "adbInput": 0,
+    "gameStartStopRestartOrForegroundRestore": 0,
+    "systemSettingsChanged": 0,
+    "botjsRestarted": 0,
+    "productionCodeModified": 0,
+    "existingTestsModified": 0,
+    "zipCreated": 0
+  },
+  "deviations": [
+    "本阶段识别结果为 found=false（clicked=false，x/y/point 均为 null），无异常；按任务书未重试、未修改 threshold/Helper/region，也未再次执行找色。PASS 仅代表生产 button.js → image.js → 原生 images.findMultiColors API 调用路径正常返回。",
+    "静态像素统计显示新截图按钮区域仍有 991 个精确 #55b335 像素且锚点 (358,929) 为 (85,179,53)，但偏移点 8 处 (246,886) 当前像素为 (40,50,71) 与期望 (130,117,66) 距离 112.312，偏移点 6/7 距离 22.159/37.0；该静态观察仅留作后续分析，不构成本阶段调参或重试理由。",
+    "截图存在 Bot.js/MCP 常驻非模态调试浮层，不遮挡按钮区域。",
+    "MCP resultReported=false（脚本未调用 result API）；结束状态由控制台 [P3423] STATUS: FIND_NOT_FOUND 与 [P3423] END 给出，status=finished 且执行后 engines.list=0。"
+  ],
+  "acceptance": {
+    "productionButtonJsLoaded": true,
+    "productionImageJsLoaded": true,
+    "helperRawUnchanged": true,
+    "helperParsedParametersUnchanged": true,
+    "thresholdOriginal26AndOverride50": true,
+    "nativeMultiColorPathReturnedNormally": true,
+    "findResultFound": false,
+    "findResultClicked": false,
+    "noGameInput": true,
+    "screenshotValidAndSameFrameAsFind": true,
+    "evidenceCompleteAndFileScopeCorrect": true,
+    "result": "PASS"
+  },
+  "scopeNote": "found=false 时无坐标返回，本阶段未点击；真实游戏点击仍未授权。后续是否分析匹配参数由架构师决定。",
+  "evidenceFiles": [
+    "tests/phase-3.4.23-find-enter-button.js",
+    "evidence/phase-3.4.23-screen.png",
+    "evidence/phase-3.4.23-result.json",
+    "reports/phase-3.4.23-find-enter-button.md"
+  ]
+}
