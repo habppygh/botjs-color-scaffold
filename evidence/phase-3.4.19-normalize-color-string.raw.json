@@ -1,0 +1,956 @@
+{
+  "schemaVersion": "phase-3.4.19-normalize-color-string.raw.v1",
+  "phase": "3.4.19",
+  "title": "normalizeHexColor 字符串返回值规范化与真实解析调用验证 — 原始执行证据",
+  "generatedAtLocal": "2027-01-01T12:35:56.085+08:00",
+  "baselineHead": "ced58fbfc35c642842bf85ccb3a78de8f473428a",
+  "environment": {
+    "botjs": "Bot.js Pro 1.0.5 / Rhino 第一代",
+    "android": "Android 12 / SDK32",
+    "emulator": "MuMu 720x1280",
+    "accessibilityModified": false,
+    "botjsRestarted": false,
+    "deviceSerial": "127.0.0.1:16384"
+  },
+  "codeChanges": {
+    "productionFilesAllowed": [
+      "image.js"
+    ],
+    "productionModification": {
+      "file": "image.js",
+      "function": "normalizeHexColor",
+      "oldLine": "    return \"#\" + text.toLowerCase();",
+      "newLine": "    return String(\"#\" + text.toLowerCase());",
+      "onlyOneProductionLineChanged": true,
+      "baselineBlob": "5f901222fcbe8944fa557a147c84bea8480776c3",
+      "afterSha256": "496716b6ea7b643c0db9722fa67290227239dc9d3b297cc16906f8516e669146"
+    },
+    "existingTestMinimalAdditions": {
+      "file": "tests/phase-2.5-named-point-color.js",
+      "purpose": "在现有离线测试文件中补充格式 1 / 格式 2 颜色解析完整回归断言；不新增测试文件或框架",
+      "addedChecks": 6,
+      "helperFunctionAdded": "isNormalizedColorPointArray",
+      "baselineBlob": "63561c434c797e19b3ca18bc9e5b4a18d5779774",
+      "afterSha256": "9753245fb6d1286e25f8c5e7c72c623825f1ebe1f4a1121513ce538e7a61a0bc",
+      "afterBytes": 18257
+    },
+    "gitDiffNumstat": "1\t1\timage.js\n33\t0\ttests/phase-2.5-named-point-color.js\n",
+    "gitDiff": "diff --git a/image.js b/image.js\nindex 5f90122..21863ed 100644\n--- a/image.js\n+++ b/image.js\n@@ -64,7 +64,7 @@ function normalizeHexColor(color, fieldName) {\n         throw new Error(\"[IMAGE] \" + fieldName + \" 必须是合法的六位 RGB 颜色: \" + color);\n     }\n \n-    return \"#\" + text.toLowerCase();\n+    return String(\"#\" + text.toLowerCase());\n }\n \n // 严格解析整数文本（只允许可选负号 + 数字）\ndiff --git a/tests/phase-2.5-named-point-color.js b/tests/phase-2.5-named-point-color.js\nindex 63561c4..f3014df 100644\n--- a/tests/phase-2.5-named-point-color.js\n+++ b/tests/phase-2.5-named-point-color.js\n@@ -38,6 +38,30 @@ function isImageError(error) {\n     return error != null && String(error.message).indexOf(\"[IMAGE]\") === 0;\n }\n \n+function isNormalizedColorPointArray(colors) {\n+    if (!Array.isArray(colors)) {\n+        return false;\n+    }\n+\n+    for (let i = 0; i < colors.length; i++) {\n+        let point = colors[i];\n+\n+        if (!Array.isArray(point) || point.length !== 3) {\n+            return false;\n+        }\n+\n+        if (typeof point[0] !== \"number\" || typeof point[1] !== \"number\") {\n+            return false;\n+        }\n+\n+        if (typeof point[2] !== \"string\" || point[2].length !== 7 || point[2].charAt(0) !== \"#\" || point[2] !== point[2].toLowerCase()) {\n+            return false;\n+        }\n+    }\n+\n+    return true;\n+}\n+\n let imagePath = path.join(__dirname, \"..\", \"image.js\");\n let imageSource = fs.readFileSync(imagePath, \"utf8\");\n \n@@ -350,6 +374,15 @@ check(\"parseHelperFormat 格式 2 region 正确\", JSON.stringify(parsed2.region)\n check(\"parseHelperFormat 格式 2 threshold 正确\", parsed2.threshold === 26);\n check(\"parseHelperFormat 格式 2 meta 正确\", parsed2.meta.format === \"autojs\");\n \n+let expectedFormat1Colors = [[58, 16, \"#ffffff\"], [5, 38, \"#0059c7\"], [85, 42, \"#f1f0fa\"]];\n+let expectedFormat2Colors = [[58, 16, \"#ffffff\"], [5, 38, \"#0059c7\"], [85, 42, \"#f1f0fa\"]];\n+check(\"Phase 3.4.19 格式 1 完整 colors 值与顺序不变\", JSON.stringify(parsed1.colors) === JSON.stringify(expectedFormat1Colors));\n+check(\"Phase 3.4.19 格式 1 颜色点结构与颜色类型/小写/长度正确\", isNormalizedColorPointArray(parsed1.colors));\n+check(\"Phase 3.4.19 格式 1 基准色类型/长度/小写/前缀正确\", typeof parsed1.firstColor === \"string\" && parsed1.firstColor.length === 7 && parsed1.firstColor === parsed1.firstColor.toLowerCase() && parsed1.firstColor.charAt(0) === \"#\");\n+check(\"Phase 3.4.19 格式 2 完整 colors 值与顺序不变\", JSON.stringify(parsed2.colors) === JSON.stringify(expectedFormat2Colors));\n+check(\"Phase 3.4.19 格式 2 颜色点结构与颜色类型/小写/长度正确\", isNormalizedColorPointArray(parsed2.colors));\n+check(\"Phase 3.4.19 格式 2 基准色类型/长度/小写/前缀正确\", typeof parsed2.firstColor === \"string\" && parsed2.firstColor.length === 7 && parsed2.firstColor === parsed2.firstColor.toLowerCase() && parsed2.firstColor.charAt(0) === \"#\");\n+\n let badFormatError = catchError(function () {\n     imageTools.parseHelperFormat(\"not a helper format\");\n });\n"
+  },
+  "inputImage": {
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+    "bytes": 615829,
+    "sha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+    "preCheckMatched": true,
+    "postCheckMatched": true,
+    "overwritten": false,
+    "imagesReadCalls": 1
+  },
+  "probeScript": {
+    "local": {
+      "path": "tests/phase-3.4.19-normalize-color-string.js",
+      "bytes": 6525,
+      "md5": "9c813e3f7d4ea569f53ea284957f9801",
+      "sha256": "338abc9021eaf5c4d65a5f7d4349d406ed1037d2d9848cc1e87e84a3b4ae4003",
+      "blob": "6c7c2c014c8c8e29687aefebc681704cbdc45f0f"
+    },
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+    "deviceBytes": 6525,
+    "deviceMd5": "9c813e3f7d4ea569f53ea284957f9801",
+    "deviceSha256": "338abc9021eaf5c4d65a5f7d4349d406ed1037d2d9848cc1e87e84a3b4ae4003",
+    "deviceMatchesLocal": true,
+    "syntaxCheck": "node --check PASS",
+    "declarationCheck": "no const / var; let only (22 let declarations)",
+    "forbiddenSyntaxCheck": "no arrow function / template string; no direct imageTools.findMultiColors call; no color conversion by probe; raw Helper passed only to buttonTools.find",
+    "primaryCall": "buttonTools.find(img, ENTER_GAME_HELPER)",
+    "diagnosticCall": "imageTools.parseHelperFormat(ENTER_GAME_HELPER) purely for read-only parsed field evidence; not passed to findMultiColors"
+  },
+  "productionBaseline": {
+    "app.js": {
+      "deviceBeforeSha256": "185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099",
+      "deviceAfterSha256": "185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099",
+      "repoAfterSha256": "185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099",
+      "deviceMatchesRepoAfter": true,
+      "modifiedInThisPhase": false
+    },
+    "auto.js": {
+      "deviceBeforeSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "deviceAfterSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "repoAfterSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "deviceMatchesRepoAfter": true,
+      "modifiedInThisPhase": false
+    },
+    "button.js": {
+      "deviceBeforeSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "deviceAfterSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "repoAfterSha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "deviceMatchesRepoAfter": true,
+      "modifiedInThisPhase": false
+    },
+    "image.js": {
+      "deviceBeforeSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "deviceAfterSha256": "496716b6ea7b643c0db9722fa67290227239dc9d3b297cc16906f8516e669146",
+      "repoAfterSha256": "496716b6ea7b643c0db9722fa67290227239dc9d3b297cc16906f8516e669146",
+      "deviceMatchesRepoAfter": true,
+      "modifiedInThisPhase": true
+    },
+    "input.js": {
+      "deviceBeforeSha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "deviceAfterSha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "repoAfterSha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "deviceMatchesRepoAfter": true,
+      "modifiedInThisPhase": false
+    },
+    "main.js": {
+      "deviceBeforeSha256": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020",
+      "deviceAfterSha256": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020",
+      "repoAfterSha256": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020",
+      "deviceMatchesRepoAfter": true,
+      "modifiedInThisPhase": false
+    },
+    "ocr.js": {
+      "deviceBeforeSha256": "104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9",
+      "deviceAfterSha256": "104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9",
+      "repoAfterSha256": "104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9",
+      "deviceMatchesRepoAfter": true,
+      "modifiedInThisPhase": false
+    }
+  },
+  "precheck": {
+    "enginesListBefore": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListBeforeCount": 0,
+    "deviceHashesBefore": {
+      "phase-3.4.8-screen.png": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "app.js": "185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099",
+      "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "image.js": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+      "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "main.js": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020",
+      "ocr.js": "104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9"
+    },
+    "deployment": "ADB push image.js and tests/phase-3.4.19-normalize-color-string.js to /storage/emulated/0/botjs/mcp/; sha256sum/wc -c verified device equal to local after push; no other production files pushed or modified",
+    "preModificationDeviceImageSha256": "2e5c8899317a28ba91344b4b2691b72ebc4e30e54a81744d0bc6086f61d8213f",
+    "postPushDeviceImageSha256": "496716b6ea7b643c0db9722fa67290227239dc9d3b297cc16906f8516e669146"
+  },
+  "offlineTests": {
+    "phase-2.5-named-point-color": {
+      "script": "tests/phase-2.5-named-point-color.js",
+      "before": {
+        "summary": {
+          "pass": 102,
+          "fail": 0
+        },
+        "output": "[TEST] PASS: 模块加载成功\n[TEST] PASS: detectsByName 导出存在且为 function\n[TEST] PASS: 原有导出 detectsMultiColors 存在\n[TEST] PASS: 原有导出 findMultiColors 存在\n[TEST] PASS: 原有导出 findImage 存在\n[TEST] PASS: 原有导出 findByName 存在\n[TEST] PASS: 原有导出 parseHelperFormat 存在\n[TEST] PASS: 模板 登录按钮_绿 存在\n[TEST] PASS: 模板 登录按钮_绿 的 firstColor 为 #55b435\n[TEST] PASS: 模板 登录按钮_绿 的 colors 与预期一致\n[TEST] PASS: 模板 登录按钮_绿 的 threshold 为 0\n[TEST] PASS: 正常调用未抛异常\n[TEST] PASS: 底层返回 true 时包装函数返回 true\n[TEST] PASS: 正常调用原生 API 被调用一次\n[TEST] PASS: img 原样传递\n[TEST] PASS: 坐标 (262,924) 原样传递\n[TEST] PASS: firstColor 与模板一致\n[TEST] PASS: firstColor 值为 #55b435\n[TEST] PASS: colors 与模板一致\n[TEST] PASS: colors 内容与预期一致\n[TEST] PASS: options 只包含 threshold\n[TEST] PASS: threshold 与模板一致\n[TEST] PASS: threshold 值为 0\n[TEST] PASS: 不传递 region\n[TEST] PASS: 日志包含多点比色开始\n[TEST] PASS: 日志包含多点比色结果 true\n[TEST] PASS: 底层返回 false 时调用未抛异常\n[TEST] PASS: 底层返回 false 时包装函数返回 false\n[TEST] PASS: false 调用原生 API 被调用一次\n[TEST] PASS: false 调用后模板数据未被修改\n[TEST] PASS: 空模板名称：抛出 [IMAGE] 错误\n[TEST] PASS: 空模板名称：未触发原生 API\n[TEST] PASS: 非字符串模板名称 null：抛出 [IMAGE] 错误\n[TEST] PASS: 非字符串模板名称 null：未触发原生 API\n[TEST] PASS: 非字符串模板名称 undefined：抛出 [IMAGE] 错误\n[TEST] PASS: 非字符串模板名称 undefined：未触发原生 API\n[TEST] PASS: 非字符串模板名称数字：抛出 [IMAGE] 错误\n[TEST] PASS: 非字符串模板名称数字：未触发原生 API\n[TEST] PASS: 不存在的模板名称：抛出 [IMAGE] 错误\n[TEST] PASS: 不存在的模板名称：未触发原生 API\n[TEST] PASS: 不存在模板的错误信息包含模板名\n[TEST] PASS: 非法图片 null：抛出 [IMAGE] 错误\n[TEST] PASS: 非法图片 null：未触发原生 API\n[TEST] PASS: 非法坐标 x=-1：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 x=-1：未触发原生 API\n[TEST] PASS: 非法坐标 x=720：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 x=720：未触发原生 API\n[TEST] PASS: 非法坐标 y=-1：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 y=-1：未触发原生 API\n[TEST] PASS: 非法坐标 y=1280：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 y=1280：未触发原生 API\n[TEST] PASS: 非法坐标 x=1.5：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 x=1.5：未触发原生 API\n[TEST] PASS: 非法坐标 y 为字符串：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 y 为字符串：未触发原生 API\n[TEST] PASS: 非法坐标 x=Infinity：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 x=Infinity：未触发原生 API\n[TEST] PASS: 非法基准颜色（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法基准颜色（现有校验入口）：未触发原生 API\n[TEST] PASS: 空颜色点数组（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 空颜色点数组（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法偏移点颜色（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法偏移点颜色（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法偏移点格式（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法偏移点格式（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法 threshold 300（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法 threshold 300（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法 threshold -1（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法 threshold -1（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法 threshold 非数字（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法 threshold 非数字（现有校验入口）：未触发原生 API\n[TEST] PASS: 现有 detectsMultiColors 正常返回 true\n[TEST] PASS: 传入 colors 未被修改\n[TEST] PASS: 传入 options 未被修改\n[TEST] PASS: 模板 colors 未被修改\n[TEST] PASS: 模板 threshold 未被修改\n[TEST] PASS: 全部测试后模板数据未被修改\n[TEST] PASS: findByName 正常调用未抛异常\n[TEST] PASS: findByName 返回底层 Point\n[TEST] PASS: findByName 调用底层 findMultiColors 一次\n[TEST] PASS: findByName 传递模板 firstColor\n[TEST] PASS: findByName 传递模板 colors\n[TEST] PASS: findByName 传递模板 region 和 threshold\n[TEST] PASS: findByName 不存在模板仍抛出 [IMAGE] 错误\n[TEST] PASS: findMultiColors 正常调用未抛异常\n[TEST] PASS: findMultiColors 返回底层 Point\n[TEST] PASS: findMultiColors 调用底层一次\n[TEST] PASS: findImage 正常调用未抛异常\n[TEST] PASS: findImage 返回底层 Point\n[TEST] PASS: findImage 调用底层一次\n[TEST] PASS: findImage 参数原样传递\n[TEST] PASS: parseHelperFormat 格式 1 基准色正确\n[TEST] PASS: parseHelperFormat 格式 1 颜色点数量正确\n[TEST] PASS: parseHelperFormat 格式 1 region 正确\n[TEST] PASS: parseHelperFormat 格式 1 threshold 正确\n[TEST] PASS: parseHelperFormat 格式 1 meta 正确\n[TEST] PASS: parseHelperFormat 格式 2 基准色正确\n[TEST] PASS: parseHelperFormat 格式 2 颜色点数量正确\n[TEST] PASS: parseHelperFormat 格式 2 region 正确\n[TEST] PASS: parseHelperFormat 格式 2 threshold 正确\n[TEST] PASS: parseHelperFormat 格式 2 meta 正确\n[TEST] PASS: parseHelperFormat 非法格式抛出 [IMAGE] 错误\n[TEST] 通过: 102，失败: 0\n[TEST] PHASE 2.5 NAMED POINT COLOR TEST SUCCESS\n",
+        "exitPassed": true
+      },
+      "after": {
+        "summary": {
+          "pass": 108,
+          "fail": 0
+        },
+        "output": "[TEST] PASS: 模块加载成功\n[TEST] PASS: detectsByName 导出存在且为 function\n[TEST] PASS: 原有导出 detectsMultiColors 存在\n[TEST] PASS: 原有导出 findMultiColors 存在\n[TEST] PASS: 原有导出 findImage 存在\n[TEST] PASS: 原有导出 findByName 存在\n[TEST] PASS: 原有导出 parseHelperFormat 存在\n[TEST] PASS: 模板 登录按钮_绿 存在\n[TEST] PASS: 模板 登录按钮_绿 的 firstColor 为 #55b435\n[TEST] PASS: 模板 登录按钮_绿 的 colors 与预期一致\n[TEST] PASS: 模板 登录按钮_绿 的 threshold 为 0\n[TEST] PASS: 正常调用未抛异常\n[TEST] PASS: 底层返回 true 时包装函数返回 true\n[TEST] PASS: 正常调用原生 API 被调用一次\n[TEST] PASS: img 原样传递\n[TEST] PASS: 坐标 (262,924) 原样传递\n[TEST] PASS: firstColor 与模板一致\n[TEST] PASS: firstColor 值为 #55b435\n[TEST] PASS: colors 与模板一致\n[TEST] PASS: colors 内容与预期一致\n[TEST] PASS: options 只包含 threshold\n[TEST] PASS: threshold 与模板一致\n[TEST] PASS: threshold 值为 0\n[TEST] PASS: 不传递 region\n[TEST] PASS: 日志包含多点比色开始\n[TEST] PASS: 日志包含多点比色结果 true\n[TEST] PASS: 底层返回 false 时调用未抛异常\n[TEST] PASS: 底层返回 false 时包装函数返回 false\n[TEST] PASS: false 调用原生 API 被调用一次\n[TEST] PASS: false 调用后模板数据未被修改\n[TEST] PASS: 空模板名称：抛出 [IMAGE] 错误\n[TEST] PASS: 空模板名称：未触发原生 API\n[TEST] PASS: 非字符串模板名称 null：抛出 [IMAGE] 错误\n[TEST] PASS: 非字符串模板名称 null：未触发原生 API\n[TEST] PASS: 非字符串模板名称 undefined：抛出 [IMAGE] 错误\n[TEST] PASS: 非字符串模板名称 undefined：未触发原生 API\n[TEST] PASS: 非字符串模板名称数字：抛出 [IMAGE] 错误\n[TEST] PASS: 非字符串模板名称数字：未触发原生 API\n[TEST] PASS: 不存在的模板名称：抛出 [IMAGE] 错误\n[TEST] PASS: 不存在的模板名称：未触发原生 API\n[TEST] PASS: 不存在模板的错误信息包含模板名\n[TEST] PASS: 非法图片 null：抛出 [IMAGE] 错误\n[TEST] PASS: 非法图片 null：未触发原生 API\n[TEST] PASS: 非法坐标 x=-1：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 x=-1：未触发原生 API\n[TEST] PASS: 非法坐标 x=720：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 x=720：未触发原生 API\n[TEST] PASS: 非法坐标 y=-1：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 y=-1：未触发原生 API\n[TEST] PASS: 非法坐标 y=1280：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 y=1280：未触发原生 API\n[TEST] PASS: 非法坐标 x=1.5：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 x=1.5：未触发原生 API\n[TEST] PASS: 非法坐标 y 为字符串：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 y 为字符串：未触发原生 API\n[TEST] PASS: 非法坐标 x=Infinity：抛出 [IMAGE] 错误\n[TEST] PASS: 非法坐标 x=Infinity：未触发原生 API\n[TEST] PASS: 非法基准颜色（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法基准颜色（现有校验入口）：未触发原生 API\n[TEST] PASS: 空颜色点数组（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 空颜色点数组（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法偏移点颜色（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法偏移点颜色（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法偏移点格式（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法偏移点格式（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法 threshold 300（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法 threshold 300（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法 threshold -1（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法 threshold -1（现有校验入口）：未触发原生 API\n[TEST] PASS: 非法 threshold 非数字（现有校验入口）：抛出 [IMAGE] 错误\n[TEST] PASS: 非法 threshold 非数字（现有校验入口）：未触发原生 API\n[TEST] PASS: 现有 detectsMultiColors 正常返回 true\n[TEST] PASS: 传入 colors 未被修改\n[TEST] PASS: 传入 options 未被修改\n[TEST] PASS: 模板 colors 未被修改\n[TEST] PASS: 模板 threshold 未被修改\n[TEST] PASS: 全部测试后模板数据未被修改\n[TEST] PASS: findByName 正常调用未抛异常\n[TEST] PASS: findByName 返回底层 Point\n[TEST] PASS: findByName 调用底层 findMultiColors 一次\n[TEST] PASS: findByName 传递模板 firstColor\n[TEST] PASS: findByName 传递模板 colors\n[TEST] PASS: findByName 传递模板 region 和 threshold\n[TEST] PASS: findByName 不存在模板仍抛出 [IMAGE] 错误\n[TEST] PASS: findMultiColors 正常调用未抛异常\n[TEST] PASS: findMultiColors 返回底层 Point\n[TEST] PASS: findMultiColors 调用底层一次\n[TEST] PASS: findImage 正常调用未抛异常\n[TEST] PASS: findImage 返回底层 Point\n[TEST] PASS: findImage 调用底层一次\n[TEST] PASS: findImage 参数原样传递\n[TEST] PASS: parseHelperFormat 格式 1 基准色正确\n[TEST] PASS: parseHelperFormat 格式 1 颜色点数量正确\n[TEST] PASS: parseHelperFormat 格式 1 region 正确\n[TEST] PASS: parseHelperFormat 格式 1 threshold 正确\n[TEST] PASS: parseHelperFormat 格式 1 meta 正确\n[TEST] PASS: parseHelperFormat 格式 2 基准色正确\n[TEST] PASS: parseHelperFormat 格式 2 颜色点数量正确\n[TEST] PASS: parseHelperFormat 格式 2 region 正确\n[TEST] PASS: parseHelperFormat 格式 2 threshold 正确\n[TEST] PASS: parseHelperFormat 格式 2 meta 正确\n[TEST] PASS: Phase 3.4.19 格式 1 完整 colors 值与顺序不变\n[TEST] PASS: Phase 3.4.19 格式 1 颜色点结构与颜色类型/小写/长度正确\n[TEST] PASS: Phase 3.4.19 格式 1 基准色类型/长度/小写/前缀正确\n[TEST] PASS: Phase 3.4.19 格式 2 完整 colors 值与顺序不变\n[TEST] PASS: Phase 3.4.19 格式 2 颜色点结构与颜色类型/小写/长度正确\n[TEST] PASS: Phase 3.4.19 格式 2 基准色类型/长度/小写/前缀正确\n[TEST] PASS: parseHelperFormat 非法格式抛出 [IMAGE] 错误\n[TEST] 通过: 108，失败: 0\n[TEST] PHASE 2.5 NAMED POINT COLOR TEST SUCCESS\n",
+        "exitPassed": true
+      }
+    },
+    "phase-3.1-offline-test": {
+      "script": "tests/phase-3.1-offline-test.js",
+      "before": {
+        "summary": {
+          "pass": 10,
+          "fail": 13
+        },
+        "output": "[FAIL] B01 button.js 模块可加载，导出 find 和 click -> Unexpected require in offline test: ./image.js\n[FAIL] B02 Helper 字符串解析后调用正确的找色接口，默认 threshold=26 -> Unexpected require in offline test: ./image.js\n[PASS] B03 第一组原始数据解析后颜色、偏移、region、threshold 均原样保留\n[PASS] B04 第二组原始数据解析后颜色、偏移、region、threshold 均原样保留\n[FAIL] B05 已解析对象输入不修改调用方原对象 -> Unexpected require in offline test: ./image.js\n[FAIL] B06 找到后 click 调用 input.js 并保留严格 true 点击结果 -> Unexpected require in offline test: ./image.js\n[FAIL] B07 未找到不点击，返回 found=false -> Unexpected require in offline test: ./image.js\n[FAIL] B08 底层点击返回 false 时如实反映，不伪装成未找到或成功 -> Unexpected require in offline test: ./image.js\n[FAIL] B09 显式 threshold=50 只覆盖 threshold，不修改原配置 -> Unexpected require in offline test: ./image.js\n[FAIL] B10 options 不允许覆盖 region 或颜色 -> Unexpected require in offline test: ./image.js\n[FAIL] B11 非法输入能明确报错 -> Unexpected require in offline test: ./image.js\n[FAIL] B12 底层找色异常会被发现，且不会点击 -> Unexpected require in offline test: ./image.js\n[FAIL] B13 底层点击异常会被发现 -> Unexpected require in offline test: ./image.js\n[PASS] O01 ocr.js 模块可加载，导出 create\n[PASS] O02 插件缺失时 create 抛出明确 [OCR] 错误\n[PASS] O03 插件加载调用正确的包名，且不会访问内置 $ocr\n[PASS] O04 插件导出不是构造函数时 create 报错\n[PASS] O05 插件构造函数抛错时 create 报错\n[PASS] O06 release 调用原生释放一次，重复调用安全\n[PASS] O07 release 后再次 detect 明确报错\n[FAIL] O08 detect 有效参数下明确报未核实，不伪造 OCR 结果且不调用原生 detect -> detect should declare runtime contract unverified: [OCR] MLKitOCR 返回值不是数组（实际类型: undefined）\n[FAIL] O09 detect 会验证 region 和 keywords 基本格式 -> invalid region width should throw: [OCR] MLKitOCR 返回值不是数组（实际类型: undefined）\n[PASS] O10 release 原生抛错时给出 [OCR] 错误，后续重复 release 仍安全\nPHASE 3.1 OFFLINE TEST SUMMARY: 10 PASS / 13 FAIL\n",
+        "exitPassed": false
+      },
+      "after": {
+        "summary": {
+          "pass": 10,
+          "fail": 13
+        },
+        "output": "[FAIL] B01 button.js 模块可加载，导出 find 和 click -> Unexpected require in offline test: ./image.js\n[FAIL] B02 Helper 字符串解析后调用正确的找色接口，默认 threshold=26 -> Unexpected require in offline test: ./image.js\n[PASS] B03 第一组原始数据解析后颜色、偏移、region、threshold 均原样保留\n[PASS] B04 第二组原始数据解析后颜色、偏移、region、threshold 均原样保留\n[FAIL] B05 已解析对象输入不修改调用方原对象 -> Unexpected require in offline test: ./image.js\n[FAIL] B06 找到后 click 调用 input.js 并保留严格 true 点击结果 -> Unexpected require in offline test: ./image.js\n[FAIL] B07 未找到不点击，返回 found=false -> Unexpected require in offline test: ./image.js\n[FAIL] B08 底层点击返回 false 时如实反映，不伪装成未找到或成功 -> Unexpected require in offline test: ./image.js\n[FAIL] B09 显式 threshold=50 只覆盖 threshold，不修改原配置 -> Unexpected require in offline test: ./image.js\n[FAIL] B10 options 不允许覆盖 region 或颜色 -> Unexpected require in offline test: ./image.js\n[FAIL] B11 非法输入能明确报错 -> Unexpected require in offline test: ./image.js\n[FAIL] B12 底层找色异常会被发现，且不会点击 -> Unexpected require in offline test: ./image.js\n[FAIL] B13 底层点击异常会被发现 -> Unexpected require in offline test: ./image.js\n[PASS] O01 ocr.js 模块可加载，导出 create\n[PASS] O02 插件缺失时 create 抛出明确 [OCR] 错误\n[PASS] O03 插件加载调用正确的包名，且不会访问内置 $ocr\n[PASS] O04 插件导出不是构造函数时 create 报错\n[PASS] O05 插件构造函数抛错时 create 报错\n[PASS] O06 release 调用原生释放一次，重复调用安全\n[PASS] O07 release 后再次 detect 明确报错\n[FAIL] O08 detect 有效参数下明确报未核实，不伪造 OCR 结果且不调用原生 detect -> detect should declare runtime contract unverified: [OCR] MLKitOCR 返回值不是数组（实际类型: undefined）\n[FAIL] O09 detect 会验证 region 和 keywords 基本格式 -> invalid region width should throw: [OCR] MLKitOCR 返回值不是数组（实际类型: undefined）\n[PASS] O10 release 原生抛错时给出 [OCR] 错误，后续重复 release 仍安全\nPHASE 3.1 OFFLINE TEST SUMMARY: 10 PASS / 13 FAIL\n",
+        "exitPassed": false
+      }
+    },
+    "phase-3.3-offline-test": {
+      "script": "tests/phase-3.3-offline-test.js",
+      "before": {
+        "summary": {
+          "pass": 25,
+          "fail": 0
+        },
+        "output": "[PASS] O01 ocr.js 模块可加载并导出 create\n[PASS] O02 create() 加载官方包名并构造实例；detect(img) 原样返回原生数组\n[PASS] O03 detect(img) 对空 img 明确报错且不调用原生 detect\n[PASS] O04 detect(img) 遇到原生返回非数组时明确报错，不伪装成功\n[PASS] O05 原生 detect 抛异常时包装为明确的 [OCR] 错误\n[PASS] O06 release() 幂等，重复调用只释放原生实例一次\n[PASS] O07 已释放会话不能继续 detect，且重复 release 仍安全\n[PASS] O08 插件加载失败、导出非函数、构造异常均明确报 [OCR] 错误\n[PASS] O09 缺少 $plugins.load 环境时明确报错\n[PASS] M01 完整流程：放置命中 + 第一组实际 threshold 50 + 第二组默认 26 + 等待 5000ms + 清理\n[PASS] M02 仅命中「奖励」也允许点击第二按钮（OR 判断）\n[PASS] M03 两个关键词都不命中时不点击第二按钮，状态 OCR_KEYWORD_NOT_FOUND\n[PASS] M04 进入游戏按钮找不到时立即停止，不等待 5000ms、不 OCR、不点第二按钮\n[PASS] M05 进入游戏点击失败时立即停止，不等待 5000ms、不 OCR、不点第二按钮\n[PASS] M06 OCR 命中但第二按钮找不到时不报成功，返回 REWARD_BUTTON_NOT_FOUND\n[PASS] M07 OCR 命中但第二按钮点击失败时不报成功，返回 REWARD_BUTTON_CLICK_FAILED\n[PASS] M08 OCR 返回非数组时失败为 OCR_FAILED，并释放 crop 与 OCR\n[PASS] M09 OCR 原生异常时失败为 OCR_FAILED，并尝试释放 crop 与 OCR\n[PASS] M10 OCR create 抛异常时仍回收已创建的 crop，且不点击第二按钮\n[PASS] M11 images.clip 抛异常时返回 OCR_FAILED，不调用第二按钮、不创建 OCR 会话\n[PASS] M12 crop.recycle 与 OCR release 都抛异常时仍分别尝试清理\n[PASS] M13 OCR 返回空数组时视为未命中关键词，不点击第二按钮\n[PASS] M14 前台包名不一致时停止流程，不截图、不点击按钮、不 OCR\n[PASS] M15 app 启动失败时停止流程，不等待启动时间、不截图、不点击按钮\n[PASS] M16 截图授权失败时停止流程，不启动游戏\n================================\n[PHASE33] offline test summary: 25 PASS / 0 FAIL\n================================\n",
+        "exitPassed": true
+      },
+      "after": {
+        "summary": {
+          "pass": 25,
+          "fail": 0
+        },
+        "output": "[PASS] O01 ocr.js 模块可加载并导出 create\n[PASS] O02 create() 加载官方包名并构造实例；detect(img) 原样返回原生数组\n[PASS] O03 detect(img) 对空 img 明确报错且不调用原生 detect\n[PASS] O04 detect(img) 遇到原生返回非数组时明确报错，不伪装成功\n[PASS] O05 原生 detect 抛异常时包装为明确的 [OCR] 错误\n[PASS] O06 release() 幂等，重复调用只释放原生实例一次\n[PASS] O07 已释放会话不能继续 detect，且重复 release 仍安全\n[PASS] O08 插件加载失败、导出非函数、构造异常均明确报 [OCR] 错误\n[PASS] O09 缺少 $plugins.load 环境时明确报错\n[PASS] M01 完整流程：放置命中 + 第一组实际 threshold 50 + 第二组默认 26 + 等待 5000ms + 清理\n[PASS] M02 仅命中「奖励」也允许点击第二按钮（OR 判断）\n[PASS] M03 两个关键词都不命中时不点击第二按钮，状态 OCR_KEYWORD_NOT_FOUND\n[PASS] M04 进入游戏按钮找不到时立即停止，不等待 5000ms、不 OCR、不点第二按钮\n[PASS] M05 进入游戏点击失败时立即停止，不等待 5000ms、不 OCR、不点第二按钮\n[PASS] M06 OCR 命中但第二按钮找不到时不报成功，返回 REWARD_BUTTON_NOT_FOUND\n[PASS] M07 OCR 命中但第二按钮点击失败时不报成功，返回 REWARD_BUTTON_CLICK_FAILED\n[PASS] M08 OCR 返回非数组时失败为 OCR_FAILED，并释放 crop 与 OCR\n[PASS] M09 OCR 原生异常时失败为 OCR_FAILED，并尝试释放 crop 与 OCR\n[PASS] M10 OCR create 抛异常时仍回收已创建的 crop，且不点击第二按钮\n[PASS] M11 images.clip 抛异常时返回 OCR_FAILED，不调用第二按钮、不创建 OCR 会话\n[PASS] M12 crop.recycle 与 OCR release 都抛异常时仍分别尝试清理\n[PASS] M13 OCR 返回空数组时视为未命中关键词，不点击第二按钮\n[PASS] M14 前台包名不一致时停止流程，不截图、不点击按钮、不 OCR\n[PASS] M15 app 启动失败时停止流程，不等待启动时间、不截图、不点击按钮\n[PASS] M16 截图授权失败时停止流程，不启动游戏\n================================\n[PHASE33] offline test summary: 25 PASS / 0 FAIL\n================================\n",
+        "exitPassed": true
+      }
+    },
+    "phase-3.4.1-offline-test": {
+      "script": "tests/phase-3.4.1-offline-test.js",
+      "before": {
+        "summary": {
+          "pass": 13,
+          "fail": 0
+        },
+        "output": "[PASS] R01 button.js 本地依赖路径已改为显式相对路径 ./image.js 和 ./input.js\n[PASS] R02 运行时只请求 ./image.js 与 ./input.js，顺序正确\n[PASS] R03 button.js 仍导出 find 和 click 两个函数\n[PASS] R04 Helper 字符串仍通过 imageTools.parseHelperFormat 解析\n[PASS] R05 找到按钮时仍正确调用 imageTools.findMultiColors，参数不变\n[PASS] R06 第二组 Helper 数据解析与 region/threshold 26 原样传递\n[PASS] R07 显式覆盖 threshold=50 只影响本次 findMultiColors，原始配置仍为 26\n[PASS] R08 点击仍调用 inputTools(x, y)，严格返回 true 时 clicked=true\n[PASS] R09 未找到按钮时不调用 inputTools，返回 found=false/clicked=false\n[PASS] R10 点击返回值非严格 true（1、字符串、对象、false）时 clicked 仍然为 false\n[PASS] R11 options 非法额外字段仍明确抛 [BUTTON] 错误，行为不变\n[PASS] R12 点击与解析异常仍按原行为包装为 [BUTTON] 错误\n[PASS] R13 button.js 不含禁用关键字、Node.js 生产依赖或硬编码 Helper 数据\n================================\n[PHASE34.1] offline test summary: 13 PASS / 0 FAIL\n================================\n",
+        "exitPassed": true
+      },
+      "after": {
+        "summary": {
+          "pass": 13,
+          "fail": 0
+        },
+        "output": "[PASS] R01 button.js 本地依赖路径已改为显式相对路径 ./image.js 和 ./input.js\n[PASS] R02 运行时只请求 ./image.js 与 ./input.js，顺序正确\n[PASS] R03 button.js 仍导出 find 和 click 两个函数\n[PASS] R04 Helper 字符串仍通过 imageTools.parseHelperFormat 解析\n[PASS] R05 找到按钮时仍正确调用 imageTools.findMultiColors，参数不变\n[PASS] R06 第二组 Helper 数据解析与 region/threshold 26 原样传递\n[PASS] R07 显式覆盖 threshold=50 只影响本次 findMultiColors，原始配置仍为 26\n[PASS] R08 点击仍调用 inputTools(x, y)，严格返回 true 时 clicked=true\n[PASS] R09 未找到按钮时不调用 inputTools，返回 found=false/clicked=false\n[PASS] R10 点击返回值非严格 true（1、字符串、对象、false）时 clicked 仍然为 false\n[PASS] R11 options 非法额外字段仍明确抛 [BUTTON] 错误，行为不变\n[PASS] R12 点击与解析异常仍按原行为包装为 [BUTTON] 错误\n[PASS] R13 button.js 不含禁用关键字、Node.js 生产依赖或硬编码 Helper 数据\n================================\n[PHASE34.1] offline test summary: 13 PASS / 0 FAIL\n================================\n",
+        "exitPassed": true
+      }
+    }
+  },
+  "execution": {
+    "mcpSessionId": "a395e0fb-1a7c-4a75-a2d8-863932f1aa61",
+    "runFileRequest": {
+      "id": 8,
+      "params": {
+        "name": "engines",
+        "arguments": {
+          "path": "phase-3.4.19-normalize-color-string.js",
+          "timeoutMs": 60000,
+          "op": "run_file"
+        }
+      },
+      "method": "tools/call",
+      "jsonrpc": "2.0"
+    },
+    "rawSseResponse": ":\n\nid: 115\nevent: message\ndata: {\"id\":8,\"result\":{\"content\":[{\"text\":\"{\\\"executionId\\\":12,\\\"scriptExecutionId\\\":12,\\\"name\\\":\\\"phase-3.4.19-normalize-color-string.js\\\",\\\"engine\\\":\\\"rhino\\\",\\\"workingDirectory\\\":\\\"/storage/emulated/0/botjs/mcp\\\",\\\"status\\\":\\\"finished\\\",\\\"waited\\\":true,\\\"waitMs\\\":60000,\\\"durationMs\\\":1083,\\\"resultReported\\\":false,\\\"console\\\":[{\\\"id\\\":269,\\\"time\\\":1798778155832,\\\"level\\\":\\\"trace\\\",\\\"levelName\\\":\\\"TRACE\\\",\\\"text\\\":\\\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"thread\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"threadName\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"scriptExecutionId\\\":12},{\\\"id\\\":270,\\\"time\\\":1798778155848,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3419] START\\\",\\\"thread\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"threadName\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"scriptExecutionId\\\":12},{\\\"id\\\":271,\\\"time\\\":1798778155929,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3419] HELPER: \\\\\\\"#55b335\\\\\\\",[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],{region:[240,870,240,110],threshold:[26]}\\\",\\\"thread\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"threadName\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"scriptExecutionId\\\":12},{\\\"id\\\":272,\\\"time\\\":1798778155947,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3419] PARSED: {\\\\\\\"parseOk\\\\\\\":true,\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"firstColorLength\\\\\\\":7,\\\\\\\"colorsIsArray\\\\\\\":true,\\\\\\\"colorsLength\\\\\\\":8,\\\\\\\"colorsJson\\\\\\\":\\\\\\\"[[2,-27,\\\\\\\\\\\\\\\"#92dd48\\\\\\\\\\\\\\\"],[-87,-32,\\\\\\\\\\\\\\\"#caf069\\\\\\\\\\\\\\\"],[88,22,\\\\\\\\\\\\\\\"#8fcf48\\\\\\\\\\\\\\\"],[-80,36,\\\\\\\\\\\\\\\"#127410\\\\\\\\\\\\\\\"],[49,0,\\\\\\\\\\\\\\\"#51ab32\\\\\\\\\\\\\\\"],[50,72,\\\\\\\\\\\\\\\"#89323a\\\\\\\\\\\\\\\"],[-154,35,\\\\\\\\\\\\\\\"#bfb361\\\\\\\\\\\\\\\"],[-112,-43,\\\\\\\\\\\\\\\"#827542\\\\\\\\\\\\\\\"]]\\\\\\\",\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":26,\\\\\\\"pointDetails\\\\\\\":[{\\\\\\\"index\\\\\\\":0,\\\\\\\"isArray\\\\\\\":true,\\\\\\\"length\\\\\\\":3,\\\\\\\"dx\\\\\\\":2,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dy\\\\\\\":-27,\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"color\\\\\\\":\\\\\\\"#92dd48\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colorLength\\\\\\\":7,\\\\\\\"pointJson\\\\\\\":\\\\\\\"[2,-27,\\\\\\\\\\\\\\\"#92dd48\\\\\\\\\\\\\\\"]\\\\\\\"},{\\\\\\\"index\\\\\\\":1,\\\\\\\"isArray\\\\\\\":true,\\\\\\\"length\\\\\\\":3,\\\\\\\"dx\\\\\\\":-87,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dy\\\\\\\":-32,\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"color\\\\\\\":\\\\\\\"#caf069\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colorLength\\\\\\\":7,\\\\\\\"pointJson\\\\\\\":\\\\\\\"[-87,-32,\\\\\\\\\\\\\\\"#caf069\\\\\\\\\\\\\\\"]\\\\\\\"},{\\\\\\\"index\\\\\\\":2,\\\\\\\"isArray\\\\\\\":true,\\\\\\\"length\\\\\\\":3,\\\\\\\"dx\\\\\\\":88,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dy\\\\\\\":22,\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"color\\\\\\\":\\\\\\\"#8fcf48\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colorLength\\\\\\\":7,\\\\\\\"pointJson\\\\\\\":\\\\\\\"[88,22,\\\\\\\\\\\\\\\"#8fcf48\\\\\\\\\\\\\\\"]\\\\\\\"},{\\\\\\\"index\\\\\\\":3,\\\\\\\"isArray\\\\\\\":true,\\\\\\\"length\\\\\\\":3,\\\\\\\"dx\\\\\\\":-80,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dy\\\\\\\":36,\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"color\\\\\\\":\\\\\\\"#127410\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colorLength\\\\\\\":7,\\\\\\\"pointJson\\\\\\\":\\\\\\\"[-80,36,\\\\\\\\\\\\\\\"#127410\\\\\\\\\\\\\\\"]\\\\\\\"},{\\\\\\\"index\\\\\\\":4,\\\\\\\"isArray\\\\\\\":true,\\\\\\\"length\\\\\\\":3,\\\\\\\"dx\\\\\\\":49,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dy\\\\\\\":0,\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"color\\\\\\\":\\\\\\\"#51ab32\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colorLength\\\\\\\":7,\\\\\\\"pointJson\\\\\\\":\\\\\\\"[49,0,\\\\\\\\\\\\\\\"#51ab32\\\\\\\\\\\\\\\"]\\\\\\\"},{\\\\\\\"index\\\\\\\":5,\\\\\\\"isArray\\\\\\\":true,\\\\\\\"length\\\\\\\":3,\\\\\\\"dx\\\\\\\":50,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dy\\\\\\\":72,\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"color\\\\\\\":\\\\\\\"#89323a\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colorLength\\\\\\\":7,\\\\\\\"pointJson\\\\\\\":\\\\\\\"[50,72,\\\\\\\\\\\\\\\"#89323a\\\\\\\\\\\\\\\"]\\\\\\\"},{\\\\\\\"index\\\\\\\":6,\\\\\\\"isArray\\\\\\\":true,\\\\\\\"length\\\\\\\":3,\\\\\\\"dx\\\\\\\":-154,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dy\\\\\\\":35,\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"color\\\\\\\":\\\\\\\"#bfb361\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colorLength\\\\\\\":7,\\\\\\\"pointJson\\\\\\\":\\\\\\\"[-154,35,\\\\\\\\\\\\\\\"#bfb361\\\\\\\\\\\\\\\"]\\\\\\\"},{\\\\\\\"index\\\\\\\":7,\\\\\\\"isArray\\\\\\\":true,\\\\\\\"length\\\\\\\":3,\\\\\\\"dx\\\\\\\":-112,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dy\\\\\\\":-43,\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"color\\\\\\\":\\\\\\\"#827542\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colorLength\\\\\\\":7,\\\\\\\"pointJson\\\\\\\":\\\\\\\"[-112,-43,\\\\\\\\\\\\\\\"#827542\\\\\\\\\\\\\\\"]\\\\\\\"}]}\\\",\\\"thread\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"threadName\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"scriptExecutionId\\\":12},{\\\"id\\\":273,\\\"time\\\":1798778156043,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3419] IMAGE_READ: {\\\\\\\"path\\\\\\\":\\\\\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\\\\\",\\\\\\\"imageReadOk\\\\\\\":true,\\\\\\\"imageNull\\\\\\\":false,\\\\\\\"imageReadError\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"threadName\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"scriptExecutionId\\\":12},{\\\"id\\\":274,\\\"time\\\":1798778156058,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[BUTTON] 原始 threshold: 26, 实际 threshold: 26\\\",\\\"thread\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"threadName\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"scriptExecutionId\\\":12},{\\\"id\\\":275,\\\"time\\\":1798778156061,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色开始\\\",\\\"thread\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"threadName\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"scriptExecutionId\\\":12},{\\\"id\\\":276,\\\"time\\\":1798778156072,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[IMAGE] 多点找色未找到\\\",\\\"thread\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"threadName\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"scriptExecutionId\\\":12},{\\\"id\\\":277,\\\"time\\\":1798778156074,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3419] FIND_RESULT: {\\\\\\\"found\\\\\\\":false,\\\\\\\"clicked\\\\\\\":false,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null,\\\\\\\"pointIsNull\\\\\\\":true,\\\\\\\"pointType\\\\\\\":null,\\\\\\\"pointX\\\\\\\":null,\\\\\\\"pointY\\\\\\\":null,\\\\\\\"resultKeys\\\\\\\":[\\\\\\\"found\\\\\\\",\\\\\\\"clicked\\\\\\\",\\\\\\\"x\\\\\\\",\\\\\\\"y\\\\\\\",\\\\\\\"point\\\\\\\"],\\\\\\\"rawJson\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"found\\\\\\\\\\\\\\\":false,\\\\\\\\\\\\\\\"clicked\\\\\\\\\\\\\\\":false,\\\\\\\\\\\\\\\"x\\\\\\\\\\\\\\\":null,\\\\\\\\\\\\\\\"y\\\\\\\\\\\\\\\":null,\\\\\\\\\\\\\\\"point\\\\\\\\\\\\\\\":null}\\\\\\\"}\\\",\\\"thread\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"threadName\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"scriptExecutionId\\\":12},{\\\"id\\\":278,\\\"time\\\":1798778156077,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3419] IMAGE_RECYCLE: {\\\\\\\"imageRecycleOk\\\\\\\":true,\\\\\\\"imageRecycleError\\\\\\\":null}\\\",\\\"thread\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"threadName\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"scriptExecutionId\\\":12},{\\\"id\\\":279,\\\"time\\\":1798778156084,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3419] SUMMARY: {\\\\\\\"helper\\\\\\\":\\\\\\\"\\\\\\\\\\\\\\\"#55b335\\\\\\\\\\\\\\\",[[2,-27,\\\\\\\\\\\\\\\"#92dd48\\\\\\\\\\\\\\\"],[-87,-32,\\\\\\\\\\\\\\\"#caf069\\\\\\\\\\\\\\\"],[88,22,\\\\\\\\\\\\\\\"#8fcf48\\\\\\\\\\\\\\\"],[-80,36,\\\\\\\\\\\\\\\"#127410\\\\\\\\\\\\\\\"],[49,0,\\\\\\\\\\\\\\\"#51ab32\\\\\\\\\\\\\\\"],[50,72,\\\\\\\\\\\\\\\"#89323a\\\\\\\\\\\\\\\"],[-154,35,\\\\\\\\\\\\\\\"#bfb361\\\\\\\\\\\\\\\"],[-112,-43,\\\\\\\\\\\\\\\"#827542\\\\\\\\\\\\\\\"]],{region:[240,870,240,110],threshold:[26]}\\\\\\\",\\\\\\\"buttonFindCalled\\\\\\\":true,\\\\\\\"imageReadOk\\\\\\\":true,\\\\\\\"imageRecycleOk\\\\\\\":true,\\\\\\\"findError\\\\\\\":null,\\\\\\\"findResult\\\\\\\":{\\\\\\\"found\\\\\\\":false,\\\\\\\"clicked\\\\\\\":false,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null,\\\\\\\"pointIsNull\\\\\\\":true,\\\\\\\"pointType\\\\\\\":null,\\\\\\\"pointX\\\\\\\":null,\\\\\\\"pointY\\\\\\\":null,\\\\\\\"resultKeys\\\\\\\":[\\\\\\\"found\\\\\\\",\\\\\\\"clicked\\\\\\\",\\\\\\\"x\\\\\\\",\\\\\\\"y\\\\\\\",\\\\\\\"point\\\\\\\"],\\\\\\\"rawJson\\\\\\\":\\\\\\\"{\\\\\\\\\\\\\\\"found\\\\\\\\\\\\\\\":false,\\\\\\\\\\\\\\\"clicked\\\\\\\\\\\\\\\":false,\\\\\\\\\\\\\\\"x\\\\\\\\\\\\\\\":null,\\\\\\\\\\\\\\\"y\\\\\\\\\\\\\\\":null,\\\\\\\\\\\\\\\"point\\\\\\\\\\\\\\\":null}\\\\\\\"},\\\\\\\"parsed\\\\\\\":{\\\\\\\"parseOk\\\\\\\":true,\\\\\\\"firstColor\\\\\\\":\\\\\\\"#55b335\\\\\\\",\\\\\\\"firstColorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"firstColorLength\\\\\\\":7,\\\\\\\"colorsIsArray\\\\\\\":true,\\\\\\\"colorsLength\\\\\\\":8,\\\\\\\"colorsJson\\\\\\\":\\\\\\\"[[2,-27,\\\\\\\\\\\\\\\"#92dd48\\\\\\\\\\\\\\\"],[-87,-32,\\\\\\\\\\\\\\\"#caf069\\\\\\\\\\\\\\\"],[88,22,\\\\\\\\\\\\\\\"#8fcf48\\\\\\\\\\\\\\\"],[-80,36,\\\\\\\\\\\\\\\"#127410\\\\\\\\\\\\\\\"],[49,0,\\\\\\\\\\\\\\\"#51ab32\\\\\\\\\\\\\\\"],[50,72,\\\\\\\\\\\\\\\"#89323a\\\\\\\\\\\\\\\"],[-154,35,\\\\\\\\\\\\\\\"#bfb361\\\\\\\\\\\\\\\"],[-112,-43,\\\\\\\\\\\\\\\"#827542\\\\\\\\\\\\\\\"]]\\\\\\\",\\\\\\\"region\\\\\\\":[240,870,240,110],\\\\\\\"threshold\\\\\\\":26,\\\\\\\"pointDetails\\\\\\\":[{\\\\\\\"index\\\\\\\":0,\\\\\\\"isArray\\\\\\\":true,\\\\\\\"length\\\\\\\":3,\\\\\\\"dx\\\\\\\":2,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dy\\\\\\\":-27,\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"color\\\\\\\":\\\\\\\"#92dd48\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colorLength\\\\\\\":7,\\\\\\\"pointJson\\\\\\\":\\\\\\\"[2,-27,\\\\\\\\\\\\\\\"#92dd48\\\\\\\\\\\\\\\"]\\\\\\\"},{\\\\\\\"index\\\\\\\":1,\\\\\\\"isArray\\\\\\\":true,\\\\\\\"length\\\\\\\":3,\\\\\\\"dx\\\\\\\":-87,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dy\\\\\\\":-32,\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"color\\\\\\\":\\\\\\\"#caf069\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colorLength\\\\\\\":7,\\\\\\\"pointJson\\\\\\\":\\\\\\\"[-87,-32,\\\\\\\\\\\\\\\"#caf069\\\\\\\\\\\\\\\"]\\\\\\\"},{\\\\\\\"index\\\\\\\":2,\\\\\\\"isArray\\\\\\\":true,\\\\\\\"length\\\\\\\":3,\\\\\\\"dx\\\\\\\":88,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dy\\\\\\\":22,\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"color\\\\\\\":\\\\\\\"#8fcf48\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colorLength\\\\\\\":7,\\\\\\\"pointJson\\\\\\\":\\\\\\\"[88,22,\\\\\\\\\\\\\\\"#8fcf48\\\\\\\\\\\\\\\"]\\\\\\\"},{\\\\\\\"index\\\\\\\":3,\\\\\\\"isArray\\\\\\\":true,\\\\\\\"length\\\\\\\":3,\\\\\\\"dx\\\\\\\":-80,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dy\\\\\\\":36,\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"color\\\\\\\":\\\\\\\"#127410\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colorLength\\\\\\\":7,\\\\\\\"pointJson\\\\\\\":\\\\\\\"[-80,36,\\\\\\\\\\\\\\\"#127410\\\\\\\\\\\\\\\"]\\\\\\\"},{\\\\\\\"index\\\\\\\":4,\\\\\\\"isArray\\\\\\\":true,\\\\\\\"length\\\\\\\":3,\\\\\\\"dx\\\\\\\":49,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dy\\\\\\\":0,\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"color\\\\\\\":\\\\\\\"#51ab32\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colorLength\\\\\\\":7,\\\\\\\"pointJson\\\\\\\":\\\\\\\"[49,0,\\\\\\\\\\\\\\\"#51ab32\\\\\\\\\\\\\\\"]\\\\\\\"},{\\\\\\\"index\\\\\\\":5,\\\\\\\"isArray\\\\\\\":true,\\\\\\\"length\\\\\\\":3,\\\\\\\"dx\\\\\\\":50,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dy\\\\\\\":72,\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"color\\\\\\\":\\\\\\\"#89323a\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colorLength\\\\\\\":7,\\\\\\\"pointJson\\\\\\\":\\\\\\\"[50,72,\\\\\\\\\\\\\\\"#89323a\\\\\\\\\\\\\\\"]\\\\\\\"},{\\\\\\\"index\\\\\\\":6,\\\\\\\"isArray\\\\\\\":true,\\\\\\\"length\\\\\\\":3,\\\\\\\"dx\\\\\\\":-154,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dy\\\\\\\":35,\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"color\\\\\\\":\\\\\\\"#bfb361\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colorLength\\\\\\\":7,\\\\\\\"pointJson\\\\\\\":\\\\\\\"[-154,35,\\\\\\\\\\\\\\\"#bfb361\\\\\\\\\\\\\\\"]\\\\\\\"},{\\\\\\\"index\\\\\\\":7,\\\\\\\"isArray\\\\\\\":true,\\\\\\\"length\\\\\\\":3,\\\\\\\"dx\\\\\\\":-112,\\\\\\\"dxType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"dy\\\\\\\":-43,\\\\\\\"dyType\\\\\\\":\\\\\\\"number\\\\\\\",\\\\\\\"color\\\\\\\":\\\\\\\"#827542\\\\\\\",\\\\\\\"colorType\\\\\\\":\\\\\\\"string\\\\\\\",\\\\\\\"colorLength\\\\\\\":7,\\\\\\\"pointJson\\\\\\\":\\\\\\\"[-112,-43,\\\\\\\\\\\\\\\"#827542\\\\\\\\\\\\\\\"]\\\\\\\"}]},\\\\\\\"parseError\\\\\\\":null,\\\\\\\"status\\\\\\\":\\\\\\\"BUTTON_NOT_FOUND\\\\\\\",\\\\\\\"clicked\\\\\\\":false}\\\",\\\"thread\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"threadName\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"scriptExecutionId\\\":12},{\\\"id\\\":280,\\\"time\\\":1798778156085,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3419] STATUS: BUTTON_NOT_FOUND\\\",\\\"thread\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"threadName\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"scriptExecutionId\\\":12},{\\\"id\\\":281,\\\"time\\\":1798778156085,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3419] END\\\",\\\"thread\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"threadName\\\":\\\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\\\",\\\"scriptExecutionId\\\":12}],\\\"consoleCount\\\":13,\\\"consoleTruncated\\\":false}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"executionId\":12,\"scriptExecutionId\":12,\"name\":\"phase-3.4.19-normalize-color-string.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":1083,\"resultReported\":false,\"console\":[{\"id\":269,\"time\":1798778155832,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":270,\"time\":1798778155848,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] START\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":271,\"time\":1798778155929,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] HELPER: \\\"#55b335\\\",[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],{region:[240,870,240,110],threshold:[26]}\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":272,\"time\":1798778155947,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] PARSED: {\\\"parseOk\\\":true,\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"firstColorLength\\\":7,\\\"colorsIsArray\\\":true,\\\"colorsLength\\\":8,\\\"colorsJson\\\":\\\"[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]]\\\",\\\"region\\\":[240,870,240,110],\\\"threshold\\\":26,\\\"pointDetails\\\":[{\\\"index\\\":0,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":2,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":-27,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#92dd48\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[2,-27,\\\\\\\"#92dd48\\\\\\\"]\\\"},{\\\"index\\\":1,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":-87,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":-32,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#caf069\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[-87,-32,\\\\\\\"#caf069\\\\\\\"]\\\"},{\\\"index\\\":2,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":88,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":22,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#8fcf48\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[88,22,\\\\\\\"#8fcf48\\\\\\\"]\\\"},{\\\"index\\\":3,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":-80,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":36,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#127410\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[-80,36,\\\\\\\"#127410\\\\\\\"]\\\"},{\\\"index\\\":4,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":49,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":0,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#51ab32\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[49,0,\\\\\\\"#51ab32\\\\\\\"]\\\"},{\\\"index\\\":5,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":50,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":72,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#89323a\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[50,72,\\\\\\\"#89323a\\\\\\\"]\\\"},{\\\"index\\\":6,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":-154,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":35,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#bfb361\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[-154,35,\\\\\\\"#bfb361\\\\\\\"]\\\"},{\\\"index\\\":7,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":-112,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":-43,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#827542\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[-112,-43,\\\\\\\"#827542\\\\\\\"]\\\"}]}\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":273,\"time\":1798778156043,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] IMAGE_READ: {\\\"path\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageNull\\\":false,\\\"imageReadError\\\":null}\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":274,\"time\":1798778156058,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[BUTTON] 原始 threshold: 26, 实际 threshold: 26\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":275,\"time\":1798778156061,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":276,\"time\":1798778156072,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色未找到\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":277,\"time\":1798778156074,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] FIND_RESULT: {\\\"found\\\":false,\\\"clicked\\\":false,\\\"x\\\":null,\\\"y\\\":null,\\\"pointIsNull\\\":true,\\\"pointType\\\":null,\\\"pointX\\\":null,\\\"pointY\\\":null,\\\"resultKeys\\\":[\\\"found\\\",\\\"clicked\\\",\\\"x\\\",\\\"y\\\",\\\"point\\\"],\\\"rawJson\\\":\\\"{\\\\\\\"found\\\\\\\":false,\\\\\\\"clicked\\\\\\\":false,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null,\\\\\\\"point\\\\\\\":null}\\\"}\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":278,\"time\":1798778156077,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] IMAGE_RECYCLE: {\\\"imageRecycleOk\\\":true,\\\"imageRecycleError\\\":null}\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":279,\"time\":1798778156084,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] SUMMARY: {\\\"helper\\\":\\\"\\\\\\\"#55b335\\\\\\\",[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],{region:[240,870,240,110],threshold:[26]}\\\",\\\"buttonFindCalled\\\":true,\\\"imageReadOk\\\":true,\\\"imageRecycleOk\\\":true,\\\"findError\\\":null,\\\"findResult\\\":{\\\"found\\\":false,\\\"clicked\\\":false,\\\"x\\\":null,\\\"y\\\":null,\\\"pointIsNull\\\":true,\\\"pointType\\\":null,\\\"pointX\\\":null,\\\"pointY\\\":null,\\\"resultKeys\\\":[\\\"found\\\",\\\"clicked\\\",\\\"x\\\",\\\"y\\\",\\\"point\\\"],\\\"rawJson\\\":\\\"{\\\\\\\"found\\\\\\\":false,\\\\\\\"clicked\\\\\\\":false,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null,\\\\\\\"point\\\\\\\":null}\\\"},\\\"parsed\\\":{\\\"parseOk\\\":true,\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"firstColorLength\\\":7,\\\"colorsIsArray\\\":true,\\\"colorsLength\\\":8,\\\"colorsJson\\\":\\\"[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]]\\\",\\\"region\\\":[240,870,240,110],\\\"threshold\\\":26,\\\"pointDetails\\\":[{\\\"index\\\":0,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":2,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":-27,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#92dd48\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[2,-27,\\\\\\\"#92dd48\\\\\\\"]\\\"},{\\\"index\\\":1,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":-87,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":-32,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#caf069\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[-87,-32,\\\\\\\"#caf069\\\\\\\"]\\\"},{\\\"index\\\":2,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":88,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":22,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#8fcf48\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[88,22,\\\\\\\"#8fcf48\\\\\\\"]\\\"},{\\\"index\\\":3,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":-80,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":36,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#127410\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[-80,36,\\\\\\\"#127410\\\\\\\"]\\\"},{\\\"index\\\":4,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":49,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":0,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#51ab32\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[49,0,\\\\\\\"#51ab32\\\\\\\"]\\\"},{\\\"index\\\":5,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":50,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":72,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#89323a\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[50,72,\\\\\\\"#89323a\\\\\\\"]\\\"},{\\\"index\\\":6,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":-154,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":35,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#bfb361\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[-154,35,\\\\\\\"#bfb361\\\\\\\"]\\\"},{\\\"index\\\":7,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":-112,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":-43,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#827542\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[-112,-43,\\\\\\\"#827542\\\\\\\"]\\\"}]},\\\"parseError\\\":null,\\\"status\\\":\\\"BUTTON_NOT_FOUND\\\",\\\"clicked\\\":false}\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":280,\"time\":1798778156085,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] STATUS: BUTTON_NOT_FOUND\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":281,\"time\":1798778156085,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] END\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12}],\"consoleCount\":13,\"consoleTruncated\":false}},\"jsonrpc\":\"2.0\"}\n\n",
+    "parsedResponse": {
+      "id": 8,
+      "result": {
+        "content": [
+          {
+            "text": "{\"executionId\":12,\"scriptExecutionId\":12,\"name\":\"phase-3.4.19-normalize-color-string.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":1083,\"resultReported\":false,\"console\":[{\"id\":269,\"time\":1798778155832,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":270,\"time\":1798778155848,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] START\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":271,\"time\":1798778155929,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] HELPER: \\\"#55b335\\\",[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],{region:[240,870,240,110],threshold:[26]}\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":272,\"time\":1798778155947,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] PARSED: {\\\"parseOk\\\":true,\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"firstColorLength\\\":7,\\\"colorsIsArray\\\":true,\\\"colorsLength\\\":8,\\\"colorsJson\\\":\\\"[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]]\\\",\\\"region\\\":[240,870,240,110],\\\"threshold\\\":26,\\\"pointDetails\\\":[{\\\"index\\\":0,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":2,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":-27,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#92dd48\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[2,-27,\\\\\\\"#92dd48\\\\\\\"]\\\"},{\\\"index\\\":1,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":-87,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":-32,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#caf069\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[-87,-32,\\\\\\\"#caf069\\\\\\\"]\\\"},{\\\"index\\\":2,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":88,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":22,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#8fcf48\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[88,22,\\\\\\\"#8fcf48\\\\\\\"]\\\"},{\\\"index\\\":3,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":-80,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":36,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#127410\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[-80,36,\\\\\\\"#127410\\\\\\\"]\\\"},{\\\"index\\\":4,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":49,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":0,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#51ab32\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[49,0,\\\\\\\"#51ab32\\\\\\\"]\\\"},{\\\"index\\\":5,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":50,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":72,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#89323a\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[50,72,\\\\\\\"#89323a\\\\\\\"]\\\"},{\\\"index\\\":6,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":-154,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":35,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#bfb361\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[-154,35,\\\\\\\"#bfb361\\\\\\\"]\\\"},{\\\"index\\\":7,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":-112,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":-43,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#827542\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[-112,-43,\\\\\\\"#827542\\\\\\\"]\\\"}]}\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":273,\"time\":1798778156043,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] IMAGE_READ: {\\\"path\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\\\",\\\"imageReadOk\\\":true,\\\"imageNull\\\":false,\\\"imageReadError\\\":null}\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":274,\"time\":1798778156058,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[BUTTON] 原始 threshold: 26, 实际 threshold: 26\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":275,\"time\":1798778156061,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色开始\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":276,\"time\":1798778156072,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点找色未找到\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":277,\"time\":1798778156074,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] FIND_RESULT: {\\\"found\\\":false,\\\"clicked\\\":false,\\\"x\\\":null,\\\"y\\\":null,\\\"pointIsNull\\\":true,\\\"pointType\\\":null,\\\"pointX\\\":null,\\\"pointY\\\":null,\\\"resultKeys\\\":[\\\"found\\\",\\\"clicked\\\",\\\"x\\\",\\\"y\\\",\\\"point\\\"],\\\"rawJson\\\":\\\"{\\\\\\\"found\\\\\\\":false,\\\\\\\"clicked\\\\\\\":false,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null,\\\\\\\"point\\\\\\\":null}\\\"}\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":278,\"time\":1798778156077,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] IMAGE_RECYCLE: {\\\"imageRecycleOk\\\":true,\\\"imageRecycleError\\\":null}\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":279,\"time\":1798778156084,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] SUMMARY: {\\\"helper\\\":\\\"\\\\\\\"#55b335\\\\\\\",[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]],{region:[240,870,240,110],threshold:[26]}\\\",\\\"buttonFindCalled\\\":true,\\\"imageReadOk\\\":true,\\\"imageRecycleOk\\\":true,\\\"findError\\\":null,\\\"findResult\\\":{\\\"found\\\":false,\\\"clicked\\\":false,\\\"x\\\":null,\\\"y\\\":null,\\\"pointIsNull\\\":true,\\\"pointType\\\":null,\\\"pointX\\\":null,\\\"pointY\\\":null,\\\"resultKeys\\\":[\\\"found\\\",\\\"clicked\\\",\\\"x\\\",\\\"y\\\",\\\"point\\\"],\\\"rawJson\\\":\\\"{\\\\\\\"found\\\\\\\":false,\\\\\\\"clicked\\\\\\\":false,\\\\\\\"x\\\\\\\":null,\\\\\\\"y\\\\\\\":null,\\\\\\\"point\\\\\\\":null}\\\"},\\\"parsed\\\":{\\\"parseOk\\\":true,\\\"firstColor\\\":\\\"#55b335\\\",\\\"firstColorType\\\":\\\"string\\\",\\\"firstColorLength\\\":7,\\\"colorsIsArray\\\":true,\\\"colorsLength\\\":8,\\\"colorsJson\\\":\\\"[[2,-27,\\\\\\\"#92dd48\\\\\\\"],[-87,-32,\\\\\\\"#caf069\\\\\\\"],[88,22,\\\\\\\"#8fcf48\\\\\\\"],[-80,36,\\\\\\\"#127410\\\\\\\"],[49,0,\\\\\\\"#51ab32\\\\\\\"],[50,72,\\\\\\\"#89323a\\\\\\\"],[-154,35,\\\\\\\"#bfb361\\\\\\\"],[-112,-43,\\\\\\\"#827542\\\\\\\"]]\\\",\\\"region\\\":[240,870,240,110],\\\"threshold\\\":26,\\\"pointDetails\\\":[{\\\"index\\\":0,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":2,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":-27,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#92dd48\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[2,-27,\\\\\\\"#92dd48\\\\\\\"]\\\"},{\\\"index\\\":1,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":-87,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":-32,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#caf069\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[-87,-32,\\\\\\\"#caf069\\\\\\\"]\\\"},{\\\"index\\\":2,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":88,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":22,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#8fcf48\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[88,22,\\\\\\\"#8fcf48\\\\\\\"]\\\"},{\\\"index\\\":3,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":-80,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":36,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#127410\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[-80,36,\\\\\\\"#127410\\\\\\\"]\\\"},{\\\"index\\\":4,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":49,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":0,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#51ab32\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[49,0,\\\\\\\"#51ab32\\\\\\\"]\\\"},{\\\"index\\\":5,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":50,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":72,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#89323a\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[50,72,\\\\\\\"#89323a\\\\\\\"]\\\"},{\\\"index\\\":6,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":-154,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":35,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#bfb361\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[-154,35,\\\\\\\"#bfb361\\\\\\\"]\\\"},{\\\"index\\\":7,\\\"isArray\\\":true,\\\"length\\\":3,\\\"dx\\\":-112,\\\"dxType\\\":\\\"number\\\",\\\"dy\\\":-43,\\\"dyType\\\":\\\"number\\\",\\\"color\\\":\\\"#827542\\\",\\\"colorType\\\":\\\"string\\\",\\\"colorLength\\\":7,\\\"pointJson\\\":\\\"[-112,-43,\\\\\\\"#827542\\\\\\\"]\\\"}]},\\\"parseError\\\":null,\\\"status\\\":\\\"BUTTON_NOT_FOUND\\\",\\\"clicked\\\":false}\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":280,\"time\":1798778156085,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] STATUS: BUTTON_NOT_FOUND\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12},{\"id\":281,\"time\":1798778156085,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3419] END\",\"thread\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"threadName\":\"Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js\",\"scriptExecutionId\":12}],\"consoleCount\":13,\"consoleTruncated\":false}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "executionId": 12,
+          "scriptExecutionId": 12,
+          "name": "phase-3.4.19-normalize-color-string.js",
+          "engine": "rhino",
+          "workingDirectory": "/storage/emulated/0/botjs/mcp",
+          "status": "finished",
+          "waited": true,
+          "waitMs": 60000,
+          "durationMs": 1083,
+          "resultReported": false,
+          "console": [
+            {
+              "id": 269,
+              "time": 1798778155832,
+              "level": "trace",
+              "levelName": "TRACE",
+              "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "scriptExecutionId": 12
+            },
+            {
+              "id": 270,
+              "time": 1798778155848,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3419] START",
+              "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "scriptExecutionId": 12
+            },
+            {
+              "id": 271,
+              "time": 1798778155929,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3419] HELPER: \"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}",
+              "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "scriptExecutionId": 12
+            },
+            {
+              "id": 272,
+              "time": 1798778155947,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3419] PARSED: {\"parseOk\":true,\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"firstColorLength\":7,\"colorsIsArray\":true,\"colorsLength\":8,\"colorsJson\":\"[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]]\",\"region\":[240,870,240,110],\"threshold\":26,\"pointDetails\":[{\"index\":0,\"isArray\":true,\"length\":3,\"dx\":2,\"dxType\":\"number\",\"dy\":-27,\"dyType\":\"number\",\"color\":\"#92dd48\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[2,-27,\\\"#92dd48\\\"]\"},{\"index\":1,\"isArray\":true,\"length\":3,\"dx\":-87,\"dxType\":\"number\",\"dy\":-32,\"dyType\":\"number\",\"color\":\"#caf069\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[-87,-32,\\\"#caf069\\\"]\"},{\"index\":2,\"isArray\":true,\"length\":3,\"dx\":88,\"dxType\":\"number\",\"dy\":22,\"dyType\":\"number\",\"color\":\"#8fcf48\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[88,22,\\\"#8fcf48\\\"]\"},{\"index\":3,\"isArray\":true,\"length\":3,\"dx\":-80,\"dxType\":\"number\",\"dy\":36,\"dyType\":\"number\",\"color\":\"#127410\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[-80,36,\\\"#127410\\\"]\"},{\"index\":4,\"isArray\":true,\"length\":3,\"dx\":49,\"dxType\":\"number\",\"dy\":0,\"dyType\":\"number\",\"color\":\"#51ab32\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[49,0,\\\"#51ab32\\\"]\"},{\"index\":5,\"isArray\":true,\"length\":3,\"dx\":50,\"dxType\":\"number\",\"dy\":72,\"dyType\":\"number\",\"color\":\"#89323a\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[50,72,\\\"#89323a\\\"]\"},{\"index\":6,\"isArray\":true,\"length\":3,\"dx\":-154,\"dxType\":\"number\",\"dy\":35,\"dyType\":\"number\",\"color\":\"#bfb361\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[-154,35,\\\"#bfb361\\\"]\"},{\"index\":7,\"isArray\":true,\"length\":3,\"dx\":-112,\"dxType\":\"number\",\"dy\":-43,\"dyType\":\"number\",\"color\":\"#827542\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[-112,-43,\\\"#827542\\\"]\"}]}",
+              "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "scriptExecutionId": 12
+            },
+            {
+              "id": 273,
+              "time": 1798778156043,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3419] IMAGE_READ: {\"path\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageNull\":false,\"imageReadError\":null}",
+              "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "scriptExecutionId": 12
+            },
+            {
+              "id": 274,
+              "time": 1798778156058,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[BUTTON] 原始 threshold: 26, 实际 threshold: 26",
+              "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "scriptExecutionId": 12
+            },
+            {
+              "id": 275,
+              "time": 1798778156061,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色开始",
+              "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "scriptExecutionId": 12
+            },
+            {
+              "id": 276,
+              "time": 1798778156072,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[IMAGE] 多点找色未找到",
+              "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "scriptExecutionId": 12
+            },
+            {
+              "id": 277,
+              "time": 1798778156074,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3419] FIND_RESULT: {\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"pointIsNull\":true,\"pointType\":null,\"pointX\":null,\"pointY\":null,\"resultKeys\":[\"found\",\"clicked\",\"x\",\"y\",\"point\"],\"rawJson\":\"{\\\"found\\\":false,\\\"clicked\\\":false,\\\"x\\\":null,\\\"y\\\":null,\\\"point\\\":null}\"}",
+              "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "scriptExecutionId": 12
+            },
+            {
+              "id": 278,
+              "time": 1798778156077,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3419] IMAGE_RECYCLE: {\"imageRecycleOk\":true,\"imageRecycleError\":null}",
+              "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "scriptExecutionId": 12
+            },
+            {
+              "id": 279,
+              "time": 1798778156084,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3419] SUMMARY: {\"helper\":\"\\\"#55b335\\\",[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],{region:[240,870,240,110],threshold:[26]}\",\"buttonFindCalled\":true,\"imageReadOk\":true,\"imageRecycleOk\":true,\"findError\":null,\"findResult\":{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"pointIsNull\":true,\"pointType\":null,\"pointX\":null,\"pointY\":null,\"resultKeys\":[\"found\",\"clicked\",\"x\",\"y\",\"point\"],\"rawJson\":\"{\\\"found\\\":false,\\\"clicked\\\":false,\\\"x\\\":null,\\\"y\\\":null,\\\"point\\\":null}\"},\"parsed\":{\"parseOk\":true,\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"firstColorLength\":7,\"colorsIsArray\":true,\"colorsLength\":8,\"colorsJson\":\"[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]]\",\"region\":[240,870,240,110],\"threshold\":26,\"pointDetails\":[{\"index\":0,\"isArray\":true,\"length\":3,\"dx\":2,\"dxType\":\"number\",\"dy\":-27,\"dyType\":\"number\",\"color\":\"#92dd48\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[2,-27,\\\"#92dd48\\\"]\"},{\"index\":1,\"isArray\":true,\"length\":3,\"dx\":-87,\"dxType\":\"number\",\"dy\":-32,\"dyType\":\"number\",\"color\":\"#caf069\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[-87,-32,\\\"#caf069\\\"]\"},{\"index\":2,\"isArray\":true,\"length\":3,\"dx\":88,\"dxType\":\"number\",\"dy\":22,\"dyType\":\"number\",\"color\":\"#8fcf48\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[88,22,\\\"#8fcf48\\\"]\"},{\"index\":3,\"isArray\":true,\"length\":3,\"dx\":-80,\"dxType\":\"number\",\"dy\":36,\"dyType\":\"number\",\"color\":\"#127410\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[-80,36,\\\"#127410\\\"]\"},{\"index\":4,\"isArray\":true,\"length\":3,\"dx\":49,\"dxType\":\"number\",\"dy\":0,\"dyType\":\"number\",\"color\":\"#51ab32\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[49,0,\\\"#51ab32\\\"]\"},{\"index\":5,\"isArray\":true,\"length\":3,\"dx\":50,\"dxType\":\"number\",\"dy\":72,\"dyType\":\"number\",\"color\":\"#89323a\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[50,72,\\\"#89323a\\\"]\"},{\"index\":6,\"isArray\":true,\"length\":3,\"dx\":-154,\"dxType\":\"number\",\"dy\":35,\"dyType\":\"number\",\"color\":\"#bfb361\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[-154,35,\\\"#bfb361\\\"]\"},{\"index\":7,\"isArray\":true,\"length\":3,\"dx\":-112,\"dxType\":\"number\",\"dy\":-43,\"dyType\":\"number\",\"color\":\"#827542\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[-112,-43,\\\"#827542\\\"]\"}]},\"parseError\":null,\"status\":\"BUTTON_NOT_FOUND\",\"clicked\":false}",
+              "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "scriptExecutionId": 12
+            },
+            {
+              "id": 280,
+              "time": 1798778156085,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3419] STATUS: BUTTON_NOT_FOUND",
+              "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "scriptExecutionId": 12
+            },
+            {
+              "id": 281,
+              "time": 1798778156085,
+              "level": "debug",
+              "levelName": "DEBUG",
+              "text": "[P3419] END",
+              "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+              "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+              "scriptExecutionId": 12
+            }
+          ],
+          "consoleCount": 13,
+          "consoleTruncated": false
+        }
+      },
+      "jsonrpc": "2.0"
+    },
+    "executionSummary": {
+      "executionId": 12,
+      "scriptExecutionId": 12,
+      "name": "phase-3.4.19-normalize-color-string.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 1083,
+      "resultReported": false,
+      "consoleCount": 13,
+      "consoleTruncated": false,
+      "isError": false
+    },
+    "consoleWithLocalTime": [
+      {
+        "id": 269,
+        "time": 1798778155832,
+        "level": "trace",
+        "levelName": "TRACE",
+        "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "scriptExecutionId": 12,
+        "timeLocal": "2027-01-01 12:35:55.832"
+      },
+      {
+        "id": 270,
+        "time": 1798778155848,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3419] START",
+        "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "scriptExecutionId": 12,
+        "timeLocal": "2027-01-01 12:35:55.848"
+      },
+      {
+        "id": 271,
+        "time": 1798778155929,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3419] HELPER: \"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}",
+        "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "scriptExecutionId": 12,
+        "timeLocal": "2027-01-01 12:35:55.929"
+      },
+      {
+        "id": 272,
+        "time": 1798778155947,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3419] PARSED: {\"parseOk\":true,\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"firstColorLength\":7,\"colorsIsArray\":true,\"colorsLength\":8,\"colorsJson\":\"[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]]\",\"region\":[240,870,240,110],\"threshold\":26,\"pointDetails\":[{\"index\":0,\"isArray\":true,\"length\":3,\"dx\":2,\"dxType\":\"number\",\"dy\":-27,\"dyType\":\"number\",\"color\":\"#92dd48\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[2,-27,\\\"#92dd48\\\"]\"},{\"index\":1,\"isArray\":true,\"length\":3,\"dx\":-87,\"dxType\":\"number\",\"dy\":-32,\"dyType\":\"number\",\"color\":\"#caf069\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[-87,-32,\\\"#caf069\\\"]\"},{\"index\":2,\"isArray\":true,\"length\":3,\"dx\":88,\"dxType\":\"number\",\"dy\":22,\"dyType\":\"number\",\"color\":\"#8fcf48\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[88,22,\\\"#8fcf48\\\"]\"},{\"index\":3,\"isArray\":true,\"length\":3,\"dx\":-80,\"dxType\":\"number\",\"dy\":36,\"dyType\":\"number\",\"color\":\"#127410\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[-80,36,\\\"#127410\\\"]\"},{\"index\":4,\"isArray\":true,\"length\":3,\"dx\":49,\"dxType\":\"number\",\"dy\":0,\"dyType\":\"number\",\"color\":\"#51ab32\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[49,0,\\\"#51ab32\\\"]\"},{\"index\":5,\"isArray\":true,\"length\":3,\"dx\":50,\"dxType\":\"number\",\"dy\":72,\"dyType\":\"number\",\"color\":\"#89323a\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[50,72,\\\"#89323a\\\"]\"},{\"index\":6,\"isArray\":true,\"length\":3,\"dx\":-154,\"dxType\":\"number\",\"dy\":35,\"dyType\":\"number\",\"color\":\"#bfb361\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[-154,35,\\\"#bfb361\\\"]\"},{\"index\":7,\"isArray\":true,\"length\":3,\"dx\":-112,\"dxType\":\"number\",\"dy\":-43,\"dyType\":\"number\",\"color\":\"#827542\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[-112,-43,\\\"#827542\\\"]\"}]}",
+        "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "scriptExecutionId": 12,
+        "timeLocal": "2027-01-01 12:35:55.947"
+      },
+      {
+        "id": 273,
+        "time": 1798778156043,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3419] IMAGE_READ: {\"path\":\"/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png\",\"imageReadOk\":true,\"imageNull\":false,\"imageReadError\":null}",
+        "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "scriptExecutionId": 12,
+        "timeLocal": "2027-01-01 12:35:56.043"
+      },
+      {
+        "id": 274,
+        "time": 1798778156058,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[BUTTON] 原始 threshold: 26, 实际 threshold: 26",
+        "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "scriptExecutionId": 12,
+        "timeLocal": "2027-01-01 12:35:56.058"
+      },
+      {
+        "id": 275,
+        "time": 1798778156061,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色开始",
+        "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "scriptExecutionId": 12,
+        "timeLocal": "2027-01-01 12:35:56.061"
+      },
+      {
+        "id": 276,
+        "time": 1798778156072,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[IMAGE] 多点找色未找到",
+        "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "scriptExecutionId": 12,
+        "timeLocal": "2027-01-01 12:35:56.072"
+      },
+      {
+        "id": 277,
+        "time": 1798778156074,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3419] FIND_RESULT: {\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"pointIsNull\":true,\"pointType\":null,\"pointX\":null,\"pointY\":null,\"resultKeys\":[\"found\",\"clicked\",\"x\",\"y\",\"point\"],\"rawJson\":\"{\\\"found\\\":false,\\\"clicked\\\":false,\\\"x\\\":null,\\\"y\\\":null,\\\"point\\\":null}\"}",
+        "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "scriptExecutionId": 12,
+        "timeLocal": "2027-01-01 12:35:56.074"
+      },
+      {
+        "id": 278,
+        "time": 1798778156077,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3419] IMAGE_RECYCLE: {\"imageRecycleOk\":true,\"imageRecycleError\":null}",
+        "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "scriptExecutionId": 12,
+        "timeLocal": "2027-01-01 12:35:56.077"
+      },
+      {
+        "id": 279,
+        "time": 1798778156084,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3419] SUMMARY: {\"helper\":\"\\\"#55b335\\\",[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]],{region:[240,870,240,110],threshold:[26]}\",\"buttonFindCalled\":true,\"imageReadOk\":true,\"imageRecycleOk\":true,\"findError\":null,\"findResult\":{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"pointIsNull\":true,\"pointType\":null,\"pointX\":null,\"pointY\":null,\"resultKeys\":[\"found\",\"clicked\",\"x\",\"y\",\"point\"],\"rawJson\":\"{\\\"found\\\":false,\\\"clicked\\\":false,\\\"x\\\":null,\\\"y\\\":null,\\\"point\\\":null}\"},\"parsed\":{\"parseOk\":true,\"firstColor\":\"#55b335\",\"firstColorType\":\"string\",\"firstColorLength\":7,\"colorsIsArray\":true,\"colorsLength\":8,\"colorsJson\":\"[[2,-27,\\\"#92dd48\\\"],[-87,-32,\\\"#caf069\\\"],[88,22,\\\"#8fcf48\\\"],[-80,36,\\\"#127410\\\"],[49,0,\\\"#51ab32\\\"],[50,72,\\\"#89323a\\\"],[-154,35,\\\"#bfb361\\\"],[-112,-43,\\\"#827542\\\"]]\",\"region\":[240,870,240,110],\"threshold\":26,\"pointDetails\":[{\"index\":0,\"isArray\":true,\"length\":3,\"dx\":2,\"dxType\":\"number\",\"dy\":-27,\"dyType\":\"number\",\"color\":\"#92dd48\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[2,-27,\\\"#92dd48\\\"]\"},{\"index\":1,\"isArray\":true,\"length\":3,\"dx\":-87,\"dxType\":\"number\",\"dy\":-32,\"dyType\":\"number\",\"color\":\"#caf069\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[-87,-32,\\\"#caf069\\\"]\"},{\"index\":2,\"isArray\":true,\"length\":3,\"dx\":88,\"dxType\":\"number\",\"dy\":22,\"dyType\":\"number\",\"color\":\"#8fcf48\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[88,22,\\\"#8fcf48\\\"]\"},{\"index\":3,\"isArray\":true,\"length\":3,\"dx\":-80,\"dxType\":\"number\",\"dy\":36,\"dyType\":\"number\",\"color\":\"#127410\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[-80,36,\\\"#127410\\\"]\"},{\"index\":4,\"isArray\":true,\"length\":3,\"dx\":49,\"dxType\":\"number\",\"dy\":0,\"dyType\":\"number\",\"color\":\"#51ab32\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[49,0,\\\"#51ab32\\\"]\"},{\"index\":5,\"isArray\":true,\"length\":3,\"dx\":50,\"dxType\":\"number\",\"dy\":72,\"dyType\":\"number\",\"color\":\"#89323a\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[50,72,\\\"#89323a\\\"]\"},{\"index\":6,\"isArray\":true,\"length\":3,\"dx\":-154,\"dxType\":\"number\",\"dy\":35,\"dyType\":\"number\",\"color\":\"#bfb361\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[-154,35,\\\"#bfb361\\\"]\"},{\"index\":7,\"isArray\":true,\"length\":3,\"dx\":-112,\"dxType\":\"number\",\"dy\":-43,\"dyType\":\"number\",\"color\":\"#827542\",\"colorType\":\"string\",\"colorLength\":7,\"pointJson\":\"[-112,-43,\\\"#827542\\\"]\"}]},\"parseError\":null,\"status\":\"BUTTON_NOT_FOUND\",\"clicked\":false}",
+        "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "scriptExecutionId": 12,
+        "timeLocal": "2027-01-01 12:35:56.084"
+      },
+      {
+        "id": 280,
+        "time": 1798778156085,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3419] STATUS: BUTTON_NOT_FOUND",
+        "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "scriptExecutionId": 12,
+        "timeLocal": "2027-01-01 12:35:56.085"
+      },
+      {
+        "id": 281,
+        "time": 1798778156085,
+        "level": "debug",
+        "levelName": "DEBUG",
+        "text": "[P3419] END",
+        "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js]",
+        "source": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "sourceName": "/storage/emulated/0/botjs/mcp/phase-3.4.19-normalize-color-string.js",
+        "scriptExecutionId": 12,
+        "timeLocal": "2027-01-01 12:35:56.085"
+      }
+    ]
+  },
+  "deviceEvidence": {
+    "helperLog": {
+      "consoleId": 271,
+      "timeLocal": "2027-01-01 12:35:55.929",
+      "text": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}"
+    },
+    "parsedLog": {
+      "parseOk": true,
+      "firstColor": "#55b335",
+      "firstColorType": "string",
+      "firstColorLength": 7,
+      "colorsIsArray": true,
+      "colorsLength": 8,
+      "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+      "region": [
+        240,
+        870,
+        240,
+        110
+      ],
+      "threshold": 26,
+      "pointDetails": [
+        {
+          "index": 0,
+          "isArray": true,
+          "length": 3,
+          "dx": 2,
+          "dxType": "number",
+          "dy": -27,
+          "dyType": "number",
+          "color": "#92dd48",
+          "colorType": "string",
+          "colorLength": 7,
+          "pointJson": "[2,-27,\"#92dd48\"]"
+        },
+        {
+          "index": 1,
+          "isArray": true,
+          "length": 3,
+          "dx": -87,
+          "dxType": "number",
+          "dy": -32,
+          "dyType": "number",
+          "color": "#caf069",
+          "colorType": "string",
+          "colorLength": 7,
+          "pointJson": "[-87,-32,\"#caf069\"]"
+        },
+        {
+          "index": 2,
+          "isArray": true,
+          "length": 3,
+          "dx": 88,
+          "dxType": "number",
+          "dy": 22,
+          "dyType": "number",
+          "color": "#8fcf48",
+          "colorType": "string",
+          "colorLength": 7,
+          "pointJson": "[88,22,\"#8fcf48\"]"
+        },
+        {
+          "index": 3,
+          "isArray": true,
+          "length": 3,
+          "dx": -80,
+          "dxType": "number",
+          "dy": 36,
+          "dyType": "number",
+          "color": "#127410",
+          "colorType": "string",
+          "colorLength": 7,
+          "pointJson": "[-80,36,\"#127410\"]"
+        },
+        {
+          "index": 4,
+          "isArray": true,
+          "length": 3,
+          "dx": 49,
+          "dxType": "number",
+          "dy": 0,
+          "dyType": "number",
+          "color": "#51ab32",
+          "colorType": "string",
+          "colorLength": 7,
+          "pointJson": "[49,0,\"#51ab32\"]"
+        },
+        {
+          "index": 5,
+          "isArray": true,
+          "length": 3,
+          "dx": 50,
+          "dxType": "number",
+          "dy": 72,
+          "dyType": "number",
+          "color": "#89323a",
+          "colorType": "string",
+          "colorLength": 7,
+          "pointJson": "[50,72,\"#89323a\"]"
+        },
+        {
+          "index": 6,
+          "isArray": true,
+          "length": 3,
+          "dx": -154,
+          "dxType": "number",
+          "dy": 35,
+          "dyType": "number",
+          "color": "#bfb361",
+          "colorType": "string",
+          "colorLength": 7,
+          "pointJson": "[-154,35,\"#bfb361\"]"
+        },
+        {
+          "index": 7,
+          "isArray": true,
+          "length": 3,
+          "dx": -112,
+          "dxType": "number",
+          "dy": -43,
+          "dyType": "number",
+          "color": "#827542",
+          "colorType": "string",
+          "colorLength": 7,
+          "pointJson": "[-112,-43,\"#827542\"]"
+        }
+      ]
+    },
+    "parsedLogRef": {
+      "consoleId": 272,
+      "timeLocal": "2027-01-01 12:35:55.947"
+    },
+    "imageReadLog": {
+      "path": "/storage/emulated/0/botjs/mcp/phase-3.4.8-screen.png",
+      "imageReadOk": true,
+      "imageNull": false,
+      "imageReadError": null
+    },
+    "imageReadLogRef": {
+      "consoleId": 273,
+      "timeLocal": "2027-01-01 12:35:56.043"
+    },
+    "findResultLog": {
+      "found": false,
+      "clicked": false,
+      "x": null,
+      "y": null,
+      "pointIsNull": true,
+      "pointType": null,
+      "pointX": null,
+      "pointY": null,
+      "resultKeys": [
+        "found",
+        "clicked",
+        "x",
+        "y",
+        "point"
+      ],
+      "rawJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}"
+    },
+    "findResultLogRef": {
+      "consoleId": 277,
+      "timeLocal": "2027-01-01 12:35:56.074"
+    },
+    "imageRecycleLog": {
+      "imageRecycleOk": true,
+      "imageRecycleError": null
+    },
+    "imageRecycleLogRef": {
+      "consoleId": 278,
+      "timeLocal": "2027-01-01 12:35:56.077"
+    },
+    "summaryLog": {
+      "helper": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]],{region:[240,870,240,110],threshold:[26]}",
+      "buttonFindCalled": true,
+      "imageReadOk": true,
+      "imageRecycleOk": true,
+      "findError": null,
+      "findResult": {
+        "found": false,
+        "clicked": false,
+        "x": null,
+        "y": null,
+        "pointIsNull": true,
+        "pointType": null,
+        "pointX": null,
+        "pointY": null,
+        "resultKeys": [
+          "found",
+          "clicked",
+          "x",
+          "y",
+          "point"
+        ],
+        "rawJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}"
+      },
+      "parsed": {
+        "parseOk": true,
+        "firstColor": "#55b335",
+        "firstColorType": "string",
+        "firstColorLength": 7,
+        "colorsIsArray": true,
+        "colorsLength": 8,
+        "colorsJson": "[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"],[50,72,\"#89323a\"],[-154,35,\"#bfb361\"],[-112,-43,\"#827542\"]]",
+        "region": [
+          240,
+          870,
+          240,
+          110
+        ],
+        "threshold": 26,
+        "pointDetails": [
+          {
+            "index": 0,
+            "isArray": true,
+            "length": 3,
+            "dx": 2,
+            "dxType": "number",
+            "dy": -27,
+            "dyType": "number",
+            "color": "#92dd48",
+            "colorType": "string",
+            "colorLength": 7,
+            "pointJson": "[2,-27,\"#92dd48\"]"
+          },
+          {
+            "index": 1,
+            "isArray": true,
+            "length": 3,
+            "dx": -87,
+            "dxType": "number",
+            "dy": -32,
+            "dyType": "number",
+            "color": "#caf069",
+            "colorType": "string",
+            "colorLength": 7,
+            "pointJson": "[-87,-32,\"#caf069\"]"
+          },
+          {
+            "index": 2,
+            "isArray": true,
+            "length": 3,
+            "dx": 88,
+            "dxType": "number",
+            "dy": 22,
+            "dyType": "number",
+            "color": "#8fcf48",
+            "colorType": "string",
+            "colorLength": 7,
+            "pointJson": "[88,22,\"#8fcf48\"]"
+          },
+          {
+            "index": 3,
+            "isArray": true,
+            "length": 3,
+            "dx": -80,
+            "dxType": "number",
+            "dy": 36,
+            "dyType": "number",
+            "color": "#127410",
+            "colorType": "string",
+            "colorLength": 7,
+            "pointJson": "[-80,36,\"#127410\"]"
+          },
+          {
+            "index": 4,
+            "isArray": true,
+            "length": 3,
+            "dx": 49,
+            "dxType": "number",
+            "dy": 0,
+            "dyType": "number",
+            "color": "#51ab32",
+            "colorType": "string",
+            "colorLength": 7,
+            "pointJson": "[49,0,\"#51ab32\"]"
+          },
+          {
+            "index": 5,
+            "isArray": true,
+            "length": 3,
+            "dx": 50,
+            "dxType": "number",
+            "dy": 72,
+            "dyType": "number",
+            "color": "#89323a",
+            "colorType": "string",
+            "colorLength": 7,
+            "pointJson": "[50,72,\"#89323a\"]"
+          },
+          {
+            "index": 6,
+            "isArray": true,
+            "length": 3,
+            "dx": -154,
+            "dxType": "number",
+            "dy": 35,
+            "dyType": "number",
+            "color": "#bfb361",
+            "colorType": "string",
+            "colorLength": 7,
+            "pointJson": "[-154,35,\"#bfb361\"]"
+          },
+          {
+            "index": 7,
+            "isArray": true,
+            "length": 3,
+            "dx": -112,
+            "dxType": "number",
+            "dy": -43,
+            "dyType": "number",
+            "color": "#827542",
+            "colorType": "string",
+            "colorLength": 7,
+            "pointJson": "[-112,-43,\"#827542\"]"
+          }
+        ]
+      },
+      "parseError": null,
+      "status": "BUTTON_NOT_FOUND",
+      "clicked": false
+    },
+    "summaryLogRef": {
+      "consoleId": 279,
+      "timeLocal": "2027-01-01 12:35:56.084"
+    },
+    "statusLog": {
+      "consoleId": 280,
+      "timeLocal": "2027-01-01 12:35:56.085",
+      "text": "BUTTON_NOT_FOUND"
+    }
+  },
+  "postcheck": {
+    "enginesListAfter": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesListAfterCount": 0,
+    "deviceHashesAfter": {
+      "phase-3.4.8-screen.png": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "phase-3.4.19-normalize-color-string.js": "338abc9021eaf5c4d65a5f7d4349d406ed1037d2d9848cc1e87e84a3b4ae4003",
+      "image.js": "496716b6ea7b643c0db9722fa67290227239dc9d3b297cc16906f8516e669146",
+      "app.js": "185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099",
+      "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "main.js": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020",
+      "ocr.js": "104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9"
+    },
+    "residualScripts": 0
+  }
+}

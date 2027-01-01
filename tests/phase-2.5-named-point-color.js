@@ -38,6 +38,30 @@ function isImageError(error) {
     return error != null && String(error.message).indexOf("[IMAGE]") === 0;
 }
 
+function isNormalizedColorPointArray(colors) {
+    if (!Array.isArray(colors)) {
+        return false;
+    }
+
+    for (let i = 0; i < colors.length; i++) {
+        let point = colors[i];
+
+        if (!Array.isArray(point) || point.length !== 3) {
+            return false;
+        }
+
+        if (typeof point[0] !== "number" || typeof point[1] !== "number") {
+            return false;
+        }
+
+        if (typeof point[2] !== "string" || point[2].length !== 7 || point[2].charAt(0) !== "#" || point[2] !== point[2].toLowerCase()) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 let imagePath = path.join(__dirname, "..", "image.js");
 let imageSource = fs.readFileSync(imagePath, "utf8");
 
@@ -349,6 +373,15 @@ check("parseHelperFormat 格式 2 颜色点数量正确", parsed2.colors.length 
 check("parseHelperFormat 格式 2 region 正确", JSON.stringify(parsed2.region) === JSON.stringify([399, 859, 185, 142]));
 check("parseHelperFormat 格式 2 threshold 正确", parsed2.threshold === 26);
 check("parseHelperFormat 格式 2 meta 正确", parsed2.meta.format === "autojs");
+
+let expectedFormat1Colors = [[58, 16, "#ffffff"], [5, 38, "#0059c7"], [85, 42, "#f1f0fa"]];
+let expectedFormat2Colors = [[58, 16, "#ffffff"], [5, 38, "#0059c7"], [85, 42, "#f1f0fa"]];
+check("Phase 3.4.19 格式 1 完整 colors 值与顺序不变", JSON.stringify(parsed1.colors) === JSON.stringify(expectedFormat1Colors));
+check("Phase 3.4.19 格式 1 颜色点结构与颜色类型/小写/长度正确", isNormalizedColorPointArray(parsed1.colors));
+check("Phase 3.4.19 格式 1 基准色类型/长度/小写/前缀正确", typeof parsed1.firstColor === "string" && parsed1.firstColor.length === 7 && parsed1.firstColor === parsed1.firstColor.toLowerCase() && parsed1.firstColor.charAt(0) === "#");
+check("Phase 3.4.19 格式 2 完整 colors 值与顺序不变", JSON.stringify(parsed2.colors) === JSON.stringify(expectedFormat2Colors));
+check("Phase 3.4.19 格式 2 颜色点结构与颜色类型/小写/长度正确", isNormalizedColorPointArray(parsed2.colors));
+check("Phase 3.4.19 格式 2 基准色类型/长度/小写/前缀正确", typeof parsed2.firstColor === "string" && parsed2.firstColor.length === 7 && parsed2.firstColor === parsed2.firstColor.toLowerCase() && parsed2.firstColor.charAt(0) === "#");
 
 let badFormatError = catchError(function () {
     imageTools.parseHelperFormat("not a helper format");

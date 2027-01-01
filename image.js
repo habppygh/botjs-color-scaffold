@@ -64,7 +64,7 @@ function normalizeHexColor(color, fieldName) {
         throw new Error("[IMAGE] " + fieldName + " 必须是合法的六位 RGB 颜色: " + color);
     }
 
-    return "#" + text.toLowerCase();
+    return String("#" + text.toLowerCase());
 }
 
 // 严格解析整数文本（只允许可选负号 + 数字）
