@@ -1,0 +1,281 @@
+{
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "{\"executionId\":3,\"scriptExecutionId\":3,\"name\":\"phase-2.5.1-rhino-validation.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":1023,\"resultReported\":false,\"console\":[{\"id\":120,\"time\":1798766200970,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":121,\"time\":1798766201020,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: 模块加载：require('image.js') 成功\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":122,\"time\":1798766201021,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: 导出接口：findMultiColors 存在\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":123,\"time\":1798766201023,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: 导出接口：detectsMultiColors 存在\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":124,\"time\":1798766201024,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: 导出接口：detectsByName 存在\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":125,\"time\":1798766201025,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: 导出接口：findImage 存在\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":126,\"time\":1798766201026,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: 导出接口：findByName 存在\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":127,\"time\":1798766201027,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: 导出接口：parseHelperFormat 存在\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":128,\"time\":1798766201028,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] 历史截图路径: /storage/emulated/0/botjs/mcp/phase-1.1-before-click.png\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":129,\"time\":1798766201225,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] 图片尺寸: 720x1280\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":130,\"time\":1798766201230,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: 历史截图尺寸为 720x1280\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":131,\"time\":1798766201231,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] 调用参数: imageTools.detectsByName(img, 262, 924, \\\"登录按钮_绿\\\")\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":132,\"time\":1798766201234,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点比色开始: (262, 924)\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":133,\"time\":1798766201320,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[IMAGE] 多点比色结果: true\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":134,\"time\":1798766201321,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] 正向命名模板比色 返回值: true，类型: boolean\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":135,\"time\":1798766201322,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: 正向命名模板比色：调用未抛异常\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":136,\"time\":1798766201399,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: 正向命名模板比色：返回值为 JavaScript boolean\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":137,\"time\":1798766201401,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PASS: 正向命名模板比色：返回 true\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":138,\"time\":1798766201406,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] 已调用 img.recycle()\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":139,\"time\":1798766201408,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] 通过: 11，失败: 0\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3},{\"id\":140,\"time\":1798766201410,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[TEST] PHASE 2.5.1 RHINO VALIDATION TEST SUCCESS\",\"thread\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"threadName\":\"Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js\",\"scriptExecutionId\":3}],\"consoleCount\":21,\"consoleTruncated\":false}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "executionId": 3,
+      "scriptExecutionId": 3,
+      "name": "phase-2.5.1-rhino-validation.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 1023,
+      "resultReported": false,
+      "console": [
+        {
+          "id": 120,
+          "time": 1798766200970,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 121,
+          "time": 1798766201020,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: 模块加载：require('image.js') 成功",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 122,
+          "time": 1798766201021,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: 导出接口：findMultiColors 存在",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 123,
+          "time": 1798766201023,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: 导出接口：detectsMultiColors 存在",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 124,
+          "time": 1798766201024,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: 导出接口：detectsByName 存在",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 125,
+          "time": 1798766201025,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: 导出接口：findImage 存在",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 126,
+          "time": 1798766201026,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: 导出接口：findByName 存在",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 127,
+          "time": 1798766201027,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: 导出接口：parseHelperFormat 存在",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 128,
+          "time": 1798766201028,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] 历史截图路径: /storage/emulated/0/botjs/mcp/phase-1.1-before-click.png",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 129,
+          "time": 1798766201225,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] 图片尺寸: 720x1280",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 130,
+          "time": 1798766201230,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: 历史截图尺寸为 720x1280",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 131,
+          "time": 1798766201231,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] 调用参数: imageTools.detectsByName(img, 262, 924, \"登录按钮_绿\")",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 132,
+          "time": 1798766201234,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 多点比色开始: (262, 924)",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 133,
+          "time": 1798766201320,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 多点比色结果: true",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 134,
+          "time": 1798766201321,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] 正向命名模板比色 返回值: true，类型: boolean",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 135,
+          "time": 1798766201322,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: 正向命名模板比色：调用未抛异常",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 136,
+          "time": 1798766201399,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: 正向命名模板比色：返回值为 JavaScript boolean",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 137,
+          "time": 1798766201401,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PASS: 正向命名模板比色：返回 true",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 138,
+          "time": 1798766201406,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] 已调用 img.recycle()",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 139,
+          "time": 1798766201408,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] 通过: 11，失败: 0",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        },
+        {
+          "id": 140,
+          "time": 1798766201410,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[TEST] PHASE 2.5.1 RHINO VALIDATION TEST SUCCESS",
+          "thread": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "threadName": "Script-3 Main [/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js]",
+          "source": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/phase-2.5.1-rhino-validation.js",
+          "scriptExecutionId": 3
+        }
+      ],
+      "consoleCount": 21,
+      "consoleTruncated": false
+    }
+  },
+  "jsonrpc": "2.0"
+}
