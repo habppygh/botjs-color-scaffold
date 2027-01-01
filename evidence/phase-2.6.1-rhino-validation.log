@@ -1,0 +1,32 @@
+开始运行[/storage/emulated/0/botjs/mcp/phase-2.6-rhino-validation.js]
+[TEST] PASS: 模块加载：require('image.js') 成功
+[TEST] PASS: 导出接口：findMultiColors 存在
+[TEST] PASS: 导出接口：detectsMultiColors 存在
+[TEST] PASS: 导出接口：detectsByName 存在
+[TEST] PASS: 导出接口：findImage 存在
+[TEST] PASS: 导出接口：findByName 存在
+[TEST] PASS: 导出接口：parseHelperFormat 存在
+[TEST] 历史截图路径: /storage/emulated/0/botjs/mcp/phase-1.1-before-click.png
+[TEST] 图片尺寸: 720x1280
+[TEST] PASS: 历史截图尺寸为 720x1280
+[TEST] 模板名称: 登录按钮_绿
+[TEST] 调用参数: imageTools.findByName(img, "登录按钮_绿")
+[IMAGE] 多点找色开始
+[IMAGE] 多点找色找到坐标: (262, 924)
+[TEST] 命名模板搜索 返回值: {262.0, 924.0}
+[TEST] 命名模板搜索 返回值类型: object
+[TEST] 命名模板搜索 对象标签: [object JavaObject]
+[TEST] 返回坐标 x: 262，类型: number
+[TEST] 返回坐标 y: 924，类型: number
+[TEST] PASS: 命名模板搜索：调用未抛异常
+[TEST] PASS: 命名模板搜索：返回值不是 null
+[TEST] PASS: 命名模板搜索：返回对象类型为 object
+[TEST] PASS: 命名模板搜索：返回对象包含 x 属性且为数字
+[TEST] PASS: 命名模板搜索：返回对象包含 y 属性且为数字
+[TEST] PASS: 命名模板搜索：x 为有限整数
+[TEST] PASS: 命名模板搜索：y 为有限整数
+[TEST] PASS: 命名模板搜索：x 位于 0~719 屏幕范围
+[TEST] PASS: 命名模板搜索：y 位于 0~1279 屏幕范围
+[TEST] 已调用 img.recycle()
+[TEST] 通过: 17，失败: 0
+[TEST] PHASE 2.6 RHINO VALIDATION TEST SUCCESS
