@@ -1,0 +1,971 @@
+{
+  "schemaVersion": "phase-3.4.22.result.v1",
+  "phase": "3.4.22",
+  "title": "当前 auto.js 授权后真实画面干净截图采集验证（仅截图，不查找、不点击）",
+  "generatedAtLocal": "2027-01-01T13:02:59+08:00",
+  "verdict": "PASS",
+  "verdictReason": "唯一一次 MCP engines.run_file 正常结束（executionId=13，status=finished，5525ms，无残留）；生产 auto.js 自动找到并点击系统授权按钮“立即开始”，授权函数严格返回 true；额外等待 1000ms 后 captureScreen() 返回 720×1280 非空图像，images.save() 返回 true 且设备文件存在（1095818 bytes）；拉回后的 PNG 可正常解码，人工查看确认为游戏登录页，无系统截屏授权弹窗、无模态遮罩，绿色“进入游戏”按钮清晰可见；按钮区域像素统计与 Phase 3.4.7 参考图高度一致（#55b335 精确像素 991 个、bbox 与锚点一致、bbox 平均 RGB 差最大 0.227）。全程无游戏输入、未调用 button.find/多点找色/OCR、未改生产代码、未重启应用。",
+  "baseline": {
+    "branch": "main",
+    "head": "230ddd8ded13cfffd062c03037985c7e7122d880",
+    "phase": "3.4.22 正式执行前基线（Phase 3.4.22-R1 最终 HEAD）"
+  },
+  "device": {
+    "serial": "127.0.0.1:16384",
+    "androidVersion": "12",
+    "sdk": 32,
+    "resolution": "720x1280",
+    "botjsPackage": "org.botjs.app",
+    "botjsVersion": "1.0.5",
+    "botjsVersionCode": 10005,
+    "engine": "rhino",
+    "mcpWorkingDirectory": "/storage/emulated/0/botjs/mcp",
+    "gamePackage": "com.ninestudio.qycs.cn",
+    "gameActivity": "com.cocos.game.AppActivity"
+  },
+  "precheck": {
+    "mcpClientName": "verify-agent",
+    "mcpSessionId": "b4158542-e180-44c0-8b90-9da0515b5e55",
+    "mcpPairingTriggered": false,
+    "enginesBeforeStructured": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesBeforeIsError": false,
+    "activityBeforeRaw": "topResumedActivity=ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}\n  ResumedActivity: ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}\n  mCurrentFocus=Window{c27eb70 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity}\n  mFocusedApp=ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}\n  mCurrentFocus=null\n  mFocusedApp=null\n  mCurrentFocus=null\n  mFocusedApp=null\n  mCurrentFocus=null\n  mFocusedApp=null",
+    "gameForegroundBefore": true,
+    "topResumedActivityBefore": "ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+    "mCurrentFocusBefore": "Window{c27eb70 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity}",
+    "gamePidBefore": 4631,
+    "wmSize": "Physical size: 720x1280",
+    "accessibility": {
+      "accessibilityEnabled": "1",
+      "enabledAccessibilityServices": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher:org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService",
+      "boundServicesRaw": ">      Bound services:{Service[label=AutoJs6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false], \n>                      Service[label=Bot.js, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=251, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}\n>      Enabled services:{{org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService}, {org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher}}\n       Binding services:{}\n       Crashed services:{}\n> [org.botjs.app][com.ninestudio.qycs.cn][org.autojs.autojs6]}]\n  Global Info [ Top focused display Id = 0\n       Active Window Id = 42\n> Window[AccessibilityWindowInfo[title=点按相应功能即可开始使用：, displayId=0, id=8, taskId=-1, type=TYPE_SYSTEM, layer=3, region=SkRegion((592,0,752,160)), bounds=Rect(592, 0 - 752, 160), focused=false, active=false, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]],\n> Window[AccessibilityWindowInfo[title=null, displayId=0, id=53, taskId=-1, type=TYPE_SYSTEM, layer=2, region=SkRegion((61,0,461,88)), bounds=Rect(61, 0 - 461, 88), focused=false, active=false, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]],\n> Window[AccessibilityWindowInfo[title=null, displayId=0, id=52, taskId=-1, type=TYPE_SYSTEM, layer=1, region=SkRegion((656,640,740,724)), bounds=Rect(656, 640 - 740, 724), focused=false, active=false, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]],\n> Window[AccessibilityWindowInfo[title=次神：光之觉醒, displayId=0, id=42, taskId=397, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,720,1280)), bounds=Rect(0, 0 - 720, 1280), focused=true, active=true, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]]\n  A11yInputFilter Info : \n  Enabled features of Display [0] = [KeyboardInterceptor,MotionEventInjector,MagnificationGesture]",
+      "changedInThisPhase": false,
+      "botjsServiceBoundObserved": true
+    },
+    "autoJs": {
+      "deviceSha256Line": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2  /storage/emulated/0/botjs/mcp/auto.js",
+      "deviceSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "repoSha256": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "matchesRepoBaseline": true
+    },
+    "outputFileBefore": {
+      "path": "/storage/emulated/0/botjs/mcp/phase-3.4.22-screen.png",
+      "exists": false,
+      "raw": "ls: /storage/emulated/0/botjs/mcp/phase-3.4.22-screen.png: No such file or directory\nEXIT_CODE=1"
+    }
+  },
+  "probeScript": {
+    "repoPath": "tests/phase-3.4.22-capture-clean-screen.js",
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js",
+    "bytes": 3195,
+    "md5": "565d67826757da5f7b6ab543e89fad8b",
+    "sha256": "b9e7bc66ef280213ea7fb059e501a37f5fbc574508106dd7bff15fba19ea7b35",
+    "gitBlob": "cd4624143e7b25a4bb85ed926c1911fb6d146e2f",
+    "deviceVerifyRaw": "-rw-rw---- 1 u0_a39 media_rw 3195 2027-01-01 12:59 /storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\nb9e7bc66ef280213ea7fb059e501a37f5fbc574508106dd7bff15fba19ea7b35  /storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\n565d67826757da5f7b6ab543e89fad8b  /storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\nLOCAL_SHA256=b9e7bc66ef280213ea7fb059e501a37f5fbc574508106dd7bff15fba19ea7b35\nLOCAL_MD5=565d67826757da5f7b6ab543e89fad8b",
+    "deviceReadbackMatchesRepo": true,
+    "contentEqual": true,
+    "deployedCount": 1,
+    "staticCheck": {
+      "nodeCheckExit": 0,
+      "letCount": 14,
+      "constCount": 0,
+      "varCount": 0,
+      "autoGrantCalls": 1,
+      "captureScreenCalls": 1,
+      "sleep1000Count": 1,
+      "imagesSaveCalls": 1,
+      "forbiddenApiCounts": {
+        "button": 0,
+        "findMultiColors": 0,
+        "findImage": 0,
+        "ocr": 0,
+        "click": 0,
+        "recycle": 0,
+        "requestScreenCapture": 0,
+        "input": 0,
+        "swipe": 0,
+        "press": 0
+      },
+      "noNewModule": true
+    }
+  },
+  "productionFiles": {
+    "sha256": {
+      "app.js": "185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099",
+      "auto.js": "aa4a65a8f3fbf908fb6210f266192b39e9b57bfd053c478efb8ad1a48522beb2",
+      "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "image.js": "496716b6ea7b643c0db9722fa67290227239dc9d3b297cc16906f8516e669146",
+      "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "main.js": "4a45b8e6f00f55f577431026356345f0c7f9ae6072def5b31ff14425f4bd7020",
+      "ocr.js": "104ec0835ed46b2e0a41aeca5af1a17ebb0a1d3a27f97067a4b062abe78992a9"
+    },
+    "matchesTaskBaseline": {
+      "app.js": true,
+      "auto.js": true,
+      "button.js": true,
+      "image.js": true,
+      "input.js": true,
+      "main.js": true,
+      "ocr.js": true
+    },
+    "allMatch": true,
+    "modifiedInThisPhase": false
+  },
+  "execution": {
+    "runFileCalls": 1,
+    "runFileRetries": 0,
+    "secondRunFileCall": false,
+    "requestJson": {
+      "method": "tools/call",
+      "id": 3,
+      "params": {
+        "name": "engines",
+        "arguments": {
+          "timeoutMs": 60000,
+          "path": "phase-3.4.22-capture-clean-screen.js",
+          "op": "run_file"
+        }
+      },
+      "jsonrpc": "2.0"
+    },
+    "httpStatus": 200,
+    "isError": false,
+    "rawSseLength": 30286,
+    "rawSse": ":\n\nid: 124\nevent: message\ndata: {\"id\":3,\"result\":{\"content\":[{\"text\":\"{\\\"executionId\\\":13,\\\"scriptExecutionId\\\":13,\\\"name\\\":\\\"phase-3.4.22-capture-clean-screen.js\\\",\\\"engine\\\":\\\"rhino\\\",\\\"workingDirectory\\\":\\\"/storage/emulated/0/botjs/mcp\\\",\\\"status\\\":\\\"finished\\\",\\\"waited\\\":true,\\\"waitMs\\\":60000,\\\"durationMs\\\":5525,\\\"resultReported\\\":false,\\\"console\\\":[{\\\"id\\\":283,\\\"time\\\":1798779647851,\\\"level\\\":\\\"trace\\\",\\\"levelName\\\":\\\"TRACE\\\",\\\"text\\\":\\\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":284,\\\"time\\\":1798779647863,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3422] START\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":285,\\\"time\\\":1798779647890,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3422] AUTO_EXPORT_TYPE: function\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":286,\\\"time\\\":1798779647895,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 开始自动授权\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":287,\\\"time\\\":1798779647909,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 等待系统授权按钮（最多 20000ms）\\\",\\\"thread\\\":\\\"Script-13 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":288,\\\"time\\\":1798779648207,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 请求截屏权限\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":289,\\\"time\\\":1798779649686,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 找到授权按钮: 立即开始\\\",\\\"thread\\\":\\\"Script-13 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":290,\\\"time\\\":1798779649694,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 点击结果: true\\\",\\\"thread\\\":\\\"Script-13 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":291,\\\"time\\\":1798779649983,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 子线程点击状态: true\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":292,\\\"time\\\":1798779649987,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 截屏权限请求成功\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":293,\\\"time\\\":1798779649988,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":294,\\\"time\\\":1798779650131,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=142\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":295,\\\"time\\\":1798779650328,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] CONFIRM_QUERY: index=2, elapsedMs=293, result=null, consecutiveNull=2, queryCostMs=46\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":296,\\\"time\\\":1798779650329,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 授权弹窗已消失确认: elapsedMs=340, queries=2, consecutiveNull=2, requiredConsecutiveNull=2\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":297,\\\"time\\\":1798779650329,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[AUTO] 最终返回: true\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":298,\\\"time\\\":1798779650330,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3422] AUTH_RESULT: true\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":299,\\\"time\\\":1798779650330,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3422] AUTH_RESULT_TYPE: boolean\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":300,\\\"time\\\":1798779650331,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3422] AUTH_OK\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":301,\\\"time\\\":1798779651334,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3422] WAIT_AFTER_AUTH_MS: 1000\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":302,\\\"time\\\":1798779651338,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3422] CAPTURE_WIDTH: 720\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":303,\\\"time\\\":1798779651339,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3422] CAPTURE_HEIGHT: 1280\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":304,\\\"time\\\":1798779651341,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3422] CAPTURE_SCREEN_NON_NULL\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":305,\\\"time\\\":1798779651341,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3422] CAPTURE_DIMENSION_OK: 720x1280\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":306,\\\"time\\\":1798779652734,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3422] IMAGE_SAVE_RESULT: true\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":307,\\\"time\\\":1798779652735,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3422] IMAGE_SAVE_PATH: /storage/emulated/0/botjs/mcp/phase-3.4.22-screen.png\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":308,\\\"time\\\":1798779652736,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3422] SAVED_FILE_EXISTS: true\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":309,\\\"time\\\":1798779652737,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3422] SAVED_FILE_BYTES: 1095818\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":310,\\\"time\\\":1798779652738,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3422] STATUS: CAPTURE_SAVED\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13},{\\\"id\\\":311,\\\"time\\\":1798779652739,\\\"level\\\":\\\"debug\\\",\\\"levelName\\\":\\\"DEBUG\\\",\\\"text\\\":\\\"[P3422] END\\\",\\\"thread\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"threadName\\\":\\\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\\\",\\\"source\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"sourceName\\\":\\\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\\\",\\\"scriptExecutionId\\\":13}],\\\"consoleCount\\\":29,\\\"consoleTruncated\\\":false}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"executionId\":13,\"scriptExecutionId\":13,\"name\":\"phase-3.4.22-capture-clean-screen.js\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":5525,\"resultReported\":false,\"console\":[{\"id\":283,\"time\":1798779647851,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":284,\"time\":1798779647863,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3422] START\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":285,\"time\":1798779647890,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3422] AUTO_EXPORT_TYPE: function\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":286,\"time\":1798779647895,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 开始自动授权\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":287,\"time\":1798779647909,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 等待系统授权按钮（最多 20000ms）\",\"thread\":\"Script-13 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":288,\"time\":1798779648207,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 请求截屏权限\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":289,\"time\":1798779649686,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 找到授权按钮: 立即开始\",\"thread\":\"Script-13 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":290,\"time\":1798779649694,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 点击结果: true\",\"thread\":\"Script-13 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Spawn-1 [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":291,\"time\":1798779649983,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 子线程点击状态: true\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":292,\"time\":1798779649987,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 截屏权限请求成功\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":293,\"time\":1798779649988,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":294,\"time\":1798779650131,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=142\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":295,\"time\":1798779650328,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] CONFIRM_QUERY: index=2, elapsedMs=293, result=null, consecutiveNull=2, queryCostMs=46\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":296,\"time\":1798779650329,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 授权弹窗已消失确认: elapsedMs=340, queries=2, consecutiveNull=2, requiredConsecutiveNull=2\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":297,\"time\":1798779650329,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[AUTO] 最终返回: true\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":298,\"time\":1798779650330,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3422] AUTH_RESULT: true\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":299,\"time\":1798779650330,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3422] AUTH_RESULT_TYPE: boolean\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":300,\"time\":1798779650331,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3422] AUTH_OK\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":301,\"time\":1798779651334,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3422] WAIT_AFTER_AUTH_MS: 1000\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":302,\"time\":1798779651338,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3422] CAPTURE_WIDTH: 720\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":303,\"time\":1798779651339,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3422] CAPTURE_HEIGHT: 1280\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":304,\"time\":1798779651341,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3422] CAPTURE_SCREEN_NON_NULL\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":305,\"time\":1798779651341,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3422] CAPTURE_DIMENSION_OK: 720x1280\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":306,\"time\":1798779652734,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3422] IMAGE_SAVE_RESULT: true\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":307,\"time\":1798779652735,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3422] IMAGE_SAVE_PATH: /storage/emulated/0/botjs/mcp/phase-3.4.22-screen.png\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":308,\"time\":1798779652736,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3422] SAVED_FILE_EXISTS: true\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":309,\"time\":1798779652737,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3422] SAVED_FILE_BYTES: 1095818\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":310,\"time\":1798779652738,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3422] STATUS: CAPTURE_SAVED\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13},{\"id\":311,\"time\":1798779652739,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3422] END\",\"thread\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"threadName\":\"Script-13 Main [/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]\",\"source\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"sourceName\":\"/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js\",\"scriptExecutionId\":13}],\"consoleCount\":29,\"consoleTruncated\":false}},\"jsonrpc\":\"2.0\"}\n\n",
+    "executionId": 13,
+    "scriptExecutionId": 13,
+    "name": "phase-3.4.22-capture-clean-screen.js",
+    "engine": "rhino",
+    "workingDirectory": "/storage/emulated/0/botjs/mcp",
+    "status": "finished",
+    "waited": true,
+    "waitMs": 60000,
+    "durationMs": 5525,
+    "resultReported": false,
+    "consoleCount": 29,
+    "consoleTruncated": false,
+    "console": [
+      {
+        "id": 283,
+        "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3.4.22-capture-clean-screen.js]"
+      },
+      {
+        "id": 284,
+        "text": "[P3422] START"
+      },
+      {
+        "id": 285,
+        "text": "[P3422] AUTO_EXPORT_TYPE: function"
+      },
+      {
+        "id": 286,
+        "text": "[AUTO] 开始自动授权"
+      },
+      {
+        "id": 287,
+        "text": "[AUTO] 等待系统授权按钮（最多 20000ms）"
+      },
+      {
+        "id": 288,
+        "text": "[AUTO] 请求截屏权限"
+      },
+      {
+        "id": 289,
+        "text": "[AUTO] 找到授权按钮: 立即开始"
+      },
+      {
+        "id": 290,
+        "text": "[AUTO] 点击结果: true"
+      },
+      {
+        "id": 291,
+        "text": "[AUTO] 子线程点击状态: true"
+      },
+      {
+        "id": 292,
+        "text": "[AUTO] 截屏权限请求成功"
+      },
+      {
+        "id": 293,
+        "text": "[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2"
+      },
+      {
+        "id": 294,
+        "text": "[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=142"
+      },
+      {
+        "id": 295,
+        "text": "[AUTO] CONFIRM_QUERY: index=2, elapsedMs=293, result=null, consecutiveNull=2, queryCostMs=46"
+      },
+      {
+        "id": 296,
+        "text": "[AUTO] 授权弹窗已消失确认: elapsedMs=340, queries=2, consecutiveNull=2, requiredConsecutiveNull=2"
+      },
+      {
+        "id": 297,
+        "text": "[AUTO] 最终返回: true"
+      },
+      {
+        "id": 298,
+        "text": "[P3422] AUTH_RESULT: true"
+      },
+      {
+        "id": 299,
+        "text": "[P3422] AUTH_RESULT_TYPE: boolean"
+      },
+      {
+        "id": 300,
+        "text": "[P3422] AUTH_OK"
+      },
+      {
+        "id": 301,
+        "text": "[P3422] WAIT_AFTER_AUTH_MS: 1000"
+      },
+      {
+        "id": 302,
+        "text": "[P3422] CAPTURE_WIDTH: 720"
+      },
+      {
+        "id": 303,
+        "text": "[P3422] CAPTURE_HEIGHT: 1280"
+      },
+      {
+        "id": 304,
+        "text": "[P3422] CAPTURE_SCREEN_NON_NULL"
+      },
+      {
+        "id": 305,
+        "text": "[P3422] CAPTURE_DIMENSION_OK: 720x1280"
+      },
+      {
+        "id": 306,
+        "text": "[P3422] IMAGE_SAVE_RESULT: true"
+      },
+      {
+        "id": 307,
+        "text": "[P3422] IMAGE_SAVE_PATH: /storage/emulated/0/botjs/mcp/phase-3.4.22-screen.png"
+      },
+      {
+        "id": 308,
+        "text": "[P3422] SAVED_FILE_EXISTS: true"
+      },
+      {
+        "id": 309,
+        "text": "[P3422] SAVED_FILE_BYTES: 1095818"
+      },
+      {
+        "id": 310,
+        "text": "[P3422] STATUS: CAPTURE_SAVED"
+      },
+      {
+        "id": 311,
+        "text": "[P3422] END"
+      }
+    ],
+    "enginesAfterStructured": {
+      "count": 0,
+      "executions": []
+    },
+    "enginesAfterIsError": false,
+    "noResidualScripts": true
+  },
+  "outcome": {
+    "autoExportTypeFunction": true,
+    "autoAuthStarted": true,
+    "autoAuthFoundButton": true,
+    "autoAuthClickResultTrue": true,
+    "autoAuthConfirmDialogGone": true,
+    "autoAuthReturnedStrictTrue": true,
+    "waitAfterAuth1000msApplied": true,
+    "captureScreenNonEmpty": true,
+    "captureWidth": 720,
+    "captureHeight": 1280,
+    "captureDimensionOk": true,
+    "imageSaveResultTrue": true,
+    "savedFileExistsTrue": true,
+    "savedFileBytes": 1095818,
+    "statusLog": "[P3422] STATUS: CAPTURE_SAVED",
+    "endLog": "[P3422] END",
+    "captureRecycleCalled": false,
+    "gameInputApisCalled": false,
+    "buttonFindCalled": false,
+    "multiColorFindCalled": false,
+    "ocrCalled": false
+  },
+  "screenshot": {
+    "devicePath": "/storage/emulated/0/botjs/mcp/phase-3.4.22-screen.png",
+    "repoPath": "evidence/phase-3.4.22-screen.png",
+    "deviceFileRaw": "-rw-rw---- 1 u0_a39 media_rw 1095818 2027-01-01 13:00 /storage/emulated/0/botjs/mcp/phase-3.4.22-screen.png",
+    "deviceSha256Line": "b177de06b6eab670904c00952e43f3134f9a1da3728556abc7538b1fbbc30bcd  /storage/emulated/0/botjs/mcp/phase-3.4.22-screen.png",
+    "deviceBytes": 1095818,
+    "deviceSha256": "b177de06b6eab670904c00952e43f3134f9a1da3728556abc7538b1fbbc30bcd",
+    "repoBytes": 1095818,
+    "repoMd5": "7589083a822f15ef7713c98f6112d9fe",
+    "repoSha256": "b177de06b6eab670904c00952e43f3134f9a1da3728556abc7538b1fbbc30bcd",
+    "sha256DeviceMatchesRepo": true,
+    "pngSignatureOk": true,
+    "decodeOk": true,
+    "format": "PNG",
+    "mode": "RGBA",
+    "width": 720,
+    "height": 1280,
+    "totalPixels": 921600,
+    "meanRgb": [
+      82.4422,
+      84.275,
+      82.3221
+    ],
+    "stdRgb": [
+      77.569,
+      71.7103,
+      61.2608
+    ],
+    "luminanceMean": 83.5043,
+    "luminanceStd": 68.6143,
+    "allBlackPixels": 15163,
+    "allBlackPct": 1.6453,
+    "rgbLe30Pct": 11.4339,
+    "alphaMin": 255,
+    "alphaMax": 255,
+    "uniqueExactColors": 154674
+  },
+  "pixelAnalysis": {
+    "region": [
+      240,
+      870,
+      240,
+      110
+    ],
+    "newScreenshot": {
+      "path": "evidence\\phase-3.4.22-screen.png",
+      "bytes": 1095818,
+      "sha256": "b177de06b6eab670904c00952e43f3134f9a1da3728556abc7538b1fbbc30bcd",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        720,
+        1280
+      ],
+      "decoded": true,
+      "totalExact55b335": 1039,
+      "regionExact55b335": 991,
+      "regionMeanRGB": [
+        99.417,
+        135.502,
+        70.239
+      ],
+      "regionMeanLuma": 117.273,
+      "regionNearWhiteCount": 616,
+      "regionNearBlackCount": 672,
+      "greenLargestComponentPixels": 13915,
+      "greenButtonBBox": [
+        255,
+        886,
+        464,
+        969
+      ],
+      "greenButtonBBoxPixels": 17640,
+      "greenButtonBBoxMeanRGB": [
+        113.215,
+        170.754,
+        69.684
+      ],
+      "anchor": [
+        358,
+        929
+      ],
+      "anchorCandidatesCount": 991,
+      "anchorDetails": [
+        {
+          "index": 0,
+          "dx": 0,
+          "dy": 0,
+          "x": 358,
+          "y": 929,
+          "actual": [
+            85,
+            179,
+            53
+          ],
+          "expected": [
+            85,
+            179,
+            53
+          ],
+          "distance": 0.0
+        },
+        {
+          "index": 1,
+          "dx": 2,
+          "dy": -27,
+          "x": 360,
+          "y": 902,
+          "actual": [
+            146,
+            221,
+            72
+          ],
+          "expected": [
+            146,
+            221,
+            72
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 2,
+          "dx": -87,
+          "dy": -32,
+          "x": 271,
+          "y": 897,
+          "actual": [
+            202,
+            240,
+            105
+          ],
+          "expected": [
+            202,
+            240,
+            105
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 3,
+          "dx": 88,
+          "dy": 22,
+          "x": 446,
+          "y": 951,
+          "actual": [
+            143,
+            207,
+            72
+          ],
+          "expected": [
+            143,
+            207,
+            72
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 4,
+          "dx": -80,
+          "dy": 36,
+          "x": 278,
+          "y": 965,
+          "actual": [
+            18,
+            116,
+            16
+          ],
+          "expected": [
+            18,
+            116,
+            16
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 5,
+          "dx": 49,
+          "dy": 0,
+          "x": 407,
+          "y": 929,
+          "actual": [
+            81,
+            171,
+            50
+          ],
+          "expected": [
+            81,
+            171,
+            50
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 6,
+          "dx": 50,
+          "dy": 72,
+          "x": 408,
+          "y": 1001,
+          "actual": [
+            144,
+            53,
+            61
+          ],
+          "expected": [
+            137,
+            50,
+            58
+          ],
+          "distance": 8.185,
+          "exact": false
+        },
+        {
+          "index": 7,
+          "dx": -154,
+          "dy": 35,
+          "x": 204,
+          "y": 964,
+          "actual": [
+            191,
+            179,
+            97
+          ],
+          "expected": [
+            191,
+            179,
+            97
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 8,
+          "dx": -112,
+          "dy": -43,
+          "x": 246,
+          "y": 886,
+          "actual": [
+            54,
+            75,
+            98
+          ],
+          "expected": [
+            130,
+            117,
+            66
+          ],
+          "distance": 92.542,
+          "exact": false
+        }
+      ],
+      "topCandidates": [
+        {
+          "meanDistance": 11.192,
+          "x": 358,
+          "y": 929
+        },
+        {
+          "meanDistance": 19.614,
+          "x": 359,
+          "y": 930
+        },
+        {
+          "meanDistance": 20.789,
+          "x": 358,
+          "y": 930
+        },
+        {
+          "meanDistance": 21.895,
+          "x": 359,
+          "y": 931
+        },
+        {
+          "meanDistance": 22.057,
+          "x": 357,
+          "y": 929
+        }
+      ]
+    },
+    "referencePhase347": {
+      "path": "evidence\\phase-3.4.7-botjs.png",
+      "bytes": 1103167,
+      "sha256": "c456cb011ccce04d3017fc493915737534c0d0886bba28df82b8f499683995b3",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        720,
+        1280
+      ],
+      "decoded": true,
+      "totalExact55b335": 1039,
+      "regionExact55b335": 991,
+      "regionMeanRGB": [
+        98.649,
+        136.343,
+        70.19
+      ],
+      "regionMeanLuma": 117.531,
+      "regionNearWhiteCount": 616,
+      "regionNearBlackCount": 562,
+      "greenLargestComponentPixels": 13915,
+      "greenButtonBBox": [
+        255,
+        886,
+        464,
+        969
+      ],
+      "greenButtonBBoxPixels": 17640,
+      "greenButtonBBoxMeanRGB": [
+        112.988,
+        170.77,
+        69.811
+      ],
+      "anchor": [
+        358,
+        929
+      ],
+      "anchorCandidatesCount": 991,
+      "anchorDetails": [
+        {
+          "index": 0,
+          "dx": 0,
+          "dy": 0,
+          "x": 358,
+          "y": 929,
+          "actual": [
+            85,
+            179,
+            53
+          ],
+          "expected": [
+            85,
+            179,
+            53
+          ],
+          "distance": 0.0
+        },
+        {
+          "index": 1,
+          "dx": 2,
+          "dy": -27,
+          "x": 360,
+          "y": 902,
+          "actual": [
+            146,
+            221,
+            72
+          ],
+          "expected": [
+            146,
+            221,
+            72
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 2,
+          "dx": -87,
+          "dy": -32,
+          "x": 271,
+          "y": 897,
+          "actual": [
+            202,
+            240,
+            105
+          ],
+          "expected": [
+            202,
+            240,
+            105
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 3,
+          "dx": 88,
+          "dy": 22,
+          "x": 446,
+          "y": 951,
+          "actual": [
+            143,
+            207,
+            72
+          ],
+          "expected": [
+            143,
+            207,
+            72
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 4,
+          "dx": -80,
+          "dy": 36,
+          "x": 278,
+          "y": 965,
+          "actual": [
+            18,
+            116,
+            16
+          ],
+          "expected": [
+            18,
+            116,
+            16
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 5,
+          "dx": 49,
+          "dy": 0,
+          "x": 407,
+          "y": 929,
+          "actual": [
+            81,
+            171,
+            50
+          ],
+          "expected": [
+            81,
+            171,
+            50
+          ],
+          "distance": 0.0,
+          "exact": true
+        },
+        {
+          "index": 6,
+          "dx": 50,
+          "dy": 72,
+          "x": 408,
+          "y": 1001,
+          "actual": [
+            144,
+            53,
+            61
+          ],
+          "expected": [
+            137,
+            50,
+            58
+          ],
+          "distance": 8.185,
+          "exact": false
+        },
+        {
+          "index": 7,
+          "dx": -154,
+          "dy": 35,
+          "x": 204,
+          "y": 964,
+          "actual": [
+            191,
+            191,
+            132
+          ],
+          "expected": [
+            191,
+            179,
+            97
+          ],
+          "distance": 37.0,
+          "exact": false
+        },
+        {
+          "index": 8,
+          "dx": -112,
+          "dy": -43,
+          "x": 246,
+          "y": 886,
+          "actual": [
+            51,
+            54,
+            82
+          ],
+          "expected": [
+            130,
+            117,
+            66
+          ],
+          "distance": 102.303,
+          "exact": false
+        }
+      ],
+      "topCandidates": [
+        {
+          "meanDistance": 16.388,
+          "x": 358,
+          "y": 929
+        },
+        {
+          "meanDistance": 23.313,
+          "x": 359,
+          "y": 930
+        },
+        {
+          "meanDistance": 23.526,
+          "x": 359,
+          "y": 931
+        },
+        {
+          "meanDistance": 25.168,
+          "x": 358,
+          "y": 930
+        },
+        {
+          "meanDistance": 25.964,
+          "x": 357,
+          "y": 929
+        }
+      ]
+    },
+    "historicalPhase348AuthDialog": {
+      "path": "evidence\\phase-3.4.8-screen.png",
+      "bytes": 615829,
+      "sha256": "ec0d5ef9c6a52e30aefd909be152d68b7ffb439fb96aaab1046ffcd53cb458a1",
+      "format": "PNG",
+      "mode": "RGBA",
+      "size": [
+        720,
+        1280
+      ],
+      "decoded": true,
+      "totalExact55b335": 0,
+      "regionExact55b335": 0,
+      "regionMeanRGB": [
+        61.041,
+        71.921,
+        53.817
+      ],
+      "regionMeanLuma": 66.604,
+      "regionNearWhiteCount": 4080,
+      "regionNearBlackCount": 6137,
+      "greenLargestComponentPixels": 13293,
+      "greenButtonBBox": [
+        255,
+        887,
+        464,
+        968
+      ],
+      "greenButtonBBoxPixels": 17220,
+      "greenButtonBBoxMeanRGB": [
+        31.812,
+        48.752,
+        19.739
+      ],
+      "anchor": null,
+      "anchorCandidatesCount": 0,
+      "anchorDetails": [],
+      "topCandidates": []
+    },
+    "comparisonNewVsPhase347": {
+      "anchorSamplesSameCoordinates": [
+        {
+          "name": "new",
+          "x": 358,
+          "y": 929,
+          "rgb": [
+            85,
+            179,
+            53
+          ]
+        },
+        {
+          "name": "ref_347",
+          "x": 358,
+          "y": 929,
+          "rgb": [
+            85,
+            179,
+            53
+          ]
+        }
+      ],
+      "anchorDeltaNewVsRef": {
+        "dx": 0,
+        "dy": 0
+      },
+      "meanRGBDeltaNewVsRef": [
+        0.227,
+        -0.016,
+        -0.127
+      ],
+      "newExactCountVsRef": 0,
+      "newExactCountVs348": 991
+    }
+  },
+  "manualInspection": {
+    "method": "Read 工具直接查看拉回的 evidence/phase-3.4.22-screen.png（完整 720×1280）",
+    "validPng": true,
+    "resolution720x1280": true,
+    "gameLoginPageVisible": true,
+    "observedContents": "游戏登录画面：中央偏上“次神 / 光之觉醒”标题、中央偏下绿色“进入游戏”按钮、右侧“隐私政策”、底部“健康游戏忠告”和版号信息均可辨认。",
+    "systemScreenCaptureAuthDialogVisible": false,
+    "whiteAuthorizationDialogVisible": false,
+    "modalDimOverlayVisible": false,
+    "greenEnterGameButtonClearlyVisible": true,
+    "buttonRegionUnobstructed": true,
+    "persistentNonModalDebugOverlaysVisible": true,
+    "persistentOverlayDescription": "左上角有常驻 MCP 运行面板（含 3 条 engines 调用记录）、顶部调试条及右侧 BJ 悬浮按钮；均为非模态 Bot.js/MCP 调试浮层，与 Phase 3.4.7 参考图同类，不覆盖 [240,870,240,110] 按钮区域。",
+    "buttonAppearanceVsPhase347": "bbox 完全一致 [255,886,464,969]；区域 #55b335 精确像素均为 991；锚点均为 (358,929) 且 RGB 均为 (85,179,53)；按钮 bbox 平均 RGB 差值 [0.227,-0.016,-0.127]，视觉与像素统计均高度接近。",
+    "note": "本结论仅证明当前截图链路能得到干净真实游戏画面；未调用原生多点找色验证 threshold，不代表按钮 find 或真实点击通过。"
+  },
+  "postRun": {
+    "activityAfterRaw": "topResumedActivity=ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}\n  ResumedActivity: ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}\n  mCurrentFocus=Window{c27eb70 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity}\n  mFocusedApp=ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}\n  mCurrentFocus=null\n  mFocusedApp=null",
+    "topResumedActivityAfter": "ActivityRecord{6ac9474 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t397}",
+    "mCurrentFocusAfter": "Window{c27eb70 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity}",
+    "gameForegroundAfter": true,
+    "gamePidAfter": 4631,
+    "gameProcessUnchanged": true,
+    "accessibilityEnabledAfter": "1",
+    "enginesAfter": {
+      "count": 0,
+      "executions": []
+    },
+    "noResidualScripts": true,
+    "deviceOutputFilePresent": true
+  },
+  "operationCounts": {
+    "mcpInitialize": 1,
+    "mcpEnginesList": 2,
+    "mcpRunFile": 1,
+    "mcpRetries": 0,
+    "adbPushScript": 1,
+    "adbPullScreenshot": 1,
+    "adbReadOnlyChecks": "multiple",
+    "adbInput": 0,
+    "forceStopOrKillOrRestartApp": 0,
+    "systemSettingsChanged": 0,
+    "gameClicksOrInput": 0,
+    "captureScreenCalls": 1,
+    "imagesSaveCalls": 1,
+    "autoJsGrantCalls": 1,
+    "ocrCalls": 0,
+    "buttonFindCalls": 0,
+    "multiColorFindCalls": 0,
+    "productionCodeModified": 0,
+    "existingTestsModified": 0,
+    "zipCreated": 0
+  },
+  "deviations": [
+    "截图中存在 Bot.js/MCP 常驻非模态调试浮层（左上 MCP 面板、顶部调试条、右侧 BJ 按钮）；不是系统授权弹窗或模态遮罩，且未遮挡按钮区域 [240,870,240,110] 与按钮 bbox [255,886,464,969]。",
+    "MCP 结构化结果的 resultReported 为 false（脚本未调用 result API）；完整结束状态由控制台日志 [P3422] STATUS: CAPTURE_SAVED 与 [P3422] END 给出，执行状态 status=finished 且引擎列表已清空。"
+  ],
+  "acceptance": {
+    "authorizationFunctionSucceeded": true,
+    "autoAuthButtonImmediateStartClicked": true,
+    "captureSucceededOnce": true,
+    "screenshotCleanNoAuthDialog": true,
+    "screenshotNoModalOverlay": true,
+    "gameButtonRecognizable": true,
+    "noGameInput": true,
+    "noProductionCodeModified": true,
+    "fileScopeAndEvidenceComplete": true,
+    "result": "PASS"
+  },
+  "scopeNote": "本阶段仅验证截图链路；未执行多点找色、OCR 或任何游戏点击。真实游戏点击仍未授权。",
+  "evidenceFiles": [
+    "tests/phase-3.4.22-capture-clean-screen.js",
+    "evidence/phase-3.4.22-screen.png",
+    "evidence/phase-3.4.22-result.json",
+    "reports/phase-3.4.22-clean-screen-capture.md"
+  ]
+}
