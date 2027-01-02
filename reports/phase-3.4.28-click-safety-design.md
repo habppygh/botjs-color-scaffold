@@ -6698,4 +6698,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 **证据 JSON**：revision 更新为 `3.4.71`，新增 `phase_3471_resume_g2_g3_entry_and_offline_validation`，旧 64 个阶段对象逐字段不变（脚本校验 `oldPhases=64 changed=0`，新阶段对象共 65 个）。
 
-**GitHub 证据提交 SHA**：`__FEATURE_COMMIT__`；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/a810958c081254084388dba17d56ca9b2410307a...__FEATURE_COMMIT__。
+**GitHub 证据提交 SHA**：`1001b1bbdc8cde66be25a443b2c56142a2498e81`；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/a810958c081254084388dba17d56ca9b2410307a...1001b1bbdc8cde66be25a443b2c56142a2498e81。
