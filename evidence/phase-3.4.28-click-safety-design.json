@@ -1,12 +1,12 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.34",
-  "revision_name": "红色 X 关闭按钮单次点击验证",
-  "previous_revision": "3.4.33",
-  "previous_revision_name": "额外奖励弹窗只读识别与关闭按钮定位",
+  "revision": "3.4.35",
+  "revision_name": "确定按钮点击前 OCR 门禁安全停止（零点击证据归档）",
+  "previous_revision": "3.4.34",
+  "previous_revision_name": "红色 X 关闭按钮单次点击验证（含 3.4.34.1 final_head 补正）",
   "previous_status": "PASS",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "EXTRA_REWARD_CLOSE_CLICK_AND_RETURN_TO_PLACEMENT_REWARD_CONFIRMED",
+  "status": "STOPPED_BEFORE_OCR_TARGET_NOT_CONFIRMED",
   "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T12:01:20+08:00",
+  "generated_at": "2027-01-02T12:08:31+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -7324,5 +7324,817 @@
     },
     "historical_evidence_preserved": true,
     "note": "Phase 3.4.34 完成：点击前全屏OCR 40项命中“额外奖励”“免费”；截图像素复核红色按钮bbox[322,944,398,1021]、白色X bbox[341,961,379,999]与既有定位一致，点击中心(360,982)位于两框内；inputTools(360,982)恰好一次返回true；固定等待5000ms后全屏OCR 49项命中“放置奖励”“收集24分钟”“获得额外奖励”“确定”，无“免费”，截图确认回到放置奖励弹窗；前后MAE 27.709、差值>20像素比例0.3962、identical=false；无重试、无补点、未点击免费，无其他游戏输入；临时脚本执行一次后已从设备删除；生产文件与安全锁未变。"
+  },
+  "phase_3435_placement_reward_confirm_preclick_stop": {
+    "phase": "3.4.35",
+    "name": "确定按钮点击前 OCR 门禁安全停止（零点击证据归档）",
+    "status": "STOPPED_BEFORE_OCR_TARGET_NOT_CONFIRMED",
+    "verdict": "SAFE_STOP_ZERO_CLICK_ACCEPTED_EVIDENCE_ARCHIVED",
+    "baseline_head": "19bde04153f5ca574143b411f82e43e60cb4af91",
+    "scope": {
+      "type": "zero_click_preclick_safety_stop_evidence",
+      "device_script_executed_once": true,
+      "device_script_run_count": 1,
+      "after_click_screenshot_attempted": false,
+      "after_click_ocr_attempted": false,
+      "game_input_count": 0,
+      "game_click_count": 0,
+      "retry_count": 0,
+      "supplementary_click_count": 0,
+      "adb_input_used": false,
+      "real_game_input_in_phase": 0,
+      "production_code_modified": false,
+      "main_js_run_file_count": 0,
+      "temporary_script_removed_after_run": true,
+      "temporary_script_committed_to_github": false,
+      "note": "本阶段明确授权的候选操作是‘确定’按钮单次点击；因点击前严格精确 OCR 门禁未通过，脚本在任何 inputTools 调用前安全停止，实际零点击、零游戏输入。候选坐标(488,910)未执行，不得描述为已执行坐标。"
+    },
+    "gate": {
+      "pre": {
+        "workspace": "p3435/pre-gate-result.json",
+        "gate_pass": true,
+        "all_seven_match": true,
+        "lock_check": {
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+          "assignment_PREFLIGHT_ONLY_true_count": 1,
+          "assignment_PREFLIGHT_ONLY_false_count": 0,
+          "inputTools_call_count": 1,
+          "comparison_not_equal_lines": [
+            "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+          ]
+        },
+        "adb_top_before": "ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+        "pre_ui_adb_screenshot": {
+          "workspace": "p3435/pre-ui.png",
+          "bytes": 307795,
+          "size": [
+            720,
+            1280
+          ],
+          "sha256": "5eaa77397ef55b67d6059157a930d7a1437aff2eae0ca0ffa101b44ded7eee25",
+          "visual": "ADB 只读截图，画面为当前“放置奖励”弹窗（标题放置奖励、收集24分钟、4.75A、2件物品、获得额外奖励/确定）"
+        }
+      },
+      "post": {
+        "workspace": "p3435/post-gate-result.json",
+        "gate_pass": true,
+        "all_seven_match": true,
+        "lock_check": {
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+          "assignment_PREFLIGHT_ONLY_true_count": 1,
+          "assignment_PREFLIGHT_ONLY_false_count": 0,
+          "inputTools_call_count": 1,
+          "comparison_not_equal_lines": [
+            "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+          ]
+        },
+        "adb_top_after": "ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}"
+      },
+      "seven_files_sha256_before": {
+        "main.js": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+        "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+        "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      },
+      "seven_files_sha256_after": {
+        "main.js": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+        "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+        "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      },
+      "all_seven_unchanged": true,
+      "gate_scope_note": "gate_pass=true 仅代表执行前后七个生产文件 SHA-256 匹配及 main.js 安全锁检查通过，不代表点击门禁通过；点击门禁因 OCR 严格精确匹配失败而未通过。"
+    },
+    "execution": {
+      "engine": "rhino",
+      "op": "run_file",
+      "path": "/storage/emulated/0/botjs/mcp/phase-3435-placement-reward-confirm-once.js",
+      "script_name": "phase-3435-placement-reward-confirm-once.js",
+      "temp_script_workspace": "p3435/phase-3435-placement-reward-confirm-once.js",
+      "temp_script_device_removed": true,
+      "temp_script_removed_check": "adb shell ls 该路径返回 No such file or directory",
+      "temp_script_committed_to_github": false,
+      "executionId": 9,
+      "scriptExecutionId": 9,
+      "durationMs": 14815,
+      "status": "finished",
+      "script_final_status": "STOPPED_BEFORE_OCR_TARGET_NOT_CONFIRMED",
+      "exception": null,
+      "raw_response_workspace": "p3435/main-run-response.json"
+    },
+    "runtime": {
+      "packageBefore": "com.ninestudio.qycs.cn",
+      "activityBefore": "com.cocos.game.AppActivity",
+      "foreground_gate": "PASS：执行前 ADB dumpsys topResumedActivity=com.ninestudio.qycs.cn/com.cocos.game.AppActivity；脚本内 currentPackage()=com.ninestudio.qycs.cn，currentActivity()=com.cocos.game.AppActivity；ADB只读截图目视确认放置奖励弹窗",
+      "wait_before_ms": 5000,
+      "permission_gate": "imageTools.ensureScreenCapture() -> true；系统截屏授权由现有 auto.js 自动点击‘立即开始’，系统授权非游戏输入；授权后复查通过",
+      "before_capture": "imageTools.captureScreenOnce() 一次 720x1280；images.save 保存点击前截图；原始 Image 未手动 recycle",
+      "ocr_before": "全屏原图 OCR 一次，45项；ocrTools.create() 创建一次；session.detect(beforeCaptured) 一次，无裁剪；未创建 crop",
+      "session_release": "before OCR session.release() -> RELEASED_OK（点击前已释放成功）；after OCR session NOT_CREATED；releaseErrors=[]",
+      "click_gate_result": "STOPPED_BEFORE_OCR_TARGET_NOT_CONFIRMED：放置奖励唯一命中、获得额外奖励命中，但‘确定’严格精确匹配 confirmHitsExact=[]，confirmUnique=false，confirmBoundsValid=false；脚本安全停止，未进入点击前像素门禁 targetCheck（targetCheck.pass=false 由初始化保持），未调用 inputTools。",
+      "after_click_observation": "未执行：clickAttempted=false，脚本在点击前停止；未创建/保存点击后截图，未创建 after OCR 会话，未执行点击后 OCR。",
+      "packageAfter": null,
+      "activityAfter": null,
+      "final_ui": "仍为‘放置奖励’弹窗（执行前后均无任何输入；ADB 后门禁 topResumedActivity 仍为 com.ninestudio.qycs.cn/com.cocos.game.AppActivity，游戏仍停留在原放置奖励弹窗）"
+    },
+    "before": {
+      "screenshot_device_path": "/storage/emulated/0/botjs/mcp/placement-reward-confirm-before.png",
+      "screenshot_workspace": "p3435/placement-reward-confirm-before.png",
+      "size": [
+        720,
+        1280
+      ],
+      "bytes": 311022,
+      "sha256": "b18d8fcad29a510c75e8285c7296e97d2808df9aeca5d60802af9a3a6e851337",
+      "save_result": true,
+      "visual": "点击前为原‘放置奖励’弹窗：棕色标题栏‘放置奖励’，收集24分钟，金币4.75A，2件物品，底部左侧青色‘获得额外奖励’按钮、右侧绿色‘确定’按钮；未发生点击。"
+    },
+    "ocr_before": {
+      "attempted": true,
+      "mode": "full_capture_no_crop",
+      "api": "ocrTools.create() -> detect(beforeCaptured) 一次（全屏原图，无裁剪）",
+      "result_count": 45,
+      "raw_results": [
+        {
+          "index": 0,
+          "text": "Xv:",
+          "confidence": 0.64453125,
+          "bounds": {
+            "left": 305,
+            "top": 2,
+            "right": 333,
+            "bottom": 23
+          }
+        },
+        {
+          "index": 1,
+          "text": "0.0",
+          "confidence": 0.84375,
+          "bounds": {
+            "left": 341,
+            "top": 2,
+            "right": 366,
+            "bottom": 23
+          }
+        },
+        {
+          "index": 2,
+          "text": "dX:",
+          "confidence": 0.6419270634651184,
+          "bounds": {
+            "left": 101,
+            "top": 3,
+            "right": 131,
+            "bottom": 25
+          }
+        },
+        {
+          "index": 3,
+          "text": "0.0",
+          "confidence": 0.8059895634651184,
+          "bounds": {
+            "left": 138,
+            "top": 3,
+            "right": 163,
+            "bottom": 25
+          }
+        },
+        {
+          "index": 4,
+          "text": "dY:",
+          "confidence": 0.6276041865348816,
+          "bounds": {
+            "left": 203,
+            "top": 3,
+            "right": 232,
+            "bottom": 24
+          }
+        },
+        {
+          "index": 5,
+          "text": "0.0",
+          "confidence": 0.8489583134651184,
+          "bounds": {
+            "left": 239,
+            "top": 3,
+            "right": 264,
+            "bottom": 24
+          }
+        },
+        {
+          "index": 6,
+          "text": "Yv:0.0",
+          "confidence": 0.6484375,
+          "bounds": {
+            "left": 407,
+            "top": 3,
+            "right": 467,
+            "bottom": 25
+          }
+        },
+        {
+          "index": 7,
+          "text": "Prs:",
+          "confidence": 0.90625,
+          "bounds": {
+            "left": 509,
+            "top": 5,
+            "right": 545,
+            "bottom": 23
+          }
+        },
+        {
+          "index": 8,
+          "text": "1.0",
+          "confidence": 0.87109375,
+          "bounds": {
+            "left": 553,
+            "top": 5,
+            "right": 577,
+            "bottom": 23
+          }
+        },
+        {
+          "index": 9,
+          "text": "Size:",
+          "confidence": 0.860156238079071,
+          "bounds": {
+            "left": 602,
+            "top": 5,
+            "right": 659,
+            "bottom": 23
+          }
+        },
+        {
+          "index": 10,
+          "text": "1.0",
+          "confidence": 0.8463541865348816,
+          "bounds": {
+            "left": 663,
+            "top": 5,
+            "right": 687,
+            "bottom": 23
+          }
+        },
+        {
+          "index": 11,
+          "text": "P:0/1",
+          "confidence": 0.7640625238418579,
+          "bounds": {
+            "left": 3,
+            "top": 6,
+            "right": 60,
+            "bottom": 21
+          }
+        },
+        {
+          "index": 12,
+          "text": "X",
+          "confidence": 0.5625,
+          "bounds": {
+            "left": 411,
+            "top": 34,
+            "right": 431,
+            "bottom": 54
+          }
+        },
+        {
+          "index": 13,
+          "text": "MCP",
+          "confidence": 0.8697916865348816,
+          "bounds": {
+            "left": 106,
+            "top": 35,
+            "right": 158,
+            "bottom": 55
+          }
+        },
+        {
+          "index": 14,
+          "text": "运行中",
+          "confidence": 0.80078125,
+          "bounds": {
+            "left": 177,
+            "top": 35,
+            "right": 240,
+            "bottom": 55
+          }
+        },
+        {
+          "index": 15,
+          "text": "BJ",
+          "confidence": 0.927734375,
+          "bounds": {
+            "left": 643,
+            "top": 60,
+            "right": 689,
+            "bottom": 86
+          }
+        },
+        {
+          "index": 16,
+          "text": "VIP",
+          "confidence": 0.5911458134651184,
+          "bounds": {
+            "left": 20,
+            "top": 96,
+            "right": 75,
+            "bottom": 119
+          }
+        },
+        {
+          "index": 17,
+          "text": "V",
+          "confidence": 0.21484375,
+          "bounds": {
+            "left": 89,
+            "top": 99,
+            "right": 103,
+            "bottom": 120
+          }
+        },
+        {
+          "index": 18,
+          "text": "engines",
+          "confidence": 0.8962053656578064,
+          "bounds": {
+            "left": 109,
+            "top": 99,
+            "right": 233,
+            "bottom": 123
+          }
+        },
+        {
+          "index": 19,
+          "text": "12:06:12.934",
+          "confidence": 0.9404296875,
+          "bounds": {
+            "left": 321,
+            "top": 104,
+            "right": 432,
+            "bottom": 118
+          }
+        },
+        {
+          "index": 20,
+          "text": "领取奖励",
+          "confidence": 0.5205078125,
+          "bounds": {
+            "left": 566,
+            "top": 124,
+            "right": 654,
+            "bottom": 144
+          }
+        },
+        {
+          "index": 21,
+          "text": "V",
+          "confidence": 0.2109375,
+          "bounds": {
+            "left": 89,
+            "top": 134,
+            "right": 103,
+            "bottom": 155
+          }
+        },
+        {
+          "index": 22,
+          "text": "B#",
+          "confidence": 0.08984375,
+          "bounds": {
+            "left": 109,
+            "top": 134,
+            "right": 150,
+            "bottom": 156
+          }
+        },
+        {
+          "index": 23,
+          "text": "engines",
+          "confidence": 0.8465401530265808,
+          "bounds": {
+            "left": 158,
+            "top": 135,
+            "right": 232,
+            "bottom": 158
+          }
+        },
+        {
+          "index": 24,
+          "text": "12:00:32.825",
+          "confidence": 0.9554036259651184,
+          "bounds": {
+            "left": 320,
+            "top": 136,
+            "right": 430,
+            "bottom": 152
+          }
+        },
+        {
+          "index": 25,
+          "text": "强化攻击力(5/5)",
+          "confidence": 0.598437488079071,
+          "bounds": {
+            "left": 533,
+            "top": 162,
+            "right": 691,
+            "bottom": 188
+          }
+        },
+        {
+          "index": 26,
+          "text": "<调用engines",
+          "confidence": 0.801562488079071,
+          "bounds": {
+            "left": 88,
+            "top": 169,
+            "right": 232,
+            "bottom": 191
+          }
+        },
+        {
+          "index": 27,
+          "text": "11:57:13.912",
+          "confidence": 0.9108073115348816,
+          "bounds": {
+            "left": 321,
+            "top": 172,
+            "right": 432,
+            "bottom": 186
+          }
+        },
+        {
+          "index": 28,
+          "text": "O",
+          "confidence": 0.20703125,
+          "bounds": {
+            "left": 565,
+            "top": 200,
+            "right": 618,
+            "bottom": 230
+          }
+        },
+        {
+          "index": 29,
+          "text": "150",
+          "confidence": 0.8046875,
+          "bounds": {
+            "left": 624,
+            "top": 200,
+            "right": 658,
+            "bottom": 230
+          }
+        },
+        {
+          "index": 30,
+          "text": "点击挑战",
+          "confidence": 0.7626953125,
+          "bounds": {
+            "left": 314,
+            "top": 230,
+            "right": 404,
+            "bottom": 256
+          }
+        },
+        {
+          "index": 31,
+          "text": "放置奖励",
+          "confidence": 0.7333984375,
+          "bounds": {
+            "left": 297,
+            "top": 304,
+            "right": 420,
+            "bottom": 334
+          }
+        },
+        {
+          "index": 32,
+          "text": "收集24分钟",
+          "confidence": 0.4401041567325592,
+          "bounds": {
+            "left": 285,
+            "top": 357,
+            "right": 432,
+            "bottom": 390
+          }
+        },
+        {
+          "index": 33,
+          "text": "180/m",
+          "confidence": 0.6421874761581421,
+          "bounds": {
+            "left": 544,
+            "top": 406,
+            "right": 624,
+            "bottom": 433
+          }
+        },
+        {
+          "index": 34,
+          "text": "活动",
+          "confidence": 0.556640625,
+          "bounds": {
+            "left": 647,
+            "top": 411,
+            "right": 706,
+            "bottom": 429
+          }
+        },
+        {
+          "index": 35,
+          "text": "475A",
+          "confidence": 0.67578125,
+          "bounds": {
+            "left": 355,
+            "top": 439,
+            "right": 436,
+            "bottom": 461
+          }
+        },
+        {
+          "index": 36,
+          "text": "BJ",
+          "confidence": 0.8203125,
+          "bounds": {
+            "left": 667,
+            "top": 655,
+            "right": 726,
+            "bottom": 689
+          }
+        },
+        {
+          "index": 37,
+          "text": "获得额外奖励",
+          "confidence": 0.6393229365348816,
+          "bounds": {
+            "left": 139,
+            "top": 897,
+            "right": 317,
+            "bottom": 930
+          }
+        },
+        {
+          "index": 38,
+          "text": "-确定",
+          "confidence": 0.4674479067325592,
+          "bounds": {
+            "left": 452,
+            "top": 897,
+            "right": 522,
+            "bottom": 923
+          }
+        },
+        {
+          "index": 39,
+          "text": "强化",
+          "confidence": 0.466796875,
+          "bounds": {
+            "left": 541,
+            "top": 1000,
+            "right": 596,
+            "bottom": 1028
+          }
+        },
+        {
+          "index": 40,
+          "text": "100",
+          "confidence": 0.7565104365348816,
+          "bounds": {
+            "left": 182,
+            "top": 1030,
+            "right": 237,
+            "bottom": 1060
+          }
+        },
+        {
+          "index": 41,
+          "text": "O7",
+          "confidence": 0.443359375,
+          "bounds": {
+            "left": 545,
+            "top": 1032,
+            "right": 589,
+            "bottom": 1054
+          }
+        },
+        {
+          "index": 42,
+          "text": "Lv.l",
+          "confidence": 0.318359375,
+          "bounds": {
+            "left": 61,
+            "top": 1047,
+            "right": 100,
+            "bottom": 1067
+          }
+        },
+        {
+          "index": 43,
+          "text": "C",
+          "confidence": 0.5390625,
+          "bounds": {
+            "left": 248,
+            "top": 1152,
+            "right": 275,
+            "bottom": 1189
+          }
+        },
+        {
+          "index": 44,
+          "text": "角色",
+          "confidence": 0.6171875,
+          "bounds": {
+            "left": 33,
+            "top": 1231,
+            "right": 110,
+            "bottom": 1261
+          }
+        }
+      ],
+      "placement_reward_hits_exact": [
+        {
+          "index": 31,
+          "text": "放置奖励",
+          "confidence": 0.7333984375,
+          "bounds": {
+            "left": 297,
+            "top": 304,
+            "right": 420,
+            "bottom": 334
+          }
+        }
+      ],
+      "obtain_extra_hits_exact": [
+        {
+          "index": 37,
+          "text": "获得额外奖励",
+          "confidence": 0.6393229365348816,
+          "bounds": {
+            "left": 139,
+            "top": 897,
+            "right": 317,
+            "bottom": 930
+          }
+        }
+      ],
+      "confirm_hits_exact": [],
+      "extra_reward_title_hits_exact": [],
+      "free_hits_exact": [],
+      "placement_reward_unique": true,
+      "confirm_unique": false,
+      "obtain_extra_hit": true,
+      "placement_title_bounds_valid": true,
+      "confirm_bounds_valid": false,
+      "key_findings": {
+        "placement_reward": {
+          "text": "放置奖励",
+          "raw_index": 31,
+          "confidence": 0.7333984375,
+          "bounds": {
+            "left": 297,
+            "top": 304,
+            "right": 420,
+            "bottom": 334
+          },
+          "bounds_xyxy": [
+            297,
+            304,
+            420,
+            334
+          ],
+          "unique_exact_hit": true,
+          "bounds_valid": true
+        },
+        "obtain_extra": {
+          "text": "获得额外奖励",
+          "raw_index": 37,
+          "confidence": 0.6393229365348816,
+          "bounds": {
+            "left": 139,
+            "top": 897,
+            "right": 317,
+            "bottom": 930
+          },
+          "bounds_xyxy": [
+            139,
+            897,
+            317,
+            930
+          ],
+          "exact_hit": true
+        },
+        "confirm_raw": {
+          "text": "-确定",
+          "raw_index": 38,
+          "confidence": 0.4674479067325592,
+          "bounds": {
+            "left": 452,
+            "top": 897,
+            "right": 522,
+            "bottom": 923
+          },
+          "bounds_xyxy": [
+            452,
+            897,
+            522,
+            923
+          ],
+          "raw_text_preserved": true,
+          "note": "必须原样保留 OCR 原始文本‘-确定’，不得改写成‘确定’；该文本 trim 后不等于精确目标‘确定’，因此 confirmHitsExact=[]。"
+        },
+        "extra_reward_title_raw": {
+          "exact_hits": []
+        },
+        "free_raw": {
+          "exact_hits": []
+        }
+      },
+      "error": null
+    },
+    "pixel_diagnostic": {
+      "method": "离线只读诊断：对 p3435/placement-reward-confirm-before.png 使用绿色像素条件 g>140 且 g>r+20 且 g>b+50 在 ROI [360,850,620,975] 扫描；仅作为本次安全停止后的诊断证据，不视为点击授权或点击成功。",
+      "measured_green_button_bbox_xyxy": [
+        386,
+        873,
+        594,
+        950
+      ],
+      "green_pixel_count": 13973,
+      "ocr_confirm_bounds_xyxy": [
+        452,
+        897,
+        522,
+        923
+      ],
+      "ocr_bounds_fully_inside_button": true,
+      "margins_px": {
+        "left": 66,
+        "top": 24,
+        "right": 72,
+        "bottom": 27
+      },
+      "candidate_coordinates": [
+        488,
+        910
+      ],
+      "candidate_inside_green_button": true,
+      "candidate_inside_ocr_bounds": true,
+      "candidate_is_executed_coordinate": false,
+      "note": "脚本因 OCR 严格门禁失败在 targetCheck 前停止，未在设备端执行像素扫描与 targetCheck；上述 bbox 为离线诊断结果。候选点(488,910)仅作位置合理性诊断，不是已执行坐标。"
+    },
+    "click": {
+      "clickAttempted": false,
+      "clickCallCount": 0,
+      "clickReturn": null,
+      "clickError": null,
+      "api": "未调用 inputTools",
+      "retry_count": 0,
+      "supplementary_click_count": 0,
+      "game_input_count": 0,
+      "click_coordinates_executed": null,
+      "candidate_coordinates_not_executed": [
+        488,
+        910
+      ],
+      "note": "零点击；未调用 inputTools(488,910) 或任何其他输入 API。"
+    },
+    "after": {
+      "attempted": false,
+      "capture_attempted": false,
+      "screenshot_device_path": null,
+      "screenshot_workspace": null,
+      "ocr_attempted": false,
+      "note": "点击未发生，因此未执行点击后截图/OCR；无 after 截图、无 diff/MAE/identical 数据，不得虚构。"
+    },
+    "release": {
+      "beforeOcrSessionReleaseStatus": "RELEASED_OK",
+      "afterOcrSessionReleaseStatus": "NOT_CREATED",
+      "cropCreated": false,
+      "cropRecycleStatus": "NOT_CREATED",
+      "errors": [],
+      "original_capture_recycled": false,
+      "note": "全屏 OCR 未创建 crop；before OCR session 已成功释放，after OCR session 未创建；脚本未调用任何 capture recycle。"
+    },
+    "safety_lock": {
+      "REAL_CLICK_ONCE_AUTHORIZED_assignment_false_count": 1,
+      "REAL_CLICK_ONCE_AUTHORIZED_assignment_true_count": 0,
+      "PREFLIGHT_ONLY_assignment_true_count": 1,
+      "PREFLIGHT_ONLY_assignment_false_count": 0,
+      "inputTools_call_count_in_main": 1,
+      "comparison_not_equal_lines": [
+        "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+      ],
+      "production_files_unchanged": true
+    },
+    "historical_evidence_preserved": true,
+    "note": "Phase 3.4.35 执行一次临时脚本，executionId=9，durationMs=14815，status=finished；点击前 ADB/脚本门禁确认前台游戏与放置奖励弹窗；全屏 OCR 45 项：放置奖励唯一命中 conf 0.7333984375 bounds[297,304,420,334]，获得额外奖励命中 conf 0.6393229365348816 bounds[139,897,317,930]，‘确定’OCR 原始文本为‘-确定’ conf 0.4674479067325592 bounds[452,897,522,923]，严格精确匹配失败 confirmHitsExact=[]；脚本在进入点击前安全停止，clickAttempted=false、clickCallCount=0、游戏输入0、点击0、重试0；未执行点击后截图/OCR；OCR session 释放成功、crop 未创建；临时脚本已从设备删除；前后七文件门禁通过，生产代码未改；游戏仍停留‘放置奖励’弹窗，未执行任何真实游戏输入。"
   }
 }
