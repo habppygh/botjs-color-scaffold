@@ -1,12 +1,12 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.42",
-  "revision_name": "领取后奖励面板局部OCR只读复核（原图SHA校验通过，clip530/110/170/130，OCR原始3项；严格仅命中“任务3”，“强化生命(1/5)”为“强化生命5)”，“红宝石150”仅“150”，最终PANEL_OCR_PARTIAL待复核）",
-  "previous_revision": "3.4.41",
-  "previous_revision_name": "领取奖励后主界面状态只读复核（一次截图+一次全屏OCR；严格仅命中“任务3”，“强化生命(1/5)”OCR为“强化生命s)”，“250”OCR为“2501”，最终POST_CLAIM_STATE_PARTIAL待复核）",
-  "previous_status": "POST_CLAIM_STATE_PARTIAL_PENDING_REVIEW",
+  "revision": "3.4.45",
+  "revision_name": "领取后奖励面板三帧只读稳定性采样（三帧同次执行，4 ROI逐像素三帧完全一致；B文字/C数字/D红宝石图标均筛出稳定颜色候选，未做Helper验证未点击）",
+  "previous_revision": "3.4.42",
+  "previous_revision_name": "领取后奖励面板局部OCR只读复核（原图SHA校验通过，clip530/110/170/130，OCR原始3项；严格仅命中“任务3”，“强化生命(1/5)”为“强化生命5)”，“红宝石150”仅“150”，最终PANEL_OCR_PARTIAL待复核）",
+  "previous_status": "PANEL_OCR_PARTIAL_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "PANEL_OCR_PARTIAL_PENDING_REVIEW",
+  "status": "PARTIAL_STABLE_FEATURES_PENDING_REVIEW",
   "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T13:50:17+08:00",
+  "generated_at": "2027-01-02T14:23:56+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -21209,6 +21209,4384 @@
       "game_input_or_click": 0,
       "retry_or_manual_remedy": 0,
       "note": "唯一一次局部OCR原始3项全部保存；严格完整匹配仅命中“任务3”。局部OCR将生命行识别为“强化生命5)”(无字符(1/)，红宝石图标+150仅识别为“150”，因此目标“强化生命(1/5)”与“红宝石150”严格匹配0，最终PANEL_OCR_PARTIAL。未重试未调参未拼接；会话释放与两图recycle均成功、无新截图零输入、前后门禁PASS、临时脚本DELETED_OK、无残留引擎，设备已停止等待复核。"
+    }
+  },
+  "phase_3445_post_claim_panel_three_frame_stability_sampling": {
+    "phase": "3.4.45",
+    "name": "领取后奖励面板三帧图像稳定性只读采样",
+    "status": "PARTIAL_STABLE_FEATURES",
+    "archive_status": "PARTIAL_STABLE_FEATURES_PENDING_REVIEW",
+    "baseline_head": "0e9073be6fd752d1b3c992f14c61302e1dfdaeb3",
+    "authorization_basis": "ChatGPT Phase 3.4.45 任务书：最多三张同一次连续执行PNG，约500ms间隔，逐张images.read提取固定ROI像素后立即recycle；只读像素稳定性统计，禁止输入/点击/OCR/找色/模板/生产修改。",
+    "scope": {
+      "mode": "READONLY_POST_CLAIM_THREE_FRAME_STABILITY_SAMPLING_NO_INPUT_NO_OCR_NO_FIND_NO_HELPER",
+      "capture_frames_max": 3,
+      "capture_frames_actual": 3,
+      "requested_interval_ms": 500,
+      "roi_definition_source": "ChatGPT任务书固定绝对坐标，未移动/未扩大ROI",
+      "new_production_modules": 0,
+      "production_files_modified": 0,
+      "zip_created": false
+    },
+    "environment_gates": {
+      "pre_gate_pass": true,
+      "pre_gate_generated_at": "2027-01-02T14:20:05.0049161+08:00",
+      "pre_top_resumed_activity": "topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}\n  ResumedActivity: ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+      "pre_sha_7_files_match": true,
+      "pre_main_lock": {
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+        "assignment_PREFLIGHT_ONLY_true_count": 1,
+        "assignment_PREFLIGHT_ONLY_false_count": 0,
+        "inputTools_call_count": 1,
+        "comparison_not_equal_lines": [
+          "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+        ]
+      },
+      "pre_botjs_version_1_0_5_code_10005": true,
+      "pre_wm_size_720x1280": true,
+      "engines_list_before": {
+        "count": 0,
+        "executions": []
+      },
+      "post_gate_pass": true,
+      "post_gate_generated_at": "2027-01-02T14:20:45.9829172+08:00",
+      "post_top_resumed_activity": "topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}\n  ResumedActivity: ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+      "post_sha_7_files_match": true,
+      "post_main_lock": {
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+        "assignment_PREFLIGHT_ONLY_true_count": 1,
+        "assignment_PREFLIGHT_ONLY_false_count": 0,
+        "inputTools_call_count": 1,
+        "comparison_not_equal_lines": [
+          "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+        ]
+      },
+      "engines_list_after": {
+        "count": 0,
+        "executions": []
+      },
+      "auto_permission": {
+        "ensureScreenCaptureCalls": 1,
+        "initial_permission_state": "NOT_GRANTED",
+        "auto_js_invoked": true,
+        "auto_js_found_button": "立即开始",
+        "auto_js_click_result": true,
+        "auto_js_returned_true": true,
+        "system_auth_click_count": 1,
+        "game_click_from_auto_permission": 0
+      },
+      "runtime_activity_diagnostic_note": "auto.js 自动点击系统“立即开始”后，脚本内 currentPackage 始终为 com.ninestudio.qycs.cn；currentActivity 在授权交接窗口返回 com.android.systemui.media.MediaProjectionPermissionActivity。三张实际截图均为干净游戏画面无系统弹窗，post-gate dumpsys topResumedActivity/ResumedActivity 恢复为游戏 AppActivity；与 Phase 3.4.40.3 历史结论一致，currentActivity 仅诊断不作为阻塞条件。"
+    },
+    "execution": {
+      "engine": "rhino",
+      "execution_id": 22,
+      "status": "finished",
+      "duration_ms": 12613,
+      "console_count": 38,
+      "script_temp_path_device": "/storage/emulated/0/botjs/mcp/phase-3445-post-claim-panel-three-frame-stability-sampling.js",
+      "script_sha256_local": "e7c736939acc0ee486eedc5e400d5ab9373d5eac74a5a6b3ae8824d92abe07bc",
+      "device_script_sha256_matched": true,
+      "temporary_script_deleted": true,
+      "delete_post_check": "NOT_FOUND"
+    },
+    "frames": [
+      {
+        "order": 1,
+        "device_path": "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame1.png",
+        "capture_started_at": "2027-01-02T06:20:38.710Z",
+        "capture_start_epoch_ms": 1798870838710,
+        "saved_at": "2027-01-02T06:20:39.272Z",
+        "saved_epoch_ms_raw_field_savedElapsedMs": 1798870839272,
+        "save_duration_ms_calculated": 562,
+        "interval_from_previous_capture_start_ms": null,
+        "width": 720,
+        "height": 1280,
+        "save_result": true,
+        "device_file_bytes": 592755,
+        "device_sha256": "08d012ca93abf5192de00fcb041916e70b13dd133ad21eb3a37ae6664ba6b495",
+        "host_file_bytes": 592755,
+        "host_sha256": "08d012ca93abf5192de00fcb041916e70b13dd133ad21eb3a37ae6664ba6b495",
+        "host_device_bytes_match": true,
+        "host_device_sha256_match": true,
+        "package_after": "com.ninestudio.qycs.cn",
+        "activity_after_runtime_diagnostic": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "status": "PASS"
+      },
+      {
+        "order": 2,
+        "device_path": "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame2.png",
+        "capture_started_at": "2027-01-02T06:20:39.282Z",
+        "capture_start_epoch_ms": 1798870839282,
+        "saved_at": "2027-01-02T06:20:39.769Z",
+        "saved_epoch_ms_raw_field_savedElapsedMs": 1798870839769,
+        "save_duration_ms_calculated": 487,
+        "interval_from_previous_capture_start_ms": 572,
+        "width": 720,
+        "height": 1280,
+        "save_result": true,
+        "device_file_bytes": 604680,
+        "device_sha256": "6a589ad655e7cb0d3229ac3142c77e8e02690a01ab3d573a2583f35fd7b56808",
+        "host_file_bytes": 604680,
+        "host_sha256": "6a589ad655e7cb0d3229ac3142c77e8e02690a01ab3d573a2583f35fd7b56808",
+        "host_device_bytes_match": true,
+        "host_device_sha256_match": true,
+        "package_after": "com.ninestudio.qycs.cn",
+        "activity_after_runtime_diagnostic": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "status": "PASS"
+      },
+      {
+        "order": 3,
+        "device_path": "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame3.png",
+        "capture_started_at": "2027-01-02T06:20:39.793Z",
+        "capture_start_epoch_ms": 1798870839793,
+        "saved_at": "2027-01-02T06:20:40.327Z",
+        "saved_epoch_ms_raw_field_savedElapsedMs": 1798870840327,
+        "save_duration_ms_calculated": 534,
+        "interval_from_previous_capture_start_ms": 511,
+        "width": 720,
+        "height": 1280,
+        "save_result": true,
+        "device_file_bytes": 578685,
+        "device_sha256": "9a42d6c73b2501e22e1316e379881a01e738439e20a1a7f355e40cb565052ec1",
+        "host_file_bytes": 578685,
+        "host_sha256": "9a42d6c73b2501e22e1316e379881a01e738439e20a1a7f355e40cb565052ec1",
+        "host_device_bytes_match": true,
+        "host_device_sha256_match": true,
+        "package_after": "com.ninestudio.qycs.cn",
+        "activity_after_runtime_diagnostic": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "status": "PASS"
+      }
+    ],
+    "roi_overlap_check": [
+      {
+        "pair": "A-B",
+        "overlaps": false,
+        "intersectionXYWH": null,
+        "intersectionPixelCount": 0
+      },
+      {
+        "pair": "A-C",
+        "overlaps": false,
+        "intersectionXYWH": null,
+        "intersectionPixelCount": 0
+      },
+      {
+        "pair": "A-D",
+        "overlaps": false,
+        "intersectionXYWH": null,
+        "intersectionPixelCount": 0
+      },
+      {
+        "pair": "B-C",
+        "overlaps": false,
+        "intersectionXYWH": null,
+        "intersectionPixelCount": 0
+      },
+      {
+        "pair": "B-D",
+        "overlaps": false,
+        "intersectionXYWH": null,
+        "intersectionPixelCount": 0
+      },
+      {
+        "pair": "C-D",
+        "overlaps": true,
+        "intersectionXYWH": [
+          605,
+          198,
+          5,
+          35
+        ],
+        "intersectionPixelCount": 175
+      }
+    ],
+    "rois": [
+      {
+        "id": "A",
+        "label": "任务3控制",
+        "absolute_region_xywh": [
+          570,
+          118,
+          85,
+          35
+        ],
+        "absolute_region_xyxy": [
+          570,
+          118,
+          655,
+          153
+        ],
+        "total_pixel_count": 2975,
+        "stable_exact_count": 2975,
+        "stable_exact_ratio": 1,
+        "stable_le2_count": 2975,
+        "stable_le2_ratio": 1,
+        "unstable_gt20_count": 0,
+        "unstable_gt20_ratio": 0,
+        "max_observed_channel_diff": 0,
+        "distinct_stable_canonical_color_count": 458,
+        "distinct_stable_three_frame_color_count": 458,
+        "stable_canonical_color_top10": [
+          {
+            "frame0Hex": "#2e594f",
+            "pointCount": 301,
+            "ratioAmongRegionPixels": 0.1011764705882353,
+            "ratioAmongStableLe2Pixels": 0.1011764705882353
+          },
+          {
+            "frame0Hex": "#2c564f",
+            "pointCount": 300,
+            "ratioAmongRegionPixels": 0.10084033613445378,
+            "ratioAmongStableLe2Pixels": 0.10084033613445378
+          },
+          {
+            "frame0Hex": "#2f5b4e",
+            "pointCount": 247,
+            "ratioAmongRegionPixels": 0.08302521008403362,
+            "ratioAmongStableLe2Pixels": 0.08302521008403362
+          },
+          {
+            "frame0Hex": "#000000",
+            "pointCount": 233,
+            "ratioAmongRegionPixels": 0.07831932773109243,
+            "ratioAmongStableLe2Pixels": 0.07831932773109243
+          },
+          {
+            "frame0Hex": "#2f594e",
+            "pointCount": 161,
+            "ratioAmongRegionPixels": 0.05411764705882353,
+            "ratioAmongStableLe2Pixels": 0.05411764705882353
+          },
+          {
+            "frame0Hex": "#2c5450",
+            "pointCount": 105,
+            "ratioAmongRegionPixels": 0.03529411764705882,
+            "ratioAmongStableLe2Pixels": 0.03529411764705882
+          },
+          {
+            "frame0Hex": "#e2e2e2",
+            "pointCount": 85,
+            "ratioAmongRegionPixels": 0.02857142857142857,
+            "ratioAmongStableLe2Pixels": 0.02857142857142857
+          },
+          {
+            "frame0Hex": "#576f7e",
+            "pointCount": 82,
+            "ratioAmongRegionPixels": 0.027563025210084035,
+            "ratioAmongStableLe2Pixels": 0.027563025210084035
+          },
+          {
+            "frame0Hex": "#2c5550",
+            "pointCount": 80,
+            "ratioAmongRegionPixels": 0.02689075630252101,
+            "ratioAmongStableLe2Pixels": 0.02689075630252101
+          },
+          {
+            "frame0Hex": "#2d574f",
+            "pointCount": 44,
+            "ratioAmongRegionPixels": 0.014789915966386555,
+            "ratioAmongStableLe2Pixels": 0.014789915966386555
+          }
+        ],
+        "stable_three_frame_color_frequency_top10": [
+          {
+            "hex": "#2e594f",
+            "observationCountAcross3Frames": 903,
+            "ratioAmongStableLe2FrameObservations": 0.1011764705882353,
+            "ratioAmongRegionPixelCount": 0.3035294117647059
+          },
+          {
+            "hex": "#2c564f",
+            "observationCountAcross3Frames": 900,
+            "ratioAmongStableLe2FrameObservations": 0.10084033613445378,
+            "ratioAmongRegionPixelCount": 0.3025210084033613
+          },
+          {
+            "hex": "#2f5b4e",
+            "observationCountAcross3Frames": 741,
+            "ratioAmongStableLe2FrameObservations": 0.08302521008403362,
+            "ratioAmongRegionPixelCount": 0.24907563025210083
+          },
+          {
+            "hex": "#000000",
+            "observationCountAcross3Frames": 699,
+            "ratioAmongStableLe2FrameObservations": 0.07831932773109243,
+            "ratioAmongRegionPixelCount": 0.23495798319327732
+          },
+          {
+            "hex": "#2f594e",
+            "observationCountAcross3Frames": 483,
+            "ratioAmongStableLe2FrameObservations": 0.05411764705882353,
+            "ratioAmongRegionPixelCount": 0.1623529411764706
+          },
+          {
+            "hex": "#2c5450",
+            "observationCountAcross3Frames": 315,
+            "ratioAmongStableLe2FrameObservations": 0.03529411764705882,
+            "ratioAmongRegionPixelCount": 0.10588235294117647
+          },
+          {
+            "hex": "#e2e2e2",
+            "observationCountAcross3Frames": 255,
+            "ratioAmongStableLe2FrameObservations": 0.02857142857142857,
+            "ratioAmongRegionPixelCount": 0.08571428571428572
+          },
+          {
+            "hex": "#576f7e",
+            "observationCountAcross3Frames": 246,
+            "ratioAmongStableLe2FrameObservations": 0.027563025210084035,
+            "ratioAmongRegionPixelCount": 0.0826890756302521
+          },
+          {
+            "hex": "#2c5550",
+            "observationCountAcross3Frames": 240,
+            "ratioAmongStableLe2FrameObservations": 0.02689075630252101,
+            "ratioAmongRegionPixelCount": 0.08067226890756303
+          },
+          {
+            "hex": "#2d574f",
+            "observationCountAcross3Frames": 132,
+            "ratioAmongStableLe2FrameObservations": 0.014789915966386555,
+            "ratioAmongRegionPixelCount": 0.044369747899159664
+          }
+        ],
+        "warm_feature": {
+          "rule": "stable且 frame0 RGB 满足 R>=G>=B、R>35、R-B>=15（历史暖色文字/描边筛选）",
+          "warm_stable_point_count": 4,
+          "warm_stable_ratio_region": 0.0013445378151260505,
+          "top_warm_color_point_count": 4,
+          "stable_warm_color_frequency_top10": [
+            {
+              "frame0Hex": "#ff0000",
+              "pointCount": 4,
+              "ratioAmongRegionPixels": 0.0013445378151260505,
+              "ratioAmongWarmStablePoints": 1,
+              "observedMaxChannelDiff": 0
+            }
+          ],
+          "stable_warm_candidate_points_first10": [
+            {
+              "absolute": [
+                612,
+                134
+              ],
+              "framesHex": [
+                "#ff0000",
+                "#ff0000",
+                "#ff0000"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "frame0Hex": "#ff0000",
+              "frame0ColorPointCountAmongStableSet": 4,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                611,
+                134
+              ],
+              "framesHex": [
+                "#ff0000",
+                "#ff0000",
+                "#ff0000"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "frame0Hex": "#ff0000",
+              "frame0ColorPointCountAmongStableSet": 4,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                612,
+                133
+              ],
+              "framesHex": [
+                "#ff0000",
+                "#ff0000",
+                "#ff0000"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "frame0Hex": "#ff0000",
+              "frame0ColorPointCountAmongStableSet": 4,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                611,
+                133
+              ],
+              "framesHex": [
+                "#ff0000",
+                "#ff0000",
+                "#ff0000"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ],
+                [
+                  255,
+                  0,
+                  0
+                ]
+              ],
+              "frame0Hex": "#ff0000",
+              "frame0ColorPointCountAmongStableSet": 4,
+              "maxChannelDiff": 0
+            }
+          ]
+        },
+        "bright_feature": {
+          "rule": "stable且 frame0 RGB 的 max(R,G,B)>=120（辅助观察白色/亮色数字或笔画，避开深色面板底）",
+          "bright_stable_point_count": 645,
+          "bright_stable_ratio_region": 0.21680672268907564,
+          "top_bright_color_point_count": 85,
+          "stable_bright_color_frequency_top10": [
+            {
+              "frame0Hex": "#e2e2e2",
+              "pointCount": 85,
+              "ratioAmongRegionPixels": 0.02857142857142857,
+              "ratioAmongBrightStablePoints": 0.13178294573643412,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#576f7e",
+              "pointCount": 82,
+              "ratioAmongRegionPixels": 0.027563025210084035,
+              "ratioAmongBrightStablePoints": 0.12713178294573643,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#58667b",
+              "pointCount": 31,
+              "ratioAmongRegionPixels": 0.010420168067226891,
+              "ratioAmongBrightStablePoints": 0.04806201550387597,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#e1e1e1",
+              "pointCount": 21,
+              "ratioAmongRegionPixels": 0.007058823529411765,
+              "ratioAmongBrightStablePoints": 0.03255813953488372,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#e0e0e0",
+              "pointCount": 18,
+              "ratioAmongRegionPixels": 0.006050420168067227,
+              "ratioAmongBrightStablePoints": 0.027906976744186046,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#6c737e",
+              "pointCount": 17,
+              "ratioAmongRegionPixels": 0.005714285714285714,
+              "ratioAmongBrightStablePoints": 0.02635658914728682,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#dddddd",
+              "pointCount": 15,
+              "ratioAmongRegionPixels": 0.005042016806722689,
+              "ratioAmongBrightStablePoints": 0.023255813953488372,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#6b737e",
+              "pointCount": 13,
+              "ratioAmongRegionPixels": 0.004369747899159664,
+              "ratioAmongBrightStablePoints": 0.020155038759689922,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#dfdfdf",
+              "pointCount": 12,
+              "ratioAmongRegionPixels": 0.004033613445378151,
+              "ratioAmongBrightStablePoints": 0.018604651162790697,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#9a9a9a",
+              "pointCount": 11,
+              "ratioAmongRegionPixels": 0.0036974789915966387,
+              "ratioAmongBrightStablePoints": 0.017054263565891473,
+              "observedMaxChannelDiff": 0
+            }
+          ],
+          "stable_bright_candidate_points_first10": [
+            {
+              "absolute": [
+                612,
+                136
+              ],
+              "framesHex": [
+                "#e2e2e2",
+                "#e2e2e2",
+                "#e2e2e2"
+              ],
+              "framesRGB": [
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ]
+              ],
+              "frame0Hex": "#e2e2e2",
+              "frame0ColorPointCountAmongStableSet": 85,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                615,
+                136
+              ],
+              "framesHex": [
+                "#e2e2e2",
+                "#e2e2e2",
+                "#e2e2e2"
+              ],
+              "framesRGB": [
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ]
+              ],
+              "frame0Hex": "#e2e2e2",
+              "frame0ColorPointCountAmongStableSet": 85,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                616,
+                133
+              ],
+              "framesHex": [
+                "#e2e2e2",
+                "#e2e2e2",
+                "#e2e2e2"
+              ],
+              "framesRGB": [
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ]
+              ],
+              "frame0Hex": "#e2e2e2",
+              "frame0ColorPointCountAmongStableSet": 85,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                612,
+                129
+              ],
+              "framesHex": [
+                "#e2e2e2",
+                "#e2e2e2",
+                "#e2e2e2"
+              ],
+              "framesRGB": [
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ]
+              ],
+              "frame0Hex": "#e2e2e2",
+              "frame0ColorPointCountAmongStableSet": 85,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                618,
+                136
+              ],
+              "framesHex": [
+                "#e2e2e2",
+                "#e2e2e2",
+                "#e2e2e2"
+              ],
+              "framesRGB": [
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ]
+              ],
+              "frame0Hex": "#e2e2e2",
+              "frame0ColorPointCountAmongStableSet": 85,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                619,
+                133
+              ],
+              "framesHex": [
+                "#e2e2e2",
+                "#e2e2e2",
+                "#e2e2e2"
+              ],
+              "framesRGB": [
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ]
+              ],
+              "frame0Hex": "#e2e2e2",
+              "frame0ColorPointCountAmongStableSet": 85,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                604,
+                134
+              ],
+              "framesHex": [
+                "#e2e2e2",
+                "#e2e2e2",
+                "#e2e2e2"
+              ],
+              "framesRGB": [
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ]
+              ],
+              "frame0Hex": "#e2e2e2",
+              "frame0ColorPointCountAmongStableSet": 85,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                621,
+                136
+              ],
+              "framesHex": [
+                "#e2e2e2",
+                "#e2e2e2",
+                "#e2e2e2"
+              ],
+              "framesRGB": [
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ]
+              ],
+              "frame0Hex": "#e2e2e2",
+              "frame0ColorPointCountAmongStableSet": 85,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                604,
+                141
+              ],
+              "framesHex": [
+                "#e2e2e2",
+                "#e2e2e2",
+                "#e2e2e2"
+              ],
+              "framesRGB": [
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ]
+              ],
+              "frame0Hex": "#e2e2e2",
+              "frame0ColorPointCountAmongStableSet": 85,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                601,
+                134
+              ],
+              "framesHex": [
+                "#e2e2e2",
+                "#e2e2e2",
+                "#e2e2e2"
+              ],
+              "framesRGB": [
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ],
+                [
+                  226,
+                  226,
+                  226
+                ]
+              ],
+              "frame0Hex": "#e2e2e2",
+              "frame0ColorPointCountAmongStableSet": 85,
+              "maxChannelDiff": 0
+            }
+          ]
+        },
+        "content_relevant_stable_candidate_points_first5": [
+          {
+            "absolute": [
+              612,
+              136
+            ],
+            "framesHex": [
+              "#e2e2e2",
+              "#e2e2e2",
+              "#e2e2e2"
+            ],
+            "framesRGB": [
+              [
+                226,
+                226,
+                226
+              ],
+              [
+                226,
+                226,
+                226
+              ],
+              [
+                226,
+                226,
+                226
+              ]
+            ],
+            "frame0Hex": "#e2e2e2",
+            "frame0ColorPointCountAmongStableSet": 85,
+            "maxChannelDiff": 0
+          },
+          {
+            "absolute": [
+              615,
+              136
+            ],
+            "framesHex": [
+              "#e2e2e2",
+              "#e2e2e2",
+              "#e2e2e2"
+            ],
+            "framesRGB": [
+              [
+                226,
+                226,
+                226
+              ],
+              [
+                226,
+                226,
+                226
+              ],
+              [
+                226,
+                226,
+                226
+              ]
+            ],
+            "frame0Hex": "#e2e2e2",
+            "frame0ColorPointCountAmongStableSet": 85,
+            "maxChannelDiff": 0
+          },
+          {
+            "absolute": [
+              616,
+              133
+            ],
+            "framesHex": [
+              "#e2e2e2",
+              "#e2e2e2",
+              "#e2e2e2"
+            ],
+            "framesRGB": [
+              [
+                226,
+                226,
+                226
+              ],
+              [
+                226,
+                226,
+                226
+              ],
+              [
+                226,
+                226,
+                226
+              ]
+            ],
+            "frame0Hex": "#e2e2e2",
+            "frame0ColorPointCountAmongStableSet": 85,
+            "maxChannelDiff": 0
+          },
+          {
+            "absolute": [
+              612,
+              129
+            ],
+            "framesHex": [
+              "#e2e2e2",
+              "#e2e2e2",
+              "#e2e2e2"
+            ],
+            "framesRGB": [
+              [
+                226,
+                226,
+                226
+              ],
+              [
+                226,
+                226,
+                226
+              ],
+              [
+                226,
+                226,
+                226
+              ]
+            ],
+            "frame0Hex": "#e2e2e2",
+            "frame0ColorPointCountAmongStableSet": 85,
+            "maxChannelDiff": 0
+          },
+          {
+            "absolute": [
+              618,
+              136
+            ],
+            "framesHex": [
+              "#e2e2e2",
+              "#e2e2e2",
+              "#e2e2e2"
+            ],
+            "framesRGB": [
+              [
+                226,
+                226,
+                226
+              ],
+              [
+                226,
+                226,
+                226
+              ],
+              [
+                226,
+                226,
+                226
+              ]
+            ],
+            "frame0Hex": "#e2e2e2",
+            "frame0ColorPointCountAmongStableSet": 85,
+            "maxChannelDiff": 0
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "label": "强化生命文字行",
+        "absolute_region_xywh": [
+          540,
+          155,
+          150,
+          40
+        ],
+        "absolute_region_xyxy": [
+          540,
+          155,
+          690,
+          195
+        ],
+        "total_pixel_count": 6000,
+        "stable_exact_count": 6000,
+        "stable_exact_ratio": 1,
+        "stable_le2_count": 6000,
+        "stable_le2_ratio": 1,
+        "unstable_gt20_count": 0,
+        "unstable_gt20_ratio": 0,
+        "max_observed_channel_diff": 0,
+        "distinct_stable_canonical_color_count": 969,
+        "distinct_stable_three_frame_color_count": 969,
+        "stable_canonical_color_top10": [
+          {
+            "frame0Hex": "#000000",
+            "pointCount": 978,
+            "ratioAmongRegionPixels": 0.163,
+            "ratioAmongStableLe2Pixels": 0.163
+          },
+          {
+            "frame0Hex": "#ffffff",
+            "pointCount": 493,
+            "ratioAmongRegionPixels": 0.08216666666666667,
+            "ratioAmongStableLe2Pixels": 0.08216666666666667
+          },
+          {
+            "frame0Hex": "#336154",
+            "pointCount": 130,
+            "ratioAmongRegionPixels": 0.021666666666666667,
+            "ratioAmongStableLe2Pixels": 0.021666666666666667
+          },
+          {
+            "frame0Hex": "#2e594f",
+            "pointCount": 129,
+            "ratioAmongRegionPixels": 0.0215,
+            "ratioAmongStableLe2Pixels": 0.0215
+          },
+          {
+            "frame0Hex": "#2c564f",
+            "pointCount": 118,
+            "ratioAmongRegionPixels": 0.019666666666666666,
+            "ratioAmongStableLe2Pixels": 0.019666666666666666
+          },
+          {
+            "frame0Hex": "#315d4f",
+            "pointCount": 114,
+            "ratioAmongRegionPixels": 0.019,
+            "ratioAmongStableLe2Pixels": 0.019
+          },
+          {
+            "frame0Hex": "#2d5751",
+            "pointCount": 105,
+            "ratioAmongRegionPixels": 0.0175,
+            "ratioAmongStableLe2Pixels": 0.0175
+          },
+          {
+            "frame0Hex": "#2f5b52",
+            "pointCount": 105,
+            "ratioAmongRegionPixels": 0.0175,
+            "ratioAmongStableLe2Pixels": 0.0175
+          },
+          {
+            "frame0Hex": "#6c737e",
+            "pointCount": 87,
+            "ratioAmongRegionPixels": 0.0145,
+            "ratioAmongStableLe2Pixels": 0.0145
+          },
+          {
+            "frame0Hex": "#6b737e",
+            "pointCount": 77,
+            "ratioAmongRegionPixels": 0.012833333333333334,
+            "ratioAmongStableLe2Pixels": 0.012833333333333334
+          }
+        ],
+        "stable_three_frame_color_frequency_top10": [
+          {
+            "hex": "#000000",
+            "observationCountAcross3Frames": 2934,
+            "ratioAmongStableLe2FrameObservations": 0.163,
+            "ratioAmongRegionPixelCount": 0.489
+          },
+          {
+            "hex": "#ffffff",
+            "observationCountAcross3Frames": 1479,
+            "ratioAmongStableLe2FrameObservations": 0.08216666666666667,
+            "ratioAmongRegionPixelCount": 0.2465
+          },
+          {
+            "hex": "#336154",
+            "observationCountAcross3Frames": 390,
+            "ratioAmongStableLe2FrameObservations": 0.021666666666666667,
+            "ratioAmongRegionPixelCount": 0.065
+          },
+          {
+            "hex": "#2e594f",
+            "observationCountAcross3Frames": 387,
+            "ratioAmongStableLe2FrameObservations": 0.0215,
+            "ratioAmongRegionPixelCount": 0.0645
+          },
+          {
+            "hex": "#2c564f",
+            "observationCountAcross3Frames": 354,
+            "ratioAmongStableLe2FrameObservations": 0.019666666666666666,
+            "ratioAmongRegionPixelCount": 0.059
+          },
+          {
+            "hex": "#315d4f",
+            "observationCountAcross3Frames": 342,
+            "ratioAmongStableLe2FrameObservations": 0.019,
+            "ratioAmongRegionPixelCount": 0.057
+          },
+          {
+            "hex": "#2d5751",
+            "observationCountAcross3Frames": 315,
+            "ratioAmongStableLe2FrameObservations": 0.0175,
+            "ratioAmongRegionPixelCount": 0.0525
+          },
+          {
+            "hex": "#2f5b52",
+            "observationCountAcross3Frames": 315,
+            "ratioAmongStableLe2FrameObservations": 0.0175,
+            "ratioAmongRegionPixelCount": 0.0525
+          },
+          {
+            "hex": "#6c737e",
+            "observationCountAcross3Frames": 261,
+            "ratioAmongStableLe2FrameObservations": 0.0145,
+            "ratioAmongRegionPixelCount": 0.0435
+          },
+          {
+            "hex": "#6b737e",
+            "observationCountAcross3Frames": 231,
+            "ratioAmongStableLe2FrameObservations": 0.012833333333333334,
+            "ratioAmongRegionPixelCount": 0.0385
+          }
+        ],
+        "warm_feature": {
+          "rule": "stable且 frame0 RGB 满足 R>=G>=B、R>35、R-B>=15（历史暖色文字/描边筛选）",
+          "warm_stable_point_count": 513,
+          "warm_stable_ratio_region": 0.0855,
+          "top_warm_color_point_count": 66,
+          "stable_warm_color_frequency_top10": [
+            {
+              "frame0Hex": "#6f621d",
+              "pointCount": 66,
+              "ratioAmongRegionPixels": 0.011,
+              "ratioAmongWarmStablePoints": 0.1286549707602339,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#6b5f1d",
+              "pointCount": 55,
+              "ratioAmongRegionPixels": 0.009166666666666667,
+              "ratioAmongWarmStablePoints": 0.10721247563352826,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#685d1d",
+              "pointCount": 30,
+              "ratioAmongRegionPixels": 0.005,
+              "ratioAmongWarmStablePoints": 0.05847953216374269,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#64591d",
+              "pointCount": 20,
+              "ratioAmongRegionPixels": 0.0033333333333333335,
+              "ratioAmongWarmStablePoints": 0.03898635477582846,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#6d611d",
+              "pointCount": 18,
+              "ratioAmongRegionPixels": 0.003,
+              "ratioAmongWarmStablePoints": 0.03508771929824561,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#665b1d",
+              "pointCount": 17,
+              "ratioAmongRegionPixels": 0.0028333333333333335,
+              "ratioAmongWarmStablePoints": 0.03313840155945419,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#6c601d",
+              "pointCount": 16,
+              "ratioAmongRegionPixels": 0.0026666666666666666,
+              "ratioAmongWarmStablePoints": 0.031189083820662766,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#695d1d",
+              "pointCount": 11,
+              "ratioAmongRegionPixels": 0.0018333333333333333,
+              "ratioAmongWarmStablePoints": 0.021442495126705652,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#6a5e1d",
+              "pointCount": 11,
+              "ratioAmongRegionPixels": 0.0018333333333333333,
+              "ratioAmongWarmStablePoints": 0.021442495126705652,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#71651c",
+              "pointCount": 9,
+              "ratioAmongRegionPixels": 0.0015,
+              "ratioAmongWarmStablePoints": 0.017543859649122806,
+              "observedMaxChannelDiff": 0
+            }
+          ],
+          "stable_warm_candidate_points_first10": [
+            {
+              "absolute": [
+                681,
+                169
+              ],
+              "framesHex": [
+                "#6f621d",
+                "#6f621d",
+                "#6f621d"
+              ],
+              "framesRGB": [
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ]
+              ],
+              "frame0Hex": "#6f621d",
+              "frame0ColorPointCountAmongStableSet": 66,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                682,
+                176
+              ],
+              "framesHex": [
+                "#6f621d",
+                "#6f621d",
+                "#6f621d"
+              ],
+              "framesRGB": [
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ]
+              ],
+              "frame0Hex": "#6f621d",
+              "frame0ColorPointCountAmongStableSet": 66,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                683,
+                172
+              ],
+              "framesHex": [
+                "#6f621d",
+                "#6f621d",
+                "#6f621d"
+              ],
+              "framesRGB": [
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ]
+              ],
+              "frame0Hex": "#6f621d",
+              "frame0ColorPointCountAmongStableSet": 66,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                684,
+                169
+              ],
+              "framesHex": [
+                "#6f621d",
+                "#6f621d",
+                "#6f621d"
+              ],
+              "framesRGB": [
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ]
+              ],
+              "frame0Hex": "#6f621d",
+              "frame0ColorPointCountAmongStableSet": 66,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                684,
+                181
+              ],
+              "framesHex": [
+                "#6f621d",
+                "#6f621d",
+                "#6f621d"
+              ],
+              "framesRGB": [
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ]
+              ],
+              "frame0Hex": "#6f621d",
+              "frame0ColorPointCountAmongStableSet": 66,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                685,
+                175
+              ],
+              "framesHex": [
+                "#6f621d",
+                "#6f621d",
+                "#6f621d"
+              ],
+              "framesRGB": [
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ]
+              ],
+              "frame0Hex": "#6f621d",
+              "frame0ColorPointCountAmongStableSet": 66,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                685,
+                166
+              ],
+              "framesHex": [
+                "#6f621d",
+                "#6f621d",
+                "#6f621d"
+              ],
+              "framesRGB": [
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ]
+              ],
+              "frame0Hex": "#6f621d",
+              "frame0ColorPointCountAmongStableSet": 66,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                685,
+                184
+              ],
+              "framesHex": [
+                "#6f621d",
+                "#6f621d",
+                "#6f621d"
+              ],
+              "framesRGB": [
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ]
+              ],
+              "frame0Hex": "#6f621d",
+              "frame0ColorPointCountAmongStableSet": 66,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                686,
+                172
+              ],
+              "framesHex": [
+                "#6f621d",
+                "#6f621d",
+                "#6f621d"
+              ],
+              "framesRGB": [
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ]
+              ],
+              "frame0Hex": "#6f621d",
+              "frame0ColorPointCountAmongStableSet": 66,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                686,
+                163
+              ],
+              "framesHex": [
+                "#6f621d",
+                "#6f621d",
+                "#6f621d"
+              ],
+              "framesRGB": [
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ],
+                [
+                  111,
+                  98,
+                  29
+                ]
+              ],
+              "frame0Hex": "#6f621d",
+              "frame0ColorPointCountAmongStableSet": 66,
+              "maxChannelDiff": 0
+            }
+          ]
+        },
+        "bright_feature": {
+          "rule": "stable且 frame0 RGB 的 max(R,G,B)>=120（辅助观察白色/亮色数字或笔画，避开深色面板底）",
+          "bright_stable_point_count": 1721,
+          "bright_stable_ratio_region": 0.28683333333333333,
+          "top_bright_color_point_count": 493,
+          "stable_bright_color_frequency_top10": [
+            {
+              "frame0Hex": "#ffffff",
+              "pointCount": 493,
+              "ratioAmongRegionPixels": 0.08216666666666667,
+              "ratioAmongBrightStablePoints": 0.2864613596746078,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#6c737e",
+              "pointCount": 87,
+              "ratioAmongRegionPixels": 0.0145,
+              "ratioAmongBrightStablePoints": 0.0505520046484602,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#6b737e",
+              "pointCount": 77,
+              "ratioAmongRegionPixels": 0.012833333333333334,
+              "ratioAmongBrightStablePoints": 0.04474142940151075,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#6d737e",
+              "pointCount": 58,
+              "ratioAmongRegionPixels": 0.009666666666666667,
+              "ratioAmongBrightStablePoints": 0.0337013364323068,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#71767e",
+              "pointCount": 49,
+              "ratioAmongRegionPixels": 0.008166666666666666,
+              "ratioAmongBrightStablePoints": 0.028471818710052294,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#fefefe",
+              "pointCount": 35,
+              "ratioAmongRegionPixels": 0.005833333333333334,
+              "ratioAmongBrightStablePoints": 0.02033701336432307,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#6e747e",
+              "pointCount": 24,
+              "ratioAmongRegionPixels": 0.004,
+              "ratioAmongBrightStablePoints": 0.013945380592678676,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#989898",
+              "pointCount": 20,
+              "ratioAmongRegionPixels": 0.0033333333333333335,
+              "ratioAmongBrightStablePoints": 0.011621150493898896,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#bfbfbf",
+              "pointCount": 20,
+              "ratioAmongRegionPixels": 0.0033333333333333335,
+              "ratioAmongBrightStablePoints": 0.011621150493898896,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#d8d8d8",
+              "pointCount": 20,
+              "ratioAmongRegionPixels": 0.0033333333333333335,
+              "ratioAmongBrightStablePoints": 0.011621150493898896,
+              "observedMaxChannelDiff": 0
+            }
+          ],
+          "stable_bright_candidate_points_first10": [
+            {
+              "absolute": [
+                611,
+                176
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 493,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                619,
+                175
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 493,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                618,
+                170
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 493,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                619,
+                178
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 493,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                608,
+                176
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 493,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                622,
+                174
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 493,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                619,
+                181
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 493,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                621,
+                169
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 493,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                605,
+                174
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 493,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                605,
+                177
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 493,
+              "maxChannelDiff": 0
+            }
+          ]
+        },
+        "content_relevant_stable_candidate_points_first5": [
+          {
+            "absolute": [
+              611,
+              176
+            ],
+            "framesHex": [
+              "#ffffff",
+              "#ffffff",
+              "#ffffff"
+            ],
+            "framesRGB": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "frame0Hex": "#ffffff",
+            "frame0ColorPointCountAmongStableSet": 493,
+            "maxChannelDiff": 0
+          },
+          {
+            "absolute": [
+              619,
+              175
+            ],
+            "framesHex": [
+              "#ffffff",
+              "#ffffff",
+              "#ffffff"
+            ],
+            "framesRGB": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "frame0Hex": "#ffffff",
+            "frame0ColorPointCountAmongStableSet": 493,
+            "maxChannelDiff": 0
+          },
+          {
+            "absolute": [
+              618,
+              170
+            ],
+            "framesHex": [
+              "#ffffff",
+              "#ffffff",
+              "#ffffff"
+            ],
+            "framesRGB": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "frame0Hex": "#ffffff",
+            "frame0ColorPointCountAmongStableSet": 493,
+            "maxChannelDiff": 0
+          },
+          {
+            "absolute": [
+              619,
+              178
+            ],
+            "framesHex": [
+              "#ffffff",
+              "#ffffff",
+              "#ffffff"
+            ],
+            "framesRGB": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "frame0Hex": "#ffffff",
+            "frame0ColorPointCountAmongStableSet": 493,
+            "maxChannelDiff": 0
+          },
+          {
+            "absolute": [
+              608,
+              176
+            ],
+            "framesHex": [
+              "#ffffff",
+              "#ffffff",
+              "#ffffff"
+            ],
+            "framesRGB": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "frame0Hex": "#ffffff",
+            "frame0ColorPointCountAmongStableSet": 493,
+            "maxChannelDiff": 0
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "label": "数字150独立",
+        "absolute_region_xywh": [
+          605,
+          198,
+          65,
+          35
+        ],
+        "absolute_region_xyxy": [
+          605,
+          198,
+          670,
+          233
+        ],
+        "total_pixel_count": 2275,
+        "stable_exact_count": 2275,
+        "stable_exact_ratio": 1,
+        "stable_le2_count": 2275,
+        "stable_le2_ratio": 1,
+        "unstable_gt20_count": 0,
+        "unstable_gt20_ratio": 0,
+        "max_observed_channel_diff": 0,
+        "distinct_stable_canonical_color_count": 639,
+        "distinct_stable_three_frame_color_count": 639,
+        "stable_canonical_color_top10": [
+          {
+            "frame0Hex": "#685d1a",
+            "pointCount": 148,
+            "ratioAmongRegionPixels": 0.06505494505494505,
+            "ratioAmongStableLe2Pixels": 0.06505494505494505
+          },
+          {
+            "frame0Hex": "#281d1d",
+            "pointCount": 132,
+            "ratioAmongRegionPixels": 0.058021978021978025,
+            "ratioAmongStableLe2Pixels": 0.058021978021978025
+          },
+          {
+            "frame0Hex": "#ffffff",
+            "pointCount": 122,
+            "ratioAmongRegionPixels": 0.053626373626373625,
+            "ratioAmongStableLe2Pixels": 0.053626373626373625
+          },
+          {
+            "frame0Hex": "#64591d",
+            "pointCount": 110,
+            "ratioAmongRegionPixels": 0.04835164835164835,
+            "ratioAmongStableLe2Pixels": 0.04835164835164835
+          },
+          {
+            "frame0Hex": "#315d54",
+            "pointCount": 67,
+            "ratioAmongRegionPixels": 0.02945054945054945,
+            "ratioAmongStableLe2Pixels": 0.02945054945054945
+          },
+          {
+            "frame0Hex": "#6f6419",
+            "pointCount": 63,
+            "ratioAmongRegionPixels": 0.027692307692307693,
+            "ratioAmongStableLe2Pixels": 0.027692307692307693
+          },
+          {
+            "frame0Hex": "#786d18",
+            "pointCount": 59,
+            "ratioAmongRegionPixels": 0.025934065934065935,
+            "ratioAmongStableLe2Pixels": 0.025934065934065935
+          },
+          {
+            "frame0Hex": "#6b6019",
+            "pointCount": 56,
+            "ratioAmongRegionPixels": 0.024615384615384615,
+            "ratioAmongStableLe2Pixels": 0.024615384615384615
+          },
+          {
+            "frame0Hex": "#746918",
+            "pointCount": 56,
+            "ratioAmongRegionPixels": 0.024615384615384615,
+            "ratioAmongStableLe2Pixels": 0.024615384615384615
+          },
+          {
+            "frame0Hex": "#62581d",
+            "pointCount": 49,
+            "ratioAmongRegionPixels": 0.021538461538461538,
+            "ratioAmongStableLe2Pixels": 0.021538461538461538
+          }
+        ],
+        "stable_three_frame_color_frequency_top10": [
+          {
+            "hex": "#685d1a",
+            "observationCountAcross3Frames": 444,
+            "ratioAmongStableLe2FrameObservations": 0.06505494505494505,
+            "ratioAmongRegionPixelCount": 0.19516483516483515
+          },
+          {
+            "hex": "#281d1d",
+            "observationCountAcross3Frames": 396,
+            "ratioAmongStableLe2FrameObservations": 0.058021978021978025,
+            "ratioAmongRegionPixelCount": 0.17406593406593407
+          },
+          {
+            "hex": "#ffffff",
+            "observationCountAcross3Frames": 366,
+            "ratioAmongStableLe2FrameObservations": 0.053626373626373625,
+            "ratioAmongRegionPixelCount": 0.16087912087912087
+          },
+          {
+            "hex": "#64591d",
+            "observationCountAcross3Frames": 330,
+            "ratioAmongStableLe2FrameObservations": 0.04835164835164835,
+            "ratioAmongRegionPixelCount": 0.14505494505494507
+          },
+          {
+            "hex": "#315d54",
+            "observationCountAcross3Frames": 201,
+            "ratioAmongStableLe2FrameObservations": 0.02945054945054945,
+            "ratioAmongRegionPixelCount": 0.08835164835164835
+          },
+          {
+            "hex": "#6f6419",
+            "observationCountAcross3Frames": 189,
+            "ratioAmongStableLe2FrameObservations": 0.027692307692307693,
+            "ratioAmongRegionPixelCount": 0.08307692307692308
+          },
+          {
+            "hex": "#786d18",
+            "observationCountAcross3Frames": 177,
+            "ratioAmongStableLe2FrameObservations": 0.025934065934065935,
+            "ratioAmongRegionPixelCount": 0.0778021978021978
+          },
+          {
+            "hex": "#6b6019",
+            "observationCountAcross3Frames": 168,
+            "ratioAmongStableLe2FrameObservations": 0.024615384615384615,
+            "ratioAmongRegionPixelCount": 0.07384615384615385
+          },
+          {
+            "hex": "#746918",
+            "observationCountAcross3Frames": 168,
+            "ratioAmongStableLe2FrameObservations": 0.024615384615384615,
+            "ratioAmongRegionPixelCount": 0.07384615384615385
+          },
+          {
+            "hex": "#62581d",
+            "observationCountAcross3Frames": 147,
+            "ratioAmongStableLe2FrameObservations": 0.021538461538461538,
+            "ratioAmongRegionPixelCount": 0.06461538461538462
+          }
+        ],
+        "warm_feature": {
+          "rule": "stable且 frame0 RGB 满足 R>=G>=B、R>35、R-B>=15（历史暖色文字/描边筛选）",
+          "warm_stable_point_count": 1338,
+          "warm_stable_ratio_region": 0.5881318681318681,
+          "top_warm_color_point_count": 148,
+          "stable_warm_color_frequency_top10": [
+            {
+              "frame0Hex": "#685d1a",
+              "pointCount": 148,
+              "ratioAmongRegionPixels": 0.06505494505494505,
+              "ratioAmongWarmStablePoints": 0.11061285500747384,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#64591d",
+              "pointCount": 110,
+              "ratioAmongRegionPixels": 0.04835164835164835,
+              "ratioAmongWarmStablePoints": 0.08221225710014948,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#6f6419",
+              "pointCount": 63,
+              "ratioAmongRegionPixels": 0.027692307692307693,
+              "ratioAmongWarmStablePoints": 0.04708520179372197,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#786d18",
+              "pointCount": 59,
+              "ratioAmongRegionPixels": 0.025934065934065935,
+              "ratioAmongWarmStablePoints": 0.044095665171898356,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#6b6019",
+              "pointCount": 56,
+              "ratioAmongRegionPixels": 0.024615384615384615,
+              "ratioAmongWarmStablePoints": 0.04185351270553064,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#746918",
+              "pointCount": 56,
+              "ratioAmongRegionPixels": 0.024615384615384615,
+              "ratioAmongWarmStablePoints": 0.04185351270553064,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#62581d",
+              "pointCount": 49,
+              "ratioAmongRegionPixels": 0.021538461538461538,
+              "ratioAmongWarmStablePoints": 0.03662182361733931,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#655a1d",
+              "pointCount": 46,
+              "ratioAmongRegionPixels": 0.02021978021978022,
+              "ratioAmongWarmStablePoints": 0.0343796711509716,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#665b1d",
+              "pointCount": 33,
+              "ratioAmongRegionPixels": 0.014505494505494506,
+              "ratioAmongWarmStablePoints": 0.02466367713004484,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#665c1b",
+              "pointCount": 29,
+              "ratioAmongRegionPixels": 0.012747252747252748,
+              "ratioAmongWarmStablePoints": 0.021674140508221227,
+              "observedMaxChannelDiff": 0
+            }
+          ],
+          "stable_warm_candidate_points_first10": [
+            {
+              "absolute": [
+                633,
+                227
+              ],
+              "framesHex": [
+                "#685d1a",
+                "#685d1a",
+                "#685d1a"
+              ],
+              "framesRGB": [
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ]
+              ],
+              "frame0Hex": "#685d1a",
+              "frame0ColorPointCountAmongStableSet": 148,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                642,
+                227
+              ],
+              "framesHex": [
+                "#685d1a",
+                "#685d1a",
+                "#685d1a"
+              ],
+              "framesRGB": [
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ]
+              ],
+              "frame0Hex": "#685d1a",
+              "frame0ColorPointCountAmongStableSet": 148,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                637,
+                228
+              ],
+              "framesHex": [
+                "#685d1a",
+                "#685d1a",
+                "#685d1a"
+              ],
+              "framesRGB": [
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ]
+              ],
+              "frame0Hex": "#685d1a",
+              "frame0ColorPointCountAmongStableSet": 148,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                627,
+                205
+              ],
+              "framesHex": [
+                "#685d1a",
+                "#685d1a",
+                "#685d1a"
+              ],
+              "framesRGB": [
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ]
+              ],
+              "frame0Hex": "#685d1a",
+              "frame0ColorPointCountAmongStableSet": 148,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                645,
+                227
+              ],
+              "framesHex": [
+                "#685d1a",
+                "#685d1a",
+                "#685d1a"
+              ],
+              "framesRGB": [
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ]
+              ],
+              "frame0Hex": "#685d1a",
+              "frame0ColorPointCountAmongStableSet": 148,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                648,
+                227
+              ],
+              "framesHex": [
+                "#685d1a",
+                "#685d1a",
+                "#685d1a"
+              ],
+              "framesRGB": [
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ]
+              ],
+              "frame0Hex": "#685d1a",
+              "frame0ColorPointCountAmongStableSet": 148,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                627,
+                202
+              ],
+              "framesHex": [
+                "#685d1a",
+                "#685d1a",
+                "#685d1a"
+              ],
+              "framesRGB": [
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ]
+              ],
+              "frame0Hex": "#685d1a",
+              "frame0ColorPointCountAmongStableSet": 148,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                644,
+                230
+              ],
+              "framesHex": [
+                "#685d1a",
+                "#685d1a",
+                "#685d1a"
+              ],
+              "framesRGB": [
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ]
+              ],
+              "frame0Hex": "#685d1a",
+              "frame0ColorPointCountAmongStableSet": 148,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                647,
+                230
+              ],
+              "framesHex": [
+                "#685d1a",
+                "#685d1a",
+                "#685d1a"
+              ],
+              "framesRGB": [
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ]
+              ],
+              "frame0Hex": "#685d1a",
+              "frame0ColorPointCountAmongStableSet": 148,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                651,
+                228
+              ],
+              "framesHex": [
+                "#685d1a",
+                "#685d1a",
+                "#685d1a"
+              ],
+              "framesRGB": [
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ],
+                [
+                  104,
+                  93,
+                  26
+                ]
+              ],
+              "frame0Hex": "#685d1a",
+              "frame0ColorPointCountAmongStableSet": 148,
+              "maxChannelDiff": 0
+            }
+          ]
+        },
+        "bright_feature": {
+          "rule": "stable且 frame0 RGB 的 max(R,G,B)>=120（辅助观察白色/亮色数字或笔画，避开深色面板底）",
+          "bright_stable_point_count": 366,
+          "bright_stable_ratio_region": 0.16087912087912087,
+          "top_bright_color_point_count": 122,
+          "stable_bright_color_frequency_top10": [
+            {
+              "frame0Hex": "#ffffff",
+              "pointCount": 122,
+              "ratioAmongRegionPixels": 0.053626373626373625,
+              "ratioAmongBrightStablePoints": 0.3333333333333333,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#786d18",
+              "pointCount": 59,
+              "ratioAmongRegionPixels": 0.025934065934065935,
+              "ratioAmongBrightStablePoints": 0.16120218579234974,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#ec0026",
+              "pointCount": 12,
+              "ratioAmongRegionPixels": 0.005274725274725275,
+              "ratioAmongBrightStablePoints": 0.03278688524590164,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#a7a5a5",
+              "pointCount": 9,
+              "ratioAmongRegionPixels": 0.003956043956043956,
+              "ratioAmongBrightStablePoints": 0.02459016393442623,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#b9b6b4",
+              "pointCount": 9,
+              "ratioAmongRegionPixels": 0.003956043956043956,
+              "ratioAmongBrightStablePoints": 0.02459016393442623,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#e2e0df",
+              "pointCount": 4,
+              "ratioAmongRegionPixels": 0.0017582417582417582,
+              "ratioAmongBrightStablePoints": 0.01092896174863388,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#fdfdfd",
+              "pointCount": 4,
+              "ratioAmongRegionPixels": 0.0017582417582417582,
+              "ratioAmongBrightStablePoints": 0.01092896174863388,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#fefefe",
+              "pointCount": 4,
+              "ratioAmongRegionPixels": 0.0017582417582417582,
+              "ratioAmongBrightStablePoints": 0.01092896174863388,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#f2f2f2",
+              "pointCount": 3,
+              "ratioAmongRegionPixels": 0.0013186813186813187,
+              "ratioAmongBrightStablePoints": 0.00819672131147541,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#f3f3f3",
+              "pointCount": 3,
+              "ratioAmongRegionPixels": 0.0013186813186813187,
+              "ratioAmongBrightStablePoints": 0.00819672131147541,
+              "observedMaxChannelDiff": 0
+            }
+          ],
+          "stable_bright_candidate_points_first10": [
+            {
+              "absolute": [
+                637,
+                215
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 122,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                640,
+                215
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 122,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                636,
+                212
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 122,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                641,
+                218
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 122,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                639,
+                210
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 122,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                634,
+                221
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 122,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                642,
+                210
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 122,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                641,
+                221
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 122,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                637,
+                223
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 122,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                628,
+                215
+              ],
+              "framesHex": [
+                "#ffffff",
+                "#ffffff",
+                "#ffffff"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ],
+                [
+                  255,
+                  255,
+                  255
+                ]
+              ],
+              "frame0Hex": "#ffffff",
+              "frame0ColorPointCountAmongStableSet": 122,
+              "maxChannelDiff": 0
+            }
+          ]
+        },
+        "content_relevant_stable_candidate_points_first5": [
+          {
+            "absolute": [
+              637,
+              215
+            ],
+            "framesHex": [
+              "#ffffff",
+              "#ffffff",
+              "#ffffff"
+            ],
+            "framesRGB": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "frame0Hex": "#ffffff",
+            "frame0ColorPointCountAmongStableSet": 122,
+            "maxChannelDiff": 0
+          },
+          {
+            "absolute": [
+              640,
+              215
+            ],
+            "framesHex": [
+              "#ffffff",
+              "#ffffff",
+              "#ffffff"
+            ],
+            "framesRGB": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "frame0Hex": "#ffffff",
+            "frame0ColorPointCountAmongStableSet": 122,
+            "maxChannelDiff": 0
+          },
+          {
+            "absolute": [
+              636,
+              212
+            ],
+            "framesHex": [
+              "#ffffff",
+              "#ffffff",
+              "#ffffff"
+            ],
+            "framesRGB": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "frame0Hex": "#ffffff",
+            "frame0ColorPointCountAmongStableSet": 122,
+            "maxChannelDiff": 0
+          },
+          {
+            "absolute": [
+              641,
+              218
+            ],
+            "framesHex": [
+              "#ffffff",
+              "#ffffff",
+              "#ffffff"
+            ],
+            "framesRGB": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "frame0Hex": "#ffffff",
+            "frame0ColorPointCountAmongStableSet": 122,
+            "maxChannelDiff": 0
+          },
+          {
+            "absolute": [
+              639,
+              210
+            ],
+            "framesHex": [
+              "#ffffff",
+              "#ffffff",
+              "#ffffff"
+            ],
+            "framesRGB": [
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ],
+              [
+                255,
+                255,
+                255
+              ]
+            ],
+            "frame0Hex": "#ffffff",
+            "frame0ColorPointCountAmongStableSet": 122,
+            "maxChannelDiff": 0
+          }
+        ]
+      },
+      {
+        "id": "D",
+        "label": "红宝石图标候选独立",
+        "absolute_region_xywh": [
+          570,
+          195,
+          40,
+          40
+        ],
+        "absolute_region_xyxy": [
+          570,
+          195,
+          610,
+          235
+        ],
+        "total_pixel_count": 1600,
+        "stable_exact_count": 1600,
+        "stable_exact_ratio": 1,
+        "stable_le2_count": 1600,
+        "stable_le2_ratio": 1,
+        "unstable_gt20_count": 0,
+        "unstable_gt20_ratio": 0,
+        "max_observed_channel_diff": 0,
+        "distinct_stable_canonical_color_count": 203,
+        "distinct_stable_three_frame_color_count": 203,
+        "stable_canonical_color_top10": [
+          {
+            "frame0Hex": "#ff0017",
+            "pointCount": 169,
+            "ratioAmongRegionPixels": 0.105625,
+            "ratioAmongStableLe2Pixels": 0.105625
+          },
+          {
+            "frame0Hex": "#356458",
+            "pointCount": 95,
+            "ratioAmongRegionPixels": 0.059375,
+            "ratioAmongStableLe2Pixels": 0.059375
+          },
+          {
+            "frame0Hex": "#315d54",
+            "pointCount": 94,
+            "ratioAmongRegionPixels": 0.05875,
+            "ratioAmongStableLe2Pixels": 0.05875
+          },
+          {
+            "frame0Hex": "#000000",
+            "pointCount": 85,
+            "ratioAmongRegionPixels": 0.053125,
+            "ratioAmongStableLe2Pixels": 0.053125
+          },
+          {
+            "frame0Hex": "#336258",
+            "pointCount": 83,
+            "ratioAmongRegionPixels": 0.051875,
+            "ratioAmongStableLe2Pixels": 0.051875
+          },
+          {
+            "frame0Hex": "#ff0029",
+            "pointCount": 78,
+            "ratioAmongRegionPixels": 0.04875,
+            "ratioAmongStableLe2Pixels": 0.04875
+          },
+          {
+            "frame0Hex": "#b00008",
+            "pointCount": 77,
+            "ratioAmongRegionPixels": 0.048125,
+            "ratioAmongStableLe2Pixels": 0.048125
+          },
+          {
+            "frame0Hex": "#b11536",
+            "pointCount": 53,
+            "ratioAmongRegionPixels": 0.033125,
+            "ratioAmongStableLe2Pixels": 0.033125
+          },
+          {
+            "frame0Hex": "#336154",
+            "pointCount": 50,
+            "ratioAmongRegionPixels": 0.03125,
+            "ratioAmongStableLe2Pixels": 0.03125
+          },
+          {
+            "frame0Hex": "#ff5c73",
+            "pointCount": 40,
+            "ratioAmongRegionPixels": 0.025,
+            "ratioAmongStableLe2Pixels": 0.025
+          }
+        ],
+        "stable_three_frame_color_frequency_top10": [
+          {
+            "hex": "#ff0017",
+            "observationCountAcross3Frames": 507,
+            "ratioAmongStableLe2FrameObservations": 0.105625,
+            "ratioAmongRegionPixelCount": 0.316875
+          },
+          {
+            "hex": "#356458",
+            "observationCountAcross3Frames": 285,
+            "ratioAmongStableLe2FrameObservations": 0.059375,
+            "ratioAmongRegionPixelCount": 0.178125
+          },
+          {
+            "hex": "#315d54",
+            "observationCountAcross3Frames": 282,
+            "ratioAmongStableLe2FrameObservations": 0.05875,
+            "ratioAmongRegionPixelCount": 0.17625
+          },
+          {
+            "hex": "#000000",
+            "observationCountAcross3Frames": 255,
+            "ratioAmongStableLe2FrameObservations": 0.053125,
+            "ratioAmongRegionPixelCount": 0.159375
+          },
+          {
+            "hex": "#336258",
+            "observationCountAcross3Frames": 249,
+            "ratioAmongStableLe2FrameObservations": 0.051875,
+            "ratioAmongRegionPixelCount": 0.155625
+          },
+          {
+            "hex": "#ff0029",
+            "observationCountAcross3Frames": 234,
+            "ratioAmongStableLe2FrameObservations": 0.04875,
+            "ratioAmongRegionPixelCount": 0.14625
+          },
+          {
+            "hex": "#b00008",
+            "observationCountAcross3Frames": 231,
+            "ratioAmongStableLe2FrameObservations": 0.048125,
+            "ratioAmongRegionPixelCount": 0.144375
+          },
+          {
+            "hex": "#b11536",
+            "observationCountAcross3Frames": 159,
+            "ratioAmongStableLe2FrameObservations": 0.033125,
+            "ratioAmongRegionPixelCount": 0.099375
+          },
+          {
+            "hex": "#336154",
+            "observationCountAcross3Frames": 150,
+            "ratioAmongStableLe2FrameObservations": 0.03125,
+            "ratioAmongRegionPixelCount": 0.09375
+          },
+          {
+            "hex": "#ff5c73",
+            "observationCountAcross3Frames": 120,
+            "ratioAmongStableLe2FrameObservations": 0.025,
+            "ratioAmongRegionPixelCount": 0.075
+          }
+        ],
+        "warm_feature": {
+          "rule": "stable且 frame0 RGB 满足 R>=G>=B、R>35、R-B>=15（历史暖色文字/描边筛选）",
+          "warm_stable_point_count": 38,
+          "warm_stable_ratio_region": 0.02375,
+          "top_warm_color_point_count": 5,
+          "stable_warm_color_frequency_top10": [
+            {
+              "frame0Hex": "#56453c",
+              "pointCount": 5,
+              "ratioAmongRegionPixels": 0.003125,
+              "ratioAmongWarmStablePoints": 0.13157894736842105,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#7a501c",
+              "pointCount": 4,
+              "ratioAmongRegionPixels": 0.0025,
+              "ratioAmongWarmStablePoints": 0.10526315789473684,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#4a453b",
+              "pointCount": 3,
+              "ratioAmongRegionPixels": 0.001875,
+              "ratioAmongWarmStablePoints": 0.07894736842105263,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#54453b",
+              "pointCount": 3,
+              "ratioAmongRegionPixels": 0.001875,
+              "ratioAmongWarmStablePoints": 0.07894736842105263,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#52463c",
+              "pointCount": 2,
+              "ratioAmongRegionPixels": 0.00125,
+              "ratioAmongWarmStablePoints": 0.05263157894736842,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#53463b",
+              "pointCount": 1,
+              "ratioAmongRegionPixels": 0.000625,
+              "ratioAmongWarmStablePoints": 0.02631578947368421,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#5d5046",
+              "pointCount": 1,
+              "ratioAmongRegionPixels": 0.000625,
+              "ratioAmongWarmStablePoints": 0.02631578947368421,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#605249",
+              "pointCount": 1,
+              "ratioAmongRegionPixels": 0.000625,
+              "ratioAmongWarmStablePoints": 0.02631578947368421,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#625637",
+              "pointCount": 1,
+              "ratioAmongRegionPixels": 0.000625,
+              "ratioAmongWarmStablePoints": 0.02631578947368421,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#64554e",
+              "pointCount": 1,
+              "ratioAmongRegionPixels": 0.000625,
+              "ratioAmongWarmStablePoints": 0.02631578947368421,
+              "observedMaxChannelDiff": 0
+            }
+          ],
+          "stable_warm_candidate_points_first10": [
+            {
+              "absolute": [
+                577,
+                233
+              ],
+              "framesHex": [
+                "#56453c",
+                "#56453c",
+                "#56453c"
+              ],
+              "framesRGB": [
+                [
+                  86,
+                  69,
+                  60
+                ],
+                [
+                  86,
+                  69,
+                  60
+                ],
+                [
+                  86,
+                  69,
+                  60
+                ]
+              ],
+              "frame0Hex": "#56453c",
+              "frame0ColorPointCountAmongStableSet": 5,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                574,
+                231
+              ],
+              "framesHex": [
+                "#56453c",
+                "#56453c",
+                "#56453c"
+              ],
+              "framesRGB": [
+                [
+                  86,
+                  69,
+                  60
+                ],
+                [
+                  86,
+                  69,
+                  60
+                ],
+                [
+                  86,
+                  69,
+                  60
+                ]
+              ],
+              "frame0Hex": "#56453c",
+              "frame0ColorPointCountAmongStableSet": 5,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                570,
+                229
+              ],
+              "framesHex": [
+                "#56453c",
+                "#56453c",
+                "#56453c"
+              ],
+              "framesRGB": [
+                [
+                  86,
+                  69,
+                  60
+                ],
+                [
+                  86,
+                  69,
+                  60
+                ],
+                [
+                  86,
+                  69,
+                  60
+                ]
+              ],
+              "frame0Hex": "#56453c",
+              "frame0ColorPointCountAmongStableSet": 5,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                571,
+                232
+              ],
+              "framesHex": [
+                "#7a501c",
+                "#7a501c",
+                "#7a501c"
+              ],
+              "framesRGB": [
+                [
+                  122,
+                  80,
+                  28
+                ],
+                [
+                  122,
+                  80,
+                  28
+                ],
+                [
+                  122,
+                  80,
+                  28
+                ]
+              ],
+              "frame0Hex": "#7a501c",
+              "frame0ColorPointCountAmongStableSet": 4,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                573,
+                231
+              ],
+              "framesHex": [
+                "#56453c",
+                "#56453c",
+                "#56453c"
+              ],
+              "framesRGB": [
+                [
+                  86,
+                  69,
+                  60
+                ],
+                [
+                  86,
+                  69,
+                  60
+                ],
+                [
+                  86,
+                  69,
+                  60
+                ]
+              ],
+              "frame0Hex": "#56453c",
+              "frame0ColorPointCountAmongStableSet": 5,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                572,
+                230
+              ],
+              "framesHex": [
+                "#56453c",
+                "#56453c",
+                "#56453c"
+              ],
+              "framesRGB": [
+                [
+                  86,
+                  69,
+                  60
+                ],
+                [
+                  86,
+                  69,
+                  60
+                ],
+                [
+                  86,
+                  69,
+                  60
+                ]
+              ],
+              "frame0Hex": "#56453c",
+              "frame0ColorPointCountAmongStableSet": 5,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                571,
+                233
+              ],
+              "framesHex": [
+                "#7a501c",
+                "#7a501c",
+                "#7a501c"
+              ],
+              "framesRGB": [
+                [
+                  122,
+                  80,
+                  28
+                ],
+                [
+                  122,
+                  80,
+                  28
+                ],
+                [
+                  122,
+                  80,
+                  28
+                ]
+              ],
+              "frame0Hex": "#7a501c",
+              "frame0ColorPointCountAmongStableSet": 4,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                571,
+                234
+              ],
+              "framesHex": [
+                "#7a501c",
+                "#7a501c",
+                "#7a501c"
+              ],
+              "framesRGB": [
+                [
+                  122,
+                  80,
+                  28
+                ],
+                [
+                  122,
+                  80,
+                  28
+                ],
+                [
+                  122,
+                  80,
+                  28
+                ]
+              ],
+              "frame0Hex": "#7a501c",
+              "frame0ColorPointCountAmongStableSet": 4,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                570,
+                234
+              ],
+              "framesHex": [
+                "#7a501c",
+                "#7a501c",
+                "#7a501c"
+              ],
+              "framesRGB": [
+                [
+                  122,
+                  80,
+                  28
+                ],
+                [
+                  122,
+                  80,
+                  28
+                ],
+                [
+                  122,
+                  80,
+                  28
+                ]
+              ],
+              "frame0Hex": "#7a501c",
+              "frame0ColorPointCountAmongStableSet": 4,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                577,
+                232
+              ],
+              "framesHex": [
+                "#4a453b",
+                "#4a453b",
+                "#4a453b"
+              ],
+              "framesRGB": [
+                [
+                  74,
+                  69,
+                  59
+                ],
+                [
+                  74,
+                  69,
+                  59
+                ],
+                [
+                  74,
+                  69,
+                  59
+                ]
+              ],
+              "frame0Hex": "#4a453b",
+              "frame0ColorPointCountAmongStableSet": 3,
+              "maxChannelDiff": 0
+            }
+          ]
+        },
+        "bright_feature": {
+          "rule": "stable且 frame0 RGB 的 max(R,G,B)>=120（辅助观察白色/亮色数字或笔画，避开深色面板底）",
+          "bright_stable_point_count": 657,
+          "bright_stable_ratio_region": 0.410625,
+          "top_bright_color_point_count": 169,
+          "stable_bright_color_frequency_top10": [
+            {
+              "frame0Hex": "#ff0017",
+              "pointCount": 169,
+              "ratioAmongRegionPixels": 0.105625,
+              "ratioAmongBrightStablePoints": 0.2572298325722983,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#ff0029",
+              "pointCount": 78,
+              "ratioAmongRegionPixels": 0.04875,
+              "ratioAmongBrightStablePoints": 0.1187214611872146,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#b00008",
+              "pointCount": 77,
+              "ratioAmongRegionPixels": 0.048125,
+              "ratioAmongBrightStablePoints": 0.1171993911719939,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#b11536",
+              "pointCount": 53,
+              "ratioAmongRegionPixels": 0.033125,
+              "ratioAmongBrightStablePoints": 0.0806697108066971,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#ff5c73",
+              "pointCount": 40,
+              "ratioAmongRegionPixels": 0.025,
+              "ratioAmongBrightStablePoints": 0.060882800608828,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#ffa2b3",
+              "pointCount": 38,
+              "ratioAmongRegionPixels": 0.02375,
+              "ratioAmongBrightStablePoints": 0.0578386605783866,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#ec0026",
+              "pointCount": 12,
+              "ratioAmongRegionPixels": 0.0075,
+              "ratioAmongBrightStablePoints": 0.0182648401826484,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#c21131",
+              "pointCount": 10,
+              "ratioAmongRegionPixels": 0.00625,
+              "ratioAmongBrightStablePoints": 0.015220700152207,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#b51435",
+              "pointCount": 8,
+              "ratioAmongRegionPixels": 0.005,
+              "ratioAmongBrightStablePoints": 0.0121765601217656,
+              "observedMaxChannelDiff": 0
+            },
+            {
+              "frame0Hex": "#c60f2f",
+              "pointCount": 8,
+              "ratioAmongRegionPixels": 0.005,
+              "ratioAmongBrightStablePoints": 0.0121765601217656,
+              "observedMaxChannelDiff": 0
+            }
+          ],
+          "stable_bright_candidate_points_first10": [
+            {
+              "absolute": [
+                589,
+                214
+              ],
+              "framesHex": [
+                "#ff0017",
+                "#ff0017",
+                "#ff0017"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ]
+              ],
+              "frame0Hex": "#ff0017",
+              "frame0ColorPointCountAmongStableSet": 169,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                592,
+                214
+              ],
+              "framesHex": [
+                "#ff0017",
+                "#ff0017",
+                "#ff0017"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ]
+              ],
+              "frame0Hex": "#ff0017",
+              "frame0ColorPointCountAmongStableSet": 169,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                589,
+                217
+              ],
+              "framesHex": [
+                "#ff0017",
+                "#ff0017",
+                "#ff0017"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ]
+              ],
+              "frame0Hex": "#ff0017",
+              "frame0ColorPointCountAmongStableSet": 169,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                589,
+                211
+              ],
+              "framesHex": [
+                "#ff0017",
+                "#ff0017",
+                "#ff0017"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ]
+              ],
+              "frame0Hex": "#ff0017",
+              "frame0ColorPointCountAmongStableSet": 169,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                586,
+                214
+              ],
+              "framesHex": [
+                "#ff0017",
+                "#ff0017",
+                "#ff0017"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ]
+              ],
+              "frame0Hex": "#ff0017",
+              "frame0ColorPointCountAmongStableSet": 169,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                592,
+                217
+              ],
+              "framesHex": [
+                "#ff0017",
+                "#ff0017",
+                "#ff0017"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ]
+              ],
+              "frame0Hex": "#ff0017",
+              "frame0ColorPointCountAmongStableSet": 169,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                592,
+                211
+              ],
+              "framesHex": [
+                "#ff0017",
+                "#ff0017",
+                "#ff0017"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ]
+              ],
+              "frame0Hex": "#ff0017",
+              "frame0ColorPointCountAmongStableSet": 169,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                586,
+                217
+              ],
+              "framesHex": [
+                "#ff0017",
+                "#ff0017",
+                "#ff0017"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ]
+              ],
+              "frame0Hex": "#ff0017",
+              "frame0ColorPointCountAmongStableSet": 169,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                586,
+                211
+              ],
+              "framesHex": [
+                "#ff0017",
+                "#ff0017",
+                "#ff0017"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ]
+              ],
+              "frame0Hex": "#ff0017",
+              "frame0ColorPointCountAmongStableSet": 169,
+              "maxChannelDiff": 0
+            },
+            {
+              "absolute": [
+                595,
+                214
+              ],
+              "framesHex": [
+                "#ff0017",
+                "#ff0017",
+                "#ff0017"
+              ],
+              "framesRGB": [
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ],
+                [
+                  255,
+                  0,
+                  23
+                ]
+              ],
+              "frame0Hex": "#ff0017",
+              "frame0ColorPointCountAmongStableSet": 169,
+              "maxChannelDiff": 0
+            }
+          ]
+        },
+        "content_relevant_stable_candidate_points_first5": [
+          {
+            "absolute": [
+              589,
+              214
+            ],
+            "framesHex": [
+              "#ff0017",
+              "#ff0017",
+              "#ff0017"
+            ],
+            "framesRGB": [
+              [
+                255,
+                0,
+                23
+              ],
+              [
+                255,
+                0,
+                23
+              ],
+              [
+                255,
+                0,
+                23
+              ]
+            ],
+            "frame0Hex": "#ff0017",
+            "frame0ColorPointCountAmongStableSet": 169,
+            "maxChannelDiff": 0
+          },
+          {
+            "absolute": [
+              592,
+              214
+            ],
+            "framesHex": [
+              "#ff0017",
+              "#ff0017",
+              "#ff0017"
+            ],
+            "framesRGB": [
+              [
+                255,
+                0,
+                23
+              ],
+              [
+                255,
+                0,
+                23
+              ],
+              [
+                255,
+                0,
+                23
+              ]
+            ],
+            "frame0Hex": "#ff0017",
+            "frame0ColorPointCountAmongStableSet": 169,
+            "maxChannelDiff": 0
+          },
+          {
+            "absolute": [
+              589,
+              217
+            ],
+            "framesHex": [
+              "#ff0017",
+              "#ff0017",
+              "#ff0017"
+            ],
+            "framesRGB": [
+              [
+                255,
+                0,
+                23
+              ],
+              [
+                255,
+                0,
+                23
+              ],
+              [
+                255,
+                0,
+                23
+              ]
+            ],
+            "frame0Hex": "#ff0017",
+            "frame0ColorPointCountAmongStableSet": 169,
+            "maxChannelDiff": 0
+          },
+          {
+            "absolute": [
+              589,
+              211
+            ],
+            "framesHex": [
+              "#ff0017",
+              "#ff0017",
+              "#ff0017"
+            ],
+            "framesRGB": [
+              [
+                255,
+                0,
+                23
+              ],
+              [
+                255,
+                0,
+                23
+              ],
+              [
+                255,
+                0,
+                23
+              ]
+            ],
+            "frame0Hex": "#ff0017",
+            "frame0ColorPointCountAmongStableSet": 169,
+            "maxChannelDiff": 0
+          },
+          {
+            "absolute": [
+              586,
+              214
+            ],
+            "framesHex": [
+              "#ff0017",
+              "#ff0017",
+              "#ff0017"
+            ],
+            "framesRGB": [
+              [
+                255,
+                0,
+                23
+              ],
+              [
+                255,
+                0,
+                23
+              ],
+              [
+                255,
+                0,
+                23
+              ]
+            ],
+            "frame0Hex": "#ff0017",
+            "frame0ColorPointCountAmongStableSet": 169,
+            "maxChannelDiff": 0
+          }
+        ]
+      }
+    ],
+    "resource_release": {
+      "images_read_calls": 3,
+      "images_read_recycled_success": 3,
+      "images_read_recycled_status": "ALL_RECYCLED_OK",
+      "read_errors": [],
+      "recycle_errors": [],
+      "capture_images_held_in_array": false,
+      "capture_images_manually_recycled": false,
+      "hold_note": "captureScreenOnce 原图遵循生产约定不手动 recycle；每次截图立刻保存PNG并释放局部引用，不将多个 capture Image 留存数组；读取保存PNG时一次只持有一个 images.read Image 并在像素提取完成后立即 recycle。"
+    },
+    "safety_counts": {
+      "temporaryScriptExecutionCount": 1,
+      "ensureScreenCaptureCalls": 1,
+      "captureScreenOnceCalls": 3,
+      "imagesSaveCalls": 3,
+      "imagesReadCalls": 3,
+      "imagesReadRecycleCalls": 3,
+      "imagesReadRecycleSuccess": 3,
+      "pixelReadCalls": 38550,
+      "ocrSessionCreateCalls": 0,
+      "ocrDetectCalls": 0,
+      "buttonToolsFindCalls": 0,
+      "buttonToolsClickCalls": 0,
+      "findMultiColorsCalls": 0,
+      "detectsMultiColorsCalls": 0,
+      "findImageCalls": 0,
+      "inputToolsCalls": 0,
+      "gameClickOrInput": 0,
+      "gameAdbInput": 0,
+      "extraCaptureOrRetry": 0,
+      "autoRetry": 0,
+      "productionCodeModified": 0,
+      "mainJsExecuted": 0,
+      "forceStop": 0,
+      "clearData": 0,
+      "uninstall": 0,
+      "restart": 0,
+      "accessibilitySettingsModified": 0
+    },
+    "feature_flags_raw_from_script": {
+      "A_task3_control_stable_warm": false,
+      "B_strengthen_life_text_candidate": true,
+      "C_number_150_candidate": true,
+      "D_ruby_icon_candidate": true
+    },
+    "classification_interpretation": {
+      "script_final_status": "PARTIAL_STABLE_FEATURES",
+      "region_stability_summary": "四个ROI全部像素三帧完全一致：A 2975/2975、B 6000/6000、C 2275/2275、D 1600/1600；全部 stable<=2 100%，>20 0%。",
+      "three_candidate_regions": "B 强化生命文字行（白色文字像素 e.g. #ffffff 493点）、C 数字150（白色数字像素 #ffffff 122点）、D 红宝石图标（红色内部像素 #ff0017 169点/#ff0029 78点/#b00008 77点/#b11536 53点/#ff5c73 40点）均满足候选门槛（>=20稳定候选点且最高频颜色点数>=2）。",
+      "status_enum_note": "脚本将多于一个候选区域达标且非全部featureFlags为true时归为 PARTIAL_STABLE_FEATURES；实际A控制区也100%逐像素稳定，其 warm feature仅4点背景红但 bright stable 645点（#e2e2e2 85点），warm-only flag=false不代表控制区不稳定。由于任务书枚举没有 ALL_STABLE_FEATURES，归档保留脚本原始枚举 PARTIAL_STABLE_FEATURES，不声称识别成功/区分能力已验证。",
+      "warm_rule_red_gem_limitation": "沿用领取前暖色规则 R>=G>=B,R>35,R-B>=15 未命中纯红宝石内部色 #ff0017（G=0,B=23），D的 warm 稳定38点位于宝石下方/边缘棕褐背景，不能当红宝石内部依据；实际红宝石内部稳定颜色由辅助 bright 规则(max>=120)捕获，颜色频次与候选点落在宝石内部。该规则差异原样披露，不修改生产或重写脚本数据。",
+      "roi_D_overlap": "D [570,195,40,40] 与 C [605,198,65,35] 几何重叠 [605,198,5,35] 共175像素（D的10.94%，C的7.69%）；D并非纯图标内切框，还包含宝石周围面板背景及与C左缘5列重叠；未擅自移动/扩大ROI。",
+      "visual_state_check": "三张拉回PNG由执行者目视确认：均为领取后的“任务3 / 强化生命(1/5) / 红宝石图标 150”右上任务面板，无弹窗、无奖励面板消失；游戏战斗背景在帧间变化（怪物/伤害数字/准星状态不同）证明三帧独立，但四ROI所在面板像素完全一致。",
+      "no_helper_generated": true,
+      "helper_or_find_validation_performed": false
+    },
+    "cleanup": {
+      "temporary_script_deleted": true,
+      "device_evidence_png_retained": true,
+      "device_evidence_png_paths": [
+        "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame1.png",
+        "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame2.png",
+        "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame3.png"
+      ],
+      "workspace_evidence_dir": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3445",
+      "production_code_modified": false,
+      "main_js_executed": false
+    },
+    "conclusion": {
+      "final_status": "PARTIAL_STABLE_FEATURES",
+      "pending_review": true,
+      "stable_feature_candidates_found": [
+        "B_strengthen_life_text_candidate",
+        "C_number_150_candidate",
+        "D_ruby_icon_candidate"
+      ],
+      "not_claimed": [
+        "识别成功率",
+        "跨帧区分能力",
+        "Helper命中",
+        "可直接点击Helper"
+      ],
+      "worth_next_single_readonly_helper_validation": true,
+      "next_suggestion": "可由ChatGPT审核后另下任务书：对B/C/D各选定稳定颜色点做单次只读 buttonTools.find/images.findMultiColors 命中与区分性验证；仍不点击、不写生产逻辑。"
     }
   }
 }
