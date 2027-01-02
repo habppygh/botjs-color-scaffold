@@ -1,16 +1,16 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.28.14",
-  "revision_name": "一次性真实点击受控设备验证（G4失败，未点击）",
-  "previous_revision": "3.4.28.13",
-  "previous_revision_name": "一次性真实点击授权开关静态实现",
+  "revision": "3.4.28.14.1",
+  "revision_name": "启动后等待时间校准与 G0–G7 无点击预检复验（发生设备端残留授权事故，实际执行一次 G8 点击）",
+  "previous_revision": "3.4.28.14",
+  "previous_revision_name": "一次性真实点击受控设备验证（G4 失败，未点击）",
   "previous_status": "PASS",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "CONTROLLED_REAL_CLICK_RUN_STOPPED_AT_G4_COLOR_NOT_FOUND_NO_CLICK_AUTH_RESTORED_FALSE",
+  "status": "PROCESS_INCIDENT_STALE_DEVICE_MAIN_AUTH_TRUE_ENTERED_G8_ONCE_CLICK_RETURNED_TRUE_RESTORED_FALSE",
   "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
-    "head": "e5008f96ac26f5bf75916cb7b74ea9737e9d79a5",
-    "note": "Phase 3.4.28.13 PASS baseline；本阶段按 ChatGPT Phase 3.4.28.14 任务书执行唯一一次受控真实点击验证，G4 未找到按钮而安全停止，零点击，开关已恢复 false"
+    "head": "21dc68aeaaec8634112f2571b2f48e30cb5ee374",
+    "note": "Phase 3.4.28.14 PASS baseline；本阶段按 14.1 任务书将 app.js LAUNCH_WAIT_MS 从 20000 改 30000；因设备端残留临时授权 main.js=true，导致预检复验实际进入 G8 并单次点击；已恢复设备端 false，原样记录事故"
   },
   "scope": {
     "device_script_executed": true,
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T11:16:30+08:00",
+  "generated_at": "2027-01-02T11:30:00+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -3830,5 +3830,186 @@
     },
     "historical_evidence_preserved": true,
     "note": "按任务书一旦 G0–G7 任一门禁失败不得再次运行；本阶段唯一一次执行在 G4 安全停止，零点击，不擅自重试。"
+  },
+  "phase_3428141_wait_calibration_and_preflight_incident": {
+    "phase": "3.4.28.14.1",
+    "name": "启动后等待时间校准与 G0–G7 无点击预检复验（流程事故记录）",
+    "status": "PROCESS_INCIDENT_STALE_DEVICE_MAIN_AUTH_TRUE_ENTERED_G8_ONCE_CLICK_RETURNED_TRUE_RESTORED_FALSE",
+    "baseline_head": "21dc68aeaaec8634112f2571b2f48e30cb5ee374",
+    "allowed_changes_actual": {
+      "app_js": "LAUNCH_WAIT_MS 20000 -> 30000（唯一一处修改）",
+      "reports_md": "追加第27节并同步顶部摘要",
+      "evidence_json": "新增本对象并同步顶层元数据",
+      "forbidden_files_changed": []
+    },
+    "app_js_after": {
+      "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+      "size_bytes": 5257,
+      "change": "let LAUNCH_WAIT_MS = 30000;"
+    },
+    "pre_execution_checks": {
+      "local_repo_main_js": {
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+        "REAL_CLICK_ONCE_AUTHORIZED": false,
+        "PREFLIGHT_ONLY": true,
+        "inputTools_count": 1
+      },
+      "device_main_js_actual_before_run": {
+        "sha256": "5a054a49f344a4caaf2750548c3cf0c8a54f9576c8a0c5da7a15dc91ac322bf4",
+        "REAL_CLICK_ONCE_AUTHORIZED": true,
+        "problem": "设备端残留 Phase 3.4.28.14 临时授权版本，执行前仅核对本地仓库 main.js，未核对设备端 main.js 哈希"
+      },
+      "device_app_js_before_run": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+    },
+    "incident": {
+      "root_cause": "Phase 3.4.28.14 只在本地仓库恢复了 REAL_CLICK_ONCE_AUTHORIZED=false，未将恢复后的 main.js 重新推回设备；Phase 3.4.28.14.1 执行前只校验本地 main.js，未校验设备端 main.js 哈希，导致设备端仍为临时授权 true",
+      "classification": "流程事故（设备端状态一致性缺失），不是点击执行逻辑事故；G8 执行层表现符合设计：唯一调用点、单次调用、无重试",
+      "violated_constraint": "Phase 3.4.28.14.1 明确禁止点击、禁止 REAL_CLICK_ONCE_AUTHORIZED=true，但实际设备端以 true 执行并进入 G8"
+    },
+    "device_execution": {
+      "run_file_count": 1,
+      "transport": "Bot.js MCP engines op=run_file path=/storage/emulated/0/botjs/mcp/main.js timeoutMs=240000",
+      "executionId": 1,
+      "status": "finished",
+      "durationMs": 39095,
+      "exception": null,
+      "raw_response_saved_workspace": "p3428141/main-run-response.json"
+    },
+    "gates": {
+      "G0": {
+        "passed": true,
+        "detail": "静态配置校验通过；PREFLIGHT_ONLY=true；temporary/device REAL_CLICK_ONCE_AUTHORIZED=true"
+      },
+      "launch": {
+        "success": true,
+        "appName": "次神：光之觉醒",
+        "packageName": "com.ninestudio.qycs.cn",
+        "launchMethod": "name",
+        "waitMs": 30000,
+        "nameLaunchResult": true,
+        "message": "名称启动成功"
+      },
+      "G1": {
+        "passed": true,
+        "package": "com.ninestudio.qycs.cn",
+        "activity": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "packageError": null
+      },
+      "G2": {
+        "passed": true,
+        "ensureScreenCapture_return": true,
+        "auto_found_button": "立即开始",
+        "auto_click_result": true,
+        "worker": {
+          "cancelSet": true,
+          "joined": true,
+          "isAlive": false,
+          "phase": "DONE",
+          "clickDone": true,
+          "workerFinished": true
+        },
+        "dialog_disappear_confirm": {
+          "elapsedMs": 318,
+          "queries": 2
+        },
+        "post_auth_package": "com.ninestudio.qycs.cn"
+      },
+      "G3": {
+        "passed": true,
+        "width": 720,
+        "height": 1280
+      },
+      "G4": {
+        "passed": true,
+        "found": true,
+        "clicked": false,
+        "x": 357,
+        "y": 928,
+        "point": "{\"x\":357.0,\"y\":928.0}",
+        "findError": null
+      },
+      "G5": {
+        "passed": true,
+        "status": "OCR_GATE_PASSED",
+        "resultCount": 1,
+        "exactMatchCount": 1,
+        "targetText": "进入游戏",
+        "confidence": 0.517578125,
+        "boundsLocal": {
+          "left": 23,
+          "top": 17,
+          "right": 176,
+          "bottom": 51
+        },
+        "boundsScreen": {
+          "left": 283,
+          "top": 907,
+          "right": 436,
+          "bottom": 941
+        }
+      },
+      "G6": {
+        "passed": true,
+        "crop_recycled": true,
+        "ocr_released": true
+      },
+      "G7": {
+        "passed": true,
+        "package": "com.ninestudio.qycs.cn",
+        "packageError": null
+      },
+      "G8": {
+        "attempted": true,
+        "g8Attempted": true,
+        "clickCount": 1,
+        "clickX": 357,
+        "clickY": 928,
+        "clickResult": true,
+        "clickError": null,
+        "retry_count": 0,
+        "replenish_click_count": 0
+      },
+      "G9": {
+        "executed": true,
+        "fixed_sleep_ms": 5000,
+        "read_only_observation": true,
+        "postPackage": "com.ninestudio.qycs.cn",
+        "postActivity": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "postObserveCapture": "CAPTURED_ONCE_NOT_RECYCLED size=720x1280"
+      },
+      "final_status": "CLICK_PHASE_FINISHED_READ_ONLY_OBSERVED"
+    },
+    "click_accounting": {
+      "g8Attempted": true,
+      "clickCount": 1,
+      "clickResult": true,
+      "retry_count": 0,
+      "replenish_click_count": 0,
+      "second_input": false
+    },
+    "screenshot_comparison": {
+      "metrics": {
+        "pre_click_reference_workspace": "p342814/after-click.png",
+        "post_click_workspace": "p3428141/after-click.png",
+        "size": [
+          720,
+          1280
+        ],
+        "mean_abs_diff_rgb": 69.305,
+        "changed_ratio_threshold20": 0.8609,
+        "identical": false
+      },
+      "note": "执行后已立即将设备端 main.js 覆盖为默认锁定版本并抓取 after-click 截图；前后对比指标已记录，页面变化与 G8 单次点击一致"
+    },
+    "recovery": {
+      "device_main_js_overwritten_immediately_with_locked_version": true,
+      "device_main_js_sha256_after_recovery": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+      "device_real_click_once_authorized_after_recovery": false,
+      "local_main_js_sha256_after_recovery": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+      "PREFLIGHT_ONLY": true
+    },
+    "corrective_action": "新增强制执行前门禁：每次设备执行前核对设备端 7 个生产文件 SHA-256 与预期一致，特别确认设备端 main.js REAL_CLICK_ONCE_AUTHORIZED=false；未通过不得 run_file",
+    "historical_evidence_preserved": true,
+    "note": "本阶段结果原样提交，不隐瞒、不重试；等待 ChatGPT 复核并决定后续纠正复验/正式阶段。"
   }
 }

@@ -1,11 +1,11 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.14 一次性真实点击受控设备验证完成：唯一一次运行在 G4 未找到按钮安全停止，零点击，授权开关已恢复 false；历史记录保留）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.14.1 设备端残留授权事故已原样记录并恢复设备 main.js=false；历史记录保留）
 
-- **当前阶段**：Phase 3.4.28.14 一次性真实点击受控设备验证（ChatGPT 已明确批准一次真实设备 G0–G9 执行）。
-- **当前基线 HEAD**：`e5008f96ac26f5bf75916cb7b74ea9737e9d79a5`；最终 HEAD 为本次交付提交。
-- **当前阶段状态**：`STOPPED_AT_G4_COLOR_NOT_FOUND_NO_CLICK_AUTH_RESTORED_FALSE`。
-- **本阶段允许文件（3 个既有文件）**：`main.js`、`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；`main.js` 临时改 true 后已恢复 false，最终与基线逐字节一致（无最终代码差异）；实际提交差异为报告与 JSON；未新增文件/ZIP。
-- **唯一一次设备执行**：Bot.js MCP `engines op=run_file` 恰好 1 次，status=`finished`，durationMs=`26230`，executionId=`0`；G0–G3 通过，G2 自动授权点击“立即开始”成功，G4 找色 `found=false` 安全停止；**未进入 G8，零游戏点击、零重试、零补点**。
-- **授权开关状态**：最终 `let REAL_CLICK_ONCE_AUTHORIZED = false;`，`PREFLIGHT_ONLY=true`，无其他 `= true` 授权赋值；恢复后 `main.js` SHA-256 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`。
+- **当前阶段**：Phase 3.4.28.14.1 启动后等待时间校准与 G0–G7 无点击预检复验（发生流程事故）。
+- **当前基线 HEAD**：`21dc68aeaaec8634112f2571b2f48e30cb5ee374`；最终 HEAD 为本次交付提交。
+- **当前阶段状态**：`PROCESS_INCIDENT_STALE_DEVICE_MAIN_AUTH_TRUE_ENTERED_G8_ONCE_CLICK_RETURNED_TRUE_RESTORED_FALSE`。
+- **本阶段允许文件（3 个既有文件）**：`app.js`、`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；禁止修改其他生产文件；未新增脚本/ZIP。
+- **核心事故**：设备端 `main.js` 残留 Phase 3.4.28.14 临时授权版本 `5a054a49...`（`REAL_CLICK_ONCE_AUTHORIZED=true`）；执行前只检查了本地仓库 `main.js=false`，未核对设备端文件，导致本次无点击复验实际进入 G8，`inputTools(357,928)` 返回 `true`，`clickCount=1`，无重试/无补点；发现后已立即覆盖设备端为锁定版本并核对 SHA-256 `2b17f196...`。
+- **结论**：这是流程事故（设备端状态一致性缺失），不是点击执行逻辑事故；`app.js` 已按要求改为 `LAUNCH_WAIT_MS = 30000`；等待 ChatGPT 复核，执行侧立即冻结设备运行直到下次任务书。
 ---
 
 ## 1. 设计目标与硬边界
@@ -2223,3 +2223,43 @@ Phase 3.4.28.13 静态实现完成，默认预检锁定不变，一次性真实�
 - 恢复后 `main.js` SHA-256 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`，与基线逐字节一致（实际最终提交中 `main.js` 无差异）。
 - **交付**：报告与证据 JSON 已记录本阶段；历史对象/章节保留未改；未新增文件/ZIP；最终 GitHub HEAD 必须保持默认禁止点击状态。
 - **阶段结论**：唯一一次受控运行在 G4 按 fail-closed 安全停止，无异常/超时/不确定结果；系统截图授权点击发生 1 次（auto.js 自动点击“立即开始”），游戏点击 0 次（`g8Attempted=false`、`clickCount=0`）。等待 ChatGPT 复核失败证据并决定下一阶段（例如启动加载等待/登录页就绪判定），本阶段不擅自重试。
+
+---
+
+## 27. Phase 3.4.28.14.1 启动后等待时间校准与 G0–G7 无点击预检复验（设备端残留授权流程事故记录）
+
+### 27.1 修改与执行前状态
+
+- **基线 HEAD**：`21dc68aeaaec8634112f2571b2f48e30cb5ee374`。
+- **允许修改且实际修改**：仅 `app.js` 一处 `let LAUNCH_WAIT_MS = 20000;` → `let LAUNCH_WAIT_MS = 30000;`；修改后 SHA-256 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38`（5257 bytes）。未改其他代码，未新增脚本/ZIP。
+- **本地仓库 `main.js` 核对**：`REAL_CLICK_ONCE_AUTHORIZED=false`、`PREFLIGHT_ONLY=true`、`inputTools(` 唯一 1 处，SHA-256 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`。
+- **设备端实际残留问题**：Phase 3.4.28.14 结束时只恢复了本地仓库 `main.js=false`，**未把恢复版本重新推回设备**，设备 `/storage/emulated/0/botjs/mcp/main.js` 仍为临时授权版本 `5a054a49f344a4caaf2750548c3cf0c8a54f9576c8a0c5da7a15dc91ac322bf4`（`REAL_CLICK_ONCE_AUTHORIZED=true`）。本阶段执行前未核对设备端 `main.js` 哈希，因此未发现该残留。
+
+### 27.2 唯一一次设备执行结果（MCP，恰好 1 次）
+
+- **MCP 调用**：`engines op=run_file path=/storage/emulated/0/botjs/mcp/main.js timeoutMs=240000`；仅调用 1 次；返回 status=`finished`、durationMs=`39095`、executionId=`1`、无异常；原始响应保存工作区 `p3428141/main-run-response.json`。
+- **G0 通过**：静态配置校验通过；`PREFLIGHT_ONLY=true`；但设备端 `REAL_CLICK_ONCE_AUTHORIZED=true`（残留授权）。
+- **启动**：`app.launchApp(次神：光之觉醒)` 名称启动成功；`LAUNCH_METHOD=name`；`waitMs=30000`；随后等待 30000ms。
+- **G1 通过**：package=`com.ninestudio.qycs.cn`，activity=`com.android.systemui.media.MediaProjectionPermissionActivity`，packageError=null。
+- **G2 通过**：截图授权弹窗由 `auto.js` 自动点击“立即开始”成功；worker 确认退出；弹窗消失 `elapsedMs=318, queries=2`；授权后包名复核通过。
+- **G3 通过**：截图 720×1280。
+- **G4 通过**：`found=true, clicked=false, x=357, y=928, point={"x":357.0,"y":928.0}`。
+- **G5 通过**：OCR 精确命中“进入游戏”1 条，confidence=0.517578125，boundsLocal=[23,17,176,51]，boundsScreen=[283,907,436,941]，按钮内区几何校验通过。
+- **G6 通过**：crop 已释放、OCR 会话已释放。
+- **G7 通过**：点击前包名复核 `com.ninestudio.qycs.cn`。
+- **G8 实际执行**：唯一一次 `inputTools(357,928)` 调用返回 `true`；`g8Attempted=true`、`clickCount=1`、`clickError=null`；无重试、无补点、无换 API。
+- **G9 只读观察完成**：固定等待 5000ms，只读截图 `CAPTURED_ONCE_NOT_RECYCLED size=720x1280`，postPackage=`com.ninestudio.qycs.cn`，postActivity=`com.android.systemui.media.MediaProjectionPermissionActivity`。
+- **最终日志状态**：`CLICK_PHASE_FINISHED_READ_ONLY_OBSERVED`。
+
+### 27.3 事故性质与纠正
+
+- **定性**：流程事故（设备端状态一致性缺失），**不是点击执行逻辑事故**；点击执行层表现符合设计：G0–G7 全部门禁通过、G8 仅唯一一次调用、返回 true 后正常进入 G9 只读观察、无重试/补点。
+- **违反边界**：Phase 3.4.28.14.1 明确禁止点击、禁止 `REAL_CLICK_ONCE_AUTHORIZED=true`；实际因设备端残留授权而进入了 G8，属于审批边界违规，原样记录不隐瞒。
+- **立即恢复**：发现后立即将设备端 `main.js` 覆盖为默认锁定版本，设备端 SHA-256=`2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`，`REAL_CLICK_ONCE_AUTHORIZED=false`；本地 `main.js` 同样为 false。
+- **后续强制门禁**：每次设备执行前必须核对设备端 7 个生产文件 SHA-256 与预期一致，特别确认设备端 `main.js` 的 `REAL_CLICK_ONCE_AUTHORIZED=false`，不能只看本地仓库；未通过不得 `run_file`。
+
+### 27.4 截图对比与状态
+
+- **参考点击前图像**：上阶段结束时登录页截图 `p342814/after-click.png`；**本次执行后截图**：`p3428141/after-click.png`，均为 720×1280。
+- **像素对比**：平均绝对 RGB 差 `69.305`；差值>20 像素比例 `0.8609`；`identical=false`。
+- **最终状态**：设备端与本地 `main.js` 均为默认锁定 false；`app.js` 为 30 秒版本；已冻结设备执行，等待 ChatGPT 复核事故与后续纠正复验/正式验证任务书。
