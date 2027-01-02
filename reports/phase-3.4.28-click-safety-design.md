@@ -6579,4 +6579,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 | `phase-3.4.69-post-run-current-adb.png` | 328666 | `21eb56ba9693a31e9798da169346aadce16d06375d57557221813ebddc181a24` |
 | `phase-3.4.69-flow-result.json` | 3967 | `c7a8b14b65de971d204cab1a5044b73018af23cd4e02ab92f65bdff7b4e24026` |
 
-**GitHub 证据提交 SHA**：PENDING_COMMIT_SHA；Compare：PENDING_COMPARE_URL。
+**GitHub 证据提交 SHA**：345c53d4b43f30bbd044df1b3dcb3ef64568747f；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/8c42e57119c906064c729dd965cd79b5e614b3c4...345c53d4b43f30bbd044df1b3dcb3ef64568747f。
