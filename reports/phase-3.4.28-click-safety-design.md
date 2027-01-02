@@ -5145,4 +5145,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 - **归档范围**：仅修改本报告追加第58节与证据 JSON 新增 key `phase_3451_b_candidate_ocr_semantic_historical_cross_validation`；旧 45 个 `phase_*` 对象逐字段不变 → 新总数 46；`revision=3.4.51`；七生产文件未改；未提交临时脚本、静态扫描 JSON、PNG 副本、inventory 临时脚本或 ZIP；证据 JSON 保留 22 张核对清单（bytes/SHA/来源/执行ID）、每张完整 OCR 原始项（共 745 项 text/confidence/bounds/ROI 标记）、逐张文字检查、B 坐标交叉检查、OCR 会话/图片释放计数、安全计数、门禁与清理结果。
 - **边界**：本阶段仅验证历史完整 PNG 的 MLKitOCR 全图返回在固定 ROI 的原样文本是否语义完整；不验证实时 OCR、不验证裁剪图、不证明 B 与 OCR 的语义等价、不修改生产 Helper；`OCR_TARGET_TEXT_MISSED` 不授权点击/输入/领奖/强化/模板集成。
-- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+- **GitHub 证据提交 SHA**：`e357514667c948fcca62404fba4b4a145983f34b`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/0b92596fe985be4d7e1d65a28d983db3ac5c4af7...e357514667c948fcca62404fba4b4a145983f34b`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
