@@ -1,11 +1,12 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.14.1 设备端残留授权事故已原样记录并恢复设备 main.js=false；历史记录保留）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.14.2：设备端七文件哈希门禁通过，零点击预检因游戏停留在“放置奖励”弹窗导致 G4 未命中安全停止；历史记录保留）
 
-- **当前阶段**：Phase 3.4.28.14.1 启动后等待时间校准与 G0–G7 无点击预检复验（发生流程事故）。
-- **当前基线 HEAD**：`21dc68aeaaec8634112f2571b2f48e30cb5ee374`；最终 HEAD 为本次交付提交。
-- **当前阶段状态**：`PROCESS_INCIDENT_STALE_DEVICE_MAIN_AUTH_TRUE_ENTERED_G8_ONCE_CLICK_RETURNED_TRUE_RESTORED_FALSE`。
-- **本阶段允许文件（3 个既有文件）**：`app.js`、`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；禁止修改其他生产文件；未新增脚本/ZIP。
-- **核心事故**：设备端 `main.js` 残留 Phase 3.4.28.14 临时授权版本 `5a054a49...`（`REAL_CLICK_ONCE_AUTHORIZED=true`）；执行前只检查了本地仓库 `main.js=false`，未核对设备端文件，导致本次无点击复验实际进入 G8，`inputTools(357,928)` 返回 `true`，`clickCount=1`，无重试/无补点；发现后已立即覆盖设备端为锁定版本并核对 SHA-256 `2b17f196...`。
-- **结论**：这是流程事故（设备端状态一致性缺失），不是点击执行逻辑事故；`app.js` 已按要求改为 `LAUNCH_WAIT_MS = 30000`；等待 ChatGPT 复核，执行侧立即冻结设备运行直到下次任务书。
+- **当前阶段**：Phase 3.4.28.14.2 设备端七文件一致性强制核验与零点击预检复验。
+- **当前基线 HEAD**：`24a1c5f70b4c79dcca8d6e8341f9424186ee53f3`；最终 HEAD 为本次交付提交。
+- **当前阶段状态**：`DEVICE_7FILE_GATE_PASS_ZERO_CLICK_PREFLIGHT_STOPPED_AT_G4_LOGIN_BUTTON_NOT_VISIBLE_AUTH_LOCKED`。
+- **本阶段修改文件（仅 2 个既有文件）**：`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；未改七个生产文件，未新增仓库脚本/ZIP。
+- **强门禁**：工作区脚本 `p3428142/device_gate_3428142.ps1` 只读核对设备端 7 文件 SHA-256 全部匹配，且设备端 `main.js` `REAL_CLICK_ONCE_AUTHORIZED=false`、`PREFLIGHT_ONLY=true`、`inputTools(`=1；门禁 PASS 后才执行。
+- **唯一一次执行**：MCP `run_file` 恰好 1 次，executionId=2、durationMs=32145、status=finished；G0–G3 通过，G4 `found=false` 安全停止；`g8Attempted=false`、`clickCount=0`、`g9Executed=false`、游戏输入 0 次、无重试。
+- **G4 未命中原因**：上阶段意外点击后游戏已推进到“放置奖励”弹窗，当前启动后显示奖励弹窗，登录页“进入游戏”按钮不在画面（工作区 `p3428142/after-run.png`）。等待 ChatGPT 决定如何恢复登录页状态。
 ---
 
 ## 1. 设计目标与硬边界
@@ -2263,3 +2264,43 @@ Phase 3.4.28.13 静态实现完成，默认预检锁定不变，一次性真实�
 - **参考点击前图像**：上阶段结束时登录页截图 `p342814/after-click.png`；**本次执行后截图**：`p3428141/after-click.png`，均为 720×1280。
 - **像素对比**：平均绝对 RGB 差 `69.305`；差值>20 像素比例 `0.8609`；`identical=false`。
 - **最终状态**：设备端与本地 `main.js` 均为默认锁定 false；`app.js` 为 30 秒版本；已冻结设备执行，等待 ChatGPT 复核事故与后续纠正复验/正式验证任务书。
+
+---
+
+## 28. Phase 3.4.28.14.2 设备端七文件一致性强制核验与零点击预检复验（门禁 PASS，G4 未命中零点击安全停止）
+
+### 28.1 设备端七文件哈希强制门禁（执行前）
+
+- **执行方式**：ADB 只读 `sha256sum` 逐项计算 `/storage/emulated/0/botjs/mcp/` 下 7 个文件 SHA-256；工作区脚本 `p3428142/device_gate_3428142.ps1`，原始结果 `p3428142/device-gate-result.json`。
+- **实际设备端 SHA-256（全部与预期一致）**：
+  - `main.js` `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`
+  - `app.js` `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38`
+  - `auto.js` `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b`
+  - `image.js` `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04`
+  - `button.js` `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079`
+  - `input.js` `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8`
+  - `ocr.js` `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42`
+- **main.js 锁定核验**：设备端源码 `let REAL_CLICK_ONCE_AUTHORIZED = false;` 唯一 1 处、无 `= true` 赋值；`let PREFLIGHT_ONLY = true;` 唯一、无 `= false`；`inputTools(` 1 处。
+- **门禁备注**：首次本地检查脚本因赋值正则未锚定行首，把 `!== true` 等比较文本误匹配导致脚本返回 fail；未修改设备任何文件，仅修正工作区校验脚本正则后重新只读核对，全部 7 文件哈希匹配和锁定文本核验通过后才执行 `run_file`。
+
+### 28.2 唯一一次设备执行结果
+
+- **MCP 调用**：`engines op=run_file path=/storage/emulated/0/botjs/mcp/main.js timeoutMs=240000` 仅 1 次；返回 status=`finished`、durationMs=`32145`、executionId=`2`、无异常；原始响应 `p3428142/main-run-response.json`。
+- **G0 通过**：配置校验通过，设备 main.js 锁定 `REAL_CLICK_ONCE_AUTHORIZED=false`、`PREFLIGHT_ONLY=true`。
+- **启动**：名称启动成功，`LAUNCH_WAIT_MS=30000`，等待 30000ms。
+- **G1 通过**：package=`com.ninestudio.qycs.cn`，activity=`com.android.systemui.media.MediaProjectionPermissionActivity`，packageError=null。
+- **G2 通过**：`auto.js` 自动找到并点击“立即开始”结果 true，worker 确认退出，弹窗消失 `elapsedMs=299, queries=2`，授权后包名复核通过。
+- **G3 通过**：720×1280。
+- **G4 失败（安全停止）**：`found=false, clicked=false, x=null, y=null, point=null, findError=null`，日志“多点找色未找到”，状态 `STOPPED_NO_CLICK_COLOR_NOT_FOUND`。
+- **G5–G7 未执行**；**G8 未进入**：`g8Attempted=false, clickCount=0, clickResult=null`；**G9 未执行**：`g9Executed=false`。
+- **计数**：本次设备执行次数=1，游戏输入次数=0，游戏点击次数=0，重试=0，补点=0；未使用 ADB input，未手动点击。
+
+### 28.3 截图观察与 G4 未命中原因
+
+- 执行前/后 ADB 只读截图：工作区 `p3428142/before-run.png`、`p3428142/after-run.png`（720×1280）。
+- 执行后画面为游戏内“放置奖励”弹窗（收集 720 分钟奖励，含“获得额外奖励/确定”按钮），登录页“进入游戏”按钮不在当前画面。
+- 原因：上一阶段 14.1 已发生一次真实点击，游戏已从登录页推进到游戏内奖励弹窗；本阶段启动后恢复到该游戏进度界面，G4 登录按钮找色自然未命中。按任务书 fail-closed 立即停止，零点击、不重试。
+
+### 28.4 结论
+
+设备端七文件哈希强制门禁通过，证明设备实际运行的七个生产文件与批准版本逐字节一致、main.js 默认锁定生效；但零点击预检因游戏当前停留在奖励弹窗而在 G4 安全停止，未达到“G0–G7 全通过”验收目标。已冻结后续执行，等待 ChatGPT 复核并下发将游戏恢复登录页后的下一步任务书。

@@ -1,16 +1,16 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.28.14.1",
-  "revision_name": "启动后等待时间校准与 G0–G7 无点击预检复验（发生设备端残留授权事故，实际执行一次 G8 点击）",
-  "previous_revision": "3.4.28.14",
-  "previous_revision_name": "一次性真实点击受控设备验证（G4 失败，未点击）",
-  "previous_status": "PASS",
+  "revision": "3.4.28.14.2",
+  "revision_name": "设备端七文件一致性强制核验与零点击预检复验（门禁通过，G4 未找到按钮安全停止）",
+  "previous_revision": "3.4.28.14.1",
+  "previous_revision_name": "启动后等待时间校准与无点击预检复验（事故）",
+  "previous_status": "BLOCKED_PROCESS_INCIDENT",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "PROCESS_INCIDENT_STALE_DEVICE_MAIN_AUTH_TRUE_ENTERED_G8_ONCE_CLICK_RETURNED_TRUE_RESTORED_FALSE",
+  "status": "DEVICE_7FILE_GATE_PASS_ZERO_CLICK_PREFLIGHT_STOPPED_AT_G4_LOGIN_BUTTON_NOT_VISIBLE_AUTH_LOCKED",
   "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
-    "head": "21dc68aeaaec8634112f2571b2f48e30cb5ee374",
-    "note": "Phase 3.4.28.14 PASS baseline；本阶段按 14.1 任务书将 app.js LAUNCH_WAIT_MS 从 20000 改 30000；因设备端残留临时授权 main.js=true，导致预检复验实际进入 G8 并单次点击；已恢复设备端 false，原样记录事故"
+    "head": "24a1c5f70b4c79dcca8d6e8341f9424186ee53f3",
+    "note": "Phase 3.4.28.14.1 事故记录基线；本阶段先强制核对设备端七文件 SHA-256 与 main.js 锁定状态，门禁通过后仅执行 1 次零点击预检；G4 未命中安全停止，零点击"
   },
   "scope": {
     "device_script_executed": true,
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T11:30:00+08:00",
+  "generated_at": "2027-01-02T11:38:00+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -4011,5 +4011,147 @@
     "corrective_action": "新增强制执行前门禁：每次设备执行前核对设备端 7 个生产文件 SHA-256 与预期一致，特别确认设备端 main.js REAL_CLICK_ONCE_AUTHORIZED=false；未通过不得 run_file",
     "historical_evidence_preserved": true,
     "note": "本阶段结果原样提交，不隐瞒、不重试；等待 ChatGPT 复核并决定后续纠正复验/正式阶段。"
+  },
+  "phase_3428142_device_gate_zero_click_revalidation": {
+    "phase": "3.4.28.14.2",
+    "name": "设备端七文件一致性强制核验与零点击预检复验",
+    "status": "DEVICE_7FILE_GATE_PASS_ZERO_CLICK_PREFLIGHT_STOPPED_AT_G4_LOGIN_BUTTON_NOT_VISIBLE_AUTH_LOCKED",
+    "baseline_head": "24a1c5f70b4c79dcca8d6e8341f9424186ee53f3",
+    "device_7file_gate": {
+      "tool_workspace": "p3428142/device_gate_3428142.ps1",
+      "raw_result_workspace": "p3428142/device-gate-result.json",
+      "expected": {
+        "main.js": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+        "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+        "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      },
+      "actual_device_sha256": {
+        "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+        "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "main.js": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+      },
+      "all_seven_match": true,
+      "main_js_lock_check": {
+        "preflightOnly_true": true,
+        "realClickOnceAuthorized_false": true,
+        "realClickOnceAuthorized_true": true,
+        "inputTools_call_count": 1,
+        "preflightOnly_false": true
+      },
+      "gate_pass": true,
+      "note": "首次门禁脚本因正则未锚定行首把 !==/=== 比较误匹配导致 gate_pass=false，仅修正本地 workspace 校验脚本的行首赋值正则后重新只读核验；未修改任何设备文件，全部哈希匹配且锁定检查通过后才执行 run_file"
+    },
+    "device_execution": {
+      "run_file_count": 1,
+      "transport": "Bot.js MCP engines op=run_file path=/storage/emulated/0/botjs/mcp/main.js timeoutMs=240000",
+      "executionId": 2,
+      "status": "finished",
+      "durationMs": 32145,
+      "exception": null,
+      "raw_response_workspace": "p3428142/main-run-response.json"
+    },
+    "gates": {
+      "G0": {
+        "passed": true,
+        "detail": "静态配置校验通过，device main.js REAL_CLICK_ONCE_AUTHORIZED=false、PREFLIGHT_ONLY=true"
+      },
+      "launch": {
+        "success": true,
+        "waitMs": 30000,
+        "launchMethod": "name",
+        "appName": "次神：光之觉醒",
+        "packageName": "com.ninestudio.qycs.cn"
+      },
+      "G1": {
+        "passed": true,
+        "package": "com.ninestudio.qycs.cn",
+        "activity": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "packageError": null
+      },
+      "G2": {
+        "passed": true,
+        "auto_found_button": "立即开始",
+        "auto_click_result": true,
+        "worker": {
+          "cancelSet": true,
+          "joined": true,
+          "isAlive": false,
+          "phase": "DONE",
+          "clickDone": true,
+          "workerFinished": true
+        },
+        "dialog_disappear_confirm": {
+          "elapsedMs": 299,
+          "queries": 2
+        },
+        "post_auth_package": "com.ninestudio.qycs.cn"
+      },
+      "G3": {
+        "passed": true,
+        "width": 720,
+        "height": 1280
+      },
+      "G4": {
+        "passed": false,
+        "found": false,
+        "clicked": false,
+        "x": null,
+        "y": null,
+        "point": null,
+        "findError": null,
+        "detail": "多点找色未找到，G4 失败 -> STOPPED_NO_CLICK_COLOR_NOT_FOUND"
+      },
+      "G5": {
+        "executed": false
+      },
+      "G6": {
+        "executed": false
+      },
+      "G7": {
+        "executed": false
+      },
+      "G8": {
+        "attempted": false,
+        "g8Attempted": false,
+        "clickCount": 0,
+        "clickResult": null
+      },
+      "G9": {
+        "executed": false,
+        "g9Executed": false
+      },
+      "final_status": "STOPPED_NO_CLICK_COLOR_NOT_FOUND"
+    },
+    "click_accounting": {
+      "g8Attempted": false,
+      "clickCount": 0,
+      "game_input_count": 0,
+      "game_click_count": 0,
+      "retry_count": 0,
+      "replenish_click_count": 0,
+      "device_execution_count": 1
+    },
+    "screenshot_observation": {
+      "before_workspace": "p3428142/before-run.png",
+      "after_workspace": "p3428142/after-run.png",
+      "after_visual": "游戏内“放置奖励”弹窗（收集720分钟奖励）覆盖界面；登录页“进入游戏”按钮不在当前画面",
+      "cause": "上一阶段 14.1 已发生一次真实点击，游戏状态已从登录页推进到奖励弹窗；本阶段启动后游戏回到已有进度界面，G4 登录按钮找色自然找不到"
+    },
+    "recovery": {
+      "device_main_js_sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+      "device_main_js_REAL_CLICK_ONCE_AUTHORIZED": false,
+      "device_main_js_PREFLIGHT_ONLY": true,
+      "production_files_modified": false
+    },
+    "historical_evidence_preserved": true,
+    "note": "任务书原验收要求 G0–G7 全通过；实际 G4 因游戏处于奖励弹窗未命中，按 fail-closed 停止，零点击，未重试。等待 ChatGPT 决定如何将游戏恢复到登录页后再复验。"
   }
 }
