@@ -1,11 +1,11 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.12 G8 单次真实点击最终安全门禁静态审计完成，PREFLIGHT_ONLY=true，真实点击继续禁止；历史 Phase 3.4.28.1–3.4.28.11.1 记录完整保留）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.13 一次性真实点击授权开关静态实现完成，开关默认 false，真实点击继续禁止；历史记录保留）
 
-- **当前阶段**：Phase 3.4.28.12 G8 单次真实点击最终安全门禁静态审计（仅静态，无设备操作）。
-- **当前基线 HEAD**：`62ae54dab55d8a2c7468ee8351c10ff4a0268609`；最终 HEAD 为本次报告/证据提交。
-- **当前阶段状态**：`G8_SINGLE_CLICK_FINAL_SAFETY_GATE_STATIC_AUDIT_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED`。
-- **本阶段修改文件（仅 2 个既有文件，无新增）**：`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；生产代码 7 文件未修改；未创建 ZIP。
-- **关键审计结论**：`PREFLIGHT_ONLY = true` 唯一且无绕过；`inputTools(clickX, clickY)` 是唯一词法调用点（line 860，位于预检 return line 849 之后）；G0–G7 条件、G9 只读行为与 auto.js 线程清理机制均符合设计；零设备操作。
-- **真实点击授权**：**未获授权且当前明确禁止真实游戏点击**；等待 ChatGPT 独立复核。
+- **当前阶段**：Phase 3.4.28.13 一次性真实点击授权开关设计与静态实现（仅静态，无设备执行）。
+- **当前基线 HEAD**：`ffefbf47edc457e3b3d40f5ef3970553317b629b`；最终 HEAD 为本次交付提交。
+- **当前阶段状态**：`REAL_CLICK_ONCE_AUTHORIZED_SWITCH_STATIC_IMPLEMENTATION_COMPLETED_DEFAULT_FALSE_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED`。
+- **本阶段修改文件（仅允许的 3 个既有文件）**：`main.js`、`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；未新增文件/ZIP。
+- **核心实现**：新增 `let REAL_CLICK_ONCE_AUTHORIZED = false;`（默认 false、唯一赋值、无绕过）；`PREFLIGHT_ONLY=true` 保留；默认 false 返回预检结果不执行 G8/G9；只有显式 true 才可经过 G7 进入唯一一次 `inputTools`；G9 只读不变。
+- **真实点击授权**：**未获授权且当前禁止真实游戏点击**；不自行设为 true、不运行设备脚本。
 ---
 
 ## 1. 设计目标与硬边界
@@ -2149,3 +2149,37 @@ function cleanupWorker() {
 - `main.js`：`inputTools(` 调用 1 处、`click(` 0、`buttonTools.click(` 0、`buttonTools.find(` 1、`.detect(` 1、`PREFLIGHT_ONLY = false` 0、`if (PREFLIGHT_ONLY === true)` 1、`const` 0、`var` 0。
 - 7 个生产文件 SHA-256 与基线一致；`git diff --check` 通过；JSON 可解析。
 - **结论**：静态审计未发现绕过预检锁、第二点击点、坐标污染、失败重试或 G9 二次输入路径；G8 仍为唯一词法调用点且被 `PREFLIGHT_ONLY=true` 锁定。**本阶段不授予真实点击权限；等待 ChatGPT 独立复核 GitHub 后决定是否批准一次真实游戏点击。**
+
+---
+
+## 25. Phase 3.4.28.13 一次性真实点击授权开关设计与静态实现（仅静态，禁止设备执行）
+
+### 25.1 基线、修改范围与开关设计
+
+- **基线 HEAD**：`ffefbf47edc457e3b3d40f5ef3970553317b629b`（Phase 3.4.28.12 静态审计 PASS）；**最终 HEAD**：本次交付提交（见回报）。
+- **修改文件（仅允许的 3 个既有文件，无新增/ZIP）**：`main.js`、`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`。
+- **修复后 `main.js`**：SHA-256 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`，32356 bytes / 958 行；`const=0`、`var=0`。
+- **新开关**：`let REAL_CLICK_ONCE_AUTHORIZED = false;`（默认严格 `false`，赋值位置唯一；无任何 `= true` 赋值或环境变量/参数/外部配置/其他模块绕过路径）。
+- **G0 校验**：`typeof REAL_CLICK_ONCE_AUTHORIZED !== "boolean"` 时返回配置非法并 `STOPPED_NO_CLICK_CONFIG_INVALID`；`PREFLIGHT_ONLY=true` 与 `PREFLIGHT_MODE_NAME="PREFLIGHT_ONLY"` 仍保留并由 G0 强制校验。
+- **分支语义**：G7 通过后，仅当 `PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true` 时返回既有结构化预检结果（不执行 G8/G9）；默认 `REAL_CLICK_ONCE_AUTHORIZED=false` 因此始终预检锁定。仅显式将开关改为 `true` 才可经过 G7 进入 G8；G0–G7 仍是必要前置条件。
+- **一次性尝试状态机**：G8 唯一调用点仍为 `inputTools(clickX, clickY)`；调用前先置 `clickAttempted = true`，因此 `inputTools` 返回 false 或抛异常均记录为已尝试 1 次（`clickCount=1`），不重试、不补点、不换 API；最终 `STRUCTURED_RESULT` 追加 `realClickOnceAuthorized:true` 与 `g8Attempted: clickAttempted === true`。G9 保持固定 `sleep(5000)` + 只读观察，无第二次输入。
+- **G2 线程策略确认**：沿用当前 `auto.js` 状态机与统一 cleanup；明确接受 `join(0)` 可能等待系统 `btn.click()` 结束的策略，安全优先于可用性，不以超时假定 worker 已停止；未修改 `auto.js`。
+- **声明**：本阶段只实现授权开关并静态验证；默认仍禁止点击；**尚未获得真实点击执行授权**，未执行 `main.js`、无 ADB、无启动游戏、无系统授权、无设备输入/点击。
+
+### 25.2 静态验证与离线模拟结果
+
+1. 新开关默认 `REAL_CLICK_ONCE_AUTHORIZED = false` 唯一 1 处，`= true` 0 处。
+2. 无其他路径将其设为 true；`process.`/`getEnv`/`environment` 0 处。
+3. 默认状态（离线 VM 模拟 26/26 PASS）：G0–G7 通过后返回 `PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK`，`inputTools` 0 次、无 G9 5000ms 等待、无第二次截图；失败门禁均 input 0。
+4. 显式授权 `true` 分支（仅在内存副本替换，不写回仓库）：happy path 状态 `CLICK_PHASE_FINISHED_READ_ONLY_OBSERVED`，`inputTools` 恰好 1 次、坐标 `(357,928)`、G9 sleep 5000ms、只读截图 1 次；G1 包名失败与 G4 clicked=true 场景均 input 0，证明 G0–G7 仍为必要前置条件。
+5. `inputTools` 返回 false：状态 `CLICK_ATTEMPTED_ONCE_RETURNED_FALSE_OR_ERROR`，调用仍恰好 1 次，无重试/补点。
+6. `inputTools` 抛异常：状态 `CLICK_ATTEMPTED_ONCE_RETURNED_FALSE_OR_ERROR`，调用仍恰好 1 次，无重试/换 API。
+7. 点击尝试计数在调用进入前设置，不依赖 `clickResult === true`。
+8. G8 词法调用唯一：`inputTools(` 1 处、`click(` 0 处、`buttonTools.click(` 0 处；G9 无点击/OCR/奖励路径。
+9. `PREFLIGHT_ONLY = true` 1 处、`PREFLIGHT_ONLY = false` 0 处。
+10. `const=0`、`var=0`、`node --check main.js` 通过；其余 6 个生产文件哈希未变。
+11. `git diff --check` 通过；JSON 可解析；Compare 仅 3 个既有文件。
+
+### 25.3 结论
+
+Phase 3.4.28.13 静态实现完成，默认预检锁定不变，一次性真实点击授权开关默认 false；等待 ChatGPT 独立复核 GitHub。本阶段 PASS 不等于真实点击授权，执行方不会自行把开关设为 true，也不会提前运行设备脚本。

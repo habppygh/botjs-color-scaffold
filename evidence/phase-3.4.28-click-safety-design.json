@@ -1,16 +1,16 @@
 {
-  "phase": "3.4.28.12",
-  "revision": "3.4.28.12",
-  "revision_name": "Phase 3.4.28.12 G8 单次真实点击最终安全门禁静态审计",
-  "previous_revision": "3.4.28.11.1",
-  "previous_revision_name": "Phase 3.4.28.11.1 报告历史阶段措辞校正",
+  "phase": "3.4.28.13",
+  "revision": "3.4.28.13",
+  "revision_name": "Phase 3.4.28.13 一次性真实点击授权开关设计与静态实现",
+  "previous_revision": "3.4.28.12",
+  "previous_revision_name": "Phase 3.4.28.12 G8 单次真实点击最终安全门禁静态审计",
   "previous_status": "PASS",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "G8_SINGLE_CLICK_FINAL_SAFETY_GATE_STATIC_AUDIT_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
+  "status": "REAL_CLICK_ONCE_AUTHORIZED_SWITCH_STATIC_IMPLEMENTATION_COMPLETED_DEFAULT_FALSE_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
   "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
-    "head": "62ae54dab55d8a2c7468ee8351c10ff4a0268609",
-    "note": "Phase 3.4.28.11.1 PASS baseline；本阶段仅静态审计，仅修改报告与证据 JSON"
+    "head": "ffefbf47edc457e3b3d40f5ef3970553317b629b",
+    "note": "Phase 3.4.28.12 PASS baseline；本阶段修改 main.js、报告和证据 JSON 三个既有文件，仅新增一次性授权开关与静态记录"
   },
   "scope": {
     "device_script_executed": false,
@@ -25,10 +25,10 @@
     "device_capture_screen_called": false,
     "game_input_count": 0,
     "game_click_count": 0,
-    "production_code_modified": false,
+    "production_code_modified": true,
     "production_auto_js_modified": false,
     "production_image_js_modified": false,
-    "production_main_js_modified": false,
+    "production_main_js_modified": true,
     "existing_test_scripts_modified": false,
     "new_test_scripts_added": false,
     "zip_created": false
@@ -3611,5 +3611,54 @@
     "game_click_count": 0,
     "real_click_authorized": false,
     "note": "仅静态审计，不授予真实点击权限；历史设备证据保留不改"
+  },
+  "phase_342813_real_click_once_switch": {
+    "phase": "3.4.28.13",
+    "baseline_head": "ffefbf47edc457e3b3d40f5ef3970553317b629b",
+    "status": "REAL_CLICK_ONCE_AUTHORIZED_SWITCH_STATIC_IMPLEMENTATION_COMPLETED_DEFAULT_FALSE_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
+    "main_js_after": {
+      "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+      "size_bytes": 32356,
+      "lines": 958
+    },
+    "switch": {
+      "name": "REAL_CLICK_ONCE_AUTHORIZED",
+      "default": false,
+      "default_assignment_count": 1,
+      "true_assignment_count": 0,
+      "bypass_paths": 0,
+      "g0_boolean_validation": true
+    },
+    "preflight_lock": {
+      "PREFLIGHT_ONLY": "true",
+      "true_assignment_count": 1,
+      "false_assignment_count": 0,
+      "preflight_return_condition": "PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true"
+    },
+    "g8": {
+      "unique_inputTools_line": 868,
+      "attempt_count_set_before_call": true,
+      "retry_on_false_or_throw": false
+    },
+    "g9": {
+      "fixed_sleep_ms": 5000,
+      "read_only": true,
+      "second_input": false
+    },
+    "g2_policy": "accepted join(0) may wait indefinitely for system btn.click; safety over availability",
+    "static_checks": {
+      "node_check": "PASS",
+      "const_count": 0,
+      "var_count": 0,
+      "default_mock": "26/26 PASS",
+      "authorized_mock": "happy path input=1; return false input=1; throw input=1; g1 fail input=0; g4 clicked=true input=0",
+      "json_parse": "PASS",
+      "git_diff_check": "PASS"
+    },
+    "device_execution_count": 0,
+    "game_input_count": 0,
+    "game_click_count": 0,
+    "real_click_authorized": false,
+    "note": "默认禁止点击，尚未获得真实点击授权；未执行设备脚本"
   }
 }

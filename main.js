@@ -35,6 +35,7 @@ let CLICK_POST_WAIT_MS = 5000;
 // Phase 3.4.28.9：默认无点击预检安全锁（必须保持 true；本阶段禁止改为允许点击状态）
 let PREFLIGHT_ONLY = true;
 let PREFLIGHT_MODE_NAME = "PREFLIGHT_ONLY";
+let REAL_CLICK_ONCE_AUTHORIZED = false;
 let lastStructuredPreflightResult = null;
 
 function stringifySafe(value) {
@@ -96,6 +97,10 @@ function validateStaticConfig(imageTools, buttonTools, ocrTools, inputTools, lau
 
     if (PREFLIGHT_ONLY !== true || PREFLIGHT_MODE_NAME !== "PREFLIGHT_ONLY") {
         return "无点击预检安全锁配置非法：默认必须 PREFLIGHT_ONLY=true";
+    }
+
+    if (typeof REAL_CLICK_ONCE_AUTHORIZED !== "boolean") {
+        return "一次性真实点击授权开关配置非法：必须是布尔值";
     }
 
     let parsed;
@@ -791,14 +796,16 @@ function runMain() {
 
     gateStatus.G7 = true;
 
-    // Phase 3.4.28.9：默认无点击预检安全锁。G7 通过后、G8 之前立即返回结构化预检结果。
-    // 预检模式不执行 G8、不调用 inputTools、不执行 G9 等待/观察。
-    if (PREFLIGHT_ONLY === true) {
+    // Phase 3.4.28.13：默认仍为预检锁定；只有显式一次性授权开关为 true 才允许通过 G7 进入 G8。
+    // 默认预检模式不执行 G8、不调用 inputTools、不执行 G9 等待/观察。
+    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {
         let preflightResult = {
             mode: PREFLIGHT_MODE_NAME,
             status: "PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK",
             realClickAuthorized: false,
+            realClickOnceAuthorized: false,
             gameClickCount: 0,
+            g8Attempted: false,
             gates: {
                 G0: { passed: gateStatus.G0 === true },
                 G1: { passed: gateStatus.G1 === true },
@@ -857,11 +864,10 @@ function runMain() {
     log("[MAIN] G8 调用 inputTools 唯一一次: clickX=" + clickX + ", clickY=" + clickY);
 
     try {
-        clickResult = inputTools(clickX, clickY);
         clickAttempted = true;
+        clickResult = inputTools(clickX, clickY);
     } catch (eClick) {
         clickError = eClick;
-        clickAttempted = true;
     }
 
     let clickCount = clickAttempted === true ? 1 : 0;
@@ -916,6 +922,8 @@ function runMain() {
 
     log("[MAIN] STRUCTURED_RESULT: " + stringifySafe({
         status: finalStatus,
+        realClickOnceAuthorized: true,
+        g8Attempted: clickAttempted === true,
         clickCount: clickCount,
         clickX: clickX,
         clickY: clickY,
