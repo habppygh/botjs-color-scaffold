@@ -7012,5 +7012,5 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 - 证据 JSON：revision 更新为 `3.4.75`，新增 `phase_3475_g3_delayed_reward_confirmation_window`（静态阶段记录）；旧 68 个阶段对象逐字段不变（校验 `oldPhases=68 changed=0 newPhaseKeys=69`）。
 - 静态阶段设备状态：未连接 ADB、未部署任何文件、未运行任何设备脚本、未申请截图权限、0 真实输入；设备保持 Phase 3.4.74 结束状态（游戏前台停在「收到了奖励」结算画面，有「确定」未点击；设备 `flow-core.js` 仍为 `bf23bec3...1923d09`，未部署本阶段新版本）。
-- **GitHub 静态提交 SHA**：`__STATIC_COMMIT__`；Compare（基线→静态提交）：https://github.com/habppygh/botjs-color-scaffold/compare/a4b4b72f851638e5f222652ba9c62f25c4ebac92...__STATIC_COMMIT__。
+- **GitHub 静态提交 SHA**：`51ae2f0f2abfff3b8d8e2ea67ca1d72db9f5f3a2`；Compare（基线→静态提交）：https://github.com/habppygh/botjs-color-scaffold/compare/a4b4b72f851638e5f222652ba9c62f25c4ebac92...51ae2f0f2abfff3b8d8e2ea67ca1d72db9f5f3a2。
 - 结论：**Phase 3.4.75 仅完成静态修改与离线回归（94 PASS / 0 FAIL），未做任何设备操作；等待 ChatGPT 独立复核静态阶段后再决定是否批准设备阶段与当前结算画面的处理方式。**
