@@ -3335,3 +3335,113 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 
 - 采集通过：两轮截图均成功且 720×1280；两轮 OCR 均完成（34/33 项）；两个 OCR session 均成功释放；60000ms 等待完成；前后设备状态（ADB top、dumpsys accessibility）与七文件锁完整；零游戏输入/零点击；GitHub 归档已提交，Compare：https://github.com/habppygh/botjs-color-scaffold/compare/79041021c3acaf37823460e654d78be7f7a65226...3a47176786bb53e6a020c3e70dde483f9743c3a7。
 - 执行完成后已停止设备操作；等待 ChatGPT 审核，不自行进入下一阶段。
+
+## 42. Phase 3.4.37 主界面“领取奖励”按钮只读识别（G1-G3/G5；无已验证 Helper，G4 NOT_EXECUTED_NO_VERIFIED_HELPER）
+
+### 42.1 阶段定性与结论
+
+- **基线 HEAD**：`0d625ce53135eea8c8ae674385ad87a8e5b2ccb7`。
+- **阶段结果**：**只读识别通过**。一次性临时脚本执行 **1 次**（无自动重试）：`executionId=13`、`scriptExecutionId=13`、engine `rhino`、`status=finished`、`durationMs=11178`；console 起止 `2027-01-02T12:41:38.042+08:00` → `2027-01-02T12:41:48.662+08:00`；脚本 ISO 时间 start `04:41:38.122Z`（本地 12:41:38.122）、end `04:41:48.605Z`（本地 12:41:48.605）。
+- **链路结论**：`ensureScreenCapture()=true`（auto.js 仅自动处理系统截屏授权，非游戏输入）→ 截图 720×1280 保存成功 → 全屏原图 OCR 33 项 → 严格等于“领取奖励”命中 **1 项**（唯一）→ OCR bounds `[574,126,652,144]` 有效且在屏内 → `images.clip` 裁剪 78×18、保存成功、像素特征记录完成、crop 回收成功 → OCR session 释放成功 → G4：仓库未发现主界面“领取奖励”已验证 Helper，按任务书 **NOT_EXECUTED_NO_VERIFIED_HELPER**，未调用 `buttonTools.find()`。
+- **边界**：本阶段为零点击只读识别；未计算/未使用点击坐标；未点击、未运行 main.js、未修改生产代码/无障碍设置；执行后已停止设备操作。
+
+### 42.2 前后门禁与设备状态
+
+- **前门禁**：`p3437/pre-gate-result.json`，phase `3.4.37-pre`，`gate_pass=true`；七文件 SHA-256 全匹配；main.js 锁：`REAL_CLICK_ONCE_AUTHORIZED=false` 1处、`=true` 0处、`PREFLIGHT_ONLY=true` 1处、`=false` 0处、`inputTools(` 1处（比较表达式行未计赋值）。
+- **前 ADB top**（`p3437/adb-top-before.txt`）：`topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}`；`ResumedActivity` 同任务。
+- **前 dumpsys accessibility**（`p3437/dumpsys-accessibility-before.txt`）：Bot.js 与 AutoJs6 都在 Enabled services 与 Bound services；Binding services `{}`、Crashed services `{}`。
+- **前 ADB 只读截图**：`p3437/pre-ui.png`，720×1280，590315 bytes，SHA-256 `bfa5b7b21eb57e160588756af0aaf2caee8d6edc9ea1e19d83c364eddf520119`。
+- **后门禁**：`p3437/post-gate-result.json`，phase `3.4.37-post`，`gate_pass=true`；七文件 SHA-256 全匹配且与执行前一致；main.js 锁前后一致。
+- **后 ADB top**（`p3437/adb-top-after.txt`）：仍为 `ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}`。
+- **后 dumpsys accessibility**（`p3437/dumpsys-accessibility-after.txt`）：Bot.js 与 AutoJs6 均保持 Enabled services 与 Bound services；Binding services `{}`、Crashed services `{}`。
+- **后 ADB 只读截图**：`p3437/post-ui.png`，720×1280，590318 bytes，SHA-256 `96247c917987de3520f254955b3f5c2cf44aa3f5fc375f6976dd59aa9f8ad767`。
+
+### 42.3 G1-G3：只读截图、OCR 与目标区域核验
+
+#### G1 截图与 OCR
+
+- `packageBefore=com.ninestudio.qycs.cn`，`activityBefore=com.cocos.game.AppActivity`，无异常。
+- `ensureScreenCapture()` 日志同前：`[AUTO] 找到授权按钮: 立即开始`、点击结果 true、弹窗消失确认（elapsedMs=559, queries=2, consecutiveNull=2）、最终权限复查通过、返回 true。
+- **截图**：`p3437/main-ui-claim-reward.png`（设备端 `/storage/emulated/0/botjs/mcp/main-ui-claim-reward-3437.png`），720×1280，577676 bytes，SHA-256 `c0f06520bbe8a7d0c3412af5544f48fffedfe47843a9f821833f50a83196649f`；`images.save` 返回 true。
+- **目视**：游戏主界面，顶部调试/资源条、VIP1、3.54B、100、普通1-3、角色与蘑菇怪物、`点击挑战`、右上角“领取奖励 / 强化攻击力(5/5) / 150”区域及装饰手形提示、左侧“奖励 BJ”、`自动开`、底部战力253.23、攻击力153.23、强化15/7、生命100、底部导航；无奖励/升级/系统弹窗。
+- **全屏 OCR**：无裁剪原图 detect 一次，共 **33 项**；`release()` 成功，`ocrSessionReleaseStatus=RELEASED_OK`。
+
+**全屏 OCR 完整原始结果（33项）**：
+
+| # | text | confidence | bounds [left,top,right,bottom] |
+|---:|---|---:|---|
+| 0 | dY: | 0.2955729067325592 | [208,2,235,20] |
+| 1 | 0.0 | 0.5611979365348816 | [245,2,268,20] |
+| 2 | Size: | 0.80859375 | [613,2,654,20] |
+| 3 | X:0.0 | 0.503125011920929 | [95,3,182,22] |
+| 4 | Prs: | 0.8837890625 | [509,3,545,24] |
+| 5 | 0.0 | 0.8411458134651184 | [552,3,577,24] |
+| 6 | 1.0 | 0.7669270634651184 | [662,4,686,21] |
+| 7 | P0H | 0.5455729365348816 | [2,6,72,20] |
+| 8 | Xv:0.0 | 0.4381510317325592 | [284,6,376,23] |
+| 9 | Yw0.0 | 0.55078125 | [399,6,467,23] |
+| 10 | O3.54B | 0.55859375 | [117,19,247,40] |
+| 11 | VIPI | 0.591796875 | [29,99,82,119] |
+| 12 | 领取奖励 | 0.623046875 | [574,126,652,144] |
+| 13 | 强化攻击力5/5) | 0.3667534589767456 | [534,161,693,191] |
+| 14 | 奖励 | 0.279296875 | [116,185,170,208] |
+| 15 | BJ | 0.90234375 | [21,190,75,216] |
+| 16 | 150 | 0.6328125 | [614,209,658,228] |
+| 17 | 点击挑战 | 0.802734375 | [310,230,408,255] |
+| 18 | 活动 | 0.404296875 | [634,401,710,428] |
+| 19 | 自动 | 0.8203125 | [31,695,82,717] |
+| 20 | 253.23 | 0.87890625 | [284,794,432,825] |
+| 21 | 攻击力 | 0.12890625 | [181,868,263,900] |
+| 22 | 强化 | 0.296875 | [541,875,596,905] |
+| 23 | 153.23 | 0.7942708134651184 | [182,907,285,937] |
+| 24 | 15 | 0.728515625 | [540,909,595,931] |
+| 25 | Lv.5 | 0.3798828125 | [59,922,103,944] |
+| 26 | 生命 | 0.404296875 | [182,993,238,1022] |
+| 27 | 强化 | 0.1640625 | [541,999,596,1028] |
+| 28 | 100 | 0.6302083134651184 | [182,1030,237,1060] |
+| 29 | 7 | 0.57421875 | [545,1032,589,1053] |
+| 30 | Lv.) | 0.3955078125 | [61,1046,100,1067] |
+| 31 | 角色 | 0.36328125 | [48,1235,103,1259] |
+| 32 | 召唤 | 0.22265625 | [623,1235,674,1258] |
+
+#### G2 目标文本严格匹配
+
+- 规则：`STRICT_EQUAL_RAW_OCR_TEXT`，仅接受 OCR 原始 text 严格等于 `领取奖励`，不模糊/不带入其他含“奖励”文本。
+- 命中：**matchCount=1**，唯一；item：`index=12`、`text="领取奖励"`、`confidence=0.623046875`、`bounds={"left":574,"top":126,"right":652,"bottom":144}`。
+- 对照：`OCR[13]="强化攻击力5/5)"`、`OCR[14]="奖励"`（独立 OCR 项），均不属于严格目标命中。
+- `unique=true`，`g2.error=null`。
+
+#### G3 目标区域核验
+
+- OCR bounds 有效性：left/top/right/bottom 均为有限 number；`left<right`、`top<bottom`；`boundsValid=true`；`boundsWithinScreen=true`（0≤574<652≤720，0≤126<144≤1280）。
+- **目标区域**：`targetBounds=[574,126,652,144]`；宽 `78`、高 `18`；未将任何坐标作为点击指令，仅用于裁剪识别。
+- **裁剪图**：`p3437/main-ui-claim-reward-crop.png`（设备端 `/storage/emulated/0/botjs/mcp/main-ui-claim-reward-3437-crop.png`），78×18，3483 bytes，SHA-256 `0997a10c61e9d0bee2f7efd0e820423852f31a8e5fc2a596b78ddeafbbf63a0c`；`images.clip` 尺寸与目标一致（78×18），`images.save` 返回 true。
+- **目视复核**：裁剪图清晰显示黄色/米黄色粗体文字“领取奖励”，与主界面右上角按钮中的“领取奖励”文字一致；OCR 区域与文字区域可靠对应。
+- **像素特征**（裁剪图 78×18=1404 像素）：
+  - pixelCount `1404`、uniqueColorCount `397`；
+  - meanRgb `r=177.42663817663816, g=156.77920227920228, b=87.33262108262109`（约 177.427/156.779/87.333）；
+  - minRgb `r=70, g=50, b=34`；maxRgb `r=255, g=234, b=126`；
+  - topColors：`#ffea7e` 225（16.03%）、`#473323` 205（14.60%）、`#fde87d` 35（2.49%）、`#fee97d` 24（1.71%）、`#fce77c` 23（1.64%）、`#fee97d` 同前已列、`#fce77d` 18（1.28%）、`#fee97e` 18（1.28%）、`#c1ac5f` 17（1.21%）。
+- `g3.error=null`；crop 回收：`cropRecycleStatus=RECYCLED_OK`；原截图未回收（`captureRecycled=false`）。
+
+### 42.4 G4 按钮查找/点击：NOT_EXECUTED_NO_VERIFIED_HELPER
+
+- **状态**：`NOT_EXECUTED_NO_VERIFIED_HELPER`。
+- **调用计数**：`buttonFindCalled=false`、`buttonFindCallCount=0`；`found=null`、`clicked=false`、`x=null`、`y=null`、`point=null`。
+- **仓库资料核对**：源码/测试/文档中已登记的 Helper 仅包括：
+  1. `ENTER_GAME_HELPER`：登录页“进入游戏”，5 点 #55b335，region `[240,870,240,110]`，threshold 26；
+  2. 旧奖励弹窗 Helper `#2a3d3e`（对应“获得额外奖励”，非主界面“领取奖励”）；
+  3. 未发现主界面右上角“领取奖励”按钮的已验证 Helper 原始字符串。
+- **处理**：按任务书不得猜测颜色点或拼接 Helper，不调用 `buttonTools.find()`，标记 NOT_EXECUTED_NO_VERIFIED_HELPER；未计算任何点击坐标、未点击。
+
+### 42.5 资源释放、安全计数与交付
+
+- **资源释放**：OCR session `RELEASES_OK`（`RELEASED_OK`）；crop 已创建并 `RECYCLED_OK`；`g5.errors=[]`；脚本 `errors=[]`；MCP `consoleCount=65`、`consoleTruncated=false`、`resultReported=false`。
+- **安全计数**：游戏输入 0；游戏点击 0；`inputTools` 0；`buttonTools.click` 0；`buttonTools.find` 0；游戏 ADB input 0；force-stop 0；清数据 0；卸载 0；重启 0；生产代码修改 0；main.js 执行 0；自动重试 0；临时脚本执行 1 次；无障碍设置修改 0（auto.js 仅处理系统截屏授权弹窗）。
+- **交付/清理**：临时脚本 `phase-3437-claim-reward-readonly.js` 已从设备删除并核对不存在；未提交临时脚本/门禁辅助脚本；仅修改报告与 JSON 两个既有文件：报告新增本节；JSON 新增对象 `phase_3437_claim_reward_readonly_detection`，revision 更新为 `3.4.37`，历史 31 个阶段对象逐字段保持原样。
+
+### 42.6 结论与停止状态
+
+- “领取奖励”在本次主界面截图中 OCR 唯一精确命中，bounds/裁剪/像素检查全部通过；但仓库没有其已验证的 Helper 原始数据，G4 按规则未执行、未调用 `buttonTools.find()`、未点击。
+- GitHub 归档已提交，Compare：https://github.com/habppygh/botjs-color-scaffold/compare/0d625ce53135eea8c8ae674385ad87a8e5b2ccb7...FINAL_HEAD_PENDING。
+- 执行完成后已停止设备操作，等待 ChatGPT 复核并决定下一步（是否提供/定义“领取奖励”已验证 Helper 或修订任务书）。
