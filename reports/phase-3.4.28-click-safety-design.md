@@ -3128,3 +3128,53 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 - **只新增 JSON 对象**：`phase_3436_main_ui_readonly_baseline`（`status=BLOCKED`）；此前 28 个历史阶段对象逐字段保持原样，未修改。
 - **只修改两个既有文件**：`reports/phase-3.4.28-click-safety-design.md`（新增本节）、`evidence/phase-3.4.28-click-safety-design.json`（新增上述对象并更新 revision 为 `3.4.36.1`）。
 - **结论**：Phase 3.4.36 按只读边界执行，第一轮截图/OCR成功，等待60秒后因 Bot.js 无障碍服务失效/关闭导致读取前台异常而安全停止，第二轮未执行；全程零游戏输入、零点击、零系统设置修改，现场保留；裁定 **BLOCKED**，等待 Phase 3.4.36.2 环境恢复授权。
+
+## 40. Phase 3.4.36.2 环境恢复（重新启用 Bot.js 无障碍服务 + 现有游戏任务切回前台，零游戏输入）
+
+### 40.1 阶段定性与边界
+
+- **阶段目标**：仅恢复设备运行环境：通过 Android 系统无障碍设置重新启用 Bot.js 无障碍服务（不关闭 AutoJs6、不改其他服务），并通过正常 Activity 前台切换把现有游戏任务切回前台，确认游戏主界面与七文件锁后立即停止。
+- **阶段基线 HEAD**：`4e685e973552e58402fc1f0a0659e8f328d265e7`。
+- **执行结果**：**环境恢复通过（ENVIRONMENT_RECOVERY_PASS）**。Bot.js 已启用并在 `dumpsys accessibility` 中进入 Enabled services 与 Bound services；现有游戏任务已通过 HOT 前台切换回到前台，ADB top 为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`，恢复后截图为游戏主界面且无弹窗。
+- **验收边界**：本阶段只判定“环境恢复通过”，**不判定 Phase 3.4.36 只读采集通过**；恢复后已停止设备操作，未重新执行 Phase 3.4.36 采集脚本，未运行 main.js；下一轮是否重做 Phase 3.4.36 由 ChatGPT 审核后决定。
+
+### 40.2 恢复前门禁与现场
+
+- **前门禁**：`p34362/pre-gate-result.json`，phase `3.4.36.2-pre`，`gate_pass=true`；七文件 SHA-256 全部匹配（main.js `2b17f196...`、app.js `b5a9c3b4...`、auto.js `4087e166...`、image.js `dde0d61c...`、button.js `3de4a094...`、input.js `1f6ba564...`、ocr.js `5af60ad1...`）。
+- **安全锁（前/后一致）**：main.js `REAL_CLICK_ONCE_AUTHORIZED=false` 1处、`=true` 0处；`PREFLIGHT_ONLY=true` 1处、`=false` 0处；`inputTools(` 1处；唯一比较表达式 `if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {` 不计为赋值。
+- **恢复前 ADB 只读前台**：`topResumedActivity=ActivityRecord{e67b9c7 u0 com.android.settings/.Settings$AccessibilitySettingsActivity t415}`（`p34362/adb-top-before.txt`）。
+- **恢复前无障碍设置页截图**：`p34362/pre-recovery-accessibility.png`，720×1280，94766 bytes，SHA-256 `8df0f2a6cc5134a18326ed956e9a1dc5da562f379a52d96dbb47498d1712dacb`；目视 Android“无障碍”设置页：AutoJs6 **已开启**、Bot.js **已关闭**、Lawnchair 已关闭。
+- **恢复前 dumpsys accessibility**（`p34362/dumpsys-accessibility-before.txt`）：Bound services 仅有 `AutoJs6`；Enabled services 仅有 `org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher`；Bot.js 不在 Bound services / Enabled services 列表；Binding services `{}`、Crashed services `{}`。
+
+### 40.3 环境恢复操作
+
+- **允许范围**：仅系统设置界面操作与正常 Activity 前台切换；ADB input tap 只用于 Android 无障碍系统设置页面，未对游戏界面执行任何 ADB input。
+- **步骤 1（打开 Bot.js 设置页）**：在无障碍列表点击 Bot.js 条目，系统设置 tap `[250,600]`，进入 Bot.js 无障碍详情页（SubSettings）；截图 `p34362/step1-after-tap-botjs.png`（720×1280，87802 bytes，SHA-256 `44a00643c38bf368c885b89086db4c53ee0b0653d185d0187a0ce0f7db98c24b`），显示“使用Bot.js”开关为关闭状态。
+- **步骤 2（启用 Bot.js）**：点击“使用Bot.js”开关，系统设置 tap `[592,394]`；截图 `p34362/step2-after-toggle.png`（720×1280，87947 bytes，SHA-256 `41ec40dcbed75380e5eeaa8f4b43496b27fed5c2cea5e297e4913a2f0f949146`），开关变为开启（蓝色）；未出现额外系统确认弹窗；未关闭 AutoJs6，未修改其他无障碍服务。
+- **步骤 3（返回无障碍列表复核）**：点击设置页返回箭头，系统设置 tap `[60,105]`；截图 `p34362/post-recovery-accessibility.png`（720×1280，88068 bytes，SHA-256 `c341940c4b9b860cc4ecd421beb546d9d859484c0787e4331cbf130f6f02c41b`），无障碍列表显示 AutoJs6 **已开启**、Bot.js **已开启**、Lawnchair 已关闭。
+- **启用后 dumpsys accessibility**（`p34362/dumpsys-accessibility-after-enable.txt`）：
+  - Bound services：`AutoJs6`、`Bot.js`；
+  - Enabled services：`org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService`、`org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher`；
+  - Bot.js 同时进入 Bound services 与 Enabled services；Binding services `{}`、Crashed services `{}`。
+- **系统设置 UI 操作计数**：ADB tap 3次（仅系统无障碍设置页面：点 Bot.js 条目、点“使用Bot.js”开关、点设置返回箭头）；无失败或异常。
+
+### 40.4 现有游戏任务切回前台
+
+- **方式**：正常 Activity 启动/前台切换，命令 `adb -s 127.0.0.1:16384 shell am start -W -n com.ninestudio.qycs.cn/com.cocos.game.AppActivity`；输出保存 `p34362/am-start-existing-game.txt`。
+- **原始输出**：`Starting: Intent { cmp=com.ninestudio.qycs.cn/com.cocos.game.AppActivity }`；`Warning: Activity not started, its current task has been brought to the front`；`Status: ok`；`LaunchState: HOT`；`Activity: com.ninestudio.qycs.cn/com.cocos.game.AppActivity`；`TotalTime: 257`；`WaitTime: 261`；`Complete`。
+- **含义**：系统提示该 Activity 未新建，其现有任务已被带到前台（HOT，原任务沿用，未重建/重启游戏）；未 force-stop、未清数据、未卸载、未重启、未重新执行之前游戏流程。
+- **切回后 ADB 只读前台**：`topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}`（`p34362/adb-top-after-game-foreground.txt`）；与异常前游戏任务记录 `t405` 一致。
+- **切回后 dumpsys accessibility**（`p34362/dumpsys-accessibility-after-recovery.txt`）：Bound services 仍同时含 `AutoJs6` 与 `Bot.js`；Enabled services 同时含 Bot.js 服务与 AutoJs6 服务；Bot.js 保持启用/绑定；Binding services `{}`、Crashed services `{}`。
+
+### 40.5 恢复后游戏主界面截图
+
+- **截图**：`p34362/post-recovery-game-main.png`，720×1280，576583 bytes，SHA-256 `420fc3cea76ab72003c39d1978573cc9e77e0abc5174e29fc99066b0a1d37dfa`。
+- **目视**：游戏主界面：顶部玩家头像 VIP1、资源数值 `3.52B` 与 `100`、关卡“普通1-3”、场地内角色与蘑菇怪物、“点击挑战”、“领取奖励”“强化攻击力(5/5)”、“自动开”、攻击力153.23、生命100、底部角色/领地/副本/公会/召唤导航；无奖励/升级/系统弹窗；确认处于游戏主界面。
+- **如实记录**：与异常前第一张截图（p3436 `main-ui-baseline-first.png`）相比，恢复后截图中 MCP 浮窗未显示，场地内可见关卡文字“普通1-3”和蘑菇怪物；仅记录观察到的画面差异，不据此推断或宣称游戏内部状态未变化，也未执行任何游戏操作影响状态。
+
+### 40.6 后门禁、安全计数与归档
+
+- **后门禁**：`p34362/post-gate-result.json`，phase `3.4.36.2-post`，`gate_pass=true`；七个生产文件 SHA-256 全部匹配且与执行前一致；main.js 安全锁检查前后一致（false 1处/true 0处；PREFLIGHT_ONLY=true 1处/false 0处；`inputTools(` 1处）。
+- **操作计数**：游戏输入 **0**、游戏点击 **0**、`inputTools` **0**、`buttonTools.click` **0**、游戏 ADB input **0**；ADB tap 3次全部仅作用于 Android 系统无障碍设置界面；无 force-stop、无清数据、无卸载、无重启、无重新执行游戏流程、无运行 main.js/Phase 3.4.36 采集脚本、无修改生产代码；无失败或异常。
+- **证据归档**：新增 JSON 对象 `phase_34362_accessibility_environment_recovery`；此前 29 个历史阶段对象逐字段保持原样；只修改报告和 JSON 两个既有文件；报告新增本节。
+- **结论**：Phase 3.4.36.2 环境恢复完成：Bot.js 无障碍服务已重新启用并绑定（AutoJs6 保持启用），现有游戏任务已 HOT 切回前台，ADB top 为游戏 AppActivity，恢复后截图确认为游戏主界面且无弹窗，七文件与安全锁前后一致。恢复后已停止设备操作；本阶段仅环境恢复通过，不代表 Phase 3.4.36 只读采集通过。
