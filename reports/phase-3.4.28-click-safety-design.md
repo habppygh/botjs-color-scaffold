@@ -7714,4 +7714,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 | `evidence/phase-3.4.82-risk-assessment.json` | 5440 | `9baaaca5499ac8626aea524c11c218b1c74b8df33101754c9a5a35273be8b82c` |
 
 - 证据 JSON：revision `3.4.82`，新增 `phase_3482_final_reward_screen_readonly_and_confirm_risk_assessment`；旧 75 个阶段对象逐字段不变（校验 `oldPhases=75 changed=0 newPhaseKeys=76`）。
-- **GitHub 归档提交 SHA**：待本阶段提交后回填（见证据 JSON 的 `commit_sha` 与 `compare_url`）。
+- **GitHub 归档提交 SHA**：`8439706cd755e727d283e6919f6176ba6306b5bf`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/1869e030c2b657a371d829a25ff216d00dd8388a...8439706cd755e727d283e6919f6176ba6306b5bf。
