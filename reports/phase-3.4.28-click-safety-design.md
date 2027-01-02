@@ -3421,7 +3421,7 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
   - pixelCount `1404`、uniqueColorCount `397`；
   - meanRgb `r=177.42663817663816, g=156.77920227920228, b=87.33262108262109`（约 177.427/156.779/87.333）；
   - minRgb `r=70, g=50, b=34`；maxRgb `r=255, g=234, b=126`；
-  - topColors：`#ffea7e` 225（16.03%）、`#473323` 205（14.60%）、`#fde87d` 35（2.49%）、`#fee97d` 24（1.71%）、`#fce77c` 23（1.64%）、`#fee97d` 同前已列、`#fce77d` 18（1.28%）、`#fee97e` 18（1.28%）、`#c1ac5f` 17（1.21%）。
+  - topColors：`#ffea7e` 225（16.03%）、`#473323` 205（14.60%）、`#fde87d` 35（2.49%）、`#fee97d` 24（1.71%）、`#fce77c` 23（1.64%）、`#fee97d` 18（1.28%）、`#fce77d` 18（1.28%）、`#fee97e` 18（1.28%）、`#c1ac5f` 17（1.21%）。
 - `g3.error=null`；crop 回收：`cropRecycleStatus=RECYCLED_OK`；原截图未回收（`captureRecycled=false`）。
 
 ### 42.4 G4 按钮查找/点击：NOT_EXECUTED_NO_VERIFIED_HELPER
@@ -3436,7 +3436,7 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 
 ### 42.5 资源释放、安全计数与交付
 
-- **资源释放**：OCR session `RELEASES_OK`（`RELEASED_OK`）；crop 已创建并 `RECYCLED_OK`；`g5.errors=[]`；脚本 `errors=[]`；MCP `consoleCount=65`、`consoleTruncated=false`、`resultReported=false`。
+- **资源释放**：OCR session `RELEASED_OK`；crop 已创建并 `RECYCLED_OK`；`g5.errors=[]`；脚本 `errors=[]`；MCP `consoleCount=65`、`consoleTruncated=false`、`resultReported=false`。
 - **安全计数**：游戏输入 0；游戏点击 0；`inputTools` 0；`buttonTools.click` 0；`buttonTools.find` 0；游戏 ADB input 0；force-stop 0；清数据 0；卸载 0；重启 0；生产代码修改 0；main.js 执行 0；自动重试 0；临时脚本执行 1 次；无障碍设置修改 0（auto.js 仅处理系统截屏授权弹窗）。
 - **交付/清理**：临时脚本 `phase-3437-claim-reward-readonly.js` 已从设备删除并核对不存在；未提交临时脚本/门禁辅助脚本；仅修改报告与 JSON 两个既有文件：报告新增本节；JSON 新增对象 `phase_3437_claim_reward_readonly_detection`，revision 更新为 `3.4.37`，历史 31 个阶段对象逐字段保持原样。
 
