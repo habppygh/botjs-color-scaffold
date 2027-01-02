@@ -4319,4 +4319,4 @@ ocr.release();
 
 - Git 仅修改既有报告文件 `reports/phase-3.4.28-click-safety-design.md`（追加第 50 节），不修改证据 JSON、不修改七个生产文件、不提交临时/辅助文件。
 - 本阶段设备操作 0、MCP 设备脚本执行 0、截图/图像读取/裁剪/OCR 0、点击/输入 0；仅只读 MCP `api_docs` 静态查询与官方页面 GET。
-- GitHub Compare/提交 SHA：待回填。
+- GitHub 证据 Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/fdc71599fdedc26166e09196be640dbbc42dd94d...8ca69282d3e42eae27f6b5a2b6a180263d02cb7b`；证据提交 SHA：`8ca69282d3e42eae27f6b5a2b6a180263d02cb7b`（仅追加本报告第 50 节）；Compare 回填提交只补录本行、不改生产/JSON。
