@@ -5530,3 +5530,71 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - **归档范围**：仅追加本报告第63节，并在证据 JSON 新增 key `phase_3456_screen_capture_permission_gate_failure_diagnostic`、更新顶层 revision 元数据至 `3.4.56`；旧50个 `phase_*` 对象逐字段不变 → 新增第51个对象；七生产文件未改；未提交临时脚本、临时日志副本、设备结果原始文件、mock脚本、统计文件或ZIP。JSON包含MCP能力核查、静态门禁、exec33完整结果与24/25条日志、exec32只读恢复的20条补充日志、根因分析、安全计数、清理验证、生产SHA与旧对象完整性校验。
 - **结论边界**：本阶段只诊断授权门禁失败原因，未执行 `captureScreen()`/`buttonTools.find()`，不构成B Helper真实设备新鲜画面验证或生产可靠性结论；生产 auto.js 未修改，3000ms确认预算在无障碍查询慢时失败的风险仍在，等待 ChatGPT 独立复核并裁定下一步。
 - **GitHub 证据提交 SHA**：`67b22816f845153d84fb1d7fcaf7907b87ac1542`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/cf36a2d9024d7522df40b7cb371001f0c9399ca1...67b22816f845153d84fb1d7fcaf7907b87ac1542`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+
+## 64. Phase 3.4.57 — B 候选真实设备新鲜画面三帧只读验证
+
+### 64.1 本阶段结论
+
+- **阶段状态**：`BLOCKED_TARGET_UI_NOT_VISIBLE`；`validationVerdict=VISUAL_INSPECTION_GATE_NOT_TARGET_CONFIRMED_NO_FIND_NO_MORE_CAPTURE`。唯一一次设备执行 **executionId 34** 成功通过截图授权门禁并获得第1张新鲜720×1280截图；主执行方目视检查该帧发现当前画面是 **Bot.js 开发调试侧栏（可见“开发调试/允许远程调试/MCP 服务/悬浮截图/图色助手/YOLO/AI/Linux 终端/WiFi-无线调试”等菜单）**，不是此前验证过的“领取后奖励面板”目标UI。按任务书立即写入 `STOP_NOT_TARGET` 并停止：未进入/切换游戏、未对任何帧调用 `buttonTools.find()`、未采集第二/三帧、未重试或补测。
+- **唯一一次设备执行**：`phase-3.4.57-b-live-fresh-frame-readonly`，engine=`rhino`，workingDirectory=`/storage/emulated/0/botjs/mcp`；MCP `engines op=run` 内联启动返回 executionId34/status=running（宿主等待286ms），未在设备创建临时脚本文件。脚本内部运行时间 `2027-01-02T08:22:40.617Z` 至 `2027-01-02T08:23:03.917Z`（约23.3秒，其中等待宿主目视门禁约21.52秒）。执行结束后 `engines op=list` 返回 count=0。
+- **授权门禁（成功）**：`permission.before.status=NOT_GRANTED`；生产 `imageTools.ensureScreenCapture()` 调用 **恰好1次**，返回 **true**、无异常；`permission.after.status=GRANTED`。真实日志显示生产 auto.js 自动找到并点击 Android 系统授权按钮 `立即开始`（`[AUTO] 点击结果: true`）、worker 干净退出、两次弹窗消失确认查询384ms/18ms、总确认552ms通过、最终权限复查GRANTED、auto.js返回true。系统授权按钮由生产 auto.js 自动点击，是任务允许的唯一输入行为，不是游戏输入。
+- **第一帧新鲜截图与目视门禁**：`captureScreen()` 调用1次、`images.save()` 调用1次，frame1 时间 `2027-01-02T08:22:42.250Z`（→.251Z），尺寸 **720×1280**，文件 **108787 bytes**，SHA-256 **`18663097fe649936ed54a67c6be557ef43ca9f56f25d80c96ee6708de10a42ba`**；设备临时保存 `.p3457_tmp/frame1.png`，宿主经MCP base64拉回并解码到本地工作区后 Read 目视检查。观察到的画面不是游戏领取后奖励面板，故宿主写入设备 `.p3457_tmp/visual-gate.txt`=`STOP_NOT_TARGET`（15字节，written=true）。脚本检测到该门禁文件后立即 `BLOCKED_TARGET_UI_NOT_VISIBLE` 并写出result.json，未调用 find。frame1 的 `captureObjectRecycled=false`，未对 `captureScreen()` 返回的 Image 调用 `recycle()`。
+- **安全计数**：device executions=1；ensureScreenCapture=1、captureScreen=1、images.save=1；`buttonTools.find=0`、`buttonTools.click=0`、`inputTools=0`、OCR=0、ADB=0、游戏输入0、游戏启动/切换0、生产文件写入0、Helper变更0、历史PNG读取0、capture Image recycle 0、unexpected clicked=true 0、重试/补测0。
+
+### 64.2 执行前静态门禁与离线验证
+
+- **静态门禁（PASS）**：七生产文件哈希与基线完全一致；`buttonTools.find()` 仍为纯查找路径；Helper 原文与 SHA-256=`9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60` 一致，设备生产 `parseHelperFormat` 实际解析 `firstColor=#ffffff`、5偏移、`region=[540,155,150,40]`、`threshold=10`、`meta.format=autojs` 且 `parsedConfigMatchesExpected=true`。宿主脚本 `phase-3457-live-fresh-frame-readonly.js`，27724 bytes，SHA-256=`6f4b6cee8b9d501d7d304d41b283f2fcb1a4f39a02756a7a6137eb22eafd9a58`，`node --check` 退出0；实际调用扫描 `captureScreen()` 1处、`buttonTools.find()` 1处、`ensureScreenCapture()` 1处、`images.save()` 1处；`buttonTools.click()` 0、`inputTools()` 0、OCR 0、recycle 0、ADB 0。
+- **离线 Node vm mock（仅宿主，不碰设备）**：执行前验证成功/第2帧偏离/视觉门禁非目标三分支全部通过（`MOCK_TESTS_PASS`），仅用于确认脚本分支可运行，不代表设备结果。
+
+### 64.3 本次执行34完整控制台日志（共22条，含授权与停止）
+
+```text
+[2334] TRACE 开始运行[phase-3.4.57-b-live-fresh-frame-readonly]
+[2335] DEBUG [IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次
+[2336] DEBUG [AUTO] 开始自动授权
+[2337] DEBUG [AUTO] 权限状态预检查: 未授权，进入自动授权流程
+[2338] DEBUG [AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）
+[2339] DEBUG [AUTO] 请求截屏权限
+[2340] DEBUG [AUTO] 找到授权按钮: 立即开始
+[2341] DEBUG [AUTO] 点击结果: true
+[2342] DEBUG [AUTO] worker 退出
+[2343] DEBUG [AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true
+[2344] DEBUG [AUTO] 子线程点击状态: true
+[2345] DEBUG [AUTO] 截屏权限请求成功
+[2346] DEBUG [AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2
+[2347] DEBUG [AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=384
+[2348] DEBUG [AUTO] CONFIRM_QUERY: index=2, elapsedMs=534, result=null, consecutiveNull=2, queryCostMs=18
+[2349] DEBUG [AUTO] 授权弹窗已消失确认: elapsedMs=552, queries=2, consecutiveNull=2, requiredConsecutiveNull=2
+[2350] DEBUG [AUTO] 最终截图权限复查: 已授权且返回有效对象
+[2351] DEBUG [AUTO] 最终返回: true
+[2352] DEBUG [IMAGE] 截图权限门禁: 授权后复查通过
+[2353] DEBUG [P3457] STATUS=BLOCKED_TARGET_UI_NOT_VISIBLE VERDICT=VISUAL_INSPECTION_GATE_NOT_TARGET_CONFIRMED_NO_FIND_NO_MORE_CAPTURE RESULT_WRITTEN=true FRAMES=1 CAPTURE_CALLS=1 FIND_CALLS=0
+[2354] DEBUG [P3457] STRUCTURED_RESULT=<完整JSON见证据对象current_execution_34_console.entries>
+[2355] TRACE 
+------------
+[phase-3.4.57-b-live-fresh-frame-readonly]运行结束，用时23.319000秒
+```
+
+- 完整22条（含 `[P3457] STRUCTURED_RESULT` 全文）保存在证据对象 `current_execution_34_console.entries` 与 `log_text`；`console op=tail scriptExecutionId=34` 获取，`consoleTruncated` 不适用（tail lines=500，返回22条完整结束trace）。
+
+### 64.4 第一帧视觉检查与停止依据
+
+- **frame1 记录**：`captureStartedAt=2027-01-02T08:22:42.250Z`，`width=720`，`height=1280`，`sizeOk720x1280=true`，`fileBytes=108787`，`fileSha256=18663097fe649936ed54a67c6be557ef43ca9f56f25d80c96ee6708de10a42ba`，`frameStatus=CAPTURED_SAVED`，`find.attempted=false/find.calls=0`。
+- **目视观察**：frame1 显示 Bot.js 应用开发调试侧栏及灰色右侧区域/顶部红色悬浮状态条，含“开发调试”“允许远程调试”“MCP 服务”“悬浮截图”“图色助手”“YOLO”“AI”“Linux 终端”“配对码配对”“WiFi-无线调试”“OTG-USB 调试”等；没有此前 P1–P11/SP1 所验证的游戏领取后奖励面板UI。
+- **裁定动作**：主执行方按任务书将该帧判定为 `STOP_NOT_TARGET` 并通过 MCP 写入设备 `.p3457_tmp/visual-gate.txt`；脚本 `gateFileSeen=true`、`gateDecisionText=STOP_NOT_TARGET`、`gateWaitDurationMs=21520`、`gateTimeout=false`，以 `BLOCKED_TARGET_UI_NOT_VISIBLE` 结束。未根据 Helper 命中反推目标UI（且根本未执行 find），未自行启动/切换游戏或领取奖励，未采集第2/3帧，未重试。
+
+### 64.5 清理、生产文件哈希与归档范围
+
+- **清理**：设备 `.p3457_tmp` 内仅有 frame1.png、visual-gate.txt、result.json；MCP `files.delete recursive=true` 返回 `deleted=true`；随后 `files.stat` 返回 `exists=false`；`engines op=list` 返回 `count=0, executions=[]`。宿主工作区解码的 frame1.png 仅用于目视与本地证据，不提交仓库；未触碰既有历史PNG或生产文件。
+- **七个生产文件执行/归档前后SHA-256**（全部与基线一致，Git Blob SHA预期复核由ChatGPT独立执行）：
+
+  - `main.js`：前 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 后 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 一致 `true`
+  - `app.js`：前 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 后 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 一致 `true`
+  - `auto.js`：前 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 后 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 一致 `true`
+  - `image.js`：前 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 后 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 一致 `true`
+  - `button.js`：前 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 后 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 一致 `true`
+  - `input.js`：前 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 后 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 一致 `true`
+  - `ocr.js`：前 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 后 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 一致 `true`
+- **归档范围**：仅追加本报告第64节，并在证据 JSON 新增 key `phase_3457_b_candidate_live_device_fresh_frame_readonly_validation`、更新顶层 revision 元数据至 `3.4.57`；旧51个 `phase_*` 对象逐字段不变 → 新增第52个对象；七生产文件未改；未提交临时脚本、临时PNG副本、日志副本、mock脚本、统计文件或ZIP。JSON包含静态门禁、executionId34启动/执行时间、完整设备结果、22条授权/停止日志、frame1尺寸/SHA/时间、目视门禁结论、安全计数、清理验证、生产SHA与旧对象完整性校验。
+- **结论边界**：本阶段仅取得1张新鲜截图并因当前画面不是目标领取后奖励面板而在第一帧视觉门禁停止，未执行 `buttonTools.find()`，因此没有B候选在当前目标UI上的命中、漂移或三帧稳定性结论；未进入/切换游戏、未改生产；等待ChatGPT独立复核并决定下一步。
+- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。

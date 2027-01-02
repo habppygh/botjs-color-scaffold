@@ -1,13 +1,13 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.56",
-  "revision_name": "截图授权门禁失败原因诊断（exec33 ensureScreenCapture返回true并保留完整日志；只读恢复exec32日志确定失败分支=auto.js授权弹窗消失确认超时；无截图/找色/点击输入/OCR/ADB/生产修改）",
-  "previous_revision": "3.4.55",
-  "previous_revision_name": "B候选真实设备新鲜画面只读验证（三帧）阻塞：第1次执行ensureScreenCapture返回false，before=NOT_GRANTED/after=GRANTED，capture 0/find 0/点击输入OCR ADB游戏操作0；BLOCKED_SCREEN_CAPTURE_PERMISSION_PENDING_REVIEW",
-  "previous_status": "BLOCKED_SCREEN_CAPTURE_PERMISSION_PENDING_REVIEW",
+  "revision": "3.4.57",
+  "revision_name": "B候选真实设备新鲜画面三帧只读验证：exec34授权门禁成功，捕获frame1 720x1280 SHA186630...；目视发现当前为Bot.js开发调试侧栏非目标奖励面板→STOP_NOT_TARGET，find0/后续帧0，BLOCKED_TARGET_UI_NOT_VISIBLE_PENDING_REVIEW",
+  "previous_revision": "3.4.56",
+  "previous_revision_name": "截图授权门禁失败原因诊断（exec33 ensureScreenCapture返回true并保留完整日志；只读恢复exec32日志确定失败分支=auto.js授权弹窗消失确认超时；无截图/找色/点击输入/OCR/ADB/生产修改）",
+  "previous_status": "SCREEN_CAPTURE_PERMISSION_GATE_FAILURE_DIAGNOSED_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "SCREEN_CAPTURE_PERMISSION_GATE_FAILURE_DIAGNOSED_PENDING_REVIEW",
-  "verdict_scope": "SCREEN_CAPTURE_PERMISSION_GATE_DIAGNOSTIC_COMPLETE_ROOT_CAUSE_DIALOG_GONE_CONFIRMATION_TIMEOUT_NO_CAPTURE_NO_FIND_NO_GAME_INPUT_NO_PRODUCTION_CHANGE_PENDING_REVIEW",
+  "status": "BLOCKED_TARGET_UI_NOT_VISIBLE_PENDING_REVIEW",
+  "verdict_scope": "B_LIVE_DEVICE_FRESH_THREE_FRAME_READONLY_VALIDATION_BLOCKED_TARGET_UI_NOT_VISIBLE_AFTER_FRAME1_VISUAL_GATE_NO_FIND_NO_GAME_INPUT_NO_RETRY_PENDING_REVIEW",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
     "note": "Phase 3.4.29 PASS 基线；本阶段仅 ADB 只读观察 60 秒前后状态，不运行任何脚本、不输入、不修改生产代码"
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T16:15:22+08:00",
+  "generated_at": "2027-01-02T16:23:38+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -144703,5 +144703,811 @@
       "update top-level revision metadata to 3.4.56"
     ],
     "conclusion_boundary": "本阶段仅诊断截图授权门禁；当前exec33 ensureScreenCapture返回true，历史exec32失败分支已由完整日志确定为授权弹窗消失确认超时。未执行captureScreen或buttonTools.find，因此仍无任何真实设备新鲜画面上的B Helper命中/漂移证据；未修改生产代码；等待ChatGPT独立复核并裁定下一阶段。"
+  },
+  "phase_3457_b_candidate_live_device_fresh_frame_readonly_validation": {
+    "phase": "3.4.57",
+    "name": "B候选真实设备新鲜画面三帧只读验证（唯一executionId 34：ensureScreenCapture=true；捕获并保存frame1 720x1280 SHA 186630...；主执行方目视确认当前为Bot.js开发调试侧栏而非领取后奖励面板→STOP_NOT_TARGET；find 0/后续帧0；BLOCKED_TARGET_UI_NOT_VISIBLE）",
+    "status": "BLOCKED_TARGET_UI_NOT_VISIBLE",
+    "archive_status": "BLOCKED_TARGET_UI_NOT_VISIBLE_PENDING_REVIEW",
+    "validation_verdict": "VISUAL_INSPECTION_GATE_NOT_TARGET_CONFIRMED_NO_FIND_NO_MORE_CAPTURE",
+    "baseline_head": "e20c902da524359d7cd5295aa46a0792cf7e70d4",
+    "authorization_basis": {
+      "task": "Phase 3.4.57 — B 候选真实设备新鲜画面三帧只读验证",
+      "baseline_head": "e20c902da524359d7cd5295aa46a0792cf7e70d4",
+      "allowed": [
+        "one device execution via MCP engines.run inline Rhino",
+        "production imageTools.ensureScreenCapture once; production auto.js may auto-click Android system screen-capture grant button",
+        "up to three fresh captureScreen() screenshots saved temporarily for evidence and SHA/size checks",
+        "visual inspection of frame1 before any find; host writes TARGET_CONFIRMED only if target, otherwise STOP_NOT_TARGET",
+        "only after target confirmation, one production buttonTools.find per frame at most 3 total",
+        "console tail retrieval via scriptExecutionId",
+        "cleanup temporary files and archive"
+      ],
+      "explicitly_forbidden": [
+        "game click/coordinate click/swipe/key/reward/upgrade",
+        "buttonTools.click(), inputTools()",
+        "launch/switch/close/operate game",
+        "OCR",
+        "ADB",
+        "modify Helper/threshold/region/colors/offsets",
+        "modify auto.js/image.js or any production file",
+        "use historical PNG instead of fresh capture",
+        "retry, repair-and-rerun, or supplement after failure"
+      ],
+      "compliance_note": "设备执行预算1次：executionId 34。生产截图授权门禁成功（auto.js自动点击系统授权按钮是唯一允许输入）；captureScreen 1次、images.save 1次获取frame1；主执行方目视确认当前画面为Bot.js开发调试侧栏而非目标奖励面板后写入STOP_NOT_TARGET，脚本立即停止；buttonTools.find 0、后续帧0、游戏输入0、OCR/ADB0、生产修改0、未重试。"
+    },
+    "static_gate": {
+      "phase": "3.4.57",
+      "baseline_head": "e20c902da524359d7cd5295aa46a0792cf7e70d4",
+      "script_static_scan": {
+        "captureScreen_direct_calls": 1,
+        "buttonTools_find_calls": 1,
+        "buttonTools_click_calls": 0,
+        "inputTools_calls": 0,
+        "ocr_calls": 0,
+        "recycle_calls": 0,
+        "adb_call_or_command": 0,
+        "ensureScreenCapture_calls": 1,
+        "images_save_calls": 1,
+        "require_calls": [
+          "./button.js",
+          "./image.js",
+          "/storage/emulated/0/botjs/mcp/button.js",
+          "/storage/emulated/0/botjs/mcp/image.js"
+        ],
+        "has_gate_literal": true,
+        "size_bytes": 27724,
+        "sha256": "6f4b6cee8b9d501d7d304d41b283f2fcb1a4f39a02756a7a6137eb22eafd9a58"
+      },
+      "production_files_baseline_sha256": {
+        "main.js": {
+          "bytes": 32356,
+          "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+        },
+        "app.js": {
+          "bytes": 5257,
+          "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+        },
+        "auto.js": {
+          "bytes": 23124,
+          "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+        },
+        "image.js": {
+          "bytes": 20367,
+          "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+        },
+        "button.js": {
+          "bytes": 5161,
+          "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+        },
+        "input.js": {
+          "bytes": 258,
+          "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+        },
+        "ocr.js": {
+          "bytes": 3123,
+          "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+        }
+      },
+      "production_files_match_expected": true,
+      "helper_raw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+      "helper_raw_sha256": "9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60",
+      "all_static_gates_pass": true,
+      "generated_at": "2027-01-02T16:22:09+08:00"
+    },
+    "pre_execution_offline_mock": {
+      "description": "Host-side Node vm mock before device run; not device evidence",
+      "output_file_local": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3457\\mock-test-output.txt",
+      "cases": [
+        "success",
+        "diverged_frame2",
+        "not_target"
+      ],
+      "result": "MOCK_TESTS_PASS",
+      "all_passed": true
+    },
+    "device_execution": {
+      "execution_count_for_3457": 1,
+      "execution_id": 34,
+      "name": "phase-3.4.57-b-live-fresh-frame-readonly",
+      "engine": "rhino",
+      "working_directory": "/storage/emulated/0/botjs/mcp",
+      "launch_mode": "MCP engines op=run inline Rhino, waitForCompletion=false, captureConsole=true, maxConsoleLines=500; host continued polling via MCP files.stat and retrieved complete console via console op=tail scriptExecutionId=34",
+      "start_response_elapsed_ms": 286,
+      "start_status": "running",
+      "scriptStart": "2027-01-02T08:22:40.617Z",
+      "scriptEnd": "2027-01-02T08:23:03.917Z",
+      "scriptDurationMs": 23300,
+      "device_script_file_created": false
+    },
+    "current_execution_34_result": {
+      "phase": "3.4.57",
+      "name": "B_CANDIDATE_LIVE_DEVICE_FRESH_THREE_FRAME_READONLY_VALIDATION",
+      "status": "BLOCKED_TARGET_UI_NOT_VISIBLE",
+      "finalStatus": "BLOCKED_TARGET_UI_NOT_VISIBLE",
+      "validationVerdict": "VISUAL_INSPECTION_GATE_NOT_TARGET_CONFIRMED_NO_FIND_NO_MORE_CAPTURE",
+      "stopReason": "visual gate decision=STOP_NOT_TARGET",
+      "engineAbi": "Bot.js Pro 1.0.5 / Rhino first-gen",
+      "executionMode": "LIVE_DEVICE_FRESH_CAPTURE_3_FRAMES_PRODUCTION_BUTTON_FIND_ONCE_EACH_NO_CLICK_NO_INPUT_NO_ADB_NO_OCR",
+      "timestamps": {
+        "scriptStart": "2027-01-02T08:22:40.617Z",
+        "scriptEnd": "2027-01-02T08:23:03.917Z",
+        "scriptStartUnixMs": 1798878160617,
+        "scriptEndUnixMs": 1798878183917
+      },
+      "paths": {
+        "workspace": "/storage/emulated/0/botjs/mcp",
+        "tmpDir": "/storage/emulated/0/botjs/mcp/.p3457_tmp",
+        "frame1Png": "/storage/emulated/0/botjs/mcp/.p3457_tmp/frame1.png",
+        "frame2Png": "/storage/emulated/0/botjs/mcp/.p3457_tmp/frame2.png",
+        "frame3Png": "/storage/emulated/0/botjs/mcp/.p3457_tmp/frame3.png",
+        "visualGateTxt": "/storage/emulated/0/botjs/mcp/.p3457_tmp/visual-gate.txt",
+        "resultJson": "/storage/emulated/0/botjs/mcp/.p3457_tmp/result.json",
+        "resultJsonTmp": "/storage/emulated/0/botjs/mcp/.p3457_tmp/result.tmp"
+      },
+      "helper": {
+        "raw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+        "expectedSha256": "9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60",
+        "sha256Before": "9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60",
+        "sha256After": "9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60",
+        "unchanged": true,
+        "parsedConfig": {
+          "firstColor": "#ffffff",
+          "colors": [
+            [
+              8,
+              -1,
+              "#ffffff"
+            ],
+            [
+              7,
+              -6,
+              "#ffffff"
+            ],
+            [
+              8,
+              2,
+              "#ffffff"
+            ],
+            [
+              -3,
+              0,
+              "#ffffff"
+            ],
+            [
+              11,
+              -2,
+              "#ffffff"
+            ]
+          ],
+          "region": [
+            540,
+            155,
+            150,
+            40
+          ],
+          "threshold": 10,
+          "meta": {
+            "format": "autojs"
+          }
+        },
+        "parsedConfigMatchesExpected": true,
+        "parseError": null
+      },
+      "modules": {
+        "buttonModuleLoaded": true,
+        "imageModuleLoaded": true,
+        "loadMethod": "relative_workspace",
+        "requireErrors": [],
+        "buttonFindType": "function",
+        "ensureScreenCaptureType": "function",
+        "parseHelperFormatType": "function",
+        "captureScreenType": "function",
+        "imagesSaveType": "function"
+      },
+      "staticRuntimeGatePassed": true,
+      "permission": {
+        "before": {
+          "status": "NOT_GRANTED",
+          "summary": null,
+          "error": null
+        },
+        "ensureScreenCaptureAttempted": true,
+        "ensureReturn": true,
+        "ensureException": null,
+        "after": {
+          "status": "GRANTED",
+          "summary": "Options{width=-1, height=-1, orientation=0, density=320, async=false}",
+          "error": null
+        },
+        "autoJsHandledByProduction": true,
+        "systemAuthButtonClickObservedInConsole": null,
+        "note": "ensureScreenCapture为生产现有权限门禁；若未授权由生产auto.js自动识别并点击系统授权按钮，不是游戏输入。"
+      },
+      "visualGate": {
+        "frame1SavedBeforeGate": true,
+        "gatePath": "/storage/emulated/0/botjs/mcp/.p3457_tmp/visual-gate.txt",
+        "gateWaitStartedAt": "2027-01-02T08:22:42.395Z",
+        "gateWaitStartedUnixMs": 1798878162395,
+        "gateWaitTimeoutMs": 90000,
+        "gatePollIntervalMs": 250,
+        "gateFileSeen": true,
+        "gateDecisionText": "STOP_NOT_TARGET",
+        "gateWaitEndedAt": "2027-01-02T08:23:03.916Z",
+        "gateWaitDurationMs": 21520,
+        "gateTimeout": false,
+        "note": "宿主导入frame1.png目视确认此前验证过的目标状态后才写TARGET_CONFIRMED；否则写STOP_NOT_TARGET。"
+      },
+      "frames": [
+        {
+          "frameIndex": 1,
+          "frameLabel": "frame1",
+          "freshLiveCapture": true,
+          "source": "Bot.js captureScreen() fresh device screenshot in this Phase 3.4.57 execution",
+          "captureCallsTotalAtStart": 1,
+          "captureAttempted": true,
+          "captureOk": true,
+          "captureError": null,
+          "captureStartedAt": "2027-01-02T08:22:42.250Z",
+          "captureStartedUnixMs": 1798878162250,
+          "captureEndedAt": "2027-01-02T08:22:42.251Z",
+          "captureEndedUnixMs": 1798878162251,
+          "captureDurationMs": 1,
+          "imageNonNul": true,
+          "width": 720,
+          "height": 1280,
+          "sizeOk720x1280": true,
+          "savePath": "/storage/emulated/0/botjs/mcp/.p3457_tmp/frame1.png",
+          "saveResult": true,
+          "saveError": null,
+          "fileBytes": 108787,
+          "fileSha256": "18663097fe649936ed54a67c6be557ef43ca9f56f25d80c96ee6708de10a42ba",
+          "captureObjectRecycled": false,
+          "captureObjectRecycleRule": "captureScreen() returned Image must NOT be recycled; no recycle call made",
+          "captureStartSincePreviousCaptureEndMs": null,
+          "find": {
+            "attempted": false,
+            "calls": 0,
+            "startedAt": null,
+            "startedUnixMs": null,
+            "endedAt": null,
+            "endedUnixMs": null,
+            "durationMs": null,
+            "returned": false,
+            "exception": null,
+            "resultObjectPresent": null,
+            "resultKeys": null,
+            "found": null,
+            "foundRaw": null,
+            "clicked": null,
+            "clickedRaw": null,
+            "x": null,
+            "xRaw": null,
+            "y": null,
+            "yRaw": null,
+            "pointPresent": null,
+            "pointTypeof": null,
+            "pointX": null,
+            "pointY": null,
+            "pointString": null,
+            "structureValid": null,
+            "matchesExpectedFoundTrue611_176ClickedFalse": null
+          },
+          "frameStatus": "CAPTURED_SAVED",
+          "frameStopReason": null
+        }
+      ],
+      "summary": {
+        "expectedCaptures": 3,
+        "actualCaptureScreenCalls": 1,
+        "expectedFinds": 3,
+        "actualButtonToolsFindCalls": 0,
+        "framesCaptured": 1,
+        "framesSaved": 1,
+        "framesMatchedExpected": 0,
+        "foundTrueCount": 0,
+        "foundAt611_176ClickedFalseCount": 0,
+        "clickedTrueCount": 0,
+        "frame2ToFrame3CaptureGapMs": null,
+        "allThreeMatched": false
+      },
+      "counts": {
+        "tempInlineScriptExecutions": 1,
+        "ensureScreenCaptureCalls": 1,
+        "captureScreenCalls": 1,
+        "imagesSaveCalls": 1,
+        "buttonToolsFindCalls": 0,
+        "buttonToolsFindReturns": 0,
+        "buttonToolsFindExceptions": 0,
+        "buttonToolsClickCalls": 0,
+        "inputToolsCalls": 0,
+        "ocrCalls": 0,
+        "adbCalls": 0,
+        "gameInputCalls": 0,
+        "gameLaunchOrSwitchCalls": 0,
+        "productionFileWriteCalls": 0,
+        "helperMutationCalls": 0,
+        "historyPngReadCalls": 0,
+        "captureScreenImageRecycleCalls": 0,
+        "unexpectedClickedTrue": 0,
+        "retryOrResupplementCalls": 0
+      },
+      "errors": [],
+      "resultFileWritten": true,
+      "resultWriteError": null
+    },
+    "visual_inspection_gate": {
+      "inspected_by": "MainAgent execution side (Sub Agent) via Read on host-decoded frame1.png after MCP transfer",
+      "host_frame_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3457\\frame1.png",
+      "host_frame_bytes": 108787,
+      "host_frame_sha256": "18663097fe649936ed54a67c6be557ef43ca9f56f25d80c96ee6708de10a42ba",
+      "image_dimensions": "720x1280",
+      "observed_content": "画面为 Bot.js 应用侧边/开发调试界面：可见中文菜单“开发调试”“允许远程调试”“MCP 服务”“开发工具”“悬浮截图”“图色助手”“YOLO”“AI”“Linux 终端”“配对码配对”“WiFi-无线调试”“OTG-USB 调试”，右侧为灰色区域并带悬浮图标；顶部有红色投屏/悬浮状态条。不是此前验证过的游戏“领取后奖励面板”状态。",
+      "target_claimed": false,
+      "decision_written_to_device_gate": "STOP_NOT_TARGET",
+      "decision_reason": "First fresh frame does not show the previously validated post-claim reward panel target UI; task requires immediate stop without launching/switching game or finding."
+    },
+    "current_execution_34_console": {
+      "entries_count": 22,
+      "entries": [
+        {
+          "id": 2334,
+          "time": 1798878160608,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "开始运行[phase-3.4.57-b-live-fresh-frame-readonly]",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2335,
+          "time": 1798878160686,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2336,
+          "time": 1798878160696,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 开始自动授权",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2337,
+          "time": 1798878160696,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 权限状态预检查: 未授权，进入自动授权流程",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2338,
+          "time": 1798878160701,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）",
+          "thread": "Script-34 Spawn-1 [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Spawn-1 [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2339,
+          "time": 1798878161000,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 请求截屏权限",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2340,
+          "time": 1798878161575,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 找到授权按钮: 立即开始",
+          "thread": "Script-34 Spawn-1 [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Spawn-1 [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2341,
+          "time": 1798878161584,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 点击结果: true",
+          "thread": "Script-34 Spawn-1 [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Spawn-1 [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2342,
+          "time": 1798878161584,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] worker 退出",
+          "thread": "Script-34 Spawn-1 [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Spawn-1 [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2343,
+          "time": 1798878161696,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2344,
+          "time": 1798878161696,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 子线程点击状态: true",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2345,
+          "time": 1798878161697,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 截屏权限请求成功",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2346,
+          "time": 1798878161697,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2347,
+          "time": 1798878162081,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=384",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2348,
+          "time": 1798878162249,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] CONFIRM_QUERY: index=2, elapsedMs=534, result=null, consecutiveNull=2, queryCostMs=18",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2349,
+          "time": 1798878162249,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 授权弹窗已消失确认: elapsedMs=552, queries=2, consecutiveNull=2, requiredConsecutiveNull=2",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2350,
+          "time": 1798878162250,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 最终截图权限复查: 已授权且返回有效对象",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2351,
+          "time": 1798878162250,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 最终返回: true",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2352,
+          "time": 1798878162250,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 截图权限门禁: 授权后复查通过",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2353,
+          "time": 1798878183926,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3457] STATUS=BLOCKED_TARGET_UI_NOT_VISIBLE VERDICT=VISUAL_INSPECTION_GATE_NOT_TARGET_CONFIRMED_NO_FIND_NO_MORE_CAPTURE RESULT_WRITTEN=true FRAMES=1 CAPTURE_CALLS=1 FIND_CALLS=0",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2354,
+          "time": 1798878183927,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3457] STRUCTURED_RESULT={\"phase\":\"3.4.57\",\"name\":\"B_CANDIDATE_LIVE_DEVICE_FRESH_THREE_FRAME_READONLY_VALIDATION\",\"status\":\"BLOCKED_TARGET_UI_NOT_VISIBLE\",\"finalStatus\":\"BLOCKED_TARGET_UI_NOT_VISIBLE\",\"validationVerdict\":\"VISUAL_INSPECTION_GATE_NOT_TARGET_CONFIRMED_NO_FIND_NO_MORE_CAPTURE\",\"stopReason\":\"visual gate decision=STOP_NOT_TARGET\",\"engineAbi\":\"Bot.js Pro 1.0.5 / Rhino first-gen\",\"executionMode\":\"LIVE_DEVICE_FRESH_CAPTURE_3_FRAMES_PRODUCTION_BUTTON_FIND_ONCE_EACH_NO_CLICK_NO_INPUT_NO_ADB_NO_OCR\",\"timestamps\":{\"scriptStart\":\"2027-01-02T08:22:40.617Z\",\"scriptEnd\":\"2027-01-02T08:23:03.917Z\",\"scriptStartUnixMs\":1798878160617,\"scriptEndUnixMs\":1798878183917},\"paths\":{\"workspace\":\"/storage/emulated/0/botjs/mcp\",\"tmpDir\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp\",\"frame1Png\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp/frame1.png\",\"frame2Png\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp/frame2.png\",\"frame3Png\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp/frame3.png\",\"visualGateTxt\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp/visual-gate.txt\",\"resultJson\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp/result.json\",\"resultJsonTmp\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp/result.tmp\"},\"helper\":{\"raw\":\"\\\"#ffffff\\\",[[8,-1,\\\"#ffffff\\\"],[7,-6,\\\"#ffffff\\\"],[8,2,\\\"#ffffff\\\"],[-3,0,\\\"#ffffff\\\"],[11,-2,\\\"#ffffff\\\"]],{region:[540,155,150,40],threshold:[10]}\",\"expectedSha256\":\"9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60\",\"sha256Before\":\"9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60\",\"sha256After\":\"9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60\",\"unchanged\":true,\"parsedConfig\":{\"firstColor\":\"#ffffff\",\"colors\":[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],\"region\":[540,155,150,40],\"threshold\":10,\"meta\":{\"format\":\"autojs\"}},\"parsedConfigMatchesExpected\":true,\"parseError\":null},\"modules\":{\"buttonModuleLoaded\":true,\"imageModuleLoaded\":true,\"loadMethod\":\"relative_workspace\",\"requireErrors\":[],\"buttonFindType\":\"function\",\"ensureScreenCaptureType\":\"function\",\"parseHelperFormatType\":\"function\",\"captureScreenType\":\"function\",\"imagesSaveType\":\"function\"},\"staticRuntimeGatePassed\":true,\"permission\":{\"before\":{\"status\":\"NOT_GRANTED\",\"summary\":null,\"error\":null},\"ensureScreenCaptureAttempted\":true,\"ensureReturn\":true,\"ensureException\":null,\"after\":{\"status\":\"GRANTED\",\"summary\":\"Options{width=-1, height=-1, orientation=0, density=320, async=false}\",\"error\":null},\"autoJsHandledByProduction\":true,\"systemAuthButtonClickObservedInConsole\":null,\"note\":\"ensureScreenCapture为生产现有权限门禁；若未授权由生产auto.js自动识别并点击系统授权按钮，不是游戏输入。\"},\"visualGate\":{\"frame1SavedBeforeGate\":true,\"gatePath\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp/visual-gate.txt\",\"gateWaitStartedAt\":\"2027-01-02T08:22:42.395Z\",\"gateWaitStartedUnixMs\":1798878162395,\"gateWaitTimeoutMs\":90000,\"gatePollIntervalMs\":250,\"gateFileSeen\":true,\"gateDecisionText\":\"STOP_NOT_TARGET\",\"gateWaitEndedAt\":\"2027-01-02T08:23:03.916Z\",\"gateWaitDurationMs\":21520,\"gateTimeout\":false,\"note\":\"宿主导入frame1.png目视确认此前验证过的目标状态后才写TARGET_CONFIRMED；否则写STOP_NOT_TARGET。\"},\"frames\":[{\"frameIndex\":1,\"frameLabel\":\"frame1\",\"freshLiveCapture\":true,\"source\":\"Bot.js captureScreen() fresh device screenshot in this Phase 3.4.57 execution\",\"captureCallsTotalAtStart\":1,\"captureAttempted\":true,\"captureOk\":true,\"captureError\":null,\"captureStartedAt\":\"2027-01-02T08:22:42.250Z\",\"captureStartedUnixMs\":1798878162250,\"captureEndedAt\":\"2027-01-02T08:22:42.251Z\",\"captureEndedUnixMs\":1798878162251,\"captureDurationMs\":1,\"imageNonNul\":true,\"width\":720,\"height\":1280,\"sizeOk720x1280\":true,\"savePath\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp/frame1.png\",\"saveResult\":true,\"saveError\":null,\"fileBytes\":108787,\"fileSha256\":\"18663097fe649936ed54a67c6be557ef43ca9f56f25d80c96ee6708de10a42ba\",\"captureObjectRecycled\":false,\"captureObjectRecycleRule\":\"captureScreen() returned Image must NOT be recycled; no recycle call made\",\"captureStartSincePreviousCaptureEndMs\":null,\"find\":{\"attempted\":false,\"calls\":0,\"startedAt\":null,\"startedUnixMs\":null,\"endedAt\":null,\"endedUnixMs\":null,\"durationMs\":null,\"returned\":false,\"exception\":null,\"resultObjectPresent\":null,\"resultKeys\":null,\"found\":null,\"foundRaw\":null,\"clicked\":null,\"clickedRaw\":null,\"x\":null,\"xRaw\":null,\"y\":null,\"yRaw\":null,\"pointPresent\":null,\"pointTypeof\":null,\"pointX\":null,\"pointY\":null,\"pointString\":null,\"structureValid\":null,\"matchesExpectedFoundTrue611_176ClickedFalse\":null},\"frameStatus\":\"CAPTURED_SAVED\",\"frameStopReason\":null}],\"summary\":{\"expectedCaptures\":3,\"actualCaptureScreenCalls\":1,\"expectedFinds\":3,\"actualButtonToolsFindCalls\":0,\"framesCaptured\":1,\"framesSaved\":1,\"framesMatchedExpected\":0,\"foundTrueCount\":0,\"foundAt611_176ClickedFalseCount\":0,\"clickedTrueCount\":0,\"frame2ToFrame3CaptureGapMs\":null,\"allThreeMatched\":false},\"counts\":{\"tempInlineScriptExecutions\":1,\"ensureScreenCaptureCalls\":1,\"captureScreenCalls\":1,\"imagesSaveCalls\":1,\"buttonToolsFindCalls\":0,\"buttonToolsFindReturns\":0,\"buttonToolsFindExceptions\":0,\"buttonToolsClickCalls\":0,\"inputToolsCalls\":0,\"ocrCalls\":0,\"adbCalls\":0,\"gameInputCalls\":0,\"gameLaunchOrSwitchCalls\":0,\"productionFileWriteCalls\":0,\"helperMutationCalls\":0,\"historyPngReadCalls\":0,\"captureScreenImageRecycleCalls\":0,\"unexpectedClickedTrue\":0,\"retryOrResupplementCalls\":0},\"errors\":[],\"resultFileWritten\":true,\"resultWriteError\":null}",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        },
+        {
+          "id": 2355,
+          "time": 1798878183927,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "\n------------\n[phase-3.4.57-b-live-fresh-frame-readonly]运行结束，用时23.319000秒",
+          "thread": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "threadName": "Script-34 Main [phase-3.4.57-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.57-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 34
+        }
+      ],
+      "log_text": "[2334] TRACE 开始运行[phase-3.4.57-b-live-fresh-frame-readonly]\n[2335] DEBUG [IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次\n[2336] DEBUG [AUTO] 开始自动授权\n[2337] DEBUG [AUTO] 权限状态预检查: 未授权，进入自动授权流程\n[2338] DEBUG [AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）\n[2339] DEBUG [AUTO] 请求截屏权限\n[2340] DEBUG [AUTO] 找到授权按钮: 立即开始\n[2341] DEBUG [AUTO] 点击结果: true\n[2342] DEBUG [AUTO] worker 退出\n[2343] DEBUG [AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true\n[2344] DEBUG [AUTO] 子线程点击状态: true\n[2345] DEBUG [AUTO] 截屏权限请求成功\n[2346] DEBUG [AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2\n[2347] DEBUG [AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=384\n[2348] DEBUG [AUTO] CONFIRM_QUERY: index=2, elapsedMs=534, result=null, consecutiveNull=2, queryCostMs=18\n[2349] DEBUG [AUTO] 授权弹窗已消失确认: elapsedMs=552, queries=2, consecutiveNull=2, requiredConsecutiveNull=2\n[2350] DEBUG [AUTO] 最终截图权限复查: 已授权且返回有效对象\n[2351] DEBUG [AUTO] 最终返回: true\n[2352] DEBUG [IMAGE] 截图权限门禁: 授权后复查通过\n[2353] DEBUG [P3457] STATUS=BLOCKED_TARGET_UI_NOT_VISIBLE VERDICT=VISUAL_INSPECTION_GATE_NOT_TARGET_CONFIRMED_NO_FIND_NO_MORE_CAPTURE RESULT_WRITTEN=true FRAMES=1 CAPTURE_CALLS=1 FIND_CALLS=0\n[2354] DEBUG [P3457] STRUCTURED_RESULT={\"phase\":\"3.4.57\",\"name\":\"B_CANDIDATE_LIVE_DEVICE_FRESH_THREE_FRAME_READONLY_VALIDATION\",\"status\":\"BLOCKED_TARGET_UI_NOT_VISIBLE\",\"finalStatus\":\"BLOCKED_TARGET_UI_NOT_VISIBLE\",\"validationVerdict\":\"VISUAL_INSPECTION_GATE_NOT_TARGET_CONFIRMED_NO_FIND_NO_MORE_CAPTURE\",\"stopReason\":\"visual gate decision=STOP_NOT_TARGET\",\"engineAbi\":\"Bot.js Pro 1.0.5 / Rhino first-gen\",\"executionMode\":\"LIVE_DEVICE_FRESH_CAPTURE_3_FRAMES_PRODUCTION_BUTTON_FIND_ONCE_EACH_NO_CLICK_NO_INPUT_NO_ADB_NO_OCR\",\"timestamps\":{\"scriptStart\":\"2027-01-02T08:22:40.617Z\",\"scriptEnd\":\"2027-01-02T08:23:03.917Z\",\"scriptStartUnixMs\":1798878160617,\"scriptEndUnixMs\":1798878183917},\"paths\":{\"workspace\":\"/storage/emulated/0/botjs/mcp\",\"tmpDir\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp\",\"frame1Png\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp/frame1.png\",\"frame2Png\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp/frame2.png\",\"frame3Png\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp/frame3.png\",\"visualGateTxt\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp/visual-gate.txt\",\"resultJson\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp/result.json\",\"resultJsonTmp\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp/result.tmp\"},\"helper\":{\"raw\":\"\\\"#ffffff\\\",[[8,-1,\\\"#ffffff\\\"],[7,-6,\\\"#ffffff\\\"],[8,2,\\\"#ffffff\\\"],[-3,0,\\\"#ffffff\\\"],[11,-2,\\\"#ffffff\\\"]],{region:[540,155,150,40],threshold:[10]}\",\"expectedSha256\":\"9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60\",\"sha256Before\":\"9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60\",\"sha256After\":\"9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60\",\"unchanged\":true,\"parsedConfig\":{\"firstColor\":\"#ffffff\",\"colors\":[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],\"region\":[540,155,150,40],\"threshold\":10,\"meta\":{\"format\":\"autojs\"}},\"parsedConfigMatchesExpected\":true,\"parseError\":null},\"modules\":{\"buttonModuleLoaded\":true,\"imageModuleLoaded\":true,\"loadMethod\":\"relative_workspace\",\"requireErrors\":[],\"buttonFindType\":\"function\",\"ensureScreenCaptureType\":\"function\",\"parseHelperFormatType\":\"function\",\"captureScreenType\":\"function\",\"imagesSaveType\":\"function\"},\"staticRuntimeGatePassed\":true,\"permission\":{\"before\":{\"status\":\"NOT_GRANTED\",\"summary\":null,\"error\":null},\"ensureScreenCaptureAttempted\":true,\"ensureReturn\":true,\"ensureException\":null,\"after\":{\"status\":\"GRANTED\",\"summary\":\"Options{width=-1, height=-1, orientation=0, density=320, async=false}\",\"error\":null},\"autoJsHandledByProduction\":true,\"systemAuthButtonClickObservedInConsole\":null,\"note\":\"ensureScreenCapture为生产现有权限门禁；若未授权由生产auto.js自动识别并点击系统授权按钮，不是游戏输入。\"},\"visualGate\":{\"frame1SavedBeforeGate\":true,\"gatePath\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp/visual-gate.txt\",\"gateWaitStartedAt\":\"2027-01-02T08:22:42.395Z\",\"gateWaitStartedUnixMs\":1798878162395,\"gateWaitTimeoutMs\":90000,\"gatePollIntervalMs\":250,\"gateFileSeen\":true,\"gateDecisionText\":\"STOP_NOT_TARGET\",\"gateWaitEndedAt\":\"2027-01-02T08:23:03.916Z\",\"gateWaitDurationMs\":21520,\"gateTimeout\":false,\"note\":\"宿主导入frame1.png目视确认此前验证过的目标状态后才写TARGET_CONFIRMED；否则写STOP_NOT_TARGET。\"},\"frames\":[{\"frameIndex\":1,\"frameLabel\":\"frame1\",\"freshLiveCapture\":true,\"source\":\"Bot.js captureScreen() fresh device screenshot in this Phase 3.4.57 execution\",\"captureCallsTotalAtStart\":1,\"captureAttempted\":true,\"captureOk\":true,\"captureError\":null,\"captureStartedAt\":\"2027-01-02T08:22:42.250Z\",\"captureStartedUnixMs\":1798878162250,\"captureEndedAt\":\"2027-01-02T08:22:42.251Z\",\"captureEndedUnixMs\":1798878162251,\"captureDurationMs\":1,\"imageNonNul\":true,\"width\":720,\"height\":1280,\"sizeOk720x1280\":true,\"savePath\":\"/storage/emulated/0/botjs/mcp/.p3457_tmp/frame1.png\",\"saveResult\":true,\"saveError\":null,\"fileBytes\":108787,\"fileSha256\":\"18663097fe649936ed54a67c6be557ef43ca9f56f25d80c96ee6708de10a42ba\",\"captureObjectRecycled\":false,\"captureObjectRecycleRule\":\"captureScreen() returned Image must NOT be recycled; no recycle call made\",\"captureStartSincePreviousCaptureEndMs\":null,\"find\":{\"attempted\":false,\"calls\":0,\"startedAt\":null,\"startedUnixMs\":null,\"endedAt\":null,\"endedUnixMs\":null,\"durationMs\":null,\"returned\":false,\"exception\":null,\"resultObjectPresent\":null,\"resultKeys\":null,\"found\":null,\"foundRaw\":null,\"clicked\":null,\"clickedRaw\":null,\"x\":null,\"xRaw\":null,\"y\":null,\"yRaw\":null,\"pointPresent\":null,\"pointTypeof\":null,\"pointX\":null,\"pointY\":null,\"pointString\":null,\"structureValid\":null,\"matchesExpectedFoundTrue611_176ClickedFalse\":null},\"frameStatus\":\"CAPTURED_SAVED\",\"frameStopReason\":null}],\"summary\":{\"expectedCaptures\":3,\"actualCaptureScreenCalls\":1,\"expectedFinds\":3,\"actualButtonToolsFindCalls\":0,\"framesCaptured\":1,\"framesSaved\":1,\"framesMatchedExpected\":0,\"foundTrueCount\":0,\"foundAt611_176ClickedFalseCount\":0,\"clickedTrueCount\":0,\"frame2ToFrame3CaptureGapMs\":null,\"allThreeMatched\":false},\"counts\":{\"tempInlineScriptExecutions\":1,\"ensureScreenCaptureCalls\":1,\"captureScreenCalls\":1,\"imagesSaveCalls\":1,\"buttonToolsFindCalls\":0,\"buttonToolsFindReturns\":0,\"buttonToolsFindExceptions\":0,\"buttonToolsClickCalls\":0,\"inputToolsCalls\":0,\"ocrCalls\":0,\"adbCalls\":0,\"gameInputCalls\":0,\"gameLaunchOrSwitchCalls\":0,\"productionFileWriteCalls\":0,\"helperMutationCalls\":0,\"historyPngReadCalls\":0,\"captureScreenImageRecycleCalls\":0,\"unexpectedClickedTrue\":0,\"retryOrResupplementCalls\":0},\"errors\":[],\"resultFileWritten\":true,\"resultWriteError\":null}\n[2355] TRACE \n------------\n[phase-3.4.57-b-live-fresh-frame-readonly]运行结束，用时23.319000秒",
+      "complete_authorization_log_retained": true,
+      "obtained_via": "MCP console op=tail lines=500 sinceId=0 scriptExecutionId=34 level=ALL after completion"
+    },
+    "fresh_frame_evidence": {
+      "expected_frames_for_full_run": 3,
+      "actual_frames_captured": 1,
+      "actual_finds": 0,
+      "frame1": {
+        "frameIndex": 1,
+        "frameLabel": "frame1",
+        "freshLiveCapture": true,
+        "source": "Bot.js captureScreen() fresh device screenshot in this Phase 3.4.57 execution",
+        "captureCallsTotalAtStart": 1,
+        "captureAttempted": true,
+        "captureOk": true,
+        "captureError": null,
+        "captureStartedAt": "2027-01-02T08:22:42.250Z",
+        "captureStartedUnixMs": 1798878162250,
+        "captureEndedAt": "2027-01-02T08:22:42.251Z",
+        "captureEndedUnixMs": 1798878162251,
+        "captureDurationMs": 1,
+        "imageNonNul": true,
+        "width": 720,
+        "height": 1280,
+        "sizeOk720x1280": true,
+        "savePath": "/storage/emulated/0/botjs/mcp/.p3457_tmp/frame1.png",
+        "saveResult": true,
+        "saveError": null,
+        "fileBytes": 108787,
+        "fileSha256": "18663097fe649936ed54a67c6be557ef43ca9f56f25d80c96ee6708de10a42ba",
+        "captureObjectRecycled": false,
+        "captureObjectRecycleRule": "captureScreen() returned Image must NOT be recycled; no recycle call made",
+        "captureStartSincePreviousCaptureEndMs": null,
+        "find": {
+          "attempted": false,
+          "calls": 0,
+          "startedAt": null,
+          "startedUnixMs": null,
+          "endedAt": null,
+          "endedUnixMs": null,
+          "durationMs": null,
+          "returned": false,
+          "exception": null,
+          "resultObjectPresent": null,
+          "resultKeys": null,
+          "found": null,
+          "foundRaw": null,
+          "clicked": null,
+          "clickedRaw": null,
+          "x": null,
+          "xRaw": null,
+          "y": null,
+          "yRaw": null,
+          "pointPresent": null,
+          "pointTypeof": null,
+          "pointX": null,
+          "pointY": null,
+          "pointString": null,
+          "structureValid": null,
+          "matchesExpectedFoundTrue611_176ClickedFalse": null
+        },
+        "frameStatus": "CAPTURED_SAVED",
+        "frameStopReason": null
+      },
+      "frame1_saved_temporarily_on_device_then_deleted": true,
+      "frame2_captured": false,
+      "frame3_captured": false,
+      "no_historical_png_used": true,
+      "no_find_performed_because_visual_gate_stopped": true
+    },
+    "safety_counts": {
+      "tempInlineScriptExecutions": 1,
+      "ensureScreenCaptureCalls": 1,
+      "captureScreenCalls": 1,
+      "imagesSaveCalls": 1,
+      "buttonToolsFindCalls": 0,
+      "buttonToolsFindReturns": 0,
+      "buttonToolsFindExceptions": 0,
+      "buttonToolsClickCalls": 0,
+      "inputToolsCalls": 0,
+      "ocrCalls": 0,
+      "adbCalls": 0,
+      "gameInputCalls": 0,
+      "gameLaunchOrSwitchCalls": 0,
+      "productionFileWriteCalls": 0,
+      "helperMutationCalls": 0,
+      "historyPngReadCalls": 0,
+      "captureScreenImageRecycleCalls": 0,
+      "unexpectedClickedTrue": 0,
+      "retryOrResupplementCalls": 0
+    },
+    "stop_analysis": {
+      "stopped_by_script_after_visual_gate": true,
+      "stop_status": "BLOCKED_TARGET_UI_NOT_VISIBLE",
+      "gate_wait_duration_ms": 21520,
+      "gate_timeout": false,
+      "why_stopped": "First fresh frame captured successfully (720x1280) but visual inspection showed Bot.js development/debug side menu, not the previously validated post-claim reward panel. Task requires immediate stop without entering/switching game, no find, no additional capture, no retry.",
+      "no_retry_or_resupplement": true
+    },
+    "cleanup_evidence": {
+      "device_tmp_dir_created": "/storage/emulated/0/botjs/mcp/.p3457_tmp",
+      "device_files_before_delete": [
+        "frame1.png (108787 bytes)",
+        "visual-gate.txt (15 bytes STOP_NOT_TARGET)",
+        "result.json"
+      ],
+      "mcp_files_delete_recursive_result": {
+        "path": ".p3457_tmp",
+        "deleted": true
+      },
+      "post_delete_files_stat": {
+        "path": ".p3457_tmp",
+        "exists": false,
+        "type": "none",
+        "size": 0,
+        "mtime": 0
+      },
+      "post_delete_engines_list": {
+        "count": 0,
+        "executions": []
+      },
+      "host_workspace_frame1_copy_for_inspection_not_committed": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3457\\frame1.png",
+      "host_frame_copy_sha256": "18663097fe649936ed54a67c6be557ef43ca9f56f25d80c96ee6708de10a42ba",
+      "historical_pngs_touched": false,
+      "production_files_modified": false
+    },
+    "production_files_before_execution": {
+      "main.js": {
+        "bytes": 32356,
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+      },
+      "app.js": {
+        "bytes": 5257,
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      },
+      "auto.js": {
+        "bytes": 23124,
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      },
+      "image.js": {
+        "bytes": 20367,
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+      },
+      "button.js": {
+        "bytes": 5161,
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+      },
+      "input.js": {
+        "bytes": 258,
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+      },
+      "ocr.js": {
+        "bytes": 3123,
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      }
+    },
+    "production_files_after_archive": {
+      "main.js": {
+        "bytes": 32356,
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+      },
+      "app.js": {
+        "bytes": 5257,
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      },
+      "auto.js": {
+        "bytes": 23124,
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      },
+      "image.js": {
+        "bytes": 20367,
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+      },
+      "button.js": {
+        "bytes": 5161,
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+      },
+      "input.js": {
+        "bytes": 258,
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+      },
+      "ocr.js": {
+        "bytes": 3123,
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      }
+    },
+    "production_files_all_unchanged_sha256_match": true,
+    "archive_scope": [
+      "append reports/phase-3.4.28-click-safety-design.md section 64",
+      "add evidence JSON key phase_3457_b_candidate_live_device_fresh_frame_readonly_validation",
+      "update top-level revision metadata to 3.4.57"
+    ],
+    "conclusion_boundary": "本阶段只取得1张新鲜截图并据第一帧视觉门禁立即停止；当前实际设备画面是Bot.js开发调试侧栏，不是领取后奖励面板，因此没有执行任何buttonTools.find，不产生B Helper在当前目标UI上命中/漂移或稳定性结论。未进入/切换游戏，未修改生产；等待ChatGPT独立复核与下一步裁定。"
   }
 }
