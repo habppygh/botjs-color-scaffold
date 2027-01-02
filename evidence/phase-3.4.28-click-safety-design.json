@@ -152963,8 +152963,8 @@
       "script_result": "oldPhases=66 changed=0 newPhaseKeys=67"
     },
     "generated_at": "2027-01-02T15:11:15.091Z",
-    "commit_sha": "__ARCHIVE_COMMIT__",
-    "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/19d2a7fe5ed44d15c4382c82217350317bc88fba...__ARCHIVE_COMMIT__",
+    "commit_sha": "12036f4b4397997b744a6c73a59e3ea296d4e813",
+    "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/19d2a7fe5ed44d15c4382c82217350317bc88fba...12036f4b4397997b744a6c73a59e3ea296d4e813",
     "review_decision_basis": "ChatGPT 独立复核静态实现：PASS — 批准进入单次真机续测；基线 c1b33fc9849542f461b95bcaf4dcfa6e63b2d64f；仅部署更新后的 resume.js 一次并运行一次；系统授权流程 1 次、G2 最多 1、G3 最多 1、其余 0、不重试不第二轮。",
     "static_commit_sha": "fac395c08a61ab553fc09f39a7a2324c368bf681",
     "static_compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/19d2a7fe5ed44d15c4382c82217350317bc88fba...fac395c08a61ab553fc09f39a7a2324c368bf681",

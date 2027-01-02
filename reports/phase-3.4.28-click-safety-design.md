@@ -6850,7 +6850,7 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 - 生产代码本阶段最终状态（未再改动）：`resume.js=51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2`、`flow-core.js=c90b1f4cafe190c85070f1328c53a5ac6080dc02eb35f7716189a7af8928e220`、`main.js=f86ca7ca9bc289b0934d3e1fb42ad536160dc6804e489af86d45cd390189ee54`；离线测试适配文件 `tests/phase-3.4.71-resume-g2-g3.js=fd180eaa592d65e02660ad374a3f27f65da664d9852c41766e4aa48b07b5aaf3`（本阶段未再改）。
 - 证据 JSON：revision `3.4.73`，`phase_3473_same_engine_capture_authorization_and_resume_validation` 更新为执行后完整记录（含静态与真机结果、哈希、计数、`commit_sha`/`compare_url` 补齐）；旧 66 个阶段对象逐字段不变（校验 `oldPhases=66 changed=0 newPhaseKeys=67`）。
-- **GitHub 执行归档提交 SHA**：`__ARCHIVE_COMMIT__`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/19d2a7fe5ed44d15c4382c82217350317bc88fba...__ARCHIVE_COMMIT__；Compare（静态 HEAD→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/c1b33fc9849542f461b95bcaf4dcfa6e63b2d64f...__ARCHIVE_COMMIT__。
+- **GitHub 执行归档提交 SHA**：`12036f4b4397997b744a6c73a59e3ea296d4e813`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/19d2a7fe5ed44d15c4382c82217350317bc88fba...12036f4b4397997b744a6c73a59e3ea296d4e813；Compare（静态 HEAD→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/c1b33fc9849542f461b95bcaf4dcfa6e63b2d64f...12036f4b4397997b744a6c73a59e3ea296d4e813。
 - 结论：**Phase 3.4.73 真机续测在同引擎自动授权（R1 通过）、包名检查（R2 通过）、G2 找色与新鲜截图完成后，于 G2 OCR 精确文本门禁处按设计阻断（OCR 返回 `获得颜外奖励,` 带尾逗号，`matchCount=0`），0 真实游戏输入、0 重试、0 第二轮；设备保持原放置奖励弹窗。按任务书立即停止，提交完整证据等待 ChatGPT 独立审核。**
 
 
