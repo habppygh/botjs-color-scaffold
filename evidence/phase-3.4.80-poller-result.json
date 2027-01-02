@@ -1,0 +1,100 @@
+{
+  "phase": "3.4.80",
+  "status": "G2_VISIBLE_AFTER_COOLDOWN",
+  "reason": "g2_text_and_popup_visible",
+  "phase_start_utc": "2027-01-02T16:24:09.906Z",
+  "phase_deadline_utc": "2027-01-02T16:54:09.906Z",
+  "finished_at_utc": "2027-01-02T16:31:41.238Z",
+  "poll_count": 6,
+  "terminal_poll": {
+    "poll_index": 6,
+    "poll_started_at_utc": "2027-01-02T16:31:36.662Z",
+    "capture": {
+      "ok": true,
+      "path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3480\\polls\\poll-06.png",
+      "captured_at_utc": "2027-01-02T16:31:38.396Z",
+      "width": 720,
+      "height": 1280,
+      "bytes": 339821,
+      "sha256": "672b653bd580473058d675b41d7407168f1b6f03ef0cda4e8cd4b2f6d5be4252"
+    },
+    "foreground": {
+      "ok": true,
+      "top": "topResumedActivity=ActivityRecord{3c7e683 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t425}",
+      "returncode": 0
+    },
+    "ocr_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3480\\polls\\poll-06-ocr.json",
+    "ocr_count": 27,
+    "status": "G2_VISIBLE_AFTER_COOLDOWN",
+    "reason": "g2_text_and_popup_visible",
+    "popup_title": true,
+    "confirm": true,
+    "next_extra": false,
+    "countdown_hits": [],
+    "countdown_minutes": null,
+    "g2_hits": [
+      {
+        "text": "获得额外奖励",
+        "score": 0.8553,
+        "bbox": [
+          149,
+          897,
+          311,
+          929
+        ],
+        "polygon": [
+          [
+            149.0,
+            897.0
+          ],
+          [
+            311.0,
+            897.0
+          ],
+          [
+            311.0,
+            929.0
+          ],
+          [
+            149.0,
+            929.0
+          ]
+        ]
+      }
+    ],
+    "raw_texts": [
+      "dX: 0.0",
+      "dY: 0.0",
+      "Xv: 0.0",
+      "Yv: 0.0",
+      "Prs: 1.0",
+      "P: 0/1",
+      "Size: 1.0",
+      "4:0UB",
+      "普通1-3",
+      "VIP1",
+      "任务3",
+      "强化生命(1/5)",
+      "奖励",
+      "150",
+      "点击挑战",
+      "放置奖励",
+      "收集45分钟",
+      "180/m",
+      "8.91A",
+      "自云",
+      "获得额外奖励",
+      "确定",
+      "生命",
+      "强化",
+      "102",
+      "Lv.1",
+      "角色"
+    ],
+    "foreground_top": "topResumedActivity=ActivityRecord{3c7e683 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t425}",
+    "poll_completed_at_utc": "2027-01-02T16:31:41.237Z"
+  },
+  "log_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3480\\poll-log.jsonl",
+  "final_png": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3480\\final.png",
+  "final_ocr_json": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3480\\final-ocr.json"
+}

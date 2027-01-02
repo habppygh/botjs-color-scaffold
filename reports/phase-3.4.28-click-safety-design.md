@@ -7357,3 +7357,133 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - 证据 JSON：revision `3.4.79`，新增 `phase_3479_readonly_g2_entry_investigation`；旧 72 个阶段对象逐字段不变（校验 `oldPhases=72 changed=0 newPhaseKeys=73`）。
 - 历史 3.4.35.1 两张原图原存于旧工作区 `p34351/`，此前未归档进仓库；本阶段只读复制并核对哈希与报告 38.7 一致，原文件未修改。
 - **GitHub 归档提交 SHA**：`87bfe3283eebd2ce983407195b7a3c9d99226bf1`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/e3bd13aecedac2f45a437754455351a8a62832ad...87bfe3283eebd2ce983407195b7a3c9d99226bf1。
+
+## 86. Phase 3.4.80 冷却结束等待与 G2 自动刷新只读确认（只读 0 输入，结论 `G2_VISIBLE_AFTER_COOLDOWN`）
+
+### 86.1 任务边界与执行概况
+
+- 基线与授权：Phase 3.4.79 归档 `87bfe328...` 回填后 main `b2554c81579311f05f4879aaefc7e1c1268904a4`；ChatGPT 复核 Phase 3.4.79 PASS 并下发 Phase 3.4.80 只读等待任务书。本阶段只允许 ADB 只读查询/screencap、离线 OCR/像素分析、`verify-agent` MCP `engines op=list`、只读查询设备端九 JS 文件哈希；**真实输入上限 0**，禁止点击/输入、禁止运行 `main.js`/`resume.js`/`flow-core.js`、禁止部署或修改设备 JS、禁止重启/结束游戏、禁止申请截图权限/创建新 MCP 配对客户端。
+- 固定零计数文本：`real_game_input_count = 0 inputTools_call_count = 0 buttonTools_click_count = 0 adb_shell_input_count = 0 business_script_run_count = 0 deploy_count = 0`。
+- 结论：**`G2_VISIBLE_AFTER_COOLDOWN`**。冷却倒计时自然归零后，同一「放置奖励」弹窗的左下按钮**原地自动刷新**为青色「获得额外奖励」，未点击任何控件，最终截图保留 G2 画面等待下一阶段审核。
+
+### 86.2 起始门禁与起始画面
+
+- `phase-start-utc = 2027-01-02T16:24:09.906Z`（deadline `2027-01-02T16:54:09.906Z`，阶段开始后 30 分钟）。
+- `adb devices`：`127.0.0.1:16384 device`（原始 `evidence/phase-3.4.80-adb-devices.txt`）。
+- 前台 Activity：`topResumedActivity=ActivityRecord{3c7e683 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t425}`（原始 `evidence/phase-3.4.80-foreground.txt`）。
+- MCP（已配对 `verify-agent`）`engines op=list`：`isError=false`，`structuredContent={count:0,executions:[]}`（原始 `phase-3.4.80-mcp-list-raw.json` / 结构化 `phase-3.4.80-mcp-list-structured.json`）。
+- 设备端九个 JS 文件 SHA-256 与 Phase 3.4.79 完全一致（`evidence/phase-3.4.80-device-hashes.txt`，954 bytes，SHA-256 `da336ab4...827482`）；其中 `flow-core.js=bf23bec3...1923d09` 仍旧版，Phase 3.4.75 新版 `577374...b2cad` 未部署；`main.js=813199ea...78131fdf` 保持锁定；`app.js=b5a9c3b4...7938d38` 为 30 秒版本。
+- 起始只读截图 `evidence/phase-3.4.80-start.png`：720×1280、353048 bytes、SHA-256 `935aca6fd9e85e825beb04a4a703505bdfe694cc409a18537d3c39cff8d809cd`，`captured_at_utc=2027-01-02T16:24:13.295Z`。起始离线 OCR 共 29 项，关键项：`放置奖励` `[294,302,426,339]` 0.7498、`收集45分钟` `[286,359,435,392]` 0.7867、`180/m` `[551,407,622,434]` 0.7939、`8.91A` `[353,433,439,468]` 0.8173、左下 `6分钟` `[192,879,267,914]` 0.6431 + `下次额外领奖` `[154,913,311,945]` 0.8546、右下 `确定` `[459,895,521,931]` 0.6657；无任何 G2 文本/按钮。
+
+### 86.3 只读等待时间线与监控脚本修正披露
+
+每约 60 秒一次 ADB 只读截图 + 离线 OCR；无任何输入。归档截图含 start 与修正后 poll-01..06 共 7 张，另有修正前 attempt 1 张与 1 次丢弃探测（见下）。
+
+| 采样 | 截图 UTC | 文件（`evidence/`） | bytes | SHA-256 | 左下按钮/关键 OCR | 状态 |
+|---|---|---|---:|---|---|---|
+| start | 2027-01-02T16:24:13.295Z | `phase-3.4.80-start.png` | 353048 | `935aca6f...d809cd` | `6分钟` `[192,879,267,914]` + `下次额外领奖` + `确定` | 倒计时中 |
+| poll-01 | 2027-01-02T16:26:37.725Z | `phase-3.4.80-polls/poll-01.png` | 340948 | `ec3bb1bc...1f64f1` | `4分钟` + `下次额外领奖` + `确定`；G2=0 | CONTINUE |
+| poll-02 | 2027-01-02T16:27:38.134Z | `phase-3.4.80-polls/poll-02.png` | 347926 | `ffbe3dc0...719a5d` | `3分钟` + `下次额外领奖` + `确定`；G2=0 | CONTINUE |
+| poll-03 | 2027-01-02T16:28:38.265Z | `phase-3.4.80-polls/poll-03.png` | 340667 | `4b94a923...369457` | `2分钟` + `下次额外领奖` + `确定`；G2=0 | CONTINUE |
+| poll-04 | 2027-01-02T16:29:37.887Z | `phase-3.4.80-polls/poll-04.png` | 361004 | `d98d1985...122d9ddf` | `1分钟` + `下次额外领奖` + `确定`；G2=0 | CONTINUE |
+| poll-05 | 2027-01-02T16:30:38.275Z | `phase-3.4.80-polls/poll-05.png` | 352753 | `e450b10a...f7ae663f` | `27秒钟` + `下次额外领奖` + `确定`；G2=0（进入秒级倒计时） | CONTINUE |
+| poll-06 | 2027-01-02T16:31:38.396Z | `phase-3.4.80-polls/poll-06.png` | 339821 | `672b653b...5be4252` | **`获得额外奖励` `[149,897,311,929]` 0.8553 + `确定`；无倒计时、无「下次额外领奖」** | **G2_VISIBLE_AFTER_COOLDOWN** |
+
+- 终态于 `2027-01-02T16:31:41.238Z` 写入 `poller-result.json`：`status=G2_VISIBLE_AFTER_COOLDOWN`，`reason=g2_text_and_popup_visible`，`poll_count=6`；`final.png` 复制自 poll-06（哈希一致），`final-ocr.json` 与 poll-06 OCR 一致。监控脚本 `poll_wait.py` 发现 G2 后立即停止，不再产生后续截图/OCR；设备保持 G2 画面未做任何输入，符合 3.4.80 结束边界。
+- **修正披露（只涉及离线分类器，不涉及设备操作）**：首次启动的 poller 在 `2027-01-02T16:25:16Z` 的 poll 1 把弹窗上方 `收集45分钟` 误判为倒计时读数（内部记为 45 分钟，实际左下 OCR 为 `5分钟` `[192,879,267,914]` 0.564）。发现后立即停止后台任务，将修正前原始截图/OCR 原样归档至 `evidence/phase-3.4.80-pre-fix-attempt/`（`poll-01.png` 343088 bytes SHA `a17bc726...0a208b2483a`；`poll-01-ocr.json` 11980 bytes SHA `f692e444...a52ff811`），并把倒计时匹配条件收紧为「含“分钟”、不含“收集”、bbox.top≥850 且 bbox.bottom≤980」；未改动任何游戏状态、未产生任何输入。修正后 poller 于 16:26:35 重新启动，6 轮结果连续。另于 `16:26:24Z` 做过 1 次只读 `adb exec-out screencap -p` 可用性探测并丢弃（未保存、未 OCR），也属于 0 输入只读操作。
+
+### 86.4 终态画面、完整 OCR 与按钮像素测量
+
+终态截图 `evidence/phase-3.4.80-final.png`：720×1280、339821 bytes、SHA-256 `672b653bd580473058d675b41d7407168f1b6f03ef0cda4e8cd4b2f6d5be4252`，捕获于 `2027-01-02T16:31:38.396Z`。画面：游戏主界面+「放置奖励」弹窗（收集45分钟、8.91A、180/m、5 件物品 1/2/1/1/1）；左下变为**青色「获得额外奖励」**，右下为绿色「确定」；**无倒计时/「下次额外领奖」任何文字**，无额外奖励二级弹窗、无「免费」「收到了奖励」。
+
+**终态全屏离线 OCR（27 项，原文未改写；`4:0UB`、`自云` 原样保留）**：
+
+| # | bbox | score | text |
+|---:|---|---:|---|
+| 1 | `[100,2,168,25]` | 0.785 | `dX: 0.0` |
+| 2 | `[202,2,269,25]` | 0.7608 | `dY: 0.0` |
+| 3 | `[303,2,372,25]` | 0.7865 | `Xv: 0.0` |
+| 4 | `[408,2,471,22]` | 0.7793 | `Yv: 0.0` |
+| 5 | `[511,3,582,23]` | 0.85 | `Prs: 1.0` |
+| 6 | `[1,4,68,24]` | 0.7766 | `P: 0/1` |
+| 7 | `[611,3,692,23]` | 0.8569 | `Size: 1.0` |
+| 8 | `[166,25,242,43]` | 0.5715 | `4:0UB` |
+| 9 | `[275,84,433,117]` | 0.7542 | `普通1-3` |
+| 10 | `[27,96,77,120]` | 0.7627 | `VIP1` |
+| 11 | `[584,121,644,149]` | 0.6528 | `任务3` |
+| 12 | `[545,161,682,189]` | 0.8267 | `强化生命(1/5)` |
+| 13 | `[113,181,173,210]` | 0.6654 | `奖励` |
+| 14 | `[619,204,662,229]` | 0.6607 | `150` |
+| 15 | `[309,231,413,259]` | 0.7355 | `点击挑战` |
+| 16 | `[294,302,426,339]` | 0.7533 | `放置奖励` |
+| 17 | `[286,359,435,392]` | 0.7976 | `收集45分钟` |
+| 18 | `[551,407,622,434]` | 0.7933 | `180/m` |
+| 19 | `[353,433,439,468]` | 0.826 | `8.91A` |
+| 20 | `[39,696,67,722]` | 0.5272 | `自云` |
+| 21 | `[149,897,311,929]` | 0.8553 | `获得额外奖励` |
+| 22 | `[459,895,521,931]` | 0.6658 | `确定` |
+| 23 | `[180,997,240,1025]` | 0.6653 | `生命` |
+| 24 | `[539,998,599,1030]` | 0.569 | `强化` |
+| 25 | `[180,1029,240,1062]` | 0.6438 | `102` |
+| 26 | `[58,1044,105,1069]` | 0.7163 | `Lv.1` |
+| 27 | `[41,1233,106,1264]` | 0.6621 | `角色` |
+
+**终态按钮填充像素测量**（`phase-3.4.80-analyze-final.py` / `phase-3.4.80-pixel-analysis-final.json`）：ROI x90..630、y850..975。
+
+| 控件 | 颜色/阈值 | 填充 bbox（含边界） | 填充像素数 | 中心 | 样例 RGB |
+|---|---|---|---:|---|---|
+| G2「获得额外奖励」 | 青色：g>170,b>170,r<140,abs(g-b)<60 | **`[126,874,333,948]`** | 6985 | **`(230,911)`** | `(140,905)=[72,224,198]`、`(200,880)=[72,224,198]`；文字笔画处 `(229,911)=[45,30,29]` |
+| 右下「确定」 | 绿色：g>170,r<190,b<130,g-r>30 | `[386,874,593,948]` | 12677 | `(490,911)` | `(488,885)=[145,220,72]` |
+| 对照 3.4.79 左下灰色冷却按钮 | 灰：max-min≤12, 120..225 | `[125,873,334,949]`（10804px，中心 `(229,911)`） | — | — | `[189,189,189]` |
+
+- 对比 3.4.79 与 3.4.80 终态：左下按钮填充 bbox 几乎完全同位（`[125,873,334,949]`→`[126,874,333,948]`），中心同为 `(229/230,911)`；差异是填充由中性灰变为青色 `[72,224,198]`、文字由 `NN分钟/秒钟`+`下次额外领奖` 变为 `获得额外奖励`，且 `下次额外领奖` 消失。这直接证明是同一「放置奖励」弹窗的左下冷却按钮原地自动刷新为 G2，而非切换到其他弹窗/界面。
+- 未经点击验证：本阶段仍禁止任何输入，**没有点击 G2/确定**，也没有进入「额外奖励」弹窗或结算画面；G2 按钮语义沿用历史 3.4.74（点击后 2 秒出现「额外奖励」弹窗 71.28A/免费），本轮仅确认按钮可见与坐标测量。`确定` 仍保持 `UNKNOWN_ACTION` 不点击。
+
+### 86.5 结论与下一阶段申请
+
+- 最终结论：**`G2_VISIBLE_AFTER_COOLDOWN`**（三选一之一）。判定依据：终态截图/OCR 同时满足「放置奖励」弹窗标题存在 + 左下 OCR `获得额外奖励` 命中（score 0.8553） + `确定` 存在 + 无倒计时/无 `下次额外领奖`；终态早于 deadline 22 分钟以上。
+- 零输入计数全为 0：`real_game_input_count=0`、`inputTools_call_count=0`、`buttonTools_click_count=0`、`adb_shell_input_count=0`、`business_script_run_count=0`、`deploy_count=0`；`resume.js`/`main.js` 运行 0；截图权限申请 0；新 MCP 配对客户端 0；设备端九文件哈希与基线一致未改。
+- 申请 Phase 3.4.81：先部署仓库内 Phase 3.4.75 已验证的新 `flow-core.js`（SHA-256 `57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad`，当前设备仍旧版 `bf23bec3...1923d09`），核对设备端九文件哈希及 `main.js` 锁定后，受控单次执行 `resume.js` 续测 **G2 获得额外奖励 → 确认额外奖励弹窗 → G3 免费 → 确认收到奖励**；G2/G3 每次最多点击一次、失败不重试不补点，点击前后保存新鲜截图+OCR 对比，不把 `inputTools` 返回 true 直接当业务成功。本阶段只读结束，设备保持 G2 画面未点击，等待 ChatGPT 独立复核 Phase 3.4.80 后再批准下一阶段。
+
+### 86.6 证据清单与哈希（35 个文件，含两个子目录）
+
+| 文件（`evidence/`） | 大小(bytes) | SHA-256 |
+|---|---:|---|
+| `phase-3.4.80-adb-devices.txt` | 52 | `aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3` |
+| `phase-3.4.80-analyze-final.py` | 1555 | `a1c6b9445cc499d6d07ad7efd8fd9e7aa59b87a9c852d6d2cb3288884844d449` |
+| `phase-3.4.80-capture-adb.py` | 1020 | `7145d11f569ee387c15b59365e3c04017d47833f75912c98f85994c77758a882` |
+| `phase-3.4.80-device-hashes.txt` | 954 | `da336ab445abd5fbdaba443fb72decd22be543511212360c622a33c77b827482` |
+| `phase-3.4.80-final-ocr-table.txt` | 1390 | `2baa9859e1650fee0a57ea3b4d9f801cf0d17014bb6e7aa74a74c0e1c971c005` |
+| `phase-3.4.80-final-ocr.json` | 11176 | `8c2ab4bcc61dcf038f4c6c951f7ff57536a1a1d34c00cd4180f0657322a96c98` |
+| `phase-3.4.80-final.png` | 339821 | `672b653bd580473058d675b41d7407168f1b6f03ef0cda4e8cd4b2f6d5be4252` |
+| `phase-3.4.80-foreground.txt` | 102 | `2d6f31c7183dee349bede8072473c4e1401ce0e7786edc8263743c49c52b3536` |
+| `phase-3.4.80-mcp-list-raw.json` | 280 | `8534836b8bdc1d9e357b06eaf0efe7e9676c8e152aebda4d971148f4a934d56b` |
+| `phase-3.4.80-mcp-list-structured.json` | 41 | `d0c4625e0c55a2e132c9b9be93be8988da2f472390b07f45d785f0dbd759ef3e` |
+| `phase-3.4.80-ocr-one.py` | 1077 | `e84ed6a29bc3b2985ef0c4ef2f2e0fa43209d829a0d619986c2e528292fd0bed` |
+| `phase-3.4.80-phase-start-utc.txt` | 24 | `dc8d19e292b8cf6b7c33fbeacc58490e187518f9732b4f872d00a7223d580e05` |
+| `phase-3.4.80-pixel-analysis-final.json` | 1178 | `61a005f527ab9c7858b659c56edebef85b52ad734ded92739ded38b6bfe6f992` |
+| `phase-3.4.80-poll-log.jsonl` | 9482 | `42217f76a41555bd03d8e70101936b47f640ed70ddaa6fa6803fd88e882cb8de` |
+| `phase-3.4.80-poll-wait.py` | 8386 | `978dd4b9fdd6f355e1af977f971c7571f9500fcaf316304dd0722c8c3a522378` |
+| `phase-3.4.80-poller-result.json` | 3265 | `be584c48ff9f85f0d1dc0b36883579ece82de7a4e14dee23cb695d11ebb0102c` |
+| `phase-3.4.80-poller-stdout.log` | 794 | `226e039437c1834232f20a1b5601aa4780b85c9a81e74b401c372e02179786ec` |
+| `phase-3.4.80-start-capture.json` | 367 | `0dd0d95d855f5a69c3d9081b02efe46b417d888b12b692ab026a167f13708627` |
+| `phase-3.4.80-start-ocr-console.txt` | 1227 | `4b410b436f17265848146c1386c1e1ed0f94ade7a22fc6fe79a62a3030776710` |
+| `phase-3.4.80-start-ocr.json` | 11969 | `c3c11fd63e76c897180083d338e945f62605c703fd69f9f94770437c9ef65557` |
+| `phase-3.4.80-start.png` | 353048 | `935aca6fd9e85e825beb04a4a703505bdfe694cc409a18537d3c39cff8d809cd` |
+| `phase-3.4.80-polls/poll-01.png` | 340948 | `ec3bb1bca00e5b851878c5e54776ab2d2a2e28081bd3dfa5d23d0b697b1f64f1` |
+| `phase-3.4.80-polls/poll-01-ocr.json` | 11981 | `24332a217056377f38678a7b02f4c53a240f6220f7572554a46911f84bb17db7` |
+| `phase-3.4.80-polls/poll-02.png` | 347926 | `ffbe3dc0db03e47a329885cd72f29846d249de447b7ef0df5a32677c5f719a5d` |
+| `phase-3.4.80-polls/poll-02-ocr.json` | 11980 | `f5dfa13c5669ced8fda7d22cda4e4fbc22c54e1a95e9afd1e8416d53b50d9341` |
+| `phase-3.4.80-polls/poll-03.png` | 340667 | `4b94a92336af78ea986af275c9aa4ffb23f785bc58409f45bb7a2693ed369457` |
+| `phase-3.4.80-polls/poll-03-ocr.json` | 11985 | `21be7b4afbd830f10362a7e12a2a2f864a2be82548a5aa5f725a7150a7c93e41` |
+| `phase-3.4.80-polls/poll-04.png` | 361004 | `d98d19858dd5c4b336a3fd3424fa93a1eb5a22bf5de08317200168e9122d9ddf` |
+| `phase-3.4.80-polls/poll-04-ocr.json` | 12389 | `98b2879c5a26e2da6b2f1a6bf3809fd094d188c78f473924a8b507834c9bbe4f` |
+| `phase-3.4.80-polls/poll-05.png` | 352753 | `e450b10a19609885859d44b9eeec426d27d7f39b3f4df7cc9a4a0879f7ae663f` |
+| `phase-3.4.80-polls/poll-05-ocr.json` | 11985 | `4c32152f96de2802bfc26922774226a6aaddd2f9cc7b5f577c02a48eac7864b3` |
+| `phase-3.4.80-polls/poll-06.png` | 339821 | `672b653bd580473058d675b41d7407168f1b6f03ef0cda4e8cd4b2f6d5be4252` |
+| `phase-3.4.80-polls/poll-06-ocr.json` | 11176 | `8c2ab4bcc61dcf038f4c6c951f7ff57536a1a1d34c00cd4180f0657322a96c98` |
+| `phase-3.4.80-pre-fix-attempt/poll-01.png` | 343088 | `a17bc726a504bf580af3eb7675bbd7ea4dcc10e138546e68795dc0a208b2483a` |
+| `phase-3.4.80-pre-fix-attempt/poll-01-ocr.json` | 11980 | `f692e4445b9363979e4f0ba384bd17fed5a14484f2640867549eb24fa52ff811` |
+
+- 证据 JSON：revision `3.4.80`，新增 `phase_3480_cooldown_wait_g2_refresh_confirmation`；旧 73 个阶段对象逐字段不变（校验 `oldPhases=73 changed=0 newPhaseKeys=74`）。
+- **GitHub 归档提交 SHA**：待本阶段提交后回填（见证据 JSON 的 `commit_sha` 与 `compare_url`）。

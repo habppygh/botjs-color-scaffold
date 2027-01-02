@@ -1,0 +1,8 @@
+POLLER_START 2027-01-02T16:26:35.238Z phase_start 2027-01-02T16:24:09.906Z deadline 2027-01-02T16:54:09.906Z
+POLL 1 2027-01-02T16:26:41.850Z minutes= 4 next_extra= True g2= 0 status= CONTINUE
+POLL 2 2027-01-02T16:27:41.616Z minutes= 3 next_extra= True g2= 0 status= CONTINUE
+POLL 3 2027-01-02T16:28:41.645Z minutes= 2 next_extra= True g2= 0 status= CONTINUE
+POLL 4 2027-01-02T16:29:41.804Z minutes= 1 next_extra= True g2= 0 status= CONTINUE
+POLL 5 2027-01-02T16:30:41.763Z minutes= None next_extra= True g2= 0 status= CONTINUE
+POLL 6 2027-01-02T16:31:41.238Z minutes= None next_extra= False g2= 1 status= G2_VISIBLE_AFTER_COOLDOWN
+POLLER_DONE {"status": "G2_VISIBLE_AFTER_COOLDOWN", "reason": "g2_text_and_popup_visible", "poll_count": 6, "finished_at_utc": "2027-01-02T16:31:41.238Z"}

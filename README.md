@@ -660,6 +660,14 @@ Phase 3.4.66 真机结果：`FLOW_SUCCESS`，`enterClickCount=1`、`extraClickCo
 - 路径建议：优先零输入等待冷却结束（按 16:10:25Z 的 19分钟读数与外推，保守建议不早于 `16:33Z`）后只读复查当前弹窗左下是否自动刷新出「获得额外奖励」；历史证据不支持「必须点击绿色确定才能进 G2」。若原弹窗不自动刷新，再由 ChatGPT 单独决定/授权一次界面操作或重新进入流程，之后才部署 Phase 3.4.75 新 `flow-core.js` 并受控执行 G2→G3。
 - 设备端九文件哈希与 Phase 3.4.78 完全一致（`flow-core.js=bf23bec3...1923d09` 仍旧版、新 `577374...b2cad` 仍未部署；`resume.js` / `main.js` / 其余六文件未变）；MCP `engines list` count=0。证据 15 个 `evidence/phase-3.4.79-*`、报告第 85 节、证据 JSON revision `3.4.79`（新增 `phase_3479_readonly_g2_entry_investigation`，旧 72 个阶段对象不变）。
 
+**Phase 3.4.80 冷却结束等待与 G2 自动刷新只读确认（只读，0 输入，结论 `G2_VISIBLE_AFTER_COOLDOWN`）：**
+
+- 全程只用 ADB 只读查询/screencap、离线 OCR/像素分析与 `verify-agent` 的 MCP `engines op=list`；`real_game_input_count = 0 inputTools_call_count = 0 buttonTools_click_count = 0 adb_shell_input_count = 0 business_script_run_count = 0 deploy_count = 0`，未部署、未运行任何业务脚本、未申请截图权限、未重启/关闭游戏。
+- 阶段开始 `2027-01-02T16:24:09.906Z`；起始截图 `evidence/phase-3.4.80-start.png`（353048 bytes，SHA-256 `935aca6f...d809cd`，`16:24:13.295Z`）确认为原「放置奖励」弹窗（收集45分钟/8.91A/180/m/5物品），左下灰色倒计时 `6分钟` `[192,879,267,914]` + `下次额外领奖`，右下绿色 `确定`，无 G2。设备九文件哈希与 3.4.79 一致（`flow-core.js=bf23bec3...1923d09` 仍旧版，新 `577374...b2cad` 未部署）；MCP `engines list` count=0。
+- 只读等待每约 60 秒一次 ADB 截图+离线 OCR（监控脚本首次启动把上方 `收集45分钟` 误当倒计时读数；已停止并隔离原始样本至 `evidence/phase-3.4.80-pre-fix-attempt/`，仅修正离线分类器排除“收集”与限定左下按钮区域后重启，未改游戏状态/无输入）：poll-01 `16:26:37Z` `4分钟` → poll-02 `16:27:38Z` `3分钟` → poll-03 `16:28:38Z` `2分钟` → poll-04 `16:29:37Z` `1分钟` → poll-05 `16:30:38Z` `27秒钟` → **poll-06 `16:31:38Z` 左下自动刷新为青色 `获得额外奖励` `[149,897,311,929]` 0.8553 + `确定`，无倒计时/`下次额外领奖`**。终态 `2027-01-02T16:31:41.238Z` 记录 `G2_VISIBLE_AFTER_COOLDOWN`（`poller-result.json`），poller 立即停止。
+- 终态截图 `evidence/phase-3.4.80-final.png`（720×1280，339821 bytes，SHA-256 `672b653b...5be4252`，`16:31:38.396Z`）；全屏离线 OCR 27 项归档于 `-final-ocr.json` / `-final-ocr-table.txt`。像素测量：G2 青色按钮填充 bbox `[126,874,333,948]`、6985px、中心 `(230,911)`，样例 RGB `[72,224,198]`；`确定` 绿色填充 `[386,874,593,948]`、中心 `(490,911)`。与 3.4.79 灰色冷却按钮填充 `[125,873,334,949]`、中心 `(229,911)` 同位，证明是同一「放置奖励」弹窗左下按钮原地自动刷新为 G2，而非其他界面。本阶段未点击任何控件，设备保留 G2 画面等待下一阶段审核。
+- 归档 35 个文件（含 `phase-3.4.80-polls/` 六个轮询截图+OCR、`phase-3.4.80-pre-fix-attempt/` 修正前样本）、报告第 86 节、证据 JSON revision `3.4.80`（新增 `phase_3480_cooldown_wait_g2_refresh_confirmation`，旧 73 个阶段对象不变）。下一步申请 Phase 3.4.81：部署 Phase 3.4.75 新 `flow-core.js` 并受控单次 `resume.js` 续测 G2→确认额外奖励弹窗→G3 免费→确认收到奖励，G2/G3 每次最多点击一次、不重试不补点、点击前后留存新鲜截图/OCR 对比。
+
 ---
 
 ## 10. 常见失败情况和排查
