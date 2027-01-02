@@ -6905,3 +6905,51 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - 证据 JSON：revision 更新为 `3.4.74`，新增 `phase_3474_g2_ocr_trailing_punctuation_normalization_and_resume_validation`（当前静态阶段记录）；旧 67 个阶段对象逐字段不变（校验 `oldPhases=67 changed=0 newPhaseKeys=68`）。
 - 静态阶段设备状态：未部署 `flow-core.js`、未运行任何设备脚本、未申请截图权限、0 真实输入；设备保持 Phase 3.4.73 结束状态（游戏前台、放置奖励弹窗；设备 `flow-core.js` 仍为旧哈希 `c90b1f4c...28e220`，`resume.js` 为 `51d40e65...4d3fff2`，`main.js` 为 `813199ea...31fdf`）。等待 ChatGPT 独立复核静态阶段后再放行第二阶段单次真机续测。
 - **GitHub 静态提交 SHA**：`02af12846c8ececb9e79b54b3d695d5b341cab4f`；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/5ca369f32eceb064a6fbe66e85e678c0b72b6a1d...02af12846c8ececb9e79b54b3d695d5b341cab4f。
+### 80.5 真机执行前检查与部署（2027-01-02）
+
+- ChatGPT 对 Phase 3.4.74 第一阶段静态复核：**PASS**（基线 `5ca369f...` 到 `a63aeb7...` 共 2 commits、恰好 5 个允许文件；规范化限定 G2 且原文严格等于 `获得颜外奖励,`，原始文本另行保留；新测试 40 + 旧 20 + 18 = 78 PASS；旧 67 阶段对象未变），放行第二阶段单次部署与单次真机续测。
+- 部署前只读检查：ADB `127.0.0.1:16384` 在线；前台 `topResumedActivity`/`ResumedActivity` 均为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`；设备端哈希 `flow-core.js=c90b1f4cafe190c85070f1328c53a5ac6080dc02eb35f7716189a7af8928e220`（预期旧版）、`resume.js=51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2`、`main.js=813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf`。
+- 部署前 ADB 只读截图 `phase-3.4.74-pre-deploy-adb.png`（320397 bytes，SHA-256 `7d5184effccd9faf65e1629f8f9085f3a138db114af2faa81d391c1db24b4e27`）：画面仍是「放置奖励」弹窗（45分钟、8.91A、5 个物品），G2「获得额外奖励」入口可见。
+- 仅部署新 `flow-core.js` 一次：`adb push flow-core.js /storage/emulated/0/botjs/mcp/flow-core.js`（23773 bytes）；未部署/覆盖其他文件。
+- 部署后设备端哈希：`flow-core.js=bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09`（与 GitHub/本地一致）；`resume.js` 仍 `51d40e65...4d3fff2`；`main.js` 仍 `813199ea...31fdf`。
+- 部署后运行前只读检查：设备在线；前台仍 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`；ADB 截图 `phase-3.4.74-pre-run-adb.png`（333649 bytes，SHA-256 `d1ae582f7418672a23b8e0eafe8c6458a8a1f537259b5c3d967f84c09a0c6fba`）仍是同一「放置奖励」弹窗。
+
+### 80.6 唯一一次真机运行（G2/G3 各恰好点击 1 次；脚本 2 秒 OCR 未确认，人工复核；执行后画面实际出现「收到了奖励」）
+
+- MCP 调用：`engines op=run_file path=/storage/emulated/0/botjs/mcp/resume.js waitForCompletion=true captureConsole=true maxConsoleLines=500 timeoutMs=180000`，仅运行 **1 次**；`isError=False`；返回 `executionId=6`、`scriptExecutionId=6`、`engine=rhino`、`status=finished`、`waited=true`、`durationMs=28799`、`consoleCount=65`、`consoleTruncated=false`。主机记录起止（UTC）`2027-01-02T15:29:39.188Z → 15:30:08.527Z`。原始返回已显式落盘归档 `phase-3.4.74-resume-console.txt`（`content[0].text`）与 `phase-3.4.74-mcp-structured.json`（structuredContent）。
+- 设备端 `flow-result.json`（4672 bytes，SHA-256 `16386ed9e5c9cf73757a697da64e7bc0a3d2b5e0ed3b4d0620ca5cb3c0f237cc`）：`entry=resume`，`status=POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW`，`startedAt=2027-01-02T15:30:00.097Z`，`endedAt=2027-01-02T15:30:28.018Z`（约 27.92 秒），`errors=[]`。
+- 执行顺序与结果（来自真实引擎日志、`flow-result.json` 与归档截图）：
+  1. **R1 同引擎自动授权成功**：`ensureScreenCapture()` 内检测未授权 → 调用现有 `auto.js` 一次 → `[AUTO] 找到授权按钮: 立即开始` → 点击结果 `true` → worker 确认退出（`cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true`）→ 授权弹窗消失确认 `elapsedMs=367, queries=2, consecutiveNull=2` → 最终权限复查「已授权且返回有效对象」→ `[AUTO] 最终返回: true` → `[RESUME] 截图权限授权与复查通过: ensureScreenCapture() 返回 true`。系统授权流程 **1 次**（系统弹窗按钮自动点击 1 次，不计游戏输入）。
+  2. **R2 通过**：`[RESUME] 当前前台包名: com.ninestudio.qycs.cn`。
+  3. **R3/G2 查找、定向规范化与点击**：新鲜截图 `extra-reward-before.png`（345522 bytes，SHA-256 `6a507588901b713a0d94876b46d4f5b9fa1ac7357d12b2ac7b4fd0e0ad76d354`）→ 只读找色 `(231, 917)`，门禁复核同图再次命中 `(231, 917)` → 门禁 OCR 原始 `获得颜外奖励,`，定向规范化 `获得颜外奖励`，文字框 `[141,895,316,924]` 位于按钮内区 `[130,883,332,952]`，`[RESUME] 安全门禁通过: 按钮=获得额外奖励 找色=(231,917) OCR=获得颜外奖励 rawOCR=获得颜外奖励, 文字框=141,895,316,924` → `[INPUT] 点击坐标: (231, 917)` → `[INPUT] 点击结果: true` → `[RESUME] 受控点击 [获得额外奖励] x=231 y=917 package=com.ninestudio.qycs.cn result=true error=null`。**G2 点击 1 次，成功**。
+  4. **G2 点击后 2 秒截图/OCR 确认弹窗**：`extra-reward-after-2s.png`（273604 bytes，SHA-256 `193c065b8673479c23f67dd7f4ac7faac6cf949cd56119540b50f0ab532f9f42`）显示「额外奖励」弹窗（71.28A、免费按钮，奖励物品格当时尚未刷新出来）；OCR `额外奖动 | 1.28A | 免费` → `[RESUME] 点击「获得额外奖励」后弹窗确认: true`；`businessState.extraPopupConfirmed=true`。随后进入 G3 前再次截图 `free-before.png`（336381 bytes，SHA-256 `f6d033154f1dcaa75dd630eec9cce272f3e0a3d23f3ef9662e409a24ace10d45`）显示奖励物品已全部加载（10 件武器，金币 71.28A，「免费」按钮可见）。
+  5. **G3 查找、门禁与点击**：在 `free-before.png` 上只读找色 `(358, 869)`、门禁复核同图再次命中 `(358, 869)` → OCR 原始/规范化均为 `免费`，文字框 `[324,851,396,879]` 位于内区 `[263,833,456,893]`，`安全门禁通过: 按钮=免费 找色=(358,869) OCR=免费 rawOCR=免费 文字框=324,851,396,879` → `[INPUT] 点击坐标: (358, 869)` → `[INPUT] 点击结果: true` → `受控点击 [免费] x=358 y=869 package=com.ninestudio.qycs.cn result=true error=null`。**G3 点击 1 次，成功**。
+  6. **G3 点击后 2 秒截图/OCR 未确认（脚本按设计转人工复核）**：`free-after-2s.png`（339928 bytes，SHA-256 `28a5ac77db91688626694310fe8d469be099b5d130ddd034e0163b42a83bceca`）此时仍显示「额外奖励」弹窗（金币 71.28A、10 件物品、「免费」按钮仍在），未出现「收到了奖励」；OCR（`free-after-2s`，区域 `[0,150,720,1080]`，14 条文本）为 `强化生命V5) | L奖励 | BJ | O | 150 | 点击挑战 | 额外奖励 | 活动 | 128A | BJ | 免费 | 强化 | O7 | 102`，`freePostReceivedRewardText=false` → `免费点击后 OCR 未能确认「收到了奖励」，标记待人工复核`；`businessState.freePostRewardConfirmed=false`、`freePostReceivedRewardText=false`、`freePostCurrencyTexts=["128A"]`、`requiresManualReview=true`，状态 `POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW`。脚本未重试、未补点、未再输入，正常结束。
+  7. **执行后只读 ADB 截图（脚本结束后）**：`phase-3.4.74-post-run-adb.png`（538855 bytes，SHA-256 `2676380db37a8dc453ae416d1f5f23ca98bc9bb5dc58831ec8ad89cb2ebb8d95`）显示全屏奖励结算画面：红色横幅「收到了奖励」、金币 **71.28A**、10 件物品（含铁镐×6、鸡腿×5、弩×5、斧头×10、木棒×4、小刀×3、巨剑×3、法杖×5、锤子×5、叉子×4）、底部绿色「确定」按钮；顶部金币由 4.46B 变为 4.53B，生命由 100 变为 102、强化次数由 7 变为 15。说明**免费奖励实际已领取成功、游戏已进入「收到了奖励」结算画面**，只是虚拟机较慢，奖励结算画面在 G3 点击后 2 秒截图时尚未出现，导致脚本 2 秒 OCR 未确认而标记人工复核。
+- **OCR 留证核对**：`flowResult.ocr` 中 `gate-extra-reward-before` 的 `texts=["获得颜外奖励,"]`（原始）与 `normalizedTexts=["获得颜外奖励"]`（规范化）同时存在；`gates[0].ocrRawText="获得颜外奖励,"`、`gates[0].ocrText="获得颜外奖励"`、`ocrScreenBounds=[141,895,316,924]`；`gates[1].ocrRawText="免费"`、`ocrText="免费"`、`ocrScreenBounds=[324,851,396,879]`；未出现 `matchCount=0`，未放宽其他 OCR 变体。
+- 计数：`enterClickCount=0`、`extraClickCount=1`、`freeClickCount=1`、`inputToolsCallCount=2`、`clicksBlockedByGate=0`、`screenshotsSaved=4`、`ocrDetectCalls=4`；`buttonTools.click=0`、`ADB input=0`、`确定=0`、`礼盒=0`、`未知按钮=0`、`重试=0`、`补点=0`、`第二轮=0`；系统授权流程 **1 次**（系统弹窗按钮自动点击 1 次，不计游戏输入）；真实游戏点击总数 **2**（G2 1 次 + G3 1 次，均返回 true）。
+
+### 80.7 执行后设备状态（只读复查）
+
+- 执行后只读检查：ADB 设备在线；前台 `topResumedActivity`/`ResumedActivity` 仍 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`；`post-run-adb.png` 显示游戏停在「收到了奖励」结算画面（有「确定」按钮）；未再调用 `inputTools` 或任何点击（脚本已结束并写入 flow-result）。
+- 执行后只读核对设备端文件：`flow-core.js=bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09`（新）、`resume.js=51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2`（未改）、`main.js=813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf`（未改）；设备 `.p3465` 已生成 4 张新截图（extra-reward-before、extra-reward-after-2s、free-before、free-after-2s）与 4672 bytes 的 `flow-result.json`。
+
+### 80.8 Phase 3.4.74 归档文件清单与哈希
+
+| 归档文件 | 大小(bytes) | SHA-256 |
+|---|---|---|
+| `evidence/phase-3.4.74-pre-deploy-adb.png` | 320397 | `7d5184effccd9faf65e1629f8f9085f3a138db114af2faa81d391c1db24b4e27` |
+| `evidence/phase-3.4.74-pre-run-adb.png` | 333649 | `d1ae582f7418672a23b8e0eafe8c6458a8a1f537259b5c3d967f84c09a0c6fba` |
+| `evidence/phase-3.4.74-extra-reward-before.png` | 345522 | `6a507588901b713a0d94876b46d4f5b9fa1ac7357d12b2ac7b4fd0e0ad76d354` |
+| `evidence/phase-3.4.74-extra-reward-after-2s.png` | 273604 | `193c065b8673479c23f67dd7f4ac7faac6cf949cd56119540b50f0ab532f9f42` |
+| `evidence/phase-3.4.74-free-before.png` | 336381 | `f6d033154f1dcaa75dd630eec9cce272f3e0a3d23f3ef9662e409a24ace10d45` |
+| `evidence/phase-3.4.74-free-after-2s.png` | 339928 | `28a5ac77db91688626694310fe8d469be099b5d130ddd034e0163b42a83bceca` |
+| `evidence/phase-3.4.74-post-run-adb.png` | 538855 | `2676380db37a8dc453ae416d1f5f23ca98bc9bb5dc58831ec8ad89cb2ebb8d95` |
+| `evidence/phase-3.4.74-flow-result.json` | 4672 | `16386ed9e5c9cf73757a697da64e7bc0a3d2b5e0ed3b4d0620ca5cb3c0f237cc` |
+| `evidence/phase-3.4.74-resume-console.txt` | 30434 | `f31f3326d908f3df947b0dee3d227222dd30be7a7f6df8c2bf08783efdd759d0` |
+| `evidence/phase-3.4.74-mcp-structured.json` | 37135 | `338201db3ddfe1dac5128c7b6e1eecb22c0fc09467e4efa24cedc5e5f3341a70` |
+
+- 生产代码最终状态：`flow-core.js=bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09`（本阶段已部署到设备）、`resume.js=51d40e65...4d3fff2`（未改）、`main.js=f86ca7ca...89ee54`（未改）；`tests/phase-3.4.71-resume-g2-g3.js=27c2a800...9dcef60`（未再改）。
+- 证据 JSON：revision `3.4.74`，`phase_3474_g2_ocr_trailing_punctuation_normalization_and_resume_validation` 更新为执行后完整记录（含静态与真机结果、截图/OCR/门禁/计数/哈希、`commit_sha`/`compare_url` 补齐）；旧 67 个阶段对象逐字段不变（校验 `oldPhases=67 changed=0 newPhaseKeys=68`）。
+- **GitHub 执行归档提交 SHA**：`__ARCHIVE_COMMIT__`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/5ca369f32eceb064a6fbe66e85e678c0b72b6a1d...__ARCHIVE_COMMIT__；Compare（静态 HEAD→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/a63aeb77e62e93e9e5fb69fbc8e85264ce964239...__ARCHIVE_COMMIT__。
+- 结论：**Phase 3.4.74 真机续测已完成 G2→G3 全链路受控点击：定向规范化 `获得颜外奖励,` → `获得颜外奖励` 门禁通过，G2「获得额外奖励」点击 1 次（231,917）成功，2 秒后确认额外奖励弹窗；G3「免费」点击 1 次（358,869）成功；但 G3 后 2 秒截图/OCR 时虚拟机尚未刷新出奖励结算画面，脚本按原逻辑标记 `POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW`，未重试、未补点；脚本结束后只读 ADB 截图已显示「收到了奖励」+71.28A+10 件物品结算画面，业务奖励已实际到账。等待 ChatGPT 独立复核归档并决定下一阶段（如是否调整 G3 后等待/多帧确认，不得自行重试或补点）。**
