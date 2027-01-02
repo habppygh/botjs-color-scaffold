@@ -5381,3 +5381,45 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - **归档范围**：仅追加本报告第61节，并在证据 JSON 新增 key `phase_3454_b_helper_rhino_historical_png_native_find_validation`、更新顶层 revision 元数据至 `3.4.54`；旧48个 `phase_*` 对象逐字段不变 → 新增第49个对象；七生产文件未改；未提交临时PNG、Base64暂存文本、临时测试脚本、临时统计文件或ZIP。JSON保留22张原始清单/SHA、MCP 6张上传元数据、设备端22条预检记录、静态门禁、attempt1失败证据、attempt2逐图22条完整返回与比较、控制台证据、清理验证、安全计数、生产文件前后SHA。
 - **结论边界**：本阶段证明的是当前22张历史原始PNG上，Bot.js Pro 1.0.5 第一代 Rhino 生产 `buttonTools.find(img, rawHelper)`（生产解析原文、threshold 10）返回结果与历史归档及 Phase 3.4.53 离线精确 RGB 空间结果同向一致，且 `clicked` 恒为 false、无输入。该结果不代表跨状态/跨设备/分辨率/UI改版/字体抗锯齿/动态背景的生产可靠性，不授权真实点击、输入、OCR、领奖、强化、游戏操作或生产集成；后续授权以 ChatGPT 独立复核与下一阶段任务书为准。
 - **GitHub 证据提交 SHA**：`5bcab334fd0f5aa2d6775d0b217903c11842261d`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/70dae9b6761be61c283919879400036eec5d0ff6...5bcab334fd0f5aa2d6775d0b217903c11842261d`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+
+## 62. Phase 3.4.55 — B 候选真实设备新鲜画面只读验证（三帧）
+
+### 62.1 本阶段结论与停止原因
+
+- **阶段状态**：`BLOCKED_SCREEN_CAPTURE_PERMISSION`；`validationVerdict=ENSURE_SCREEN_CAPTURE_RETURNED_FALSE_NO_CAPTURE_NO_FIND`；`archive_status=BLOCKED_SCREEN_CAPTURE_PERMISSION_PENDING_REVIEW`。本阶段在唯一一次设备执行中于截图权限门禁立即停止，**捕获0帧、保存截图0、`buttonTools.find` 0次、`clicked=true` 0、游戏输入0、OCR 0、ADB 0**，没有对当前真实画面与B Helper产生任何命中或漂移结论；不授权真实点击、输入或生产修改。
+- **唯一一次设备执行（executionId 32）**：通过 MCP `engines op=run` 以 `waitForCompletion=false` 启动内联 Rhino 脚本（未在设备创建临时脚本文件），`workingDirectory=/storage/emulated/0/botjs/mcp`；启动响应耗时264ms并返回 `status=running, executionId=32`。脚本运行约 `9513ms`（`2027-01-02T08:07:07.280Z` 至 `2027-01-02T08:07:16.793Z`），调用生产 `imageTools.ensureScreenCapture()` **恰好1次**，返回 `false`、无异常（`ensureException=null`）。脚本按任务书“若截图授权无法自动完成立即停止、禁止修复重跑”直接写出结果并停止，未进入 `captureScreen()` 或任何查找。
+- **权限前后事实与诚实解释**：`permission.before.status=NOT_GRANTED`（summary=null），`permission.ensureReturn=false`，`permission.after.status=GRANTED`（summary=`Options{width=-1, height=-1, orientation=0, density=320, async=false}`）。结果JSON标记 `autoJsHandledByProduction=true`、`systemAuthButtonClickObservedInConsole=null`。**注意**：MCP 在脚本结束后 `engines op=list` 返回 `count=0`，启动响应只含首行“开始运行”，之后无法取得生产 auto.js 的内部控制台日志或系统授权按钮点击记录；因此本报告不把“权限状态变为GRANTED”推定为门禁通过，也不声称已从控制台确认系统授权按钮点击。生产 `image.js` `ensureScreenCapture()` 的实际返回值 `false` 是本次停止依据。
+
+### 62.2 执行前静态门禁与离线验证
+
+- **静态扫描（PASS）**：宿主脚本 `phase-3455-live-fresh-frame-readonly.js` 约 `27722` bytes，SHA-256=`7db61d25edd58713f68adb2c433543960b2f1bcbef310369687611e1d2569198`；`node --check` 退出码0。剥离注释/字符串后的实际调用计数：`captureScreen()` 1处、`buttonTools.find()` 1处、`imageTools.ensureScreenCapture()` 1处、`images.save()` 1处；`buttonTools.click()` 0、`inputTools()` 0、OCR调用0、`recycle()` 0、ADB 0。
+- **离线 mock（仅宿主Node vm，不碰设备，执行前完成）**：用同一脚本源码和模拟 Rhino/Java API 离线覆盖三种分支并全部通过：成功分支 `B_LIVE_DEVICE_THREE_FRAME_MATCHED`（capture 3/find 3，每帧一次，`clicked=false`）；第2帧偏离分支 `B_LIVE_DEVICE_THREE_FRAME_DIVERGED`（capture 2/find 2，立即停止无第3帧）；视觉门禁 `STOP_NOT_TARGET` 分支 `BLOCKED_TARGET_UI_NOT_VISIBLE`（capture 1/find 0）。该离线测试只用于排查脚本自身错误，不代表设备实际执行结果。
+- **Helper 与配置门禁（设备运行时结果）**：Helper 原文与任务书及 Phase 3.4.54 一致，SHA-256=`9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60`；设备生产 `parseHelperFormat` 实际解析结果 `firstColor=#ffffff`、5偏移、`region=[540,155,150,40]`、`threshold=10`、`meta.format=autojs`，匹配期望=true；调用前后 SHA 相同且 `unchanged=true`。`staticRuntimeGatePassed=true`：生产 `button.js`/`image.js` 以 `loadMethod=relative_workspace` 成功加载，`buttonTools.find`、`ensureScreenCapture`、`parseHelperFormat`、`captureScreen`、`images.save` 均为 function；无生产文件或 Helper 修改。
+- **生产文件哈希**：七生产文件主机基线SHA-256全匹配（见62.5）；未改生产代码、未改 Helper/threshold/region/颜色偏移。
+
+### 62.3 设备执行结果、权限门禁与控制台可用性
+
+- **执行路径**：MCP 先 `files.mkdir .p3455_tmp`（created=true）并确认 `engines.list count=0`；`engines op=run` 内联启动脚本返回 executionId 32。脚本完成静态门禁后调用 `ensureScreenCapture()` 一次并得到 `false`；输出 JSON 路径 `/storage/emulated/0/botjs/mcp/.p3455_tmp/result.json`（4019 bytes），随即退出。
+- **零捕获/零查找/零输入计数**：`tempInlineScriptExecutions=1`、`ensureScreenCaptureCalls=1`、`captureScreenCalls=0`、`imagesSaveCalls=0`、`buttonToolsFindCalls=0`、`buttonToolsFindReturns=0`、`buttonToolsFindExceptions=0`、`buttonToolsClickCalls=0`、`inputToolsCalls=0`、`ocrCalls=0`、`adbCalls=0`、`gameInputCalls=0`、`gameLaunchOrSwitchCalls=0`、`productionFileWriteCalls=0`、`helperMutationCalls=0`、`historyPngReadCalls=0`、`captureScreenImageRecycleCalls=0`、`unexpectedClickedTrue=0`、`retryOrResupplementCalls=0`。
+- **视觉门禁与三帧**：因为截图权限门禁先失败，未调用 `captureScreen()`、未保存 `frame1.png/frame2.png/frame3.png`，未创建/轮询 `.p3455_tmp/visual-gate.txt`，`frames=[]`。宿主没有取得本阶段新鲜截图可目视，未对当前画面是否为目标领取后奖励面板作任何推断；`B_LIVE_DEVICE_THREE_FRAME_MATCHED` 与 `B_LIVE_DEVICE_THREE_FRAME_DIVERGED` 均未发生。
+- **停止纪律**：任务书明确“禁止修复后重跑，执行脚本自身任何异常也必须保留第一次失败证据并停止”。本阶段设备执行 **仅1次**；看到 `ensureScreenCapture` 返回 false 后未改脚本、未重跑、未补截图、未改 Helper/threshold、未用ADB/OCR/点击补确认。
+
+### 62.4 清理与设备状态
+
+- **临时目录**：`.p3455_tmp` 内仅有 `result.json`（size=4019），无任何 frame PNG 或 gateway 文件。已通过 MCP `files.delete`（recursive=true）删除，返回 `deleted=true`；随后 `files.stat .p3455_tmp` 返回 `exists=false`；`engines op=list` 返回 `count=0, executions=[]`。设备未创建临时脚本文件（内联执行）。
+- **未触碰既有文件**：历史 PNG 读取0、未删除/未修改既有16张历史PNG；未改七生产文件；未写入游戏画面/未启动游戏/未切换界面。系统截图权限状态由 NOT_GRANTED 变为 GRANTED 是本次 `ensureScreenCapture()` 调用期间的设备状态变化，在此如实披露。
+
+### 62.5 生产文件哈希与归档范围
+
+- **七个生产文件执行/归档前后SHA-256**（全部与基线一致，Git Blob SHA预期复核由ChatGPT独立执行）：
+
+  - `main.js`：前 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 后 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 一致 `true`
+  - `app.js`：前 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 后 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 一致 `true`
+  - `auto.js`：前 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 后 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 一致 `true`
+  - `image.js`：前 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 后 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 一致 `true`
+  - `button.js`：前 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 后 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 一致 `true`
+  - `input.js`：前 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 后 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 一致 `true`
+  - `ocr.js`：前 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 后 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 一致 `true`
+- **归档范围**：仅追加本报告第62节，并在证据 JSON 新增 key `phase_3455_b_candidate_live_device_fresh_frame_readonly_validation`、更新顶层 revision 元数据至 `3.4.55`；旧49个 `phase_*` 对象逐字段不变 → 新增第50个对象；七生产文件未改；未提交临时脚本、截图副本、设备结果原始文件、mock脚本、统计文件或ZIP。证据 JSON 保留 static gate、离线mock结果、executionId32启动响应摘要、完整设备结果JSON、权限前后/停止分析、安全计数、清理验证、生产SHA与旧对象完整性校验。
+- **结论边界**：Phase 3.4.55 因截图权限门禁返回 false 在执行前停止，**未验证任何新鲜真实画面**；不构成B候选在真实设备当前UI上的命中、稳定或可靠性结论，不授权真实点击、输入、OCR、领奖、强化、游戏操作、生产集成或重试。等待 ChatGPT 独立复核并决定下一阶段任务书。
+- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
