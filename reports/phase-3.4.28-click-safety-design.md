@@ -7486,4 +7486,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 | `phase-3.4.80-pre-fix-attempt/poll-01-ocr.json` | 11980 | `f692e4445b9363979e4f0ba384bd17fed5a14484f2640867549eb24fa52ff811` |
 
 - 证据 JSON：revision `3.4.80`，新增 `phase_3480_cooldown_wait_g2_refresh_confirmation`；旧 73 个阶段对象逐字段不变（校验 `oldPhases=73 changed=0 newPhaseKeys=74`）。
-- **GitHub 归档提交 SHA**：待本阶段提交后回填（见证据 JSON 的 `commit_sha` 与 `compare_url`）。
+- **GitHub 归档提交 SHA**：`603f592c6cabff88864779fa45c9b76a2c219868`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/b2554c81579311f05f4879aaefc7e1c1268904a4...603f592c6cabff88864779fa45c9b76a2c219868。
