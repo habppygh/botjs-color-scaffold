@@ -153305,8 +153305,8 @@
       "script_result": "oldPhases=67 changed=0 newPhaseKeys=68"
     },
     "generated_at": "2027-01-02T15:26:46.908Z",
-    "commit_sha": "__ARCHIVE_COMMIT__",
-    "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/5ca369f32eceb064a6fbe66e85e678c0b72b6a1d...__ARCHIVE_COMMIT__",
+    "commit_sha": "54d27713816e26cac810b5cd943500633a9932c4",
+    "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/5ca369f32eceb064a6fbe66e85e678c0b72b6a1d...54d27713816e26cac810b5cd943500633a9932c4",
     "review_decision_basis": "ChatGPT 对 Phase 3.4.74 静态阶段复核 PASS，批准第二阶段：只部署新 flow-core.js 一次（源为 GitHub a63aeb77e62e93e9e5fb69fbc8e85264ce964239，哈希 bf23bec3...1923d09），只运行现有 resume.js 一次；系统授权流程最多 1 次、G2 最多 1、G3 最多 1、其他 0、不重试不补点不第二轮。",
     "static_commit_sha": "02af12846c8ececb9e79b54b3d695d5b341cab4f",
     "static_compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/5ca369f32eceb064a6fbe66e85e678c0b72b6a1d...02af12846c8ececb9e79b54b3d695d5b341cab4f",
