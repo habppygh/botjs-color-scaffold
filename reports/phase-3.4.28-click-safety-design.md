@@ -4989,3 +4989,91 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - **边界**：本阶段仅针对已归档的5张领取前与11张领取后历史截图做离线只读交叉验证，不代表全屏唯一性、跨设备/跨分辨率/跨UI改版泛化、OCR已验证或整体奖励面板识别完成，更不构成任何游戏点击/输入/领奖授权。本阶段未操作游戏、未改变游戏状态、未点击、未输入、未OCR、未修改生产代码。结果不是 PASS：C/D 存在负样本单项误命中，当前组合不可直接投入作为状态识别器，等待 ChatGPT 独立复核并决定后续特征设计/筛选任务。
 - **建议后续方向（仅供 ChatGPT 架构决策，不擅自改生产）**：B 在历史正负样本上 11/11 命中且 5/5 未命中，可作为主要候选；C/D 当前正向 Helper 对领取前同名/相似UI（强化攻击力面板的红色图标/白色数字）误命中，需要更换为领取后独有的结构/区域/多点组合或增加其他负样本验证，而不是只依赖三特征 AND 掩盖单项假阳性。
 - GitHub 证据提交 SHA：`e1050c78d9b7efb7166198b8849858b5852a09e4`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/1388c40f6e139f1420d485f46e84e8e4a4715962...e1050c78d9b7efb7166198b8849858b5852a09e4`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+
+## 57. Phase 3.4.50 B 单特征候选扩展历史样本验证
+
+### 57.1 阶段授权、基线与边界
+
+- **任务来源**：ChatGPT 对 Phase 3.4.49 独立复核 PASS 后下发 Phase 3.4.50；派发说明明确：3.4.49已验证完整流程、只读语义、原始返回保存、资源释放、门禁/清理/证据链，并给出明确状态枚举；B正负向在历史样本上完全分离，C/D不适合作候选，因此本阶段只验证B：B正向Helper + B负向对照B→C。
+- **基线 HEAD**：`e3601b8609eb6de80533de6c763013ab431db335`（Phase 3.4.49 Compare 回填后最终 HEAD）。
+- **本阶段目标**：重新核查 Phase 3.4.40、3.4.40.2、3.4.40.3 的8张辅助历史图片（6张完整帧 + 2张裁剪图）；明确排除裁剪图；对所有有效新增完整帧离线只读执行“B正向 + B负向对照B→C”两次 `buttonTools.find()`，验证B候选在新增正/负样本上的命中/未命中与负向对照未命中。
+- **授权边界**：只读取历史PNG；不调用 `ensureScreenCapture()`/`captureScreenOnce()`/`images.save()`/`imageTools.findButton()`/OCR；不点击/不输入/不领奖/不强化/不切页；不修改任何生产代码或Helper；不新增第三Helper；不调阈值/偏移/区域（沿用归档原文）；不重试/不修图/不缩放；不把原生Image放数组，每张读完即释放。即使通过也不授权任何游戏点击/输入/模板/主逻辑修改/OCR。
+- **环境准备说明**：这6张辅助完整帧是历史ADB辅助只读截图，原先只保存在工作区 `p3440/p34402/p34403`，设备端没有同名文件。为让设备端Rhino脚本只读 `images.read()`，将6张历史原图的**原字节副本**以 `phase3450-sup-*` 临时名推送到 `/storage/emulated/0/botjs/mcp/`（不是新截图、不是重新采集、不是重压缩，推送前后bytes/SHA-256逐张一致），执行后连同临时脚本一起删除并复查NOT_FOUND；设备端原有历史证据PNG未被覆盖/修改。
+
+### 57.2 8张辅助历史图片重新核查与纳入/排除决定
+
+**8张候选全部重新检查：6张为720×1280完整帧有效（5负+1正），2张为裁剪图明确排除，不参与任何find。**
+
+| 序号 | ID / 决定 | 历史文件（工作区相对路径） | 来源阶段 / 执行记录 | 尺寸/格式/模式 | bytes | SHA-256 | 历史UI状态与依据 |
+|---:|---|---|---|---|---:|---|---|
+| 1 | SN1 / 纳入（负样本） | `p3440/pre-ui.png` | 3.4.40 / Phase3.4.40 pre-exec ADB辅助只读截图（pre-gate 13:10前，executionId=16前；无脚本截图ID） | 720×1280 / PNG / RGBA | 606097 | `1006ae1b75dc19356378fce7447ef495407b490396dc8b6a79e4f0e7c3e75e3e` | 领取奖励前主界面（右上领取奖励/强化攻击力(5/5)/150/红点；顶部资源100）；依据：报告第45.2节：exec16三帧captureScreenOnce全屏OCR均严格唯一命中“领取奖励”；第45.6节：p3440/pre-ui与post-ui均为主界面、无授权弹窗；第45.2/45.3节整个3.4.40/3.4.40.1阶段游戏点击/输入0次、且pre-ui为执行前只读ADB截图，故为领取前状态。 |
+| 2 | SN2 / 纳入（负样本） | `p3440/post-ui.png` | 3.4.40 / Phase3.4.40 post-exec ADB辅助只读截图（post-gate 13:11:48，executionId=16后；3.4.40.1为纯离线exec17不改状态） | 720×1280 / PNG / RGBA | 593463 | `a978d8d9b2c23cbe73355c214ea0f5d425950de39b3572bfab3168cc3b395e5f` | 领取奖励前主界面（仍为未点击的领取奖励状态；无授权弹窗）；依据：报告第45.2节：exec16三帧OCR唯一命中“领取奖励”；第45.6节：p3440/pre-ui与post-ui均为主界面、无授权弹窗；第45.2/45.3节整个阶段buttonTools.click/inputTools/游戏点击输入0次，领取奖励按钮从未点击；且45.6安全计数显示本阶段零游戏输入，故仍为领取前状态。 |
+| 3 | SN3 / 纳入（负样本） | `p34402/pre-ui.png` | 3.4.40.2 / Phase3.4.40.2 pre-exec ADB只读前截图（pre-gate 13:25:25.684+08:00，executionId=18前） | 720×1280 / PNG / RGBA | 558404 | `2fe00786957990a9c9c6bea0a726c42090c3a75eada435da60eb77dcee23e508` | 领取奖励前主界面（右上“领取奖励”面板可见）；依据：报告第46.2节pre-gate执行前门禁；第46.6节明确记载“ADB只读前截图p34402/pre-ui.png…目视游戏主界面含右上‘领取奖励’面板”。 |
+| 4 | SN4 / 纳入（负样本） | `p34402/post-ui.png` | 3.4.40.2 / Phase3.4.40.2 post-exec ADB只读后截图（post-gate 13:27:52.439+08:00，executionId=18后） | 720×1280 / PNG / RGBA | 587440 | `b2d1e456d4ca944c3c8ea15d7bddd9f46c408d7c2e4dcdea8b2e0ea78dca2d1b` | 领取奖励前主界面（仍为游戏主界面，无弹窗/无跳转）；依据：报告第46.6节明确记载post-ui仍为游戏主界面、无弹窗/无跳转；结合同节脚本新鲜截图N4目视含右上领取奖励面板、exec18唯一buttonTools.find原始返回clicked=false、全阶段游戏点击/输入0次、pre/post像素结构一致且无界面跳转，故仍为领取前状态。 |
+| 5 | SN5 / 纳入（负样本） | `p34403/pre-ui.png` | 3.4.40.3 / Phase3.4.40.3 pre-exec ADB只读前截图（pre-gate 13:34:01.906+08:00，executionId=19点击前） | 720×1280 / PNG / RGBA | 581580 | `d081f922ffe0d29eeb4ceb05e2e70aacc99c8201363a14a5b9b819ae920d9a25` | 领取奖励前主界面（右上“领取奖励/强化攻击力(5/5)/150”面板和红点；顶部资源100）；依据：报告第47.2节“执行前ADB只读截图p34403/pre-ui.png目视确认游戏主界面，右上[559,112,107,45]一带‘领取奖励/强化攻击力(5/5)/150’面板和红点可见”；第47.7节目视pre-ui为领取前、顶部资源100。 |
+| 6 | SP1 / 纳入（正样本） | `p34403/post-ui.png` | 3.4.40.3 / Phase3.4.40.3 post-observation ADB辅助只读截图（post-gate 13:35:25.382+08:00，executionId=19唯一一次领取奖励点击+固定等待5秒后） | 720×1280 / PNG / RGBA | 567453 | `15a2cf06e02227147c7c23d389bc4ecf613a819b7c9d2bc7570b4fb785455fa8` | 领取奖励后主界面（右上“任务3/强化生命(1/5)/150”，红点消失，顶部第二项资源100→250）；依据：报告第47.7节明确记载：after.png与post-ui.png（点击后固定等待5秒）游戏仍为主界面，右上原领取奖励/强化攻击力(5/5)面板已刷新为任务3/强化生命(1/5)/150，原始红点消失，顶部资源100→250；点击前后界面变化支持奖励实际领取成功。 |
+| 7 | 排除：EXCLUDED_CROPPED_CONTEXT_IMAGE_NOT_FULL_FRAME | `p3440/frame3-context.png` | 3.4.40 / Phase3.4.40 executionId=16脚本异常时已保存的frame3上下文裁剪图 | 243×191 / PNG / RGBA | 53249 | `23df2a981c28b736ad45a28fee8b87341912fb413e6c832c94be06e6497898c7` | frame3的243×191局部裁剪（不是完整帧）；依据：报告第45.2节：frame3-context.png 243×191 53249 bytes SHA23df...，为脚本生成的context裁剪；报告第56节盘点已列为裁剪上下文图。 |
+| 8 | 排除：EXCLUDED_OCR_CROP_NOT_FULL_FRAME | `p34403/crop.png` | 3.4.40.3 / Phase3.4.40.3 executionId=19 G5 OCR裁剪[559,112,107,45] | 107×45 / PNG / RGBA | 7125 | `45b96e8f3e38cee2e28777f8bbba79141aec0e2de65798b5d0d560377ea88255` | 107×45 OCR裁剪（清晰黄色“领取奖励”文字）；依据：报告第47.4/47.7节：crop.png为G5 OCR裁剪107×45 7125 bytes SHA45b9...；报告第56节盘点已列为OCR局部裁剪图。 |
+
+- **有效完整帧6张**：SN1 `p3440/pre-ui.png`（负）、SN2 `p3440/post-ui.png`（负）、SN3 `p34402/pre-ui.png`（负）、SN4 `p34402/post-ui.png`（负）、SN5 `p34403/pre-ui.png`（负）、SP1 `p34403/post-ui.png`（正）。全部PNG签名/ `Pillow verify+load` 通过，原始历史文件未改动。
+- **明确排除2张（不参与任何调用）**：
+  - `p3440/frame3-context.png`：243×191，53249 bytes，SHA-256 `23df2a981c28b736ad45a28fee8b87341912fb413e6c832c94be06e6497898c7`（Phase3.4.40 frame3的243×191局部上下文裁剪，不是720×1280完整帧；固定屏幕坐标Helper不可用于裁剪图）。
+  - `p34403/crop.png`：107×45，7125 bytes，SHA-256 `45b96e8f3e38cee2e28777f8bbba79141aec0e2de65798b5d0d560377ea88255`（Phase3.4.40.3 G5 OCR局部裁剪，107×45“领取奖励”文字，不是720×1280完整帧；固定屏幕坐标Helper不可用于裁剪图）。
+- **历史依据与独立性限制**：SN1/SN2来自3.4.40只读ADB前后截图，与N1–N3三帧同一执行/状态；SN3/SN4来自3.4.40.2 ADB前后截图，与N4同一执行/状态；SN5/SP1来自3.4.40.3 ADB点击前/后截图，分别与N5/P1同一执行/状态。它们是**新的独立图片文件但并非独立设备状态样本**，不得把扩展后的总数当作独立采样样本量。
+- **目视复核**：已生成内部联系表 `p3450/contact-supplemental-6.png`（不提交）并直接查看：SN1–SN5 六宫格上排/第二排前两张，右上均为“领取奖励 / 强化攻击力(5/5) / 150 / 红点”，顶部资源100（SN1–SN5均相同面板）；SP1 右上为“任务3 / 强化生命(1/5) / 150”，红点消失，顶部第二项资源250。目视与历史报告一致。
+
+### 57.3 门禁、脚本推送与安全静态检查
+
+- **执行前门禁**：`2027-01-02T15:06:38.1779387+08:00` **PASS**；7生产文件SHA-256 7/7 match；`main.js` 锁计数 `REAL_CLICK_ONCE_AUTHORIZED=false` 1/true 0、`PREFLIGHT_ONLY=true` 1/false 0、`inputTools(` 1；top/Resumed = `com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405`；Bot.js与AutoJs6 Enabled+Bound；Bot.js 1.0.5/10005；`Physical size: 720x1280`；MCP `engines op=list`=`{"count": 0, "executions": []}`（count=0）。
+- **执行后门禁**：`2027-01-02T15:08:05.3353156+08:00` **PASS**；7生产文件7/7 match；`main.js` 锁计数与执行前一致；top/Resumed仍为游戏；Bot.js/AutoJs6 Enabled+Bound；MCP `engines op=list`=`{"count": 0, "executions": []}`（count=0）。
+- **临时脚本**：`phase-3450-b-single-helper-extended-historical-validation.js`，本地25934 bytes，SHA-256 `4fc1abc1e184323cc48af20e656f3d7eaa8a1bee18340957eb24d946598ffdfa`；`node --check`通过；ADB推送设备同路径 `/storage/emulated/0/botjs/mcp/phase-3450-b-single-helper-extended-historical-validation.js`，设备SHA-256一致（见 `push-check.json` `all_match=true`）。
+- **静态词法检查（`verify_script_3450.py`，去注释/字符串后统计）**：`buttonTools.find(` 1个词法调用点（每张同一Image按固定顺序2次运行调用，6张共12次）；`buttonTools.click(` 0、`inputTools(` 0、`captureScreenOnce(` 0、`ensureScreenCapture(` 0、`images.save(` 0、`shell(` 0、`parseHelperFormat(` 0、`findMultiColors(`/`detectsMultiColors(`/`findImage(`/`ocrTools|ocr.` 独立API调用0、`ocrDetectCalls`等仅为计数字段名不是API；`images.read(` 1个词法调用点（每张一次，共6次运行调用）；`let`声明71、`const` 0、`var` 0。B正向与B→C负向Helper与归档原文逐字匹配均True（`{"HELPER_B": true, "HELPER_B_NEG_C": true}`）。
+- **Helper固定原文（逐字）**：
+  - B正向（Phase3.4.47 B）：`"#ffffff",[[8,-1,"#ffffff"],[7,-6,"#ffffff"],[8,2,"#ffffff"],[-3,0,"#ffffff"],[11,-2,"#ffffff"]],{region:[540,155,150,40],threshold:[10]}`
+  - B→C负向对照（Phase3.4.46 B→C）：`"#ffffff",[[8,-1,"#ffffff"],[7,-6,"#ffffff"],[8,2,"#ffffff"],[-3,0,"#ffffff"],[11,-2,"#ffffff"]],{region:[605,198,65,35],threshold:[10]}`
+- **历史PNG原字节副本推送校验**：6/6 local/device SHA-256一致；设备副本路径 `phase3450-sup-<host阶段>-<文件名>`（例如 `/storage/emulated/0/botjs/mcp/phase3450-sup-p34403-post-ui.png`），仅用于本次 `images.read()` 离线读取，不是新采集。
+
+### 57.4 离线执行与安全计数
+
+- **MCP 执行**：`run_file` 只调用一次：`executionId=27`、`scriptExecutionId=27`、`engine="rhino"`、`status="finished"`、`durationMs=2037`、`waited=true`、`waitMs=180000`、`resultReported=false`、`consoleCount=63`、`consoleTruncated=false`。`[P3450] STRUCTURED_RESULT=`完整可解析（structured-result.json 34391 bytes），12次find原始返回和6张摘要完整，`errors=[]`。
+- **安全计数（脚本原始 counts）**：`temporaryScriptExecutionCount=1`；`imagesReadCalls=6`、`imagesReadAttemptsSuccess=6`；`imageRecycleCalls=6`、`imageRecycleSuccess=6`；`buttonToolsFindCalls=12`、`buttonToolsFindMaxExpectedPerImage=2`、`buttonToolsFindCompleteCalls=12`（6张×2=12）；`buttonToolsClickCalls=0`；`inputToolsCalls=0`；`findMultiColorsDirectCalls=0`；`detectsMultiColorsCalls=0`；`findImageCalls=0`；`imagesSaveCalls=0`；`ocrDetectCalls=0`；`ocrSessionCreateCalls=0`；`ensureScreenCaptureCalls=0`；`captureScreenOnceCalls=0`；`extraScreenshots=0`；`adbInputCalls=0`；`autoRetry=0`；`gameClickOrInput=0`；`imageResizeOrModifyCalls=0`；`productionCodeModified=0`；`mainJsExecuted=0`；`zipCreated=0`。
+- **资源生命周期**：每张严格“文件bytes/SHA校验 → `images.read()`读取临时只读副本 → `getWidth/getHeight`核对720×1280 → 同一Image依次执行 B正向、B→C负向2次`buttonTools.find()` → 保存完整原始返回 → `img.recycle()` → 清空局部引用”；6次读取全部成功、6次释放全部成功，无重试/修图/缩放/多图原生Image数组。
+
+### 57.5 六张新增完整帧逐张结果（12次原始返回）
+
+| 样本 / 类型 / 阶段 / 对应文件 | B正向（region [540,155,150,40]） | B→C负向对照（region [605,198,65,35]） | 预期达成 | 原始返回（逐字） |
+|---|---|---|---|---|
+| SN1 / 负样本/领取前 / Phase3.4.40 / `p3440/pre-ui.png` | `found=false clicked=false x=null y=null point=null`（真实未命中） | `found=false clicked=false x=null y=null point=null`（真实未命中） | true | B正向：`{"found":false,"clicked":false,"x":null,"y":null,"point":null}`；B→C：`{"found":false,"clicked":false,"x":null,"y":null,"point":null}` |
+| SN2 / 负样本/领取前 / Phase3.4.40 / `p3440/post-ui.png` | `found=false clicked=false x=null y=null point=null`（真实未命中） | `found=false clicked=false x=null y=null point=null`（真实未命中） | true | B正向：`{"found":false,"clicked":false,"x":null,"y":null,"point":null}`；B→C：`{"found":false,"clicked":false,"x":null,"y":null,"point":null}` |
+| SN3 / 负样本/领取前 / Phase3.4.40.2 / `p34402/pre-ui.png` | `found=false clicked=false x=null y=null point=null`（真实未命中） | `found=false clicked=false x=null y=null point=null`（真实未命中） | true | B正向：`{"found":false,"clicked":false,"x":null,"y":null,"point":null}`；B→C：`{"found":false,"clicked":false,"x":null,"y":null,"point":null}` |
+| SN4 / 负样本/领取前 / Phase3.4.40.2 / `p34402/post-ui.png` | `found=false clicked=false x=null y=null point=null`（真实未命中） | `found=false clicked=false x=null y=null point=null`（真实未命中） | true | B正向：`{"found":false,"clicked":false,"x":null,"y":null,"point":null}`；B→C：`{"found":false,"clicked":false,"x":null,"y":null,"point":null}` |
+| SN5 / 负样本/领取前 / Phase3.4.40.3 / `p34403/pre-ui.png` | `found=false clicked=false x=null y=null point=null`（真实未命中） | `found=false clicked=false x=null y=null point=null`（真实未命中） | true | B正向：`{"found":false,"clicked":false,"x":null,"y":null,"point":null}`；B→C：`{"found":false,"clicked":false,"x":null,"y":null,"point":null}` |
+| SP1 / 正样本/领取后 / Phase3.4.40.3 / `p34403/post-ui.png` | `found=true clicked=false x=611 y=176`（命中在region内=true） | `found=false clicked=false x=null y=null point=null`（真实未命中） | true | B正向：`{"found":true,"clicked":false,"x":611,"y":176,"point":"{\"x\":611.0,\"y\":176.0}"}`；B→C：`{"found":false,"clicked":false,"x":null,"y":null,"point":null}` |
+
+- **SN1**：读取耗时 84 ms，720×1280，`sampleStatus=ALL_TWO_FINDS_COMPLETE`，`recycleOk=true`，`bPositiveFound=false`，`bNegativeControlFound=false`，`allExpectedOutcomesMet=true`。
+- **SN2**：读取耗时 83 ms，720×1280，`sampleStatus=ALL_TWO_FINDS_COMPLETE`，`recycleOk=true`，`bPositiveFound=false`，`bNegativeControlFound=false`，`allExpectedOutcomesMet=true`。
+- **SN3**：读取耗时 124 ms，720×1280，`sampleStatus=ALL_TWO_FINDS_COMPLETE`，`recycleOk=true`，`bPositiveFound=false`，`bNegativeControlFound=false`，`allExpectedOutcomesMet=true`。
+- **SN4**：读取耗时 81 ms，720×1280，`sampleStatus=ALL_TWO_FINDS_COMPLETE`，`recycleOk=true`，`bPositiveFound=false`，`bNegativeControlFound=false`，`allExpectedOutcomesMet=true`。
+- **SN5**：读取耗时 76 ms，720×1280，`sampleStatus=ALL_TWO_FINDS_COMPLETE`，`recycleOk=true`，`bPositiveFound=false`，`bNegativeControlFound=false`，`allExpectedOutcomesMet=true`。
+- **SP1**：读取耗时 110 ms，720×1280，`sampleStatus=ALL_TWO_FINDS_COMPLETE`，`recycleOk=true`，`bPositiveFound=true`，`bNegativeControlFound=false`，`allExpectedOutcomesMet=true`。
+
+### 57.6 汇总与阶段判定
+
+| 条件 | 正样本1张 found=true / false / 异常 / 不完整 | 负样本5张 found=true / false / 异常 / 不完整 |
+|---|---|---|
+| B_positive_B（region `[540, 155, 150, 40]`，threshold 10） | 1 / 0 / 0 / 0 | 0 / 5 / 0 / 0 |
+| B_negative_C（region `[605, 198, 65, 35]`，threshold 10） | 0 / 1 / 0 / 0 | 0 / 5 / 0 / 0 |
+
+- **新增正样本SP1（p34403/post-ui，领取后）**：B正向 `found=true, clicked=false, (611,176)`，与Phase3.4.48/49领取后画面B命中坐标完全一致，位于region `[540,155,150,40]` 内；B→C负向 `found=false`。`positiveSamplesBHitAndBNegControlMissCount=1/1`，`positiveSamplesBFalseNegativeCount=0`，`positiveSamplesBNegativeControlHitCount=0`。
+- **新增负样本SN1–SN5（p3440/p34402/p34403 pre/post领取前）**：5张B正向全部 `found=false,clicked=false,x=null,y=null,point=null`；B→C负向也全部真实未命中。`negativeSamplesBMissAndBNegControlMissCount=5/5`，`negativeSamplesBFalsePositiveCount=0`，`negativeSamplesBNegativeControlHitCount=0`。
+- **汇总**：`validAllCount=6`（6/6）、`invalidAllCount=0`（0）；`anyPositiveSampleBFalseNegative=false`；`anyNegativeSampleBFalsePositive=false`；`anyNegativeControlFalseHit=false`；`errors=[]`。12次find全部`COMPLETE`、`clicked=false`、`rawException=null`。
+- **与Phase 3.4.49合并观察**：B正向在3.4.49的11张领取后全部命中 `(611,176)`、5张领取前全部未命中；本阶段新增1张领取后命中 `(611,176)`、5张领取前全部未命中。累计22张历史图片（12正+10负）B正向全部正确，B→C负向对照在22张上每张1次共22次全部未命中。**但必须强调：本阶段6张辅助帧与3.4.49已有16张不是独立设备状态样本，不可将22当作独立采样统计量。**
+- **脚本最终状态**：`finalStatus="B_CANDIDATE_EXTENDED_HISTORICAL_VALIDATION_PASS"`；`validationVerdict="ALL_VALID_NEW_POSITIVE_B_HIT_ALL_VALID_NEW_NEGATIVE_B_MISS_AND_B_TO_C_CONTROL_ALL_MISS"`。
+- **语义**：6张有效新增补充历史样本上，B唯一正向Helper对所有新增正/负样本均得到预期结果，B→C负向对照全部真实未命中；无假阳性、无假阴性、无异常、无读取失败。阶段判定为 **`B_CANDIDATE_EXTENDED_HISTORICAL_VALIDATION_PASS`**。
+- **边界**：本阶段只证明B在新增历史完整帧（5负1正）上继续分离，不代表全屏唯一性、跨设备/跨分辨率/UI改版/动态背景泛化、OCR已验证或整体状态识别完成；补充帧与3.4.49已有帧同执行/同状态，不独立；仍需ChatGPT审核架构下一步，未授权任何游戏点击/输入/领奖/模板/生产代码修改。
+
+### 57.7 清理、归档与结论
+
+- **清理**：执行后设备端临时脚本与6张`phase3450-sup-*`副本全部`rm -f`并逐个复查 `NOT_FOUND`（见 `delete-check.txt`）；设备端历史原图未被触碰；工作区保留原始历史截图及内部联系表，不提交仓库。
+- **归档范围**：仅修改本报告追加第57节与证据JSON新增 `phase_3450_b_single_helper_extended_historical_validation`；原44个 `phase_*` 对象逐字段不变→总数45；`revision=3.4.50`；七生产文件未改；未提交临时脚本、临时静态扫描JSON、PNG副本或ZIP；JSON保留8张重新核查元数据、6张有效帧×2=12次完整原始返回、推送校验、门禁、安全计数与清理记录。
+- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
