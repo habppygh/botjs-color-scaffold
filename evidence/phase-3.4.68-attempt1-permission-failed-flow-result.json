@@ -1,0 +1,29 @@
+{
+  "status": "SCREEN_CAPTURE_PERMISSION_FAILED",
+  "startedAt": "2027-01-02T13:43:31.055Z",
+  "endedAt": "2027-01-02T13:43:31.411Z",
+  "steps": [
+    "步骤 1: 截图权限门禁"
+  ],
+  "screenshots": [],
+  "ocr": [],
+  "gates": [],
+  "businessState": {
+    "enterAgeTipGone": false,
+    "extraPopupConfirmed": false,
+    "freePostRewardConfirmed": false,
+    "freePostReceivedRewardText": false,
+    "freePostCurrencyTexts": [],
+    "requiresManualReview": false
+  },
+  "counts": {
+    "enterClickCount": 0,
+    "extraClickCount": 0,
+    "freeClickCount": 0,
+    "screenshotsSaved": 0,
+    "ocrDetectCalls": 0,
+    "inputToolsCallCount": 0,
+    "clicksBlockedByGate": 0
+  },
+  "errors": []
+}

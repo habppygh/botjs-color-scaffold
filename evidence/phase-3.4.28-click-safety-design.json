@@ -1,9 +1,9 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.67",
-  "revision_name": "Phase 3.4.67 三按钮实战流程安全门禁恢复与历史截图离线回归",
-  "previous_revision": "3.4.66",
-  "previous_revision_name": "Phase 3.4.66 获得额外奖励/免费命名按钮封装与完整实战流程",
+  "revision": "3.4.68",
+  "revision_name": "Phase 3.4.68 三按钮安全门禁恢复后首次真机端到端验证（G1通过，G2因冷却按钮未出现停止）",
+  "previous_revision": "3.4.67",
+  "previous_revision_name": "Phase 3.4.67 三按钮实战流程安全门禁恢复与历史截图离线回归",
   "previous_status": "INSTALLED_GAME_VERSION_READONLY_AUDIT_COMPLETED_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
   "status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
@@ -152017,5 +152017,200 @@
     "generated_at": "2027-01-02T13:37:41.257Z",
     "commit_sha": "88e5cf9461617fc9506563537666e9ffbaf19506",
     "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/deef0fe82196e8376e550217271f74a0c3e6b0e7...88e5cf9461617fc9506563537666e9ffbaf19506"
+  },
+  "phase_3468_three_button_live_safety_gate_validation": {
+    "phase": "3.4.68",
+    "name": "三按钮安全门禁恢复后首次真机端到端验证（G1通过，G2因额外奖励冷却未出现而按规则停止）",
+    "status": "LIVE_DEVICE_PARTIAL_STOPPED_AT_G2_EXTRA_REWARD_NOT_FOUND",
+    "archive_status": "ARCHIVED_PENDING_CHATGPT_REVIEW",
+    "verdict": "Phase 3.4.67 门禁在真机工作正常：进入游戏前新鲜截图为720x1280、只读find found=true/clicked=false、OCR精确命中进入游戏且文字框在内区、资源释放无异常、点击前包名正确，inputTools仅调用1次并返回true；点击后2秒截图出现连接中进度条；适龄提示轮询#1-#4 visible=true、#5 visible=false。之后查找获得额外奖励：首次+3次只读重试共4次均未找到，保存 screenshot 显示放置奖励弹窗为「43分钟 下次额外领奖」冷却状态（无「获得额外奖励」按钮），按任务书停止，extraClickCount=0、freeClickCount=0，未点击确定/关闭/未知按钮，未执行第二轮完整流程。",
+    "authorization_basis": "ChatGPT 对 Phase 3.4.67 独立复核 PASS：批准进入下一阶段真机受控验证并下发 Phase 3.4.68 任务书；用户总体明确授权通过审核后直接进入实际点击并做好点击前后截图对比",
+    "baseline_head": "c2b80db453e4e55b76a58edca9426d35ee9eccfc",
+    "device": {
+      "adb": "C:\\Program Files\\Netease\\MuMu\\nx_main\\adb.exe",
+      "serial": "127.0.0.1:16384",
+      "android_release": "12",
+      "screen": "720x1280",
+      "botjs_version": "1.0.5",
+      "autojs_version": "6.8.1",
+      "engine": "Bot.js Pro 1.0.5 / Rhino first-gen",
+      "package": "com.ninestudio.qycs.cn",
+      "activity": "com.cocos.game.AppActivity",
+      "accessibility_enabled": "1",
+      "accessibility_services": "org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+    },
+    "preflight_checks": {
+      "git_head_matches_baseline": true,
+      "local_and_device_sha256_match": true,
+      "all_seven_production_files_verified": true,
+      "device_main_js_sha256": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf",
+      "button_js_sha256": "57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142",
+      "app_js_sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+      "auto_js_sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+      "image_js_sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+      "input_js_sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "ocr_js_sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+      "pre_run_screen_state": "auto.js 冷启动前设备停留在 Phase 3.4.66 免费领取后的「收到了奖励」画面（pre-run-current.png）",
+      "cold_start": "ADB am force-stop com.ninestudio.qycs.cn，未用 ADB input；旧输出目录 .p3465 归档为 .p3465-archive-3466，新建空 .p3465"
+    },
+    "execution_attempts": [
+      {
+        "attempt": 1,
+        "executionId": 5,
+        "status": "finished",
+        "durationMs": 601,
+        "flowStatus": "SCREEN_CAPTURE_PERMISSION_FAILED",
+        "inputToolsCallCount": 0,
+        "gameClickCount": 0,
+        "note": "冷启动后首次运行 main.js 时，auto.js 自动授权 worker 在 300ms head start 内先匹配并点击了屏幕上的「允许」按钮后退出，主线程判定 worker 已退出并跳过 requestScreenCapture；流程按截图权限门禁停止，0 次游戏输入。保存为 phase-3.4.68-attempt1-permission-failed-flow-result.json。",
+        "evidence_file": "evidence/phase-3.4.68-attempt1-permission-failed-flow-result.json"
+      },
+      {
+        "attempt": 2,
+        "executionId": 7,
+        "status": "finished",
+        "durationMs": 48279,
+        "flowStatus": "EXTRA_REWARD_NOT_FOUND",
+        "startedAt": "2027-01-02T13:44:04.869Z",
+        "endedAt": "2027-01-02T13:44:52.956Z",
+        "note": "自动授权成功：auto.js 找到系统截屏授权按钮「立即开始」并点击，worker 确认退出，弹窗消失确认通过，最终截图权限复查通过；随后启动游戏并进入正式受控流程。"
+      }
+    ],
+    "live_device_result": {
+      "executionId": 7,
+      "flowStatus": "EXTRA_REWARD_NOT_FOUND",
+      "counts": {
+        "enterClickCount": 1,
+        "extraClickCount": 0,
+        "freeClickCount": 0,
+        "inputToolsCallCount": 1,
+        "ocrDetectCalls": 1,
+        "screenshotsSaved": 4,
+        "clicksBlockedByGate": 0
+      },
+      "businessState": {
+        "enterAgeTipGone": true,
+        "extraPopupConfirmed": false,
+        "freePostRewardConfirmed": false,
+        "freePostReceivedRewardText": false,
+        "freePostCurrencyTexts": [],
+        "requiresManualReview": false
+      },
+      "g1_enter_game_gate": {
+        "result": "PASS",
+        "screenshot": "evidence/phase-3.4.68-enter-before.png",
+        "screenshot_size": "720x1280",
+        "screenshot_sha256": "cc0a439ef548d21d02e3a0459650353a78ed88e41c70c8ca33dce615d1add59e",
+        "find_full_result": {
+          "found": true,
+          "clicked": false,
+          "x": 357,
+          "y": 928,
+          "point": "{\"x\":357.0,\"y\":928.0}"
+        },
+        "ocr_text": "进入游戏",
+        "ocr_confidence": 0.517578125,
+        "ocr_local_bounds": [
+          23,
+          17,
+          176,
+          51
+        ],
+        "ocr_screen_bounds": [
+          283,
+          907,
+          436,
+          941
+        ],
+        "ocr_region": [
+          260,
+          890,
+          200,
+          76
+        ],
+        "ocr_detect_error": null,
+        "ocr_release_errors": [],
+        "package_at_click": "com.ninestudio.qycs.cn",
+        "input_call": {
+          "count": 1,
+          "x": 357,
+          "y": 928,
+          "result": true,
+          "error": null
+        },
+        "enter_click_count": 1,
+        "post_click_2s_screenshot": "evidence/phase-3.4.68-enter-after-2s.png",
+        "post_click_2s_sha256": "1666ba88453ea5f1d90ea6aaf10e0d8644dcba6cd78627097798096b6ec112e3",
+        "post_click_observation": "截图显示「连接游戏中,1000....」进度条、左上角12+适龄提示与健康游戏忠告，点击生效"
+      },
+      "age_tip_polling": {
+        "delay_after_enter_ms": 5000,
+        "visible_poll_results": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "gone_poll_index": 5,
+        "age_tip_gone_screenshot": "evidence/phase-3.4.68-age-tip-gone.png",
+        "age_tip_gone_sha256": "160dd9195e2cfc5c5075c0c829d48bea291e17a60b9adecd0003d1a9b2d7e44f",
+        "observation": "轮询 #1-#4 visible=true，#5 visible=false；截图显示加载骨架画面，蓝色适龄提示已消失"
+      },
+      "g2_extra_reward": {
+        "result": "STOPPED_BUTTON_NOT_FOUND",
+        "find_attempts": "首次查找 + 3 次每秒只读重试，共 4 次，均未找到「获得额外奖励」",
+        "find_found_count": 0,
+        "extra_click_count": 0,
+        "ocr_or_gate_called": false,
+        "screenshot_not_found": "evidence/phase-3.4.68-extra-reward-not-found.png",
+        "screenshot_not_found_sha256": "86332fcc77c3d04f27544a165ff64233dd18c8c7282e43abf5fda23b8b599d58",
+        "observation": "extra-reward-not-found.png 显示「放置奖励」弹窗（收集16分钟、3.17A），但按钮为灰色「43分钟 下次额外领奖」及绿色「确定」，没有「获得额外奖励」按钮；post-run-current-adb.png 显示稍后物品图标出现但按钮仍是「43分钟 下次额外领奖」和「确定」。",
+        "post_run_adb_screenshot": "evidence/phase-3.4.68-post-run-current-adb.png",
+        "post_run_adb_sha256": "5070592c7520006b0334ad715b2dfb042cce9ba4c4806a428b013eff50419429",
+        "interpretation": "Phase 3.4.66 已领取过该放置奖励的额外奖励，当前处于 43 分钟冷却状态，游戏未展示「获得额外奖励」入口。新版 main.js 在找不到按钮时按设计停止，未点击「确定」或其他未知按钮。"
+      },
+      "g3_free": {
+        "result": "NOT_REACHED",
+        "free_click_count": 0,
+        "reason": "G2 未出现「获得额外奖励」，按任务书立即停止"
+      },
+      "flow_result_file": "evidence/phase-3.4.68-flow-result.json",
+      "flow_result_sha256": "9e32174e0c1bc112bf452904ca6dc3de8d8ae16ef8aff105263ef96332dd6cc7"
+    },
+    "safety_compliance": {
+      "production_code_modified_in_phase_3468": false,
+      "button_js_helper_modified": false,
+      "button_tools_click_calls": 0,
+      "adb_input_calls": 0,
+      "game_buttons_clicked": {
+        "进入游戏": 1,
+        "获得额外奖励": 0,
+        "免费": 0
+      },
+      "reward_gift_box_clicked": false,
+      "unknown_or_confirm_buttons_clicked": false,
+      "second_full_flow_run": false,
+      "click_retry_or_fallback": false,
+      "stopped_after_g2_not_found": true
+    },
+    "artifacts": {
+      "evidence/phase-3.4.68-enter-before.png": "cc0a439ef548d21d02e3a0459650353a78ed88e41c70c8ca33dce615d1add59e",
+      "evidence/phase-3.4.68-enter-after-2s.png": "1666ba88453ea5f1d90ea6aaf10e0d8644dcba6cd78627097798096b6ec112e3",
+      "evidence/phase-3.4.68-age-tip-gone.png": "160dd9195e2cfc5c5075c0c829d48bea291e17a60b9adecd0003d1a9b2d7e44f",
+      "evidence/phase-3.4.68-extra-reward-not-found.png": "86332fcc77c3d04f27544a165ff64233dd18c8c7282e43abf5fda23b8b599d58",
+      "evidence/phase-3.4.68-post-run-current-adb.png": "5070592c7520006b0334ad715b2dfb042cce9ba4c4806a428b013eff50419429",
+      "evidence/phase-3.4.68-flow-result.json": "9e32174e0c1bc112bf452904ca6dc3de8d8ae16ef8aff105263ef96332dd6cc7",
+      "evidence/phase-3.4.68-attempt1-permission-failed-flow-result.json": "bae38118cfec49c64473f697a917186b5e146965b81641791a57543762ca03c5"
+    },
+    "known_findings_and_next_decision": [
+      "Phase 3.4.67 新增安全门禁已在真机 G1 路径实际执行并通过，未因安全修复导致进入游戏流程退化。",
+      "本轮只完成进入游戏 1 次真实点击，获得额外奖励与免费按钮未点击；流程在 G2 按钮缺失时按设计 fail-closed 停止。",
+      "当前「获得额外奖励」不可用是因为放置奖励弹窗显示「43分钟 下次额外领奖」，需等待冷却或由主 Agent 决定是否调整阶段目标/等待后重新授权。",
+      "按任务书禁止执行第二轮完整流程，也未在停止后自行重跑；等待 ChatGPT/主 Agent 审核并给出下一阶段任务书。"
+    ],
+    "device_game_click_count": 1,
+    "device_real_input_calls": 1,
+    "adb_input_calls": 0,
+    "generated_at": "2027-01-02T13:45:59.333Z"
   }
 }

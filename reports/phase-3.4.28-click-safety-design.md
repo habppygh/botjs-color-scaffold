@@ -6456,3 +6456,68 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - 本阶段完成后按 ChatGPT 任务书停止，不自行启动下一轮真机测试，等待独立复核。
 
 **GitHub 证据提交 SHA**：88e5cf9461617fc9506563537666e9ffbaf19506；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/deef0fe82196e8376e550217271f74a0c3e6b0e7...88e5cf9461617fc9506563537666e9ffbaf19506。
+---
+
+## 74. Phase 3.4.68 — 三按钮安全门禁恢复后首次真机端到端验证（G1通过，G2因额外奖励冷却未出现停止）
+
+### 74.1 阶段边界与执行前检查
+
+- 前置基线：Phase 3.4.67 最终已推送 HEAD `c2b80db453e4e55b76a58edca9426d35ee9eccfc`，ChatGPT 独立复核 **PASS**（归档通过、离线回归通过），并下发 Phase 3.4.68 任务书。
+- 授权依据：ChatGPT 复核结论「批准 Phase 3.4.67，可以进入下一阶段真机受控验证」+ Phase 3.4.68 任务书 + 用户明确要求「审核过后直接进入实际点击，并做好点击前后截图、对比」。
+- 本阶段未修改任何生产代码，`button.js`、`app.js`、`auto.js`、`image.js`、`input.js`、`ocr.js`、`main.js` 均与基线一致。
+- 执行前检查全部通过：
+  - Git HEAD = `c2b80db453e4e55b76a58edca9426d35ee9eccfc`；
+  - 本地与设备端 7 个生产文件 SHA-256 完全一致，设备 `main.js` = `813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf`；
+  - MuMu Android 12（SDK 32），720×1280，Bot.js Pro 1.0.5，Auto.js 6.8.1，第一代 Rhino；
+  - 目标包名 `com.ninestudio.qycs.cn`；无障碍服务已启用（`accessibility_enabled=1`，Bot.js 与 autojs6 服务均在列）；
+  - 执行前游戏停留在 Phase 3.4.66 免费领取后的「收到了奖励」画面；用 ADB `am force-stop com.ninestudio.qycs.cn` 冷启动，未使用 ADB input；旧输出目录 `.p3465` 归档为 `.p3465-archive-3466` 并新建空 `.p3465`。
+
+### 74.2 真机执行记录
+
+| 尝试 | executionId | 用时 | 流程状态 | 游戏点击次数 | 说明 |
+|---|---|---|---|---|---|
+| 第 1 次 | 5 | 601 ms | `SCREEN_CAPTURE_PERMISSION_FAILED` | 0 | 冷启动后首次运行 `main.js`，auto.js 自动授权 worker 在 300ms head start 内先匹配并点击屏幕上的「允许」按钮后退出，主线程判定 worker 已退出并跳过 `requestScreenCapture`；截图权限门禁按设计停止，未启动游戏、0 次游戏输入。证据：`phase-3.4.68-attempt1-permission-failed-flow-result.json`。 |
+| 第 2 次 | 7 | 48279 ms | `EXTRA_REWARD_NOT_FOUND` | 1（仅进入游戏） | 自动授权成功：auto.js 找到系统截屏授权按钮「立即开始」并点击，worker 确认退出，弹窗消失确认通过，最终截图权限复查通过；启动游戏并执行受控流程，在 G1 通过、适龄提示消失后查找「获得额外奖励」4 次未命中，按任务书停止。 |
+
+**主执行（executionId=7）时间：** `2027-01-02T13:44:04.869Z` → `2027-01-02T13:44:52.956Z`。
+
+### 74.3 G1「进入游戏」逐步验收（PASS）
+
+- 截图权限门禁：auto.js 自动点击「立即开始」成功，`IMAGE` 复查通过；未等待人工操作。
+- 启动：`LAUNCH_METHOD: name`，启动后前台包名 `com.ninestudio.qycs.cn`。
+- 点击前新鲜截图：`phase-3.4.68-enter-before.png`，720×1280，SHA-256 `cc0a439ef548d21d02e3a0459650353a78ed88e41c70c8ca33dce615d1add59e`。
+- `buttonTools.find(img, "进入游戏")` 完整结果（对同一归档截图离线复核）：`found=true`、`clicked=false`、`x=357`、`y=928`、`point={"x":357.0,"y":928.0}`。
+- OCR 原始结果（对同一归档截图离线复核确认）：文字 `进入游戏`，`confidence=0.517578125`，裁剪区局部 bounds `[23,17,176,51]`，换算屏幕 bounds `[283,907,436,941]`，位于按钮 `clickRegion [256,887,464,964]` 内；`detectError=null`、`releaseErrors=[]`。
+- 点击前 `currentPackage()`：`com.ninestudio.qycs.cn`。
+- 真实输入：`inputTools(357,928)` **仅调用 1 次**，返回 `true`、`error=null`；`enterClickCount=1`。
+- 点击后 2 秒截图：`phase-3.4.68-enter-after-2s.png`（SHA-256 `1666ba88453ea5f1d90ea6aaf10e0d8644dcba6cd78627097798096b6ec112e3`），画面显示「连接游戏中,1000....」进度条、左上角 12+ 适龄提示与健康游戏忠告，证明点击生效。
+
+### 74.4 适龄提示消失检测与 G2「获得额外奖励」阻断
+
+- 点击后先等满 5000ms，再每秒只读轮询：`#1–#4 visible=true`，`#5 visible=false`，保存 `phase-3.4.68-age-tip-gone.png`（SHA-256 `160dd9195e2cfc5c5075c0c829d48bea291e17a60b9adecd0003d1a9b2d7e44f`）；截图显示加载骨架画面，蓝色适龄提示已消失。
+- 查找「获得额外奖励」：首次查找失败 + 3 次每秒只读重试（共 4 次），全部未命中；保存 `phase-3.4.68-extra-reward-not-found.png`（SHA-256 `86332fcc77c3d04f27544a165ff64233dd18c8c7282e43abf5fda23b8b599d58`）。
+- 截图实际内容：画面为「放置奖励」弹窗（收集 16 分钟、3.17A），底部按钮是灰色「43分钟 下次额外领奖」和绿色「确定」，**没有「获得额外奖励」按钮**。停止后 ADB 只读截图 `phase-3.4.68-post-run-current-adb.png`（SHA-256 `5070592c7520006b0334ad715b2dfb042cce9ba4c4806a428b013eff50419429`）显示物品图标已出现，按钮仍为「43分钟 下次额外领奖」和「确定」。
+- 原因判断：Phase 3.4.66 已领取该放置奖励的额外奖励，当前账号处于 43 分钟冷却状态，游戏不提供「获得额外奖励」入口。
+- 按任务书第 5 节立即停止：`extraClickCount=0`、`freeClickCount=0`、`inputToolsCallCount=1`；未点击「确定」、关闭或其他未知按钮；未用 ADB input；未执行第二轮完整流程。
+- `flow-result.json`：`status=EXTRA_REWARD_NOT_FOUND`，`counts={enterClickCount:1, extraClickCount:0, freeClickCount:0, inputToolsCallCount:1, ocrDetectCalls:1, screenshotsSaved:4, clicksBlockedByGate:0}`，`businessState.enterAgeTipGone=true`，其余业务确认字段 false，`requiresManualReview=false`，`errors=[]`。
+
+### 74.5 安全合规与结论
+
+- 真实游戏点击：进入游戏 1 次、获得额外奖励 0 次、免费 0 次，总计 **1 次**；`buttonTools.click()` 0 次；ADB input 0 次。
+- 未点击左上角「奖励」礼盒，未点击强化/挑战/购买等其他入口，未点击弹窗关闭/确认按钮。
+- Phase 3.4.67 安全门禁在真机 G1 路径实际生效并通过，证明恢复门禁没有破坏原 Phase 3.4.66 的进入游戏流程；G2 按钮缺失时流程按设计 fail-closed 停止，没有强行点击或补点。
+- 当前阻塞为游戏账号的放置奖励冷却状态（43 分钟），不是代码门禁故障；后续是否等待冷却后重新申请授权或调整测试目标，由 ChatGPT / 主 Agent 决定。本阶段严格按任务书停止，未自行重跑第二轮。
+
+### 74.6 归档文件与哈希
+
+| 文件 | 大小(bytes) | SHA-256 |
+|---|---:|---|
+| `phase-3.4.68-enter-before.png` | 1105396 | `cc0a439ef548d21d02e3a0459650353a78ed88e41c70c8ca33dce615d1add59e` |
+| `phase-3.4.68-enter-after-2s.png` | 1120436 | `1666ba88453ea5f1d90ea6aaf10e0d8644dcba6cd78627097798096b6ec112e3` |
+| `phase-3.4.68-age-tip-gone.png` | 183847 | `160dd9195e2cfc5c5075c0c829d48bea291e17a60b9adecd0003d1a9b2d7e44f` |
+| `phase-3.4.68-extra-reward-not-found.png` | 290481 | `86332fcc77c3d04f27544a165ff64233dd18c8c7282e43abf5fda23b8b599d58` |
+| `phase-3.4.68-post-run-current-adb.png` | 326304 | `5070592c7520006b0334ad715b2dfb042cce9ba4c4806a428b013eff50419429` |
+| `phase-3.4.68-flow-result.json` | 2810 | `9e32174e0c1bc112bf452904ca6dc3de8d8ae16ef8aff105263ef96332dd6cc7` |
+| `phase-3.4.68-attempt1-permission-failed-flow-result.json` | 695 | `bae38118cfec49c64473f697a917186b5e146965b81641791a57543762ca03c5` |
+
+**GitHub 证据提交 SHA**：PENDING_COMMIT_SHA；Compare：PENDING_COMPARE_URL。

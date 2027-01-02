@@ -549,7 +549,7 @@ OCR 使用 Bot.js 官方 **MLKitOCR** 插件，不从项目内置 `$ocr` 自动�
 - 官方文档与下载：`https://docs.botjs.org/rhino/api/plugins/mlkit.html`
 - 插件包名：`org.autojs.autojspro.plugin.mlkit.ocr`
 - 本项目 Phase 3.2 已验证版本：versionName `1.1` / versionCode `2`
-- 设备与架构说明见第 2 节第 5 条；Phase 3.3 仅完成静态实现与离线测试，真实设备业务流程尚未执行。
+- 设备与架构说明见第 2 节第 5 条；Phase 3.3 仅完成静态实现与离线测试，后续 Phase 3.4.66 已在真机跑通完整业务流程，Phase 3.4.67 已恢复点击安全门禁并通过离线回归。
 
 ### 9.2 OCR 会话基本用法
 
@@ -639,7 +639,7 @@ Phase 3.4.66 真机结果：`FLOW_SUCCESS`，`enterClickCount=1`、`extraClickCo
 - 命名模板定点比色 `detectsByName`：Phase 2.5.2 Rhino 设备实测通过，11 项通过 / 0 失败（返回原生 `boolean`）
 - 命名模板搜索 `findByName`：Phase 2.6.1 Rhino 设备实测通过，17 项通过 / 0 失败（使用历史 PNG 返回有效 `Point`）
 - 官方 MLKitOCR 插件：Phase 3.2 在 MuMu 模拟器（Android 12 / SDK 32，720×1280，宿主 1.0.5 / 10005，x86_64 + ARM 转译）完成运行时探测，插件 versionName 1.1 / versionCode 2；全屏与裁剪图识别均返回原生数组，裁剪 `[290,290,140,50]` 实测识别到「放置奖励」
-- Phase 3.3 完整业务流程：已完成 `ocr.js` 真实 `detect()`、`main.js` 流程串联、`button.js` 现有封装复用、`README.md` 和离线测试（25 PASS / 0 FAIL）；**尚未执行真实设备业务流程测试**
+- Phase 3.3 完整业务流程：已完成 `ocr.js` 真实 `detect()`、`main.js` 流程串联、`button.js` 现有封装复用、`README.md` 和离线测试（25 PASS / 0 FAIL）；Phase 3.4.66 已在真机端到端跑通（`FLOW_SUCCESS`，进入游戏/获得额外奖励/免费各点击 1 次并保存前后截图与 OCR）；Phase 3.4.67 恢复每次点击前的截图尺寸、只读找色、OCR 精确文字/文字框、资源释放与包名门禁并通过 18 项 Node vm 离线回归；Phase 3.4.68 真机验证 G1「进入游戏」门禁通过并唯一输入 1 次，G2 因当前账号放置奖励处于「43分钟 下次额外领奖」冷却状态未出现「获得额外奖励」按钮而按规则停止
 - 变量统一使用 `let`（已在 Bot.js Pro 1.0.4 默认 Rhino 引擎实测 `let` 的顶层、函数内、块级作用域、for 循环和重新赋值均正常；官方文档说明 Rhino 1.7.14 仅支持部分 ES6 特性，其他 ES6 语法未逐一验证），未使用 Node.js 第二代 API
 
 ---
