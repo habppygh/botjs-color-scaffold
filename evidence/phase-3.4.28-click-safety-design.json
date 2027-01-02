@@ -1,37 +1,39 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.28.13",
-  "revision_name": "Phase 3.4.28.13 一次性真实点击授权开关设计与静态实现",
-  "previous_revision": "3.4.28.12",
-  "previous_revision_name": "Phase 3.4.28.12 G8 单次真实点击最终安全门禁静态审计",
+  "revision": "3.4.28.14",
+  "revision_name": "一次性真实点击受控设备验证（G4失败，未点击）",
+  "previous_revision": "3.4.28.13",
+  "previous_revision_name": "一次性真实点击授权开关静态实现",
   "previous_status": "PASS",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "REAL_CLICK_ONCE_AUTHORIZED_SWITCH_STATIC_IMPLEMENTATION_COMPLETED_DEFAULT_FALSE_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
+  "status": "CONTROLLED_REAL_CLICK_RUN_STOPPED_AT_G4_COLOR_NOT_FOUND_NO_CLICK_AUTH_RESTORED_FALSE",
   "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
-    "head": "ffefbf47edc457e3b3d40f5ef3970553317b629b",
-    "note": "Phase 3.4.28.12 PASS baseline；本阶段修改 main.js、报告和证据 JSON 三个既有文件，仅新增一次性授权开关与静态记录"
+    "head": "e5008f96ac26f5bf75916cb7b74ea9737e9d79a5",
+    "note": "Phase 3.4.28.13 PASS baseline；本阶段按 ChatGPT Phase 3.4.28.14 任务书执行唯一一次受控真实点击验证，G4 未找到按钮而安全停止，零点击，开关已恢复 false"
   },
   "scope": {
-    "device_script_executed": false,
-    "device_script_run_count": 0,
-    "adb_commands_executed": false,
-    "adb_scope": "本阶段无 ADB 操作（0 次）",
-    "system_auth_dialog_triggered": false,
-    "system_auth_click_occurred": false,
-    "system_auth_click_actor": "不适用（本阶段未触发系统授权弹窗）",
-    "device_request_screen_capture_called": false,
-    "device_auto_grant_called": false,
-    "device_capture_screen_called": false,
+    "device_script_executed": true,
+    "device_script_run_count": 1,
+    "device_script_execution_id": 0,
+    "adb_commands_executed": true,
+    "adb_scope": "只读诊断：执行前/后截图与设备文件哈希核对；未使用 ADB input/坐标点击",
+    "system_auth_dialog_triggered": true,
+    "system_auth_click_occurred": true,
+    "system_auth_click_actor": "auto.js 自动授权模块（点击系统“立即开始”）",
+    "device_request_screen_capture_called": true,
+    "device_auto_grant_called": true,
+    "device_capture_screen_called": true,
     "game_input_count": 0,
     "game_click_count": 0,
-    "production_code_modified": true,
+    "production_code_modified": false,
     "production_auto_js_modified": false,
     "production_image_js_modified": false,
-    "production_main_js_modified": true,
+    "production_main_js_modified": false,
     "existing_test_scripts_modified": false,
     "new_test_scripts_added": false,
-    "zip_created": false
+    "zip_created": false,
+    "note": "main.js 执行前临时将授权开关改为 true 并部署；执行后立即恢复 false，最终与基线逐字节一致（无最终代码差异）"
   },
   "reused_verified_inputs": {
     "helper_raw_string": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
@@ -3329,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-01T17:45:00+08:00",
+  "generated_at": "2027-01-02T11:16:30+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -3660,5 +3662,173 @@
     "game_click_count": 0,
     "real_click_authorized": false,
     "note": "默认禁止点击，尚未获得真实点击授权；未执行设备脚本"
+  },
+  "phase_342814_controlled_real_click_attempt": {
+    "phase": "3.4.28.14",
+    "name": "一次性真实点击受控设备验证（受控执行一次；G4 安全停止，未点击）",
+    "status": "STOPPED_AT_G4_COLOR_NOT_FOUND_NO_CLICK_AUTH_RESTORED_FALSE",
+    "baseline_head": "e5008f96ac26f5bf75916cb7b74ea9737e9d79a5",
+    "baseline_main_js_sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+    "pre_execution_checks": {
+      "default_assignment_confirmed": true,
+      "default_value": false,
+      "temporary_change": "仅将 main.js 的 let REAL_CLICK_ONCE_AUTHORIZED = false; 改为 true（唯一修改）",
+      "temporary_authorized_main_js_sha256": "5a054a49f344a4caaf2750548c3cf0c8a54f9576c8a0c5da7a15dc91ac322bf4",
+      "temporary_authorized_main_js_size_bytes": 32355,
+      "temporary_true_assignment_count": 1,
+      "temporary_false_assignment_count": 0,
+      "PREFLIGHT_ONLY_true_assignment_count": 1,
+      "inputTools_lexical_call_count": 1,
+      "device_temporary_main_sha256": "5a054a49f344a4caaf2750548c3cf0c8a54f9576c8a0c5da7a15dc91ac322bf4",
+      "device_other_six_files_hashes_unchanged": {
+        "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+        "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "app.js": "185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099"
+      }
+    },
+    "device_execution": {
+      "run_file_count": 1,
+      "transport": "Bot.js MCP engines op=run_file path=/storage/emulated/0/botjs/mcp/main.js timeoutMs=240000",
+      "executionId": 0,
+      "status": "finished",
+      "durationMs": 26230,
+      "exception": null,
+      "raw_response_saved_workspace": "p342814/main-run-response.json",
+      "second_run": false,
+      "retry": false
+    },
+    "gates": {
+      "G0": {
+        "passed": true,
+        "detail": "静态配置校验通过: 5 点 Helper、region=[240,870,240,110]、threshold=26、OCR=[260,890,200,76]、目标文本=进入游戏、PREFLIGHT_ONLY=true；模块加载成功；临时 REAL_CLICK_ONCE_AUTHORIZED=true 且为布尔值"
+      },
+      "launch": {
+        "success": true,
+        "appName": "次神：光之觉醒",
+        "packageName": "com.ninestudio.qycs.cn",
+        "launchMethod": "name",
+        "waitMs": 20000,
+        "nameLaunchResult": true,
+        "packageLaunchResult": false,
+        "message": "名称启动成功"
+      },
+      "G1": {
+        "passed": true,
+        "package": "com.ninestudio.qycs.cn",
+        "activity": "com.cocos.game.AppActivity",
+        "packageError": null
+      },
+      "G2": {
+        "passed": true,
+        "ensureScreenCapture_return": true,
+        "auth_required": true,
+        "auto_found_button": "立即开始",
+        "auto_click_result": true,
+        "worker": {
+          "cancelSet": true,
+          "joined": true,
+          "isAlive": false,
+          "phase": "DONE",
+          "clickDone": true,
+          "workerFinished": true
+        },
+        "dialog_disappear_confirm": {
+          "elapsedMs": 421,
+          "queries": 2,
+          "consecutiveNull": 2,
+          "requiredConsecutiveNull": 2
+        },
+        "post_auth_screen_capture_valid": true,
+        "post_auth_package": "com.ninestudio.qycs.cn",
+        "post_auth_packageError": null
+      },
+      "G3": {
+        "passed": true,
+        "width": 720,
+        "height": 1280
+      },
+      "G4": {
+        "passed": false,
+        "found": false,
+        "clicked": false,
+        "x": null,
+        "y": null,
+        "point": null,
+        "findError": null,
+        "detail": "buttonTools.find(beforeImage, ENTER_GAME_HELPER) 返回 found=false；G4 门禁失败 -> STOPPED_NO_CLICK_COLOR_NOT_FOUND"
+      },
+      "G5": {
+        "executed": false,
+        "reason": "G4 失败即安全停止，未执行 OCR"
+      },
+      "G6": {
+        "executed": false,
+        "reason": "未进入 G5，无 OCR/crop 资源需要释放"
+      },
+      "G7": {
+        "executed": false,
+        "reason": "G4 失败即停止"
+      },
+      "G8": {
+        "attempted": false,
+        "g8Attempted": false,
+        "clickCount": 0,
+        "clickResult": null,
+        "exception": null,
+        "reason": "G4 门禁失败，未进入 G8，未调用 inputTools"
+      },
+      "G9": {
+        "executed": false,
+        "reason": "未点击，不进入点击后只读观察"
+      },
+      "final_status_log": "STOPPED_NO_CLICK_COLOR_NOT_FOUND"
+    },
+    "click_accounting": {
+      "g8Attempted": false,
+      "clickCount": 0,
+      "game_input_count": 0,
+      "game_click_count": 0,
+      "retry_count": 0,
+      "replenish_click_count": 0,
+      "second_input": false
+    },
+    "unexpected_or_uncertain": "无异常/超时/不确定结果；MCP 正常返回 finished。G4 未命中后按任务书立即停止，未重试。",
+    "screenshot_comparison": {
+      "before_workspace_path": "p342814/before-click.png",
+      "after_workspace_path": "p342814/after-click.png",
+      "before_capture_timing": "执行 MCP 前（ADB 只读截屏）",
+      "after_capture_timing": "执行结束并恢复 main.js=false 后立即（ADB 只读截屏）",
+      "metrics": {
+        "before_size": [
+          720,
+          1280
+        ],
+        "after_size": [
+          720,
+          1280
+        ],
+        "mean_abs_diff_rgb": 72.33,
+        "changed_pixel_ratio_threshold20": 0.9067,
+        "identical": false,
+        "before_visual": "Android launcher home screen (MCP floating ball visible)",
+        "after_visual": "game login page with green 进入游戏 button visible, MCP floating ball visible",
+        "difference_interpretation": "app launch/loading occurred during the script run; no script click occurred (G4 found=false, G8 not attempted); difference is not click-caused"
+      },
+      "conclusion": "点击前为桌面（游戏尚未前台加载），点击后为游戏登录页且可见“进入游戏”；由于 G4 found=false 且 G8 未进入，页面变化由 app.js 启动/加载造成，不是脚本点击造成"
+    },
+    "recovery": {
+      "restored_immediately": true,
+      "REAL_CLICK_ONCE_AUTHORIZED": false,
+      "PREFLIGHT_ONLY": true,
+      "other_true_authorization_assignments": 0,
+      "restored_main_js_sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+      "restored_main_js_identical_to_baseline": true,
+      "final_github_head_requires_default_false": true
+    },
+    "historical_evidence_preserved": true,
+    "note": "按任务书一旦 G0–G7 任一门禁失败不得再次运行；本阶段唯一一次执行在 G4 安全停止，零点击，不擅自重试。"
   }
 }

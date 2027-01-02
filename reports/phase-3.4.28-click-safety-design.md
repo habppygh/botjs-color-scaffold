@@ -1,11 +1,11 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.13 一次性真实点击授权开关静态实现完成，开关默认 false，真实点击继续禁止；历史记录保留）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.14 一次性真实点击受控设备验证完成：唯一一次运行在 G4 未找到按钮安全停止，零点击，授权开关已恢复 false；历史记录保留）
 
-- **当前阶段**：Phase 3.4.28.13 一次性真实点击授权开关设计与静态实现（仅静态，无设备执行）。
-- **当前基线 HEAD**：`ffefbf47edc457e3b3d40f5ef3970553317b629b`；最终 HEAD 为本次交付提交。
-- **当前阶段状态**：`REAL_CLICK_ONCE_AUTHORIZED_SWITCH_STATIC_IMPLEMENTATION_COMPLETED_DEFAULT_FALSE_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED`。
-- **本阶段修改文件（仅允许的 3 个既有文件）**：`main.js`、`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；未新增文件/ZIP。
-- **核心实现**：新增 `let REAL_CLICK_ONCE_AUTHORIZED = false;`（默认 false、唯一赋值、无绕过）；`PREFLIGHT_ONLY=true` 保留；默认 false 返回预检结果不执行 G8/G9；只有显式 true 才可经过 G7 进入唯一一次 `inputTools`；G9 只读不变。
-- **真实点击授权**：**未获授权且当前禁止真实游戏点击**；不自行设为 true、不运行设备脚本。
+- **当前阶段**：Phase 3.4.28.14 一次性真实点击受控设备验证（ChatGPT 已明确批准一次真实设备 G0–G9 执行）。
+- **当前基线 HEAD**：`e5008f96ac26f5bf75916cb7b74ea9737e9d79a5`；最终 HEAD 为本次交付提交。
+- **当前阶段状态**：`STOPPED_AT_G4_COLOR_NOT_FOUND_NO_CLICK_AUTH_RESTORED_FALSE`。
+- **本阶段允许文件（3 个既有文件）**：`main.js`、`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；`main.js` 临时改 true 后已恢复 false，最终与基线逐字节一致（无最终代码差异）；实际提交差异为报告与 JSON；未新增文件/ZIP。
+- **唯一一次设备执行**：Bot.js MCP `engines op=run_file` 恰好 1 次，status=`finished`，durationMs=`26230`，executionId=`0`；G0–G3 通过，G2 自动授权点击“立即开始”成功，G4 找色 `found=false` 安全停止；**未进入 G8，零游戏点击、零重试、零补点**。
+- **授权开关状态**：最终 `let REAL_CLICK_ONCE_AUTHORIZED = false;`，`PREFLIGHT_ONLY=true`，无其他 `= true` 授权赋值；恢复后 `main.js` SHA-256 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`。
 ---
 
 ## 1. 设计目标与硬边界
@@ -2183,3 +2183,43 @@ function cleanupWorker() {
 ### 25.3 结论
 
 Phase 3.4.28.13 静态实现完成，默认预检锁定不变，一次性真实点击授权开关默认 false；等待 ChatGPT 独立复核 GitHub。本阶段 PASS 不等于真实点击授权，执行方不会自行把开关设为 true，也不会提前运行设备脚本。
+
+---
+
+## 26. Phase 3.4.28.14 一次性真实点击受控设备验证（G4 安全停止，零点击，开关已恢复 false）
+
+### 26.1 执行前准备与临时授权
+
+- **基线 HEAD**：`e5008f96ac26f5bf75916cb7b74ea9737e9d79a5`（Phase 3.4.28.13 PASS）。
+- **默认状态确认**：`main.js` 为 `let REAL_CLICK_ONCE_AUTHORIZED = false;`（SHA-256 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`，32356 bytes）。
+- **临时授权修改**：仅将 `main.js` 该一行改为 `let REAL_CLICK_ONCE_AUTHORIZED = true;`，未改其他任何代码；临时版本 SHA-256 `5a054a49f344a4caaf2750548c3cf0c8a54f9576c8a0c5da7a15dc91ac322bf4`（32355 bytes），`= true` 1 处、`= false` 0 处、`PREFLIGHT_ONLY = true` 1 处、`inputTools(` 唯一 1 处。
+- **部署核对**：临时版本推送到设备 `/storage/emulated/0/botjs/mcp/main.js` 后设备端 SHA-256 为 `5a054a49f344a4caaf2750548c3cf0c8a54f9576c8a0c5da7a15dc91ac322bf4`；其余 6 个生产文件设备端哈希与基线一致（`image.js dde0d61c...`、`ocr.js 5af60ad1...`、`button.js 3de4a094...`、`input.js 1f6ba564...`、`auto.js 4087e166...`、`app.js 185d67b5...`），未修改。
+- **点击前截图**：执行 MCP 前通过 ADB 只读截屏，保存工作区 `p342814/before-click.png`，画面为 Android 桌面（游戏尚未在前台显示，MCP 浮窗可见）。
+
+### 26.2 唯一一次设备执行结果（MCP，恰好 1 次）
+
+- **MCP 调用**：`engines op=run_file path=/storage/emulated/0/botjs/mcp/main.js timeoutMs=240000`；仅调用 1 次；返回 status=`finished`、durationMs=`26230`、executionId=`0`、无异常；原始响应保存工作区 `p342814/main-run-response.json`。
+- **G0 通过**：静态配置校验通过（5 点 Helper、region=[240,870,240,110]、threshold=26、OCR=[260,890,200,76]、目标文本=进入游戏、PREFLIGHT_ONLY=true）；临时授权开关 true 为布尔值；模块加载成功。
+- **启动**：`app.launchApp(次神：光之觉醒)` 名称启动成功；`LAUNCH_METHOD=name`；`waitMs=20000`；随后按 app.js 等待 20000ms。
+- **G1 通过**：package=`com.ninestudio.qycs.cn`，activity=`com.cocos.game.AppActivity`，packageError=null。
+- **G2 通过**：截图权限未授权 → `auto.js` 自动授权；找到系统按钮“立即开始”，点击结果 true；worker 确认退出 `cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true`；授权弹窗消失确认 `elapsedMs=421, queries=2, consecutiveNull=2`；最终截图权限复查有效对象；授权后包名复核 `com.ninestudio.qycs.cn`。
+- **G3 通过**：截图尺寸 720×1280。
+- **G4 失败（安全停止）**：`buttonTools.find(beforeImage, ENTER_GAME_HELPER)` 返回 `found=false, clicked=false, x=null, y=null, point=null, findError=null`；日志 `多点找色未找到`；门禁立即返回 `STOPPED_NO_CLICK_COLOR_NOT_FOUND`。
+- **G5–G7 未执行**：G4 失败即终止，未进入 OCR、资源释放与点击前包名复核。
+- **G8 未进入**：`g8Attempted=false`、`clickCount=0`、`clickResult=null`、无异常；未调用 `inputTools`。
+- **G9 未执行**：未点击，不进入点击后只读观察。
+- **零重试/零补点**：按任务书立即停止，未再次运行 `main.js`，未使用 ADB input/坐标点击补救，未手动点击游戏。
+
+### 26.3 点击前/后截图对比与原因判断
+
+- **点击前**：工作区 `p342814/before-click.png`，720×1280，Android 桌面（MCP 浮窗可见），此时游戏尚未在前台显示。
+- **点击后**：执行结束并恢复开关后立即 ADB 只读截屏，工作区 `p342814/after-click.png`，720×1280，游戏登录页，绿色“进入游戏”按钮与“次神：光之觉醒”清晰可见。
+- **像素对比（PIL/numpy）**：两图尺寸一致；平均绝对 RGB 差 `72.33`；差值 >20 的像素比例 `0.9067`；`identical=false`。
+- **结论**：画面由桌面变为游戏登录页，属于 `app.js` 启动及游戏加载完成造成，**不是脚本点击造成**（G4 found=false 且 G8 未进入，游戏点击次数=0）。G4 失败可能原因是启动后 20 秒等待结束时游戏仍处于加载/未显示登录按钮状态，脚本结束约 26 秒后游戏登录页才清晰显示；本阶段按任务书不重试、不擅自调整等待时间。
+
+### 26.4 恢复默认锁定与最终状态
+
+- 执行结束立即将 `REAL_CLICK_ONCE_AUTHORIZED` 恢复为 `false`；确认 `PREFLIGHT_ONLY = true`；确认 `main.js` 无其他 `= true` 授权赋值。
+- 恢复后 `main.js` SHA-256 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`，与基线逐字节一致（实际最终提交中 `main.js` 无差异）。
+- **交付**：报告与证据 JSON 已记录本阶段；历史对象/章节保留未改；未新增文件/ZIP；最终 GitHub HEAD 必须保持默认禁止点击状态。
+- **阶段结论**：唯一一次受控运行在 G4 按 fail-closed 安全停止，无异常/超时/不确定结果；系统截图授权点击发生 1 次（auto.js 自动点击“立即开始”），游戏点击 0 次（`g8Attempted=false`、`clickCount=0`）。等待 ChatGPT 复核失败证据并决定下一阶段（例如启动加载等待/登录页就绪判定），本阶段不擅自重试。
