@@ -1,9 +1,9 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.80",
-  "revision_name": "Phase 3.4.80 冷却结束等待与 G2 自动刷新只读确认（只读 0 输入，结论 G2_VISIBLE_AFTER_COOLDOWN）",
-  "previous_revision": "3.4.79",
-  "previous_revision_name": "Phase 3.4.79 放置奖励弹窗只读调查与 G2 入口定位（只读 0 输入，结论 G2_PATH_IDENTIFIED_BUT_ACTION_NOT_AUTHORIZED）",
+  "revision": "3.4.81",
+  "revision_name": "Phase 3.4.81 部署新版 flow-core.js 并单次续测 G2→G3（2 次受控点击，最终 FLOW_SUCCESS）",
+  "previous_revision": "3.4.80",
+  "previous_revision_name": "Phase 3.4.80 冷却结束等待与 G2 自动刷新只读确认（只读 0 输入，结论 G2_VISIBLE_AFTER_COOLDOWN）",
   "previous_status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
   "status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T16:36:05.880Z",
+  "generated_at": "2027-01-02T16:51:23.833Z",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -156029,5 +156029,1106 @@
     "generated_at": "2027-01-02T16:36:05.880Z",
     "commit_sha": "603f592c6cabff88864779fa45c9b76a2c219868",
     "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/b2554c81579311f05f4879aaefc7e1c1268904a4...603f592c6cabff88864779fa45c9b76a2c219868"
+  },
+  "phase_3481_deploy_flow_core_single_resume_g2_g3": {
+    "phase": "3.4.81",
+    "name": "部署新版 flow-core.js 并单次续测 G2→G3",
+    "stage_type": "CONTROLLED_SINGLE_RESUME_FLOW_G2_G3",
+    "status": "FLOW_SUCCESS",
+    "verdict": "FLOW_SUCCESS",
+    "archive_status": "ARCHIVED_PENDING_CHATGPT_REVIEW_OF_G2_G3_FLOW_SUCCESS",
+    "baseline_head": "bee4ccaa695c0d569eedb82fb749f6ff92d56dcd",
+    "authorization_basis": "ChatGPT 对 Phase 3.4.80 独立复核 PASS、接受 G2_VISIBLE_AFTER_COOLDOWN，并下发 Phase 3.4.81 任务书：核对设备端九文件哈希与 main.js 锁定；仅部署新版 flow-core.js (57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad)；整阶段仅单次运行 resume.js；G2 最多点击 1 次→点击后 2 秒截图/OCR 确认额外奖励弹窗→G3 免费最多点击 1 次→G3 后最多 30 秒只读多帧观察精确确认『收到了奖励』；禁止点击绿色确定/其他控件、禁止重试补点、禁止 main.js、禁止 ADB input 与 buttonTools.click。",
+    "allowed_scope": {
+      "production_js_deployed": [
+        "flow-core.js"
+      ],
+      "production_code_modified_other_than_deployed_flow_core": false,
+      "tests_modified": false,
+      "main_js_modified": false,
+      "main_js_run": false,
+      "resume_js_run_count": 1,
+      "adb_shell_input_used": false,
+      "buttonTools_click_used": false,
+      "new_mcp_pairing_client_created": false,
+      "mcp_client_name_used": "verify-agent",
+      "screenshot_permission_requests": 1,
+      "system_screen_capture_authorization_auto_clicked_by_auto_js": true,
+      "game_confirm_button_clicked": false,
+      "g3_post_observation_zero_input": true
+    },
+    "required_count_line": "real_game_input_count <= 2 inputTools_call_count <= 2 buttonTools_click_count = 0 adb_shell_input_count = 0 resume_js_run_count = 1 main_js_run_count = 0 flow_core_business_run_count = 1 deploy_count = 1 screenshot_permission_requests <= 1",
+    "counts": {
+      "real_game_input_count": 2,
+      "inputTools_call_count": 2,
+      "buttonTools_click_count": 0,
+      "adb_shell_input_count": 0,
+      "resume_js_run_count": 1,
+      "main_js_run_count": 0,
+      "flow_core_business_run_count": 1,
+      "deploy_count": 1,
+      "screenshot_permission_requests": 1,
+      "system_authorization_auto_click_count": 1,
+      "G2_click_count": 1,
+      "G3_click_count": 1,
+      "G2_readonly_find_count": 2,
+      "G3_readonly_find_count": 2,
+      "G3_post_observation_frame_count": 2,
+      "clicksBlockedByGate": 0,
+      "retries_after_click_failure": 0,
+      "supplementary_clicks": 0,
+      "second_run_count": 0,
+      "game_restart_or_exit_or_clear_data": 0
+    },
+    "flow_result_counts": {
+      "enterClickCount": 0,
+      "extraClickCount": 1,
+      "freeClickCount": 1,
+      "screenshotsSaved": 5,
+      "ocrDetectCalls": 5,
+      "inputToolsCallCount": 2,
+      "clicksBlockedByGate": 0
+    },
+    "deployment": {
+      "deployed_file_only": "flow-core.js",
+      "from_repo_file": "D:\\botjs\\rhino\\flow-core.js",
+      "target_device_path": "/storage/emulated/0/botjs/mcp/flow-core.js",
+      "target_bytes": 29275,
+      "target_sha256": "57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad",
+      "old_flow_core_backup_evidence": "evidence/phase-3.4.81-flow-core.before.js",
+      "old_flow_core_bytes": 23773,
+      "old_flow_core_sha256": "bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09",
+      "target_copy_evidence": "evidence/phase-3.4.81-flow-core.target.js",
+      "deploy_count": 1,
+      "device_hashes_before_evidence": "evidence/phase-3.4.81-device-hashes-before.txt",
+      "device_hashes_before_sha256": "da336ab445abd5fbdaba443fb72decd22be543511212360c622a33c77b827482",
+      "device_hashes_after_deploy_evidence": "evidence/phase-3.4.81-device-hashes-after-deploy.txt",
+      "device_hashes_after_deploy_sha256": "34cabbbe169478887e2fa1a1f5686be6fe4ac74de454d28a6b1c4a35d493ea41",
+      "device_hashes_after_deploy": {
+        "flow-core.js": "57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad",
+        "resume.js": "51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2",
+        "main.js": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf",
+        "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "button.js": "57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+        "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      },
+      "other_eight_hashes_unchanged": true,
+      "main_js_readonly_copy_evidence": "evidence/phase-3.4.81-device-main.js.readonly",
+      "main_js_readonly_bytes": 24363,
+      "main_js_readonly_sha256": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf",
+      "main_js_locked_hash_matched": true,
+      "main_js_not_run_or_modified": true,
+      "sequence_disclosure": "部署前完成了 ADB/前台/九哈希/main.js 只读核验和旧 flow-core.js 与 .p3465 历史结果备份；MCP engines list 与新鲜只读截图/OCR 是在仅部署 flow-core.js 之后、运行 resume.js 之前补齐完成且均通过，实际 resume.js 只运行一次。"
+    },
+    "p3465_history_protection": {
+      "before_listing_evidence": "evidence/phase-3.4.81-device-p3465-listing-before.txt",
+      "before_hashes_evidence": "evidence/phase-3.4.81-device-p3465-hashes-before.txt",
+      "before_file_count": 9,
+      "before_total_bytes": 3966791,
+      "backup_evidence_dir": "evidence/phase-3.4.81-p3465-backup-before/",
+      "backup_hashes": {
+        "age-tip-gone.png": "bd0988b385e6f11d726144490c1081b7443b386065d196642121a1ab12ae9626",
+        "enter-after-2s.png": "1a8dfae3dc004c4a6b4699c10b38be6eb6dbd0c892e4ffff1dfb7117997c81d6",
+        "enter-before.png": "911f0f16b397884378cdb500a0319d4361832ddd3081135dc6c530b24fde14bf",
+        "extra-reward-after-2s.png": "193c065b8673479c23f67dd7f4ac7faac6cf949cd56119540b50f0ab532f9f42",
+        "extra-reward-before.png": "6a507588901b713a0d94876b46d4f5b9fa1ac7357d12b2ac7b4fd0e0ad76d354",
+        "extra-reward-not-found.png": "7ec9b6e05e40857245d967a96d32f94c561038d007bf39b746f13deda73e37e2",
+        "flow-result.json": "16386ed9e5c9cf73757a697da64e7bc0a3d2b5e0ed3b4d0620ca5cb3c0f237cc",
+        "free-after-2s.png": "28a5ac77db91688626694310fe8d469be099b5d130ddd034e0163b42a83bceca",
+        "free-before.png": "f6d033154f1dcaa75dd630eec9cce272f3e0a3d23f3ef9662e409a24ace10d45"
+      },
+      "after_run_file_count": 10,
+      "old_four_unchanged": [
+        "age-tip-gone.png",
+        "enter-before.png",
+        "enter-after-2s.png",
+        "extra-reward-not-found.png"
+      ],
+      "overwritten_or_added_in_device_dir": [
+        "extra-reward-before.png",
+        "extra-reward-after-2s.png",
+        "free-before.png",
+        "free-after-2s.png",
+        "free-after-9s.png",
+        "flow-result.json"
+      ],
+      "old_backup_preserved_under_evidence": true
+    },
+    "device_state_before": {
+      "adb_online": true,
+      "adb_serial": "127.0.0.1:16384",
+      "foreground_activity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+      "foreground_task": "t425",
+      "foreground_evidence": "evidence/phase-3.4.81-foreground.txt",
+      "mcp_engines_list": {
+        "is_error": false,
+        "count": 0,
+        "executions": []
+      },
+      "mcp_list_evidence": [
+        "evidence/phase-3.4.81-mcp-list-raw.json",
+        "evidence/phase-3.4.81-mcp-list-structured.json"
+      ]
+    },
+    "pre_run_fresh_confirmation": {
+      "note": "仅部署 flow-core.js 后、运行 resume.js 前补齐的只读确认，满足 pre-run gate",
+      "mcp_engines_list": {
+        "is_error": false,
+        "count": 0,
+        "executions": []
+      },
+      "screenshot_evidence": "evidence/phase-3.4.81-pre-run.png",
+      "width": 720,
+      "height": 1280,
+      "bytes": 345373,
+      "sha256": "0ea14e80d693f771a8307f176f8c3318a2949dbcc63895075e844321727846e1",
+      "captured_at_utc": "2027-01-02T16:43:09.579Z",
+      "ocr_evidence": "evidence/phase-3.4.81-pre-run-ocr.json",
+      "ocr_count": 28,
+      "ocr_key_items": [
+        {
+          "text": "放置奖励",
+          "bbox": [
+            294,
+            302,
+            426,
+            339
+          ],
+          "score": 0.7546
+        },
+        {
+          "text": "收集45分钟",
+          "bbox": [
+            286,
+            359,
+            435,
+            392
+          ],
+          "score": 0.7901
+        },
+        {
+          "text": "180/m",
+          "bbox": [
+            551,
+            407,
+            622,
+            434
+          ],
+          "score": 0.8226
+        },
+        {
+          "text": "8.91A",
+          "bbox": [
+            353,
+            433,
+            439,
+            468
+          ],
+          "score": 0.8161
+        },
+        {
+          "text": "获得额外奖励",
+          "bbox": [
+            149,
+            897,
+            311,
+            929
+          ],
+          "score": 0.8548
+        },
+        {
+          "text": "确定",
+          "bbox": [
+            459,
+            895,
+            521,
+            931
+          ],
+          "score": 0.54
+        }
+      ],
+      "g2_visible": true,
+      "countdown_visible": false,
+      "next_extra_text_visible": false
+    },
+    "mcp_run": {
+      "operation": "engines op=run_file",
+      "path": "/storage/emulated/0/botjs/mcp/resume.js",
+      "waitForCompletion": true,
+      "timeoutMs": 180000,
+      "isError": false,
+      "executionId": 8,
+      "scriptExecutionId": 8,
+      "name": "resume.js",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 180000,
+      "durationMs": 35736,
+      "consoleCount": 70,
+      "consoleTruncated": false,
+      "client_elapsed_ms": 36207,
+      "startedAt": "2027-01-02T16:44:32.026Z",
+      "endedAt": "2027-01-02T16:45:06.547Z",
+      "raw_evidence": [
+        "evidence/phase-3.4.81-mcp-run-full.json",
+        "evidence/phase-3.4.81-mcp-run-structured.json",
+        "evidence/phase-3.4.81-mcp-run-content.json",
+        "evidence/phase-3.4.81-mcp-run-console.txt",
+        "evidence/phase-3.4.81-mcp-run-times.txt"
+      ],
+      "r1_screen_capture_permission": {
+        "ensure_screen_capture_initially_missing": true,
+        "auto_js_used": true,
+        "system_dialog_button_text": "立即开始",
+        "auto_js_click_count": 1,
+        "auto_js_click_result": true,
+        "worker_joined": true,
+        "worker_is_alive": false,
+        "worker_phase": "DONE",
+        "click_done": true,
+        "dialog_gone_rechecks": 2,
+        "dialog_gone_recheck_ms": 366,
+        "final_screen_capture_authorized": true,
+        "ensure_screen_capture_result": true,
+        "screenshot_permission_requests": 1,
+        "counts_as_game_input": false
+      },
+      "r2_package_check": {
+        "current_package": "com.ninestudio.qycs.cn",
+        "expected_package": "com.ninestudio.qycs.cn",
+        "passed": true
+      },
+      "main_js_run": false,
+      "resume_js_run_count": 1
+    },
+    "g2_extra_reward": {
+      "readonly_find_call_count": 2,
+      "screenshot_attempts": 1,
+      "found_first_try": true,
+      "find_coordinate": [
+        231,
+        917
+      ],
+      "gate": {
+        "button": "获得额外奖励",
+        "label": "extra-reward-before",
+        "x": 231,
+        "y": 917,
+        "ocrText": "获得颜外奖励",
+        "ocrRawText": "获得颜外奖励,",
+        "ocrScreenBounds": [
+          141,
+          895,
+          316,
+          924
+        ],
+        "imageSize": "720x1280",
+        "packageAtClick": "com.ninestudio.qycs.cn",
+        "clickResult": true,
+        "clickError": null
+      },
+      "before_screenshot": "evidence/phase-3.4.81-extra-reward-before.png",
+      "before_capture": {
+        "width": 720,
+        "height": 1280,
+        "bytes": 351020,
+        "sha256": "63d0647c08fcad1df53dfe929dbee048591693d3352fd2d0c843b4434dff1978"
+      },
+      "click_count": 1,
+      "inputTools_call": {
+        "x": 231,
+        "y": 917,
+        "result": true,
+        "error": null
+      },
+      "retry_count": 0,
+      "supplement_click_count": 0,
+      "before_pixel_measure": {
+        "cyan_fill_bbox_inclusive": [
+          126,
+          874,
+          333,
+          948
+        ],
+        "cyan_fill_pixels": 6985,
+        "center": [
+          230,
+          911
+        ]
+      },
+      "after_2s_screenshot": "evidence/phase-3.4.81-extra-reward-after-2s.png",
+      "after_2s_capture": {
+        "width": 720,
+        "height": 1280,
+        "bytes": 363960,
+        "sha256": "8da7cfddd02357c653e61c7717c7cf57d1d80ea4abbbe914606d0b05cd21e675"
+      },
+      "after_2s_device_ocr_raw_texts": [
+        "|额外奖励",
+        "1.28A",
+        "免费"
+      ],
+      "after_2s_offline_full_ocr_key_items": [
+        {
+          "text": "额外奖励",
+          "bbox": [
+            295,
+            301,
+            427,
+            338
+          ],
+          "score": 0.7884
+        },
+        {
+          "text": "71.28A",
+          "bbox": [
+            344,
+            417,
+            447,
+            450
+          ],
+          "score": 0.7598
+        },
+        {
+          "text": "免费",
+          "bbox": [
+            331,
+            852,
+            390,
+            885
+          ],
+          "score": 0.6663
+        }
+      ],
+      "extraPopupConfirmed": true,
+      "click_effective_evidence": "G2 点击前 OCR 为放置奖励/获得额外奖励/确定；点击后 2 秒 OCR 为额外奖励/免费，离线全屏 OCR 见额外奖励+71.28A+免费；像素对比 MAE 28.901、变化比例 0.4579，画面已切换为二级额外奖励弹窗。"
+    },
+    "g3_free": {
+      "readonly_find_call_count": 2,
+      "find_rounds_attempt_used": 0,
+      "retry_count": 0,
+      "find_coordinate": [
+        358,
+        869
+      ],
+      "gate": {
+        "button": "免费",
+        "label": "free-before",
+        "x": 358,
+        "y": 869,
+        "ocrText": "免费",
+        "ocrRawText": "免费",
+        "ocrScreenBounds": [
+          324,
+          851,
+          396,
+          879
+        ],
+        "imageSize": "720x1280",
+        "packageAtClick": "com.ninestudio.qycs.cn",
+        "clickResult": true,
+        "clickError": null
+      },
+      "before_screenshot": "evidence/phase-3.4.81-free-before.png",
+      "before_capture": {
+        "width": 720,
+        "height": 1280,
+        "bytes": 349421,
+        "sha256": "8c1bedd5b5d2b48576edc8ded03865b698a1f5c495beaaa9dcd25dfe24a6beb8"
+      },
+      "click_count": 1,
+      "inputTools_call": {
+        "x": 358,
+        "y": 869,
+        "result": true,
+        "error": null
+      },
+      "supplement_click_count": 0,
+      "before_pixel_measure": {
+        "cyan_fill_bbox_inclusive": [
+          256,
+          826,
+          463,
+          900
+        ],
+        "cyan_fill_pixels": 8941,
+        "center": [
+          360,
+          863
+        ]
+      },
+      "stable_before_pair": "extra-reward-after-2s.png vs free-before.png MAE 2.167, ratio 0.0985; both offline OCR show 额外奖励/71.28A/免费",
+      "after_2s_screenshot": "evidence/phase-3.4.81-free-after-2s.png",
+      "after_2s_capture": {
+        "width": 720,
+        "height": 1280,
+        "bytes": 551956,
+        "sha256": "67d001010afed28e316f92dcd446a7ca5d8e6aaba23b4874ee5dd6111ca41b10"
+      },
+      "click_effective_evidence": "free-before.png -> free-after-2s.png MAE 65.172、变化比例 0.5440；设备内 OCR 原文含 |收到了奖励、71.28A，独立离线全屏 OCR 精确识别 收到了奖励 与 71.28A，画面从额外奖励弹窗切换为收到了奖励结算画面。"
+    },
+    "g3_post_observation": {
+      "max_window_ms": 30000,
+      "observed_elapsed_ms": 18470,
+      "frame_count": 2,
+      "stop_reason": "CONFIRMED",
+      "zero_input": true,
+      "confirm_button_clicked": false,
+      "frames": [
+        {
+          "seq": 1,
+          "elapsed_ms": 2028,
+          "screenshot_label": "free-after-2s",
+          "screenshot_evidence": "evidence/phase-3.4.81-free-after-2s.png",
+          "bytes": 551956,
+          "sha256": "67d001010afed28e316f92dcd446a7ca5d8e6aaba23b4874ee5dd6111ca41b10",
+          "device_ocr_raw_texts": [
+            "强化生命V5)",
+            "L家励",
+            "BJ",
+            "150",
+            "|收到了奖励",
+            "活动",
+            "71.28A",
+            "BJ",
+            "6",
+            "R270.55",
+            "攻击力",
+            "强化",
+            "168.55",
+            "O15",
+            "LV.5",
+            "生命",
+            "102",
+            "O7",
+            "Lv.l"
+          ],
+          "receivedRewardText_exact": false,
+          "note": "设备内 OCR 原文为带前导竖线的 |收到了奖励，不满足精确匹配，严格门禁不提前报成功；独立离线全屏 OCR 已识别 收到了奖励，作为对照原样保存。",
+          "offline_full_ocr_key_items": [
+            {
+              "text": "收到了奖励",
+              "bbox": [
+                279,
+                220,
+                442,
+                256
+              ],
+              "score": 0.7825
+            },
+            {
+              "text": "71.28A",
+              "bbox": [
+                310,
+                438,
+                411,
+                468
+              ],
+              "score": 0.8259
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "elapsed_ms": 9986,
+          "screenshot_label": "free-after-9s",
+          "screenshot_evidence": "evidence/phase-3.4.81-free-after-9s.png",
+          "bytes": 546030,
+          "sha256": "9646fa2dd1551edab205be4d9375e81b5153b55bad1550c0280956cc1f1be893",
+          "device_ocr_raw_texts": [
+            "强化生命5)",
+            "L奖励",
+            "BJ",
+            "150",
+            "收到了奖励",
+            "活动",
+            "71.28A",
+            "BJ",
+            "|攻击カ",
+            "强化",
+            "168.55",
+            "O15",
+            "LV.5",
+            "生命",
+            "确定",
+            "102",
+            "O7"
+          ],
+          "receivedRewardText_exact": true,
+          "note": "设备内 OCR 精确命中 收到了奖励，观察结束并给出 FLOW_SUCCESS。",
+          "offline_full_ocr_key_items": [
+            {
+              "text": "收到了奖励",
+              "bbox": [
+                279,
+                220,
+                442,
+                256
+              ],
+              "score": 0.7831
+            },
+            {
+              "text": "71.28A",
+              "bbox": [
+                311,
+                438,
+                411,
+                468
+              ],
+              "score": 0.8001
+            },
+            {
+              "text": "确定",
+              "bbox": [
+                330,
+                1020,
+                392,
+                1056
+              ],
+              "score": 0.6614
+            }
+          ]
+        }
+      ],
+      "business_state": {
+        "enterAgeTipGone": false,
+        "extraPopupConfirmed": true,
+        "freePostRewardConfirmed": true,
+        "freePostReceivedRewardText": true,
+        "freePostCurrencyTexts": [
+          "71.28A"
+        ],
+        "requiresManualReview": false,
+        "freePostObservationFrames": [
+          {
+            "seq": 1,
+            "elapsedMs": 2028,
+            "screenshotLabel": "free-after-2s",
+            "screenshotPath": "/storage/emulated/0/botjs/mcp/.p3465/free-after-2s.png",
+            "screenshotSaved": true,
+            "ocrRawTexts": [
+              "强化生命V5)",
+              "L家励",
+              "BJ",
+              "150",
+              "|收到了奖励",
+              "活动",
+              "71.28A",
+              "BJ",
+              "6",
+              "R270.55",
+              "攻击力",
+              "强化",
+              "168.55",
+              "O15",
+              "LV.5",
+              "生命",
+              "102",
+              "O7",
+              "Lv.l"
+            ],
+            "ocrCurrencyTexts": [
+              "71.28A"
+            ],
+            "ocrDetectError": null,
+            "ocrReleaseErrors": [],
+            "receivedRewardText": false
+          },
+          {
+            "seq": 2,
+            "elapsedMs": 9986,
+            "screenshotLabel": "free-after-9s",
+            "screenshotPath": "/storage/emulated/0/botjs/mcp/.p3465/free-after-9s.png",
+            "screenshotSaved": true,
+            "ocrRawTexts": [
+              "强化生命5)",
+              "L奖励",
+              "BJ",
+              "150",
+              "收到了奖励",
+              "活动",
+              "71.28A",
+              "BJ",
+              "|攻击カ",
+              "强化",
+              "168.55",
+              "O15",
+              "LV.5",
+              "生命",
+              "确定",
+              "102",
+              "O7"
+            ],
+            "ocrCurrencyTexts": [
+              "71.28A"
+            ],
+            "ocrDetectError": null,
+            "ocrReleaseErrors": [],
+            "receivedRewardText": true
+          }
+        ],
+        "freePostObservationCount": 2,
+        "freePostObservationStopReason": "CONFIRMED",
+        "freePostObservationElapsedMs": 18470
+      },
+      "errors": []
+    },
+    "final_capture_after_run": {
+      "screenshot_evidence": "evidence/phase-3.4.81-post-run-final-confirmed.png",
+      "width": 720,
+      "height": 1280,
+      "bytes": 532177,
+      "sha256": "d4a84c605776f4674e81f88ed17474e3abb6da29310703536dd224ff0ba17d7d",
+      "captured_at_utc": "2027-01-02T16:46:27.632Z",
+      "ocr_evidence": "evidence/phase-3.4.81-post-run-final-confirmed-ocr.json",
+      "ocr_count": 29,
+      "ocr_key_items": [
+        {
+          "text": "收到了奖励",
+          "bbox": [
+            279,
+            220,
+            442,
+            256
+          ],
+          "score": 0.7825
+        },
+        {
+          "text": "71.28A",
+          "bbox": [
+            311,
+            438,
+            412,
+            468
+          ],
+          "score": 0.8552
+        },
+        {
+          "text": "攻击力",
+          "bbox": [
+            180,
+            870,
+            268,
+            901
+          ],
+          "score": 0.749
+        },
+        {
+          "text": "168.55",
+          "bbox": [
+            182,
+            906,
+            285,
+            937
+          ],
+          "score": 0.8177
+        },
+        {
+          "text": "生命",
+          "bbox": [
+            180,
+            992,
+            242,
+            1024
+          ],
+          "score": 0.5005
+        },
+        {
+          "text": "102",
+          "bbox": [
+            180,
+            1028,
+            241,
+            1061
+          ],
+          "score": 0.6534
+        },
+        {
+          "text": "确定",
+          "bbox": [
+            330,
+            1020,
+            392,
+            1056
+          ],
+          "score": 0.6607
+        }
+      ],
+      "state": "REWARD_RECEIVED_SETTLEMENT_SCREEN_CONFIRM_NOT_CLICKED",
+      "confirm_button_clicked": false
+    },
+    "device_state_after": {
+      "adb_online": true,
+      "adb_devices_evidence": "evidence/phase-3.4.81-adb-devices-after.txt",
+      "foreground_activity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+      "foreground_task": "t425",
+      "foreground_evidence": "evidence/phase-3.4.81-foreground-after.txt",
+      "mcp_engines_list": {
+        "is_error": false,
+        "count": 0,
+        "executions": []
+      },
+      "mcp_list_evidence": [
+        "evidence/phase-3.4.81-mcp-list-after-raw.json",
+        "evidence/phase-3.4.81-mcp-list-after-structured.json"
+      ],
+      "device_hashes_after_run_evidence": "evidence/phase-3.4.81-device-hashes-after-run.txt",
+      "device_hashes_after_run_sha256": "34cabbbe169478887e2fa1a1f5686be6fe4ac74de454d28a6b1c4a35d493ea41",
+      "device_hashes_after_run_match_after_deploy": true
+    },
+    "pixel_comparisons": {
+      "comparisons": [
+        {
+          "a": "pre-run.png",
+          "b": "extra-reward-before.png",
+          "width": 720,
+          "height": 1280,
+          "mae_rgb_channels_0_255": 1.846,
+          "changed_pixel_ratio_threshold_gt15_any_channel": 0.0756,
+          "changed_pixels": 69707
+        },
+        {
+          "a": "extra-reward-before.png",
+          "b": "extra-reward-after-2s.png",
+          "width": 720,
+          "height": 1280,
+          "mae_rgb_channels_0_255": 28.901,
+          "changed_pixel_ratio_threshold_gt15_any_channel": 0.4579,
+          "changed_pixels": 421978
+        },
+        {
+          "a": "extra-reward-after-2s.png",
+          "b": "free-before.png",
+          "width": 720,
+          "height": 1280,
+          "mae_rgb_channels_0_255": 2.167,
+          "changed_pixel_ratio_threshold_gt15_any_channel": 0.0985,
+          "changed_pixels": 90734
+        },
+        {
+          "a": "free-before.png",
+          "b": "free-after-2s.png",
+          "width": 720,
+          "height": 1280,
+          "mae_rgb_channels_0_255": 65.172,
+          "changed_pixel_ratio_threshold_gt15_any_channel": 0.544,
+          "changed_pixels": 501382
+        },
+        {
+          "a": "free-after-2s.png",
+          "b": "free-after-9s.png",
+          "width": 720,
+          "height": 1280,
+          "mae_rgb_channels_0_255": 11.14,
+          "changed_pixel_ratio_threshold_gt15_any_channel": 0.2304,
+          "changed_pixels": 212292
+        },
+        {
+          "a": "free-after-9s.png",
+          "b": "post-run-final-confirmed.png",
+          "width": 720,
+          "height": 1280,
+          "mae_rgb_channels_0_255": 2.935,
+          "changed_pixel_ratio_threshold_gt15_any_channel": 0.1167,
+          "changed_pixels": 107574
+        }
+      ],
+      "color_masks": {
+        "g2_button_in_extra_reward_before": {
+          "file": "extra-reward-before.png",
+          "roi_inclusive": [
+            90,
+            850,
+            390,
+            975
+          ],
+          "rule": "cyan",
+          "bbox_inclusive": [
+            126,
+            874,
+            333,
+            948
+          ],
+          "pixels": 6985,
+          "center": [
+            230,
+            911
+          ],
+          "sample_rgb_center": [
+            45,
+            30,
+            29
+          ]
+        },
+        "free_button_in_extra_reward_after_2s": {
+          "file": "extra-reward-after-2s.png",
+          "roi_inclusive": [
+            200,
+            790,
+            520,
+            950
+          ],
+          "rule": "cyan",
+          "bbox_inclusive": [
+            256,
+            826,
+            463,
+            900
+          ],
+          "pixels": 8941,
+          "center": [
+            360,
+            863
+          ],
+          "sample_rgb_center": [
+            45,
+            30,
+            29
+          ]
+        },
+        "free_button_in_free_before": {
+          "file": "free-before.png",
+          "roi_inclusive": [
+            200,
+            790,
+            520,
+            950
+          ],
+          "rule": "cyan",
+          "bbox_inclusive": [
+            256,
+            826,
+            463,
+            900
+          ],
+          "pixels": 8941,
+          "center": [
+            360,
+            863
+          ],
+          "sample_rgb_center": [
+            45,
+            30,
+            29
+          ]
+        }
+      }
+    },
+    "offline_full_ocr_frames_evidence": "evidence/phase-3.4.81-post-run-frames-offline-ocr.json",
+    "old_phase_objects_check": {
+      "checked_old_phase_objects": 74,
+      "changed_old_phase_objects": 0,
+      "script_result": "oldPhases=74 changed=0 newPhaseKeys=75"
+    },
+    "final_conclusion": {
+      "verdict": "FLOW_SUCCESS",
+      "business_confirmation": "G2 点击 1 次后 2 秒确认进入额外奖励二级弹窗；G3 点击 1 次后点击后 2 秒内画面切换为结算画面，设备内精确 OCR 于第 2 帧命中『收到了奖励』，同时见 71.28A；inputTools 返回 true 仅作为输入通道结果，不直接等同业务成功。",
+      "counts_summary": "real_game_input_count=2, inputTools_call_count=2, G2_click_count=1, G3_click_count=1, buttonTools_click_count=0, adb_shell_input_count=0, main_js_run_count=0, resume_js_run_count=1, deploy_count=1, screenshot_permission_requests=1",
+      "confirm_button_clicked": false,
+      "device_kept_at_reward_settlement_screen": true,
+      "awaits_chatgpt_independent_review": true
+    },
+    "evidence_artifacts": {
+      "evidence/phase-3.4.81-adb-devices-after.txt": {
+        "bytes": 52,
+        "sha256": "aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3"
+      },
+      "evidence/phase-3.4.81-adb-devices.txt": {
+        "bytes": 52,
+        "sha256": "aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3"
+      },
+      "evidence/phase-3.4.81-analyze_3481.py": {
+        "bytes": 3350,
+        "sha256": "efed0ef6cadce78671d706b7f4c28257f38a7a8d876194c60cdadad649996445"
+      },
+      "evidence/phase-3.4.81-comparisons.json": {
+        "bytes": 3009,
+        "sha256": "e0ace4ec61ba03db0926a6d21bbdc516efc59127b99b20a11b6e97918a03ef4f"
+      },
+      "evidence/phase-3.4.81-device-hashes-after-deploy.txt": {
+        "bytes": 954,
+        "sha256": "34cabbbe169478887e2fa1a1f5686be6fe4ac74de454d28a6b1c4a35d493ea41"
+      },
+      "evidence/phase-3.4.81-device-hashes-after-run.txt": {
+        "bytes": 954,
+        "sha256": "34cabbbe169478887e2fa1a1f5686be6fe4ac74de454d28a6b1c4a35d493ea41"
+      },
+      "evidence/phase-3.4.81-device-hashes-before.txt": {
+        "bytes": 954,
+        "sha256": "da336ab445abd5fbdaba443fb72decd22be543511212360c622a33c77b827482"
+      },
+      "evidence/phase-3.4.81-device-main.js.readonly": {
+        "bytes": 24363,
+        "sha256": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf"
+      },
+      "evidence/phase-3.4.81-device-p3465-hashes-before.txt": {
+        "bytes": 784,
+        "sha256": "edda450ec547f44643b20c8cabe0f7e0bc6a9984943e6a711d6c5463d6786687"
+      },
+      "evidence/phase-3.4.81-device-p3465-listing-before.txt": {
+        "bytes": 688,
+        "sha256": "9752e305af5bae6b32cac056f37773dbede2d569bc3f0a8a948afb40e593edeb"
+      },
+      "evidence/phase-3.4.81-extra-reward-after-2s.png": {
+        "bytes": 363960,
+        "sha256": "8da7cfddd02357c653e61c7717c7cf57d1d80ea4abbbe914606d0b05cd21e675"
+      },
+      "evidence/phase-3.4.81-extra-reward-before.png": {
+        "bytes": 351020,
+        "sha256": "63d0647c08fcad1df53dfe929dbee048591693d3352fd2d0c843b4434dff1978"
+      },
+      "evidence/phase-3.4.81-flow-core.before.js": {
+        "bytes": 23773,
+        "sha256": "bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09"
+      },
+      "evidence/phase-3.4.81-flow-core.target.js": {
+        "bytes": 29275,
+        "sha256": "57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad"
+      },
+      "evidence/phase-3.4.81-flow-result.json": {
+        "bytes": 7296,
+        "sha256": "c989ea98b5bef9c2c5cc747428dc89d483a0a2a4f426b3da09fa7f72dae7296e"
+      },
+      "evidence/phase-3.4.81-foreground-after.txt": {
+        "bytes": 106,
+        "sha256": "955b908a8f0b1fbc5bddc614caabf2c3856dd6975762fb25bbea70922a61afac"
+      },
+      "evidence/phase-3.4.81-foreground.txt": {
+        "bytes": 106,
+        "sha256": "955b908a8f0b1fbc5bddc614caabf2c3856dd6975762fb25bbea70922a61afac"
+      },
+      "evidence/phase-3.4.81-free-after-2s.png": {
+        "bytes": 551956,
+        "sha256": "67d001010afed28e316f92dcd446a7ca5d8e6aaba23b4874ee5dd6111ca41b10"
+      },
+      "evidence/phase-3.4.81-free-after-9s.png": {
+        "bytes": 546030,
+        "sha256": "9646fa2dd1551edab205be4d9375e81b5153b55bad1550c0280956cc1f1be893"
+      },
+      "evidence/phase-3.4.81-free-before.png": {
+        "bytes": 349421,
+        "sha256": "8c1bedd5b5d2b48576edc8ded03865b698a1f5c495beaaa9dcd25dfe24a6beb8"
+      },
+      "evidence/phase-3.4.81-mcp-list-after-raw.json": {
+        "bytes": 280,
+        "sha256": "8534836b8bdc1d9e357b06eaf0efe7e9676c8e152aebda4d971148f4a934d56b"
+      },
+      "evidence/phase-3.4.81-mcp-list-after-structured.json": {
+        "bytes": 41,
+        "sha256": "d0c4625e0c55a2e132c9b9be93be8988da2f472390b07f45d785f0dbd759ef3e"
+      },
+      "evidence/phase-3.4.81-mcp-list-raw.json": {
+        "bytes": 280,
+        "sha256": "8534836b8bdc1d9e357b06eaf0efe7e9676c8e152aebda4d971148f4a934d56b"
+      },
+      "evidence/phase-3.4.81-mcp-list-structured.json": {
+        "bytes": 41,
+        "sha256": "d0c4625e0c55a2e132c9b9be93be8988da2f472390b07f45d785f0dbd759ef3e"
+      },
+      "evidence/phase-3.4.81-mcp-run-console.txt": {
+        "bytes": 10288,
+        "sha256": "c94b47925cc305076054672832874b437bd35216f93180d255d3a370c61598fe"
+      },
+      "evidence/phase-3.4.81-mcp-run-content.json": {
+        "bytes": 37900,
+        "sha256": "a2c440f7f0e9f7bd3ebe53f374afbdfa3f8a319a346258a26ad37ef947190fc4"
+      },
+      "evidence/phase-3.4.81-mcp-run-full.json": {
+        "bytes": 83149,
+        "sha256": "bfa5755330372e7ba2460abc3d88630273eaf7c98ce313b54d060f29531ed138"
+      },
+      "evidence/phase-3.4.81-mcp-run-structured.json": {
+        "bytes": 41672,
+        "sha256": "5e57428c1c020987d57bd4ad04d56b417b5cf565ea905c327533b0a46b1a95e7"
+      },
+      "evidence/phase-3.4.81-mcp-run-times.txt": {
+        "bytes": 25,
+        "sha256": "db37824f75458a34d070d336e159c2fb532a0f25f465c6c1e1e3e68aabe228c9"
+      },
+      "evidence/phase-3.4.81-ocr_frames_3481.py": {
+        "bytes": 1181,
+        "sha256": "a97aaa5b82c4e5b695056dfbf4196f0a1483b76d9bfad95ab099b68b92eae9b5"
+      },
+      "evidence/phase-3.4.81-p3465-backup-before/age-tip-gone.png": {
+        "bytes": 164528,
+        "sha256": "bd0988b385e6f11d726144490c1081b7443b386065d196642121a1ab12ae9626"
+      },
+      "evidence/phase-3.4.81-p3465-backup-before/enter-after-2s.png": {
+        "bytes": 1145075,
+        "sha256": "1a8dfae3dc004c4a6b4699c10b38be6eb6dbd0c892e4ffff1dfb7117997c81d6"
+      },
+      "evidence/phase-3.4.81-p3465-backup-before/enter-before.png": {
+        "bytes": 1102493,
+        "sha256": "911f0f16b397884378cdb500a0319d4361832ddd3081135dc6c530b24fde14bf"
+      },
+      "evidence/phase-3.4.81-p3465-backup-before/extra-reward-after-2s.png": {
+        "bytes": 273604,
+        "sha256": "193c065b8673479c23f67dd7f4ac7faac6cf949cd56119540b50f0ab532f9f42"
+      },
+      "evidence/phase-3.4.81-p3465-backup-before/extra-reward-before.png": {
+        "bytes": 345522,
+        "sha256": "6a507588901b713a0d94876b46d4f5b9fa1ac7357d12b2ac7b4fd0e0ad76d354"
+      },
+      "evidence/phase-3.4.81-p3465-backup-before/extra-reward-not-found.png": {
+        "bytes": 254588,
+        "sha256": "7ec9b6e05e40857245d967a96d32f94c561038d007bf39b746f13deda73e37e2"
+      },
+      "evidence/phase-3.4.81-p3465-backup-before/flow-result.json": {
+        "bytes": 4672,
+        "sha256": "16386ed9e5c9cf73757a697da64e7bc0a3d2b5e0ed3b4d0620ca5cb3c0f237cc"
+      },
+      "evidence/phase-3.4.81-p3465-backup-before/free-after-2s.png": {
+        "bytes": 339928,
+        "sha256": "28a5ac77db91688626694310fe8d469be099b5d130ddd034e0163b42a83bceca"
+      },
+      "evidence/phase-3.4.81-p3465-backup-before/free-before.png": {
+        "bytes": 336381,
+        "sha256": "f6d033154f1dcaa75dd630eec9cce272f3e0a3d23f3ef9662e409a24ace10d45"
+      },
+      "evidence/phase-3.4.81-post-run-final-confirmed-capture.json": {
+        "bytes": 386,
+        "sha256": "74810d4b77fcc2c266ac7c03ee8140be1c963ce1ee3f054a85781ca1389d00b6"
+      },
+      "evidence/phase-3.4.81-post-run-final-confirmed-ocr-console.txt": {
+        "bytes": 1227,
+        "sha256": "ea1880f50519d3a9b09de3b006e7a18d122ffa72d578bd68e1e60ec2b8ca7f60"
+      },
+      "evidence/phase-3.4.81-post-run-final-confirmed-ocr.json": {
+        "bytes": 11983,
+        "sha256": "6294fb3615f3501678d7fa059dc4cfec4d4d29b7a849f112084f383e11a4076e"
+      },
+      "evidence/phase-3.4.81-post-run-final-confirmed.png": {
+        "bytes": 532177,
+        "sha256": "d4a84c605776f4674e81f88ed17474e3abb6da29310703536dd224ff0ba17d7d"
+      },
+      "evidence/phase-3.4.81-post-run-frames-offline-ocr.json": {
+        "bytes": 23626,
+        "sha256": "024b4b8d5cbd69309f504c916ec341f3e174911d2e251a5b760972c0896f8009"
+      },
+      "evidence/phase-3.4.81-pre-run-capture.json": {
+        "bytes": 369,
+        "sha256": "b96798e4b69524884ea6d59d7d15929ca1c863a021c3d15e0d1f020bac23a109"
+      },
+      "evidence/phase-3.4.81-pre-run-ocr-console.txt": {
+        "bytes": 1193,
+        "sha256": "cda4557b152d88b9176778d5acc48a434c111fae0db004de7c108eed90114180"
+      },
+      "evidence/phase-3.4.81-pre-run-ocr.json": {
+        "bytes": 11565,
+        "sha256": "51c1b2de4f0884449ac45755a4c38933d99866f1fb5b0cc4d088d299b1c5d714"
+      },
+      "evidence/phase-3.4.81-pre-run.png": {
+        "bytes": 345373,
+        "sha256": "0ea14e80d693f771a8307f176f8c3318a2949dbcc63895075e844321727846e1"
+      }
+    },
+    "generated_at": "2027-01-02T16:51:23.833Z",
+    "commit_sha": null,
+    "compare_url": null
   }
 }

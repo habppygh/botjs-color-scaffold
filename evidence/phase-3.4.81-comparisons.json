@@ -1,0 +1,138 @@
+{
+  "comparisons": [
+    {
+      "a": "pre-run.png",
+      "b": "extra-reward-before.png",
+      "width": 720,
+      "height": 1280,
+      "mae_rgb_channels_0_255": 1.846,
+      "changed_pixel_ratio_threshold_gt15_any_channel": 0.0756,
+      "changed_pixels": 69707
+    },
+    {
+      "a": "extra-reward-before.png",
+      "b": "extra-reward-after-2s.png",
+      "width": 720,
+      "height": 1280,
+      "mae_rgb_channels_0_255": 28.901,
+      "changed_pixel_ratio_threshold_gt15_any_channel": 0.4579,
+      "changed_pixels": 421978
+    },
+    {
+      "a": "extra-reward-after-2s.png",
+      "b": "free-before.png",
+      "width": 720,
+      "height": 1280,
+      "mae_rgb_channels_0_255": 2.167,
+      "changed_pixel_ratio_threshold_gt15_any_channel": 0.0985,
+      "changed_pixels": 90734
+    },
+    {
+      "a": "free-before.png",
+      "b": "free-after-2s.png",
+      "width": 720,
+      "height": 1280,
+      "mae_rgb_channels_0_255": 65.172,
+      "changed_pixel_ratio_threshold_gt15_any_channel": 0.544,
+      "changed_pixels": 501382
+    },
+    {
+      "a": "free-after-2s.png",
+      "b": "free-after-9s.png",
+      "width": 720,
+      "height": 1280,
+      "mae_rgb_channels_0_255": 11.14,
+      "changed_pixel_ratio_threshold_gt15_any_channel": 0.2304,
+      "changed_pixels": 212292
+    },
+    {
+      "a": "free-after-9s.png",
+      "b": "post-run-final-confirmed.png",
+      "width": 720,
+      "height": 1280,
+      "mae_rgb_channels_0_255": 2.935,
+      "changed_pixel_ratio_threshold_gt15_any_channel": 0.1167,
+      "changed_pixels": 107574
+    }
+  ],
+  "color_masks": {
+    "g2_button_in_extra_reward_before": {
+      "file": "extra-reward-before.png",
+      "roi_inclusive": [
+        90,
+        850,
+        390,
+        975
+      ],
+      "rule": "cyan",
+      "bbox_inclusive": [
+        126,
+        874,
+        333,
+        948
+      ],
+      "pixels": 6985,
+      "center": [
+        230,
+        911
+      ],
+      "sample_rgb_center": [
+        45,
+        30,
+        29
+      ]
+    },
+    "free_button_in_extra_reward_after_2s": {
+      "file": "extra-reward-after-2s.png",
+      "roi_inclusive": [
+        200,
+        790,
+        520,
+        950
+      ],
+      "rule": "cyan",
+      "bbox_inclusive": [
+        256,
+        826,
+        463,
+        900
+      ],
+      "pixels": 8941,
+      "center": [
+        360,
+        863
+      ],
+      "sample_rgb_center": [
+        45,
+        30,
+        29
+      ]
+    },
+    "free_button_in_free_before": {
+      "file": "free-before.png",
+      "roi_inclusive": [
+        200,
+        790,
+        520,
+        950
+      ],
+      "rule": "cyan",
+      "bbox_inclusive": [
+        256,
+        826,
+        463,
+        900
+      ],
+      "pixels": 8941,
+      "center": [
+        360,
+        863
+      ],
+      "sample_rgb_center": [
+        45,
+        30,
+        29
+      ]
+    }
+  }
+}

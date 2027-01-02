@@ -7487,3 +7487,136 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 - 证据 JSON：revision `3.4.80`，新增 `phase_3480_cooldown_wait_g2_refresh_confirmation`；旧 73 个阶段对象逐字段不变（校验 `oldPhases=73 changed=0 newPhaseKeys=74`）。
 - **GitHub 归档提交 SHA**：`603f592c6cabff88864779fa45c9b76a2c219868`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/b2554c81579311f05f4879aaefc7e1c1268904a4...603f592c6cabff88864779fa45c9b76a2c219868。
+
+## 87. Phase 3.4.81 部署新版 flow-core.js 并单次续测 G2 → G3（真实点击 2 次，最终 `FLOW_SUCCESS`）
+
+### 87.1 任务授权、基线与最终结论
+
+- ChatGPT 对 Phase 3.4.80 独立复核 **PASS**（归档/只读执行均通过，`G2_VISIBLE_AFTER_COOLDOWN` 成立），并下发 Phase 3.4.81 任务书：核对门禁 → 仅部署一个新版 `flow-core.js` → 单次运行现有 `resume.js` → G2 最多点击一次 → 只读确认额外奖励弹窗 → G3 最多点击一次 → 最多观察 30 秒精确确认「收到了奖励」→ 归档等待复核。
+- 基线 HEAD：`bee4ccaa695c0d569eedb82fb749f6ff92d56dcd`；设备 `127.0.0.1:16384`；包 `com.ninestudio.qycs.cn`；前台 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`（t425）。
+- 最终业务状态：**`FLOW_SUCCESS`**。G2「获得额外奖励」受控点击 1 次成功 → 2 秒后确认进入「额外奖励」弹窗（标题额外奖励、71.28A、免费）→ G3「免费」受控点击 1 次成功 → 点击后多帧只读观察，第 2 帧精确识别「收到了奖励」，确认收到奖励；无重试、无补点、无第二轮、未点击最终「确定」。
+- 固定计数（实际值）：`real_game_input_count = 2`（上限 2）、`inputTools_call_count = 2`（上限 2）、`buttonTools_click_count = 0`、`adb_shell_input_count = 0`、`resume_js_run_count = 1`、`main_js_run_count = 0`、`flow_core_business_run_count = 1`、`deploy_count = 1`、`screenshot_permission_requests = 1`（上限 1）。另 `system_authorization_auto_click_count = 1`（`auto.js` 自动点击系统截屏授权弹窗「立即开始」，属于系统权限授权，不是游戏输入）。
+- 分项计数：`G2_click_count = 1`（上限 1）、`G3_click_count = 1`（上限 1）、`G2_readonly_find_count = 2`（G2 续测即时只读查找 1 次 + 点击门禁内复查找色 1 次；截图尝试 1 次即命中）、`G3_readonly_find_count = 2`（`findFreeWithRetries` 第 1 轮 attempt=0 即命中 + 点击门禁内复查找色 1 次）、`G3_post_observation_frame_count = 2`（`free-after-2s`、`free-after-9s`）。`flow-result.json` 内部计数：`enterClickCount=0`、`extraClickCount=1`、`freeClickCount=1`、`screenshotsSaved=5`、`ocrDetectCalls=5`、`inputToolsCallCount=2`、`clicksBlockedByGate=0`、`errors=[]`。
+
+### 87.2 部署前只读门禁与备份
+
+| 检查项 | 结果 | 证据（`evidence/`） |
+|---|---|---|
+| ADB 设备 | `127.0.0.1:16384 device` 在线 | `phase-3.4.81-adb-devices.txt`（52B，`aa6193dd...32ebe3`） |
+| 前台 Activity | `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`（t425） | `phase-3.4.81-foreground.txt`（106B，`955b908a...1afac`） |
+| MCP `engines op=list`（`verify-agent`） | `count=0, executions=[]`，`isError=false` | `phase-3.4.81-mcp-list-raw.json` / `-structured.json`（`8534836b...34d56b` / `d0c4625e...9ef3e`） |
+| 设备端九文件哈希 | 与任务书基线/3.4.80 完全一致 | `phase-3.4.81-device-hashes-before.txt`（954B，`da336ab4...827482`） |
+| `main.js` 锁定版本读取 | 拉取只读副本 24363B，SHA-256 `813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf` 与锁定版本完全一致；未运行未修改 | `phase-3.4.81-device-main.js.readonly` |
+| 旧 `flow-core.js` 备份 | 拉取旧文件 23773B，SHA-256 `bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09`（与部署前设备哈希一致） | `phase-3.4.81-flow-core.before.js` |
+| `.p3465` 历史结果清点与备份 | 部署前共 9 文件（3966791B），已完整只读拉取到本地并归档到 `phase-3.4.81-p3465-backup-before/`，各文件哈希与设备一致 | `phase-3.4.81-device-p3465-listing-before.txt`、`-device-p3465-hashes-before.txt`、`phase-3.4.81-p3465-backup-before/` |
+
+**部署内容（唯一文件变更）**：从仓库审核基线读取 `flow-core.js`（29275B，SHA-256 `57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad`，归档副本 `phase-3.4.81-flow-core.target.js`），`adb push` 覆盖设备 `/storage/emulated/0/botjs/mcp/flow-core.js`，`sync` 后重新计算九文件哈希（`phase-3.4.81-device-hashes-after-deploy.txt`，954B，SHA `34cabbbe...493ea41`）：`flow-core.js=57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad` 严格等于目标；其余八个文件保持原值（`resume.js=51d40e65...3fff2`、`main.js=813199ea...31fdf`、`image.js=dde0d61c...338a04`、`button.js=57f94e06...d8142`、`input.js=1f6ba564...2b52d8`、`ocr.js=5af60ad1...464c42`、`auto.js=4087e166...bb1b`、`app.js=b5a9c3b4...7938d38`）。未部署/修改其他任何 JS，未改参数/重试/按钮区域/OCR 规则/观察时长，未运行 `main.js`。
+
+**部署后、运行前新鲜只读确认**：MCP `engines list` 仍 `count=0`；ADB 只读截图 `phase-3.4.81-pre-run.png`：720×1280、345373B、SHA-256 `0ea14e80d693f771a8307f176f8c3318a2949dbcc63895075e844321727846e1`，`captured_at_utc=2027-01-02T16:43:09.579Z`；离线全屏 OCR 28 项（`phase-3.4.81-pre-run-ocr.json`），关键项：`放置奖励` `[294,302,426,339]` 0.7546、`收集45分钟` `[286,359,435,392]` 0.7901、`180/m` `[551,407,622,434]` 0.8226、`8.91A` `[353,433,439,468]` 0.8161、青色 G2 `获得额外奖励` `[149,897,311,929]` 0.8548、绿色 `确定` `[459,895,521,931]` 0.54；无倒计时/无「下次额外领奖」。G2 仍可见，满足执行前门禁。
+
+### 87.3 单次运行 `resume.js` 的 MCP 记录
+
+- 通过已配对 `verify-agent` 调用 MCP `engines`：`op=run_file`，`path=/storage/emulated/0/botjs/mcp/resume.js`，`waitForCompletion=true`，`timeoutMs=180000`；**全阶段仅此一次启动**，未重跑、未再次申请截图权限。
+- 返回：`isError=false`，`executionId=8`、`scriptExecutionId=8`、`name=resume.js`、`engine=rhino`（第一代）、`workingDirectory=/storage/emulated/0/botjs/mcp`、`status=finished`、`waited=true`、`waitMs=180000`、`durationMs=35736`、`consoleCount=70`、`consoleTruncated=false`；客户端耗时 36207ms。脚本 `startedAt=2027-01-02T16:44:32.026Z`、`endedAt=2027-01-02T16:45:06.547Z`。
+- 原始返回：`phase-3.4.81-mcp-run-full.json`（83149B，SHA `bfa57553...ed138`）、`-structured.json`、`-content.json`、`-times.txt`、`-console.txt`（70 行原始日志，含时间戳与每条 `[AUTO]/[IMAGE]/[BUTTON]/[RESUME]/[INPUT]/[MAIN]` 日志）。
+- R1 截图权限：`image.js.ensureScreenCapture()` 发现未授权 → 调用 `auto.js` 自动授权模块一次 → 系统截屏授权弹窗找到「立即开始」→ auto.js 点击结果 `true` → worker 退出确认 `joined=true,isAlive=false,phase=DONE,clickDone=true` → 授权弹窗消失确认 2 次连续 null（366ms）→ 最终截图权限复查已授权且返回有效对象 → `ensureScreenCapture()===true`。
+- R2 包名：`currentPackage()` 返回 `com.ninestudio.qycs.cn`，与目标一致，进入 R3。
+- R3 续测直接进入 G2→G3，不启动/重启游戏、不执行 G1、不等待适龄提示、不执行 G2 30 秒慢加载等待；全程未调用 `main.js`、未调用 `buttonTools.click()`、未执行 `adb shell input`。
+
+### 87.4 G2「获得额外奖励」点击门禁与结果
+
+- 只读续测查找：`buttonTools.find()` 多点找色返回 `(231, 917)`（日志 `[IMAGE] 多点找色找到坐标: (231, 917)`）；截图 `extra-reward-before.png` 保存成功（720×1280，`saveResult=true`）。
+- 点击门禁 OCR：裁剪区域 `[100,850,250,120]`，原始 OCR 文本 `获得颜外奖励,`，规范化 `获得颜外奖励`（允许的 G2 精确别名），文字框 `[141,895,316,924]` 在按钮内区 `[130,883,332,952]` 内；OCR 裁剪图与会话释放无错误。点击门禁内再次只读找色仍为 `(231,917)`（G2 只读 find 共 2 次，仅查询无输入）。
+- 点击前包名再次核对 `com.ninestudio.qycs.cn`；仅调用一次 `inputTools(231,917)`，原始返回 `true`、异常 `null`；日志唯一 `[INPUT] 点击坐标: (231, 917)` / `[INPUT] 点击结果: true`；`gates[0]`: `button=获得额外奖励,label=extra-reward-before,x=231,y=917,ocrText=获得颜外奖励,ocrRawText=获得颜外奖励,,ocrScreenBounds=[141,895,316,924],imageSize=720x1280,packageAtClick=com.ninestudio.qycs.cn,clickResult=true,clickError=null`。G2 点击 1/1，无重试/无补点/未点击绿色「确定」。
+- 点击前截图 `evidence/phase-3.4.81-extra-reward-before.png`：720×1280、351020B、SHA-256 `63d0647c08fcad1df53dfe929dbee048591693d3352fd2d0c843b4434dff1978`；像素测量 G2 青色按钮填充 bbox `[126,874,333,948]`、6985px、中心 `(230,911)`（与 3.4.80 终态及门禁坐标区域一致）。
+- 点击后等待原代码 `afterClickShotMs=2000ms`，保存 `phase-3.4.81-extra-reward-after-2s.png`：720×1280、363960B、SHA-256 `8da7cfddd02357c653e61c7717c7cf57d1d80ea4abbbe914606d0b05cd21e675`；设备内 OCR 裁剪区域 `[70,280,580,700]` 原文 `|额外奖励`、`1.28A`、`免费`（裁剪 OCR 对金币首位数字漏读，原样记录），`extraPopupConfirmed=true`。独立离线全屏 OCR（`phase-3.4.81-post-run-frames-offline-ocr.json`）识别 `额外奖励` `[295,301,427,338]` 0.7884、`71.28A` `[344,417,447,450]` 0.7598、`免费` `[331,852,390,885]` 0.6663；目视确认弹窗标题「额外奖励」、金币 71.28A、10 件奖励物品、青色「免费」与红色 X。证明 G2 点击后进入另一个「额外奖励」二级弹窗（非 G2 原弹窗）。
+- 像素对比 `phase-3.4.81-comparisons.json`（RGB 三通道平均绝对误差/任一通道差>15 的像素占比）：G2 点击前 → 点击后 2s：MAE `28.901`、变化比例 `0.4579`（421978px）；配合 OCR 标题从「放置奖励」变为「额外奖励」、G2/确定被 71.28A/免费/红色 X 替换，确认点击有效。
+
+### 87.5 G3「免费」点击门禁与结果
+
+- G2 弹窗确认 `true` 后才进入 G3。`findFreeWithRetries()` 第 1 轮（`尝试=0`）新鲜截图 + `buttonTools.find()` 命中 `(358, 869)`，未触发任何重试；点击前截图 `free-before.png`（`saveResult=true`）。
+- 点击门禁 OCR 裁剪 `[280,820,160,90]`：精确识别 `免费`（原始 `免费`），文字框 `[324,851,396,879]` 位于按钮内区 `[263,833,456,893]` 内，资源释放无错误；点击门禁内再次只读找色仍 `(358,869)`（G3 只读 find 共 2 次，仅查询）。点击前包名 `com.ninestudio.qycs.cn`。
+- 仅调用一次 `inputTools(358,869)`，原始返回 `true`、异常 `null`；日志唯一 `[INPUT] 点击坐标: (358, 869)` / `[INPUT] 点击结果: true`；`gates[1]`: `button=免费,label=free-before,x=358,y=869,ocrText=免费,ocrRawText=免费,ocrScreenBounds=[324,851,396,879],imageSize=720x1280,packageAtClick=com.ninestudio.qycs.cn,clickResult=true,clickError=null`。G3 点击 1/1，无重试/无补点/未换 API。
+- 点击前截图 `evidence/phase-3.4.81-free-before.png`：720×1280、349421B、SHA-256 `8c1bedd5b5d2b48576edc8ded03865b698a1f5c495beaaa9dcd25dfe24a6beb8`。像素测量「免费」青色按钮填充 bbox `[256,826,463,900]`、8941px、中心 `(360,863)`；在 `extra-reward-after-2s.png` 与 `free-before.png` 完全一致。两者像素对比：MAE `2.167`、变化比例 `0.0985`（小动画/浮层差异，仍同一额外奖励弹窗）；离线 OCR 两帧均识别 `额外奖励`、`71.28A`、`免费`，证明点击前画面稳定且门禁基于本次新鲜截图。
+- 点击后截图 `evidence/phase-3.4.81-free-after-2s.png`：720×1280、551956B、SHA-256 `67d001010afed28e316f92dcd446a7ca5d8e6aaba23b4874ee5dd6111ca41b10`。`free-before.png → free-after-2s.png` 对比：MAE `65.172`、变化比例 `0.5440`（501382px 变化），额外奖励弹窗被结算奖励画面替换；独立离线全屏 OCR 识别 `收到了奖励` `[279,220,442,256]` 0.7825、`71.28A` `[310,438,411,468]` 0.8259。说明 G3 点击真实生效，进入「收到了奖励」结算画面。
+
+### 87.6 G3 点击后的 30 秒只读观察与业务确认
+
+沿用 Phase 3.4.75 新版 `flow-core.js`：点击后最多观察 30 秒，约 2 秒取第 1 帧、后续约每秒一帧，只读截图+OCR，只读精确查找 `收到了奖励`，观察阶段 0 输入、未点击任何控件（尤其未点击结算画面绿色「确定」）。
+
+| 帧 | 采样 elapsedMs | 截图标签/证据 | 设备内 OCR 原始文本（关键/完整原文见 flow-result） | 精确「收到了奖励」 | 独立离线全屏 OCR 对照 |
+|---|---:|---|---|---|---|
+| 1 | 2028 | `free-after-2s.png`（`phase-3.4.81-free-after-2s.png`） | 19 项，关键 `|收到了奖励`（前导竖线）、`71.28A`；OCR 原文见 `flow-result.json` | **false**（带前导 `|` 不等于精确 `收到了奖励`，严格门禁不提前报成功） | `收到了奖励` `[279,220,442,256]` 0.7825、`71.28A` 0.8259 |
+| 2 | 9986 | `free-after-9s.png`（`phase-3.4.81-free-after-9s.png`，546030B，SHA `9646fa2d...1be893`） | 17 项，含精确 `收到了奖励`、`71.28A`、`确定`、`生命`（原文另有 `|攻击カ`）；OCR 原文见 `flow-result.json` | **true** | `收到了奖励` `[279,220,442,256]` 0.7831、`71.28A` 0.8001、`确定` `[330,1020,392,1056]` 0.6614 |
+
+- 脚本在观察开始后 `freePostObservationElapsedMs=18470ms` 内完成确认：`freePostObservationStopReason=CONFIRMED`、`freePostObservationCount=2`、`freePostRewardConfirmed=true`、`freePostReceivedRewardText=true`、`freePostCurrencyTexts=["71.28A"]`、`requiresManualReview=false`；最终 `STATUS: FLOW_SUCCESS`。帧 1 到帧 2 对比：MAE `11.140`、变化比例 `0.2304`（同结算画面动画/图标完成过程）；两帧独立离线 OCR 均见「收到了奖励」与 71.28A，且 `free-after-9s.png` 目视可见红色横幅「收到了奖励」、金币 71.28A、10 件奖励物品与绿色「确定」，顶部资源约由 4.63B 升至 4.7B（辅助观察，业务确认以精确 OCR 文本 + 脚本 FLOW_SUCCESS 为准）。
+- **观察结论**：G3 后没有再次点击任何控件；`inputTools` 总调用 2 次仅发生在 G2、G3 各一次；最终结算画面绿色「确定」保持未点击，按要求停留在该画面。
+
+### 87.7 运行后设备状态与最终截图
+
+- 前台 Activity 仍为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`（t425）（`phase-3.4.81-foreground-after.txt`，106B，SHA `955b908a...1afac`）；ADB 设备在线（`phase-3.4.81-adb-devices-after.txt`，52B，`aa6193dd...32ebe3`）。
+- MCP `engines op=list`（`verify-agent`）：`count=0, executions=[]`（`phase-3.4.81-mcp-list-after-raw.json` / `-structured.json`）。
+- 设备端九文件哈希与部署后一致（`phase-3.4.81-device-hashes-after-run.txt`，954B，SHA `34cabbbe...493ea41`）：`flow-core.js=57737451...b2cad` 保持新版；`resume.js/main.js/image.js/button.js/input.js/ocr.js/auto.js/app.js` 八个保持原值，未在运行中被修改。
+- 最终只读截图 `evidence/phase-3.4.81-post-run-final-confirmed.png`：720×1280、532177B、SHA-256 `d4a84c605776f4674e81f88ed17474e3abb6da29310703536dd224ff0ba17d7d`，`captured_at_utc=2027-01-02T16:46:27.632Z`（脚本 endedAt 16:45:06.547Z 之后）。离线全屏 OCR 29 项（`phase-3.4.81-post-run-final-confirmed-ocr.json`）：`收到了奖励` `[279,220,442,256]` 0.7825、`71.28A` `[311,438,412,468]` 0.8552、`确定` `[330,1020,392,1056]` 0.6607、`攻击力` `[180,870,268,901]` 0.749、`168.55` `[182,906,285,937]` 0.8177、`生命` `[180,992,242,1024]` 0.5005、`102` `[180,1028,241,1061]` 0.6534；画面为「收到了奖励」结算界面，未点击确定。`free-after-9s.png → post-run-final-confirmed.png` 对比：MAE `2.935`、变化比例 `0.1167`，同一结算画面内的动态元素差异。
+- 旧 `.p3465` 历史结果保护：运行前 9 文件备份见 87.2；运行后 `.p3465` 共 10 文件（新增 `free-after-9s.png`，新覆盖 `extra-reward-before/after-2s/free-before/free-after-2s/flow-result.json`；`age-tip-gone.png`、`enter-before.png`、`enter-after-2s.png`、`extra-reward-not-found.png` 哈希与运行前完全相同）。旧 9 文件原件已完整保存在 `evidence/phase-3.4.81-p3465-backup-before/`，无丢失。运行后新文件已归档并在 `phase-3.4.81-flow-result.json` 与 5 张 `phase-3.4.81-*.png` 中保留。
+
+### 87.8 验收结论与 GitHub 交付
+
+- 最终状态：**`FLOW_SUCCESS`** —— G2、G3 两次受控点击均符合门禁，G2 后确认额外奖励弹窗，G3 后在 30 秒观察窗口内第 2 帧精确确认「收到了奖励」。无任何非授权点击、无重试补点、无 `buttonTools.click`、无 ADB input、无运行 `main.js`、无修改其他文件；设备保留在最终结算画面等待 ChatGPT 独立复核，不自行宣布验收通过。
+- 归档文件：48 个 `evidence/phase-3.4.81-*`（含 `phase-3.4.81-p3465-backup-before/` 9 个旧结果备份），报告本节、README、证据 JSON revision `3.4.81`（新增 `phase_3481_deploy_flow_core_single_resume_g2_g3`，旧 74 个阶段对象不变）。
+
+### 87.9 证据清单与哈希（48 个文件）
+
+| 文件 | 字节 | SHA-256 |
+|---|---:|---|
+| `evidence/phase-3.4.81-adb-devices-after.txt` | 52 | `aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3` |
+| `evidence/phase-3.4.81-adb-devices.txt` | 52 | `aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3` |
+| `evidence/phase-3.4.81-analyze_3481.py` | 3350 | `efed0ef6cadce78671d706b7f4c28257f38a7a8d876194c60cdadad649996445` |
+| `evidence/phase-3.4.81-comparisons.json` | 3009 | `e0ace4ec61ba03db0926a6d21bbdc516efc59127b99b20a11b6e97918a03ef4f` |
+| `evidence/phase-3.4.81-device-hashes-after-deploy.txt` | 954 | `34cabbbe169478887e2fa1a1f5686be6fe4ac74de454d28a6b1c4a35d493ea41` |
+| `evidence/phase-3.4.81-device-hashes-after-run.txt` | 954 | `34cabbbe169478887e2fa1a1f5686be6fe4ac74de454d28a6b1c4a35d493ea41` |
+| `evidence/phase-3.4.81-device-hashes-before.txt` | 954 | `da336ab445abd5fbdaba443fb72decd22be543511212360c622a33c77b827482` |
+| `evidence/phase-3.4.81-device-main.js.readonly` | 24363 | `813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf` |
+| `evidence/phase-3.4.81-device-p3465-hashes-before.txt` | 784 | `edda450ec547f44643b20c8cabe0f7e0bc6a9984943e6a711d6c5463d6786687` |
+| `evidence/phase-3.4.81-device-p3465-listing-before.txt` | 688 | `9752e305af5bae6b32cac056f37773dbede2d569bc3f0a8a948afb40e593edeb` |
+| `evidence/phase-3.4.81-extra-reward-after-2s.png` | 363960 | `8da7cfddd02357c653e61c7717c7cf57d1d80ea4abbbe914606d0b05cd21e675` |
+| `evidence/phase-3.4.81-extra-reward-before.png` | 351020 | `63d0647c08fcad1df53dfe929dbee048591693d3352fd2d0c843b4434dff1978` |
+| `evidence/phase-3.4.81-flow-core.before.js` | 23773 | `bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09` |
+| `evidence/phase-3.4.81-flow-core.target.js` | 29275 | `57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad` |
+| `evidence/phase-3.4.81-flow-result.json` | 7296 | `c989ea98b5bef9c2c5cc747428dc89d483a0a2a4f426b3da09fa7f72dae7296e` |
+| `evidence/phase-3.4.81-foreground-after.txt` | 106 | `955b908a8f0b1fbc5bddc614caabf2c3856dd6975762fb25bbea70922a61afac` |
+| `evidence/phase-3.4.81-foreground.txt` | 106 | `955b908a8f0b1fbc5bddc614caabf2c3856dd6975762fb25bbea70922a61afac` |
+| `evidence/phase-3.4.81-free-after-2s.png` | 551956 | `67d001010afed28e316f92dcd446a7ca5d8e6aaba23b4874ee5dd6111ca41b10` |
+| `evidence/phase-3.4.81-free-after-9s.png` | 546030 | `9646fa2dd1551edab205be4d9375e81b5153b55bad1550c0280956cc1f1be893` |
+| `evidence/phase-3.4.81-free-before.png` | 349421 | `8c1bedd5b5d2b48576edc8ded03865b698a1f5c495beaaa9dcd25dfe24a6beb8` |
+| `evidence/phase-3.4.81-mcp-list-after-raw.json` | 280 | `8534836b8bdc1d9e357b06eaf0efe7e9676c8e152aebda4d971148f4a934d56b` |
+| `evidence/phase-3.4.81-mcp-list-after-structured.json` | 41 | `d0c4625e0c55a2e132c9b9be93be8988da2f472390b07f45d785f0dbd759ef3e` |
+| `evidence/phase-3.4.81-mcp-list-raw.json` | 280 | `8534836b8bdc1d9e357b06eaf0efe7e9676c8e152aebda4d971148f4a934d56b` |
+| `evidence/phase-3.4.81-mcp-list-structured.json` | 41 | `d0c4625e0c55a2e132c9b9be93be8988da2f472390b07f45d785f0dbd759ef3e` |
+| `evidence/phase-3.4.81-mcp-run-console.txt` | 10288 | `c94b47925cc305076054672832874b437bd35216f93180d255d3a370c61598fe` |
+| `evidence/phase-3.4.81-mcp-run-content.json` | 37900 | `a2c440f7f0e9f7bd3ebe53f374afbdfa3f8a319a346258a26ad37ef947190fc4` |
+| `evidence/phase-3.4.81-mcp-run-full.json` | 83149 | `bfa5755330372e7ba2460abc3d88630273eaf7c98ce313b54d060f29531ed138` |
+| `evidence/phase-3.4.81-mcp-run-structured.json` | 41672 | `5e57428c1c020987d57bd4ad04d56b417b5cf565ea905c327533b0a46b1a95e7` |
+| `evidence/phase-3.4.81-mcp-run-times.txt` | 25 | `db37824f75458a34d070d336e159c2fb532a0f25f465c6c1e1e3e68aabe228c9` |
+| `evidence/phase-3.4.81-ocr_frames_3481.py` | 1181 | `a97aaa5b82c4e5b695056dfbf4196f0a1483b76d9bfad95ab099b68b92eae9b5` |
+| `evidence/phase-3.4.81-p3465-backup-before/age-tip-gone.png` | 164528 | `bd0988b385e6f11d726144490c1081b7443b386065d196642121a1ab12ae9626` |
+| `evidence/phase-3.4.81-p3465-backup-before/enter-after-2s.png` | 1145075 | `1a8dfae3dc004c4a6b4699c10b38be6eb6dbd0c892e4ffff1dfb7117997c81d6` |
+| `evidence/phase-3.4.81-p3465-backup-before/enter-before.png` | 1102493 | `911f0f16b397884378cdb500a0319d4361832ddd3081135dc6c530b24fde14bf` |
+| `evidence/phase-3.4.81-p3465-backup-before/extra-reward-after-2s.png` | 273604 | `193c065b8673479c23f67dd7f4ac7faac6cf949cd56119540b50f0ab532f9f42` |
+| `evidence/phase-3.4.81-p3465-backup-before/extra-reward-before.png` | 345522 | `6a507588901b713a0d94876b46d4f5b9fa1ac7357d12b2ac7b4fd0e0ad76d354` |
+| `evidence/phase-3.4.81-p3465-backup-before/extra-reward-not-found.png` | 254588 | `7ec9b6e05e40857245d967a96d32f94c561038d007bf39b746f13deda73e37e2` |
+| `evidence/phase-3.4.81-p3465-backup-before/flow-result.json` | 4672 | `16386ed9e5c9cf73757a697da64e7bc0a3d2b5e0ed3b4d0620ca5cb3c0f237cc` |
+| `evidence/phase-3.4.81-p3465-backup-before/free-after-2s.png` | 339928 | `28a5ac77db91688626694310fe8d469be099b5d130ddd034e0163b42a83bceca` |
+| `evidence/phase-3.4.81-p3465-backup-before/free-before.png` | 336381 | `f6d033154f1dcaa75dd630eec9cce272f3e0a3d23f3ef9662e409a24ace10d45` |
+| `evidence/phase-3.4.81-post-run-final-confirmed-capture.json` | 386 | `74810d4b77fcc2c266ac7c03ee8140be1c963ce1ee3f054a85781ca1389d00b6` |
+| `evidence/phase-3.4.81-post-run-final-confirmed-ocr-console.txt` | 1227 | `ea1880f50519d3a9b09de3b006e7a18d122ffa72d578bd68e1e60ec2b8ca7f60` |
+| `evidence/phase-3.4.81-post-run-final-confirmed-ocr.json` | 11983 | `6294fb3615f3501678d7fa059dc4cfec4d4d29b7a849f112084f383e11a4076e` |
+| `evidence/phase-3.4.81-post-run-final-confirmed.png` | 532177 | `d4a84c605776f4674e81f88ed17474e3abb6da29310703536dd224ff0ba17d7d` |
+| `evidence/phase-3.4.81-post-run-frames-offline-ocr.json` | 23626 | `024b4b8d5cbd69309f504c916ec341f3e174911d2e251a5b760972c0896f8009` |
+| `evidence/phase-3.4.81-pre-run-capture.json` | 369 | `b96798e4b69524884ea6d59d7d15929ca1c863a021c3d15e0d1f020bac23a109` |
+| `evidence/phase-3.4.81-pre-run-ocr-console.txt` | 1193 | `cda4557b152d88b9176778d5acc48a434c111fae0db004de7c108eed90114180` |
+| `evidence/phase-3.4.81-pre-run-ocr.json` | 11565 | `51c1b2de4f0884449ac45755a4c38933d99866f1fb5b0cc4d088d299b1c5d714` |
+| `evidence/phase-3.4.81-pre-run.png` | 345373 | `0ea14e80d693f771a8307f176f8c3318a2949dbcc63895075e844321727846e1` |
+
+- 证据 JSON：revision `3.4.81`，新增 `phase_3481_deploy_flow_core_single_resume_g2_g3`；旧 74 个阶段对象逐字段不变（校验 `oldPhases=74 changed=0 newPhaseKeys=75`）。
+- **GitHub 归档提交 SHA**：待本阶段提交后回填（见证据 JSON 的 `commit_sha` 与 `compare_url`）。
