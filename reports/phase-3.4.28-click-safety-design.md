@@ -4857,4 +4857,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - **边界（不追加声明）**：即使本阶段全部通过，也只代表当前设备、当前UI下的正负向区域区分性获得三帧重复证据；不证明B/C/D组合已成为可靠的整体奖励面板状态识别器，不证明跨设备/跨分辨率/跨UI改版泛化、全屏唯一性、OCR已验证，也不构成任何游戏点击/输入/领奖授权。本阶段未点击游戏、未输入、未OCR、未读取截图像素、未进入奖励流程、未修改生产代码。
 - **待审核**：**是**。执行完成后立即停止，提交报告与证据等待本轮独立审核；收到明确下一阶段任务书前不自行执行任何游戏点击/输入/领奖流程。
 - **归档范围**：仅修改本报告追加第55节与证据 JSON 新增 `phase_3448_post_claim_helper_three_frame_positive_negative_repeatability_validation`；原有42个 `phase_*` 对象逐字段保持不变、总数升为43（归档脚本重载逐对象JSON相等校验 `old_history_equal=True`）；七个生产文件未改；未新增生产/测试脚本到仓库；未打包 ZIP；临时脚本已从设备删除并复查 `NOT_FOUND`；证据 JSON 保留18次调用完整原始结果。
-- GitHub 证据提交 SHA：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+- GitHub 证据提交 SHA：`4c41a2d629010ebfd2dc513923100def39f908ee`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/ce62f1bb4d405deeebea85333fc5ff803bb758b6...4c41a2d629010ebfd2dc513923100def39f908ee`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
