@@ -1,13 +1,13 @@
 /**
  * main.js
  * Bot.js 第一代 Rhino
- * Phase 3.4.66 实战流程 + Phase 3.4.67 点击安全门禁
+ * Phase 3.4.66 实战流程 + Phase 3.4.67 点击安全门禁 + Phase 3.4.70 G2 等待窗口/OCR 别名
  *
  * 流程：
  *   1. 截图权限门禁 → 启动游戏 → 核对前台包名；
  *   2. 找到并点击「进入游戏」；
  *   3. 等待 5 秒后每秒轮询，直到左上角「适龄提示」蓝色背景消失；
- *   4. 查找并点击「获得额外奖励」；未出现时每秒重试，最多 3 次；
+ *   4. 查找并点击「获得额外奖励」；未出现时从适龄提示消失起最多只读轮询等待 30 秒（每秒新截图一次）；
  *   5. 确认「额外奖励」弹窗与「免费」按钮出现，再点击「免费」；
  *   6. 每次点击前：本次新鲜截图(720×1280) + 找色只读定位 + OCR 精确文字/文字框门禁
  *      + OCR 资源释放 + 点击前前台包名门禁；全部通过后只调用 inputTools 一次。
@@ -24,16 +24,17 @@ let ENTER_POST_WAIT_MS = 5000;
 let AFTER_CLICK_SHOT_MS = 2000;
 let AGE_POLL_INTERVAL_MS = 1000;
 let AGE_POLL_MAX = 90;
-let EXTRA_NOT_FOUND_RETRIES = 3;
-let EXTRA_RETRY_INTERVAL_MS = 1000;
+let EXTRA_REWARD_WAIT_MAX_SECONDS = 30;
+let EXTRA_REWARD_POLL_INTERVAL_MS = 1000;
 let FREE_RETRY_COUNT = 3;
 let FREE_RETRY_INTERVAL_MS = 1000;
 let ENTER_BUTTON_WAIT_POLLS = 30;
 let ENTER_BUTTON_WAIT_INTERVAL_MS = 1000;
 
 // 每个按钮的硬边界：点击区域为屏幕 xyxy；OCR 裁剪区域为 [x,y,w,h]。
-// allowedTexts 只允许精确匹配，"获得额外奖动" 是 Phase 3.4.66 真机观察到的
-// MLKitOCR 对「获得额外奖励」的单一已知误识别别名，不做模糊扩展。
+// allowedTexts 只允许精确匹配："获得额外奖动"（Phase 3.4.66）与 "获得颜外奖励"
+// （Phase 3.4.69 真机观察）是 MLKitOCR 对「获得额外奖励」的已知精确误识别别名，
+// 仅在原有多点找色模板命中且文字框位于按钮内区时作为双重确认，不做模糊扩展。
 let BUTTON_RULES = {
     "进入游戏": {
         clickRegion: [256, 887, 464, 964],
@@ -44,7 +45,7 @@ let BUTTON_RULES = {
     "获得额外奖励": {
         clickRegion: [130, 883, 332, 952],
         ocrRegion: [100, 850, 250, 120],
-        allowedTexts: ["获得额外奖励", "获得额外奖动"],
+        allowedTexts: ["获得额外奖励", "获得额外奖动", "获得颜外奖励"],
         clickCountKey: "extraClickCount"
     },
     "免费": {
@@ -524,26 +525,33 @@ function waitForAgeTipGone() {
     return null;
 }
 
-function findExtraRewardWithRetries() {
-    for (let i = 0; i <= EXTRA_NOT_FOUND_RETRIES; i++) {
+// G2 慢加载等待：从适龄提示消失起立即开始，最多只读轮询等待 30 秒。
+// 每次轮询都重新截图，只调用 buttonTools.find（clicked=false 的只读语义）；
+// 等待循环内不调用 inputTools，不点击「确定」或其他入口，也不存在输入重试/补点。
+function findExtraRewardWithWait() {
+    let attempt = 0;
+
+    while (true) {
         let img = takeShot();
-        validateScreenshotSize(img, "extra-find-" + i);
+        validateScreenshotSize(img, "extra-find-" + attempt);
         let found = buttonTools.find(img, "获得额外奖励");
 
-        if (found.found === true) {
-            logStep("找到「获得额外奖励」: (" + found.x + ", " + found.y + "), 尝试=" + i);
+        if (found != null && found.found === true) {
+            logStep("找到「获得额外奖励」: (" + found.x + ", " + found.y + "), 轮询=" + attempt +
+                " 已等待约=" + (attempt * EXTRA_REWARD_POLL_INTERVAL_MS) + "ms");
             return { img: img, found: found };
         }
 
-        if (i < EXTRA_NOT_FOUND_RETRIES) {
-            logStep("未找到「获得额外奖励」，1 秒后第 " + (i + 1) + " 次重试");
-            sleep(EXTRA_RETRY_INTERVAL_MS);
-        } else {
+        if (attempt >= EXTRA_REWARD_WAIT_MAX_SECONDS) {
+            logStep("「获得额外奖励」等待 " + EXTRA_REWARD_WAIT_MAX_SECONDS + " 秒仍未出现，保存最后截图并停止");
             saveShot(img, "extra-reward-not-found");
+            return { img: null, found: null };
         }
-    }
 
-    return { img: null, found: null };
+        attempt++;
+        logStep("未找到「获得额外奖励」，1 秒后第 " + attempt + " 次只读轮询（不输入）");
+        sleep(EXTRA_REWARD_POLL_INTERVAL_MS);
+    }
 }
 
 function findFreeWithRetries() {
@@ -636,8 +644,8 @@ function runMain() {
             return flowResult.status;
         }
 
-        logStep("「适龄提示」已消失，查找「获得额外奖励」");
-        let extraState = findExtraRewardWithRetries();
+        logStep("「适龄提示」已消失，开始最多 30 秒只读等待并查找「获得额外奖励」");
+        let extraState = findExtraRewardWithWait();
 
         if (extraState.found == null) {
             flowResult.status = "EXTRA_REWARD_NOT_FOUND";

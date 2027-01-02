@@ -6580,3 +6580,64 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 | `phase-3.4.69-flow-result.json` | 3967 | `c7a8b14b65de971d204cab1a5044b73018af23cd4e02ab92f65bdff7b4e24026` |
 
 **GitHub 证据提交 SHA**：345c53d4b43f30bbd044df1b3dcb3ef64568747f；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/8c42e57119c906064c729dd965cd79b5e614b3c4...345c53d4b43f30bbd044df1b3dcb3ef64568747f。
+---
+
+## 76. Phase 3.4.70 — G2 慢加载等待窗口修复与 OCR 已知变体精确白名单（静态修改与离线回归）
+
+### 76.1 任务依据与边界
+
+- Phase 3.4.69 经 ChatGPT 独立复核：归档 PASS、G2/G3 BLOCKED；A 批准延长 G2 搜索等待策略、B 批准加入单一精确 OCR 别名「获得颜外奖励」、C 保留当前设备弹窗先完成 Phase 3.4.70 静态修改与离线回归，本阶段不授权真实输入。
+- 基线 HEAD：`1c277cef882df08d41227346588711f7dbe6f050`。
+- 本阶段仅修改 `main.js`、`README.md`、本报告、证据 JSON，并新增一个离线回归测试文件 `tests/phase-3.4.70-extra-reward-wait-and-ocr-alias.js`。未修改 `button.js`、`image.js`、`input.js`、`ocr.js`、`app.js`、`auto.js`（Blob/SHA-256 均与基线一致）。
+
+### 76.2 生产代码修改（仅 `main.js`）
+
+1. **G2 慢加载等待窗口**：将原 `findExtraRewardWithRetries`（首次 + 3 次每秒重试，约 4 秒）替换为 `findExtraRewardWithWait`：
+   - 新增明确常量 `EXTRA_REWARD_WAIT_MAX_SECONDS = 30`、`EXTRA_REWARD_POLL_INTERVAL_MS = 1000`。
+   - 从「适龄提示」消失后立即开始查找；每次轮询重新 `takeShot()` 获取 720×1280 新鲜截图，只调用 `buttonTools.find(img, "获得额外奖励")`，`found=true` 立即返回该次截图及坐标交原有 `controlledClick()` 门禁处理。
+   - 未命中时 `sleep(1000)` 后继续，最多等待 30 秒；`attempt=0..30` 共 31 次只读查找（t=0..30s），累计 sleep(1000) ×30 = 30000ms；30 秒仍未有命中时保存最后一次截图 `extra-reward-not-found.png` 并返回原 `EXTRA_REWARD_NOT_FOUND` 停止。
+   - 等待循环内不调用 `inputTools`、不点击「确定」或其他入口、不增加输入重试/备用坐标/补点逻辑；`buttonTools.find` 只读语义保持，`clicked=true` 仍由原有门禁阻断。
+2. **OCR 精确别名**：仅对 `获得额外奖励` 的 `allowedTexts` 新增一个精确文本 `获得颜外奖励`（来源 Phase 3.4.69 停后截图离线观察），保留 `获得额外奖励`、`获得额外奖动`；`进入游戏`、`免费` 白名单不变。
+   - 仍先要求同一张新鲜截图上原有多点找色模板命中且 `found=true`、`clicked=false`、整数坐标位于原 `clickRegion`；
+   - OCR 必须精确命中唯一一个允许文本且文字框完整位于原 `clickRegion`；无 `indexOf()`、正则模糊匹配，不扩大点击区域，不允许仅凭 OCR 文本点击；
+   - 点击前包名、截图尺寸、资源释放、唯一 `inputTools(gate.x, gate.y)` 调用点全部原样保留。
+3. **静态审计**：`main.js` 中 `inputTools(` 出现 1 处、`buttonTools.click` 0 处、`const` 0 处、`var` 0 处；第一代 Rhino 兼容写法。
+
+### 76.3 离线回归结果（Node vm + mock，不连接设备）
+
+新增 `tests/phase-3.4.70-extra-reward-wait-and-ocr-alias.js`：**20 PASS / 0 FAIL**。覆盖：
+
+- 静态唯一输入点：1 处 `inputTools` 调用、0 处 `buttonTools.click`、明确常量 30 秒；
+- G2 第一次找色命中立即返回，不继续等待；3 次点击各一次；
+- G2 延迟第 6 次命中返回该次新鲜截图；5 次未命中期间 `inputTools` 不新增、5 次 `sleep(1000)`；保存 `extra-reward-before` 的截图 ID 与命中轮询一致；
+- G2 30 秒始终未命中：31 次新鲜截图只读轮询、30 次 `sleep(1000)` 合计 30000ms、保存最后一张 `extra-reward-not-found` 并停止、真实输入仅此前进入游戏 1 次、G2/G3 点击数 0；
+- OCR 精确文本「获得额外奖励」「获得额外奖动」「获得颜外奖励」三种均允许并完成三按钮流程；
+- 近似文本「获得额外奖励啊」「额外奖励」「获得额外」「获得颜外奖」「获得额外奖利」均阻断，不点击获得额外奖励；
+- OCR 命中多个允许文本阻断；文字框越出按钮内区（别名）阻断；门禁找色未命中阻断；找色 `clicked=true` 阻断；点击前包名不正确阻断；OCR 会话释放失败阻断；
+- `inputTools` 返回 false 不重试不补点（仅 1 次）；`inputTools` 抛异常不重试不换 API（仅 1 次）。
+
+旧回归 `tests/phase-3.4.67-offline-safety-gates.js`：**18 PASS / 0 FAIL**。合计 **38 PASS / 0 FAIL**。
+
+### 76.4 设备状态保护（只读检查，未运行设备 main.js）
+
+- 本阶段未启动/重启游戏、未运行完整 `main.js`、未部署新 `main.js`、未执行 ADB input、未发生任何真实游戏输入（0 次）。
+- 只读 ADB 检查：设备 `127.0.0.1:16384` 在线；`topResumedActivity=com.ninestudio.qycs.cn/com.cocos.game.AppActivity`；设备端 `/storage/emulated/0/botjs/mcp/main.js` SHA-256 仍为 Phase 3.4.67/3.4.69 基线 `813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf`（未替换）。
+- 只读 `adb exec-out screencap` 截图（工作区 `p3470/device-current-check.png`，SHA-256 `a28a22821c99ab25256aae153764e61d6a7a30d896c636d1dc0b1abd50b19147`）确认设备仍停在「放置奖励」弹窗（收集45分钟、8.91A、5物品、「获得额外奖励」+「确定」），当前游戏状态保留，供 Phase 3.4.71 审核后续测 G2/G3。
+
+### 76.5 文件清单与 SHA-256
+
+| 文件 | 变更 | SHA-256 |
+|---|---|---|
+| `main.js` | 修改 | `1edd56e6027bb0493c815ad3663b1cf6f2b1392a8d5b3f01a6f12a97e374681a` |
+| `tests/phase-3.4.70-extra-reward-wait-and-ocr-alias.js` | 新增 | `161a3d4bd4e153d773327b6de1a65c2e233597a45bb47f0d3b350d5a29b606c5` |
+| `README.md` | 修改 | `451c4afeb00ae80e47fe94922fc0a59a09618417d0ca00c6890c7d9c1a060578` |
+| `button.js` | 未改 | `57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142` |
+| `image.js` | 未改 | `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` |
+| `input.js` | 未改 | `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` |
+| `ocr.js` | 未改 | `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` |
+| `app.js` | 未改 | `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` |
+| `auto.js` | 未改 | `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` |
+
+**证据 JSON**：revision 更新为 `3.4.70`，新增 `phase_3470_extra_reward_loading_wait_and_ocr_alias`，旧 63 个阶段对象逐字段不变（脚本校验 `oldPhases=63 changed=0`）。
+
+**GitHub 证据提交 SHA**：PENDING_COMMIT_SHA；Compare：PENDING_COMPARE_URL。
