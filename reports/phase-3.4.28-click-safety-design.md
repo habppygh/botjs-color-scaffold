@@ -7065,5 +7065,5 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 | `evidence/phase-3.4.76-mcp-pairing-attempt-error.json` | 433 | `ac8ce1c9c50ed9eab92df97c8bfc844cf6bdc302ce112efd548b07a9650dbd03` |
 
 - 证据 JSON：revision `3.4.76`，新增 `phase_3476_current_settlement_readonly_verification`；旧 69 个阶段对象逐字段不变（校验 `oldPhases=69 changed=0 newPhaseKeys=70`）。
-- **GitHub 归档提交 SHA**：`__ARCHIVE_COMMIT__`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/fd7dcb7be43e8b081762617e6c35222193853566...__ARCHIVE_COMMIT__。
+- **GitHub 归档提交 SHA**：`4d07c9a26c8425e198251a600788d104fb48a566`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/fd7dcb7be43e8b081762617e6c35222193853566...4d07c9a26c8425e198251a600788d104fb48a566。
 - 结论：**Phase 3.4.76 只读核验完成：设备仍处「收到了奖励」结算画面（71.28A、10 件物品、底部「确定」可见），设备端三文件哈希未变且未部署 Phase 3.4.75 新 `flow-core.js`；0 真实输入。等待 ChatGPT 独立复核并下发 Phase 3.4.77「确定」单次受控点击任务书。**
