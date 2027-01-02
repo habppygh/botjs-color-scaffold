@@ -4008,5 +4008,5 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 - Git 仅修改本报告（新增第 47 节）与证据 JSON：新增 `phase_34403_claim_reward_single_click_validation`，历史 36 个 `phase_*` 对象逐字段不变，总 37 个；revision `3.4.40.3`；七生产文件不变；临时脚本/门禁辅助脚本/离线统计脚本未提交仓库。
 - 原始执行证据完整保存于 `p34403/`：`phase-34403-claim-reward-single-click.js`、`script-sha-info.txt`、`pre_gate_34403.ps1`、`post_gate_34403.ps1`、`pre-gate-result.json`、`post-gate-result.json`、`engines-list-before.json`、`engines-list-after.json`、`run-meta.json`、`run-response-text.txt`、`run-response-full.json`、`structured-result.json`、`delete-check.txt`、`pre-ui.png`、`before.png`、`crop.png`、`after.png`、`post-ui.png`、`image_compare.py`、`image-compare-result.json`。
 - **阶段结论**：G1–G7 全 PASS；唯一一次 `inputTools(612,134)` 返回 `true`、无异常；固定等待 5 秒后只读观察及点击后截图成功，无重试、无补点、无第二次 OCR/找色/输入。点击后“领取奖励”面板切到“任务3”、红点消失、顶部资源 `100→250`，界面证据支持实际领取成功。前/后门禁 PASS，临时脚本 DELETED_OK，设备已停止操作并保持游戏主界面。
-- GitHub 证据 Compare：https://github.com/habppygh/botjs-color-scaffold/compare/85aad564d1720a212eceb2372c092a99458fa87a...459adf6118b07f9a9428ca20caa6f6dcbf2a111c 。最终 HEAD：待回填。
+- GitHub 证据 Compare：https://github.com/habppygh/botjs-color-scaffold/compare/85aad564d1720a212eceb2372c092a99458fa87a...459adf6118b07f9a9428ca20caa6f6dcbf2a111c 。最终 HEAD：`ca0d271e998730372d2b56d3f89b4ad08a299f50`（仅回填 Compare 与最终 HEAD）。
 
