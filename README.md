@@ -587,20 +587,29 @@ try {
 - 设备实测的返回数组每项包含 `text`、`confidence`、`bounds`（`android.graphics.Rect`）、`rotation`、`rotationConfidence`、`javaObject`；对裁剪图识别时 `bounds` 是裁剪图局部坐标。
 - 不增加置信度过滤、文字纠错、坐标转换，也不直接调用内置 `$ocr`。
 
-### 9.3 `main.js` 当前实战流程（Phase 3.4.66 真机已验证）
+### 9.3 `main.js` 当前实战流程（Phase 3.4.66 真机跑通，Phase 3.4.67 已补安全门禁）
 
 `main.js` 现在按以下顺序跑真实流程（720×1280）：
 
 1. 调用 `image.js` 的 `ensureScreenCapture()`：已授权直接继续；未授权自动调用 `auto.js` 点掉系统截图授权弹窗并复查。
 2. 调用 `app.js` 启动游戏，等待 `launchResult.waitMs`；检查前台包名是 `com.ninestudio.qycs.cn`。
-3. 轮询查找命名按钮 `进入游戏`（每秒 1 次，最多 30 次），保存 `enter-before.png`，OCR 裁剪确认「进入游戏」，调用 `buttonTools.click(img, "进入游戏")`。
+3. 轮询查找命名按钮 `进入游戏`（每秒 1 次，最多 30 次），保存 `enter-before.png`；通过安全门禁后调用 `inputTools` 点击一次。
 4. 点击后 2 秒保存 `enter-after-2s.png`；总等待满 5000ms 后，每秒截图检查左上角适龄提示蓝色背景是否消失（最多 90 次），消失时保存 `age-tip-gone.png`。
-5. 查找 `获得额外奖励`：首次查找失败后每秒重试 1 次，最多重试 3 次（总共最多 4 次查找）；仍找不到保存 `extra-reward-not-found.png` 并停止。找到则保存 `extra-reward-before.png`、OCR 按钮区域并点击一次。
-6. 点击后等 2 秒保存 `extra-reward-after-2s.png`，OCR 弹窗区域确认「额外奖励 / 免费」。
-7. 查找命名按钮 `免费`（每秒重试，最多 3 次），保存 `free-before.png` 并点击一次；2 秒后保存 `free-after-2s.png` 并 OCR 结果画面。
+5. 查找 `获得额外奖励`：首次查找失败后每秒重试 1 次，最多重试 3 次（总共最多 4 次查找）；仍找不到保存 `extra-reward-not-found.png` 并停止。找到则保存 `extra-reward-before.png`，通过安全门禁后调用 `inputTools` 点击一次。
+6. 点击后等 2 秒保存 `extra-reward-after-2s.png`，OCR 弹窗区域确认「额外奖励 / 免费」出现后才继续。
+7. 查找命名按钮 `免费`（每秒重试，最多 3 次），保存 `free-before.png`，通过安全门禁后调用 `inputTools` 点击一次；2 秒后保存 `free-after-2s.png` 并 OCR 检查是否出现「收到了奖励」；OCR 未确认时标记 `POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW` 待人工复核，不凭 `clicked=true` 直接宣布成功。
 8. 截图目录默认 `/storage/emulated/0/botjs/mcp/.p3465`，结构化结果写入同目录 `flow-result.json`；`finally` 中释放 OCR 会话，捕获的 `captureScreen()` 图片不 `recycle()`，`images.clip()` 裁剪图片立即 `recycle()`。
 
-状态：`FLOW_SUCCESS` 表示 3 个按钮各点击一次且流程完成。Phase 3.4.66 真机结果：`enterClickCount=1`、`extraClickCount=1`、`freeClickCount=1`，点击「免费」后 2 秒截图出现「收到了奖励」、金币 71.28A、物品 ×7，货币由 4.26B 变为 4.33B。
+**Phase 3.4.67 安全门禁（每个按钮统一走 `controlledClick`）：**
+
+- 使用本次新鲜截图，尺寸必须 720×1280；
+- `buttonTools.find()` 只读定位必须 `found=true`、`clicked=false`，坐标必须是整数且落在该按钮有效内区；
+- 点击前对同一张截图做 OCR：`进入游戏` 只允许精确「进入游戏」；`获得额外奖励` 只允许精确「获得额外奖励」或已知单一误识别别名「获得额外奖动」；`免费` 只允许精确「免费」；目标必须唯一命中且文字框在按钮内区；
+- OCR 裁剪图与 OCR 会话必须在点击前释放，任何释放异常都阻断点击；
+- 真正调用 `inputTools(x, y)` 前再次检查 `currentPackage()` 是否等于目标包名；
+- `inputTools` 是唯一真实输入调用点；每个按钮最多点击一次，返回 false 或抛异常都不补点、不重试。
+
+Phase 3.4.66 真机结果：`FLOW_SUCCESS`，`enterClickCount=1`、`extraClickCount=1`、`freeClickCount=1`；点击「免费」后 2 秒截图出现「收到了奖励」、金币 71.28A、物品 ×7，货币由 4.26B 变为 4.33B。Phase 3.4.67 未执行设备输入（0 次），仅用归档截图做离线正负向和 Node vm 门禁回归，18 PASS / 0 FAIL。
 
 ---
 

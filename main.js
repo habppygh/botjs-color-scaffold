@@ -1,18 +1,24 @@
 /**
  * main.js
  * Bot.js 第一代 Rhino
- * 实战流程：
- *   1. 自动处理截图权限并启动游戏；
+ * Phase 3.4.66 实战流程 + Phase 3.4.67 点击安全门禁
+ *
+ * 流程：
+ *   1. 截图权限门禁 → 启动游戏 → 核对前台包名；
  *   2. 找到并点击「进入游戏」；
  *   3. 等待 5 秒后每秒轮询，直到左上角「适龄提示」蓝色背景消失；
  *   4. 查找并点击「获得额外奖励」；未出现时每秒重试，最多 3 次；
- *   5. 找到并点击「免费」；
- *   6. 每次关键点击前截图、点击后 2 秒截图，并用 OCR 记录识别文字。
+ *   5. 确认「额外奖励」弹窗与「免费」按钮出现，再点击「免费」；
+ *   6. 每次点击前：本次新鲜截图(720×1280) + 找色只读定位 + OCR 精确文字/文字框门禁
+ *      + OCR 资源释放 + 点击前前台包名门禁；全部通过后只调用 inputTools 一次。
  */
 
 let TARGET_PACKAGE = "com.ninestudio.qycs.cn";
 let EVIDENCE_DIR = "/storage/emulated/0/botjs/mcp/.p3465";
 let RESULT_FILE = EVIDENCE_DIR + "/flow-result.json";
+
+let EXPECTED_WIDTH = 720;
+let EXPECTED_HEIGHT = 1280;
 
 let ENTER_POST_WAIT_MS = 5000;
 let AFTER_CLICK_SHOT_MS = 2000;
@@ -25,6 +31,30 @@ let FREE_RETRY_INTERVAL_MS = 1000;
 let ENTER_BUTTON_WAIT_POLLS = 30;
 let ENTER_BUTTON_WAIT_INTERVAL_MS = 1000;
 
+// 每个按钮的硬边界：点击区域为屏幕 xyxy；OCR 裁剪区域为 [x,y,w,h]。
+// allowedTexts 只允许精确匹配，"获得额外奖动" 是 Phase 3.4.66 真机观察到的
+// MLKitOCR 对「获得额外奖励」的单一已知误识别别名，不做模糊扩展。
+let BUTTON_RULES = {
+    "进入游戏": {
+        clickRegion: [256, 887, 464, 964],
+        ocrRegion: [260, 890, 200, 76],
+        allowedTexts: ["进入游戏"],
+        clickCountKey: "enterClickCount"
+    },
+    "获得额外奖励": {
+        clickRegion: [130, 883, 332, 952],
+        ocrRegion: [100, 850, 250, 120],
+        allowedTexts: ["获得额外奖励", "获得额外奖动"],
+        clickCountKey: "extraClickCount"
+    },
+    "免费": {
+        clickRegion: [263, 833, 456, 893],
+        ocrRegion: [280, 820, 160, 90],
+        allowedTexts: ["免费"],
+        clickCountKey: "freeClickCount"
+    }
+};
+
 let flowResult = {
     status: "STARTED",
     startedAt: new Date().toISOString(),
@@ -32,12 +62,23 @@ let flowResult = {
     steps: [],
     screenshots: [],
     ocr: [],
+    gates: [],
+    businessState: {
+        enterAgeTipGone: false,
+        extraPopupConfirmed: false,
+        freePostRewardConfirmed: false,
+        freePostReceivedRewardText: false,
+        freePostCurrencyTexts: [],
+        requiresManualReview: false
+    },
     counts: {
         enterClickCount: 0,
         extraClickCount: 0,
         freeClickCount: 0,
         screenshotsSaved: 0,
-        ocrDetectCalls: 0
+        ocrDetectCalls: 0,
+        inputToolsCallCount: 0,
+        clicksBlockedByGate: 0
     },
     errors: []
 };
@@ -45,7 +86,12 @@ let flowResult = {
 let imageTools = null;
 let buttonTools = null;
 let ocrTools = null;
+let inputTools = null;
 let launchGame = null;
+
+function makeGateError(message) {
+    return new Error("[GATE] " + message);
+}
 
 function logStep(message) {
     log("[MAIN] " + message);
@@ -56,6 +102,70 @@ function logError(message, e) {
     let text = message + (e != null ? (": " + e) : "");
     flowResult.errors.push(text);
     log("[MAIN] ERROR: " + text);
+}
+
+function isFiniteNumber(value) {
+    return typeof value === "number" && isFinite(value);
+}
+
+function isFiniteInteger(value) {
+    return isFiniteNumber(value) && Math.floor(value) === value;
+}
+
+function validateScreenshotSize(img, label) {
+    if (img == null || typeof img.getWidth !== "function" || typeof img.getHeight !== "function") {
+        throw makeGateError("截图对象不可用 @" + label);
+    }
+
+    let width = img.getWidth();
+    let height = img.getHeight();
+
+    if (width !== EXPECTED_WIDTH || height !== EXPECTED_HEIGHT) {
+        throw makeGateError("截图尺寸不是 720x1280，实际 " + width + "x" + height + " @" + label);
+    }
+
+    return { width: width, height: height };
+}
+
+function isPointInsideRegion(x, y, region) {
+    return isFiniteInteger(x) && isFiniteInteger(y) &&
+        x >= region[0] && x <= region[2] &&
+        y >= region[1] && y <= region[3];
+}
+
+function isRectInsideRegion(left, top, right, bottom, region) {
+    return isFiniteInteger(left) && isFiniteInteger(top) &&
+        isFiniteInteger(right) && isFiniteInteger(bottom) &&
+        left < right && top < bottom &&
+        left >= region[0] && top >= region[1] &&
+        right <= region[2] && bottom <= region[3];
+}
+
+function readBoundsLocal(bounds) {
+    if (bounds == null) {
+        return null;
+    }
+
+    try {
+        let left = bounds.left;
+        let top = bounds.top;
+        let right = bounds.right;
+        let bottom = bounds.bottom;
+
+        if (!isFiniteNumber(left) || !isFiniteNumber(top) ||
+            !isFiniteNumber(right) || !isFiniteNumber(bottom)) {
+            return null;
+        }
+
+        return {
+            left: Math.floor(left),
+            top: Math.floor(top),
+            right: Math.floor(right),
+            bottom: Math.floor(bottom)
+        };
+    } catch (eBounds) {
+        return null;
+    }
 }
 
 function writeResultFile() {
@@ -90,40 +200,261 @@ function saveShot(img, label) {
 function takeShot() {
     let img = imageTools.captureScreenOnce();
     if (img == null) {
-        throw new Error("截图返回空");
+        throw makeGateError("截图返回空");
     }
     return img;
 }
 
-function ocrCrop(session, img, region, label) {
-    if (session == null || img == null) {
-        return [];
-    }
-
+function observeOcrCrop(img, region, label) {
+    let session = null;
     let crop = null;
     let texts = [];
+    let detectError = null;
+    let releaseErrors = [];
 
     try {
+        if (ocrTools == null || typeof ocrTools.create !== "function") {
+            throw new Error("OCR 模块不可用");
+        }
+        session = ocrTools.create();
         crop = images.clip(img, region[0], region[1], region[2], region[3]);
         if (crop == null) {
             throw new Error("images.clip 返回空");
         }
         flowResult.counts.ocrDetectCalls++;
         let results = session.detect(crop);
+        if (!Array.isArray(results)) {
+            throw new Error("OCR 返回值不是数组");
+        }
         for (let i = 0; i < results.length; i++) {
             texts.push(String(results[i].text));
         }
-        flowResult.ocr.push({ label: label, region: region, texts: texts });
         log("[MAIN] OCR " + label + " count=" + results.length + " texts=" + texts.join(" | "));
     } catch (eOcr) {
+        detectError = eOcr;
         logError("OCR 裁剪识别失败 " + label, eOcr);
     } finally {
         if (crop != null) {
-            crop.recycle();
+            try {
+                crop.recycle();
+            } catch (eCropRelease) {
+                releaseErrors.push("crop.recycle: " + eCropRelease);
+            }
+        }
+        if (session != null) {
+            try {
+                session.release();
+            } catch (eSessionRelease) {
+                releaseErrors.push("session.release: " + eSessionRelease);
+            }
         }
     }
 
-    return texts;
+    if (releaseErrors.length > 0) {
+        logError("OCR 资源释放失败 " + label, releaseErrors.join("; "));
+    }
+
+    flowResult.ocr.push({
+        label: label,
+        region: region,
+        texts: texts,
+        detectError: detectError != null ? String(detectError) : null,
+        releaseErrors: releaseErrors
+    });
+
+    return {
+        texts: texts,
+        detectError: detectError,
+        releaseErrors: releaseErrors
+    };
+}
+
+// 统一的按钮安全门禁：只读定位 + OCR 精确文本/文字框 + 资源释放；不点击。
+function gateButtonByFreshImage(img, buttonName, label) {
+    let rule = BUTTON_RULES[buttonName];
+
+    if (rule == null) {
+        throw makeGateError("按钮规则不存在: " + buttonName);
+    }
+
+    validateScreenshotSize(img, label);
+
+    let found = buttonTools.find(img, buttonName);
+
+    if (found == null || found.found !== true) {
+        throw makeGateError("找色未命中 [" + buttonName + "] @" + label);
+    }
+
+    if (found.clicked !== false) {
+        throw makeGateError("buttonTools.find 返回了非只读 clicked=" + found.clicked + " [" + buttonName + "]");
+    }
+
+    if (!isFiniteInteger(found.x) || !isFiniteInteger(found.y)) {
+        throw makeGateError("找色坐标不是整数 [" + buttonName + "] x=" + found.x + " y=" + found.y);
+    }
+
+    if (!isPointInsideRegion(found.x, found.y, rule.clickRegion)) {
+        throw makeGateError("找色坐标越界 [" + buttonName + "] (" + found.x + "," + found.y + ") 不在 " + rule.clickRegion.join(","));
+    }
+
+    let session = null;
+    let crop = null;
+    let ocrResults = null;
+    let detectError = null;
+    let releaseErrors = [];
+
+    try {
+        session = ocrTools.create();
+        crop = images.clip(img, rule.ocrRegion[0], rule.ocrRegion[1], rule.ocrRegion[2], rule.ocrRegion[3]);
+        if (crop == null) {
+            throw new Error("images.clip 返回空");
+        }
+        flowResult.counts.ocrDetectCalls++;
+        ocrResults = session.detect(crop);
+        if (!Array.isArray(ocrResults)) {
+            throw new Error("OCR 返回值不是数组");
+        }
+    } catch (eDetect) {
+        detectError = eDetect;
+    } finally {
+        if (crop != null) {
+            try {
+                crop.recycle();
+            } catch (eCropRelease) {
+                releaseErrors.push("crop.recycle: " + eCropRelease);
+            }
+        }
+        if (session != null) {
+            try {
+                session.release();
+            } catch (eSessionRelease) {
+                releaseErrors.push("session.release: " + eSessionRelease);
+            }
+        }
+    }
+
+    if (detectError != null) {
+        throw makeGateError("点击前 OCR 失败 [" + buttonName + "]: " + detectError);
+    }
+
+    if (releaseErrors.length > 0) {
+        throw makeGateError("点击前 OCR 资源释放失败 [" + buttonName + "]: " + releaseErrors.join("; "));
+    }
+
+    let rawTexts = [];
+    let matched = [];
+
+    for (let i = 0; i < ocrResults.length; i++) {
+        let item = ocrResults[i];
+        let text = String(item.text);
+        rawTexts.push(text);
+
+        if (rule.allowedTexts.indexOf(text) >= 0) {
+            let local = readBoundsLocal(item.bounds);
+            if (local == null) {
+                throw makeGateError("OCR 目标文字框异常 [" + buttonName + "] text=" + text);
+            }
+            let screenLeft = rule.ocrRegion[0] + local.left;
+            let screenTop = rule.ocrRegion[1] + local.top;
+            let screenRight = rule.ocrRegion[0] + local.right;
+            let screenBottom = rule.ocrRegion[1] + local.bottom;
+
+            if (!isRectInsideRegion(screenLeft, screenTop, screenRight, screenBottom, rule.clickRegion)) {
+                throw makeGateError("OCR 文字框不在按钮内部 [" + buttonName + "] bounds=" +
+                    screenLeft + "," + screenTop + "," + screenRight + "," + screenBottom);
+            }
+
+            matched.push({
+                text: text,
+                screenBounds: [screenLeft, screenTop, screenRight, screenBottom]
+            });
+        }
+    }
+
+    log("[MAIN] 点击前 OCR [" + label + "] count=" + ocrResults.length + " texts=" + rawTexts.join(" | "));
+    flowResult.ocr.push({
+        label: "gate-" + label,
+        region: rule.ocrRegion,
+        texts: rawTexts,
+        detectError: null,
+        releaseErrors: []
+    });
+
+    if (matched.length !== 1) {
+        throw makeGateError("OCR 目标文字精确唯一命中失败 [" + buttonName + "] matchCount=" + matched.length +
+            " rawTexts=" + rawTexts.join(" | "));
+    }
+
+    logStep("安全门禁通过: 按钮=" + buttonName + " 找色=(" + found.x + "," + found.y + ") OCR=" + matched[0].text +
+        " 文字框=" + matched[0].screenBounds.join(","));
+
+    return {
+        buttonName: buttonName,
+        label: label,
+        x: found.x,
+        y: found.y,
+        ocrText: matched[0].text,
+        ocrScreenBounds: matched[0].screenBounds,
+        imageWidth: img.getWidth(),
+        imageHeight: img.getHeight()
+    };
+}
+
+// 唯一受控点击入口：先通过按钮安全门禁，再核对前台包名，最后只调用 inputTools 一次。
+function controlledClick(img, buttonName, label) {
+    let gate = gateButtonByFreshImage(img, buttonName, label);
+    let rule = BUTTON_RULES[buttonName];
+    let packageNow = null;
+    let packageError = null;
+
+    try {
+        packageNow = currentPackage();
+    } catch (ePackage) {
+        packageError = ePackage;
+    }
+
+    if (packageError != null || packageNow !== TARGET_PACKAGE) {
+        throw makeGateError("点击前前台包名门禁失败 [" + buttonName + "] package=" + packageNow +
+            " error=" + packageError);
+    }
+
+    let clickResult = null;
+    let clickError = null;
+
+    try {
+        flowResult.counts.inputToolsCallCount++;
+        clickResult = inputTools(gate.x, gate.y);
+    } catch (eClick) {
+        clickError = eClick;
+    }
+
+    flowResult.counts[rule.clickCountKey]++;
+
+    flowResult.gates.push({
+        button: buttonName,
+        label: label,
+        x: gate.x,
+        y: gate.y,
+        ocrText: gate.ocrText,
+        ocrScreenBounds: gate.ocrScreenBounds,
+        imageSize: gate.imageWidth + "x" + gate.imageHeight,
+        packageAtClick: packageNow,
+        clickResult: clickResult,
+        clickError: clickError != null ? String(clickError) : null
+    });
+
+    logStep("受控点击 [" + buttonName + "] x=" + gate.x + " y=" + gate.y +
+        " package=" + packageNow + " result=" + clickResult +
+        " error=" + (clickError != null ? String(clickError) : "null"));
+
+    return {
+        clicked: clickError == null && clickResult === true,
+        clickResult: clickResult,
+        clickError: clickError,
+        x: gate.x,
+        y: gate.y,
+        ocrText: gate.ocrText
+    };
 }
 
 function isAgeTipBluePixel(pixel) {
@@ -157,6 +488,7 @@ function isAgeTipVisible(img) {
 function waitForEnterButton() {
     for (let i = 0; i <= ENTER_BUTTON_WAIT_POLLS; i++) {
         let img = takeShot();
+        validateScreenshotSize(img, "enter-wait-" + i);
         let found = buttonTools.find(img, "进入游戏");
 
         if (found.found === true) {
@@ -176,11 +508,13 @@ function waitForEnterButton() {
 function waitForAgeTipGone() {
     for (let i = 1; i <= AGE_POLL_MAX; i++) {
         let img = takeShot();
+        validateScreenshotSize(img, "age-poll-" + i);
         let visible = isAgeTipVisible(img);
         logStep("适龄提示轮询 #" + i + " visible=" + visible);
 
         if (visible !== true) {
             saveShot(img, "age-tip-gone");
+            flowResult.businessState.enterAgeTipGone = true;
             return img;
         }
 
@@ -193,6 +527,7 @@ function waitForAgeTipGone() {
 function findExtraRewardWithRetries() {
     for (let i = 0; i <= EXTRA_NOT_FOUND_RETRIES; i++) {
         let img = takeShot();
+        validateScreenshotSize(img, "extra-find-" + i);
         let found = buttonTools.find(img, "获得额外奖励");
 
         if (found.found === true) {
@@ -214,6 +549,7 @@ function findExtraRewardWithRetries() {
 function findFreeWithRetries() {
     for (let i = 0; i <= FREE_RETRY_COUNT; i++) {
         let img = takeShot();
+        validateScreenshotSize(img, "free-find-" + i);
         let found = buttonTools.find(img, "免费");
 
         if (found.found === true) {
@@ -230,12 +566,16 @@ function findFreeWithRetries() {
     return { img: null, found: null };
 }
 
+function isGateError(e) {
+    return e != null && String(e).indexOf("[GATE]") >= 0;
+}
+
 function runMain() {
     imageTools = require("image.js");
     buttonTools = require("button.js");
     ocrTools = require("ocr.js");
+    inputTools = require("input.js");
     launchGame = require("app.js");
-    let ocrSession = null;
 
     try {
         logStep("步骤 1: 截图权限门禁");
@@ -262,12 +602,6 @@ function runMain() {
             return flowResult.status;
         }
 
-        try {
-            ocrSession = ocrTools.create();
-        } catch (eCreateOcr) {
-            logError("OCR 会话创建失败", eCreateOcr);
-        }
-
         logStep("步骤 3: 等待并查找「进入游戏」");
         let enterState = waitForEnterButton();
 
@@ -276,13 +610,9 @@ function runMain() {
             return flowResult.status;
         }
 
+        let enterAfter2sImg = null;
         saveShot(enterState.img, "enter-before");
-        ocrCrop(ocrSession, enterState.img, [260, 890, 200, 76], "enter-before");
-
-        let enterClick = buttonTools.click(enterState.img, "进入游戏");
-        flowResult.counts.enterClickCount++;
-        logStep("点击「进入游戏」结果: clicked=" + enterClick.clicked + ", x=" + enterClick.x + ", y=" + enterClick.y);
-
+        let enterClick = controlledClick(enterState.img, "进入游戏", "enter-before");
         if (enterClick.clicked !== true) {
             flowResult.status = "ENTER_CLICK_FAILED";
             return flowResult.status;
@@ -290,8 +620,8 @@ function runMain() {
 
         let clickStartMs = Date.now();
         sleep(AFTER_CLICK_SHOT_MS);
-        let enterAfterImg = takeShot();
-        saveShot(enterAfterImg, "enter-after-2s");
+        enterAfter2sImg = takeShot();
+        saveShot(enterAfter2sImg, "enter-after-2s");
 
         let elapsed = Date.now() - clickStartMs;
         if (elapsed < ENTER_POST_WAIT_MS) {
@@ -315,12 +645,7 @@ function runMain() {
         }
 
         saveShot(extraState.img, "extra-reward-before");
-        ocrCrop(ocrSession, extraState.img, [100, 850, 250, 120], "extra-reward-before");
-
-        let extraClick = buttonTools.click(extraState.img, "获得额外奖励");
-        flowResult.counts.extraClickCount++;
-        logStep("点击「获得额外奖励」结果: clicked=" + extraClick.clicked + ", x=" + extraClick.x + ", y=" + extraClick.y);
-
+        let extraClick = controlledClick(extraState.img, "获得额外奖励", "extra-reward-before");
         if (extraClick.clicked !== true) {
             flowResult.status = "EXTRA_REWARD_CLICK_FAILED";
             return flowResult.status;
@@ -329,24 +654,38 @@ function runMain() {
         sleep(AFTER_CLICK_SHOT_MS);
         let extraAfterImg = takeShot();
         saveShot(extraAfterImg, "extra-reward-after-2s");
-        ocrCrop(ocrSession, extraAfterImg, [70, 280, 580, 700], "extra-reward-after-2s");
+        let extraAfterObs = observeOcrCrop(extraAfterImg, [70, 280, 580, 700], "extra-reward-after-2s");
 
-        logStep("步骤 5: 查找「免费」按钮");
+        let extraPopupTextConfirmed = false;
+        for (let i = 0; i < extraAfterObs.texts.length; i++) {
+            let t = String(extraAfterObs.texts[i]);
+            if (t.indexOf("额外奖励") >= 0 || t === "免费") {
+                extraPopupTextConfirmed = true;
+            }
+        }
+
+        let extraPopupConfirmed = extraAfterObs.detectError == null &&
+            extraAfterObs.releaseErrors.length === 0 &&
+            extraPopupTextConfirmed;
+
+        flowResult.businessState.extraPopupConfirmed = extraPopupConfirmed;
+        logStep("点击「获得额外奖励」后弹窗确认: " + extraPopupConfirmed);
+
+        if (extraPopupConfirmed !== true) {
+            flowResult.status = "EXTRA_REWARD_POPUP_UNCONFIRMED";
+            return flowResult.status;
+        }
+
+        logStep("步骤 5: 查找并确认「免费」按钮");
         let freeState = findFreeWithRetries();
 
         if (freeState.found == null) {
-            saveShot(extraAfterImg, "extra-reward-free-not-found");
             flowResult.status = "FREE_BUTTON_NOT_FOUND";
             return flowResult.status;
         }
 
         saveShot(freeState.img, "free-before");
-        ocrCrop(ocrSession, freeState.img, [280, 820, 160, 90], "free-before");
-
-        let freeClick = buttonTools.click(freeState.img, "免费");
-        flowResult.counts.freeClickCount++;
-        logStep("点击「免费」结果: clicked=" + freeClick.clicked + ", x=" + freeClick.x + ", y=" + freeClick.y);
-
+        let freeClick = controlledClick(freeState.img, "免费", "free-before");
         if (freeClick.clicked !== true) {
             flowResult.status = "FREE_CLICK_FAILED";
             return flowResult.status;
@@ -355,23 +694,48 @@ function runMain() {
         sleep(AFTER_CLICK_SHOT_MS);
         let freeAfterImg = takeShot();
         saveShot(freeAfterImg, "free-after-2s");
-        ocrCrop(ocrSession, freeAfterImg, [0, 250, 720, 850], "free-after-2s");
+        let freeAfterObs = observeOcrCrop(freeAfterImg, [0, 150, 720, 1080], "free-after-2s");
 
-        flowResult.status = "FLOW_SUCCESS";
+        let receivedRewardText = false;
+        let currencyTexts = [];
+
+        for (let i = 0; i < freeAfterObs.texts.length; i++) {
+            let t = String(freeAfterObs.texts[i]).trim();
+            if (t === "收到了奖励") {
+                receivedRewardText = true;
+            }
+            if (/^[0-9.]+[AB]$/.test(t)) {
+                currencyTexts.push(t);
+            }
+        }
+
+        let postFreeConfirmed = freeAfterObs.detectError == null &&
+            freeAfterObs.releaseErrors.length === 0 &&
+            receivedRewardText === true;
+
+        flowResult.businessState.freePostRewardConfirmed = postFreeConfirmed;
+        flowResult.businessState.freePostReceivedRewardText = receivedRewardText;
+        flowResult.businessState.freePostCurrencyTexts = currencyTexts;
+        flowResult.businessState.requiresManualReview = postFreeConfirmed !== true;
+
+        if (postFreeConfirmed === true) {
+            flowResult.status = "FLOW_SUCCESS";
+        } else {
+            flowResult.status = "POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW";
+            logStep("免费点击后 OCR 未能确认「收到了奖励」，标记待人工复核");
+        }
+
         return flowResult.status;
     } catch (eMain) {
         logError("流程未捕获异常", eMain);
-        flowResult.status = "MAIN_ERROR";
+        if (isGateError(eMain)) {
+            flowResult.counts.clicksBlockedByGate++;
+            flowResult.status = "SAFETY_GATE_BLOCKED";
+        } else {
+            flowResult.status = "MAIN_ERROR";
+        }
         return flowResult.status;
     } finally {
-        if (ocrSession != null) {
-            try {
-                ocrSession.release();
-                logStep("OCR 会话已释放");
-            } catch (eRelease) {
-                logError("OCR 释放失败", eRelease);
-            }
-        }
         flowResult.endedAt = new Date().toISOString();
         writeResultFile();
         log("[MAIN] FLOW_RESULT: " + JSON.stringify(flowResult));

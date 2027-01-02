@@ -1,9 +1,9 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.66",
-  "revision_name": "获得额外奖励/免费命名按钮封装与真机端到端流程成功：进入游戏→5秒轮询适龄提示消失→获得额外奖励（未出现1秒重试最多3次）→免费，点击前后2秒截图与OCR确认生效",
-  "previous_revision": "3.4.64",
-  "previous_revision_name": "当前安装游戏版本与包信息只读核验：MCP api_docs/mcp_docs已核，MCP shell dumpsys因无DUMP权限失败；ADB只读查询成功：包存在installed=true，versionName=17.1.0，versionCode=65，与3.4.63 TapTap公开记录17.1.0(65)相同；仅版本匹配不推断规则/入口行为，奖励入口点击仍不批准",
+  "revision": "3.4.67",
+  "revision_name": "Phase 3.4.67 三按钮实战流程安全门禁恢复与历史截图离线回归",
+  "previous_revision": "3.4.66",
+  "previous_revision_name": "Phase 3.4.66 获得额外奖励/免费命名按钮封装与完整实战流程",
   "previous_status": "INSTALLED_GAME_VERSION_READONLY_AUDIT_COMPLETED_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
   "status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
@@ -4917,8 +4917,8 @@
       "x": 231,
       "y": 917,
       "point": {
-        "x": 231.0,
-        "y": 917.0
+        "x": 231,
+        "y": 917
       },
       "error": null,
       "region": [
@@ -5192,8 +5192,8 @@
       "x": 231,
       "y": 917,
       "point": {
-        "x": 231.0,
-        "y": 917.0
+        "x": 231,
+        "y": 917
       },
       "error": null,
       "expected_exact": {
@@ -19480,7 +19480,7 @@
           "meanAbsPerChannel": 51.6159,
           "maxChannelDiff": 255,
           "pixelsAllChannelsEqual": 0,
-          "exactRatio": 0.0,
+          "exactRatio": 0,
           "pixelsMaxChannelDiffGt20": 4724,
           "ratioGt20": 0.981101,
           "pixelsMaxChannelDiffGt40": 4223,
@@ -111663,9 +111663,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -111685,9 +111685,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -111707,9 +111707,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -111733,16 +111733,16 @@
             ]
           ],
           "exact_expected_rgb_count": 12,
-          "exact_expected_rgb_ratio": 1.0
+          "exact_expected_rgb_ratio": 1
         },
         "negative_stats": {
           "r": {
             "min": 98,
             "max": 98,
             "range": 0,
-            "mean": 98.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 98,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               98,
               98,
@@ -111760,9 +111760,9 @@
             "min": 78,
             "max": 78,
             "range": 0,
-            "mean": 78.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 78,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               78,
               78,
@@ -111780,9 +111780,9 @@
             "min": 48,
             "max": 48,
             "range": 0,
-            "mean": 48.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 48,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               48,
               48,
@@ -111804,7 +111804,7 @@
             ]
           ],
           "exact_expected_rgb_count": 0,
-          "exact_expected_rgb_ratio": 0.0
+          "exact_expected_rgb_ratio": 0
         },
         "overlap_and_difference": {
           "exact_rgb_tuple_overlap": [],
@@ -111880,9 +111880,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -111902,9 +111902,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -111924,9 +111924,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -111950,16 +111950,16 @@
             ]
           ],
           "exact_expected_rgb_count": 12,
-          "exact_expected_rgb_ratio": 1.0
+          "exact_expected_rgb_ratio": 1
         },
         "negative_stats": {
           "r": {
             "min": 190,
             "max": 190,
             "range": 0,
-            "mean": 190.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 190,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               190,
               190,
@@ -111977,9 +111977,9 @@
             "min": 169,
             "max": 169,
             "range": 0,
-            "mean": 169.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 169,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               169,
               169,
@@ -111997,9 +111997,9 @@
             "min": 94,
             "max": 94,
             "range": 0,
-            "mean": 94.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 94,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               94,
               94,
@@ -112021,7 +112021,7 @@
             ]
           ],
           "exact_expected_rgb_count": 0,
-          "exact_expected_rgb_ratio": 0.0
+          "exact_expected_rgb_ratio": 0
         },
         "overlap_and_difference": {
           "exact_rgb_tuple_overlap": [],
@@ -112097,9 +112097,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -112119,9 +112119,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -112141,9 +112141,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -112167,16 +112167,16 @@
             ]
           ],
           "exact_expected_rgb_count": 12,
-          "exact_expected_rgb_ratio": 1.0
+          "exact_expected_rgb_ratio": 1
         },
         "negative_stats": {
           "r": {
             "min": 71,
             "max": 71,
             "range": 0,
-            "mean": 71.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 71,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               71,
               71,
@@ -112194,9 +112194,9 @@
             "min": 51,
             "max": 51,
             "range": 0,
-            "mean": 51.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 51,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               51,
               51,
@@ -112214,9 +112214,9 @@
             "min": 35,
             "max": 35,
             "range": 0,
-            "mean": 35.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 35,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               35,
               35,
@@ -112238,7 +112238,7 @@
             ]
           ],
           "exact_expected_rgb_count": 0,
-          "exact_expected_rgb_ratio": 0.0
+          "exact_expected_rgb_ratio": 0
         },
         "overlap_and_difference": {
           "exact_rgb_tuple_overlap": [],
@@ -112314,9 +112314,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -112336,9 +112336,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -112358,9 +112358,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -112384,16 +112384,16 @@
             ]
           ],
           "exact_expected_rgb_count": 12,
-          "exact_expected_rgb_ratio": 1.0
+          "exact_expected_rgb_ratio": 1
         },
         "negative_stats": {
           "r": {
             "min": 86,
             "max": 86,
             "range": 0,
-            "mean": 86.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 86,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               86,
               86,
@@ -112411,9 +112411,9 @@
             "min": 66,
             "max": 66,
             "range": 0,
-            "mean": 66.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 66,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               66,
               66,
@@ -112431,9 +112431,9 @@
             "min": 42,
             "max": 42,
             "range": 0,
-            "mean": 42.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 42,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               42,
               42,
@@ -112455,7 +112455,7 @@
             ]
           ],
           "exact_expected_rgb_count": 0,
-          "exact_expected_rgb_ratio": 0.0
+          "exact_expected_rgb_ratio": 0
         },
         "overlap_and_difference": {
           "exact_rgb_tuple_overlap": [],
@@ -112531,9 +112531,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -112553,9 +112553,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -112575,9 +112575,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -112601,16 +112601,16 @@
             ]
           ],
           "exact_expected_rgb_count": 12,
-          "exact_expected_rgb_ratio": 1.0
+          "exact_expected_rgb_ratio": 1
         },
         "negative_stats": {
           "r": {
             "min": 98,
             "max": 98,
             "range": 0,
-            "mean": 98.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 98,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               98,
               98,
@@ -112628,9 +112628,9 @@
             "min": 78,
             "max": 78,
             "range": 0,
-            "mean": 78.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 78,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               78,
               78,
@@ -112648,9 +112648,9 @@
             "min": 48,
             "max": 48,
             "range": 0,
-            "mean": 48.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 48,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               48,
               48,
@@ -112672,7 +112672,7 @@
             ]
           ],
           "exact_expected_rgb_count": 0,
-          "exact_expected_rgb_ratio": 0.0
+          "exact_expected_rgb_ratio": 0
         },
         "overlap_and_difference": {
           "exact_rgb_tuple_overlap": [],
@@ -112748,9 +112748,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -112770,9 +112770,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -112792,9 +112792,9 @@
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -112818,16 +112818,16 @@
             ]
           ],
           "exact_expected_rgb_count": 12,
-          "exact_expected_rgb_ratio": 1.0
+          "exact_expected_rgb_ratio": 1
         },
         "negative_stats": {
           "r": {
             "min": 255,
             "max": 255,
             "range": 0,
-            "mean": 255.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 255,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               255,
               255,
@@ -112845,9 +112845,9 @@
             "min": 234,
             "max": 234,
             "range": 0,
-            "mean": 234.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 234,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               234,
               234,
@@ -112865,9 +112865,9 @@
             "min": 126,
             "max": 126,
             "range": 0,
-            "mean": 126.0,
-            "population_std": 0.0,
-            "sample_std": 0.0,
+            "mean": 126,
+            "population_std": 0,
+            "sample_std": 0,
             "values_in_sample_order": [
               126,
               126,
@@ -112889,7 +112889,7 @@
             ]
           ],
           "exact_expected_rgb_count": 0,
-          "exact_expected_rgb_ratio": 0.0
+          "exact_expected_rgb_ratio": 0
         },
         "overlap_and_difference": {
           "exact_rgb_tuple_overlap": [],
@@ -112949,10 +112949,10 @@
       "total_pixel_samples": 132,
       "positive_pixels_exact_ffffff_count": 72,
       "positive_pixels_total": 72,
-      "positive_pixels_exact_ffffff_ratio": 1.0,
+      "positive_pixels_exact_ffffff_ratio": 1,
       "negative_pixels_exact_ffffff_count": 0,
       "negative_pixels_total": 60,
-      "negative_pixels_exact_ffffff_ratio": 0.0,
+      "negative_pixels_exact_ffffff_ratio": 0,
       "positive_unique_six_point_rgb_vectors_count": 1,
       "negative_unique_six_point_rgb_vectors_count": 1,
       "positive_within_class_six_point_vector_identical": true,
@@ -151656,5 +151656,366 @@
     "evidence_commit_sha": "5223632dbf6af032cea936cb06efb319754293db",
     "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/87d52bf50757bfc9b6962b01db04439183d01b18...5223632dbf6af032cea936cb06efb319754293db",
     "generated_at": "2027-01-02T13:35:00Z"
+  },
+  "phase_3467_three_button_click_safety_gates": {
+    "phase": "3.4.67",
+    "name": "三按钮实战流程点击安全门禁恢复与历史截图离线回归",
+    "status": "OFFLINE_REGRESSION_PASS_ARCHIVED_PENDING_REVIEW",
+    "archive_status": "ARCHIVED_PENDING_CHATGPT_REVIEW",
+    "verdict": "main.js 恢复每次点击前包名/新鲜截图720x1280/按钮只读定位/OCR精确语文与文字框/资源释放/统一inputTools单次点击门禁；设备真实输入0次；设备端归档截图Rhino离线正负向与Node vm安全门禁18项全部通过",
+    "authorization_basis": "ChatGPT 独立复核 Phase 3.4.66 后下发 Phase 3.4.67 任务书：归档PASS、真机功能PASS、生产安全性NEEDS CHANGES；要求只读改 main.js，保留已跑通流程，不点游戏、不真实设备输入，使用 Phase 3.4.66 归档截图做离线回归",
+    "baseline_head": "deef0fe82196e8376e550217271f74a0c3e6b0e7",
+    "device": {
+      "adb": "C:\\Program Files\\Netease\\MuMu\\nx_main\\adb.exe",
+      "serial": "127.0.0.1:16384",
+      "package": "com.ninestudio.qycs.cn",
+      "screen": "720x1280",
+      "engine": "Bot.js Pro 1.0.5 / Rhino first-gen"
+    },
+    "execution_boundaries": {
+      "device_real_game_launch": false,
+      "device_real_game_input_calls": 0,
+      "adb_input_calls": 0,
+      "device_script_execution": "Rhino 离线脚本仅读取设备端归档 PNG 并执行 buttonTools.find / OCR，无点击、无启动游戏",
+      "device_file_write": "仅将本地新版 main.js 覆盖写入设备 /storage/emulated/0/botjs/mcp/main.js 以保持设备端与仓库一致，写入后未执行 main.js",
+      "archived-images": [
+        "enter-before.png",
+        "extra-reward-before.png",
+        "extra-reward-after-2s.png",
+        "free-before.png",
+        "free-after-2s.png"
+      ]
+    },
+    "production_files_after": {
+      "main.js": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf",
+      "button.js": "57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142",
+      "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+      "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+      "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+      "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+    },
+    "device_files_sha256_verified": {
+      "main.js": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf",
+      "button.js": "57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142",
+      "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+      "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+      "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+      "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+      "all_match_local": true
+    },
+    "changes": {
+      "main.js": [
+        "新增 EXPECTED_WIDTH=720 / EXPECTED_HEIGHT=1280 与 BUTTON_RULES 表：进入游戏、获得额外奖励、免费 的内区、OCR裁剪区、允许文字和点击计数键",
+        "新增 flowResult.gates、flowResult.businessState、flowResult.counts.inputToolsCallCount 与 clicksBlockedByGate",
+        "新增 makeGateError / validateScreenshotSize / isPointInsideRegion / isRectInsideRegion / readBoundsLocal / observeOcrCrop / gateButtonByFreshImage / controlledClick / isGateError",
+        "gateButtonByFreshImage：截图尺寸检查 → buttonTools.find 只读检查(found=true, clicked=false, 整数坐标且在内区) → OCR create+clip+detect → finally 回收裁剪图并释放会话 → 任何 detect/release 异常阻断 → 精确匹配允许文字且唯一命中 → OCR屏幕bounds必须在按钮内区",
+        "controlledClick：先过门禁，再 currentPackage() 复核目标包名，最后唯一调用 inputTools(gate.x, gate.y)；点击返回 false 或抛异常均不重试、不补点",
+        "移除 buttonTools.click 绕过路径；三个按钮全部改走 controlledClick",
+        "额外奖励点击后 OCR 确认弹窗含「额外奖励」或「免费」才继续，否则停止 EXTRA_REWARD_POPUP_UNCONFIRMED",
+        "免费点击后 OCR 确认「收到了奖励」才 FLOW_SUCCESS，否则 POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW 且 requiresManualReview=true"
+      ],
+      "README.md": "同步 9.3 当前 main.js 实战流程与 Phase 3.4.67 安全门禁、状态语义和离线回归结果",
+      "tests/phase-3.4.67-offline-safety-gates.js": "新增 Node vm + mock 离线安全门禁回归脚本（18 项）"
+    },
+    "button_rules": {
+      "进入游戏": {
+        "clickRegion_xyxy": [
+          256,
+          887,
+          464,
+          964
+        ],
+        "ocrRegion_xywh": [
+          260,
+          890,
+          200,
+          76
+        ],
+        "allowedTexts": [
+          "进入游戏"
+        ]
+      },
+      "获得额外奖励": {
+        "clickRegion_xyxy": [
+          130,
+          883,
+          332,
+          952
+        ],
+        "ocrRegion_xywh": [
+          100,
+          850,
+          250,
+          120
+        ],
+        "allowedTexts": [
+          "获得额外奖励",
+          "获得额外奖动"
+        ]
+      },
+      "免费": {
+        "clickRegion_xyxy": [
+          263,
+          833,
+          456,
+          893
+        ],
+        "ocrRegion_xywh": [
+          280,
+          820,
+          160,
+          90
+        ],
+        "allowedTexts": [
+          "免费"
+        ]
+      }
+    },
+    "static_audit": {
+      "node_check_passed": true,
+      "inputTools_lexical_call_sites": 1,
+      "inputTools_call_code": "clickResult = inputTools(gate.x, gate.y);",
+      "buttonTools_click_occurrences": 0,
+      "currentPackage_checks": [
+        "runMain 启动后检查前台包名",
+        "controlledClick 每次真实 inputTools 前再次检查前台包名"
+      ],
+      "retry_or_fallback_click_paths": 0,
+      "helper_templates_modified": false,
+      "extra_production_modules_added": false
+    },
+    "rhino_offline_validation": {
+      "script_names": [
+        "phase-3467-offline-archived-frames",
+        "phase-3467-offline-ocr-post-states"
+      ],
+      "device_real_input_calls": 0,
+      "find_cases": [
+        {
+          "id": "P1",
+          "file": "enter-before.png",
+          "button": "进入游戏",
+          "found": true,
+          "clicked": false,
+          "x": 357,
+          "y": 928,
+          "pass": true
+        },
+        {
+          "id": "P2",
+          "file": "extra-reward-before.png",
+          "button": "获得额外奖励",
+          "found": true,
+          "clicked": false,
+          "x": 229,
+          "y": 922,
+          "pass": true
+        },
+        {
+          "id": "P3",
+          "file": "free-before.png",
+          "button": "免费",
+          "found": true,
+          "clicked": false,
+          "x": 358,
+          "y": 869,
+          "pass": true
+        },
+        {
+          "id": "P4",
+          "file": "extra-reward-after-2s.png",
+          "button": "免费",
+          "found": true,
+          "clicked": false,
+          "x": 358,
+          "y": 869,
+          "pass": true
+        },
+        {
+          "id": "N1",
+          "file": "free-after-2s.png",
+          "button": "进入游戏",
+          "found": false,
+          "clicked": false,
+          "pass": true
+        },
+        {
+          "id": "N2",
+          "file": "enter-before.png",
+          "button": "获得额外奖励",
+          "found": false,
+          "clicked": false,
+          "pass": true
+        },
+        {
+          "id": "N3",
+          "file": "extra-reward-before.png",
+          "button": "免费",
+          "found": false,
+          "clicked": false,
+          "pass": true
+        }
+      ],
+      "ocr_cases": [
+        {
+          "id": "O1",
+          "file": "enter-before.png",
+          "region": [
+            260,
+            890,
+            200,
+            76
+          ],
+          "text": "进入游戏",
+          "screenBounds": [
+            294,
+            908,
+            426,
+            945
+          ],
+          "allowed": true,
+          "pass": true
+        },
+        {
+          "id": "O2",
+          "file": "extra-reward-before.png",
+          "region": [
+            100,
+            850,
+            250,
+            120
+          ],
+          "text": "获得额外奖动",
+          "screenBounds": [
+            137,
+            897,
+            313,
+            930
+          ],
+          "allowed": true,
+          "note": "已知单一误识别别名",
+          "pass": true
+        },
+        {
+          "id": "O3",
+          "file": "free-before.png",
+          "region": [
+            280,
+            820,
+            160,
+            90
+          ],
+          "text": "免费",
+          "screenBounds": [
+            324,
+            851,
+            396,
+            879
+          ],
+          "allowed": true,
+          "pass": true
+        },
+        {
+          "id": "O4",
+          "file": "extra-reward-after-2s.png",
+          "region": [
+            70,
+            280,
+            580,
+            700
+          ],
+          "expectedContains": "免费",
+          "screenBounds": [
+            321,
+            851,
+            395,
+            882
+          ],
+          "fullTexts": [
+            "|额外奖励",
+            "1.28A",
+            "免费"
+          ],
+          "pass": true
+        },
+        {
+          "id": "O5",
+          "file": "free-after-2s.png",
+          "region": [
+            0,
+            150,
+            720,
+            1080
+          ],
+          "expectedContains": "收到了奖励",
+          "screenBounds": [
+            266,
+            217,
+            449,
+            256
+          ],
+          "fullTexts": [
+            "强化生命V5)",
+            "BJ",
+            "150",
+            "收到了奖励",
+            "活动",
+            "71.28A",
+            "2253.23",
+            "攻击カ",
+            "强化",
+            "153.23",
+            "O15",
+            "LV.5",
+            "生命",
+            "100",
+            "O7"
+          ],
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    "node_vm_offline": {
+      "command": "node D:\\botjs\\rhino\\tests\\phase-3.4.67-offline-safety-gates.js",
+      "test_file": "tests/phase-3.4.67-offline-safety-gates.js",
+      "total": 18,
+      "passed": 18,
+      "failed": 0,
+      "cases": [
+        "静态唯一输入点：只有一处 inputTools 调用，且不存在 buttonTools.click",
+        "正向全流程：三次点击各一次，OCR 与资源释放全部通过，业务状态确认成功",
+        "OCR 已知单一别名：获得额外奖动 允许通过",
+        "OCR 文字不匹配：门禁阻止点击，不调用 inputTools",
+        "OCR 多条命中：门禁阻止点击",
+        "OCR 文字框越界：门禁阻止点击",
+        "找色坐标越界：门禁阻止点击",
+        "找色返回 clicked=true：非只读结果立即阻断",
+        "截图尺寸不是 720x1280：门禁阻止点击",
+        "首次点击前包名不符：0 次 inputTools",
+        "免费点击前包名不符：只发生前两次点击，免费点击被门禁阻断",
+        "OCR 采集异常：不点击",
+        "OCR 裁剪图回收异常：不点击",
+        "OCR 会话释放异常：不点击",
+        "inputTools 返回 false：不重试、不补点，仅调用一次",
+        "inputTools 抛异常：不重试、不换 API，仅调用一次",
+        "免费点击后 OCR 未确认奖励：标记人工复核，不谎报 FLOW_SUCCESS",
+        "额外奖励点击后弹窗 OCR 未确认：不继续点击免费"
+      ],
+      "positive_order_assertion": "首次 inputTools 调用前已发生 ocrRelease，确认释放先于点击"
+    },
+    "known_limitations": [
+      "Phase 3.4.67 未执行设备真实游戏输入；新版 main.js 仅完成离线回归与文件同步，尚未在设备运行",
+      "OCR 仅允许「获得额外奖励」的单一已知误识别别名「获得额外奖动」；其他误识别会 fail-closed 停止等待人工复核",
+      "点击后业务状态依赖 OCR 区域与文字；OCR 未确认时流程返回待人工复核状态而非成功",
+      "下一步真机点击验证需等待 ChatGPT 独立复核本阶段结果并给出新任务书"
+    ],
+    "device_real_game_input_calls": 0,
+    "adb_input_calls": 0,
+    "generated_at": "2027-01-02T13:37:41.257Z",
+    "commit_sha": null,
+    "compare_url": null
   }
 }

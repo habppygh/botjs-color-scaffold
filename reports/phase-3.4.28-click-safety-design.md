@@ -6351,3 +6351,108 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - 「获得额外奖励」重试按“首次查找 + 3 次每秒重试”实现；本次在进入主界面后约第 4 秒命中「放置奖励」弹窗。
 - 此次真机流程直接使用了用户 2027-01-02 的实战测试授权，未执行 ChatGPT 早前任务书中的「左上奖励礼盒」点击；「奖励」入口仍不作固定前提。
 - **GitHub 证据提交 SHA**：`5223632dbf6af032cea936cb06efb319754293db`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/87d52bf50757bfc9b6962b01db04439183d01b18...5223632dbf6af032cea936cb06efb319754293db`；Compare 回填提交只补录本行与 JSON 的提交/Compare 字段，不改生产代码、截图或报告正文。
+
+---
+
+## 73. Phase 3.4.67 — 三按钮实战流程点击安全门禁恢复与历史截图离线回归
+
+### 73.1 阶段边界与执行声明
+
+- 前置基线：Phase 3.4.66 最终已推送 HEAD `deef0fe82196e8376e550217271f74a0c3e6b0e7`。
+- 授权依据：ChatGPT 独立复核 Phase 3.4.66 后判定「归档 PASS、真机功能 PASS、生产安全性 NEEDS CHANGES」，下发 Phase 3.4.67 任务书：只允许读取/修改 `main.js`、读取 `button.js`/`image.js`/`input.js`/`ocr.js`、使用 Phase 3.4.66 归档截图在 Rhino 中做离线 `buttonTools.find`/OCR 验证；禁止启动游戏、禁止真实设备输入、禁止 ADB 点击。
+- 本阶段实际设备真实游戏输入 **0 次**、ADB 点击 **0 次**、未启动游戏。设备端仅执行两段 Rhino 离线只读脚本（读取归档 PNG、`buttonTools.find`、OCR）。
+- 本阶段将新版 `main.js` 覆盖写入设备端 `/storage/emulated/0/botjs/mcp/main.js` 以消除设备与仓库漂移，写入后未执行 `main.js`。ADB `sha256sum` 实测设备端 7 个生产文件与本地仓库完全一致。
+
+### 73.2 `main.js` 安全门禁恢复内容
+
+保留 Phase 3.4.66 已真机跑通的业务流程、三个命名按钮模板与 `button.js` Helper，不新增生产模块、不改按钮模板。`main.js` 新增/恢复：
+
+1. **按钮规则表 `BUTTON_RULES`**：为 `进入游戏`、`获得额外奖励`、`免费` 分别固定点击有效内区 `clickRegion`、OCR 裁剪区 `ocrRegion` 与允许文字列表。
+2. **新鲜截图层门禁**：每次点击前重新截图，必须是 720×1280；不得复用历史坐标。
+3. **只读找色门禁**：`buttonTools.find(img, buttonName)` 必须返回 `found=true`、`clicked=false`，坐标必须是整数且位于该按钮 `clickRegion` 内；`buttonTools.find` 仅做只读识别。
+4. **OCR 作为点击前门禁**：
+   - `进入游戏` 只允许精确文字「进入游戏」；
+   - `获得额外奖励` 只允许精确文字「获得额外奖励」或 Phase 3.4.66 真机已记录的单一已知误识别别名「获得额外奖动」；
+   - `免费` 只允许精确文字「免费」；
+   - 必须唯一命中一条，且 OCR 返回的文字框换算为屏幕绝对坐标后必须落在对应按钮内区内；
+   - OCR 缺失、多条命中、文字框越界、OCR 抛异常均阻断点击。
+5. **点击前资源释放门禁**：`gateButtonByFreshImage` 的 `finally` 必须 `crop.recycle()` 与 `session.release()`；任一释放异常转换为门禁错误并阻断点击。
+6. **点击前包名复核**：`controlledClick` 在真正调用输入前再次 `currentPackage()`，必须等于 `com.ninestudio.qycs.cn`，否则阻断。
+7. **唯一输入点与点击预算**：全文件仅一处 `inputTools(gate.x, gate.y)`；无 `buttonTools.click`、无第二处 `click()`、无补点路径；每个按钮最多一次真实输入；`inputTools` 返回 false 或抛异常均不重试、不补点。
+8. **点击后业务状态确认**：
+   - 保留进入游戏后 5 秒等待与适龄提示消失轮询；
+   - `获得额外奖励` 点击后 2 秒 OCR 弹窗区域必须确认出现「额外奖励」或「免费」才继续，否则 `EXTRA_REWARD_POPUP_UNCONFIRMED` 停止；
+   - `免费` 点击后 2 秒 OCR 必须确认出现「收到了奖励」，否则返回 `POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW` 且 `requiresManualReview=true`，不凭 `clicked=true` 宣布业务成功。
+9. **结构化审计字段**：`flowResult` 新增 `gates`、`businessState`、`counts.inputToolsCallCount`、`clicksBlockedByGate`；新增 `SAFETY_GATE_BLOCKED` 状态。
+
+**静态检查结果：**
+
+- `node --check main.js` 通过。
+- `inputTools(` 词法调用点数量 = **1**（`clickResult = inputTools(gate.x, gate.y);`）。
+- `buttonTools.click` 出现次数 = **0**。
+- `currentPackage()` 检查点：启动后 1 处 + `controlledClick` 每次真实输入前 1 处。
+
+### 73.3 设备端 Rhino 离线回归（归档截图，无点击）
+
+使用设备端 `.p3465` 的 Phase 3.4.66 归档截图，执行 `phase-3467-offline-archived-frames` 与 `phase-3467-offline-ocr-post-states`。全程无 `inputTools`、无 `buttonTools.click`、无游戏启动、无 ADB 输入。
+
+**按钮 find 正负向（7/7 通过）：**
+
+| 用例 | 图像 | 按钮 | 结果 | 坐标/说明 |
+|---|---|---|---|---|
+| P1 | `enter-before.png` | 进入游戏 | `found=true, clicked=false` | `(357,928)` |
+| P2 | `extra-reward-before.png` | 获得额外奖励 | `found=true, clicked=false` | `(229,922)` |
+| P3 | `free-before.png` | 免费 | `found=true, clicked=false` | `(358,869)` |
+| P4 | `extra-reward-after-2s.png` | 免费 | `found=true, clicked=false` | `(358,869)` |
+| N1 | `free-after-2s.png` | 进入游戏 | `found=false, clicked=false` | 正确负向 |
+| N2 | `enter-before.png` | 获得额外奖励 | `found=false, clicked=false` | 正确负向 |
+| N3 | `extra-reward-before.png` | 免费 | `found=false, clicked=false` | 正确负向 |
+
+**OCR 目标/别名/后状态（5/5 通过）：**
+
+| 用例 | 图像 | 裁剪区域 xywh | 识别结果与屏幕文字框 | 结论 |
+|---|---|---|---|---|
+| O1 | `enter-before.png` | `[260,890,200,76]` | `进入游戏` @ `[294,908,426,945]` | 精确命中，位于按钮内区 |
+| O2 | `extra-reward-before.png` | `[100,850,250,120]` | `获得额外奖动` @ `[137,897,313,930]` | 单一已知别名通过，位于按钮内区 |
+| O3 | `free-before.png` | `[280,820,160,90]` | `免费` @ `[324,851,396,879]` | 精确命中，位于按钮内区 |
+| O4 | `extra-reward-after-2s.png` | `[70,280,580,700]` | 3 项含 `免费` @ `[321,851,395,882]` | 额外奖励弹窗可确认 |
+| O5 | `free-after-2s.png` | `[0,150,720,1080]` | 15 项含 `收到了奖励` @ `[266,217,449,256]` | 免费点击后奖励可确认 |
+
+### 73.4 Node vm + mock 离线安全门禁回归（18 PASS / 0 FAIL）
+
+新增 `tests/phase-3.4.67-offline-safety-gates.js`，使用 Node 内置 `vm` 加载真实 `main.js` 源码并注入 mock（不碰设备），覆盖：
+
+| 类别 | 用例与预期 | 结果 |
+|---|---|---|
+| 静态唯一入口 | 仅 1 处 `inputTools(`，无 `buttonTools.click` | PASS |
+| 正向全流程 | 三次点击各 1 次、5 次 OCR 创建/释放、5 次裁剪回收、业务状态确认成功；首次 input 前已完成 ocrRelease | PASS |
+| OCR 别名 | 获得额外奖动允许通过并成功 | PASS |
+| OCR 负向 | 文字不匹配阻断、0 input；多条命中阻断；文字框越界阻断；OCR 抛异常阻断 | PASS |
+| 找色/截图负向 | 坐标越界阻断；`clicked=true` 阻断；截图非 720×1280 阻断 | PASS |
+| 包名门禁 | 首次点击前不符 0 input；免费点击前不符则前两次点击后停止，免费不点 | PASS |
+| 资源释放负向 | 裁剪图回收异常阻断；OCR 会话释放异常阻断；均 0 input | PASS |
+| 点击预算 | inputTools 返回 false 仅调用 1 次不重试；inputTools 抛异常仅调用 1 次不换 API | PASS |
+| 业务状态 | 免费后 OCR 未确认返回待人工复核且不谎报 FLOW_SUCCESS；额外奖励弹窗未确认不继续点免费 | PASS |
+
+命令：`node D:\botjs\rhino\tests\phase-3.4.67-offline-safety-gates.js`，实际输出 `SUMMARY: 18 PASS / 0 FAIL`。
+
+### 73.5 设备端与本地 7 文件哈希校验
+
+| 文件 | 本地 SHA-256 | 设备端 SHA-256 | 一致 |
+|---|---|---|---|
+| `main.js` | `813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf` | 同左 | 是 |
+| `button.js` | `57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142` | 同左 | 是 |
+| `app.js` | `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` | 同左 | 是 |
+| `auto.js` | `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` | 同左 | 是 |
+| `image.js` | `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` | 同左 | 是 |
+| `input.js` | `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` | 同左 | 是 |
+| `ocr.js` | `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` | 同左 | 是 |
+
+### 73.6 边界与待复核项
+
+- 本阶段未执行真实设备游戏输入；新版 `main.js` 已通过静态审计、设备端归档截图 Rhino 离线回归、Node vm 18 项安全门禁回归，但尚未在设备运行。
+- 已知 OCR 误识别别名仅保留「获得额外奖动」一条；若后续真机出现其他 OCR 变体，会按设计 fail-closed 停止并等待人工确认，不会绕过门禁点击。
+- 点击后业务结果必须由 OCR 确认；OCR 未确认时如实标记待人工复核。
+- 本阶段完成后按 ChatGPT 任务书停止，不自行启动下一轮真机测试，等待独立复核。
+
+**GitHub 证据提交 SHA**：PENDING_COMMIT_SHA；Compare：PENDING_COMPARE_URL。
