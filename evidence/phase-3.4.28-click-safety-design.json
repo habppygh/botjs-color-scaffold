@@ -8249,7 +8249,11 @@
       "durationMs": 30059,
       "status": "finished",
       "exception": null,
-      "raw_response_workspace": "p34351/main-run-response.json"
+      "raw_response_workspace": "p34351/main-run-response.json",
+      "started_at_utc8": "2027-01-02T12:12:40.003+08:00",
+      "finished_at_utc8": "2027-01-02T12:13:09.220+08:00",
+      "started_at_source": "MCP console first entry time 1798863160003 ms",
+      "finished_at_source": "MCP console last entry time 1798863189220 ms"
     },
     "runtime_sequence": {
       "package_before": "com.ninestudio.qycs.cn",

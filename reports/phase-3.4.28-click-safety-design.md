@@ -2875,7 +2875,7 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 
 ### 38.3 唯一一次运行过程
 
-- **MCP**：`engines op=run_file`，`executionId=10`、`scriptExecutionId=10`、`status=finished`、`durationMs=30059`、`exception=null`；原始响应 `p34351/main-run-response.json`。
+- **MCP**：`engines op=run_file`，`executionId=10`、`scriptExecutionId=10`、`status=finished`、`durationMs=30059`、`exception=null`；执行开始 `2027-01-02T12:12:40.003+08:00`、结束 `2027-01-02T12:13:09.220+08:00`（由 MCP console 首末条 time 1798863160003/1798863189220 ms 换算）；原始响应 `p34351/main-run-response.json`。
 - **进入时状态**：脚本内 `packageBefore=com.ninestudio.qycs.cn`、`activityBefore=com.cocos.game.AppActivity`；先等待 `5000ms`。
 - **截屏授权**：`imageTools.ensureScreenCapture()` 返回 `true`；现有 `auto.js` 自动点击系统截屏授权“立即开始”（系统授权弹窗不是游戏输入），授权后复查通过。
 - **点击前截图**：`imageTools.captureScreenOnce()` 一次生成 720×1280 新截图并保存到设备 `/storage/emulated/0/botjs/mcp/placement-reward-confirm-351-before.png`，拉回工作区 `p34351/placement-reward-confirm-before.png`；326807 bytes，SHA-256 `c0deb90c6c6d2e0e3623feabd4211714b321a46d922457dec00f38fdcd1dea30`。
