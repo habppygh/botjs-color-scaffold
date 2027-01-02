@@ -48,11 +48,13 @@ GitHub 仓库：https://github.com/habppygh/botjs-color-scaffold
 
 ---
 
-## 3. 七个 JS 文件分别干什么
+## 3. 九个 JS 文件分别干什么
 
 | 文件 | 作用 | 你什么时候需要改它 |
 |---|---|---|
-| `main.js` | **总入口**：串起「自动授权 → 启动 → 点击进入游戏 → 等 5 秒并轮询适龄提示消失 → 点击获得额外奖励 → 点击免费」的实战流程，并保存点击前后截图/OCR 证据 | 想改主流程时 |
+| `main.js` | **总入口**：串起「自动授权 → 启动 → 点击进入游戏 → 等 5 秒并轮询适龄提示消失 → 只读等待/点击获得额外奖励 → 点击免费」的完整实战流程，并保存点击前后截图/OCR 证据；门禁与 G2/G3 逻辑委托共享核心 `flow-core.js` | 想改主流程时 |
+| `flow-core.js` | **共享核心（Phase 3.4.71）**：按钮规则、截图/坐标/OCR 安全门禁、`controlledClick`、G2 查找与 G3「免费」流程；生产代码唯一 `inputTools(gate.x, gate.y)` 调用点 | 改门禁/共享业务逻辑时 |
+| `resume.js` | **安全续测入口（Phase 3.4.71）**：设备已停在放置奖励弹窗时只续做 G2「获得额外奖励」→ G3「免费」；不启动游戏、不发起授权、不执行 G1、不做 G2 30 秒等待 | 需要从当前弹窗续测时 |
 | `auto.js` | 自动点掉系统截图授权弹窗，拿到截图权限 | 一般不用改 |
 | `app.js` | 启动游戏：顶部配置应用名/包名/等待时间；先按名字启动，失败再按包名降级 | **换游戏时改这里** |
 | `input.js` | 坐标点击：调用官方 `click(x, y)`，只负责点，不负责找坐标 | 一般不用改 |
@@ -587,7 +589,7 @@ try {
 - 设备实测的返回数组每项包含 `text`、`confidence`、`bounds`（`android.graphics.Rect`）、`rotation`、`rotationConfidence`、`javaObject`；对裁剪图识别时 `bounds` 是裁剪图局部坐标。
 - 不增加置信度过滤、文字纠错、坐标转换，也不直接调用内置 `$ocr`。
 
-### 9.3 `main.js` 当前实战流程（Phase 3.4.66 真机跑通，Phase 3.4.67 已补安全门禁，Phase 3.4.70 已延长 G2 等待并加入精确别名）
+### 9.3 `main.js` 当前实战流程（Phase 3.4.66 真机跑通，Phase 3.4.67 已补安全门禁，Phase 3.4.70 已延长 G2 等待并加入精确别名，Phase 3.4.71 已拆分共享核心并新增续测入口）
 
 `main.js` 现在按以下顺序跑真实流程（720×1280）：
 
@@ -610,6 +612,14 @@ try {
 - `inputTools` 是唯一真实输入调用点；每个按钮最多点击一次，返回 false 或抛异常都不补点、不重试。
 
 Phase 3.4.66 真机结果：`FLOW_SUCCESS`，`enterClickCount=1`、`extraClickCount=1`、`freeClickCount=1`；点击「免费」后 2 秒截图出现「收到了奖励」、金币 71.28A、物品 ×7，货币由 4.26B 变为 4.33B。Phase 3.4.67 未执行设备输入（0 次），仅用归档截图做离线正负向和 Node vm 门禁回归，18 PASS / 0 FAIL。
+
+**Phase 3.4.71 共享核心 `flow-core.js` 与安全续测入口 `resume.js`：**
+
+- `flow-core.js`：把按钮规则 `BUTTON_RULES`、截图尺寸/坐标/OCR 门禁、`controlledClick`、G2 等待与 G3「免费」流程抽成共享核心，通过 `create(...)` 注入 `image/button/ocr/input` 模块；生产代码仍只有核心内唯一一处 `inputTools(gate.x, gate.y)` 调用，`buttonTools.click` 仍为 0 处。
+- `main.js`：完整流程入口保持不变，仍从截图权限 → 启动游戏 → G1「进入游戏」→ 适龄提示消失 → G2 30 秒只读等待 → G3 跑完整链路；内部改调 `flow-core.js`，按钮判断条件与原有行为不变。
+- `resume.js`：专用续测入口，设备已停在放置奖励弹窗时只做 G2「获得额外奖励」→ G3「免费」；不加载 `app.js`、不启动/重启游戏、不调用截图授权封装或 `auto.js`、不执行 G1、不等待适龄提示、不做 G2 30 秒等待、不自动回退 `main.js`。
+- 续测入口启动前先用第一代 `$images.getScreenCaptureOptions()` **只读**检查截图权限（`null`/非法返回/异常均 fail-closed 停止，不主动发起授权），再用 `currentPackage()` 确认前台包名；G2 只做一次新鲜截图只读 `buttonTools.find` 即时查找（未命中不等待、0 输入），弹窗确认后才查找 G3「免费」，点击上限为「获得额外奖励」1 次 + 「免费」1 次（进入游戏 0 次、确定 0 次、其他未知按钮 0 次）。
+- 离线回归：新增 `tests/phase-3.4.71-resume-g2-g3.js` 26 PASS / 0 FAIL，旧 `phase-3.4.70` 回归 20 PASS / 0 FAIL、`phase-3.4.67` 回归 18 PASS / 0 FAIL（合计 64 PASS / 0 FAIL；旧测试仅做最小 harness 适配以加载真实 `flow-core.js`，断言未放宽）。
 
 ---
 

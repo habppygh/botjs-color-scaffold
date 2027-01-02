@@ -9,6 +9,8 @@ let vm = require("vm");
 
 let repoRoot = path.resolve(__dirname, "..");
 let mainSource = fs.readFileSync(path.join(repoRoot, "main.js"), "utf8");
+let flowCoreSource = fs.readFileSync(path.join(repoRoot, "flow-core.js"), "utf8");
+let resumeSource = fs.readFileSync(path.join(repoRoot, "resume.js"), "utf8");
 
 let passCount = 0;
 let failCount = 0;
@@ -230,18 +232,26 @@ function makeRuntime(options) {
             pixel: function () { return 0; },
             clip: mockImagesClip
         },
-        java: javaStub,
-        require: function (name) {
-            if (name === "image.js") return mockImageTools;
-            if (name === "button.js") return mockButtonTools;
-            if (name === "ocr.js") return mockOcrTools;
-            if (name === "input.js") return mockInputTools;
-            if (name === "app.js") return mockLaunch;
-            throw new Error("unexpected require: " + name);
-        }
+        java: javaStub
     };
 
     let context = vm.createContext(sandbox);
+    let coreModule = { exports: {} };
+    sandbox.module = coreModule;
+    vm.runInContext(flowCoreSource, context, { filename: "flow-core.js" });
+    let realFlowCore = coreModule.exports;
+    sandbox.module = undefined;
+
+    sandbox.require = function (name) {
+        if (name === "image.js") return mockImageTools;
+        if (name === "button.js") return mockButtonTools;
+        if (name === "ocr.js") return mockOcrTools;
+        if (name === "input.js") return mockInputTools;
+        if (name === "app.js") return mockLaunch;
+        if (name === "flow-core.js") return realFlowCore;
+        throw new Error("unexpected require: " + name);
+    };
+
     vm.runInContext(mainSource, context, { filename: "main.js" });
 
     let status = null;
@@ -259,10 +269,11 @@ function makeRuntime(options) {
     };
 }
 
-test("静态唯一输入点：只有一处 inputTools 调用，且不存在 buttonTools.click", function () {
-    let inputMatches = mainSource.match(/inputTools\s*\(/g) || [];
-    assert(inputMatches.length === 1, "inputTools 调用点数量应为 1，实际 " + inputMatches.length);
-    assert(mainSource.indexOf("buttonTools.click") < 0, "main.js 不应出现 buttonTools.click");
+test("静态唯一输入点：全部生产代码只有一处 inputTools 调用，且不存在 buttonTools.click", function () {
+    let productionSource = mainSource + "\n" + flowCoreSource + "\n" + resumeSource;
+    let inputMatches = productionSource.match(/inputTools\s*\(/g) || [];
+    assert(inputMatches.length === 1, "全部生产代码 inputTools 调用点数量应为 1，实际 " + inputMatches.length);
+    assert(productionSource.indexOf("buttonTools.click") < 0, "生产代码不应出现 buttonTools.click");
 });
 
 test("正向全流程：三次点击各一次，OCR 与资源释放全部通过，业务状态确认成功", function () {

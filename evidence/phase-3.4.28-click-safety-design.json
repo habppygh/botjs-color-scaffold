@@ -1,10 +1,10 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.70",
-  "revision_name": "Phase 3.4.70 G2 慢加载等待窗口修复与 OCR 已知变体精确白名单（静态修改与离线回归）",
-  "previous_revision": "3.4.69",
-  "previous_revision_name": "Phase 3.4.69 放置奖励冷却结束后三按钮真机续测（加载窗口导致 G2 再次停止）",
-  "previous_status": "INSTALLED_GAME_VERSION_READONLY_AUDIT_COMPLETED_PENDING_REVIEW",
+  "revision": "3.4.71",
+  "revision_name": "Phase 3.4.71 安全续测入口 resume.js 与共享核心 flow-core.js（静态实现与离线验证）",
+  "previous_revision": "3.4.70",
+  "previous_revision_name": "Phase 3.4.70 G2 慢加载等待窗口修复与 OCR 已知变体精确白名单（静态修改与离线回归）",
+  "previous_status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
   "status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
   "verdict_scope": "READONLY_PACKAGE_INFO_AUDIT_COMPLETED_PACKAGE_INSTALLED_VERSION_17_1_0_CODE_65_MATCHES_PUBLIC_RECORD_NO_GAME_INPUT_REWARD_CLICK_STILL_NOT_APPROVED",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T17:14:48+08:00",
+  "generated_at": "2027-01-02T14:50:38.760Z",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -152543,5 +152543,167 @@
     "generated_at": "2027-01-02T14:39:52.110Z",
     "commit_sha": "b3df61742def2e7e8555a11ce284d42c68cfe45b",
     "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/1c277cef882df08d41227346588711f7dbe6f050...b3df61742def2e7e8555a11ce284d42c68cfe45b"
+  },
+  "phase_3471_resume_g2_g3_entry_and_offline_validation": {
+    "phase": "3.4.71",
+    "name": "安全续测入口 resume.js 与共享核心 flow-core.js",
+    "status": "STATIC_AND_OFFLINE_REGRESSION_PASSED_NO_DEVICE_INPUT",
+    "archive_status": "ARCHIVED_PENDING_CHATGPT_REVIEW",
+    "baseline_head": "a810958c081254084388dba17d56ca9b2410307a",
+    "scope": "按主 Agent Phase 3.4.71 任务书：新增共享核心 flow-core.js 与安全续测入口 resume.js，改写 main.js 调用共享核心；新增 tests/phase-3.4.71-resume-g2-g3.js；最小适配旧测试 harness 加载真实 flow-core.js；更新 README、报告与证据 JSON。本阶段不部署、不运行设备脚本、不启动/重启游戏、不执行任何真实输入；提交后停止，等待独立审核。",
+    "authorization_basis": "ChatGPT 对 Phase 3.4.70 独立复核 PASS；确认 main.js 固定从截图权限/启动游戏/G1 开始，不能直接运行续测；批准 Phase 3.4.71 静态实现与离线验证，未授权真实设备输入/部署/运行。",
+    "changes": {
+      "shared_core": {
+        "file": "flow-core.js",
+        "before": "按钮规则、门禁、controlledClick、G2/G3 逻辑全部内联在 main.js，无法安全复用做续测",
+        "after": "新增 flow-core.js 工厂 create(options)，原样迁入 BUTTON_RULES（含 Phase 3.4.70 精确白名单）、截图尺寸/整数坐标/内区/OCR 唯一命中/文字框/资源释放/包名门禁、controlledClick、findExtraRewardWithWait、findExtraRewardOnce、findFreeWithRetries、runExtraRewardAndFree(waitForExtra)、isGateError、writeResultFile",
+        "unique_input_call_site": "inputTools(gate.x, gate.y) 仍只有 1 处，位于 flow-core.js",
+        "button_tools_click_occurrences": 0,
+        "behavior_preserved": "完整流程 waitForExtra=true 仍为适龄提示消失后最多 30 秒每秒新鲜截图只读查询；续测 waitForExtra=false 只做一次即时只读 find"
+      },
+      "main_js": {
+        "before": "单文件包含 G1、G2/G3 与全部门禁",
+        "after": "保留截图权限/启动游戏/G1/适龄提示轮询，G2/G3 改调 flowCore.runExtraRewardAndFree(true)；完整流程顺序与行为不变"
+      },
+      "resume_js": {
+        "entry": "resume.js",
+        "allowed_modules": [
+          "image.js",
+          "button.js",
+          "ocr.js",
+          "input.js",
+          "flow-core.js"
+        ],
+        "forbidden_modules": [
+          "app.js",
+          "auto.js"
+        ],
+        "no_launch_game": true,
+        "no_ensure_screen_capture": true,
+        "no_g1": true,
+        "no_age_tip_wait": true,
+        "no_g2_30s_wait": true,
+        "no_fallback_to_main": true,
+        "permission_readonly_check": "$images.getScreenCaptureOptions()：仅接受非 null 对象为已授权；null、非对象/数组非法返回、API 缺失、查询异常全部 fail-closed 返回 SCREEN_CAPTURE_PERMISSION_FAILED；不调用 requestScreenCapture/ensureScreenCapture/auto.js",
+        "package_check": "currentPackage() 必须严格等于 com.ninestudio.qycs.cn，否则 PACKAGE_MISMATCH 并在截图前停止",
+        "flow": "flowCore.runExtraRewardAndFree(false)：G2 单次新鲜截图即时只读 find -> 原完整门禁 -> inputTools 最多 1 次 -> 2 秒后截图/OCR 确认额外奖励弹窗 -> 确认后才查 G3 免费 -> 原门禁 -> inputTools 最多 1 次 -> 2 秒后截图/OCR 确认收到了奖励",
+        "click_upper_bounds": {
+          "enter_game": 0,
+          "extra_reward": 1,
+          "free": 1,
+          "confirm": 0,
+          "top_left_gift": 0,
+          "unknown_buttons": 0,
+          "adb_input": 0
+        }
+      },
+      "old_test_harness_adaptation": {
+        "files": [
+          "tests/phase-3.4.67-offline-safety-gates.js",
+          "tests/phase-3.4.70-extra-reward-wait-and-ocr-alias.js"
+        ],
+        "reason": "main.js 改为 require('flow-core.js') 后，旧测试 mock require 不认识 flow-core.js，且静态唯一输入点只统计 main.js",
+        "change": "在 vm 中先执行真实 flow-core.js 并让 require('flow-core.js') 返回其 exports；静态 inputTools( 计数改为跨 main.js + flow-core.js + resume.js 统计，断言仍为 1 处且 buttonTools.click 为 0",
+        "assertions_relaxed": false
+      }
+    },
+    "offline_regression": {
+      "new_test_file": "tests/phase-3.4.71-resume-g2-g3.js",
+      "new_test_result": {
+        "pass": 26,
+        "fail": 0,
+        "summary": "26 PASS / 0 FAIL"
+      },
+      "new_test_coverage": [
+        "静态唯一输入入口：main.js+flow-core.js+resume.js 合计 1 处 inputTools(，0 处 buttonTools.click；resume.js 不 require app.js/auto.js、不调用 ensureScreenCapture",
+        "完整流程 main.js 仍执行 G1->G2->G3 并 FLOW_SUCCESS（3 次输入、enter/extra/free 各 1）",
+        "续测 resume.js 不调用 launchGame/ensureScreenCapture/G1，仅 G2->G3 各 1 次并 FLOW_SUCCESS（2 次输入、4 张新鲜截图、2 次 sleep(2000)、0 次 sleep(1000)）",
+        "续测 G2 OCR 精确文本 获得额外奖励 / 获得额外奖动 / 获得颜外奖励 均通过",
+        "续测 G2 OCR 近似文本 4 种全部阻断，0 输入",
+        "续测 G2 OCR 文字框越界阻断，0 输入",
+        "续测 G2 找色未命中只查 1 次立即停止并保存 extra-reward-not-found，0 输入",
+        "续测 G2 门禁复核找色未命中阻断，0 输入",
+        "续测前台包名错误在截图前 PACKAGE_MISMATCH，0 输入",
+        "续测截图权限未授权 fail-closed，不发起授权、不截图、0 输入",
+        "续测截图权限 API 缺失/查询异常/非法返回均 fail-closed，0 输入",
+        "续测 G2 OCR 会话释放失败阻断，0 输入",
+        "续测 G2 inputTools 返回 false/抛异常不重试不补点，仅 1 次输入",
+        "续测 G3 inputTools 返回 false 不重试不补点，总输入 2 次",
+        "续测 G2 弹窗未确认不继续 G3，免费查找/点击 0 次",
+        "续测 G3 后奖励未确认不得 FLOW_SUCCESS，标记人工复核且不补点",
+        "续测 G2/G3 点击前后 2 秒截图/OCR 顺序与门禁记录完整",
+        "续测截图尺寸异常立即阻断，0 输入"
+      ],
+      "old_test_3_4_70": {
+        "file": "tests/phase-3.4.70-extra-reward-wait-and-ocr-alias.js",
+        "pass": 20,
+        "fail": 0,
+        "summary": "20 PASS / 0 FAIL"
+      },
+      "old_test_3_4_67": {
+        "file": "tests/phase-3.4.67-offline-safety-gates.js",
+        "pass": 18,
+        "fail": 0,
+        "summary": "18 PASS / 0 FAIL"
+      },
+      "combined_result": {
+        "pass": 64,
+        "fail": 0
+      }
+    },
+    "static_audit": {
+      "inputTools_call_sites_total": 1,
+      "inputTools_call_sites_by_file": {
+        "main.js": 0,
+        "flow-core.js": 1,
+        "resume.js": 0
+      },
+      "buttonTools_click_occurrences_total": 0,
+      "const_occurrences_main_flow_core_resume": 0,
+      "var_occurrences_main_flow_core_resume": 0,
+      "first_gen_rhino_syntax": true,
+      "note": "仅使用第一代 Rhino API 与 let 声明；未修改 button.js/image.js/input.js/ocr.js/app.js/auto.js"
+    },
+    "modified_files_sha256": {
+      "main.js": "f86ca7ca9bc289b0934d3e1fb42ad536160dc6804e489af86d45cd390189ee54",
+      "flow-core.js": "c90b1f4cafe190c85070f1328c53a5ac6080dc02eb35f7716189a7af8928e220",
+      "resume.js": "bce4658373289e5261ca5a472acac8ad5cba7c75e5c02e146d51752c2d638ae6",
+      "tests/phase-3.4.67-offline-safety-gates.js": "669663f5e0a253c5e3f643a00fa77c343d4a30e929e7dd3116fa23d54d7ed9bd",
+      "tests/phase-3.4.70-extra-reward-wait-and-ocr-alias.js": "17dbfea2bb6a50d6610dbee5d2a563c26a7a6c66c048a5ce96a4bb5661b48ab8",
+      "tests/phase-3.4.71-resume-g2-g3.js": "0a20217b669fd358640c48155811c93d4671fa8869f34519572707e5c26bb963",
+      "README.md": "ca8ea43a77b6e907fdd8c242d3f5cbbf070aaf8e90e992d88f1cd4df346010a6"
+    },
+    "unchanged_production_files_sha256": {
+      "button.js": "57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142",
+      "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+      "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+      "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+      "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+    },
+    "device_state_preservation": {
+      "device_script_run": false,
+      "main_js_run_on_device": false,
+      "resume_js_run_on_device": false,
+      "device_files_deployed": false,
+      "game_start_or_restart": false,
+      "real_game_input_count": 0,
+      "adb_input_count": 0,
+      "device_main_js_sha256_at_check": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf",
+      "device_flow_core_js_present": false,
+      "device_resume_js_present": false,
+      "top_resumed_activity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+      "read_only_check_screenshot_sha256": "d2b8ec4519c446738fe40c009fc3c32548e75508522aeb6cca70fc22bceba568",
+      "read_only_check_screenshot_bytes": 347059,
+      "note": "仅只读 ADB 检查设备在线、topResumedActivity、设备端 main.js SHA-256、flow-core.js/resume.js 不存在及只读 screencap；未部署、未运行任何设备脚本、未启动/重启游戏、0 真实输入；设备仍停在放置奖励弹窗（获得额外奖励+确定）。"
+    },
+    "old_phase_objects_check": {
+      "checked_old_phase_objects": 64,
+      "changed_old_phase_objects": 0,
+      "script_result": "oldPhases=64 changed=0 newPhaseKeys=65"
+    },
+    "generated_at": "2027-01-02T14:50:38.760Z",
+    "commit_sha": null,
+    "compare_url": null
   }
 }

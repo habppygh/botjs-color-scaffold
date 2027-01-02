@@ -6641,3 +6641,61 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 **证据 JSON**：revision 更新为 `3.4.70`，新增 `phase_3470_extra_reward_loading_wait_and_ocr_alias`，旧 63 个阶段对象逐字段不变（脚本校验 `oldPhases=63 changed=0`）。
 
 **GitHub 证据提交 SHA**：b3df61742def2e7e8555a11ce284d42c68cfe45b；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/1c277cef882df08d41227346588711f7dbe6f050...b3df61742def2e7e8555a11ce284d42c68cfe45b。
+
+---
+
+## 77. Phase 3.4.71 — 安全续测入口 `resume.js` 与共享核心 `flow-core.js`（静态实现与离线验证）
+
+### 77.1 任务依据与边界
+
+- 主 Agent 对 Phase 3.4.70 独立复核 PASS；确认 `main.js` 固定从截图权限/启动游戏/G1 开始，不能直接部署运行来续测（会重复 G1），下发 Phase 3.4.71「安全续测入口与离线验证」任务书：允许静态实现、离线回归与归档；**禁止真实设备输入、部署运行、启动/重启游戏**；提交后停止，不运行 `resume.js`，等独立审核后进入 Phase 3.4.72 真机续测。
+- 基线 HEAD：`a810958c081254084388dba17d56ca9b2410307a`。
+- 允许修改/新增：`main.js`、`flow-core.js`、`resume.js`、`tests/phase-3.4.71-resume-g2-g3.js`、`README.md`、本报告、证据 JSON。未修改 `button.js`、`image.js`、`input.js`、`ocr.js`、`app.js`、`auto.js`（SHA-256 与基线一致）。
+- 旧测试最小 harness 适配说明：`tests/phase-3.4.67-offline-safety-gates.js` 与 `tests/phase-3.4.70-extra-reward-wait-and-ocr-alias.js` 的 mock `require` 原先不认识 `flow-core.js`，且静态唯一输入点只统计 `main.js`；为让旧回归继续使用真实生产源码，仅做了两处最小适配：① 在 vm 上下文中先执行真实 `flow-core.js` 并把 `require("flow-core.js")` 返回其 exports；② 静态 `inputTools(` 计数改为跨 `main.js + flow-core.js + resume.js` 统计（断言仍为 1 处，`buttonTools.click` 仍为 0）。未改动任何业务断言或放宽门禁；不涉及设备行为。
+
+### 77.2 生产代码实现
+
+1. **新增 `flow-core.js`（共享核心）**：以 `module.exports = { create: createFlowCore }` 暴露工厂；`create(options)` 接收 `targetPackage/evidenceDir/resultFile/expectedWidth/expectedHeight/afterClickShotMs/extraWaitMaxSeconds/extraPollIntervalMs/freeRetryCount/freeRetryIntervalMs/imageTools/buttonTools/ocrTools/inputTools/flowResult/logStep/logError`。
+   - 原样迁入 `BUTTON_RULES`（`进入游戏`、`获得额外奖励`、`免费` 的 `clickRegion/ocrRegion/allowedTexts` 与 Phase 3.4.70 白名单完全一致）、截图尺寸校验、整数坐标/点击内区校验、OCR 裁剪/识别/资源释放、`gateButtonByFreshImage`、`controlledClick`、`findExtraRewardWithWait`（G2 30 秒只读轮询）、`findExtraRewardOnce`（续测单次即时只读查找）、`findFreeWithRetries`、`runExtraRewardAndFree(waitForExtra)`、`isGateError`、`writeResultFile` 等。
+   - 判断条件、`status` 值、计数键名与业务状态字段与 Phase 3.4.70 `main.js` 相同；`waitForExtra=true` 用于完整流程 30 秒等待，`waitForExtra=false` 用于续测的 G2 单次查找。
+   - 生产代码唯一 `inputTools(gate.x, gate.y)` 调用点位于 `flow-core.js`；无 `buttonTools.click`、无第二处点击 API、无 ADB input。
+2. **改写 `main.js`（完整流程入口保持）**：保留 `TARGET_PACKAGE`、`EVIDENCE_DIR=/storage/emulated/0/botjs/mcp/.p3465`、`RESULT_FILE=.../flow-result.json`、`EXPECTED 720x1280`、等待常量与 G1 `waitForEnterButton/waitForAgeTipGone`；G1 后调用 `flowCore.runExtraRewardAndFree(true)`。完整流程仍执行截图权限 → 启动游戏 → G1「进入游戏」→ 适龄提示轮询 → G2 30 秒等待 → G3，不跳过任何原有阶段。
+3. **新增 `resume.js`（安全续测入口）**：只 `require("image.js") / button.js / ocr.js / input.js / flow-core.js`；不 require `app.js`/`auto.js`，不启动游戏、不重启游戏、不调用截图授权封装、不查找/点击「进入游戏」、不执行 G1、不等待适龄提示、不做 G2 30 秒等待、不自动回退 `main.js`。
+   - **启动前只读检查**：先调用第一代 `$images.getScreenCaptureOptions()` 只读查询（不调用 `requestScreenCapture` 或 `ensureScreenCapture`）：返回非 null 对象才认为已授权；`null`、非对象/数组非法返回、API 缺失、查询抛异常全部 fail-closed，状态 `SCREEN_CAPTURE_PERMISSION_FAILED`，不发起授权、不截图、不输入。
+   - 再用 `currentPackage()` 确认前台包名严格等于 `com.ninestudio.qycs.cn`，不符直接 `PACKAGE_MISMATCH`（在截图前停止）。
+   - 随后调用 `flowCore.runExtraRewardAndFree(false)`：G2 只取一张新鲜 720×1280 截图做一次只读 `buttonTools.find(img, "获得额外奖励")`，不等待重试；命中后保存 `extra-reward-before.png`，经原有完整门禁（找色双重确认 + OCR 精确唯一 + 文字框内区 + 资源释放 + 包名）后 `inputTools` 最多点击 1 次；2 秒后保存 `extra-reward-after-2s.png` 并 OCR 弹窗区域确认「额外奖励/免费」；未确认则 `EXTRA_REWARD_POPUP_UNCONFIRMED` 且不进入 G3；确认后才找「免费」，经原门禁最多点击 1 次；2 秒后保存 `free-after-2s.png` 并 OCR 确认「收到了奖励」；未确认标记 `POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW`，不得报 `FLOW_SUCCESS`。
+   - 点击上限：进入游戏 0、获得额外奖励 1、免费 1、确定 0、左上礼盒 0、其他未知按钮 0、ADB input 0；输入失败或异常不重试、不补点、不换 API。
+4. **静态审计**：`main.js` `inputTools(` 0、`flow-core.js` 1、`resume.js` 0（合计 1）；三文件 `buttonTools.click` 均 0、`const` 均 0、`var` 均 0；只使用第一代 Rhino API。
+
+### 77.3 离线回归结果（Node vm + mock，不连接设备）
+
+- 新增 `tests/phase-3.4.71-resume-g2-g3.js`：**26 PASS / 0 FAIL**。覆盖：静态唯一输入入口 + 0 `buttonTools.click` + `resume.js` 不引用 `app.js`/`auto.js`/`ensureScreenCapture`；完整流程 `main.js` 仍走 G1→G2→G3 并 `FLOW_SUCCESS`（3 次输入）；`resume.js` 正常 G2→G3 `FLOW_SUCCESS`（2 次输入、4 张新鲜截图、2 次 `sleep(2000)`、0 次 `sleep(1000)`、launch/ensureScreenCapture/G1 均 0）；G2 三种允许 OCR 精确文本「获得额外奖励」「获得额外奖动」「获得颜外奖励」；近似文本 4 种阻断；文字框越界阻断；G2 找色未命中只查 1 次立即停止并保存 `extra-reward-not-found.png`；门禁复核找色未命中阻断；包名错误在截图前 `PACKAGE_MISMATCH`；截图权限未授权/API 缺失/查询异常/非法返回均 fail-closed 且不发起授权；OCR 资源释放失败阻断；G2 点击 false/异常不重试仅 1 次；G3 点击失败不重试总输入 2 次；G2 弹窗未确认时免费查找/点击 0 次；G3 后未确认奖励不得 `FLOW_SUCCESS` 且标记人工复核；G2/G3 前后截图与 OCR 顺序；截图尺寸异常 0 输入。
+- 旧 `tests/phase-3.4.70-extra-reward-wait-and-ocr-alias.js`：**20 PASS / 0 FAIL**；旧 `tests/phase-3.4.67-offline-safety-gates.js`：**18 PASS / 0 FAIL**。合计 **64 PASS / 0 FAIL**，全部使用真实生产源码（`flow-core.js` + `main.js`/`resume.js`）。
+
+### 77.4 设备状态保护（只读检查，未运行任何设备脚本）
+
+- 本阶段未部署/替换任何设备端文件、未运行 `main.js`/`resume.js`、未启动/重启游戏、未执行 ADB input、未发生真实游戏输入（0 次）或真实点击（0 次）。
+- 只读 ADB 检查：设备 `127.0.0.1:16384` 在线；`topResumedActivity=com.ninestudio.qycs.cn/com.cocos.game.AppActivity`；设备端 `/storage/emulated/0/botjs/mcp/main.js` SHA-256 仍为 `813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf`（旧基线未替换）；设备端 `/storage/emulated/0/botjs/mcp/flow-core.js`、`resume.js` 均不存在（`ls: No such file or directory`）。
+- 只读 `adb exec-out screencap` 截图（工作区 `p3471/device-current-check.png`，347059 bytes，SHA-256 `d2b8ec4519c446738fe40c009fc3c32548e75508522aeb6cca70fc22bceba568`）确认设备仍停在「放置奖励」弹窗（收集45分钟、8.91A、5 件物品、青色「获得额外奖励」+ 绿色「确定」），游戏前台状态保留，供 Phase 3.4.72 审核后续测。
+
+### 77.5 文件清单与 SHA-256
+
+| 文件 | 变更 | SHA-256 |
+|---|---|---|
+| `main.js` | 修改（改为调用共享核心，完整流程保持） | `f86ca7ca9bc289b0934d3e1fb42ad536160dc6804e489af86d45cd390189ee54` |
+| `flow-core.js` | 新增（共享核心，唯一 `inputTools` 调用点） | `c90b1f4cafe190c85070f1328c53a5ac6080dc02eb35f7716189a7af8928e220` |
+| `resume.js` | 新增（G2/G3 安全续测入口） | `bce4658373289e5261ca5a472acac8ad5cba7c75e5c02e146d51752c2d638ae6` |
+| `tests/phase-3.4.71-resume-g2-g3.js` | 新增 | `0a20217b669fd358640c48155811c93d4671fa8869f34519572707e5c26bb963` |
+| `tests/phase-3.4.67-offline-safety-gates.js` | 最小 harness 适配 | `669663f5e0a253c5e3f643a00fa77c343d4a30e929e7dd3116fa23d54d7ed9bd` |
+| `tests/phase-3.4.70-extra-reward-wait-and-ocr-alias.js` | 最小 harness 适配 | `17dbfea2bb6a50d6610dbee5d2a563c26a7a6c66c048a5ce96a4bb5661b48ab8` |
+| `README.md` | 修改（补充共享核心与续测入口说明） | `ca8ea43a77b6e907fdd8c242d3f5cbbf070aaf8e90e992d88f1cd4df346010a6` |
+| `button.js` | 未改 | `57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142` |
+| `image.js` | 未改 | `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` |
+| `input.js` | 未改 | `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` |
+| `ocr.js` | 未改 | `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` |
+| `app.js` | 未改 | `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` |
+| `auto.js` | 未改 | `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` |
+
+**证据 JSON**：revision 更新为 `3.4.71`，新增 `phase_3471_resume_g2_g3_entry_and_offline_validation`，旧 64 个阶段对象逐字段不变（脚本校验 `oldPhases=64 changed=0`，新阶段对象共 65 个）。
+
+**GitHub 证据提交 SHA**：`__FEATURE_COMMIT__`；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/a810958c081254084388dba17d56ca9b2410307a...__FEATURE_COMMIT__。
