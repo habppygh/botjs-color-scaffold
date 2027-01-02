@@ -3895,3 +3895,118 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 - 原始执行结果完整保存：`p34402/structured-result.json`、`run-response-text.json`、`run-meta.json`、`main-ui-claim-reward-helper-find-34402.png`、`pre-ui.png`、`post-ui.png`、门禁前后 JSON、删除检查。报告与 JSON 同时保留 API 原始命中事实和脚本校验器误报 ERROR 的事实，不重试、不修正执行结果。
 - 已停止所有设备操作，游戏保持前台主界面。等待 ChatGPT 复核原始命中结果及临时脚本校验器缺陷；本阶段不包含任何点击授权，不会点击“领取奖励”。
 - GitHub 归档 Compare：https://github.com/habppygh/botjs-color-scaffold/compare/9ba1a698b28e4dd4785db659d908843c3c3b730c...4dceeba3b7550d5c2f139cb7ec910522814b229f 。
+
+## 47. Phase 3.4.40.3 主界面“领取奖励”单次真实点击及点击后只读观察
+
+### 47.1 授权依据与阶段目标
+
+- ChatGPT 已独立复核 Phase 3.4.40.2：真实只读 `buttonTools.find` 命中成立（API 原始 `found=true, clicked=false, x=612, y=134`），脚本校验器误报不改变命中事实，安全边界合规。
+- ChatGPT 批准 **Phase 3.4.40.3：主界面“领取奖励”单次真实点击及点击后只读观察**，基线 HEAD `85aad564d1720a212eceb2372c092a99458fa87a`。明确授权：G1–G7 全通过后，仅对本次新鲜截图的找色坐标调用一次 `inputTools(clickX, clickY)`；禁止其他游戏操作、禁止第二次尝试。
+- 本阶段最终结果：**G1–G7 全部 PASS，唯一一次输入 `inputTools(612, 134)` 返回 `true`，无异常；固定等待 5000ms 后只读截图成功，点击前后界面可见实际变化，证据支持“领取奖励”已实际领取。** 脚本最终状态 `CLICK_ATTEMPTED_ONCE_RETURNED_TRUE`。
+
+### 47.2 执行前门禁与执行环境
+
+- `p34403/pre_gate_34403.ps1` / `pre-gate-result.json`，phase `3.4.40.3-pre`，generated_at `2027-01-02T13:34:01.9061589+08:00`，`gate_pass=true`。
+- 七个生产文件 SHA-256 与基线一致；`main.js` 安全锁：`REAL_CLICK_ONCE_AUTHORIZED=false` 1 处 / `=true` 0 处，`PREFLIGHT_ONLY=true` 1 处 / `=false` 0 处，`inputTools(` 调用 1 处（比较表达式不计赋值）。生产代码未修改。
+- ADB top：`topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}`，游戏前台；Bot.js、AutoJs6 均 Enabled 且 Bound。
+- MCP `engines` `op=list` 执行前返回 `{"count":0,"executions":[]}`，无其他运行中临时脚本（`p34403/engines-list-before.json`）。
+- 执行前 ADB 只读截图 `p34403/pre-ui.png` 目视确认游戏主界面，右上 `[559,112,107,45]` 一带“领取奖励 / 强化攻击力(5/5) / 150”面板和红点可见，目标处于可识别状态。
+
+### 47.3 临时脚本、静态预算与唯一执行
+
+- 临时脚本（不提交仓库）：`p34403/phase-34403-claim-reward-single-click.js`，`27243 bytes`，SHA-256 `706a2029fdb24acb35276339609c90fbb5374f7c21c44c946aa61d88720b3ce7`；推设备后 `sha256sum` 同哈希，执行前设备与工作区一致。
+- 静态检查 `node --check` 通过；词法/调用点：`inputTools(` 1 处（仅 G1–G7 全通过后的唯一调用）、`buttonTools.find(` 1 处、`ocrSession.detect(` 1 处、`ocrTools.create(` 1 处、`captureScreenOnce(` 2 处（点击前一次 + 点击后只读观察一次）、`ensureScreenCapture(` 1 处、`sleep(` 1 处（固定 5000ms）；`buttonTools.click` 0、`const` 0、`var` 0。Helper 逐字使用 ChatGPT 任务书字符串，未改颜色、偏移、region、threshold；G4 未传 options，日志实际 threshold 10。
+- MCP `engines/run_file` 唯一一次执行：`executionId=19`、`scriptExecutionId=19`、`name=phase-34403-claim-reward-single-click.js`、`engine=rhino`、`status=finished`、`durationMs=9992`、`consoleCount=42`、`consoleTruncated=false`、`resultReported=false`；无重试、无补测、无第二次执行。
+- 宿主 MCP 调用记录 `p34403/run-meta.json`：hostStart `2027-01-02T13:34:32.9618683+08:00`、hostEnd `2027-01-02T13:34:43.1288876+08:00`、宿主实测 elapsedMs `10154`。脚本结构化时间戳 `timestamps.scriptStart=2027-01-02T05:34:52.479Z`、`scriptEnd=2027-01-02T05:35:01.860Z`（设备时钟与宿主存在已知偏移，两套原始值如实保留，不改写不对齐）。
+- 设备 console 原始条目时间 first_ms `1798868092372`、last_ms `1798868101862`；完整原始响应保存于 `p34403/run-response-text.txt` / `run-response-full.json`，脚本结构化结果保存于 `p34403/structured-result.json`。
+
+### 47.4 G1–G7 点击前安全门禁逐项结果
+
+| 门禁 | 要求 | 实际结果 | 状态 |
+|---|---|---|---|
+| 入口 | 初始包名为游戏 | `currentPackage()=com.ninestudio.qycs.cn`；初始 `currentActivity()=com.android.systemui.media.MediaProjectionPermissionActivity`（Bot.js 自动授权链路的原始 Activity 字段） | 通过 |
+| G1 | `ensureScreenCapture()` 一次且严格 `true` | 调用 1 次返回 `true`；日志显示未授权，现有 auto.js 自动处理系统截屏授权弹窗（“立即开始”），授权后复查通过；系统授权点击不属于游戏输入 | PASS |
+| G2 | 授权后包名仍为游戏 | 授权后 `currentPackage()=com.ninestudio.qycs.cn`，`currentActivity()=MediaProjectionPermissionActivity`（原始字段）；日志确认授权后复查通过，ADB 实际前台为游戏 | PASS |
+| G3 | 一次新鲜截图，720×1280，保存 | `captureScreenOnce()` 调用 1 次，`captureOk=true`，`720×1280`；保存 `true`，设备路径 `/storage/emulated/0/botjs/mcp/main-ui-claim-reward-click-34403-before.png` | PASS |
+| G4 | 同一截图只读 `buttonTools.find` 一次，原 Helper 无 options，`found=true, clicked=false`，整数且在 `[559,112,666,157]` | 调用 1 次，无异常；原始类型 object，原始 JSON `{"found":true,"clicked":false,"x":612,"y":134,"point":"{\"x\":612.0,\"y\":134.0}"}`；`x=612,y=134` 有限整数；`leftOk/rightOk/topOk/bottomOk/insideInclusive` 全 true；`clicked=false` 说明 find 未自行点击 | PASS |
+| G5 | 同一截图裁剪 `[559,112,107,45]`，`ocrTools.create()/detect()` 一次，严格唯一完整“领取奖励”，局部 bounds 转绝对坐标，找色点落入 bounds，bounds 在截图和候选区域内 | 裁剪 `107×45` 成功并保存；OCR detect 调用 1 次返回数组 1 项：`text="领取奖励"`、`confidence=0.7138671875`、`boundsLocal={"left":15,"top":14,"right":93,"bottom":32}`；严格相等匹配数 1（唯一 true）；偏移 `(559,112)` 后绝对 bounds `{"left":574,"top":126,"right":652,"bottom":144}`；local/absolute bounds 合法；`boundsWithinScreenshot=true`、`boundsWithinSearchRegion=true`、`findXInsideOcrBounds=true`、`findYInsideOcrBounds=true`、`findInsideOcrBounds=true`；未调整阈值、未模糊匹配、未重试 OCR | PASS |
+| G6 | 点击前 OCR crop `recycle()` 成功且 OCR session `release()` 成功 | `sessionReleaseStatus=RELEASED_OK`（1 次）、`cropRecycleStatus=RECYCLED_OK`（1 次）、`bothSucceeded=true`；G7 前已确认两者成功 | PASS |
+| G7 | 紧邻输入前最终包名仍为游戏 | G6 后、输入前重新 `currentPackage()=com.ninestudio.qycs.cn`，`passed=true` | PASS |
+
+- G4 原始返回与 G5 OCR 相互印证：找色锚点 `(612,134)` 位于 OCR 完整文本“领取奖励”的绝对文字框 `(574,126)-(652,144)` 内，且两者均来自同一张新鲜截图。
+- 资源释放成功后脚本才进入 G7 和唯一输入；`errors=[]`、`gateFailureLabel=null`、`gateFailureMessage=null`。
+
+### 47.5 唯一一次真实输入（G8）
+
+- 只有 G1–G7 全 PASS 后才执行：`let clickResult = inputTools(clickX, clickY);`，`clickX=612, clickY=134`，均来自本次 G4 `buttonTools.find` 原始返回；未使用旧阶段缓存坐标，未调用 `buttonTools.click()`，未二次找色、未二次 OCR。
+- 调用次数：`inputToolsCalls=1`、`gameActualClickAttempts=1`、`buttonToolsClickCalls=0`、`secondFindOrOcrOrInput=0`、`autoRetry=0`。
+- 原始返回：`rawReturnType="boolean"`、`rawReturnJson="true"`、`exception=null`。设备日志：`[INPUT] 点击坐标: (612, 134)`、`[INPUT] 点击结果: true`。
+- 脚本结果状态：`CLICK_ATTEMPTED_ONCE_RETURNED_TRUE`。该状态仅表示**单次输入 API 调用返回成功**，不直接把返回值等同于奖励实际领取成功；实际领取结论另由 47.7 点击前后界面变化作为证据支持。
+- 未发生第二次输入、补点、手动补救或更换 API；返回 true 后也没有继续点击游戏。
+
+### 47.6 点击后固定等待 5 秒与只读观察（G9）
+
+- 点击调用后固定 `sleep(5000)` 完成，`fixedWaitMs=5000`、`waitCompleted=true`；期间及之后没有第二次输入、没有重试、没有补点。
+- 等待后只读读取：`packageAfter=com.ninestudio.qycs.cn`，`packageAfterError=null`；`activityAfter=com.android.systemui.media.MediaProjectionPermissionActivity`，`activityAfterError=null`。`activityAfter` 为 Bot.js `currentActivity()` 原始字段；系统 ADB `dumpsys activity activities` 显示实际前台 top 仍为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405`，并且截图画面为游戏界面，未跳出游戏。
+- 等待后调用 `captureScreenOnce()` 额外一次保存点击后截图：`postCaptureCalls=1`、`postCaptureOk=true`、`720×1280`、`postSaveResult=true`，设备路径 `/storage/emulated/0/botjs/mcp/main-ui-claim-reward-click-34403-after.png`。
+- 点击后严格不再 OCR、不再找色、不再输入：`g9.postOcrCalls=0`、`g9.postFindCalls=0`；无原生异常。两张 `captureScreenOnce()` 原图均未手动 recycle，遵循生产模块约定。
+
+### 47.7 点击前后截图证据与实际界面变化
+
+**截图文件与 SHA-256**
+
+| 截图 | 来源 | 尺寸 / bytes | SHA-256 |
+|---|---|---|---|
+| `p34403/pre-ui.png` | ADB 只读前截图 | 720×1280 / 581580 | `d081f922ffe0d29eeb4ceb05e2e70aacc99c8201363a14a5b9b819ae920d9a25` |
+| `p34403/before.png` | 脚本 G3 新鲜截图（G4/G5 共用） | 720×1280 / 586816 | `45fc91cb45662bc8159a02372d3da4464df3f211b79d15cee12349cf67d64810` |
+| `p34403/crop.png` | 脚本 G5 OCR 裁剪 `[559,112,107,45]` | 107×45 / 7125 | `45b96e8f3e38cee2e28777f8bbba79141aec0e2de65798b5d0d560377ea88255` |
+| `p34403/after.png` | 脚本 G9 点击后等待 5 秒截图 | 720×1280 / 584239 | `8feb8d9ed9b407dc731d70a6b2d1d558ec6732afa0620a0c09eebfddfde51d6c` |
+| `p34403/post-ui.png` | 点击后 ADB 只读截图 | 720×1280 / 567453 | `15a2cf06e02227147c7c23d389bc4ecf613a819b7c9d2bc7570b4fb785455fa8` |
+
+**目视观察（已直接查看原图）**
+
+- `before.png` 与 `pre-ui.png`：游戏主界面，右上奖励面板标题黄色“领取奖励”，内容“强化攻击力(5/5)”和红宝石图标“150”，面板右上角有红色通知点；顶部第二项资源数值显示 `100`；下方可见挑战、角色与强化按钮等常规主界面元素。
+- `crop.png`：107×45 裁剪图清晰为黄色“领取奖励”文字与深色描边；与环境裁剪定位一致。
+- `after.png` 与 `post-ui.png`（点击后固定等待 5 秒）：游戏仍为主界面，但右上原“领取奖励 / 强化攻击力(5/5)”面板已消失并刷新为深色“任务3 / 强化生命(1/5) / 150”，原红色通知点消失；顶部第二项资源数值从 `100` 变为 `250`（与奖励面板显示的 `150` 数值增加一致）；画面下方强化区域出现黄色手指/光圈引导动画。
+- 结论区分：`CLICK_ATTEMPTED_ONCE_RETURNED_TRUE` 是输入 API 调用结果；**点击前后“领取奖励”面板切到下一任务、红点消失、资源 `100→250` 的可见界面变化，支持“奖励实际领取成功”的操作事实**。全程只点击一次，未对刷新后的新任务/任何其他按钮继续操作。
+
+**离线像素差异（仅辅助量化，未经设备再次 OCR/找色）**
+
+- 全图 before vs after：meanAbs/通道 `15.6827`，maxChannelDiff `255`，maxChannelDiff>20 像素占比 `0.240153`，>40 占比 `0.201005`；整体差异包含背景/角色/引导动画，仅作辅助。
+- 右上奖励面板 ROI `[505,95,720,250]`：meanAbs `44.9456`，>20 占比 `0.793398`，>40 占比 `0.698305`；目标文字区 `[559,112,666,157]`：meanAbs `51.6159`，>20 占比 `0.981101`，>40 占比 `0.877051`；顶部第二项资源 ROI `[260,0,390,55]`：meanAbs `21.4217`，>20 占比 `0.400979`。量化结果与目视的奖励面板刷新及资源数值变化一致。
+- 离线统计脚本 `p34403/image_compare.py`，原始结果 `p34403/image-compare-result.json`。
+
+### 47.8 后置门禁、清理与安全计数
+
+- `p34403/post_gate_34403.ps1` / `post-gate-result.json`，phase `3.4.40.3-post`，generated_at `2027-01-02T13:35:25.3827564+08:00`，`gate_pass=true`；七生产文件 SHA-256 与基线完全一致；安全锁不变；ADB top 仍为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405`；Bot.js/AutoJs6 仍 Enabled+Bound（`p34403/post-gate-output.txt`、`adb-top-after-raw.txt`、`dumpsys-accessibility-after-raw.txt`）。
+- 执行后 MCP `engines op=list` 返回 `{"count":0,"executions":[]}`，无残留运行脚本（`p34403/engines-list-after.json`）。
+- 设备临时脚本 `/storage/emulated/0/botjs/mcp/phase-34403-claim-reward-single-click.js` 已删除，ADB 检查 `DELETED_OK`（`p34403/delete-check.txt`）；临时脚本未提交仓库。截图文件和 OCR 裁剪图作为证据保留在工作区/设备 mcp 目录。
+
+| 安全计数项 | 实际 | 允许上限/要求 |
+|---|---:|---:|
+| 临时脚本执行 | 1 | 1 |
+| `ensureScreenCapture()` | 1 | 1 |
+| 截图 `captureScreenOnce()` | 2 | 2（点击前 1、点击后最多 1） |
+| `buttonTools.find()` | 1 | 1 |
+| find 内部 Helper 解析 | 1 | 1 |
+| OCR `detect()` | 1 | 1 |
+| OCR crop `recycle()` | 1 | 必须，已 `RECYCLED_OK` |
+| OCR session `release()` | 1 | 必须，已 `RELEASED_OK` |
+| `inputTools()` | 1 | 唯一一次 |
+| 游戏实际点击尝试 | 1 | 1 |
+| `buttonTools.click()` | 0 | 0 |
+| 第二次 find / OCR / 点击 | 0 | 0 |
+| 游戏 ADB input | 0 | 0 |
+| 自动重试 / 手动补救 | 0 | 0 |
+| 生产代码修改 / main.js 执行 | 0 | 0 |
+| force-stop / 清数据 / 卸载 / 重启 / 无障碍设置修改 | 0 | 0 |
+
+- 资源：G6 点击前 OCR 会话已 `RELEASED_OK`、裁剪图已 `RECYCLED_OK`；点击前/后 `captureScreenOnce()` 原图按约定未手动 recycle。`errors=[]`，无异常遗留。
+
+### 47.9 归档范围、结论与停止状态
+
+- Git 仅修改本报告（新增第 47 节）与证据 JSON：新增 `phase_34403_claim_reward_single_click_validation`，历史 36 个 `phase_*` 对象逐字段不变，总 37 个；revision `3.4.40.3`；七生产文件不变；临时脚本/门禁辅助脚本/离线统计脚本未提交仓库。
+- 原始执行证据完整保存于 `p34403/`：`phase-34403-claim-reward-single-click.js`、`script-sha-info.txt`、`pre_gate_34403.ps1`、`post_gate_34403.ps1`、`pre-gate-result.json`、`post-gate-result.json`、`engines-list-before.json`、`engines-list-after.json`、`run-meta.json`、`run-response-text.txt`、`run-response-full.json`、`structured-result.json`、`delete-check.txt`、`pre-ui.png`、`before.png`、`crop.png`、`after.png`、`post-ui.png`、`image_compare.py`、`image-compare-result.json`。
+- **阶段结论**：G1–G7 全 PASS；唯一一次 `inputTools(612,134)` 返回 `true`、无异常；固定等待 5 秒后只读观察及点击后截图成功，无重试、无补点、无第二次 OCR/找色/输入。点击后“领取奖励”面板切到“任务3”、红点消失、顶部资源 `100→250`，界面证据支持实际领取成功。前/后门禁 PASS，临时脚本 DELETED_OK，设备已停止操作并保持游戏主界面。
+- GitHub 证据 Compare：待回填；最终 HEAD：待回填。
+
