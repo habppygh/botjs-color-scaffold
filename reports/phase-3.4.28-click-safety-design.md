@@ -7831,4 +7831,4 @@ MAE 为 RGB 三通道 0–255 平均绝对差；本阶段变化像素比例定�
 | `evidence/phase-3.4.84-pre-click.png` | 546389 | `1671f8774499105b6c4fc93c9451412d303ac3204a562fbf5a036b4f93b8a8c1` |
 
 - 证据 JSON：revision `3.4.84`，新增 `phase_3484_final_confirm_single_authorized_click_and_post_observation`；旧 76 个阶段对象逐项不变（归档后校验）。
-- **GitHub 归档提交 SHA**：待本阶段提交后回填（见证据 JSON 的 `commit_sha` 与 `compare_url`）。
+- **GitHub 归档提交 SHA**：`409a91d1501f5215d554e7c8751cd5a0d6c699d4`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/c20a34c5529d2d8e2de604ab8a667fcc9a66e655...409a91d1501f5215d554e7c8751cd5a0d6c699d4。
