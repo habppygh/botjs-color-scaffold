@@ -1,0 +1,71 @@
+{
+  "image": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3479\\current.png",
+  "size": [
+    720,
+    1280
+  ],
+  "green_button_bbox_inclusive": [
+    386,
+    874,
+    593,
+    948
+  ],
+  "green_pixels": 11871,
+  "green_center": [
+    489,
+    911
+  ],
+  "gray_button_neutral_fill_bbox_inclusive": [
+    125,
+    873,
+    334,
+    949
+  ],
+  "gray_pixels": 10804,
+  "gray_center": [
+    229,
+    911
+  ],
+  "sample_rgb": {
+    "(160, 885)": [
+      189,
+      189,
+      189
+    ],
+    "(160, 910)": [
+      189,
+      189,
+      189
+    ],
+    "(230, 880)": [
+      189,
+      189,
+      189
+    ],
+    "(488, 885)": [
+      145,
+      220,
+      72
+    ],
+    "(488, 912)": [
+      148,
+      141,
+      140
+    ],
+    "(600, 912)": [
+      204,
+      187,
+      161
+    ],
+    "(359, 300)": [
+      141,
+      97,
+      69
+    ],
+    "(360, 1036)": [
+      41,
+      37,
+      32
+    ]
+  }
+}

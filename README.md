@@ -651,6 +651,15 @@ Phase 3.4.66 真机结果：`FLOW_SUCCESS`，`enterClickCount=1`、`extraClickCo
 - 2027-01-02 只读门禁：ADB `127.0.0.1:16384` 在线；前台 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`（t425）；新鲜 ADB 截图 `evidence/phase-3.4.78-pre-check.png` 720×1280、346939 bytes、SHA-256 `8377dec5...9882e37`；画面为游戏主界面上的「放置奖励」弹窗（收集45分钟、8.91A、180/m、5 件物品 1/2/1/1/1），底部只有灰色「24分钟 下次额外领奖」和绿色「确定」，**没有「获得额外奖励」按钮/文字，也无其他 G2 目标**。MCP `engines op=list`（verify-agent）`isError=false, count=0, executions=[]`；设备端 `flow-core.js=bf23bec3...1923d09` 仍旧版，`resume.js=51d40e65...4d3fff2`、`main.js=813199ea...31fdf`、`image.js/button.js/input.js/ocr.js/auto.js/app.js` 均与仓库已审核哈希一致（原始哈希 `evidence/phase-3.4.78-device-hashes-before.txt`）。
 - 按任务书判定 **BLOCKED**：未部署 Phase 3.4.75 新 `flow-core.js`（`577374...b2cad` 仍未上设备）、未运行 `resume.js`/`main.js`、未申请截图权限、未点击任何按钮、未执行 `adb shell input`；0 真实输入、0 部署。设备保持「放置奖励」弹窗未动。证据 5 个 `evidence/phase-3.4.78-*`、报告第 84 节、证据 JSON revision `3.4.78`（新增 `phase_3478_start_gate_blocked_no_g2_target`，旧 71 个阶段对象不变）。
 
+**Phase 3.4.79 放置奖励弹窗只读调查与 G2 入口定位（只读，0 输入，结论 `G2_PATH_IDENTIFIED_BUT_ACTION_NOT_AUTHORIZED`）：**
+
+- 全程只用 ADB 只读查询/截图、离线 OCR/像素分析、仓库历史证据检索和 `verify-agent` 的 MCP `engines op=list`；`real_game_input_count = 0 inputTools_call_count = 0 buttonTools_click_count = 0 adb_shell_input_count = 0 business_script_run_count = 0 deploy_count = 0`，未部署、未运行任何业务脚本、未申请截图权限。
+- 当前只读截图 `evidence/phase-3.4.79-current.png`（720×1280，337618 bytes，SHA-256 `6ddb027a...bd90ea43`，保存于 `2027-01-02T16:10:25.190Z`）显示主界面上的「放置奖励」弹窗：收集45分钟、8.91A、180/m、5 件物品（1/2/1/1/1）；左下灰色按钮 OCR「19分钟」`[187,881,271,912]` +「下次额外领奖」`[154,913,311,945]`（灰填充 bbox `[125,873,334,949]`），右下绿色「确定」`[459,895,521,931]`（绿填充 `[386,874,593,948]`）；**没有任何 G2「获得额外奖励」文字/候选按钮**。全屏 OCR 30 项原始文本+坐标归档于 `evidence/phase-3.4.79-ocr-current-table.txt` / `-ocr-current.json` / `-ocr-all.json`。
+- 历史对照：3.4.73/3.4.74 G2 画面就是同一「放置奖励」弹窗，但左下是青色「获得额外奖励」`[149,897,311,929]`、无倒计时；3.4.68 在 G2/G3 领取后出现灰色「43分钟 下次额外领奖」无 G2，3.4.69 冷却结束后同一弹窗重现「获得额外奖励」。倒计时在 3.4.77（15:59:06Z 30分钟）→3.4.78（16:05:51Z 24分钟）→3.4.79（16:10:25Z 19分钟）期间按分钟递减，证明当前是额外奖励活跃冷却态。
+- 按钮语义：绿色「确定」历史仅在 3.4.35.1 被点击一次（`inputTools(487,910)` 返回 true），5 秒后「放置奖励」弹窗关闭回主界面（前后截图 `phase-3.4.79-hist-3.4.35.1-confirm-before/after.png`，MAE 71.751），**不会进入 G2**；是否同时领取基础奖励/消耗资源/改变进度未证明，冷却态下行为也未实测，按任务书标 `UNKNOWN_ACTION`。灰色倒计时按钮无任何历史点击证据，功能/禁用语义未知 = `UNKNOWN_ACTION`。两者均未点击。
+- 路径建议：优先零输入等待冷却结束（按 16:10:25Z 的 19分钟读数与外推，保守建议不早于 `16:33Z`）后只读复查当前弹窗左下是否自动刷新出「获得额外奖励」；历史证据不支持「必须点击绿色确定才能进 G2」。若原弹窗不自动刷新，再由 ChatGPT 单独决定/授权一次界面操作或重新进入流程，之后才部署 Phase 3.4.75 新 `flow-core.js` 并受控执行 G2→G3。
+- 设备端九文件哈希与 Phase 3.4.78 完全一致（`flow-core.js=bf23bec3...1923d09` 仍旧版、新 `577374...b2cad` 仍未部署；`resume.js` / `main.js` / 其余六文件未变）；MCP `engines list` count=0。证据 15 个 `evidence/phase-3.4.79-*`、报告第 85 节、证据 JSON revision `3.4.79`（新增 `phase_3479_readonly_g2_entry_investigation`，旧 72 个阶段对象不变）。
+
 ---
 
 ## 10. 常见失败情况和排查
