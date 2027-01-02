@@ -2418,3 +2418,53 @@ Phase 3.4.28.13 静态实现完成，默认预检锁定不变，一次性真实�
 ### 32.3 结论
 
 Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳定进入游戏内“放置奖励”弹窗；本阶段只读确认完成，未推进任何游戏操作。等待下一步最小功能验证任务书（例如针对“放置奖励”弹窗的 OCR/多点找色验证）。
+
+
+---
+
+## 33. Phase 3.4.31 放置奖励弹窗 OCR + 多点找色只读联合验证（通过，零点击）
+
+### 33.1 基线与安全门禁
+
+- **基线 HEAD**：`a19837ece5cd8145422d5e409e3f6ee967b6b1d5`（Phase 3.4.30 只读观察 PASS）。
+- **执行前后门禁**：工作区 `p3431/pre_gate_3431.ps1`、`p3431/post_gate_3431.ps1`；原始结果 `p3431/pre-gate-result.json`、`p3431/post-gate-result.json`，两次均 `gate_pass=true`、七文件 SHA-256 全部匹配。
+- 七文件哈希（前后一致）：main.js `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`；app.js `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38`；auto.js `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b`；image.js `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04`；button.js `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079`；input.js `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8`；ocr.js `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42`。
+- **安全锁**：main.js `REAL_CLICK_ONCE_AUTHORIZED=false` 1 处、`=true` 0 处；`PREFLIGHT_ONLY=true` 1 处、`=false` 0 处；`inputTools(` 1 处；仅有一处比较表达式 `if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true)`，不计为赋值。未修改任何生产文件，未运行 `main.js`。
+- **临时诊断脚本**：创建 `/storage/emulated/0/botjs/mcp/phase-3431-reward-preflight.js`（工作区副本 `p3431/phase-3431-reward-preflight.js`），仅运行这一次；执行后已从设备工作目录删除，未提交 GitHub。
+
+### 33.2 唯一一次执行与只读流程
+
+- **MCP 调用**：`engines op=run_file path=/storage/emulated/0/botjs/mcp/phase-3431-reward-preflight.js timeoutMs=120000`；恰好 1 次；`executionId=5`、`scriptExecutionId=5`、`status=finished`、`durationMs=8218`、无异常；原始响应 `p3431/main-run-response.json`。
+- **流程**：读取前台包名 `com.ninestudio.qycs.cn` → 被动等待 `5000ms` → `imageTools.ensureScreenCapture()` 返回 `true`（系统截屏授权弹窗由现有 `auto.js` 自动点击“立即开始”，属系统授权，不是游戏操作）→ `imageTools.captureScreenOnce()` 一次 → 检查尺寸 `720×1280` → `images.save()` 保存原始截图为 `/storage/emulated/0/botjs/mcp/phase-3431-reward-screen.png` 并拉回 `p3431/reward-screen.png` → 在同一张截图上 OCR → 关键词命中后在同一张原始截图上执行一次 `buttonTools.find()` → 释放 OCR 资源 → 再次只读核对前台包名仍为 `com.ninestudio.qycs.cn`。
+- **原始截图**：720×1280、319473 bytes，原始图像未 recycle、未修改；画面为游戏内“放置奖励”弹窗（收集24分钟，金币4.75A，2件物品，底部“获得额外奖励”“确定”）。
+- **计数**：`run_file`=1（仅临时诊断脚本）、`main.js run_file`=0；游戏输入=0、点击=0、重试=0、无 ADB input。
+
+### 33.3 OCR 原始结果（固定区域 [290,290,140,50]）
+
+- 调用：`crop = images.clip(captured, 290, 290, 140, 50)`；`ocrSession = ocrTools.create()`；`ocrSession.detect(crop)` 一次，返回数组长度 1。
+- 原始识别项（未修改、未补全、未纠错）：
+  - `index=0`，`text="放置奖励"`，`confidence=0.724609375`，`bounds={"left":7,"top":16,"right":132,"bottom":44}`（裁剪图局部坐标）。
+- 屏幕坐标换算（裁剪原点 `(290,290)`）：`boundsScreen=[297,306,422,334]`。
+- **关键词命中**：`true`；识别文本同时包含“放置”和“奖励”。命中只作记录，不视为点击授权条件。
+
+### 33.4 多点找色原始 Helper 与解析结果（只读）
+
+- **原始 Helper（未修改颜色、偏移、region 或 threshold）**：
+  `"#2a3d3e",[[0,1,"#2a3e40"],[-88,-33,"#82fede"],[86,-27,"#48e0c6"],[87,21,"#3ad4b6"],[-98,23,"#3ad4b6"],[-89,9,"#25a8b2"],[-72,33,"#114576"],[-25,29,"#3ad4b6"],[52,38,"#114576"]],{region:[117,859,228,110],threshold:[26]}`
+- **解析接口**：`imageTools.parseHelperFormat(raw)`，同时 `buttonTools.find(captured, raw)` 内部复用同一解析；无解析异常。
+- **解析结果**：`firstColor="#2a3d3e"`；`colors=[[0,1,"#2a3e40"],[-88,-33,"#82fede"],[86,-27,"#48e0c6"],[87,21,"#3ad4b6"],[-98,23,"#3ad4b6"],[-89,9,"#25a8b2"],[-72,33,"#114576"],[-25,29,"#3ad4b6"],[52,38,"#114576"]]`；`region=[117,859,228,110]`；`threshold=26`；`meta={"format":"autojs"}`。
+- **找色调用与结果**：`buttonTools.find(captured, raw)` 一次（只读找色接口，不是点击接口）；`found=true`、`clicked=false`、`x=231`、`y=917`、`point={"x":231.0,"y":917.0}`、无异常。日志显示 `原始 threshold: 26, 实际 threshold: 26`。
+- **坐标对应按钮**：结合原始截图目视核对，`(231,917)` 位于弹窗左下青绿色 **“获得额外奖励”** 按钮内（该按钮约 `x=120..341, y=875..960`），不是右侧绿色“确定”按钮（约 `x=385..592, y=876..960`）。仅记录结果，未进行任何点击或试点。
+- 说明：`findMultiColors` 返回一个匹配点或 null；本阶段记录该唯一匹配点及其视觉归属，不将其自动作为下一阶段点击授权。
+
+### 33.5 资源释放
+
+- `crop.recycle()` → `RELEASED_OK`；`ocrSession.release()` → `RELEASED_OK`；`releaseErrors=[]`。
+- `captureScreenOnce()` 原始截图按任务书不可 recycle，未手动回收。
+
+### 33.6 历史证据保持与交付
+
+- 仅修改两个既有文件：`reports/phase-3.4.28-click-safety-design.md`（新增本节）与 `evidence/phase-3.4.28-click-safety-design.json`（新增 `phase_3431_reward_dialog_ocr_color_readonly_preflight`）。
+- 历史核验：新增前已有 22 个 `phase_*` 对象，规范化 SHA-256 `22a26b27a34957c7a146164cbb65433171aa7c98cf6d46626d09b6ed935a14e3`；逐对象比对确认历史阶段对象内容全部未变。
+- **最终 HEAD / Compare**：见本次交付回报（基线 `a19837e`，预期 Compare 仅含上述报告与 JSON 两个文件）。
+- **结论**：Phase 3.4.31 只读 OCR + 多点找色联合验证完成；OCR 命中“放置奖励”，找色找到“获得额外奖励”按钮坐标 `(231,917)`；全程零点击、零游戏输入、零重试，资源释放与安全门禁均正常。等待 ChatGPT 复核后再单独审批真实点击。
