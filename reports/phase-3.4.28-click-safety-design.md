@@ -6455,4 +6455,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - 点击后业务结果必须由 OCR 确认；OCR 未确认时如实标记待人工复核。
 - 本阶段完成后按 ChatGPT 任务书停止，不自行启动下一轮真机测试，等待独立复核。
 
-**GitHub 证据提交 SHA**：PENDING_COMMIT_SHA；Compare：PENDING_COMPARE_URL。
+**GitHub 证据提交 SHA**：88e5cf9461617fc9506563537666e9ffbaf19506；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/deef0fe82196e8376e550217271f74a0c3e6b0e7...88e5cf9461617fc9506563537666e9ffbaf19506。
