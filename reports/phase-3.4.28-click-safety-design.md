@@ -4652,4 +4652,4 @@ ocr.release();
 ### 53.8 归档范围
 
 - 本阶段仅修改本报告追加第 53 节与证据 JSON 追加 `phase_3446_post_claim_helper_readonly_discrimination_validation`；原有 40 个 `phase_*` 对象逐字段保持不变、总数升为 41（归档脚本重载后逐对象字段相等校验输出 `old_history_equal=True`）；七个生产文件未改；未新增生产/测试脚本到仓库；未打包 ZIP；临时脚本已从设备删除并复查 `NOT_FOUND`，证据 PNG 仅保留在本轮工作区与设备 `/storage/emulated/0/botjs/mcp/`，不加入生产目录。
-- GitHub 证据提交 SHA：`PENDING_EVIDENCE_COMMIT_SHA`；Compare：`PENDING_COMPARE_URL`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+- GitHub 证据提交 SHA：`3a479b7f4ae9219a8383d0a7f794e2ebbd58aa11`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/9f6ab72c168ff4eed42643207893211b546dbc7d...3a479b7f4ae9219a8383d0a7f794e2ebbd58aa11`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
