@@ -1,13 +1,13 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.61",
-  "revision_name": "当前游戏主界面任务状态与奖励入口只读审计（executionId 37）：G0-G3通过、单张新鲜截图720x1280 SHA 2f96b986...、单次全屏MLKitOCR 32条完整保留并release；无游戏输入；任务卡为任务3强化生命(1/5)无领取奖励，左上奖励礼盒入口/右侧活动/底部角色激活其余锁定",
-  "previous_revision": "3.4.60",
-  "previous_revision_name": "主界面领取奖励单次点击执行（executionId 36）：G0-G3通过、G4生产find有效未命中found=false、未点击、OCR0、无点击后截图、无重试；实质BLOCKED_CLAIM_REWARD_FIND_NOT_FOUND；披露临时脚本point-null标签误标缺陷",
-  "previous_status": "BLOCKED_CLAIM_REWARD_FIND_NOT_FOUND_PENDING_REVIEW",
+  "revision": "3.4.62",
+  "revision_name": "当前游戏截图离线分析与任务路径风险评估：同一张3.4.61原图SHA核验一致；奖励礼盒/任务卡/生命强化三区域裁剪放大；任务完成条件、免费路径、奖励点击无副作用均无法确认；不建议现在批准点击奖励入口",
+  "previous_revision": "3.4.61",
+  "previous_revision_name": "当前游戏主界面任务状态与奖励入口只读审计（executionId 37）：G0-G3通过、单张新鲜截图720x1280 SHA 2f96b986...、单次全屏MLKitOCR 32条完整保留并release；无游戏输入；任务卡为任务3强化生命(1/5)无领取奖励，左上奖励礼盒入口/右侧活动/底部角色激活其余锁定",
+  "previous_status": "READONLY_UI_AUDIT_COMPLETED_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "READONLY_UI_AUDIT_COMPLETED_PENDING_REVIEW",
-  "verdict_scope": "READONLY_UI_AUDIT_COMPLETED_NO_GAME_INPUT_ONE_SCREENSHOT_ONE_FULL_IMAGE_OCR_32_RESULTS_SESSION_RELEASED_PENDING_REVIEW",
+  "status": "OFFLINE_TASK_PATH_RISK_AUDIT_COMPLETED_PENDING_REVIEW",
+  "verdict_scope": "OFFLINE_ONLY_NO_DEVICE_NO_MCP_NO_OCR_NO_CLICK_SCREENSHOT_SHA_MATCH_AND_RISK_AUDIT_COMPLETED_RECOMMEND_NOT_CLICK_REWARD_NOW",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
     "note": "Phase 3.4.29 PASS 基线；本阶段仅 ADB 只读观察 60 秒前后状态，不运行任何脚本、不输入、不修改生产代码"
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T16:54:47+08:00",
+  "generated_at": "2027-01-02T17:05:11+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -150349,5 +150349,379 @@
       "update top-level revision metadata to 3.4.61"
     ],
     "conclusion_boundary": "只读审计完成：当前主界面右上任务卡视觉为“任务3 / 强化生命(1/5) / 红宝石150”，没有“领取奖励”标题/红点，OCR全量32条中也无“领取奖励”。左上存在带“奖励”文字的紫钻金礼盒入口（约屏幕 x108–182,y135–210，宿主目视估计；OCR仅识别到“励”），右侧存在“活动”风车入口，底部角色激活其余领地/副本/公会/召唤带锁。未点击任何入口，未推测功能/条件/消耗，未改变游戏状态；下一步由ChatGPT依据截图与OCR证据裁定。"
+  },
+  "phase_3462_current_game_screenshot_offline_task_path_risk_audit": {
+    "phase": "3.4.62",
+    "name": "当前游戏截图离线分析与任务路径风险评估（仅Phase3.4.61同一张本地PNG：SHA核验、奖励入口/任务卡/生命强化三区域原图裁剪放大、全图入口扫描、证据分级；无设备/MCP/Bot.js/ADB/OCR/点击）",
+    "status": "OFFLINE_TASK_PATH_RISK_AUDIT_COMPLETED_PENDING_REVIEW",
+    "archive_status": "OFFLINE_TASK_PATH_RISK_AUDIT_COMPLETED_PENDING_REVIEW",
+    "validation_verdict": "OFFLINE_SCREENSHOT_VERIFIED_SHA_MATCH_THREE_REGIONS_INSPECTED_NO_DEVICE_OR_GAME_ACTION_RECOMMEND_NOT_APPROVE_REWARD_CLICK_NOW",
+    "baseline_head": "d5ebcbc61c8db784337e67d0d9bf7133634c6282",
+    "authorization_basis": {
+      "task": "Phase 3.4.62 — 当前游戏截图离线分析与任务路径风险评估",
+      "device_authorization": "无；不连接模拟器、不调用MCP设备工具、不运行Bot.js/Rhino、不启动游戏、不截图、不OCR、不点击、不ADB、不修改生产或游戏数据。",
+      "compliance": "仅本地核对PNG SHA并用Pillow离线裁剪/放大查看；device/mcp/botjs/rhino/adb/screenshot/ocr/click/gameInput 全部0；未提交图片/临时文件/ZIP。"
+    },
+    "offline_analysis": {
+      "scope": "只使用Phase 3.4.61 executionId 37取得的本地原始截图做离线只读分析；不连接模拟器，不调用MCP设备工具，不运行Bot.js/Rhino脚本，不启动游戏，不截图，不OCR，不点击；只读原始文件并用Pillow裁剪/最近邻无 Lanczos放大查看。",
+      "source_screenshot": {
+        "original_phase": "3.4.61 / executionId 37",
+        "local_path_workspace_relative": "p3461/current-screen.png",
+        "bytes": 575174,
+        "sha256": "2f96b9864b7d4777dbceb8e5916bf73e962163a90d43d1ff8520b49ef4296079",
+        "dimensions": "720x1280",
+        "sha_matches_phase_3461_recorded_sha": true,
+        "original_modified": false,
+        "submitted_to_git": false,
+        "note": "原始PNG未修改、未提交；所有裁剪图仅保存本地工作区p3462用于离线目视，不提交Git/ZIP。"
+      },
+      "offline_operation_counts": {
+        "deviceConnections": 0,
+        "mcpDeviceCalls": 0,
+        "botjsOrRhinoExecutions": 0,
+        "adbCalls": 0,
+        "gameLaunches": 0,
+        "newScreenshots": 0,
+        "ocrCalls": 0,
+        "buttonToolsFindCalls": 0,
+        "buttonToolsClickCalls": 0,
+        "inputToolsCalls": 0,
+        "gameInputCalls": 0,
+        "gameStateModifications": 0,
+        "productionCodeModifications": 0,
+        "offlineImageCropsCreated": 7,
+        "sourceScreenshotModified": false
+      },
+      "crops": {
+        "reward-entry-exact-[108,135,74,75].png": {
+          "box_xywh": [
+            108,
+            135,
+            74,
+            75
+          ],
+          "size": [
+            74,
+            75
+          ],
+          "bytes": 8126,
+          "sha256": "719c8d2ed589ec5aa52649bb036b771d13be4231a7ab60e258950e473cf46ada",
+          "local_only_not_committed": true
+        },
+        "reward-entry-context-[85,110,125,120].png": {
+          "box_xywh": [
+            85,
+            110,
+            125,
+            120
+          ],
+          "size": [
+            125,
+            120
+          ],
+          "bytes": 12443,
+          "sha256": "7f31f42113e37ffbe9fef9ccb678b84328b8c4f468ce147e43f202d8b2f90d62",
+          "local_only_not_committed": true
+        },
+        "task-card-exact-[489,95,227,148].png": {
+          "box_xywh": [
+            489,
+            95,
+            227,
+            148
+          ],
+          "size": [
+            227,
+            148
+          ],
+          "bytes": 29877,
+          "sha256": "c0bbc6009a35ff0fa3a1f993a5bd178c8f039322d2a947bda1b7d55ab8f81d35",
+          "local_only_not_committed": true
+        },
+        "life-button-exact-[500,980,125,65].png": {
+          "box_xywh": [
+            500,
+            980,
+            125,
+            65
+          ],
+          "size": [
+            125,
+            65
+          ],
+          "bytes": 8614,
+          "sha256": "47ff17ac8ff708d8cb8cea5d53a948af5d49ed5fc1e0942eddcb5954e31a8701",
+          "local_only_not_committed": true
+        },
+        "life-button-context-[495,970,195,85].png": {
+          "box_xywh": [
+            495,
+            970,
+            195,
+            85
+          ],
+          "size": [
+            195,
+            85
+          ],
+          "bytes": 16254,
+          "sha256": "202b6682da4469ac0ef634192ccce38340e96c7b6831f9b4bcae2b42566e8c50",
+          "local_only_not_committed": true
+        }
+      },
+      "region_1_left_reward_entry": {
+        "primary_box_xywh": [
+          108,
+          135,
+          74,
+          75
+        ],
+        "context_box_xywh": [
+          85,
+          110,
+          125,
+          120
+        ],
+        "visible_text": "奖励",
+        "visible_text_note": "两字完整清晰可辨；位于图标下部，白色字、粗黑描边，覆盖在礼盒底部。",
+        "icon_appearance": "金色对称礼盒/宝箱造型：顶部左右各一个黄色圆角突出部（似提手/缎带端），中间紫色内衬；中央一颗紫色菱形宝石，带金色边框/暗紫切面与小侧菱形；左右各有两条金色横向缎带/扣带；整体有亮黄色/米白外发光描边。",
+        "red_dot_present": false,
+        "numeric_badge_present": false,
+        "secondary_text_present": false,
+        "arrow_or_info_icon_present": false,
+        "surrounding_elements": "位于绿色草地/天空背景上，左侧约x12-72,y190-219有蓝色半透明BJ浮窗（非游戏UI）；下方/周围无其他说明文字；右上角远处是任务卡（约x489起），与奖励入口无连线。",
+        "discriminating_function_evidence": "没有。可见信息只有‘奖励’两字和礼盒图标，没有‘总览/任务奖励/每日/签到/邮件/可领取’等区分性文字、没有红点/数字角标/箭头/说明。",
+        "can_distinguish_overview_vs_task_reward": false,
+        "ocr_raw_related": "Phase3.4.61全屏OCR仅识别单字‘励’，boundsRaw [137,185,164,205] confidence 0.46875；未识别完整‘奖励’。",
+        "evidence_level_for_function": "UNKNOWN",
+        "action": "未点击、未进入、不推测功能。"
+      },
+      "region_2_right_task_card": {
+        "primary_box_xywh": [
+          489,
+          95,
+          227,
+          148
+        ],
+        "visible_title": "任务3",
+        "visible_progress_text": "强化生命(1/5)",
+        "visible_reward": "红色多面宝石图标 + 白色数字150",
+        "red_dot_present": false,
+        "claim_reward_header_present": false,
+        "claim_reward_text_present": false,
+        "arrow_or_detail_button_present": false,
+        "appearance": "右上角圆角深青绿色半透明面板，顶部圆角左/右边界清晰；文字白色粗体带黑描边；红宝石为六边切面造型、红色带粉红高光；背景可见金色尖刺状装饰/场景元素，但无额外可辨文字。",
+        "ocr_raw": [
+          {
+            "text": "任务3",
+            "boundsRaw": [
+              589,
+              126,
+              638,
+              144
+            ],
+            "confidence": 0.6028645634651184
+          },
+          {
+            "text": "强化生命5)",
+            "boundsRaw": [
+              548,
+              162,
+              677,
+              187
+            ],
+            "confidence": 0.6966145634651184
+          },
+          {
+            "text": "150",
+            "boundsRaw": [
+              615,
+              206,
+              665,
+              227
+            ],
+            "confidence": 0.8333333134651184
+          }
+        ],
+        "ocr_vs_visual": "OCR原文‘强化生命5)’保留不改；目视放大图明确显示完整‘强化生命(1/5)’，OCR漏识了左括号与‘1/’。OCR有‘任务3’和‘150’；未识别红宝石图标（正常，OCR只返回文字）。全屏OCR结果列表中没有‘领取奖励’。",
+        "evidence_level": "VISIBLE_AND_CONFIRMED for 任务3 / 强化生命(1/5) / 红宝石150 / 无领取奖励标题 / 无红点；UNKNOWN for 该面板是否可点击及其详情功能。",
+        "task_completion_rule_evidence": "截图只给出文字‘强化生命(1/5)’，不能从截图确认1/5是完成次数、当前等级、阶段还是其他规则；也不能确认需要何种操作/资源。"
+      },
+      "region_3_life_enhance_button": {
+        "primary_box_xywh": [
+          500,
+          980,
+          125,
+          65
+        ],
+        "context_box_xywh": [
+          495,
+          970,
+          195,
+          85
+        ],
+        "visible_button_text": "强化",
+        "visible_resource_icon": "圆形金黄色图标，外圈金黄、内圈橙色同心环、中心较亮，外观类似金币；图标下半部分被白色手形指示与画面下缘部分遮挡。",
+        "resource_type_certainty": "无法确认（仅能确认其外观为圆形金黄色/橙环图标，类似金币；不能仅凭截图确定游戏内资源名称）。",
+        "visible_cost_number": "7",
+        "visible_cost_number_note": "白色数字7带黑描边，位于金黄色圆形图标右侧；被白色手形指示部分遮挡但数字7可辨。",
+        "button_appearance": "亮绿色圆角长按钮，左/中白色粗体‘强化’带黑描边，底部有金币样式图标+‘7’；按钮边缘有黄绿色渐变/高光。",
+        "overlay_appearance": "按钮上方叠加一个大的半透明金黄色圆形光环/高亮圈，圈内偏右下有白色卡通手形指针（伸食指）覆盖在资源图标与数字附近；该叠加层遮住部分图标和按钮背景，不能据此确认按钮是否可点。",
+        "lock_or_gray_state_present": "未见锁图标或整体灰暗锁定；按钮主体为亮绿色；但无法仅凭截图确认其可交互/已启用状态。",
+        "post_click_cost_or_progress_inference": "明确禁止且未做：不推测点击后费用、升级次数、等级变化或任务进度变化。",
+        "context_relative_to_attack_button": "其上方紧邻攻击力行：攻击力153.23 / Lv.5 / 绿色‘强化’按钮带同类圆形金黄色图标+15；生命行：生命100 / Lv.1 / 当前绿色‘强化’按钮带同类图标+7及手形/光环叠加。",
+        "evidence_level": "VISIBLE_AND_CONFIRMED for 绿色按钮/文字‘强化’/圆形金黄色图标外观/数字7/手形与金色光环叠加；UNKNOWN for 资源正式名称、按钮是否可点、点击后效果。"
+      },
+      "other_relevant_entries_scan": {
+        "method": "目视整张720x1280原图及上下半屏原图概览（overview-top-720x640.png / overview-bottom-720x640.png，本地只读裁剪）",
+        "visible_labels_found": [
+          "奖励（左上方礼盒图标）",
+          "普通1-3（顶部中央，带圆形刷新图标）",
+          "点击挑战（红色面具下方黑底按钮）",
+          "活动（右侧彩色风车图标）",
+          "自动开（左侧橙色方按钮）",
+          "强化（攻击力行：金币样图标+15）",
+          "强化（生命行：金币样图标+7，被手形/光环叠加）",
+          "强化（底部部分露出的生命恢复行绿色按钮）",
+          "角色/领地/副本/公会/召唤（底部导航，除角色外带锁）",
+          "VIP1（左上头像下方）"
+        ],
+        "explicit_task_detail_help_or_reward_description_entry": "未发现带有‘任务详情/任务说明/帮助/说明/奖励说明/？/i’等明确文字或标准信息图标的可见入口。任务卡内未见箭头、详情按钮或展开图标。",
+        "caveat": "只能陈述截图中没有可见的明确文字/标准图标入口；不能证明不存在纯图标/隐藏手势入口，也不能证明任何面板不可点击。",
+        "other_overlays_non_game_ui": "顶部系统Pointer location调试条（P/dX/dY/Xv/Yv/Prs/Size）、蓝色BJ浮窗（左侧及右下角）；另有白色手形指针和金色光环叠加在生命强化按钮附近（是否属于引导/提示无法确认）。",
+        "evidence_level": "VISIBLE_AND_CONFIRMED for 可见标签与无明显文字说明入口；UNKNOWN for 隐藏交互或图标功能。"
+      },
+      "ocr_vs_visual_differences": [
+        "任务进度：OCR原文‘强化生命5)’（confidence 0.6966，boundsRaw [548,162,677,187]）；目视放大明确为‘强化生命(1/5)’。保留OCR原文，不纠正OCR字段；单独记录目视结论。",
+        "奖励入口：OCR仅‘励’[137,185,164,205]；目视为完整‘奖励’。",
+        "金币资源数字：OCR‘3.8TB’[117,19,236,39]；目视3.81B（本阶段仅引用Phase3.4.61证据，不重新OCR）。",
+        "红宝石资源数字250：OCR未单独识别；目视可见红宝石+250。",
+        "底部导航：OCR仅识别‘角色’、‘召唤’；目视完整为角色/领地/副本/公会/召唤（后四项带锁偏暗，OCR漏识领地/副本/公会）。",
+        "生命强化费用：OCR‘O15’[540,909,595,931]属攻击力行；生命行数字7在全屏OCR中无独立可靠条目，目视可见7；顶部手形/光环遮挡可能影响识别。",
+        "‘领取奖励’文本：Phase3.4.61全屏OCR32条无任何‘领取奖励’；本阶段目视任务卡也无该标题/红点。"
+      ],
+      "path_risk_assessment": {
+        "evidence_ladder_definitions": {
+          "VISIBLE_AND_CONFIRMED": "截图直接证明的可见内容",
+          "POSSIBLE_BUT_UNCONFIRMED": "存在合理可能但截图证据不足",
+          "UNKNOWN": "现有截图无法判断"
+        },
+        "VISIBLE_AND_CONFIRMED": [
+          "右上任务卡文字：任务3 / 强化生命(1/5) / 红宝石图标+150；无领取奖励标题、无红点。",
+          "左上入口为金色礼盒/紫钻图标+文字‘奖励’，无红点、无数字角标、无额外说明文字。",
+          "生命行存在亮绿色‘强化’按钮，带圆形金黄色/橙环图标外观+数字7，叠加白色手形指针与半透明金色光环。",
+          "整张截图未见明确文字形式的任务说明/任务详情/帮助/奖励说明/‘？’入口；任务卡无可见箭头/详情按钮。",
+          "左上占位有VIP1头像红点、底部角色区域红点、右侧活动入口；这些可见但不代表当前任务奖励可领取。"
+        ],
+        "POSSIBLE_BUT_UNCONFIRMED": [
+          "‘强化生命(1/5)’可能表示生命强化相关任务已完成1/5或进度1/5，但精确规则未确认。",
+          "生命强化按钮旁圆形金黄色图标+7可能是某种金币类资源消耗，但资源官方名称和实际扣费规则未确认。",
+          "点击‘奖励’礼盒可能打开某种奖励相关页面，但无法区分奖励总览、任务奖励或其他页面。",
+          "生命强化按钮附近的白色手形/金色光环可能是引导提示或高亮，但不能确认其含义/是否强制引导。"
+        ],
+        "UNKNOWN": [
+          "任务3的精确完成条件（需要强化几次、强化到几级、是否必须本次会话操作、是否自动推进、是否消耗何种资源）。",
+          "是否存在不消耗任何资源即可完成任务/到达‘领取奖励’状态的路径。",
+          "点击‘奖励’入口是否只做导航、是否会触发领取/消耗/改变状态。",
+          "生命强化按钮是否实际可点击及点击后的费用、次数、属性/进度变化。",
+          "奖励入口的功能名称与内容；是否存在未显示的隐藏交互入口。"
+        ],
+        "explicit_answers": {
+          "can_determine_task_completion_condition": {
+            "answer": "否，无法确定",
+            "evidence_level": "UNKNOWN（‘1/5’给出可能的进度含义，但仅为 POSSIBLE_BUT_UNCONFIRMED）"
+          },
+          "can_determine_no_resource_completion_path": {
+            "answer": "否，无法确定",
+            "evidence_level": "UNKNOWN（截图显示强化按钮旁有疑似资源图标+7，不能据此证明免费或必然消耗）"
+          },
+          "can_determine_reward_click_wont_claim_or_consume": {
+            "answer": "否，无法确定",
+            "evidence_level": "UNKNOWN（仅有‘奖励’标签与礼盒图标，无功能性文字/说明）"
+          }
+        },
+        "recommendation": {
+          "approve_single_click_reward_entry_now": false,
+          "binary_recommendation": "不建议在当前证据下批准点击‘奖励’入口。",
+          "reason": "该入口功能未知，截图不能排除点击后触发领取/消耗/状态变化；同时当前任务完成条件、资源消耗和到达‘领取奖励’状态的路径均未确认。仅凭‘奖励’标签不足以做安全批准。",
+          "if_user_or_architect_overrides": "若用户/ChatGPT在明确知晓未知副作用后仍决定探索，必须另行明确授权，并限定为单次导航点击+点击前后只读截图对比；本阶段不自行点击，不授权强化/领取/挑战/任何资源消耗。",
+          "not_recommended_actions": [
+            "点击‘奖励’礼盒",
+            "点击生命/攻击力‘强化’",
+            "点击‘点击挑战’",
+            "点击底部任何导航",
+            "任何领取或消费"
+          ]
+        }
+      },
+      "conclusion_boundary": "本阶段仅离线目读同一张Phase3.4.61原始PNG并保存裁剪分析；不连接设备、不重新截图/OCR、不修改游戏或生产代码。结论：任务卡为任务3/强化生命(1/5)/红宝石150且无领取奖励；左上为‘奖励’礼盒入口但功能无法确定；生命强化按钮显示‘强化’+疑似金币样图标+7并有手形/金色光环叠加；任务完成条件、免费路径、点击奖励无副作用均无法由截图确认，因此不建议现在批准单次点击奖励入口。"
+    },
+    "production_files_before_execution": {
+      "main.js": {
+        "bytes": 32356,
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+      },
+      "app.js": {
+        "bytes": 5257,
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      },
+      "auto.js": {
+        "bytes": 23124,
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      },
+      "image.js": {
+        "bytes": 20367,
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+      },
+      "button.js": {
+        "bytes": 5161,
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+      },
+      "input.js": {
+        "bytes": 258,
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+      },
+      "ocr.js": {
+        "bytes": 3123,
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      }
+    },
+    "production_files_after_archive": {
+      "main.js": {
+        "bytes": 32356,
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+      },
+      "app.js": {
+        "bytes": 5257,
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      },
+      "auto.js": {
+        "bytes": 23124,
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      },
+      "image.js": {
+        "bytes": 20367,
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+      },
+      "button.js": {
+        "bytes": 5161,
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+      },
+      "input.js": {
+        "bytes": 258,
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+      },
+      "ocr.js": {
+        "bytes": 3123,
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      }
+    },
+    "production_files_all_unchanged_sha256_match": true,
+    "archive_scope": [
+      "append reports/phase-3.4.28-click-safety-design.md section 69",
+      "add evidence JSON key phase_3462_current_game_screenshot_offline_task_path_risk_audit",
+      "update top-level revision metadata to 3.4.62"
+    ],
+    "generated_at": "2027-01-02T17:05:11+08:00"
   }
 }
