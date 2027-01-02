@@ -3798,3 +3798,4 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 - Phase 3.4.40.1 离线纠正：仅读取设备已保存三张 PNG，3 次读取均成功并逐张释放；复用三帧已有 OCR，确认标题文字框 `[573,124,652,145]` 三帧高度稳定（≤2 稳定占比 96.20%），背景与面板大区域明显不稳定；按暖色文字/描边且三帧稳定规则生成候选 Helper 并通过 `parseHelperFormat()`。
 - **结论状态**：`VALID_STABLE_BUTTON_REGION_FOUND`（仅供审核的离线稳定性候选；未验证 find 命中，不是点击成功声明）。
 - 本阶段全程零 `buttonTools.find()`、零 `findMultiColors()`、零 `buttonTools.click()`、零 `inputTools()`、零游戏输入/ADB input、零重试、零生产代码修改；执行后门禁 PASS，游戏仍为前台主界面。已停止设备操作，等待 ChatGPT 复核离线统计与候选 Helper；未经后续独立授权不会对该候选执行找色或点击。
+- GitHub 归档 Compare：https://github.com/habppygh/botjs-color-scaffold/compare/d7c0c9aa1db9638cf8efcd60d43a6b947fb5572b...5dabb323f7b1e79295d4534edafcda855f9e54ca 。
