@@ -4988,4 +4988,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - **归档范围**：仅修改本报告追加第56节与证据 JSON 新增 `phase_3449_post_claim_state_detector_historical_negative_image_validation`；原有43个 `phase_*` 对象逐字段保持不变、总数升为44（归档脚本重载逐对象JSON相等校验 `old_history_equal=True`）；七个生产文件未改；未新增生产/测试脚本或截图副本到仓库；未打包 ZIP；证据 JSON 保留16张×6=96次调用完整原始结果与历史截图盘点元数据。
 - **边界**：本阶段仅针对已归档的5张领取前与11张领取后历史截图做离线只读交叉验证，不代表全屏唯一性、跨设备/跨分辨率/跨UI改版泛化、OCR已验证或整体奖励面板识别完成，更不构成任何游戏点击/输入/领奖授权。本阶段未操作游戏、未改变游戏状态、未点击、未输入、未OCR、未修改生产代码。结果不是 PASS：C/D 存在负样本单项误命中，当前组合不可直接投入作为状态识别器，等待 ChatGPT 独立复核并决定后续特征设计/筛选任务。
 - **建议后续方向（仅供 ChatGPT 架构决策，不擅自改生产）**：B 在历史正负样本上 11/11 命中且 5/5 未命中，可作为主要候选；C/D 当前正向 Helper 对领取前同名/相似UI（强化攻击力面板的红色图标/白色数字）误命中，需要更换为领取后独有的结构/区域/多点组合或增加其他负样本验证，而不是只依赖三特征 AND 掩盖单项假阳性。
-- GitHub 证据提交 SHA：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+- GitHub 证据提交 SHA：`e1050c78d9b7efb7166198b8849858b5852a09e4`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/1388c40f6e139f1420d485f46e84e8e4a4715962...e1050c78d9b7efb7166198b8849858b5852a09e4`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
