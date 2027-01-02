@@ -1,12 +1,12 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.64",
-  "revision_name": "当前安装游戏版本与包信息只读核验：MCP api_docs/mcp_docs已核，MCP shell dumpsys因无DUMP权限失败；ADB只读查询成功：包存在installed=true，versionName=17.1.0，versionCode=65，与3.4.63 TapTap公开记录17.1.0(65)相同；仅版本匹配不推断规则/入口行为，奖励入口点击仍不批准",
-  "previous_revision": "3.4.63",
-  "previous_revision_name": "任务规则公开资料补充核查：官方介绍/TapTap/第三方攻略检索；强化生命(1/5)仅PARTIALLY_SUPPORTED，左上奖励入口功能与点击副作用NOT_FOUND，版本一致性NOT_FOUND；公开资料仍不足以批准奖励入口点击，无设备操作",
-  "previous_status": "PUBLIC_RESEARCH_COMPLETED_PENDING_REVIEW",
+  "revision": "3.4.66",
+  "revision_name": "获得额外奖励/免费命名按钮封装与真机端到端流程成功：进入游戏→5秒轮询适龄提示消失→获得额外奖励（未出现1秒重试最多3次）→免费，点击前后2秒截图与OCR确认生效",
+  "previous_revision": "3.4.64",
+  "previous_revision_name": "当前安装游戏版本与包信息只读核验：MCP api_docs/mcp_docs已核，MCP shell dumpsys因无DUMP权限失败；ADB只读查询成功：包存在installed=true，versionName=17.1.0，versionCode=65，与3.4.63 TapTap公开记录17.1.0(65)相同；仅版本匹配不推断规则/入口行为，奖励入口点击仍不批准",
+  "previous_status": "INSTALLED_GAME_VERSION_READONLY_AUDIT_COMPLETED_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "INSTALLED_GAME_VERSION_READONLY_AUDIT_COMPLETED_PENDING_REVIEW",
+  "status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
   "verdict_scope": "READONLY_PACKAGE_INFO_AUDIT_COMPLETED_PACKAGE_INSTALLED_VERSION_17_1_0_CODE_65_MATCHES_PUBLIC_RECORD_NO_GAME_INPUT_REWARD_CLICK_STILL_NOT_APPROVED",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
@@ -151296,5 +151296,365 @@
       "update top-level revision metadata to 3.4.64"
     ],
     "generated_at": "2027-01-02T17:14:48+08:00"
+  },
+  "phase_3466_extra_reward_buttons_and_e2e_flow": {
+    "phase": "3.4.66",
+    "name": "获得额外奖励/免费命名按钮封装与完整实战流程（进入游戏→适龄提示消失→获得额外奖励→免费）",
+    "status": "LIVE_DEVICE_E2E_FLOW_SUCCESS",
+    "archive_status": "ARCHIVED_PENDING_CHATGPT_REVIEW",
+    "verdict": "真机端到端流程成功；三个命名按钮各点击一次，点击前/后2秒截图与OCR均确认画面变化，无重试点击",
+    "authorization_basis": "用户 2027-01-02 直接指令：把获得额外奖励和点击后第二个按钮做成按钮；按进入游戏→等待5秒轮询适龄提示消失→查找获得额外奖励（未出现每秒重试最多3次）→点击免费 的流程实战测试；用户明确授权在游戏中点击、识图、OCR，并要求点击前截图、点击后2秒截图验证效果、虚拟器慢多加延迟",
+    "baseline_head": "87d52bf50757bfc9b6962b01db04439183d01b18",
+    "device": {
+      "adb": "C:\\Program Files\\Netease\\MuMu\\nx_main\\adb.exe",
+      "serial": "127.0.0.1:16384",
+      "package": "com.ninestudio.qycs.cn",
+      "activity": "com.cocos.game.AppActivity",
+      "screen": "720x1280",
+      "engine": "Bot.js Pro 1.0.5 / Rhino first-gen"
+    },
+    "execution": {
+      "method": "MCP engines op=run 内联执行 main.js；ADB仅用于运行前 force-stop 冷启动、推送历史验证截图和拉取证据，不用ADB点击",
+      "executionId": 1,
+      "scriptExecutionId": 1,
+      "durationMs": 75380,
+      "flowStatus": "FLOW_SUCCESS",
+      "startedAt": "2027-01-02T13:26:59.939Z",
+      "endedAt": "2027-01-02T13:28:14.961Z"
+    },
+    "production_files_before_execution": {
+      "main.js": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+      "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+      "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+      "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+      "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+    },
+    "production_files_after_archive": {
+      "main.js": "bd46d6fcb99db837d18c943c30b49a9494481068260a44e167216d9bc6f1c77a",
+      "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+      "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+      "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+      "button.js": "57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142",
+      "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+    },
+    "production_files_unchanged": {
+      "main.js": false,
+      "app.js": true,
+      "auto.js": true,
+      "image.js": true,
+      "button.js": false,
+      "input.js": true,
+      "ocr.js": true
+    },
+    "code_changes": {
+      "button.js": "新增 BUTTON_TEMPLATES 命名按钮模板（进入游戏/获得额外奖励/免费），resolveConfig 支持按钮名解析，保留原 Helper 字符串解析与 threshold 覆盖校验",
+      "main.js": "重写为 Phase 3.4.66 实战流程：启动→进入游戏→等待5秒→适龄提示蓝色背景轮询消失→获得额外奖励（未出现每秒重试最多3次）→免费；保存点击前后截图、OCR文字和 flow-result.json",
+      "README.md": "同步命名按钮模板（7.10）与当前 main.js 实战流程（9.3），修正 OCR/重试/轮询过时描述"
+    },
+    "named_buttons": {
+      "进入游戏": {
+        "helper": "\"#55b335\",[[2,-27,\"#92dd48\"],[-87,-32,\"#caf069\"],[88,22,\"#8fcf48\"],[-80,36,\"#127410\"],[49,0,\"#51ab32\"]],{region:[240,870,240,110],threshold:[26]}",
+        "known_hit": [
+          357,
+          928
+        ]
+      },
+      "获得额外奖励": {
+        "helper": "\"#2a3d3e\",[[0,1,\"#2a3e40\"],[-88,-33,\"#82fede\"],[86,-27,\"#48e0c6\"],[87,21,\"#3ad4b6\"],[-98,23,\"#3ad4b6\"],[-89,9,\"#25a8b2\"],[-72,33,\"#114576\"],[-25,29,\"#3ad4b6\"],[52,38,\"#114576\"]],{region:[117,859,228,110],threshold:[26]}",
+        "known_hit": [
+          231,
+          917
+        ],
+        "live_hit": [
+          229,
+          922
+        ]
+      },
+      "免费": {
+        "helper": "\"#2d1e1d\",[[0,1,\"#2d1e1d\"],[-88,-33,\"#82fede\"],[86,-27,\"#48e0c6\"],[87,21,\"#3ad4b6\"],[-98,23,\"#3ad4b6\"],[-89,9,\"#25a8b2\"],[-72,33,\"#114576\"],[-25,29,\"#3ad4b6\"],[52,38,\"#114576\"]],{region:[255,825,210,90],threshold:[26]}",
+        "known_hit": [
+          358,
+          869
+        ],
+        "live_hit": [
+          358,
+          869
+        ],
+        "note": "颜色与获得额外奖励按钮同一套青色按钮色板，按历史截图中‘免费’按钮中心文字/边界重新标定锚点与基准色"
+      }
+    },
+    "offline_named_template_validation": {
+      "runner": "设备端 Rhino 内联脚本 phase-3465-named-buttons-offline，读取推送的历史PNG，仅 buttonTools.find 不点击",
+      "cases": [
+        {
+          "case": "free_on_extra_history",
+          "button": "免费",
+          "file": "extra-reward-history.png",
+          "found": true,
+          "x": 358,
+          "y": 869
+        },
+        {
+          "case": "reward_on_placement_history",
+          "button": "获得额外奖励",
+          "file": "reward-before-history.png",
+          "found": true,
+          "x": 231,
+          "y": 917
+        },
+        {
+          "case": "enter_on_login_history",
+          "button": "进入游戏",
+          "file": "login-history.png",
+          "found": true,
+          "x": 358,
+          "y": 928
+        },
+        {
+          "case": "free_negative_login",
+          "button": "免费",
+          "file": "login-history.png",
+          "found": false,
+          "x": null,
+          "y": null
+        },
+        {
+          "case": "reward_negative_login",
+          "button": "获得额外奖励",
+          "file": "login-history.png",
+          "found": false,
+          "x": null,
+          "y": null
+        }
+      ]
+    },
+    "live_flow": {
+      "status": "FLOW_SUCCESS",
+      "steps": [
+        "步骤 1: 截图权限门禁",
+        "步骤 2: 启动游戏",
+        "启动成功，等待 30000ms",
+        "启动后前台包名: com.ninestudio.qycs.cn",
+        "步骤 3: 等待并查找「进入游戏」",
+        "暂未找到「进入游戏」，1 秒后重试，轮次=1",
+        "暂未找到「进入游戏」，1 秒后重试，轮次=2",
+        "暂未找到「进入游戏」，1 秒后重试，轮次=3",
+        "暂未找到「进入游戏」，1 秒后重试，轮次=4",
+        "暂未找到「进入游戏」，1 秒后重试，轮次=5",
+        "暂未找到「进入游戏」，1 秒后重试，轮次=6",
+        "暂未找到「进入游戏」，1 秒后重试，轮次=7",
+        "暂未找到「进入游戏」，1 秒后重试，轮次=8",
+        "找到「进入游戏」: (357, 928), 等待轮次=8",
+        "点击「进入游戏」结果: clicked=true, x=357, y=928",
+        "步骤 4: 等待「适龄提示」消失",
+        "适龄提示轮询 #1 visible=true",
+        "适龄提示轮询 #2 visible=true",
+        "适龄提示轮询 #3 visible=true",
+        "适龄提示轮询 #4 visible=true",
+        "适龄提示轮询 #5 visible=true",
+        "适龄提示轮询 #6 visible=true",
+        "适龄提示轮询 #7 visible=true",
+        "适龄提示轮询 #8 visible=false",
+        "「适龄提示」已消失，查找「获得额外奖励」",
+        "未找到「获得额外奖励」，1 秒后第 1 次重试",
+        "未找到「获得额外奖励」，1 秒后第 2 次重试",
+        "未找到「获得额外奖励」，1 秒后第 3 次重试",
+        "找到「获得额外奖励」: (229, 922), 尝试=3",
+        "点击「获得额外奖励」结果: clicked=true, x=229, y=922",
+        "步骤 5: 查找「免费」按钮",
+        "找到「免费」: (358, 869), 尝试=0",
+        "点击「免费」结果: clicked=true, x=358, y=869",
+        "OCR 会话已释放"
+      ],
+      "counts": {
+        "enterClickCount": 1,
+        "extraClickCount": 1,
+        "freeClickCount": 1,
+        "screenshotsSaved": 7,
+        "ocrDetectCalls": 5
+      },
+      "click_results": [
+        {
+          "step": "进入游戏",
+          "clicked": true,
+          "x": 357,
+          "y": 928,
+          "clickCount": 1,
+          "ocr_before": [
+            "进入游戏"
+          ]
+        },
+        {
+          "step": "获得额外奖励",
+          "clicked": true,
+          "x": 229,
+          "y": 922,
+          "clickCount": 1,
+          "ocr_before": [
+            "获得额外奖动"
+          ],
+          "note": "MLKitOCR 将‘励’误识为‘动’，但找色命中与点击结果正常，故记录原始OCR不做修正"
+        },
+        {
+          "step": "免费",
+          "clicked": true,
+          "x": 358,
+          "y": 869,
+          "clickCount": 1,
+          "ocr_before": [
+            "免费"
+          ]
+        }
+      ],
+      "age_tip_poll": {
+        "detector": "左上角适龄提示蓝色背景固定6点颜色采样，命中>=4点视为存在",
+        "visible_poll_count": 7,
+        "gone_poll_index": 8,
+        "post_enter_wait_ms": 5000,
+        "poll_interval_ms": 1000
+      },
+      "extra_reward_retry": {
+        "found_attempt_index": 3,
+        "not_found_attempts": 3,
+        "retry_interval_ms": 1000,
+        "note": "首次查找+3次重试，共4次查找；第4次找到"
+      },
+      "ocr_records": [
+        {
+          "label": "enter-before",
+          "region": [
+            260,
+            890,
+            200,
+            76
+          ],
+          "texts": [
+            "进入游戏"
+          ]
+        },
+        {
+          "label": "extra-reward-before",
+          "region": [
+            100,
+            850,
+            250,
+            120
+          ],
+          "texts": [
+            "获得额外奖动"
+          ]
+        },
+        {
+          "label": "extra-reward-after-2s",
+          "region": [
+            70,
+            280,
+            580,
+            700
+          ],
+          "texts": [
+            "|额外奖励",
+            "1.28A",
+            "免费"
+          ]
+        },
+        {
+          "label": "free-before",
+          "region": [
+            280,
+            820,
+            160,
+            90
+          ],
+          "texts": [
+            "免费"
+          ]
+        },
+        {
+          "label": "free-after-2s",
+          "region": [
+            0,
+            250,
+            720,
+            850
+          ],
+          "texts": [
+            "活动",
+            "71.28A",
+            "34253.23",
+            "攻击力",
+            "强化",
+            "153.23",
+            "O15",
+            "Lv.5",
+            "生命",
+            "强化",
+            "100",
+            "O7"
+          ]
+        }
+      ],
+      "post_free_visual": {
+        "image": "phase-3.4.66-free-after-2s.png",
+        "observed": "点击后2秒画面显示红色横幅‘收到了奖励’、金币71.28A、物品×7；顶部金币由4.26B变为4.33B，确认‘免费’点击已领取奖励"
+      },
+      "click_effect_summary": "进入游戏点击后2秒截图出现‘连接游戏中,1000....’进度条；获得额外奖励点击后2秒截图出现‘额外奖励’弹窗（71.28A、8件物品、免费与红X）；免费点击后2秒截图出现‘收到了奖励’结算画面"
+    },
+    "screenshot_evidence": [
+      {
+        "label": "enter-before",
+        "repo_path": "evidence/phase-3.4.66-enter-before.png",
+        "bytes": 1126230,
+        "sha256": "0174e0bbd914b560f810389b2e76fd21cf5d8a2b95440b4f2a283b37ae04c979"
+      },
+      {
+        "label": "enter-after-2s",
+        "repo_path": "evidence/phase-3.4.66-enter-after-2s.png",
+        "bytes": 1141801,
+        "sha256": "d5c72cb1120cef17531935b24918d740654e0d237ba77af2dfc6fddb9f98ce10"
+      },
+      {
+        "label": "age-tip-gone",
+        "repo_path": "evidence/phase-3.4.66-age-tip-gone.png",
+        "bytes": 183720,
+        "sha256": "a9ee1b1e441a972984840046e815ad5b210c85d8e82ac5b7b82521c2584d25db"
+      },
+      {
+        "label": "extra-reward-before",
+        "repo_path": "evidence/phase-3.4.66-extra-reward-before.png",
+        "bytes": 326590,
+        "sha256": "76d10e8a13be9a13181e71ab15ee8de9b471633809ec18a700572cec51c235e3"
+      },
+      {
+        "label": "extra-reward-after-2s",
+        "repo_path": "evidence/phase-3.4.66-extra-reward-after-2s.png",
+        "bytes": 338019,
+        "sha256": "95f79af2a6c429c44d48ccd68b734f6a7e26abfc23389b2fff5ae085c38e41fd"
+      },
+      {
+        "label": "free-before",
+        "repo_path": "evidence/phase-3.4.66-free-before.png",
+        "bytes": 344984,
+        "sha256": "a31ef383b9cfc72d11cc551aeec570ea52e40935e913bbfc08cd9b680e334880"
+      },
+      {
+        "label": "free-after-2s",
+        "repo_path": "evidence/phase-3.4.66-free-after-2s.png",
+        "bytes": 556244,
+        "sha256": "922d1d4ed61557bedc82448db2fb215c90deee234753cf013114f4609a068ecf"
+      }
+    ],
+    "flow_result_file": {
+      "repo_path": "evidence/phase-3.4.66-flow-result.json",
+      "sha256": "b2e5d34aad62d260b80378ad36b4c517e9724cd65440e897b34ee222afcf68e5"
+    },
+    "errors": [],
+    "archive_scope": "新增报告第72节；证据JSON新增 phase_3.4.66_extra_reward_buttons_and_e2e_flow，顶层revision更新3.4.66；旧阶段对象逐字段保持不变；新增7张真机截图与flow-result.json；未打包ZIP、未提交无关未跟踪文件",
+    "evidence_commit_sha": "__EVIDENCE_COMMIT_SHA__",
+    "compare_url": "__COMPARE_URL__",
+    "generated_at": "2027-01-02T13:35:00Z"
   }
 }

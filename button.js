@@ -7,6 +7,15 @@
 let imageTools = require("./image.js");
 let inputTools = require("./input.js");
 
+// 命名按钮模板：已按 720×1280 实测画面标定。
+// 新增按钮时，只在这里补一条 Helper 原文，然后可直接用按钮名调用：
+// buttonTools.find(img, "获得额外奖励") / buttonTools.click(img, "免费")
+let BUTTON_TEMPLATES = {
+    "进入游戏": '"#55b335",[[2,-27,"#92dd48"],[-87,-32,"#caf069"],[88,22,"#8fcf48"],[-80,36,"#127410"],[49,0,"#51ab32"]],{region:[240,870,240,110],threshold:[26]}',
+    "获得额外奖励": '"#2a3d3e",[[0,1,"#2a3e40"],[-88,-33,"#82fede"],[86,-27,"#48e0c6"],[87,21,"#3ad4b6"],[-98,23,"#3ad4b6"],[-89,9,"#25a8b2"],[-72,33,"#114576"],[-25,29,"#3ad4b6"],[52,38,"#114576"]],{region:[117,859,228,110],threshold:[26]}',
+    "免费": '"#2d1e1d",[[0,1,"#2d1e1d"],[-88,-33,"#82fede"],[86,-27,"#48e0c6"],[87,21,"#3ad4b6"],[-98,23,"#3ad4b6"],[-89,9,"#25a8b2"],[-72,33,"#114576"],[-25,29,"#3ad4b6"],[52,38,"#114576"]],{region:[255,825,210,90],threshold:[26]}'
+};
+
 function isFiniteInteger(value) {
     return typeof value === "number" && isFinite(value) && Math.floor(value) === value;
 }
@@ -71,8 +80,14 @@ function resolveConfig(data) {
     let config = data;
 
     if (typeof data === "string") {
+        let source = data.trim();
+
+        if (Object.prototype.hasOwnProperty.call(BUTTON_TEMPLATES, source)) {
+            source = BUTTON_TEMPLATES[source];
+        }
+
         try {
-            config = imageTools.parseHelperFormat(data);
+            config = imageTools.parseHelperFormat(source);
         } catch (eParse) {
             throw makeError("解析 Helper 数据失败: " + eParse);
         }

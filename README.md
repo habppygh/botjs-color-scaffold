@@ -3,7 +3,7 @@
 GitHub 仓库：https://github.com/habppygh/botjs-color-scaffold
 
 这是一个给 **Bot.js Pro（第一代 Rhino 引擎）** 用的最小图色游戏脚手架。  
-目标很简单：**能启动游戏、能截图、能找颜色、能找图、能点坐标、能 OCR 文字并按按钮数据条件点击**，而且每个文件都很短，方便你直接改。
+目标很简单：**能启动游戏、能截图、能找颜色、能找图、能点坐标、能 OCR 文字，并按命名按钮完成真实业务流程**，而且每个文件都很短，方便你直接改。
 
 ---
 
@@ -23,16 +23,15 @@ GitHub 仓库：https://github.com/habppygh/botjs-color-scaffold
 - 命名模板定点比色：按 `COLOR_TEMPLATES` 模板名在指定坐标做多点比色（`detectsByName`，已通过 Phase 2.5.2 设备实测）
 - 模板找图：拿一张小图（模板）到大图里找它在哪里
 - 按坐标点击一次
-- 按钮级封装：`button.js` 提供 `find` / `click`，支持 Helper 字符串解析、默认保留原始 threshold、仅允许 `options.threshold` 覆盖（Phase 3.1 离线测试通过）
+- 按钮级封装：`button.js` 提供 `find` / `click`，支持 Helper 字符串、**命名按钮模板**（`进入游戏`、`获得额外奖励`、`免费`）和 `options.threshold` 覆盖
 - OCR 会话封装：`ocr.js` 加载官方 MLKitOCR 插件，`detect(crop)` 原样返回原生数组，`release()` 幂等释放（Phase 3.2 设备运行时探测通过）
-- 完整业务链示例：`main.js` 串联「启动游戏 → 点击进入游戏 → 等待 5000ms → 裁剪 OCR → 判断放置/奖励 → 条件点击奖励按钮」（Phase 3.3 已静态实现并通过离线测试，真实设备流程待审核后实测）
+- 实战业务链：`main.js` 已实现并真机跑通「启动游戏 → 点击进入游戏 → 等 5 秒 → 轮询等待左上角适龄提示蓝色背景消失 → 查找/点击获得额外奖励（没出现每秒重试，最多 3 次）→ 查找/点击免费」，关键点击前后自动截图并写 OCR/结果证据
 
 **现在不能做 / 没做：**
 
 - 不依赖 Node.js 第二代 API，全部走第一代 Rhino API
 - 不做 OCR 置信度过滤、文字纠错、坐标换算或自动降级到内置 `$ocr`
-- 不做「游戏是否加载完成」的自动轮询（目前就是固定等待 `LAUNCH_WAIT_MS`）
-- 不做「进入游戏」或「奖励按钮」的循环重试（按 Phase 3.3 要求只查找/点击一次）
+- 不做「启动加载完成」的自动等待优化（启动后按 `LAUNCH_WAIT_MS` 固定等待，再轮询「进入游戏」按钮）
 - 不做多分辨率自动适配（本脚手架按 720×1280 的 MuMu 模拟器验证）
 - 换游戏时 `APP_NAME`、`PACKAGE_NAME`、模板图、颜色、坐标需要你自己改（都很集中，见下面说明）
 
@@ -53,12 +52,12 @@ GitHub 仓库：https://github.com/habppygh/botjs-color-scaffold
 
 | 文件 | 作用 | 你什么时候需要改它 |
 |---|---|---|
-| `main.js` | **总入口**：串起「自动授权 → 启动 → 等待 → 点击进入游戏 → 等待 5000ms → 裁剪 OCR → 关键词判断 → 条件点击奖励按钮」的完整流程 | 想改主流程时 |
+| `main.js` | **总入口**：串起「自动授权 → 启动 → 点击进入游戏 → 等 5 秒并轮询适龄提示消失 → 点击获得额外奖励 → 点击免费」的实战流程，并保存点击前后截图/OCR 证据 | 想改主流程时 |
 | `auto.js` | 自动点掉系统截图授权弹窗，拿到截图权限 | 一般不用改 |
 | `app.js` | 启动游戏：顶部配置应用名/包名/等待时间；先按名字启动，失败再按包名降级 | **换游戏时改这里** |
 | `input.js` | 坐标点击：调用官方 `click(x, y)`，只负责点，不负责找坐标 | 一般不用改 |
 | `image.js` | 图像识别：多点找色 `findMultiColors`、定点多点比色 `detectsMultiColors`、按名称找色 `findByName`、按模板名定点比色 `detectsByName`、综合图色助手格式解析 `parseHelperFormat`、模板找图 `findImage` | 新增按钮颜色模板、改颜色参数时改这里 |
-| `button.js` | 按钮级封装：`find(img, data, options)` / `click(img, data, options)`，复用 `image.js` + `input.js`，支持 Helper 字符串和 `options.threshold` 覆盖，找不到不点击 | 一般不用改 |
+| `button.js` | 按钮级封装：`find(img, data, options)` / `click(img, data, options)`，支持 Helper 字符串和**命名按钮模板**（`进入游戏`、`获得额外奖励`、`免费`），找不到不点击 | 新增/调整按钮时改这里 |
 | `ocr.js` | OCR 会话封装：`create()` 加载官方 MLKitOCR 插件，`detect(crop)` 返回原生识别数组，`release()` 释放会话 | 一般不用改 |
 
 ---
@@ -500,6 +499,32 @@ if (matched) {
 - 设备验证：Phase 2.5.2 已在 Bot.js Pro 1.0.4 第一代 Rhino 实测通过（11 项通过 / 0 失败），返回原生 `boolean`。
 - 与 `findByName` 的区别：`detectsByName` 需要调用方提供坐标，只判断该位置是否匹配；`findByName` 在模板的 `region` 内搜索匹配位置，返回 `Point` 或 `null`。
 
+### 7.10 命名按钮模板（`button.js`）
+
+`button.js` 顶部有 `BUTTON_TEMPLATES`，直接按按钮名字查找/点击，不用每次重复粘贴 Helper 字符串：
+
+```js
+let buttonTools = require("button.js");
+let img = captureScreen(); // 不要 recycle
+
+let info = buttonTools.find(img, "获得额外奖励");
+if (info.found) {
+    let result = buttonTools.click(img, "免费"); // 找不到不会点击
+    log("免费点击结果: " + result.clicked);
+}
+```
+
+当前内置（720×1280 已验证）：
+
+| 按钮名 | 命中位置（实测） | 说明 |
+|---|---|---|
+| `进入游戏` | `(357, 928)` | 登录页绿色按钮 |
+| `获得额外奖励` | `(231, 917)` / 真机 `(229, 922)` | 「放置奖励」弹窗左下青色按钮 |
+| `免费` | `(358, 869)` | 「额外奖励」弹窗下方青色按钮（Phase 3.4.66 新增） |
+
+- 第三个参数依然只允许 `{ threshold: ... }` 覆盖；不传就用模板原始 `threshold: 26`。
+- 模板名不存在时，会回退按 Helper 字符串解析；仍不合法则抛出 `[BUTTON]` 开头的明确错误。
+
 ---
 
 ## 8. Image 图片释放规则（很重要）
@@ -562,33 +587,20 @@ try {
 - 设备实测的返回数组每项包含 `text`、`confidence`、`bounds`（`android.graphics.Rect`）、`rotation`、`rotationConfidence`、`javaObject`；对裁剪图识别时 `bounds` 是裁剪图局部坐标。
 - 不增加置信度过滤、文字纠错、坐标转换，也不直接调用内置 `$ocr`。
 
-### 9.3 `main.js` 完整业务流程
+### 9.3 `main.js` 当前实战流程（Phase 3.4.66 真机已验证）
 
-Phase 3.3 的 `main.js` 按以下顺序执行：
+`main.js` 现在按以下顺序跑真实流程（720×1280）：
 
-1. 调用 `auto.js` 自动处理截图权限。
-2. 调用 `app.js` 启动游戏，检查 `launchResult.success === true`，按 `launchResult.waitMs` 等待（默认 20000ms）。
-3. 检查当前前台包名等于 `launchResult.packageName`。
-4. 截图并用 `button.js` 点击「进入游戏」：原始 Helper 的 `threshold` 仍为 `26`，仅通过 `options` 传入 `{ threshold: 50 }` 覆盖本次实际阈值；`found === true` 且 `clicked === true` 才继续。
-5. 点击成功后固定 `sleep(5000)`，不重试、不循环。
-6. 重新截图，`images.clip(afterImage, 290, 290, 140, 50)`，用 `ocr.js` 识别；遍历结果记录每项 `text` / `confidence`，判断任意项文字包含「放置」或「奖励」（OR）。
-7. 只有 OCR 命中关键词，才用 `button.js` 点击第二组奖励按钮：使用原始 Helper、默认 `threshold` 26，不改阈值、不循环搜索、不重复点击。
-8. `finally` 中始终回收 `images.clip()` 返回的裁剪图并 `release()` OCR 会话；`captureScreen()` 返回的图片不 `recycle()`。
+1. 调用 `image.js` 的 `ensureScreenCapture()`：已授权直接继续；未授权自动调用 `auto.js` 点掉系统截图授权弹窗并复查。
+2. 调用 `app.js` 启动游戏，等待 `launchResult.waitMs`；检查前台包名是 `com.ninestudio.qycs.cn`。
+3. 轮询查找命名按钮 `进入游戏`（每秒 1 次，最多 30 次），保存 `enter-before.png`，OCR 裁剪确认「进入游戏」，调用 `buttonTools.click(img, "进入游戏")`。
+4. 点击后 2 秒保存 `enter-after-2s.png`；总等待满 5000ms 后，每秒截图检查左上角适龄提示蓝色背景是否消失（最多 90 次），消失时保存 `age-tip-gone.png`。
+5. 查找 `获得额外奖励`：首次查找失败后每秒重试 1 次，最多重试 3 次（总共最多 4 次查找）；仍找不到保存 `extra-reward-not-found.png` 并停止。找到则保存 `extra-reward-before.png`、OCR 按钮区域并点击一次。
+6. 点击后等 2 秒保存 `extra-reward-after-2s.png`，OCR 弹窗区域确认「额外奖励 / 免费」。
+7. 查找命名按钮 `免费`（每秒重试，最多 3 次），保存 `free-before.png` 并点击一次；2 秒后保存 `free-after-2s.png` 并 OCR 结果画面。
+8. 截图目录默认 `/storage/emulated/0/botjs/mcp/.p3465`，结构化结果写入同目录 `flow-result.json`；`finally` 中释放 OCR 会话，捕获的 `captureScreen()` 图片不 `recycle()`，`images.clip()` 裁剪图片立即 `recycle()`。
 
-最终日志以 `[MAIN] STATUS: <状态>` 明确区分：
-
-| 状态 | 含义 |
-|---|---|
-| `ENTER_BUTTON_NOT_FOUND` | 未找到「进入游戏」按钮，立即停止，不 OCR |
-| `ENTER_BUTTON_CLICK_FAILED` | 找到「进入游戏」但点击结果不是 `true`，立即停止，不 OCR |
-| `OCR_FAILED` | OCR 创建、裁剪、识别或返回结构异常 |
-| `OCR_KEYWORD_NOT_FOUND` | OCR 成功但所有项都不包含「放置」或「奖励」，不点击第二按钮 |
-| `REWARD_BUTTON_NOT_FOUND` | OCR 命中但未找到第二组奖励按钮，不报成功 |
-| `REWARD_BUTTON_CLICK_FAILED` | OCR 命中但第二组按钮点击失败，不报成功 |
-| `FLOW_SUCCESS` | 「进入游戏」点击成功、OCR 命中、第二组按钮点击成功，三者全部满足 |
-| `AUTO_AUTH_FAILED` / `LAUNCH_FAILED` / `PACKAGE_MISMATCH` | 授权、启动、前台包名等前置步骤失败 |
-
-Phase 3.3 离线测试：`tests/phase-3.3-offline-test.js`，仅用 Node 内置 `vm` + mock，不调用设备 API，覆盖 OCR 返回/异常/释放、关键词 OR、两组按钮阈值、5000ms 等待、失败停止和清理路径，共 **25 PASS / 0 FAIL**。
+状态：`FLOW_SUCCESS` 表示 3 个按钮各点击一次且流程完成。Phase 3.4.66 真机结果：`enterClickCount=1`、`extraClickCount=1`、`freeClickCount=1`，点击「免费」后 2 秒截图出现「收到了奖励」、金币 71.28A、物品 ×7，货币由 4.26B 变为 4.33B。
 
 ---
 

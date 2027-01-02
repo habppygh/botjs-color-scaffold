@@ -1,0 +1,161 @@
+{
+  "status": "FLOW_SUCCESS",
+  "startedAt": "2027-01-02T13:26:59.939Z",
+  "endedAt": "2027-01-02T13:28:14.961Z",
+  "steps": [
+    "步骤 1: 截图权限门禁",
+    "步骤 2: 启动游戏",
+    "启动成功，等待 30000ms",
+    "启动后前台包名: com.ninestudio.qycs.cn",
+    "步骤 3: 等待并查找「进入游戏」",
+    "暂未找到「进入游戏」，1 秒后重试，轮次=1",
+    "暂未找到「进入游戏」，1 秒后重试，轮次=2",
+    "暂未找到「进入游戏」，1 秒后重试，轮次=3",
+    "暂未找到「进入游戏」，1 秒后重试，轮次=4",
+    "暂未找到「进入游戏」，1 秒后重试，轮次=5",
+    "暂未找到「进入游戏」，1 秒后重试，轮次=6",
+    "暂未找到「进入游戏」，1 秒后重试，轮次=7",
+    "暂未找到「进入游戏」，1 秒后重试，轮次=8",
+    "找到「进入游戏」: (357, 928), 等待轮次=8",
+    "点击「进入游戏」结果: clicked=true, x=357, y=928",
+    "步骤 4: 等待「适龄提示」消失",
+    "适龄提示轮询 #1 visible=true",
+    "适龄提示轮询 #2 visible=true",
+    "适龄提示轮询 #3 visible=true",
+    "适龄提示轮询 #4 visible=true",
+    "适龄提示轮询 #5 visible=true",
+    "适龄提示轮询 #6 visible=true",
+    "适龄提示轮询 #7 visible=true",
+    "适龄提示轮询 #8 visible=false",
+    "「适龄提示」已消失，查找「获得额外奖励」",
+    "未找到「获得额外奖励」，1 秒后第 1 次重试",
+    "未找到「获得额外奖励」，1 秒后第 2 次重试",
+    "未找到「获得额外奖励」，1 秒后第 3 次重试",
+    "找到「获得额外奖励」: (229, 922), 尝试=3",
+    "点击「获得额外奖励」结果: clicked=true, x=229, y=922",
+    "步骤 5: 查找「免费」按钮",
+    "找到「免费」: (358, 869), 尝试=0",
+    "点击「免费」结果: clicked=true, x=358, y=869",
+    "OCR 会话已释放"
+  ],
+  "screenshots": [
+    {
+      "label": "enter-before",
+      "path": "/storage/emulated/0/botjs/mcp/.p3465/enter-before.png",
+      "saved": true
+    },
+    {
+      "label": "enter-after-2s",
+      "path": "/storage/emulated/0/botjs/mcp/.p3465/enter-after-2s.png",
+      "saved": true
+    },
+    {
+      "label": "age-tip-gone",
+      "path": "/storage/emulated/0/botjs/mcp/.p3465/age-tip-gone.png",
+      "saved": true
+    },
+    {
+      "label": "extra-reward-before",
+      "path": "/storage/emulated/0/botjs/mcp/.p3465/extra-reward-before.png",
+      "saved": true
+    },
+    {
+      "label": "extra-reward-after-2s",
+      "path": "/storage/emulated/0/botjs/mcp/.p3465/extra-reward-after-2s.png",
+      "saved": true
+    },
+    {
+      "label": "free-before",
+      "path": "/storage/emulated/0/botjs/mcp/.p3465/free-before.png",
+      "saved": true
+    },
+    {
+      "label": "free-after-2s",
+      "path": "/storage/emulated/0/botjs/mcp/.p3465/free-after-2s.png",
+      "saved": true
+    }
+  ],
+  "ocr": [
+    {
+      "label": "enter-before",
+      "region": [
+        260,
+        890,
+        200,
+        76
+      ],
+      "texts": [
+        "进入游戏"
+      ]
+    },
+    {
+      "label": "extra-reward-before",
+      "region": [
+        100,
+        850,
+        250,
+        120
+      ],
+      "texts": [
+        "获得额外奖动"
+      ]
+    },
+    {
+      "label": "extra-reward-after-2s",
+      "region": [
+        70,
+        280,
+        580,
+        700
+      ],
+      "texts": [
+        "|额外奖励",
+        "1.28A",
+        "免费"
+      ]
+    },
+    {
+      "label": "free-before",
+      "region": [
+        280,
+        820,
+        160,
+        90
+      ],
+      "texts": [
+        "免费"
+      ]
+    },
+    {
+      "label": "free-after-2s",
+      "region": [
+        0,
+        250,
+        720,
+        850
+      ],
+      "texts": [
+        "活动",
+        "71.28A",
+        "34253.23",
+        "攻击力",
+        "强化",
+        "153.23",
+        "O15",
+        "Lv.5",
+        "生命",
+        "强化",
+        "100",
+        "O7"
+      ]
+    }
+  ],
+  "counts": {
+    "enterClickCount": 1,
+    "extraClickCount": 1,
+    "freeClickCount": 1,
+    "screenshotsSaved": 7,
+    "ocrDetectCalls": 5
+  },
+  "errors": []
+}

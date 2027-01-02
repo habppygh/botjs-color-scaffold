@@ -6258,3 +6258,96 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 - **归档范围**：仅追加报告第71节；证据 JSON 新增 key `phase_3464_installed_game_version_readonly_audit`，顶层 revision 更新 `3.4.64`；旧58个 `phase_*` 对象逐字段不变→新增第59个；七生产文件未改；未提交 APK、截图、临时文件、ZIP 或无关文件。
 - **GitHub 证据提交 SHA**：`2840e49f587d55c6bf35c52357dcfcb99549a1bb`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/8b2cf96cc01865bc23c1aa4a1eeed0cbdc988a0b...2840e49f587d55c6bf35c52357dcfcb99549a1bb`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+
+
+---
+
+## 72. Phase 3.4.66 获得额外奖励/免费命名按钮与真机端到端流程
+
+### 72.1 任务与授权
+
+用户 2027-01-02 直接要求：
+
+- 把「获得额外奖励」做成按钮，把它点击后出现的第二个类似按钮（历史截图为「额外奖励」弹窗里的青蓝色「免费」）也做成按钮；
+- 流程为：「点击进入游戏」→ 等待 5 秒轮询，直到左上角「适龄提示」或其蓝色背景消失 → 查找/点击「获得额外奖励」；按钮没出现时每秒轮询 1 次、最多重试 3 次 → 进入「额外奖励」弹窗后点击「免费」；
+- 用户明确授权在游戏里点击、识图、OCR 做实战测试，要求以截图为准：点击前截图一张、点击后约 2 秒截图一张，用识图/OCR验证点击是否生效；虚拟机卡、资源少，测试时增加延迟；
+- 左上角「奖励」礼盒不保证存在（有时系统自动领取），不把「奖励」入口当固定前提。
+
+### 72.2 代码改动
+
+- **`button.js`**：新增顶部 `BUTTON_TEMPLATES` 命名按钮表，并把 `resolveConfig` 扩展为：字符串先按按钮名查表，未命中再回退 Helper 原文解析；保留原有 `threshold` 覆盖只允许 `{ threshold }` 的校验。
+  - `进入游戏`：沿用已验证五点 Helper、region `[240,870,240,110]`、threshold `26`；
+  - `获得额外奖励`：沿用用户原始 Helper、region `[117,859,228,110]`、threshold `26`；
+  - `免费`：新增命名模板，基准色 `#2d1e1d`，9 个偏移点与青色按钮色板同源，region `[255,825,210,90]`，threshold `26`。
+- **`main.js`**：改写为可实际运行的流程入口（替换旧的无点击预检锁版本），流程：
+  1. `ensureScreenCapture()` 权限门禁（未授权交给 `auto.js` 自动点系统授权弹窗）；
+  2. `app.js` 启动游戏并等待 `waitMs`，检查前台包名 `com.ninestudio.qycs.cn`；
+  3. 轮询查找并点击 `进入游戏`（每秒 1 次最多 30 次），点击前保存截图并 OCR 确认「进入游戏」；
+  4. 点击后 2 秒截图；总等待满 5000ms 后每秒轮询左上角适龄提示蓝色背景，直到消失；
+  5. 查找 `获得额外奖励`：首次失败后每秒重试 1 次，最多 3 次（总 4 次查找）；找到后保存点击前截图/OCR，点击一次；点击后 2 秒截图并 OCR「额外奖励/免费」；
+  6. 查找 `免费`（每秒重试最多 3 次），保存点击前截图/OCR，点击一次；点击后 2 秒截图并 OCR；
+  7. 截图目录 `/storage/emulated/0/botjs/mcp/.p3465`，结果写 `flow-result.json`。
+- **`README.md`**：同步命名按钮模板（7.10）和当前 `main.js` 实战流程（9.3），修正 OCR/重试/轮询过时描述。
+
+### 72.3 设备端命名按钮离线验证（不点击）
+
+先用 ADB 把历史截图推到设备，再用 MCP `engines op=run` 执行 Rhino 内联脚本，仅调用 `buttonTools.find`：
+
+| 用例 | 图像 | 按钮名 | 结果 |
+|---|---|---|---|
+| 免费正向 | 历史「额外奖励」弹窗截图 | `免费` | `found=true`，命中 `(358,869)` |
+| 获得额外奖励正向 | 历史「放置奖励」弹窗截图 | `获得额外奖励` | `found=true`，命中 `(231,917)` |
+| 进入游戏正向 | 历史登录页截图 | `进入游戏` | `found=true`，命中 `(358,928)` |
+| 免费负向 | 历史登录页截图 | `免费` | `found=false` |
+| 获得额外奖励负向 | 历史登录页截图 | `获得额外奖励` | `found=false` |
+
+### 72.4 真机端到端结果（FLOW_SUCCESS）
+
+- 运行环境：MuMu Android 12，`127.0.0.1:16384`，720×1280，Bot.js Pro 1.0.5 第一代 Rhino；运行前 `adb shell am force-stop com.ninestudio.qycs.cn` 冷启动，MCP `engines op=run` 内联执行 `main.js`；全程无 ADB 点击。
+- 执行统计：`executionId=1`，`durationMs=75380ms`，`status=FLOW_SUCCESS`。
+- 点击计数：`enterClickCount=1`、`extraClickCount=1`、`freeClickCount=1`，三个按钮均只点击一次；`screenshotsSaved=7`，`ocrDetectCalls=5`，`errors=[]`。
+
+| 步骤 | 关键日志 | 结果 |
+|---|---|---|
+| 启动 | `LAUNCH_METHOD: name`，等待 30000ms，前台包名正确 | 成功 |
+| 进入游戏 | 等待轮次 8 找到 `(357,928)`；`clicked=true`；OCR=`进入游戏` | 成功 |
+| 点击后效果 | 2 秒截图出现「连接游戏中,1000....」进度条 | 生效 |
+| 适龄提示 | 点击后先等 5 秒；轮询 #1–#7 仍显示；#8 `visible=false`，保存 `age-tip-gone.png` | 正确消失 |
+| 获得额外奖励 | 首次查找失败；重试 1/2/3 次后第 4 次命中 `(229,922)`；`clicked=true` | 成功 |
+| 点击前 OCR | 裁剪区域识别为 `获得额外奖动`（MLKitOCR 将「励」误识为「动」，保留原始结果不修正） | 按钮实际可见 |
+| 点击后效果 | 2 秒后截图出现「额外奖励」弹窗：71.28A、8 件物品、下方「免费」和红 X；OCR=`|额外奖励`、`1.28A`、`免费` | 生效 |
+| 免费按钮 | `buttonTools.find` 首次命中 `(358,869)`；OCR=`免费`；`clicked=true` | 成功 |
+| 点击后效果 | 2 秒后截图出现红色横幅「收到了奖励」、金币 71.28A、物品 ×7；顶部金币由 4.26B 变为 4.33B | 确认领到奖励 |
+
+### 72.5 归档文件与哈希
+
+**改动后的 7 个生产文件 SHA-256：**
+
+| 文件 | 改动前 SHA-256 | 归档时 SHA-256 | 是否变化 |
+|---|---|---|---|
+| `main.js` | `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` | `bd46d6fcb99db837d18c943c30b49a9494481068260a44e167216d9bc6f1c77a` | 是 |
+| `button.js` | `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` | `57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142` | 是 |
+| `app.js` | `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` | 同左 | 否 |
+| `auto.js` | `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` | 同左 | 否 |
+| `image.js` | `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` | 同左 | 否 |
+| `input.js` | `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` | 同左 | 否 |
+| `ocr.js` | `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` | 同左 | 否 |
+
+真机截图与结果（已提交到 `evidence/`）：
+
+- `phase-3.4.66-enter-before.png`（1126230 bytes，SHA-256 `0174e0bbd914b560f810389b2e76fd21cf5d8a2b95440b4f2a283b37ae04c979`）
+- `phase-3.4.66-enter-after-2s.png`（1141801 bytes，SHA-256 `d5c72cb1120cef17531935b24918d740654e0d237ba77af2dfc6fddb9f98ce10`）
+- `phase-3.4.66-age-tip-gone.png`（183720 bytes，SHA-256 `a9ee1b1e441a972984840046e815ad5b210c85d8e82ac5b7b82521c2584d25db`）
+- `phase-3.4.66-extra-reward-before.png`（326590 bytes，SHA-256 `76d10e8a13be9a13181e71ab15ee8de9b471633809ec18a700572cec51c235e3`）
+- `phase-3.4.66-extra-reward-after-2s.png`（338019 bytes，SHA-256 `95f79af2a6c429c44d48ccd68b734f6a7e26abfc23389b2fff5ae085c38e41fd`）
+- `phase-3.4.66-free-before.png`（344984 bytes，SHA-256 `a31ef383b9cfc72d11cc551aeec570ea52e40935e913bbfc08cd9b680e334880`）
+- `phase-3.4.66-free-after-2s.png`（556244 bytes，SHA-256 `922d1d4ed61557bedc82448db2fb215c90deee234753cf013114f4609a068ecf`）
+- `phase-3.4.66-flow-result.json`（4219 bytes，SHA-256 `b2e5d34aad62d260b80378ad36b4c517e9724cd65440e897b34ee222afcf68e5`）
+
+### 72.6 备注与边界
+
+- 「免费」按钮 `region [255,825,210,90]`、阈值 26 在历史图与当前真机画面均命中 `(358,869)`，点击有效。
+- 适龄提示检测使用左上角蓝色背景固定采样点（命中 ≥4/6 视为存在），在当前登录页与游戏内界面区分正常；Phase 3.4.66 真机轮询 #8 正确判消失。
+- 「获得额外奖励」重试按“首次查找 + 3 次每秒重试”实现；本次在进入主界面后约第 4 秒命中「放置奖励」弹窗。
+- 此次真机流程直接使用了用户 2027-01-02 的实战测试授权，未执行 ChatGPT 早前任务书中的「左上奖励礼盒」点击；「奖励」入口仍不作固定前提。
+- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行与 JSON 的提交/Compare 字段，不改生产代码、截图或报告正文。
