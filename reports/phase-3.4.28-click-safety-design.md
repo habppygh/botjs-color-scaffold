@@ -6164,3 +6164,97 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 - **归档范围**：仅追加报告第70节；证据 JSON 新增 key `phase_3463_public_task_rules_and_reward_entry_research`，顶层 revision 更新 `3.4.63`；旧57个 `phase_*` 对象逐字段不变→新增第58个；七生产文件未改；未提交截图/图片、临时文件、ZIP或无关文件；未连接设备，设备状态保持 Phase 3.4.61 清理后状态。
 - **GitHub 证据提交 SHA**：`1b27f1b7e53cc9b715ecaf0e2a8d37b6e0738430`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/c75e2c987417827d0ee074255ec9805088c69921...1b27f1b7e53cc9b715ecaf0e2a8d37b6e0738430`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+
+## 71. Phase 3.4.64 — 当前安装游戏版本与包信息只读核验
+
+### 71.1 阶段结论
+
+- **阶段状态：`INSTALLED_GAME_VERSION_READONLY_AUDIT_COMPLETED_PENDING_REVIEW`**。
+- **目标包存在并已安装（User 0 `installed=true`）**：`com.ninestudio.qycs.cn`。
+- **本地实际版本：`versionName=17.1.0`，`versionCode=65`**（`minSdk=22`、`targetSdk=32`、`primaryCpuAbi=arm64-v8a`）。
+- **与公开资料对应：版本字符串与版本代码匹配**——与 Phase 3.4.63 记录的 TapTap 公开游戏信息条目 **`17.1.0 (65)`** 相同（`versionStringAndCodeMatch=true`，比较结果 `VERSION_NAME_AND_CODE_MATCH_PUBLIC_TAPTAP_RECORD`）。**仅说明版本字符串/版本代码相同；不得自动推断游戏内容、任务规则、奖励入口行为或服务器配置完全一致。公开记录更新时间2026-12-04与本地lastUpdateTime 2026-12-17仅记录为公开信息/安装时间差，不据此推断内容差异。**
+- **平台说明**：本地为 Android 模拟器安装包（`versionName`/`versionCode` 为 Android 包属性）；只与公开 Android 版本条目比较，未查询 iOS，不做跨平台版本一致性推断。
+- **奖励入口点击授权：仍不批准。** Phase 3.4.63 的 Q3/Q4（左上“奖励”入口功能及点击副作用）仍为 `NOT_FOUND/未知`；版本匹配不消除该风险。本阶段结束后立即停止，不进入任何下一项设备操作。
+
+### 71.2 执行前接口核实
+
+- **MCP `mcp_docs op=tool tool=shell`**：先核实 `shell` 实际 `inputSchema` 为 `cmd`（必填 string）、`root`（boolean 默认false）、`adb`（boolean 默认false，走Shizuku）、`timeoutMs`（默认15000）、`maxOutputBytes`（默认65536）；未猜测参数。
+- **MCP `mcp_docs op=tool tool=app`**：核实 `app` 只有 launch/list/clipboard/toast；**未调用 `app.launch`**，未启动/切换任何应用。
+- **MCP `api_docs`**：调用 `op=for tool=app`、`op=url engine=rhino module=app`（仅返回 Rhino app 模块文档索引 URL，工具说明明确不抓取正文）、`op=index`（77个模块索引，确认 app/shell/device 等模块存在）。实际 MCP shell 调用参数依据 mcp_docs 的真实 schema。
+- 未使用 Node.js 第二代 API；未写/跑任何游戏脚本；未修改生产文件。
+
+### 71.3 只读查询过程与原始结果
+
+**A. MCP shell 尝试（只读 `dumpsys package`）**
+
+- 调用：MCP `shell`，`cmd="dumpsys package com.ninestudio.qycs.cn"`，`root=false`，`adb=false`，`timeoutMs=20000`，`maxOutputBytes=131072`。
+- 结果：进程 `exitCode=0`、`timedOut=false`、`truncated=false`、`outputBytes=125`，但 stdout 为：
+  `Permission Denial: can't dump PackageManager from from pid=9681, uid=10052 due to missing android.permission.DUMP permission`
+- **处理：** 这是 MCP shell 应用沙箱 UID 10052 缺少 `android.permission.DUMP`，没有返回包信息；**没有请求 root、没有修改 MCP 权限、没有扩大权限、没有改用未知接口**。同通道只读 `pm path com.ninestudio.qycs.cn` 返回成功：`package:/data/app/~~t_IaCdJ89Hx9lsdLpQ-cQw==/com.ninestudio.qycs.cn-W-CYlme9-is_2hEz9uq93g==/base.apk`。
+
+**B. 任务允许的已配置 ADB 只读通道（仅包信息）**
+
+- 通道：`C:\Program Files\Netease\MuMu\nx_main\adb.exe`，设备 serial `127.0.0.1:16384`；未请求 root；所有命令均为只读查询，未启动/停止/点击/截图/OCR/拉取APK/反编译。
+- `adb -s 127.0.0.1:16384 get-state` → `device`（退出0）。
+- `adb -s 127.0.0.1:16384 shell dumpsys package com.ninestudio.qycs.cn` → 退出0，输出13073字符，关键原始行：
+  - `pkg=Package{bbeecf7 com.ninestudio.qycs.cn}`
+  - `codePath=/data/app/~~t_IaCdJ89Hx9lsdLpQ-cQw==/com.ninestudio.qycs.cn-W-CYlme9-is_2hEz9uq93g==`
+  - `resourcePath=/data/app/~~t_IaCdJ89Hx9lsdLpQ-cQw==/com.ninestudio.qycs.cn-W-CYlme9-is_2hEz9uq93g==`
+  - `primaryCpuAbi=arm64-v8a`
+  - `versionCode=65 minSdk=22 targetSdk=32`
+  - `versionName=17.1.0`
+  - `timeStamp=2026-12-17 22:04:49`
+  - `firstInstallTime=2026-12-17 22:04:51`
+  - `lastUpdateTime=2026-12-17 22:04:51`
+  - `installerPackageName=com.android.packageinstaller`
+  - `flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]`
+  - `User 0: ceDataInode=4589117 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false`
+- `adb -s 127.0.0.1:16384 shell pm path com.ninestudio.qycs.cn` → `package:/data/app/~~t_IaCdJ89Hx9lsdLpQ-cQw==/com.ninestudio.qycs.cn-W-CYlme9-is_2hEz9uq93g==/base.apk`。
+
+| 字段 | 读取结果 |
+|---|---|
+| package | `com.ninestudio.qycs.cn` |
+| 包是否存在 | `true`（`pkg=Package{... com.ninestudio.qycs.cn}`） |
+| 是否安装 | `true`（User 0 `installed=true`，`stopped=false`，`notLaunched=false`） |
+| versionName | `17.1.0` |
+| versionCode | `65` |
+| minSdk / targetSdk | `22` / `32` |
+| primaryCpuAbi | `arm64-v8a` |
+| firstInstallTime | `2026-12-17 22:04:51` |
+| lastUpdateTime | `2026-12-17 22:04:51` |
+| installerPackageName | `com.android.packageinstaller` |
+| codePath | `/data/app/~~t_IaCdJ89Hx9lsdLpQ-cQw==/com.ninestudio.qycs.cn-W-CYlme9-is_2hEz9uq93g==` |
+| APK 路径（仅路径，未拉取） | `.../base.apk`（完整路径见上） |
+
+### 71.4 与公开版本资料对照（仅版本字符串/代码）
+
+| 项目 | 本地 Android 安装包 | Phase 3.4.63 S2 TapTap公开展示 | 结论 |
+|---|---|---|---|
+| versionName | `17.1.0` | `17.1.0` | 相同 |
+| versionCode | `65` | `65` | 相同 |
+| 平台 | Android（ADB读取模拟器） | Android 游戏信息页 | 仅Android内比较；iOS未查询不比较 |
+| 更新时间/安装时间 | lastUpdateTime `2026-12-17 22:04:51` | 公开更新时间 `2026-12-04` | 时间不同仅记录；不推断内容版本差异 |
+| 版本一致性结论 | `VERSION_NAME_AND_CODE_MATCH_PUBLIC_TAPTAP_RECORD` | — | **仅版本字段匹配，不代表任务规则/入口行为已证实** |
+
+### 71.5 安全边界与未执行项（全部计数为0）
+
+- 未启动、关闭、重启或强停游戏（`gameLaunchOrStopOrRestartOrForceStop=0`）；未点击任何游戏UI（`0`）；未强化/领取/挑战/购买/任何输入（`0`）。
+- 未截图（`0`）、未OCR（`0`）、未找色/找图（`0`）。
+- 未读取/修改游戏私有数据、存档、数据库（`0`）；未安装/卸载/更新APK（`0`）；未拉取/反编译APK（`0`）。
+- 未修改任何生产文件/Helper/配置/游戏数据（`0`）；未root/提权（`0`）；未重试未知接口（`0`）。
+- 本地工作区 `WS\p3464` 中保存的 MCP/ADB 原始响应与 dumpsys 文本仅作本地核验材料，**未提交 Git/ZIP**；归档只改报告与证据 JSON。
+
+### 71.6 生产文件与归档范围
+
+- 基线 HEAD `8b2cf96cc01865bc23c1aa4a1eeed0cbdc988a0b`；七生产文件 SHA-256 前后一致、未改：
+
+- `main.js`：前 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 后 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 一致 `true`
+- `app.js`：前 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 后 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 一致 `true`
+- `auto.js`：前 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 后 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 一致 `true`
+- `image.js`：前 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 后 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 一致 `true`
+- `button.js`：前 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 后 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 一致 `true`
+- `input.js`：前 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 后 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 一致 `true`
+- `ocr.js`：前 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 后 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 一致 `true`
+
+- **归档范围**：仅追加报告第71节；证据 JSON 新增 key `phase_3464_installed_game_version_readonly_audit`，顶层 revision 更新 `3.4.64`；旧58个 `phase_*` 对象逐字段不变→新增第59个；七生产文件未改；未提交 APK、截图、临时文件、ZIP 或无关文件。
+- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。

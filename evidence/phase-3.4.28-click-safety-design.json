@@ -1,13 +1,13 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.63",
-  "revision_name": "任务规则公开资料补充核查：官方介绍/TapTap/第三方攻略检索；强化生命(1/5)仅PARTIALLY_SUPPORTED，左上奖励入口功能与点击副作用NOT_FOUND，版本一致性NOT_FOUND；公开资料仍不足以批准奖励入口点击，无设备操作",
-  "previous_revision": "3.4.62",
-  "previous_revision_name": "当前游戏截图离线分析与任务路径风险评估：同一张3.4.61原图SHA核验一致；奖励礼盒/任务卡/生命强化三区域裁剪放大；任务完成条件、免费路径、奖励点击无副作用均无法确认；不建议现在批准点击奖励入口",
-  "previous_status": "OFFLINE_TASK_PATH_RISK_AUDIT_COMPLETED_PENDING_REVIEW",
+  "revision": "3.4.64",
+  "revision_name": "当前安装游戏版本与包信息只读核验：MCP api_docs/mcp_docs已核，MCP shell dumpsys因无DUMP权限失败；ADB只读查询成功：包存在installed=true，versionName=17.1.0，versionCode=65，与3.4.63 TapTap公开记录17.1.0(65)相同；仅版本匹配不推断规则/入口行为，奖励入口点击仍不批准",
+  "previous_revision": "3.4.63",
+  "previous_revision_name": "任务规则公开资料补充核查：官方介绍/TapTap/第三方攻略检索；强化生命(1/5)仅PARTIALLY_SUPPORTED，左上奖励入口功能与点击副作用NOT_FOUND，版本一致性NOT_FOUND；公开资料仍不足以批准奖励入口点击，无设备操作",
+  "previous_status": "PUBLIC_RESEARCH_COMPLETED_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "PUBLIC_RESEARCH_COMPLETED_PENDING_REVIEW",
-  "verdict_scope": "PUBLIC_RESEARCH_ONLY_NO_DEVICE_NO_CLICK_NO_DIRECT_EVIDENCE_REWARD_ENTRY_CLICK_NOT_APPROVED",
+  "status": "INSTALLED_GAME_VERSION_READONLY_AUDIT_COMPLETED_PENDING_REVIEW",
+  "verdict_scope": "READONLY_PACKAGE_INFO_AUDIT_COMPLETED_PACKAGE_INSTALLED_VERSION_17_1_0_CODE_65_MATCHES_PUBLIC_RECORD_NO_GAME_INPUT_REWARD_CLICK_STILL_NOT_APPROVED",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
     "note": "Phase 3.4.29 PASS 基线；本阶段仅 ADB 只读观察 60 秒前后状态，不运行任何脚本、不输入、不修改生产代码"
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T17:10:08+08:00",
+  "generated_at": "2027-01-02T17:14:48+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -151039,5 +151039,262 @@
       "update top-level revision metadata to 3.4.63"
     ],
     "generated_at": "2027-01-02T17:10:08+08:00"
+  },
+  "phase_3464_installed_game_version_readonly_audit": {
+    "phase": "3.4.64",
+    "name": "当前安装游戏版本与包信息只读核验（MCP api_docs/mcp_docs先核实；MCP shell因无DUMP权限失败；ADB只读dumpsys package+pm path成功：包存在且installed=true，17.1.0(65)，firstInstall/lastUpdate/installer/codePath已记录；无启动/点击/截图/OCR/APK拉取）",
+    "status": "INSTALLED_GAME_VERSION_READONLY_AUDIT_COMPLETED_PENDING_REVIEW",
+    "archive_status": "INSTALLED_GAME_VERSION_READONLY_AUDIT_COMPLETED_PENDING_REVIEW",
+    "validation_verdict": "INSTALLED_GAME_VERSION_READONLY_AUDIT_COMPLETED_PACKAGE_INSTALLED_VERSION_17_1_0_CODE_65_MATCHES_PUBLIC_TAPTAP_RECORD_NO_GAME_INPUT",
+    "baseline_head": "8b2cf96cc01865bc23c1aa4a1eeed0cbdc988a0b",
+    "authorization_basis": {
+      "task": "Phase 3.4.64 — 当前安装游戏版本与包信息只读核验",
+      "allowed": [
+        "通过已配置MCP/ADB只读查询com.ninestudio.qycs.cn",
+        "读取versionName/versionCode/firstInstallTime/lastUpdateTime/installerPackageName/codePath/是否安装",
+        "只读dumpsys package与pm path",
+        "归档报告/证据JSON"
+      ],
+      "prohibited": [
+        "启动/关闭/重启/强停游戏",
+        "点击任何游戏UI",
+        "强化/领取/挑战/购买/输入",
+        "截图/OCR/找色/找图",
+        "读取/修改游戏私有数据/存档/数据库",
+        "安装/卸载/更新APK",
+        "拉取/反编译APK",
+        "修改生产/Helper/配置/游戏数据",
+        "查询失败后扩大权限/重试未知接口/补救"
+      ],
+      "compliance": "见safety_compliance_counts全部0；MCP shell仅一次dumpsys无DUMP权限导致Permission Denial，未root/未改权限；随后按任务允许的ADB只读通道执行get-state/dumpsys package/pm path，未启动或触碰游戏UI。"
+    },
+    "execution": {
+      "status": "INSTALLED_GAME_VERSION_READONLY_AUDIT_COMPLETED",
+      "task": "Phase 3.4.64 — 当前安装游戏版本与包信息只读核验",
+      "baseline_head": "8b2cf96cc01865bc23c1aa4a1eeed0cbdc988a0b",
+      "api_docs_checked_before_execution": {
+        "mcp_docs_tool_shell": {
+          "called": true,
+          "schema_verified": [
+            "cmd:string",
+            "root:boolean default false",
+            "adb:boolean default false",
+            "timeoutMs:int default15000",
+            "maxOutputBytes:int default65536"
+          ],
+          "note": "mcp_docs 返回真实 inputSchema 后才调用 shell；未猜测参数。"
+        },
+        "mcp_docs_tool_app": {
+          "called": true,
+          "note": "仅查询能力，未调用 app.launch；无启动/切换。"
+        },
+        "api_docs": {
+          "called": true,
+          "ops": [
+            "op=for tool=app (返回 Rhino app 文档索引URL)",
+            "op=url engine=rhino module=app (仅返回文档索引URL，工具说明明确不抓正文)",
+            "op=index (77模块索引，确认 app/shell/device 等模块存在)"
+          ],
+          "note": "实际 MCP shell 执行参数来自 mcp_docs inputSchema；没有猜测接口。"
+        }
+      },
+      "mcp_shell_attempt": {
+        "via": "MCP shell tool (Bot.js MCP, default sh -c, root=false, adb=false)",
+        "command": "dumpsys package com.ninestudio.qycs.cn",
+        "timeoutMs": 20000,
+        "maxOutputBytes": 131072,
+        "exitCode": 0,
+        "timedOut": false,
+        "truncated": false,
+        "outputBytes": 125,
+        "stdout": "Permission Denial: can't dump PackageManager from from pid=9681, uid=10052 due to missing android.permission.DUMP permission\n",
+        "assessment": "MCP shell 以应用沙箱uid=10052运行，无android.permission.DUMP，Permission Denial，未返回包信息。没有请求root，没有修改MCP权限，没有扩大权限，没有重复未知接口重试。",
+        "pm_path_via_mcp_shell": {
+          "command": "pm path com.ninestudio.qycs.cn",
+          "exitCode": 0,
+          "stdout": "package:/data/app/~~t_IaCdJ89Hx9lsdLpQ-cQw==/com.ninestudio.qycs.cn-W-CYlme9-is_2hEz9uq93g==/base.apk\n",
+          "stderr": ""
+        }
+      },
+      "adb_readonly_queries": {
+        "adb_path": "C:\\Program Files\\Netease\\MuMu\\nx_main\\adb.exe",
+        "device_serial": "127.0.0.1:16384",
+        "routes_note": "ADB是任务书明确允许的配置通道；未请求root，所有cmd均为只读包信息查询，未启动/停止/点击/截图/OCR/拉取APK。",
+        "queries": [
+          {
+            "cmd": "adb -s 127.0.0.1:16384 get-state",
+            "stdout": "device",
+            "exit": 0
+          },
+          {
+            "cmd": "adb -s 127.0.0.1:16384 shell dumpsys package com.ninestudio.qycs.cn",
+            "exit": 0,
+            "stdout_chars": 12855,
+            "parsed_result": {
+              "package_name": "com.ninestudio.qycs.cn",
+              "package_exists": true,
+              "installed": true,
+              "user_0_state": "installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false",
+              "version_name": "17.1.0",
+              "version_code": 65,
+              "min_sdk": 22,
+              "target_sdk": 32,
+              "first_install_time": "2026-12-17 22:04:51",
+              "last_update_time": "2026-12-17 22:04:51",
+              "installer_package_name": "com.android.packageinstaller",
+              "code_path": "/data/app/~~t_IaCdJ89Hx9lsdLpQ-cQw==/com.ninestudio.qycs.cn-W-CYlme9-is_2hEz9uq93g==",
+              "base_apk_path": "/data/app/~~t_IaCdJ89Hx9lsdLpQ-cQw==/com.ninestudio.qycs.cn-W-CYlme9-is_2hEz9uq93g==/base.apk",
+              "primary_cpu_abi": "arm64-v8a",
+              "timestamp": "2026-12-17 22:04:49",
+              "flags": [
+                "HAS_CODE",
+                "ALLOW_CLEAR_USER_DATA",
+                "ALLOW_BACKUP"
+              ],
+              "queries_source": "ADB read-only dumpsys package + pm path"
+            }
+          },
+          {
+            "cmd": "adb -s 127.0.0.1:16384 shell pm path com.ninestudio.qycs.cn",
+            "exit": 0,
+            "stdout": "package:/data/app/~~t_IaCdJ89Hx9lsdLpQ-cQw==/com.ninestudio.qycs.cn-W-CYlme9-is_2hEz9uq93g==/base.apk"
+          }
+        ],
+        "raw_outputs_local_only_not_committed": [
+          "mcp-shell-dumpsys-raw.json",
+          "mcp-shell-pmpath-raw.json",
+          "device-dumpsys-package.txt",
+          "adb-get-state.txt",
+          "adb-dumpsys-package.txt",
+          "adb-pm-path.txt"
+        ]
+      },
+      "safety_compliance_counts": {
+        "gameLaunchOrStopOrRestartOrForceStop": 0,
+        "gameUiClicks": 0,
+        "gameInputs": 0,
+        "strengthenOrClaimOrChallengeOrPurchase": 0,
+        "screenshots": 0,
+        "ocrCalls": 0,
+        "imageFindCalls": 0,
+        "colorFindCalls": 0,
+        "gamePrivateDataOrSaveOrDatabaseAccess": 0,
+        "apkInstallUninstallUpdate": 0,
+        "apkPullOrDecompile": 0,
+        "productionFileModifications": 0,
+        "helperOrConfigOrGameDataModifications": 0,
+        "rootOrPermissionEscalation": 0,
+        "retriesOrUnknownInterfaces": 0
+      },
+      "parsed_package_info": {
+        "package_name": "com.ninestudio.qycs.cn",
+        "package_exists": true,
+        "installed": true,
+        "user_0_state": "installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false",
+        "version_name": "17.1.0",
+        "version_code": 65,
+        "min_sdk": 22,
+        "target_sdk": 32,
+        "first_install_time": "2026-12-17 22:04:51",
+        "last_update_time": "2026-12-17 22:04:51",
+        "installer_package_name": "com.android.packageinstaller",
+        "code_path": "/data/app/~~t_IaCdJ89Hx9lsdLpQ-cQw==/com.ninestudio.qycs.cn-W-CYlme9-is_2hEz9uq93g==",
+        "base_apk_path": "/data/app/~~t_IaCdJ89Hx9lsdLpQ-cQw==/com.ninestudio.qycs.cn-W-CYlme9-is_2hEz9uq93g==/base.apk",
+        "primary_cpu_abi": "arm64-v8a",
+        "timestamp": "2026-12-17 22:04:49",
+        "flags": [
+          "HAS_CODE",
+          "ALLOW_CLEAR_USER_DATA",
+          "ALLOW_BACKUP"
+        ],
+        "queries_source": "ADB read-only dumpsys package + pm path"
+      },
+      "version_comparison": {
+        "public_reference": {
+          "source": "Phase3.4.63 S2 TapTap游戏信息页 https://www.taptap.cn/app/718380/all-info?platform=ios",
+          "recorded_public_version": "17.1.0 (65)",
+          "recorded_update_time": "2026-12-04",
+          "platform_note": "公开游戏信息页记录为Android/游戏信息；iOS未查询也不做跨平台比较。"
+        },
+        "local_installed": {
+          "versionName": "17.1.0",
+          "versionCode": 65,
+          "platform": "Android（通过ADB读取模拟器）"
+        },
+        "versionStringAndCodeMatch": true,
+        "comparison_result": "VERSION_NAME_AND_CODE_MATCH_PUBLIC_TAPTAP_RECORD",
+        "scope_limit": "仅说明本地安装包的 versionName=17.1.0 与 versionCode=65 同Phase3.4.63记录的TapTap公开版本条目17.1.0(65)相同。不得据此自动推断游戏内容、任务规则、奖励入口行为或当前服务器配置完全一致；公开更新时间2026-12-04与本地lastUpdateTime 2026-12-17不同只记录，可能为分发/安装时间差，不推断内容差异。",
+        "does_this_approve_reward_click": false,
+        "reward_click_authorization": "仍不批准；Phase3.4.63 Q3/Q4（左上奖励入口功能及点击副作用）未知风险仍存在，版本匹配不消除该风险。"
+      },
+      "conclusion": "目标包存在且User0 installed=true；本地安装 versionName=17.1.0、versionCode=65，与Phase3.4.63记录的TapTap公开版本条目17.1.0(65)在版本字符串和版本代码上相同。此匹配仅解决版本信息缺口，不推断游戏内容/任务规则/入口行为一致；Q3/Q4未知风险仍在，左上“奖励”入口点击仍不批准。本阶段归档后停止，不进入下一项设备操作。"
+    },
+    "production_files_before_execution": {
+      "main.js": {
+        "bytes": 32356,
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+      },
+      "app.js": {
+        "bytes": 5257,
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      },
+      "auto.js": {
+        "bytes": 23124,
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      },
+      "image.js": {
+        "bytes": 20367,
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+      },
+      "button.js": {
+        "bytes": 5161,
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+      },
+      "input.js": {
+        "bytes": 258,
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+      },
+      "ocr.js": {
+        "bytes": 3123,
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      }
+    },
+    "production_files_after_archive": {
+      "main.js": {
+        "bytes": 32356,
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+      },
+      "app.js": {
+        "bytes": 5257,
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      },
+      "auto.js": {
+        "bytes": 23124,
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      },
+      "image.js": {
+        "bytes": 20367,
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+      },
+      "button.js": {
+        "bytes": 5161,
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+      },
+      "input.js": {
+        "bytes": 258,
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+      },
+      "ocr.js": {
+        "bytes": 3123,
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      }
+    },
+    "production_files_all_unchanged_sha256_match": true,
+    "archive_scope": [
+      "append reports/phase-3.4.28-click-safety-design.md section 71",
+      "add evidence JSON key phase_3464_installed_game_version_readonly_audit",
+      "update top-level revision metadata to 3.4.64"
+    ],
+    "generated_at": "2027-01-02T17:14:48+08:00"
   }
 }
