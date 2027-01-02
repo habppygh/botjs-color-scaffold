@@ -7137,4 +7137,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - **Phase 3.4.77 判定：PASS**。唯一点击执行一次（`input.js(359,1036)` 返回 `true`，`click()` 同步返回、无异常/无重试），结算画面消失并返回游戏主界面+「放置奖励」弹窗（45分钟、8.91A、5件物品、底部绿色「确定」），与 Phase 3.4.78 所需稳定起始状态一致。证据完整，输入计数符合限制。
 - 设备最终状态：`com.ninestudio.qycs.cn/com.cocos.game.AppActivity` 前台，停在「放置奖励」弹窗（未点击其中任何按钮）；`flow-core.js` 仍为旧版 `bf23bec3...1923d09`，**Phase 3.4.75 新 `flow-core.js`（`577374...b2cad`）尚未部署**；无运行中脚本引擎。等待 ChatGPT 独立复核并下发 Phase 3.4.78「部署 Phase 3.4.75 新 `flow-core.js` + 一次 `resume.js` 端到端续测」任务书。
 - 证据 JSON：revision `3.4.77`，新增 `phase_3477_settlement_confirm_single_click`；旧 70 个阶段对象逐字段不变（校验 `oldPhases=70 changed=0 newPhaseKeys=71`）。
-- **GitHub 归档提交 SHA**：`__ARCHIVE_COMMIT__`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/d4d9768cd9bd99667fb8390ca7da62241a267a5d...__ARCHIVE_COMMIT__。
+- **GitHub 归档提交 SHA**：`b4a79d96254371f554d6978f54a9b11359345be1`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/d4d9768cd9bd99667fb8390ca7da62241a267a5d...b4a79d96254371f554d6978f54a9b11359345be1。
