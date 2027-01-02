@@ -151653,8 +151653,8 @@
     },
     "errors": [],
     "archive_scope": "新增报告第72节；证据JSON新增 phase_3.4.66_extra_reward_buttons_and_e2e_flow，顶层revision更新3.4.66；旧阶段对象逐字段保持不变；新增7张真机截图与flow-result.json；未打包ZIP、未提交无关未跟踪文件",
-    "evidence_commit_sha": "__EVIDENCE_COMMIT_SHA__",
-    "compare_url": "__COMPARE_URL__",
+    "evidence_commit_sha": "5223632dbf6af032cea936cb06efb319754293db",
+    "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/87d52bf50757bfc9b6962b01db04439183d01b18...5223632dbf6af032cea936cb06efb319754293db",
     "generated_at": "2027-01-02T13:35:00Z"
   }
 }

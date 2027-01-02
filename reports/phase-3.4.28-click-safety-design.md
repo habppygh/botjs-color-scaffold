@@ -6350,4 +6350,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - 适龄提示检测使用左上角蓝色背景固定采样点（命中 ≥4/6 视为存在），在当前登录页与游戏内界面区分正常；Phase 3.4.66 真机轮询 #8 正确判消失。
 - 「获得额外奖励」重试按“首次查找 + 3 次每秒重试”实现；本次在进入主界面后约第 4 秒命中「放置奖励」弹窗。
 - 此次真机流程直接使用了用户 2027-01-02 的实战测试授权，未执行 ChatGPT 早前任务书中的「左上奖励礼盒」点击；「奖励」入口仍不作固定前提。
-- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行与 JSON 的提交/Compare 字段，不改生产代码、截图或报告正文。
+- **GitHub 证据提交 SHA**：`5223632dbf6af032cea936cb06efb319754293db`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/87d52bf50757bfc9b6962b01db04439183d01b18...5223632dbf6af032cea936cb06efb319754293db`；Compare 回填提交只补录本行与 JSON 的提交/Compare 字段，不改生产代码、截图或报告正文。
