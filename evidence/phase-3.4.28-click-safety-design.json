@@ -152540,6 +152540,8 @@
       "changed_old_phase_objects": 0,
       "script_result": "oldPhases=63 changed=0"
     },
-    "generated_at": "2027-01-02T14:39:52.110Z"
+    "generated_at": "2027-01-02T14:39:52.110Z",
+    "commit_sha": "b3df61742def2e7e8555a11ce284d42c68cfe45b",
+    "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/1c277cef882df08d41227346588711f7dbe6f050...b3df61742def2e7e8555a11ce284d42c68cfe45b"
   }
 }

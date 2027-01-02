@@ -6640,4 +6640,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 **证据 JSON**：revision 更新为 `3.4.70`，新增 `phase_3470_extra_reward_loading_wait_and_ocr_alias`，旧 63 个阶段对象逐字段不变（脚本校验 `oldPhases=63 changed=0`）。
 
-**GitHub 证据提交 SHA**：PENDING_COMMIT_SHA；Compare：PENDING_COMPARE_URL。
+**GitHub 证据提交 SHA**：b3df61742def2e7e8555a11ce284d42c68cfe45b；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/1c277cef882df08d41227346588711f7dbe6f050...b3df61742def2e7e8555a11ce284d42c68cfe45b。
