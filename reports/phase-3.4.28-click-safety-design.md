@@ -6904,4 +6904,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 - 证据 JSON：revision 更新为 `3.4.74`，新增 `phase_3474_g2_ocr_trailing_punctuation_normalization_and_resume_validation`（当前静态阶段记录）；旧 67 个阶段对象逐字段不变（校验 `oldPhases=67 changed=0 newPhaseKeys=68`）。
 - 静态阶段设备状态：未部署 `flow-core.js`、未运行任何设备脚本、未申请截图权限、0 真实输入；设备保持 Phase 3.4.73 结束状态（游戏前台、放置奖励弹窗；设备 `flow-core.js` 仍为旧哈希 `c90b1f4c...28e220`，`resume.js` 为 `51d40e65...4d3fff2`，`main.js` 为 `813199ea...31fdf`）。等待 ChatGPT 独立复核静态阶段后再放行第二阶段单次真机续测。
-- **GitHub 静态提交 SHA**：`__FEATURE_COMMIT__`；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/5ca369f32eceb064a6fbe66e85e678c0b72b6a1d...__FEATURE_COMMIT__。
+- **GitHub 静态提交 SHA**：`02af12846c8ececb9e79b54b3d695d5b341cab4f`；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/5ca369f32eceb064a6fbe66e85e678c0b72b6a1d...02af12846c8ececb9e79b54b3d695d5b341cab4f。
