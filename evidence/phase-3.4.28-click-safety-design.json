@@ -1,9 +1,9 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.74",
-  "revision_name": "Phase 3.4.74 G2 OCR 尾随标点精确规范化与单次续测（真机执行：G2/G3 各点击 1 次成功，G3 后 2 秒 OCR 未确认转人工复核，执行后画面显示收到了奖励）",
-  "previous_revision": "3.4.73",
-  "previous_revision_name": "Phase 3.4.73 同引擎自动截图授权与 G2→G3 续测（真机执行：同引擎自动授权成功，G2 OCR 精确门禁阻断，0 输入）",
+  "revision": "3.4.75",
+  "revision_name": "Phase 3.4.75 G3 奖励结果延迟确认窗口改造与离线回归（静态阶段：点击后最多 30 秒多帧只读观察，含首次 2 秒；94 PASS / 0 FAIL；未操作设备）",
+  "previous_revision": "3.4.74",
+  "previous_revision_name": "Phase 3.4.74 G2 OCR 尾随标点精确规范化与单次续测（真机执行：G2/G3 各点击 1 次成功，G3 后 2 秒 OCR 未确认转人工复核，执行后画面显示收到了奖励）",
   "previous_status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
   "status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T15:31:50.080Z",
+  "generated_at": "2027-01-02T15:45:41.316Z",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -153627,5 +153627,224 @@
       },
       "outcome_summary": "G2 OCR 定向规范化通过并点击 1 次成功，G2 弹窗 2 秒确认通过；G3 免费 OCR 门禁通过并点击 1 次成功；G3 后 2 秒 OCR 因虚拟机慢加载未出现「收到了奖励」而按原逻辑标记 POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW，0 重试 0 补点；脚本结束后只读 ADB 截图实际显示「收到了奖励」结算画面与奖励到账，等待独立复核决定后续。"
     }
+  },
+  "phase_3475_g3_delayed_reward_confirmation_window": {
+    "phase": "3.4.75",
+    "name": "G3 奖励结果延迟确认窗口改造：点击后最多 30 秒只读多帧观察（2 秒首帧，其后每秒新截图），精确确认「收到了奖励」",
+    "status": "STATIC_AND_OFFLINE_REGRESSION_PASSED_PENDING_REVIEW",
+    "archive_status": "STATIC_ARCHIVED_PENDING_CHATGPT_REVIEW_BEFORE_ANY_DEVICE_AUTHORIZATION",
+    "baseline_head": "a4b4b72f851638e5f222652ba9c62f25c4ebac92",
+    "authorization_basis": "ChatGPT 对 Phase 3.4.74 独立复核：归档 PASS、执行过程 PASS；实际游戏奖励结果接受人工复核（执行后只读 ADB 截图显示「收到了奖励」结算画面），脚本自动化结果保留 POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW，不改写为 FLOW_SUCCESS。ChatGPT 建议先延长 G3 点击后的只读观察窗口，暂不处理当前结算画面的「确定」按钮；Phase 3.4.75 仅批准静态修改与离线回归，不做设备部署、不运行设备脚本、不点击「确定」。",
+    "allowed_modified_files": [
+      "flow-core.js",
+      "tests/phase-3.4.71-resume-g2-g3.js",
+      "README.md",
+      "reports/phase-3.4.28-click-safety-design.md",
+      "evidence/phase-3.4.28-click-safety-design.json"
+    ],
+    "static_implementation": {
+      "production_modified_files": [
+        "flow-core.js"
+      ],
+      "forbidden_unmodified": [
+        "resume.js",
+        "main.js",
+        "image.js",
+        "auto.js",
+        "button.js",
+        "input.js",
+        "ocr.js",
+        "app.js"
+      ],
+      "new_module_or_plugin_or_config_center": false,
+      "observe_window": {
+        "start_point": "G3「免费」点击成功（freeClick.clicked === true）时 new Date().getTime()",
+        "first_observe_delay_ms": 2000,
+        "poll_interval_ms": 1000,
+        "max_window_from_click_ms": 30000,
+        "includes_first_2s_in_30s_window": true,
+        "not_2_plus_30_seconds": true,
+        "max_planned_frames": 29,
+        "planned_observe_seconds": "2,3,...,30",
+        "wall_clock_deadline_enforced": true,
+        "slow_ocr_frames_less_than_29": true,
+        "no_new_screenshot_after_deadline": true
+      },
+      "per_frame_actions": {
+        "fresh_takeShot_required_each_frame": true,
+        "saveShot_independent_frame": true,
+        "observeOcrCrop_region": [
+          0,
+          150,
+          720,
+          1080
+        ],
+        "naming": "free-after-<second>s（实际 elapsed 秒向下取整，且不小于观察序号对应计划秒 2s/3s/4s… 以避免离线/真机时钟未推进时重名）",
+        "elapsedMs_relative_to_g3_click_success_recorded": true,
+        "no_inputTools_in_observation": true,
+        "no_click_api_in_observation": true,
+        "no_retry_no_makeup_click": true,
+        "no_reclick_free": true,
+        "no_click_confirm": true
+      },
+      "reward_confirmation_rule": {
+        "exact_condition": "String(text).trim() === \"收到了奖励\"",
+        "any_frame_exact_hit_confirms_success": true,
+        "fuzzy_matching": false,
+        "approximate_alias": false,
+        "currency_change_as_success": false,
+        "free_button_disappearance_as_success": false,
+        "item_count_change_as_success": false,
+        "currency_and_items_logged_only": true
+      },
+      "stop_conditions": {
+        "confirmed": "CONFIRMED -> FLOW_SUCCESS",
+        "detect_error": "OCR_DETECT_ERROR -> 立即停止观察 -> POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW",
+        "release_error": "OCR_RELEASE_ERROR -> 即使文字命中也不得确认 -> 立即停止观察 -> POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW",
+        "timeout": "WINDOW_TIMEOUT_30S -> POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW, requiresManualReview=true",
+        "release_error_beats_text_hit": true
+      },
+      "frame_evidence_fields": [
+        "seq",
+        "elapsedMs",
+        "screenshotLabel",
+        "screenshotPath",
+        "screenshotSaved",
+        "ocrRawTexts",
+        "ocrCurrencyTexts",
+        "ocrDetectError",
+        "ocrReleaseErrors",
+        "receivedRewardText"
+      ],
+      "frame_evidence_location": "flowResult.businessState.freePostObservationFrames[]；每帧 OCR 同时写入 flowResult.ocr[]（label 与帧一致），截图写入 flowResult.screenshots[]",
+      "summary_fields": [
+        "freePostObservationCount",
+        "freePostObservationStopReason",
+        "freePostObservationElapsedMs",
+        "freePostRewardConfirmed",
+        "freePostReceivedRewardText",
+        "freePostCurrencyTexts",
+        "requiresManualReview"
+      ],
+      "unchanged_safety_boundaries": {
+        "g1_g2_g3_pre_click_screenshot_size_color_ocr_bounds_package_gates": true,
+        "g2_exact_ocr_normalization_rule_unchanged": "获得颜外奖励, -> 获得颜外奖励 (G2 only, raw preserved)",
+        "g2_popup_confirmation_required_before_g3": true,
+        "g2_click_max_once": true,
+        "g3_click_max_once": true,
+        "g3_click_failure_no_retry": true,
+        "inputTools_single_controlled_input_entry": true,
+        "inputTools_call_sites_total": 1,
+        "inputTools_call_sites_by_file": {
+          "main.js": 0,
+          "flow-core.js": 1,
+          "resume.js": 0
+        },
+        "buttonTools_click_occurrences_total": 0,
+        "no_adb_input": true,
+        "no_confirm_or_gift_or_unknown_click": true,
+        "const_occurrences_main_flow_core_resume": 0,
+        "var_occurrences_main_flow_core_resume": 0,
+        "first_gen_rhino_syntax": true
+      },
+      "modified_files_sha256": {
+        "flow-core.js": "57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad",
+        "tests/phase-3.4.71-resume-g2-g3.js": "2c3b011ea68f420516dc35b6b2a7dff4e15c6d44ec4588e6aa4ddb05875209cb",
+        "README.md": "b4a151c14d1cdb6db5297bed73aff2a7e713685647b3e4afa106a97037c7dced"
+      },
+      "unchanged_production_files_sha256": {
+        "resume.js": "51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2",
+        "main.js": "f86ca7ca9bc289b0934d3e1fb42ad536160dc6804e489af86d45cd390189ee54",
+        "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "button.js": "57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+        "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+        "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      }
+    },
+    "offline_regression": {
+      "adapted_test_file": "tests/phase-3.4.71-resume-g2-g3.js",
+      "adapted_test_result": {
+        "pass": 56,
+        "fail": 0,
+        "summary": "56 PASS / 0 FAIL",
+        "previous_pass": 40,
+        "added_tests": 16
+      },
+      "test_clock": "Node vm 注入虚拟 Date；sleep 与可选 OCR 延迟推进虚拟时钟，不真等 30 秒；新增 freePostTextsSequence、ocrDetectDelayMs、cropRecycleThrowOnCall 测试桩能力",
+      "new_coverage": [
+        "首次 2 秒即精确识别收到了奖励 -> FLOW_SUCCESS，1 帧 free-after-2s elapsedMs=2000",
+        "第 3 秒识别 -> 2 帧成功，第 2 帧 free-after-3s elapsedMs=3000",
+        "第 10 秒识别 -> 9 帧成功，末帧 free-after-10s elapsedMs=10000",
+        "第 30 秒识别 -> 29 帧成功，末帧 free-after-30s elapsedMs=30000，窗口边界允许确认",
+        "30 秒内始终未识别 -> 29 帧后 WINDOW_TIMEOUT_30S、POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW、requiresManualReview=true、不补点（总输入 2、G3 点击 1）",
+        "OCR 近似文本（收到了奖励! / 收到了奖励。 / 收到奖励 / 奖励收到了）不得成功，观察满 30 秒转人工",
+        "OCR detect 异常 -> 首帧立即停止、保留 detectError、session 仍释放、转人工、不补点",
+        "OCR session 释放失败 -> 即使该帧文字命中也不得确认，OCR_RELEASE_ERROR 立即转人工、不补点",
+        "裁剪图释放失败 -> 即使该帧文字命中也不得确认，OCR_RELEASE_ERROR 立即转人工、不补点",
+        "多帧观察每帧全新截图：3 帧分别使用 capture #4/#5/#6，标签 free-after-2s/3s/4s，OCR 记录与帧一一对应",
+        "每帧观察释放资源：6 次 OCR 创建/释放、6 次裁剪图回收成对，每帧 releaseErrors=[]",
+        "G3 点击后观察期间真实输入始终为 0：最后一次 input:358,869#2 之后无任何 input: 事件",
+        "慢 OCR 漂移（每次 OCR 1200ms）仍受点击后 30 秒墙钟窗口限制，帧数少于 29，所有帧捕获 elapsedMs<=30000，总耗时仅含最后一帧 OCR 尾差",
+        "G3 观察超时情况下 freeClickCount=1、extraClickCount=1、免费仅点击前 2 次只读 find（查找1+同图门禁复核1）、点击后不再查找、OCR 次数 3+29=32",
+        "保留 G2 原有确认逻辑：额外奖励弹窗未确认立即 EXTRA_REWARD_POPUP_UNCONFIRMED，不进入 G3、不启动多帧观察、总输入 1",
+        "保留 G2 精确 OCR 规范化：获得颜外奖励, -> 获得颜外奖励仍通过并留证原始/规范化，且可在第 3 秒确认 G3 奖励为 FLOW_SUCCESS"
+      ],
+      "old_3_4_70": {
+        "pass": 20,
+        "fail": 0,
+        "summary": "20 PASS / 0 FAIL",
+        "test_file_modified": false
+      },
+      "old_3_4_67": {
+        "pass": 18,
+        "fail": 0,
+        "summary": "18 PASS / 0 FAIL",
+        "test_file_modified": false
+      },
+      "combined_result": {
+        "pass": 94,
+        "fail": 0
+      },
+      "static_audit": {
+        "main_js": {
+          "inputTools": 0,
+          "buttonTools_click": 0,
+          "const": 0,
+          "var": 0
+        },
+        "flow_core_js": {
+          "inputTools": 1,
+          "buttonTools_click": 0,
+          "const": 0,
+          "var": 0
+        },
+        "resume_js": {
+          "inputTools": 0,
+          "buttonTools_click": 0,
+          "const": 0,
+          "var": 0
+        }
+      }
+    },
+    "static_phase_device_state": {
+      "adb_connected": false,
+      "device_execution_done": false,
+      "deployed_updated_flow_core": false,
+      "device_script_run": false,
+      "permission_requested": false,
+      "real_game_input_count": 0,
+      "confirm_button_clicked": false,
+      "note": "静态阶段未做任何设备操作；设备保持 Phase 3.4.74 结束状态（游戏前台停在「收到了奖励」结算画面，有「确定」未点击；设备 flow-core.js 仍为 bf23bec3...1923d09，未部署本阶段新版本）。"
+    },
+    "old_phase_objects_check": {
+      "checked_old_phase_objects": 68,
+      "changed_old_phase_objects": 0,
+      "script_result": "oldPhases=68 changed=0 newPhaseKeys=69"
+    },
+    "generated_at": "2027-01-02T15:45:41.316Z",
+    "commit_sha": null,
+    "compare_url": null
   }
 }

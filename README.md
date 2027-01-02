@@ -622,6 +622,14 @@ Phase 3.4.66 真机结果：`FLOW_SUCCESS`，`enterClickCount=1`、`extraClickCo
 - 离线回归：新增 `tests/phase-3.4.71-resume-g2-g3.js` 最早 26 PASS / 0 FAIL，旧 `phase-3.4.70` 回归 20 PASS / 0 FAIL、`phase-3.4.67` 回归 18 PASS / 0 FAIL；Phase 3.4.74 适配后 `phase-3.4.71` 回归为 **40 PASS / 0 FAIL**（合计 **78 PASS / 0 FAIL**；旧测试仅做最小 harness 适配以加载真实 `flow-core.js`，断言未放宽）。
 - **Phase 3.4.74 G2 OCR 尾随半角逗号定向规范化（静态阶段）**：`flow-core.js` 的 G2 门禁仅对完整等于 `获得颜外奖励,` 的原始 OCR 做唯一精确映射 `获得颜外奖励,` → `获得颜外奖励`（仅 `buttonName === "获得额外奖励"` 生效，不用于 G1/G3），其余文本一律原样保留；`flowResult.ocr` 同时记录 `texts`（原始）与 `normalizedTexts`（规范化后），门禁记录保留 `ocrText`（规范化）与 `ocrRawText`（原始）；规范化后仍必须精确唯一命中（`matchCount===1`）、文字框在原有按钮内区、同一张新鲜截图找色有效、尺寸/资源释放/包名门禁不变；`获得颜外奖励，`、`获得颜外奖励,,`、`获得颜外奖励。`、`获得颜外奖励!`、带前后空格等变体全部阻断，两个目标命中即阻断。离线回归 40+20+18=78 PASS / 0 FAIL，旧 66 个阶段对象不变，尚未部署/真机执行，等待独立复核。
 
+**Phase 3.4.75 G3 奖励延迟确认窗口（静态阶段，仅 `flow-core.js` 生产改动）：**
+
+- 真机 Phase 3.4.74 暴露：G3「免费」点击后 2 秒截图/OCR 时虚拟机尚未刷新出奖励结算画面，脚本按原 2 秒单帧逻辑标记 `POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW`，执行后只读 ADB 截图实际已显示「收到了奖励」。按 ChatGPT Phase 3.4.75 任务书，先只做静态修改与离线回归，不操作设备、不点结算画面「确定」。
+- `flow-core.js`：G3 点击成功后从点击成功时刻起算，最多 **30 秒**只读观察（包含首次 2 秒等待，不是 2+30 秒）。首次仍在 2 秒后取第 1 帧；未确认则每隔 1 秒重新 `takeShot()` 取全新截图并 `observeOcrCrop()` 做 OCR，最多 29 帧（2s..30s），同时用墙钟 30 秒截止时间约束慢 OCR/慢设备。每一帧独立保存为 `free-after-<second>s` 并记录 `seq / elapsedMs / screenshotPath / screenshotSaved / ocrRawTexts / ocrCurrencyTexts / ocrDetectError / ocrReleaseErrors / receivedRewardText` 到 `businessState.freePostObservationFrames[]`，同时继续写入 `flowResult.ocr[]` 与 `flowResult.screenshots[]`；不再只保留最后一帧。
+- 奖励确认仍只允许 `String(text).trim() === "收到了奖励"` 精确命中，不增加模糊匹配、近似别名或金币/物品/按钮消失等替代成功条件；任一帧 OCR detect 异常或 crop/session 资源释放失败立即停止观察转人工复核；满 30 秒未确认则 `WINDOW_TIMEOUT_30S` + `POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW`。观察阶段不产生任何输入、不重新点击「免费」、不点击「确定」，`inputTools(x,y)` 仍唯一一处且只在 `flow-core.js`。
+- 离线回归（Node vm + 虚拟时钟，不碰设备）：`tests/phase-3.4.71-resume-g2-g3.js` 新增 16 项，变更为 **56 PASS / 0 FAIL**；旧 `phase-3.4.70` **20 PASS / 0 FAIL**、旧 `phase-3.4.67` **18 PASS / 0 FAIL**；合计 **94 PASS / 0 FAIL**。覆盖 2/3/10/30 秒精确确认成功、30 秒超时人工复核、近似文本不得成功、detect 异常/ session 释放失败/裁剪图释放失败立即转人工、多帧全新截图与逐帧释放资源、观察期间 0 输入、G3 仍只点 1 次、慢 OCR 仍受 30 秒墙钟约束、G2 确认逻辑与 OCR 规范化保持不变。测试文件哈希 `2c3b011ea68f420516dc35b6b2a7dff4e15c6d44ec4588e6aa4ddb05875209cb`，`flow-core.js` 哈希 `57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad`。
+- 本阶段为纯静态阶段：未连接 ADB、未部署任何文件、未运行 `resume.js`/`main.js`、未申请截图权限、0 真实输入；设备仍保持 Phase 3.4.74 结束状态（停在「收到了奖励」结算画面，「确定」未点击），等待 ChatGPT 独立复核静态阶段后再决定设备阶段。
+
 ---
 
 ## 10. 常见失败情况和排查

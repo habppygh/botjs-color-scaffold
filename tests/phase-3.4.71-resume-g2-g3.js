@@ -53,6 +53,7 @@ function makeRuntime(options) {
         ocrCreateCalls: 0,
         ocrReleaseCalls: 0,
         cropRecycleCalls: 0,
+        freePostOcrCalls: 0,
         packageCalls: 0,
         ensureScreenCaptureCalls: 0,
         autoAuthCalls: 0,
@@ -60,6 +61,25 @@ function makeRuntime(options) {
         shotCounter: 0,
         result: null
     };
+
+    // 离线虚拟时钟：sleep / 可选 OCR 延迟会推进它，避免测试真的等待 30 秒。
+    let RealDate = Date;
+    let fakeNowMs = opts.initialNowMs !== undefined ? opts.initialNowMs : 1760000000000;
+    function MockDate() {
+        let args = Array.prototype.slice.call(arguments);
+        if (!(this instanceof MockDate)) {
+            return new RealDate(fakeNowMs).toString();
+        }
+        if (args.length === 0) {
+            return new RealDate(fakeNowMs);
+        }
+        return new (Function.prototype.bind.apply(RealDate, [null].concat(args)))();
+    }
+    MockDate.now = function () { return fakeNowMs; };
+    MockDate.parse = RealDate.parse;
+    MockDate.UTC = RealDate.UTC;
+    MockDate.prototype = RealDate.prototype;
+    state.getNowMs = function () { return fakeNowMs; };
 
     let packageSequence = opts.packageSequence || [TARGET];
     let screenshotSize = opts.screenshotSize || [720, 1280];
@@ -127,6 +147,9 @@ function makeRuntime(options) {
         captureScreenOnce: function () {
             state.shotCounter++;
             let id = state.shotCounter;
+            if (opts.captureDelayMs) {
+                fakeNowMs += opts.captureDelayMs;
+            }
             state.events.push("capture:" + id);
             return {
                 id: id,
@@ -177,10 +200,18 @@ function makeRuntime(options) {
                 detect: function (crop) {
                     let key = crop.region.join(",");
                     state.events.push("ocrDetect:" + myCall + ":" + key);
+                    if (opts.ocrDetectDelayMs) {
+                        fakeNowMs += opts.ocrDetectDelayMs;
+                    }
                     if (opts.ocrDetectThrowKey === key) {
                         throw new Error("mock OCR detect failure @" + key);
                     }
                     let texts = textsMap[key];
+                    if (key === "0,150,720,1080" && Array.isArray(opts.freePostTextsSequence)) {
+                        let seqIdx = state.freePostOcrCalls;
+                        state.freePostOcrCalls++;
+                        texts = opts.freePostTextsSequence[Math.min(seqIdx, opts.freePostTextsSequence.length - 1)];
+                    }
                     if (texts == null) {
                         return [];
                     }
@@ -243,6 +274,9 @@ function makeRuntime(options) {
             recycle: function () {
                 state.cropRecycleCalls++;
                 state.events.push("cropRecycle");
+                if (opts.cropRecycleThrowOnCall === state.cropRecycleCalls) {
+                    throw new Error("mock crop recycle failure on call " + state.cropRecycleCalls);
+                }
             }
         };
     }
@@ -286,6 +320,7 @@ function makeRuntime(options) {
         sleep: function (ms) {
             state.sleeps.push(ms);
             state.events.push("sleep:" + ms);
+            fakeNowMs += ms;
         },
         currentPackage: function () {
             let idx = state.packageCalls;
@@ -306,7 +341,8 @@ function makeRuntime(options) {
             pixel: function () { return 0; },
             clip: mockImagesClip
         },
-        java: javaStub
+        java: javaStub,
+        Date: MockDate
     };
 
     let context = vm.createContext(sandbox);
@@ -716,6 +752,275 @@ test("续测截图尺寸异常：立即阻断，0 输入", function () {
     assert(rt.state.inputCalls.length === 0, "不应有任何输入");
     assert(rt.state.result.counts.clicksBlockedByGate === 1, "clicksBlockedByGate 应为 1");
     assert(rt.state.result.counts.extraClickCount === 0, "extraClickCount 应为 0");
+});
+
+// ===== Phase 3.4.75: G3 点击后 30 秒只读多帧确认（离线虚拟时钟）=====
+
+function freePostFrames(rt) {
+    return rt.state.result.businessState.freePostObservationFrames || [];
+}
+
+function freeAfterOcrRecords(rt) {
+    return rt.state.result.ocr.filter(function (o) {
+        return String(o.label).indexOf("free-after-") === 0;
+    });
+}
+
+function freePostSleepBudgetMs(rt) {
+    // 去掉 G2/G3 各一次 sleep(2000) 的点击后等待，只统计 G3 观察窗口内的 sleep。
+    let total = 0;
+    let seenTwoThousand = 0;
+    for (let i = 0; i < rt.state.sleeps.length; i++) {
+        let ms = rt.state.sleeps[i];
+        if (ms === 2000) {
+            seenTwoThousand++;
+            if (seenTwoThousand <= 2) {
+                continue;
+            }
+        }
+        total += ms;
+    }
+    return total;
+}
+
+test("Phase 3.4.75 首次 2 秒即精确识别「收到了奖励」：FLOW_SUCCESS，仅 1 帧 free-after-2s", function () {
+    let rt = makeRuntime({ mode: "resume", freePostTextsSequence: [["收到了奖励", "71.28A"]] });
+    assert(rt.status === "FLOW_SUCCESS", "应 FLOW_SUCCESS，实际 " + rt.status);
+    let frames = freePostFrames(rt);
+    assert(frames.length === 1, "应只观察 1 帧，实际 " + frames.length);
+    assert(frames[0].seq === 1 && frames[0].elapsedMs === 2000, "第 1 帧应 seq=1 elapsedMs=2000，实际 " + JSON.stringify(frames[0]));
+    assert(frames[0].screenshotLabel === "free-after-2s", "第 1 帧命名应为 free-after-2s，实际 " + frames[0].screenshotLabel);
+    assert(frames[0].screenshotSaved === true, "第 1 帧截图应保存成功");
+    assert(frames[0].receivedRewardText === true, "第 1 帧应精确识别到收到了奖励");
+    assert(rt.state.result.businessState.freePostObservationStopReason === "CONFIRMED", "停止原因应为 CONFIRMED");
+    assert(rt.state.result.businessState.freePostObservationElapsedMs === 2000, "观察耗时应为 2000ms");
+    assert(countSleepsOf(rt.state, 2000) === 2 && countSleepsOf(rt.state, 1000) === 0, "只应有 G2/G3 两次 sleep(2000)，无额外 1000ms 等待");
+    assert(rt.state.inputCalls.length === 2, "输入仍仅 G2+G3 两次");
+});
+
+test("Phase 3.4.75 第 3 秒精确识别：2 帧成功，第 2 帧 free-after-3s", function () {
+    let rt = makeRuntime({ mode: "resume", freePostTextsSequence: [["71.28A"], ["收到了奖励", "71.28A"]] });
+    assert(rt.status === "FLOW_SUCCESS", "应 FLOW_SUCCESS，实际 " + rt.status);
+    let frames = freePostFrames(rt);
+    assert(frames.length === 2, "应观察 2 帧，实际 " + frames.length);
+    assert(frames[0].screenshotLabel === "free-after-2s" && frames[0].elapsedMs === 2000, "第 1 帧应为 2 秒");
+    assert(frames[1].screenshotLabel === "free-after-3s" && frames[1].elapsedMs === 3000, "第 2 帧应为 3 秒");
+    assert(frames[0].receivedRewardText === false && frames[1].receivedRewardText === true, "首帧未确认、第 2 帧确认");
+    assert(rt.state.result.businessState.freePostObservationStopReason === "CONFIRMED", "停止原因应为 CONFIRMED");
+    assert(countSleepsOf(rt.state, 1000) === 1, "应只多 1 次 sleep(1000)");
+    assert(rt.state.inputCalls.length === 2, "观察期间不得新增输入");
+});
+
+test("Phase 3.4.75 第 10 秒精确识别：9 帧成功，最后 elapsedMs=10000ms", function () {
+    let seq = [];
+    for (let i = 0; i < 8; i++) seq.push(["71.28A"]);
+    seq.push(["收到了奖励", "71.28A"]);
+    let rt = makeRuntime({ mode: "resume", freePostTextsSequence: seq });
+    assert(rt.status === "FLOW_SUCCESS", "应 FLOW_SUCCESS，实际 " + rt.status);
+    let frames = freePostFrames(rt);
+    assert(frames.length === 9, "2 秒到 10 秒应共 9 帧，实际 " + frames.length);
+    assert(frames[8].screenshotLabel === "free-after-10s" && frames[8].elapsedMs === 10000, "最后帧应为 10 秒");
+    assert(frames[8].receivedRewardText === true, "最后帧应确认");
+    assert(rt.state.result.businessState.freePostObservationStopReason === "CONFIRMED", "停止原因应为 CONFIRMED");
+    assert(countSleepsOf(rt.state, 1000) === 8, "2→10 应 8 次 sleep(1000)");
+});
+
+test("Phase 3.4.75 第 30 秒精确识别：29 帧成功，窗口边界仍允许确认", function () {
+    let seq = [];
+    for (let i = 0; i < 28; i++) seq.push(["71.28A"]);
+    seq.push(["收到了奖励", "71.28A"]);
+    let rt = makeRuntime({ mode: "resume", freePostTextsSequence: seq });
+    assert(rt.status === "FLOW_SUCCESS", "第 30 秒确认应 FLOW_SUCCESS，实际 " + rt.status);
+    let frames = freePostFrames(rt);
+    assert(frames.length === 29, "2 秒到 30 秒应共 29 帧，实际 " + frames.length);
+    assert(frames[28].screenshotLabel === "free-after-30s" && frames[28].elapsedMs === 30000, "第 29 帧应为 30 秒");
+    assert(rt.state.result.businessState.freePostObservationElapsedMs === 30000, "总观察耗时 30000ms");
+    assert(rt.state.result.businessState.freePostObservationStopReason === "CONFIRMED", "停止原因应为 CONFIRMED");
+    assert(freePostSleepBudgetMs(rt) + 2000 === 30000, "等待预算（含首次 2 秒）应恰好 30000ms，不是 2+30 秒");
+    assert(countSleepsOf(rt.state, 1000) === 28, "2→30 应 28 次 sleep(1000)");
+});
+
+test("Phase 3.4.75 30 秒内始终未识别：29 帧后 WINDOW_TIMEOUT_30S，人工复核，不补点", function () {
+    let rt = makeRuntime({ mode: "resume", freePostTexts: ["71.28A"] });
+    assert(rt.status === "POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW", "应人工复核，实际 " + rt.status);
+    let frames = freePostFrames(rt);
+    assert(frames.length === 29, "应观察 29 帧（2s..30s），实际 " + frames.length);
+    assert(frames[0].elapsedMs === 2000 && frames[0].screenshotLabel === "free-after-2s", "首帧 2 秒");
+    assert(frames[28].elapsedMs === 30000 && frames[28].screenshotLabel === "free-after-30s", "末帧 30 秒");
+    assert(rt.state.result.businessState.freePostObservationStopReason === "WINDOW_TIMEOUT_30S", "停止原因应为 WINDOW_TIMEOUT_30S");
+    assert(rt.state.result.businessState.freePostObservationElapsedMs === 30000, "观察耗时 30000ms");
+    assert(rt.state.result.businessState.freePostObservationCount === 29, "计数应为 29");
+    assert(rt.state.result.businessState.freePostRewardConfirmed === false, "不得确认成功");
+    assert(rt.state.result.businessState.requiresManualReview === true, "应标记人工复核");
+    assert(rt.state.inputCalls.length === 2, "超时后不得补点，总输入应仍为 2");
+    assert(rt.state.result.counts.freeClickCount === 1, "G3 点击次数必须仍为 1");
+    assert(rt.state.result.counts.inputToolsCallCount === 2, "inputToolsCallCount 必须仍为 2");
+    assert(freePostSleepBudgetMs(rt) + 2000 === 30000, "总等待预算应 30000ms");
+});
+
+test("Phase 3.4.75 OCR 仅出现近似文本（含标点/多字/少字/倒序）：不得成功，30 秒超时转人工", function () {
+    let approxTexts = [["收到了奖励!", "71.28A"], ["收到了奖励。", "71.28A"], ["收到奖励", "71.28A"], ["奖励收到了", "71.28A"]];
+    let rt = makeRuntime({ mode: "resume", freePostTextsSequence: approxTexts });
+    assert(rt.status === "POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW", "近似文本不得成功，实际 " + rt.status);
+    assert(rt.status !== "FLOW_SUCCESS", "近似文本绝不能报告 FLOW_SUCCESS");
+    let frames = freePostFrames(rt);
+    assert(frames.length === 29, "近似文本应一直观察到 30 秒共 29 帧，实际 " + frames.length);
+    for (let i = 0; i < frames.length; i++) {
+        assert(frames[i].receivedRewardText === false, "第 " + (i + 1) + " 帧近似文本不应记为精确命中");
+    }
+    assert(rt.state.result.businessState.freePostReceivedRewardText === false, "freePostReceivedRewardText 应为 false");
+    assert(rt.state.result.businessState.freePostRewardConfirmed === false, "freePostRewardConfirmed 应为 false");
+    assert(rt.state.result.businessState.freePostObservationStopReason === "WINDOW_TIMEOUT_30S", "应观察满 30 秒");
+});
+
+test("Phase 3.4.75 OCR detect 异常：立即停止观察转人工，不继续后续帧、不补点", function () {
+    let rt = makeRuntime({ mode: "resume", ocrDetectThrowKey: "0,150,720,1080" });
+    assert(rt.status === "POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW", "OCR 异常应转人工复核，实际 " + rt.status);
+    let frames = freePostFrames(rt);
+    assert(frames.length === 1, "首帧 OCR 异常应立即停止，实际帧数 " + frames.length);
+    assert(frames[0].ocrDetectError != null && frames[0].ocrDetectError.indexOf("mock OCR detect failure") >= 0, "帧记录应保留 detect 错误");
+    assert(frames[0].ocrRawTexts.length === 0, "异常帧不应有成功 OCR 文本");
+    assert(rt.state.result.businessState.freePostObservationStopReason === "OCR_DETECT_ERROR", "停止原因应为 OCR_DETECT_ERROR");
+    assert(rt.state.result.businessState.freePostRewardConfirmed === false && rt.state.result.businessState.requiresManualReview === true, "必须人工复核");
+    assert(rt.state.inputCalls.length === 2 && rt.state.result.counts.freeClickCount === 1, "不得补点，G3 仍只点 1 次");
+    assert(rt.state.ocrCreateCalls === 4 && rt.state.ocrReleaseCalls === 4, "即使 detect 异常，该帧 OCR session 仍必须释放");
+});
+
+test("Phase 3.4.75 OCR session 释放失败：即使已识别到文字也不得确认，立即转人工", function () {
+    // OCR session 调用序号：G2 门禁=1，G2 后观察=2，G3 门禁=3，G3 后第 1 帧=4。
+    let rt = makeRuntime({
+        mode: "resume",
+        freePostTextsSequence: [["收到了奖励", "71.28A"]],
+        sessionReleaseThrowOnCall: 4
+    });
+    assert(rt.status === "POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW", "session 释放失败应转人工，实际 " + rt.status);
+    let frames = freePostFrames(rt);
+    assert(frames.length === 1, "释放失败应立即停止，实际帧数 " + frames.length);
+    assert(frames[0].receivedRewardText === true, "用于验证失败前置条件：本帧文字确实命中");
+    assert(frames[0].ocrReleaseErrors.length === 1 && frames[0].ocrReleaseErrors[0].indexOf("session.release") >= 0, "帧记录应保留 session.release 错误");
+    assert(rt.state.result.businessState.freePostRewardConfirmed === false, "释放失败不得确认成功");
+    assert(rt.state.result.businessState.freePostObservationStopReason === "OCR_RELEASE_ERROR", "停止原因应为 OCR_RELEASE_ERROR");
+    assert(rt.state.result.businessState.requiresManualReview === true, "应人工复核");
+    assert(rt.state.inputCalls.length === 2, "不得补点");
+});
+
+test("Phase 3.4.75 裁剪图释放失败：即使已识别到文字也不得确认，立即转人工", function () {
+    // crop.recycle 调用序号：G2 门禁=1，G2 后观察=2，G3 门禁=3，G3 后第 1 帧=4。
+    let rt = makeRuntime({
+        mode: "resume",
+        freePostTextsSequence: [["收到了奖励", "71.28A"]],
+        cropRecycleThrowOnCall: 4
+    });
+    assert(rt.status === "POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW", "裁剪图释放失败应转人工，实际 " + rt.status);
+    let frames = freePostFrames(rt);
+    assert(frames.length === 1, "释放失败应立即停止，实际帧数 " + frames.length);
+    assert(frames[0].ocrReleaseErrors.length === 1 && frames[0].ocrReleaseErrors[0].indexOf("crop.recycle") >= 0, "帧记录应保留 crop.recycle 错误");
+    assert(rt.state.result.businessState.freePostRewardConfirmed === false, "释放失败不得确认成功");
+    assert(rt.state.result.businessState.freePostObservationStopReason === "OCR_RELEASE_ERROR", "停止原因应为 OCR_RELEASE_ERROR");
+    assert(rt.state.result.businessState.requiresManualReview === true, "应人工复核");
+    assert(rt.state.inputCalls.length === 2, "不得补点");
+});
+
+test("Phase 3.4.75 多帧观察每帧全新截图：3 帧分别使用 3 张不同 capture、独立标签与 OCR 记录", function () {
+    let rt = makeRuntime({ mode: "resume", freePostTextsSequence: [["71.28A"], ["71.28A"], ["收到了奖励", "71.28A"]] });
+    assert(rt.status === "FLOW_SUCCESS", "应 FLOW_SUCCESS，实际 " + rt.status);
+    let frames = freePostFrames(rt);
+    assert(frames.length === 3, "应 3 帧，实际 " + frames.length);
+    assert(frames[0].screenshotLabel === "free-after-2s" && frames[1].screenshotLabel === "free-after-3s" && frames[2].screenshotLabel === "free-after-4s", "标签应依次为 2s/3s/4s");
+    assert(frames[0].elapsedMs === 2000 && frames[1].elapsedMs === 3000 && frames[2].elapsedMs === 4000, "elapsedMs 应依次为 2000/3000/4000");
+    // 截图 imgId：G2 查找=1，G2 后=2，G3 查找=3，G3 后三帧=4/5/6。
+    assert(rt.state.shotCounter === 6, "共应有 6 次新截图，实际 " + rt.state.shotCounter);
+    let freeSaves = rt.state.saves.filter(function (s) { return String(s.label).indexOf("free-after-") === 0; });
+    assert(freeSaves.length === 3, "应保存 3 张 free-after 截图，实际 " + freeSaves.length);
+    assert(freeSaves[0].imgId === 4 && freeSaves[1].imgId === 5 && freeSaves[2].imgId === 6, "3 帧必须分别来自新截图 #4/#5/#6，实际 " + JSON.stringify(freeSaves));
+    let freeOcr = freeAfterOcrRecords(rt);
+    assert(freeOcr.length === 3, "应记录 3 条 free-after OCR，实际 " + freeOcr.length);
+    assert(freeOcr[0].label === "free-after-2s" && freeOcr[1].label === "free-after-3s" && freeOcr[2].label === "free-after-4s", "OCR 记录标签应与帧一致");
+    assert(frames[0].screenshotPath === "/storage/emulated/0/botjs/mcp/.p3465/free-after-2s.png", "帧记录应包含完整截图路径");
+});
+
+test("Phase 3.4.75 每帧观察都释放资源：门禁+多帧 OCR session/crop 成对释放且无 release 错误", function () {
+    let rt = makeRuntime({ mode: "resume", freePostTextsSequence: [["71.28A"], ["71.28A"], ["收到了奖励", "71.28A"]] });
+    assert(rt.status === "FLOW_SUCCESS", "应 FLOW_SUCCESS");
+    // 3 次门禁/观察（G2 门禁、G2 后观察、G3 门禁）+ 3 帧 G3 后观察 = 6 次 OCR。
+    assert(rt.state.ocrCreateCalls === 6, "OCR session 应创建 6 次，实际 " + rt.state.ocrCreateCalls);
+    assert(rt.state.ocrReleaseCalls === 6, "OCR session 应释放 6 次，实际 " + rt.state.ocrReleaseCalls);
+    assert(rt.state.cropRecycleCalls === 6, "裁剪图应回收 6 次，实际 " + rt.state.cropRecycleCalls);
+    let freeOcr = freeAfterOcrRecords(rt);
+    for (let i = 0; i < freeOcr.length; i++) {
+        assert(freeOcr[i].releaseErrors.length === 0, "第 " + (i + 1) + " 帧 OCR 证据不应有 releaseErrors");
+    }
+    let freeframes = freePostFrames(rt);
+    for (let j = 0; j < freeframes.length; j++) {
+        assert(freeframes[j].ocrReleaseErrors.length === 0, "第 " + (j + 1) + " 帧记录不应有 releaseErrors");
+    }
+});
+
+test("Phase 3.4.75 G3 点击后观察期间真实输入始终为 0：最后一次输入后只有截图/OCR/sleep", function () {
+    let rt = makeRuntime({ mode: "resume", freePostTextsSequence: [["71.28A"], ["71.28A"], ["收到了奖励", "71.28A"]] });
+    assert(rt.status === "FLOW_SUCCESS", "应 FLOW_SUCCESS");
+    let events = rt.state.events;
+    let idxG3Input = events.indexOf("input:358,869#2");
+    assert(idxG3Input >= 0, "应存在 G3 点击 input:358,869#2");
+    assert(rt.state.inputCalls.length === 2, "总输入应仅 G2/G3 两次，实际 " + rt.state.inputCalls.length);
+    for (let i = idxG3Input + 1; i < events.length; i++) {
+        assert(events[i].indexOf("input:") !== 0, "G3 点击后观察期间不得出现任何输入事件: " + events[i]);
+    }
+    assert(events.indexOf("save:free-after-2s@4") > idxG3Input, "第 1 帧截图应在 G3 点击之后");
+    assert(events.indexOf("save:free-after-3s@5") > idxG3Input, "第 2 帧截图应在 G3 点击之后");
+    assert(events.indexOf("save:free-after-4s@6") > idxG3Input, "第 3 帧截图应在 G3 点击之后");
+});
+
+test("Phase 3.4.75 慢 OCR 漂移仍受点击后 30 秒窗口限制：不会按帧数拖成 2+30 秒", function () {
+    // 每次 OCR 额外耗时 1200ms：帧数会少于 29，但所有帧捕获时间都不得超过点击后 30000ms。
+    let rt = makeRuntime({ mode: "resume", freePostTexts: ["71.28A"], ocrDetectDelayMs: 1200 });
+    assert(rt.status === "POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW", "应人工复核，实际 " + rt.status);
+    let frames = freePostFrames(rt);
+    assert(frames.length > 1 && frames.length < 29, "慢 OCR 下帧数应少于 29 且多帧观察，实际 " + frames.length);
+    for (let i = 0; i < frames.length; i++) {
+        assert(frames[i].elapsedMs <= 30000, "第 " + (i + 1) + " 帧捕获耗时 " + frames[i].elapsedMs + "ms 不应超过 30000ms");
+    }
+    assert(frames[frames.length - 1].elapsedMs === 30000, "最后一帧应在 30000ms 边界捕获，实际 " + frames[frames.length - 1].elapsedMs);
+    assert(frames[frames.length - 1].screenshotLabel === "free-after-30s", "30 秒边界帧应命名 free-after-30s，实际 " + frames[frames.length - 1].screenshotLabel);
+    assert(rt.state.result.businessState.freePostObservationStopReason === "WINDOW_TIMEOUT_30S", "停止原因应为 WINDOW_TIMEOUT_30S");
+    assert(rt.state.result.businessState.freePostObservationElapsedMs <= 31200, "总观察耗时仅允许最后一帧 OCR 尾差，不应超过 31200ms，实际 " + rt.state.result.businessState.freePostObservationElapsedMs);
+    assert(rt.state.inputCalls.length === 2 && rt.state.result.counts.freeClickCount === 1, "慢 OCR 超时不得补点，G3 仍只点 1 次");
+});
+
+test("Phase 3.4.75 G3 观察超时情况下 G3 点击次数仍为 1，且免费查找/门禁只在点击前发生一次流程", function () {
+    let rt = makeRuntime({ mode: "resume", freePostTexts: ["71.28A"] });
+    assert(rt.status === "POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW", "应人工复核");
+    assert(rt.state.result.counts.freeClickCount === 1, "freeClickCount 必须为 1");
+    assert(rt.state.result.counts.extraClickCount === 1, "extraClickCount 必须为 1");
+    // 免费按钮只读查找 2 次：findFreeWithRetries 1 次 + 门禁对同一张新鲜截图复核 1 次；G3 点击/观察期间不得再查找。
+    assert((rt.state.findCounts["免费"] || 0) === 2, "免费按钮查找应仅在点击前发生 2 次（查找1+同图门禁复核1），实际 " + (rt.state.findCounts["免费"] || 0));
+    let freeGateRecords = rt.state.result.gates.filter(function (g) { return g.button === "免费"; });
+    assert(freeGateRecords.length === 1, "免费门禁记录应只有 1 条，实际 " + freeGateRecords.length);
+    let idxG3Input = rt.state.events.indexOf("input:358,869#2");
+    assert(idxG3Input >= 0, "应存在 G3 点击 input:358,869#2");
+    for (let i = idxG3Input + 1; i < rt.state.events.length; i++) {
+        assert(rt.state.events[i].indexOf("find:免费") !== 0, "G3 点击后不得再次查找免费: " + rt.state.events[i]);
+    }
+    assert(rt.state.inputCalls.length === 2 && rt.state.inputCalls[1][0] === 358 && rt.state.inputCalls[1][1] === 869, "唯一 G3 输入仍是 (358,869)");
+    assert(rt.state.result.counts.ocrDetectCalls === 3 + 29, "OCR 次数应为 3 次门禁/观察 + 29 帧 = 32，实际 " + rt.state.result.counts.ocrDetectCalls);
+});
+
+test("Phase 3.4.75 保留 G2 原有确认逻辑：G2 弹窗未确认仍立即停止，不进入 G3、不启动多帧观察", function () {
+    let rt = makeRuntime({ mode: "resume", extraPostTexts: ["1.28A"] });
+    assert(rt.status === "EXTRA_REWARD_POPUP_UNCONFIRMED", "应 EXTRA_REWARD_POPUP_UNCONFIRMED，实际 " + rt.status);
+    assert(rt.state.inputCalls.length === 1, "只应发生 G2 的 1 次输入，实际 " + rt.state.inputCalls.length);
+    assert((rt.state.findCounts["免费"] || 0) === 0, "G2 未确认不得查找免费");
+    assert(rt.state.result.businessState.freePostObservationFrames === undefined || rt.state.result.businessState.freePostObservationFrames.length === 0, "不应启动 G3 后观察帧");
+    assert(rt.state.result.businessState.extraPopupConfirmed === false, "extraPopupConfirmed 应为 false");
+});
+
+test("Phase 3.4.75 保留 G2 精确 OCR 规范化：带逗号变体仍通过并可在第 3 秒确认 G3 奖励", function () {
+    let texts = makeTexts("获得颜外奖励,");
+    let rt = makeRuntime({ mode: "resume", ocrTextByRegion: texts, freePostTextsSequence: [["71.28A"], ["收到了奖励", "71.28A"]] });
+    assert(rt.status === "FLOW_SUCCESS", "应 FLOW_SUCCESS，实际 " + rt.status);
+    assert(rt.state.result.gates[0].ocrText === "获得颜外奖励" && rt.state.result.gates[0].ocrRawText === "获得颜外奖励,", "G2 定向规范化与原始留证必须保持不变");
+    let frames = freePostFrames(rt);
+    assert(frames.length === 2 && frames[1].elapsedMs === 3000, "应在第 3 秒确认为 FLOW_SUCCESS");
 });
 
 console.log("SUMMARY: " + passCount + " PASS / " + failCount + " FAIL");

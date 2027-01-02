@@ -2,13 +2,14 @@
  * flow-core.js
  * Bot.js 第一代 Rhino
  * Phase 3.4.71 共享流程核心（完整流程 main.js 与续测入口 resume.js 共用）
+ * Phase 3.4.75 G3 点击后奖励确认改为点击成功起算最多 30 秒的有限只读多帧观察（首次 2 秒，其后每秒一帧）。
  *
  * 只集中放置共享能力：
  *   - 新鲜截图与 720x1280 尺寸门禁；
  *   - buttonTools.find() 只读找色；
  *   - OCR 精确文字/文字框/资源释放门禁；
  *   - 点击前后包名门禁与唯一受控输入入口 inputTools；
- *   - G2 30 秒慢加载只读等待、G3 查找，以及点击后 OCR 业务状态确认。
+ *   - G2 30 秒慢加载只读等待、G3 查找，以及 G2 弹窗确认与 G3 点击后多帧奖励确认。
  * 不包含启动游戏、截图权限申请、G1「进入游戏」或适龄提示轮询。
  */
 
@@ -35,6 +36,9 @@ let BUTTON_RULES = {
 
 let EXTRA_OCR_POST_REGION = [70, 280, 580, 700];
 let FREE_OCR_POST_REGION = [0, 150, 720, 1080];
+// Phase 3.4.75: G3 点击成功后的只读奖励确认窗口（从点击成功起算，包含首次 2 秒等待）。
+let FREE_POST_OBSERVE_MAX_MS = 30000;
+let FREE_POST_OBSERVE_INTERVAL_MS = 1000;
 
 function makeGateError(message) {
     return new Error("[GATE] " + message);
@@ -562,38 +566,123 @@ function createFlowCore(options) {
                 return flowResult.status;
             }
 
-            sleep(afterClickShotMs);
-            let freeAfterImg = takeShot();
-            saveShot(freeAfterImg, "free-after-2s");
-            let freeAfterObs = observeOcrCrop(freeAfterImg, FREE_OCR_POST_REGION, "free-after-2s");
-
-            let receivedRewardText = false;
-            let currencyTexts = [];
-
-            for (let i = 0; i < freeAfterObs.texts.length; i++) {
-                let t = String(freeAfterObs.texts[i]).trim();
-                if (t === "收到了奖励") {
-                    receivedRewardText = true;
-                }
-                if (/^[0-9.]+[AB]$/.test(t)) {
-                    currencyTexts.push(t);
-                }
+            // Phase 3.4.75: G3 点击成功后仅做有限时长多帧只读观察（最多 30 秒，含首次 2 秒等待）。
+            // 首次 2 秒后观察第 1 帧；未确认则每隔 1 秒取一张全新截图；观察阶段不产生任何输入。
+            let freePostObserveStartMs = new Date().getTime();
+            let freePostObserveDeadlineMs = freePostObserveStartMs + FREE_POST_OBSERVE_MAX_MS;
+            let firstObserveSecond = Math.floor(afterClickShotMs / 1000);
+            let maxFreePostObservationFrames = Math.floor((FREE_POST_OBSERVE_MAX_MS - afterClickShotMs) / FREE_POST_OBSERVE_INTERVAL_MS) + 1;
+            if (maxFreePostObservationFrames < 1) {
+                maxFreePostObservationFrames = 1;
             }
 
-            let postFreeConfirmed = freeAfterObs.detectError == null &&
-                freeAfterObs.releaseErrors.length === 0 &&
-                receivedRewardText === true;
+            flowResult.businessState.freePostObservationFrames = [];
+            flowResult.businessState.freePostObservationCount = 0;
+            flowResult.businessState.freePostObservationStopReason = null;
+            flowResult.businessState.freePostObservationElapsedMs = 0;
 
-            flowResult.businessState.freePostRewardConfirmed = postFreeConfirmed;
-            flowResult.businessState.freePostReceivedRewardText = receivedRewardText;
-            flowResult.businessState.freePostCurrencyTexts = currencyTexts;
-            flowResult.businessState.requiresManualReview = postFreeConfirmed !== true;
+            let freePostObservationSeq = 0;
+            let freePostObservationStopReason = null;
+            let freePostReceivedRewardText = false;
+            let freePostCurrencyTexts = [];
+            let freePostConfirmed = false;
 
-            if (postFreeConfirmed === true) {
+            sleep(afterClickShotMs);
+
+            while (true) {
+                let nowBeforeShotMs = new Date().getTime();
+                if (freePostObservationSeq > 0 && nowBeforeShotMs > freePostObserveDeadlineMs) {
+                    freePostObservationStopReason = "WINDOW_TIMEOUT_30S";
+                    break;
+                }
+
+                freePostObservationSeq++;
+                let freeAfterImg = takeShot();
+                let frameCapturedAtMs = new Date().getTime();
+                let frameElapsedMs = frameCapturedAtMs - freePostObserveStartMs;
+                let elapsedSecond = Math.floor(frameElapsedMs / 1000);
+                let scheduledSecond = firstObserveSecond + freePostObservationSeq - 1;
+                if (elapsedSecond < scheduledSecond) {
+                    elapsedSecond = scheduledSecond;
+                }
+                let frameLabel = "free-after-" + elapsedSecond + "s";
+                let framePath = evidenceDir + "/" + frameLabel + ".png";
+                let frameSaveResult = saveShot(freeAfterImg, frameLabel);
+                let freeAfterObs = observeOcrCrop(freeAfterImg, FREE_OCR_POST_REGION, frameLabel);
+
+                let frameReceivedRewardText = false;
+                let frameCurrencyTexts = [];
+                for (let i = 0; i < freeAfterObs.texts.length; i++) {
+                    let t = String(freeAfterObs.texts[i]).trim();
+                    if (t === "收到了奖励") {
+                        frameReceivedRewardText = true;
+                        freePostReceivedRewardText = true;
+                    }
+                    if (/^[0-9.]+[AB]$/.test(t)) {
+                        frameCurrencyTexts.push(t);
+                        if (freePostCurrencyTexts.indexOf(t) < 0) {
+                            freePostCurrencyTexts.push(t);
+                        }
+                    }
+                }
+
+                flowResult.businessState.freePostObservationFrames.push({
+                    seq: freePostObservationSeq,
+                    elapsedMs: frameElapsedMs,
+                    screenshotLabel: frameLabel,
+                    screenshotPath: framePath,
+                    screenshotSaved: frameSaveResult === true ? true : (frameSaveResult === false ? false : null),
+                    ocrRawTexts: freeAfterObs.texts.slice(),
+                    ocrCurrencyTexts: frameCurrencyTexts,
+                    ocrDetectError: freeAfterObs.detectError != null ? String(freeAfterObs.detectError) : null,
+                    ocrReleaseErrors: freeAfterObs.releaseErrors.slice(),
+                    receivedRewardText: frameReceivedRewardText
+                });
+
+                logStep("免费点击后第 " + freePostObservationSeq + " 帧只读观察: elapsed=" + frameElapsedMs +
+                    "ms label=" + frameLabel + " 收到了奖励=" + frameReceivedRewardText);
+
+                if (freeAfterObs.detectError != null) {
+                    freePostObservationStopReason = "OCR_DETECT_ERROR";
+                    break;
+                }
+                if (freeAfterObs.releaseErrors.length > 0) {
+                    freePostObservationStopReason = "OCR_RELEASE_ERROR";
+                    break;
+                }
+                if (frameReceivedRewardText === true) {
+                    freePostObservationStopReason = "CONFIRMED";
+                    freePostConfirmed = true;
+                    break;
+                }
+
+                let nowAfterObsMs = new Date().getTime();
+                if (freePostObservationSeq >= maxFreePostObservationFrames || nowAfterObsMs >= freePostObserveDeadlineMs) {
+                    freePostObservationStopReason = "WINDOW_TIMEOUT_30S";
+                    break;
+                }
+
+                let remainingMs = freePostObserveDeadlineMs - nowAfterObsMs;
+                let waitMs = remainingMs < FREE_POST_OBSERVE_INTERVAL_MS ? remainingMs : FREE_POST_OBSERVE_INTERVAL_MS;
+                sleep(waitMs);
+            }
+
+            let freePostObservationElapsedMs = new Date().getTime() - freePostObserveStartMs;
+            flowResult.businessState.freePostObservationCount = freePostObservationSeq;
+            flowResult.businessState.freePostObservationStopReason = freePostObservationStopReason;
+            flowResult.businessState.freePostObservationElapsedMs = freePostObservationElapsedMs;
+            flowResult.businessState.freePostRewardConfirmed = freePostConfirmed;
+            flowResult.businessState.freePostReceivedRewardText = freePostReceivedRewardText;
+            flowResult.businessState.freePostCurrencyTexts = freePostCurrencyTexts;
+            flowResult.businessState.requiresManualReview = freePostConfirmed !== true;
+
+            if (freePostConfirmed === true) {
                 flowResult.status = "FLOW_SUCCESS";
+                logStep("免费点击后第 " + freePostObservationSeq + " 帧精确确认「收到了奖励」，观察耗时 " + freePostObservationElapsedMs + "ms");
             } else {
                 flowResult.status = "POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW";
-                logStep("免费点击后 OCR 未能确认「收到了奖励」，标记待人工复核");
+                logStep("免费点击后 " + freePostObservationElapsedMs + "ms 内共观察 " + freePostObservationSeq +
+                    " 帧仍未确认「收到了奖励」或观察异常（" + freePostObservationStopReason + "），标记待人工复核");
             }
 
             return flowResult.status;

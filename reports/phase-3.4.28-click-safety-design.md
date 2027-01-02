@@ -6953,3 +6953,64 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - 证据 JSON：revision `3.4.74`，`phase_3474_g2_ocr_trailing_punctuation_normalization_and_resume_validation` 更新为执行后完整记录（含静态与真机结果、截图/OCR/门禁/计数/哈希、`commit_sha`/`compare_url` 补齐）；旧 67 个阶段对象逐字段不变（校验 `oldPhases=67 changed=0 newPhaseKeys=68`）。
 - **GitHub 执行归档提交 SHA**：`54d27713816e26cac810b5cd943500633a9932c4`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/5ca369f32eceb064a6fbe66e85e678c0b72b6a1d...54d27713816e26cac810b5cd943500633a9932c4；Compare（静态 HEAD→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/a63aeb77e62e93e9e5fb69fbc8e85264ce964239...54d27713816e26cac810b5cd943500633a9932c4。
 - 结论：**Phase 3.4.74 真机续测已完成 G2→G3 全链路受控点击：定向规范化 `获得颜外奖励,` → `获得颜外奖励` 门禁通过，G2「获得额外奖励」点击 1 次（231,917）成功，2 秒后确认额外奖励弹窗；G3「免费」点击 1 次（358,869）成功；但 G3 后 2 秒截图/OCR 时虚拟机尚未刷新出奖励结算画面，脚本按原逻辑标记 `POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW`，未重试、未补点；脚本结束后只读 ADB 截图已显示「收到了奖励」+71.28A+10 件物品结算画面，业务奖励已实际到账。等待 ChatGPT 独立复核归档并决定下一阶段（如是否调整 G3 后等待/多帧确认，不得自行重试或补点）。**
+## 81. Phase 3.4.75 — G3 奖励结果延迟确认窗口改造与离线回归（静态阶段）
+
+### 81.1 任务依据与边界
+
+- ChatGPT 对 Phase 3.4.74 独立复核裁定：归档 PASS、执行过程 PASS；实际游戏奖励结果接受人工复核（执行后只读 ADB 截图显示「收到了奖励」结算画面），脚本自动化结果保留 `POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW`，不改写为 `FLOW_SUCCESS`。
+- ChatGPT 建议先延长 G3 点击后的只读观察窗口，暂不处理当前结算画面的「确定」按钮；下发 Phase 3.4.75 任务书，**仅批准静态修改与离线回归**，禁止 ADB 连接/设备操作、禁止部署、禁止运行 `resume.js`/`main.js`、禁止申请截图权限、禁止任何真实输入、禁止点击「确定」或重新领取奖励。
+- 基线 HEAD：`a4b4b72f851638e5f222652ba9c62f25c4ebac92`。允许修改文件仅 5 个：`flow-core.js`、`tests/phase-3.4.71-resume-g2-g3.js`、`README.md`、`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`。未新增模块、插件、配置中心或额外抽象层。
+
+### 81.2 静态代码修改（仅生产文件 `flow-core.js`）
+
+- 新增两个内部常量：`FREE_POST_OBSERVE_MAX_MS = 30000`、`FREE_POST_OBSERVE_INTERVAL_MS = 1000`；未修改 `resume.js`/`main.js`，仍复用现有参数 `afterClickShotMs = 2000`。
+- G3「免费」点击成功（`freeClick.clicked === true`）后立即记录起点 `new Date().getTime()`，观察窗口从点击成功起算、**包含首次 2 秒等待**，总窗口上限 30000ms（不是 2 秒 + 30 秒）。先 `sleep(afterClickShotMs)`（2000ms），随后取第 1 帧；未确认时每隔 1 秒取一张全新截图。计划观察点为点击后 2、3、…、30 秒，最多 29 帧；同时以墙钟截止时间 30000ms 强约束，慢设备/慢 OCR 下帧数会少于 29，且不会在截止后继续发起新截图。
+- 每一帧均执行：`takeShot()` 获取全新截图 → `saveShot(img, frameLabel)` 保存独立截图 → `observeOcrCrop(img, FREE_OCR_POST_REGION, frameLabel)`（复用现有裁剪/OCR/资源释放封装）→ 评估本帧 OCR 结果。**观察阶段不调用 `inputTools`、不调用任何点击 API、不重试、不补点、不重新点击「免费」。**
+- 帧命名：`free-after-<second>s`（按实际 elapsed 秒向下取整；若离线/真机时钟未推进则至少按观察序号 2s、3s、4s… 递增，避免重名）。每一帧同时记录真实 `elapsedMs`（相对 G3 点击成功起点）。
+- 奖励确认严格沿用原有精确规则：对每条 OCR 文本 `String(text).trim() === "收到了奖励"` 才记 `receivedRewardText=true`；任一帧精确命中即可结束观察并置 `FLOW_SUCCESS`。不增加模糊匹配、近似别名、金币数值变化、免费按钮消失或物品数量变化等替代成功条件。
+- 任一帧 OCR `detectError != null` → 立即停止观察，`freePostObservationStopReason="OCR_DETECT_ERROR"`，转人工复核；任一帧 `releaseErrors.length > 0`（crop.recycle 或 session.release 失败）→ 即使该帧文字命中也不得确认，立即停止并置 `"OCR_RELEASE_ERROR"`，转人工复核。观察满 30 秒仍未精确确认 → `"WINDOW_TIMEOUT_30S"`，状态 `POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW`，`requiresManualReview=true`。
+- 每帧独立取证记录在 `flowResult.businessState.freePostObservationFrames[]`，字段：`seq`、`elapsedMs`、`screenshotLabel`、`screenshotPath`、`screenshotSaved`、`ocrRawTexts`、`ocrCurrencyTexts`、`ocrDetectError`、`ocrReleaseErrors`、`receivedRewardText`；同时每帧 OCR 原始文本/区域/错误/释放结果仍写入 `flowResult.ocr[]`（label 与帧一致），截图保存结果写入 `flowResult.screenshots[]`。汇总字段：`freePostObservationCount`、`freePostObservationStopReason`、`freePostObservationElapsedMs`、`freePostRewardConfirmed`、`freePostReceivedRewardText`、`freePostCurrencyTexts`、`requiresManualReview`。
+- 未改动的安全边界：G1/G2/G3 点击前截图/找色/OCR/文字框/尺寸/包名门禁；G2 唯一精确 OCR 映射 `获得颜外奖励,` → `获得颜外奖励` 及原始/规范化留证；G2 弹窗确认后才进入 G3；G2/G3 各最多点击一次、失败不重试；`inputTools(x, y)` 仍是生产唯一受控输入调用点；`buttonTools.click` 0 处；不点击「确定」、礼盒或未知按钮；不使用 ADB input。
+
+### 81.3 离线回归（Node vm + mock 虚拟时钟，不连接设备）
+
+- 仅修改 `tests/phase-3.4.71-resume-g2-g3.js`：为 vm 注入可控虚拟 `Date`，`sleep` 与可选 OCR 延迟推进虚拟时钟（不真等待 30 秒），新增 `freePostTextsSequence`、`ocrDetectDelayMs`、`cropRecycleThrowOnCall` 等测试桩能力；未改 `phase-3.4.70`、`phase-3.4.67` 测试文件。
+- 新增 **16 项** Phase 3.4.75 离线测试，`phase-3.4.71` 由 40 PASS 增至 **56 PASS / 0 FAIL**：
+  1. 首次 2 秒即精确识别「收到了奖励」→ `FLOW_SUCCESS`，1 帧 `free-after-2s`、`elapsedMs=2000`；
+  2. 第 3 秒识别 → 2 帧成功，第 2 帧 `free-after-3s`；
+  3. 第 10 秒识别 → 9 帧成功，末帧 `free-after-10s`、`elapsedMs=10000`；
+  4. 第 30 秒识别 → 29 帧成功，末帧 `free-after-30s`、`elapsedMs=30000`，确认处于窗口边界仍允许成功；
+  5. 30 秒内始终未识别 → 29 帧后 `WINDOW_TIMEOUT_30S`、`POST_FREE_REWARD_UNCONFIRMED_MANUAL_REVIEW`、`requiresManualReview=true`、不补点（总输入仍 2）；
+  6. OCR 仅出现近似文本（`收到了奖励!`、`收到了奖励。`、`收到奖励`、`奖励收到了`）→ 不得成功，观察满 30 秒转人工；
+  7. OCR detect 异常 → 首帧即停、帧记录保留错误、状态转人工、session 仍释放、不补点；
+  8. OCR session 释放失败（即使该帧文字命中）→ 不得确认成功，`OCR_RELEASE_ERROR` 转人工、不补点；
+  9. 裁剪图释放失败（即使该帧文字命中）→ `OCR_RELEASE_ERROR` 转人工、不补点；
+  10. 多帧观察每帧全新截图：3 帧分别使用 capture #4/#5/#6 三张不同截图，标签与 OCR 记录一一对应；
+  11. 每帧观察均释放资源：6 次 OCR 创建/释放、6 次裁剪图回收成对，每帧 `releaseErrors=[]`；
+  12. G3 点击后观察期间真实输入始终为 0：最后一次 `input:358,869#2` 之后事件序列只有截图/OCR/sleep，无任何 `input:`；
+  13. 慢 OCR 漂移仍受点击后 30 秒墙钟窗口限制（每次 OCR 模拟 1200ms）：帧数少于 29，所有帧捕获 `elapsedMs<=30000`，30 秒边界帧后停止，总耗时仅含最后一帧 OCR 尾差；
+  14. G3 观察超时情况下 `freeClickCount=1`、`extraClickCount=1`、免费只在点击前发生 2 次只读 find（查找 1 次 + 同图门禁复核 1 次）、点击后不再查找、OCR 次数 3 次门禁/观察 + 29 帧 = 32；
+  15. 保留 G2 原有确认逻辑：额外奖励弹窗未确认仍立即 `EXTRA_REWARD_POPUP_UNCONFIRMED`，不进入 G3、不启动多帧观察、总输入 1；
+  16. 保留 G2 精确 OCR 规范化：`获得颜外奖励,` → `获得颜外奖励` 仍通过并留证原始/规范化，且可在第 3 秒确认 G3 奖励为 `FLOW_SUCCESS`。
+- 回归汇总：`tests/phase-3.4.71-resume-g2-g3.js` **56 PASS / 0 FAIL**（退出码 0，约 0.9 秒）；`tests/phase-3.4.70-extra-reward-wait-and-ocr-alias.js` **20 PASS / 0 FAIL**；`tests/phase-3.4.67-offline-safety-gates.js` **18 PASS / 0 FAIL**；合计 **94 PASS / 0 FAIL**。
+- 静态调用点检查：`main.js` inputTools( 0 / buttonTools.click 0 / const 0 / var 0；`flow-core.js` inputTools( **1** / buttonTools.click 0 / const 0 / var 0；`resume.js` inputTools( 0 / buttonTools.click 0 / const 0 / var 0。
+
+### 81.4 静态阶段文件哈希与状态
+
+| 文件 | 状态 | SHA-256 |
+|---|---|---|
+| `flow-core.js` | 已修改 | `57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad` |
+| `tests/phase-3.4.71-resume-g2-g3.js` | 已修改 | `2c3b011ea68f420516dc35b6b2a7dff4e15c6d44ec4588e6aa4ddb05875209cb` |
+| `resume.js` | 未改 | `51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2` |
+| `main.js` | 未改 | `f86ca7ca9bc289b0934d3e1fb42ad536160dc6804e489af86d45cd390189ee54` |
+| `image.js` | 未改 | `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` |
+| `button.js` | 未改 | `57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142` |
+| `input.js` | 未改 | `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` |
+| `ocr.js` | 未改 | `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` |
+| `app.js` | 未改 | `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` |
+| `auto.js` | 未改 | `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` |
+
+- 证据 JSON：revision 更新为 `3.4.75`，新增 `phase_3475_g3_delayed_reward_confirmation_window`（静态阶段记录）；旧 68 个阶段对象逐字段不变（校验 `oldPhases=68 changed=0 newPhaseKeys=69`）。
+- 静态阶段设备状态：未连接 ADB、未部署任何文件、未运行任何设备脚本、未申请截图权限、0 真实输入；设备保持 Phase 3.4.74 结束状态（游戏前台停在「收到了奖励」结算画面，有「确定」未点击；设备 `flow-core.js` 仍为 `bf23bec3...1923d09`，未部署本阶段新版本）。
+- **GitHub 静态提交 SHA**：`__STATIC_COMMIT__`；Compare（基线→静态提交）：https://github.com/habppygh/botjs-color-scaffold/compare/a4b4b72f851638e5f222652ba9c62f25c4ebac92...__STATIC_COMMIT__。
+- 结论：**Phase 3.4.75 仅完成静态修改与离线回归（94 PASS / 0 FAIL），未做任何设备操作；等待 ChatGPT 独立复核静态阶段后再决定是否批准设备阶段与当前结算画面的处理方式。**
