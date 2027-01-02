@@ -1,12 +1,12 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.46",
-  "revision_name": "领取后奖励面板候选Helper单次只读区分性验证（单张新鲜截图，B/C/D正区3/3只读命中，三个相邻候选负向对照3/3未命中，零点击零OCR零输入）",
-  "previous_revision": "3.4.45",
-  "previous_revision_name": "领取后奖励面板三帧只读稳定性采样（三帧同次执行，4 ROI逐像素三帧完全一致；B文字/C数字/D红宝石图标均筛出稳定颜色候选，未做Helper验证未点击）",
-  "previous_status": "PARTIAL_STABLE_FEATURES_PENDING_REVIEW",
+  "revision": "3.4.47",
+  "revision_name": "领取后奖励面板 B/C/D Helper 三帧重复性只读验证（三帧各B→C→D共9次只读命中，坐标逐帧完全一致，无点击无输入无OCR）",
+  "previous_revision": "3.4.46",
+  "previous_revision_name": "领取后奖励面板候选Helper单次只读区分性验证（单张新鲜截图，B/C/D正区3/3只读命中，三个相邻候选负向对照3/3未命中，零点击零OCR零输入）",
+  "previous_status": "READONLY_FIND_DISCRIMINATION_OBSERVATION_COMPLETE_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "READONLY_FIND_DISCRIMINATION_OBSERVATION_COMPLETE_PENDING_REVIEW",
+  "status": "THREE_FRAME_HELPER_REPEATABILITY_PASS_PENDING_REVIEW",
   "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T14:32:55+08:00",
+  "generated_at": "2027-01-02T14:38:23+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -26209,6 +26209,1161 @@
       "not_entered_reward_flow": true,
       "next_step": "停止并提交ChatGPT审核；不自行进入点击验证或领奖流程。",
       "review_question": "是否接受本阶段单帧只读区分性观察完成（B/C/D正区3/3命中、相邻负向对照3/3未命中、零点击零OCR零输入），并据此决定下一步（例如 Helper锚点/region稳定化设计或受控点击授权）。"
+    }
+  },
+  "phase_3447_post_claim_helper_three_frame_repeatability_validation": {
+    "phase": "3.4.47",
+    "name": "领取后奖励面板 B/C/D Helper 三帧重复性只读验证",
+    "status": "THREE_FRAME_HELPER_REPEATABILITY_PASS",
+    "archive_status": "THREE_FRAME_HELPER_REPEATABILITY_PASS_PENDING_REVIEW",
+    "baseline_head": "e2f2d3a762b8f0beecbc097038c446aab845920e",
+    "authorization_basis": "ChatGPT Phase 3.4.47 任务书：连续采集三张新鲜截图，每帧在同一 capture Image 上按 B→C→D 执行三次 buttonTools.find（最多3次capture、3次save、9次find），阈值10、Helper逐字沿用Phase 3.4.46不改；三帧间隔约500ms并记录实际时间戳；禁止点击/输入/OCR/直接底层找色/额外截图/重试/改参数/生产修改。",
+    "scope": {
+      "mode": "READONLY_THREE_FRAME_B_C_D_HELPER_REPEATABILITY_NO_CLICK_NO_INPUT_NO_OCR",
+      "stage_type": "READONLY_THREE_FRAME_HELPER_REPEATABILITY_NO_CLICK_NO_INPUT_NO_OCR",
+      "frames_max": 3,
+      "frames_actual": 3,
+      "captureScreenOnce_max": 3,
+      "captureScreenOnce_actual": 3,
+      "images_save_max": 3,
+      "images_save_actual": 3,
+      "buttonTools_find_max": 9,
+      "buttonTools_find_actual": 9,
+      "each_frame_find_order": [
+        "B",
+        "C",
+        "D"
+      ],
+      "same_capture_image_for_three_finds_per_frame": true,
+      "native_capture_images_held_in_array": false,
+      "capture_images_manually_recycled": false,
+      "target_interval_ms": 500,
+      "actual_capture_start_intervals_ms": [
+        null,
+        501,
+        501
+      ],
+      "helpers_verbatim_phase_3446": true,
+      "threshold_all_fixed_10": true,
+      "new_production_modules": 0,
+      "production_files_modified": 0,
+      "zip_created": false
+    },
+    "environment_gates": {
+      "pre_gate_pass": true,
+      "pre_gate_generated_at": "2027-01-02T14:37:09.3880594+08:00",
+      "pre_top_resumed_activity": "topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}\n  ResumedActivity: ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+      "pre_sha_7_files_match": true,
+      "pre_main_lock": {
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+        "assignment_PREFLIGHT_ONLY_true_count": 1,
+        "assignment_PREFLIGHT_ONLY_false_count": 0,
+        "inputTools_call_count": 1,
+        "comparison_not_equal_lines": [
+          "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+        ]
+      },
+      "pre_accessibility": {
+        "botjs_enabled": true,
+        "autojs_enabled": true,
+        "botjs_bound": true,
+        "autojs_bound": true
+      },
+      "pre_botjs_version_1_0_5_code_10005": true,
+      "pre_wm_size": "Physical size: 720x1280",
+      "pre_wm_size_720x1280": true,
+      "engines_list_before_raw": {
+        "count": 0,
+        "executions": []
+      },
+      "post_gate_pass": true,
+      "post_gate_generated_at": "2027-01-02T14:37:35.2311286+08:00",
+      "post_top_resumed_activity": "topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}\n  ResumedActivity: ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+      "post_sha_7_files_match": true,
+      "post_main_lock": {
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+        "assignment_PREFLIGHT_ONLY_true_count": 1,
+        "assignment_PREFLIGHT_ONLY_false_count": 0,
+        "inputTools_call_count": 1,
+        "comparison_not_equal_lines": [
+          "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+        ]
+      },
+      "post_accessibility": {
+        "botjs_enabled": true,
+        "autojs_enabled": true,
+        "botjs_bound": true,
+        "autojs_bound": true
+      },
+      "engines_list_after_raw": {
+        "count": 0,
+        "executions": []
+      },
+      "auto_permission": {
+        "ensureScreenCaptureCalls": 1,
+        "initial_permission_state_from_log": "未授权",
+        "auto_js_invoked": true,
+        "auto_js_found_button": "立即开始",
+        "auto_js_click_result": true,
+        "auto_js_returned_true": true,
+        "system_auth_click_count": 1,
+        "game_click_from_auto_permission": 0
+      },
+      "runtime_activity_diagnostic_note": "脚本执行前/授权后/每帧截图后/结束时 currentActivity 均返回 com.android.systemui.media.MediaProjectionPermissionActivity，currentPackage 始终为 com.ninestudio.qycs.cn；ensureScreenCapture 内 auto.js 自动找到并点击系统“立即开始”一次返回true；执行前后 ADB top/Resumed 均为 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405；三张拉回PNG目视均为干净游戏画面无系统弹窗。沿用既往约定 currentActivity 仅诊断不作阻塞条件，原始值如实披露。"
+    },
+    "execution": {
+      "engine": "rhino",
+      "execution_id": 24,
+      "script_execution_id": 24,
+      "script_name": "phase-3447-post-claim-helper-three-frame-repeatability.js",
+      "status": "finished",
+      "duration_ms": 3750,
+      "console_count": 67,
+      "console_truncated": false,
+      "script_temp_path_device": "/storage/emulated/0/botjs/mcp/phase-3447-post-claim-helper-three-frame-repeatability.js",
+      "script_sha256_local": "7ca1f88051f34fe931030f6d98a47d7a8d8125a247f77b41ac80cab18d042754",
+      "script_bytes_local": 24067,
+      "device_script_sha256_matched": true,
+      "temporary_script_deleted": true,
+      "delete_post_check": "NOT_FOUND",
+      "static_scan_non_comment_code": {
+        "buttonTools_find_call_sites": 1,
+        "buttonTools_find_runtime_calls": 9,
+        "buttonTools_click_calls": 0,
+        "inputTools_calls": 0,
+        "direct_imageTools_findMultiColors_calls": 0,
+        "direct_imageTools_detectsMultiColors_calls": 0,
+        "direct_imageTools_findImage_calls": 0,
+        "ocr_calls": 0,
+        "captureScreenOnce_call_sites": 1,
+        "ensureScreenCapture_call_sites": 1,
+        "images_save_call_sites": 1,
+        "images_read_call_sites": 0,
+        "const_or_var_declaration_count": 0,
+        "native_image_array_push_count": 0
+      },
+      "image_lifecycle_note": "每帧在同一个局部 frameImage 上完成 images.save 与 B/C/D 三次 buttonTools.find，finally 中仅将 frameImage=null，未手动 recycle capture Image，未把任何原生 Image 放入数组；进入下一帧再 captureScreenOnce。"
+    },
+    "helper_definitions_fixed_from_phase_3446": [
+      {
+        "orderInFrame": 1,
+        "helperGroup": "B",
+        "helperLabel": "强化生命文字",
+        "helper_raw_string": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+        "region": [
+          540,
+          155,
+          150,
+          40
+        ],
+        "threshold": 10,
+        "phase3446_reference_anchor_xy": [
+          611,
+          176
+        ],
+        "helper_unchanged_from_phase_3446": true
+      },
+      {
+        "orderInFrame": 2,
+        "helperGroup": "C",
+        "helperLabel": "数字150",
+        "helper_raw_string": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+        "region": [
+          605,
+          198,
+          65,
+          35
+        ],
+        "threshold": 10,
+        "phase3446_reference_anchor_xy": [
+          637,
+          215
+        ],
+        "helper_unchanged_from_phase_3446": true
+      },
+      {
+        "orderInFrame": 3,
+        "helperGroup": "D",
+        "helperLabel": "红宝石图标",
+        "helper_raw_string": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[580,205,20,20],threshold:[10]}",
+        "region": [
+          580,
+          205,
+          20,
+          20
+        ],
+        "threshold": 10,
+        "phase3446_reference_anchor_xy": [
+          589,
+          214
+        ],
+        "helper_unchanged_from_phase_3446": true
+      }
+    ],
+    "frames": [
+      {
+        "index": 0,
+        "order": 1,
+        "devicePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame1.png",
+        "captureAttempted": true,
+        "captureStartedAt": "2027-01-02T06:37:44.988Z",
+        "captureStartEpochMs": 1798871864988,
+        "intervalFromPreviousCaptureStartMs": null,
+        "captureOk": true,
+        "width": 720,
+        "height": 1280,
+        "saveAttempted": true,
+        "saveResult": true,
+        "savedAt": "2027-01-02T06:37:45.335Z",
+        "savedEpochMs": 1798871865335,
+        "saveDurationMsFromCaptureStart": 347,
+        "fileBytes": 612010,
+        "fileSha256": "f316b16e664cdf1d08bca4baef4f044ac2944058fcda28fce8733443c0569b8e",
+        "packageAfterCapture": "com.ninestudio.qycs.cn",
+        "activityAfterCapture": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "packageAfterCaptureError": null,
+        "activityAfterCaptureError": null,
+        "captureStatus": "PASS",
+        "captureError": null,
+        "host_png_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3447\\post-claim-helper-repeatability-3447-frame1.png",
+        "host_file_bytes": 612010,
+        "host_sha256": "f316b16e664cdf1d08bca4baef4f044ac2944058fcda28fce8733443c0569b8e",
+        "host_device_bytes_match": true,
+        "host_device_sha256_match": true,
+        "findResults": [
+          {
+            "frameOrder": 1,
+            "orderInFrame": 1,
+            "helperGroup": "B",
+            "helperLabel": "强化生命文字",
+            "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+            "region": [
+              540,
+              155,
+              150,
+              40
+            ],
+            "threshold": 10,
+            "originalCandidateAnchorXY": [
+              611,
+              176
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":611,\"y\":176,\"point\":\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 611,
+            "y": 176,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"",
+            "pointX": 611,
+            "pointY": 176,
+            "coordinateInsideAuthorizedRegion": true,
+            "deltaFromPhase3446CandidateAnchor": {
+              "dx": 0,
+              "dy": 0,
+              "phase3446_candidate_anchor_xy": [
+                611,
+                176
+              ],
+              "actual_frame_hit_xy": [
+                611,
+                176
+              ]
+            },
+            "isReadonlyHit": true,
+            "error": null
+          },
+          {
+            "frameOrder": 1,
+            "orderInFrame": 2,
+            "helperGroup": "C",
+            "helperLabel": "数字150",
+            "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+            "region": [
+              605,
+              198,
+              65,
+              35
+            ],
+            "threshold": 10,
+            "originalCandidateAnchorXY": [
+              637,
+              215
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":637,\"y\":215,\"point\":\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 637,
+            "y": 215,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"",
+            "pointX": 637,
+            "pointY": 215,
+            "coordinateInsideAuthorizedRegion": true,
+            "deltaFromPhase3446CandidateAnchor": {
+              "dx": 0,
+              "dy": 0,
+              "phase3446_candidate_anchor_xy": [
+                637,
+                215
+              ],
+              "actual_frame_hit_xy": [
+                637,
+                215
+              ]
+            },
+            "isReadonlyHit": true,
+            "error": null
+          },
+          {
+            "frameOrder": 1,
+            "orderInFrame": 3,
+            "helperGroup": "D",
+            "helperLabel": "红宝石图标",
+            "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[580,205,20,20],threshold:[10]}",
+            "region": [
+              580,
+              205,
+              20,
+              20
+            ],
+            "threshold": 10,
+            "originalCandidateAnchorXY": [
+              589,
+              214
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":590,\"y\":211,\"point\":\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 590,
+            "y": 211,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"",
+            "pointX": 590,
+            "pointY": 211,
+            "coordinateInsideAuthorizedRegion": true,
+            "deltaFromPhase3446CandidateAnchor": {
+              "dx": 1,
+              "dy": -3,
+              "phase3446_candidate_anchor_xy": [
+                589,
+                214
+              ],
+              "actual_frame_hit_xy": [
+                590,
+                211
+              ]
+            },
+            "isReadonlyHit": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "order": 2,
+        "devicePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame2.png",
+        "captureAttempted": true,
+        "captureStartedAt": "2027-01-02T06:37:45.489Z",
+        "captureStartEpochMs": 1798871865489,
+        "intervalFromPreviousCaptureStartMs": 501,
+        "captureOk": true,
+        "width": 720,
+        "height": 1280,
+        "saveAttempted": true,
+        "saveResult": true,
+        "savedAt": "2027-01-02T06:37:45.680Z",
+        "savedEpochMs": 1798871865680,
+        "saveDurationMsFromCaptureStart": 191,
+        "fileBytes": 586704,
+        "fileSha256": "d07f30bb122cd8b27f318a8f7d58888b5242c167b9849b64cc19445ba56adc9f",
+        "packageAfterCapture": "com.ninestudio.qycs.cn",
+        "activityAfterCapture": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "packageAfterCaptureError": null,
+        "activityAfterCaptureError": null,
+        "captureStatus": "PASS",
+        "captureError": null,
+        "host_png_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3447\\post-claim-helper-repeatability-3447-frame2.png",
+        "host_file_bytes": 586704,
+        "host_sha256": "d07f30bb122cd8b27f318a8f7d58888b5242c167b9849b64cc19445ba56adc9f",
+        "host_device_bytes_match": true,
+        "host_device_sha256_match": true,
+        "findResults": [
+          {
+            "frameOrder": 2,
+            "orderInFrame": 1,
+            "helperGroup": "B",
+            "helperLabel": "强化生命文字",
+            "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+            "region": [
+              540,
+              155,
+              150,
+              40
+            ],
+            "threshold": 10,
+            "originalCandidateAnchorXY": [
+              611,
+              176
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":611,\"y\":176,\"point\":\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 611,
+            "y": 176,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"",
+            "pointX": 611,
+            "pointY": 176,
+            "coordinateInsideAuthorizedRegion": true,
+            "deltaFromPhase3446CandidateAnchor": {
+              "dx": 0,
+              "dy": 0,
+              "phase3446_candidate_anchor_xy": [
+                611,
+                176
+              ],
+              "actual_frame_hit_xy": [
+                611,
+                176
+              ]
+            },
+            "isReadonlyHit": true,
+            "error": null
+          },
+          {
+            "frameOrder": 2,
+            "orderInFrame": 2,
+            "helperGroup": "C",
+            "helperLabel": "数字150",
+            "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+            "region": [
+              605,
+              198,
+              65,
+              35
+            ],
+            "threshold": 10,
+            "originalCandidateAnchorXY": [
+              637,
+              215
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":637,\"y\":215,\"point\":\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 637,
+            "y": 215,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"",
+            "pointX": 637,
+            "pointY": 215,
+            "coordinateInsideAuthorizedRegion": true,
+            "deltaFromPhase3446CandidateAnchor": {
+              "dx": 0,
+              "dy": 0,
+              "phase3446_candidate_anchor_xy": [
+                637,
+                215
+              ],
+              "actual_frame_hit_xy": [
+                637,
+                215
+              ]
+            },
+            "isReadonlyHit": true,
+            "error": null
+          },
+          {
+            "frameOrder": 2,
+            "orderInFrame": 3,
+            "helperGroup": "D",
+            "helperLabel": "红宝石图标",
+            "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[580,205,20,20],threshold:[10]}",
+            "region": [
+              580,
+              205,
+              20,
+              20
+            ],
+            "threshold": 10,
+            "originalCandidateAnchorXY": [
+              589,
+              214
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":590,\"y\":211,\"point\":\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 590,
+            "y": 211,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"",
+            "pointX": 590,
+            "pointY": 211,
+            "coordinateInsideAuthorizedRegion": true,
+            "deltaFromPhase3446CandidateAnchor": {
+              "dx": 1,
+              "dy": -3,
+              "phase3446_candidate_anchor_xy": [
+                589,
+                214
+              ],
+              "actual_frame_hit_xy": [
+                590,
+                211
+              ]
+            },
+            "isReadonlyHit": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "order": 3,
+        "devicePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame3.png",
+        "captureAttempted": true,
+        "captureStartedAt": "2027-01-02T06:37:45.990Z",
+        "captureStartEpochMs": 1798871865990,
+        "intervalFromPreviousCaptureStartMs": 501,
+        "captureOk": true,
+        "width": 720,
+        "height": 1280,
+        "saveAttempted": true,
+        "saveResult": true,
+        "savedAt": "2027-01-02T06:37:46.183Z",
+        "savedEpochMs": 1798871866183,
+        "saveDurationMsFromCaptureStart": 193,
+        "fileBytes": 604815,
+        "fileSha256": "1889f249fc48b44d30f2f1c989fa6cac1af1b4414041ccc0888468703b445a79",
+        "packageAfterCapture": "com.ninestudio.qycs.cn",
+        "activityAfterCapture": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "packageAfterCaptureError": null,
+        "activityAfterCaptureError": null,
+        "captureStatus": "PASS",
+        "captureError": null,
+        "host_png_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3447\\post-claim-helper-repeatability-3447-frame3.png",
+        "host_file_bytes": 604815,
+        "host_sha256": "1889f249fc48b44d30f2f1c989fa6cac1af1b4414041ccc0888468703b445a79",
+        "host_device_bytes_match": true,
+        "host_device_sha256_match": true,
+        "findResults": [
+          {
+            "frameOrder": 3,
+            "orderInFrame": 1,
+            "helperGroup": "B",
+            "helperLabel": "强化生命文字",
+            "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+            "region": [
+              540,
+              155,
+              150,
+              40
+            ],
+            "threshold": 10,
+            "originalCandidateAnchorXY": [
+              611,
+              176
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":611,\"y\":176,\"point\":\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 611,
+            "y": 176,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"",
+            "pointX": 611,
+            "pointY": 176,
+            "coordinateInsideAuthorizedRegion": true,
+            "deltaFromPhase3446CandidateAnchor": {
+              "dx": 0,
+              "dy": 0,
+              "phase3446_candidate_anchor_xy": [
+                611,
+                176
+              ],
+              "actual_frame_hit_xy": [
+                611,
+                176
+              ]
+            },
+            "isReadonlyHit": true,
+            "error": null
+          },
+          {
+            "frameOrder": 3,
+            "orderInFrame": 2,
+            "helperGroup": "C",
+            "helperLabel": "数字150",
+            "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+            "region": [
+              605,
+              198,
+              65,
+              35
+            ],
+            "threshold": 10,
+            "originalCandidateAnchorXY": [
+              637,
+              215
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":637,\"y\":215,\"point\":\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 637,
+            "y": 215,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"",
+            "pointX": 637,
+            "pointY": 215,
+            "coordinateInsideAuthorizedRegion": true,
+            "deltaFromPhase3446CandidateAnchor": {
+              "dx": 0,
+              "dy": 0,
+              "phase3446_candidate_anchor_xy": [
+                637,
+                215
+              ],
+              "actual_frame_hit_xy": [
+                637,
+                215
+              ]
+            },
+            "isReadonlyHit": true,
+            "error": null
+          },
+          {
+            "frameOrder": 3,
+            "orderInFrame": 3,
+            "helperGroup": "D",
+            "helperLabel": "红宝石图标",
+            "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[580,205,20,20],threshold:[10]}",
+            "region": [
+              580,
+              205,
+              20,
+              20
+            ],
+            "threshold": 10,
+            "originalCandidateAnchorXY": [
+              589,
+              214
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":590,\"y\":211,\"point\":\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 590,
+            "y": 211,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"",
+            "pointX": 590,
+            "pointY": 211,
+            "coordinateInsideAuthorizedRegion": true,
+            "deltaFromPhase3446CandidateAnchor": {
+              "dx": 1,
+              "dy": -3,
+              "phase3446_candidate_anchor_xy": [
+                589,
+                214
+              ],
+              "actual_frame_hit_xy": [
+                590,
+                211
+              ]
+            },
+            "isReadonlyHit": true,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "coordinate_repeatability_raw_from_script": {
+      "perHelper": [
+        {
+          "helperGroup": "B",
+          "helperLabel": "强化生命文字",
+          "referenceAnchorXY": [
+            611,
+            176
+          ],
+          "framesAttempted": 3,
+          "hits": [
+            {
+              "frame": 1,
+              "x": 611,
+              "y": 176,
+              "insideRegion": true,
+              "delta": {
+                "dx": 0,
+                "dy": 0,
+                "phase3446_candidate_anchor_xy": [
+                  611,
+                  176
+                ],
+                "actual_frame_hit_xy": [
+                  611,
+                  176
+                ]
+              }
+            },
+            {
+              "frame": 2,
+              "x": 611,
+              "y": 176,
+              "insideRegion": true,
+              "delta": {
+                "dx": 0,
+                "dy": 0,
+                "phase3446_candidate_anchor_xy": [
+                  611,
+                  176
+                ],
+                "actual_frame_hit_xy": [
+                  611,
+                  176
+                ]
+              }
+            },
+            {
+              "frame": 3,
+              "x": 611,
+              "y": 176,
+              "insideRegion": true,
+              "delta": {
+                "dx": 0,
+                "dy": 0,
+                "phase3446_candidate_anchor_xy": [
+                  611,
+                  176
+                ],
+                "actual_frame_hit_xy": [
+                  611,
+                  176
+                ]
+              }
+            }
+          ],
+          "hitCount": 3,
+          "allThreeFramesHit": true,
+          "maxAbsDxBetweenFrames": 0,
+          "maxAbsDyBetweenFrames": 0,
+          "maxPairwiseChebyshevDistance": 0,
+          "maxPairwiseEuclideanDistance": 0,
+          "maxAbsDeltaFromReferenceAnchorX": 0,
+          "maxAbsDeltaFromReferenceAnchorY": 0,
+          "maxChebyshevDeltaFromReferenceAnchor": 0
+        },
+        {
+          "helperGroup": "C",
+          "helperLabel": "数字150",
+          "referenceAnchorXY": [
+            637,
+            215
+          ],
+          "framesAttempted": 3,
+          "hits": [
+            {
+              "frame": 1,
+              "x": 637,
+              "y": 215,
+              "insideRegion": true,
+              "delta": {
+                "dx": 0,
+                "dy": 0,
+                "phase3446_candidate_anchor_xy": [
+                  637,
+                  215
+                ],
+                "actual_frame_hit_xy": [
+                  637,
+                  215
+                ]
+              }
+            },
+            {
+              "frame": 2,
+              "x": 637,
+              "y": 215,
+              "insideRegion": true,
+              "delta": {
+                "dx": 0,
+                "dy": 0,
+                "phase3446_candidate_anchor_xy": [
+                  637,
+                  215
+                ],
+                "actual_frame_hit_xy": [
+                  637,
+                  215
+                ]
+              }
+            },
+            {
+              "frame": 3,
+              "x": 637,
+              "y": 215,
+              "insideRegion": true,
+              "delta": {
+                "dx": 0,
+                "dy": 0,
+                "phase3446_candidate_anchor_xy": [
+                  637,
+                  215
+                ],
+                "actual_frame_hit_xy": [
+                  637,
+                  215
+                ]
+              }
+            }
+          ],
+          "hitCount": 3,
+          "allThreeFramesHit": true,
+          "maxAbsDxBetweenFrames": 0,
+          "maxAbsDyBetweenFrames": 0,
+          "maxPairwiseChebyshevDistance": 0,
+          "maxPairwiseEuclideanDistance": 0,
+          "maxAbsDeltaFromReferenceAnchorX": 0,
+          "maxAbsDeltaFromReferenceAnchorY": 0,
+          "maxChebyshevDeltaFromReferenceAnchor": 0
+        },
+        {
+          "helperGroup": "D",
+          "helperLabel": "红宝石图标",
+          "referenceAnchorXY": [
+            589,
+            214
+          ],
+          "framesAttempted": 3,
+          "hits": [
+            {
+              "frame": 1,
+              "x": 590,
+              "y": 211,
+              "insideRegion": true,
+              "delta": {
+                "dx": 1,
+                "dy": -3,
+                "phase3446_candidate_anchor_xy": [
+                  589,
+                  214
+                ],
+                "actual_frame_hit_xy": [
+                  590,
+                  211
+                ]
+              }
+            },
+            {
+              "frame": 2,
+              "x": 590,
+              "y": 211,
+              "insideRegion": true,
+              "delta": {
+                "dx": 1,
+                "dy": -3,
+                "phase3446_candidate_anchor_xy": [
+                  589,
+                  214
+                ],
+                "actual_frame_hit_xy": [
+                  590,
+                  211
+                ]
+              }
+            },
+            {
+              "frame": 3,
+              "x": 590,
+              "y": 211,
+              "insideRegion": true,
+              "delta": {
+                "dx": 1,
+                "dy": -3,
+                "phase3446_candidate_anchor_xy": [
+                  589,
+                  214
+                ],
+                "actual_frame_hit_xy": [
+                  590,
+                  211
+                ]
+              }
+            }
+          ],
+          "hitCount": 3,
+          "allThreeFramesHit": true,
+          "maxAbsDxBetweenFrames": 0,
+          "maxAbsDyBetweenFrames": 0,
+          "maxPairwiseChebyshevDistance": 0,
+          "maxPairwiseEuclideanDistance": 0,
+          "maxAbsDeltaFromReferenceAnchorX": 1,
+          "maxAbsDeltaFromReferenceAnchorY": 3,
+          "maxChebyshevDeltaFromReferenceAnchor": 3
+        }
+      ],
+      "allHelpersHitAllThreeFrames": true,
+      "allHitsInsideRegion": true,
+      "note": "坐标偏差按三帧实际命中点计算；D不因(+1,-3)偏移改Helper；find返回坐标不直接视为可点击坐标。"
+    },
+    "summary": {
+      "total_capture_attempted": 3,
+      "total_frames_pass": 3,
+      "total_find_attempted": 9,
+      "total_find_complete": 9,
+      "positive_readonly_hits": 9,
+      "all_positive_hits_inside_region": true,
+      "all_clicked_flags_false": true,
+      "all_raw_exceptions_null": true,
+      "per_frame_hit_coordinates": {
+        "frame1": {
+          "B": [
+            611,
+            176
+          ],
+          "C": [
+            637,
+            215
+          ],
+          "D": [
+            590,
+            211
+          ]
+        },
+        "frame2": {
+          "B": [
+            611,
+            176
+          ],
+          "C": [
+            637,
+            215
+          ],
+          "D": [
+            590,
+            211
+          ]
+        },
+        "frame3": {
+          "B": [
+            611,
+            176
+          ],
+          "C": [
+            637,
+            215
+          ],
+          "D": [
+            590,
+            211
+          ]
+        }
+      },
+      "coordinate_stability_summary": "B三帧命中均为(611,176)，帧间dx/dy范围0，相对Phase3.4.46锚点(611,176)差值为(0,0)；C三帧均为(637,215)，帧间范围0，相对锚点(637,215)差值为(0,0)；D三帧均为(590,211)，帧间范围0，相对锚点(589,214)差值为(+1,-3)，最大帧间Chebyshev偏差0、最大相对锚点Chebyshev偏差3。",
+      "raw_script_final_status": "THREE_FRAME_HELPER_REPEATABILITY_PASS",
+      "errors_raw": [],
+      "repeatability_conclusion": "三帧全部9次find均COMPLETE且found=true/clicked=false，所有命中点在各自授权region内；B/C/D三帧命中坐标各自完全一致，无帧间漂移；D相对Phase3.4.46候选锚点(+1,-3)偏移在三帧中稳定复现。",
+      "not_claimed": [
+        "跨设备/跨分辨率/跨UI改版泛化能力",
+        "全屏唯一性证明",
+        "整体奖励面板识别完成",
+        "find返回坐标可直接作为可点击坐标",
+        "OCR语义验证",
+        "已授权点击"
+      ]
+    },
+    "safety_counts_raw_from_script": {
+      "temporaryScriptExecutionCount": 1,
+      "ensureScreenCaptureCalls": 1,
+      "captureScreenOnceCalls": 3,
+      "imagesSaveCalls": 3,
+      "imagesReadCalls": 0,
+      "buttonToolsFindCalls": 9,
+      "buttonToolsFindMaxAllowed": 9,
+      "buttonToolsClickCalls": 0,
+      "inputToolsCalls": 0,
+      "findMultiColorsDirectCalls": 0,
+      "detectsMultiColorsCalls": 0,
+      "findImageCalls": 0,
+      "ocrDetectCalls": 0,
+      "ocrSessionCreateCalls": 0,
+      "extraScreenshots": 0,
+      "autoRetry": 0,
+      "gameClickOrInput": 0,
+      "gameAdbInput": 0,
+      "productionCodeModified": 0,
+      "mainJsExecuted": 0,
+      "forceStop": 0,
+      "restart": 0,
+      "accessibilitySettingsModified": 0
+    },
+    "boundary": {
+      "game_input_count": 0,
+      "game_click_count": 0,
+      "buttonTools_click_calls": 0,
+      "inputTools_calls": 0,
+      "direct_findMultiColors_calls": 0,
+      "ocr_calls": 0,
+      "images_read_calls": 0,
+      "extra_screenshots": 0,
+      "auto_retry": 0,
+      "production_files_modified": 0,
+      "main_js_executed": 0,
+      "force_stop_or_restart": 0,
+      "accessibility_settings_modified": 0,
+      "system_auth_click_count": 1,
+      "system_auth_click_note": "auto.js 仅在ensureScreenCapture中点击系统“立即开始”1次，不属于游戏输入；游戏点击/输入为0。"
+    },
+    "visual_check": {
+      "performed_by": "执行者拉回工作区后目视",
+      "frame1": "右上奖励面板清晰可见“任务3 / 强化生命(1/5) / 红宝石图标 / 150”，无系统弹窗；背景战斗有小怪受击/153.23数字，画面干净。",
+      "frame2": "右侧同一奖励面板同样可见；背景角色/小怪位置与生命条变化，显示为独立帧。",
+      "frame3": "右侧同一奖励面板同样可见；背景出现爆炸/受击特效与153.23数字，显示为独立帧。",
+      "common": "三帧均为720×1280，顶部有游戏调试叠字不遮挡右上奖励面板；三帧均无系统授权弹窗/奖励弹窗/面板消失；未额外ADB截图，脚本内未images.read或OCR。"
+    },
+    "post_check_and_cleanup": {
+      "seven_production_sha_after_match_baseline": true,
+      "post_main_js_lock_unchanged": true,
+      "post_top_still_game_activity": true,
+      "post_engines_count_zero": true,
+      "temporary_script_deleted": true,
+      "delete_post_check": "NOT_FOUND",
+      "device_evidence_png_retained": true,
+      "device_evidence_png_paths": [
+        "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame1.png",
+        "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame2.png",
+        "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame3.png"
+      ],
+      "workspace_evidence_dir": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3447",
+      "production_code_modified": false,
+      "main_js_executed": false
+    },
+    "json_archive_integrity": {
+      "previous_phase_count": 41,
+      "new_phase_count": 42,
+      "new_phase_key": "phase_3447_post_claim_helper_three_frame_repeatability_validation",
+      "historical_phase_objects_field_equal_after_reload": true,
+      "note": "归档脚本重载后逐对象字段相等校验；校验结果见执行输出。"
+    },
+    "conclusion": {
+      "final_status": "THREE_FRAME_HELPER_REPEATABILITY_PASS",
+      "pending_review": true,
+      "three_frame_repeatability_pass": true,
+      "all_three_frames_B_C_D_hit": true,
+      "all_hits_inside_authorized_regions": true,
+      "intra_frame_coordinate_stability": "B/C/D各自三帧命中坐标逐帧完全相同，帧间最大偏差0像素；D相对Phase3.4.46锚点(+1,-3)偏移稳定重复三次。",
+      "not_claim_global_recognition": true,
+      "next_step": "停止并提交ChatGPT审核；不自行进入点击验证或领奖流程。Phase3.4.47仍只读，不给find坐标赋予可点击授权。",
+      "review_question": "三帧B/C/D各3/3只读命中、坐标逐帧完全稳定且全在授权区域，状态=THREE_FRAME_HELPER_REPEATABILITY_PASS；请审核该三帧重复性证据并下发下一阶段。"
     }
   }
 }

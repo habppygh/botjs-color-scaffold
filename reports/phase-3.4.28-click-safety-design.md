@@ -4653,3 +4653,93 @@ ocr.release();
 
 - 本阶段仅修改本报告追加第 53 节与证据 JSON 追加 `phase_3446_post_claim_helper_readonly_discrimination_validation`；原有 40 个 `phase_*` 对象逐字段保持不变、总数升为 41（归档脚本重载后逐对象字段相等校验输出 `old_history_equal=True`）；七个生产文件未改；未新增生产/测试脚本到仓库；未打包 ZIP；临时脚本已从设备删除并复查 `NOT_FOUND`，证据 PNG 仅保留在本轮工作区与设备 `/storage/emulated/0/botjs/mcp/`，不加入生产目录。
 - GitHub 证据提交 SHA：`3a479b7f4ae9219a8383d0a7f794e2ebbd58aa11`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/9f6ab72c168ff4eed42643207893211b546dbc7d...3a479b7f4ae9219a8383d0a7f794e2ebbd58aa11`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+## 54. Phase 3.4.47 领取后奖励面板 B/C/D Helper 三帧重复性只读验证
+
+### 54.1 阶段授权与基线
+
+- **阶段目标**：按 ChatGPT Phase 3.4.47 任务书，连续采集三张新鲜截图，每帧在同一 `captureScreenOnce()` Image 上按 `B → C → D` 执行三次只读 `buttonTools.find()`（共最多3次capture、3次save、9次find），观察三帧命中重复性与坐标稳定性；Helper逐字沿用Phase 3.4.46（颜色/偏移/region/threshold均不改），阈值统一10，不点击、不输入、不OCR、不直接底层找色、不额外截图/重试。
+- **基线 HEAD**：`e2f2d3a762b8f0beecbc097038c446aab845920e`（Phase 3.4.46 已 PASS 并归档）。
+- **运行方式**：一次性临时脚本 `phase-3447-post-claim-helper-three-frame-repeatability.js`（未提交仓库）；脚本本地 24067 bytes，SHA-256 `7ca1f88051f34fe931030f6d98a47d7a8d8125a247f77b41ac80cab18d042754`，设备推送后 SHA-256 一致。
+- **静态词法检查（非注释代码）**：`buttonTools.find(` 1个词法调用点（每帧按固定 B/C/D 计划顺序各一次，最多9次运行调用）；`buttonTools.click(` 0、`inputTools(` 0、直接 `imageTools.findMultiColors(` 0、`detectsMultiColors(` 0、`findImage(` 0、`ocr` 0、`images.read(` 0、`inputTap`/`shell`/`click(` 0、`const/var` 声明 0、原生 Image 压入数组 0。
+
+### 54.2 执行前门禁
+
+执行前门禁于 `2027-01-02T14:37:09.3880594+08:00` 运行并 **PASS**：
+
+- 设备端 7个生产文件 SHA-256 与基线全部一致（7/7 match）：`main.js` `2b17f196...f2bad`、`app.js` `b5a9c3b4...38d38`、`auto.js` `4087e166...bb1b`、`image.js` `dde0d61c...38a04`、`button.js` `3de4a094...50079`、`input.js` `1f6ba564...b52d8`、`ocr.js` `5af60ad1...464c42`。
+- `main.js` 安全锁计数保持：`REAL_CLICK_ONCE_AUTHORIZED` 赋值 false=1、true=0；`PREFLIGHT_ONLY` 赋值 true=1、false=0；`inputTools(` 1处（比较表达式行不计赋值）。
+- ADB top/Resumed：`ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}`，`top_matches_game=true`。
+- Bot.js Enabled=true、Bound=true；AutoJs6 Enabled=true、Bound=true；Bot.js Host 版本 `1.0.5/10005`；`wm size`=`Physical size: 720x1280`。
+- MCP `engines op=list`：`{"count":0,"executions":[]}`。
+
+### 54.3 执行结果、三张新鲜截图与视觉复核
+
+- **MCP 执行**：`run_file` 仅执行一次，`executionId=24`、`scriptExecutionId=24`、`engine="rhino"`、`status="finished"`、`durationMs=3750`、`consoleCount=67`、`consoleTruncated=false`。
+- **截图权限**：`imageTools.ensureScreenCapture()` 调用1次并返回 `true`。日志显示预检查未授权，`auto.js` 自动找到系统按钮“立即开始”并点击一次（`[AUTO] 点击结果: true`、`[AUTO] 最终返回: true`）；**系统授权点击计数=1，游戏点击/输入=0**。`currentPackage()` 始终为 `com.ninestudio.qycs.cn`；`currentActivity()` 在脚本前/授权后/每帧截图后/结束时均返回 `com.android.systemui.media.MediaProjectionPermissionActivity`（仅诊断，按既往约定不作为阻塞条件）；post-gate ADB top/Resumed 为游戏 AppActivity；三张 PNG 目视均干净无弹窗。
+- **三张连续新鲜截图**（全部为 `imageTools.captureScreenOnce()`，每帧保存后立即在该帧 Image 上执行 B/C/D，不保留多图像数组、不手动 recycle capture Image）：
+
+| 帧 | 设备路径 | 尺寸 | 设备/本机 bytes | 设备/本机 SHA-256（一致） | captureStartEpochMs / 距上一帧captureStart | savedAt UTC / 保存耗时 |
+|---:|---|---|---:|---|---|---|
+| 1 | `/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame1.png` | 720×1280 | 612010 | `f316b16e664cdf1d08bca4baef4f044ac2944058fcda28fce8733443c0569b8e` | `1798871864988` / —（首帧） | `06:37:45.335Z` / 347ms |
+| 2 | `/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame2.png` | 720×1280 | 586704 | `d07f30bb122cd8b27f318a8f7d58888b5242c167b9849b64cc19445ba56adc9f` | `1798871865489` / 501ms | `06:37:45.680Z` / 191ms |
+| 3 | `/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame3.png` | 720×1280 | 604815 | `1889f249fc48b44d30f2f1c989fa6cac1af1b4414041ccc0888468703b445a79` | `1798871865990` / 501ms | `06:37:46.183Z` / 193ms |
+
+  - 三帧 captureStart 实际间隔分别为 501ms、501ms（目标约500ms）；三张 PNG 已拉回工作区 `p3447/`，host bytes/SHA-256 与设备端逐一完全一致；`images.save` 调用3次均返回true。
+- **截图目视复核（执行者拉回本机后目视，脚本内未images.read/像素分析/OCR）**：
+  - 帧1：右上奖励面板清晰可见“任务3 / 强化生命(1/5) / 红宝石图标 / 150”，无系统弹窗；背景战斗有小怪受击/153.23伤害数字。
+  - 帧2：同一右上奖励面板同样可见；背景角色/小怪位置与生命条变化，为独立帧。
+  - 帧3：同一右上奖励面板同样可见；背景出现爆炸/受击特效与153.23数字，为独立帧。
+  - 三帧顶部均有游戏自带调试叠字，不遮挡右上奖励面板；三帧均无系统授权弹窗/奖励弹窗/面板消失。
+
+### 54.4 固定 Helper 与图像生命周期
+
+- Helper逐字沿用Phase 3.4.46，未修改颜色/偏移/region/threshold：
+  - B：`"#ffffff",[[8,-1,"#ffffff"],[7,-6,"#ffffff"],[8,2,"#ffffff"],[-3,0,"#ffffff"],[11,-2,"#ffffff"]],{region:[540,155,150,40],threshold:[10]}`（参考锚点 `[611,176]`）
+  - C：`"#ffffff",[[3,0,"#ffffff"],[-1,-3,"#ffffff"],[4,3,"#ffffff"],[2,-5,"#ffffff"],[-3,6,"#ffffff"]],{region:[605,198,65,35],threshold:[10]}`（参考锚点 `[637,215]`）
+  - D：`"#ff0017",[[3,0,"#ff0017"],[0,3,"#ff0017"],[0,-3,"#ff0017"],[-3,0,"#ff0017"],[3,3,"#ff0017"]],{region:[580,205,20,20],threshold:[10]}`（参考锚点 `[589,214]`）
+- 图像生命周期：每帧流程严格为“`captureScreenOnce()` → `images.save()` → 同一 `frameImage` 上 B→C→D 三次 `buttonTools.find()` → 保存原始返回 → `frameImage=null`（不手动recycle）→ 下一帧”。没有把多个原生 Image 存入数组，没有 `images.read()`。
+
+### 54.5 三帧九次 `buttonTools.find()` 原始结果
+
+三帧每帧顺序均为 B→C→D；九次调用全部 `status=COMPLETE`、`rawException=null`、`clicked=false`、`errors=[]`、`found=true`，全部命中坐标位于各自授权 region 内。
+
+| 帧 | Helper | region | 原始返回 (`rawReturnJson`) | found/clicked | 在region内 | 相对Phase3.4.46锚点差值 | 状态 |
+|---:|---|---|---|---|---|---|---|
+| 1 | B 强化生命文字 | `[540,155,150,40]` | `{"found":true,"clicked":false,"x":611,"y":176,"point":"{\"x\":611.0,\"y\":176.0}"}` | `true / false` | true | `dx=0, dy=0`（锚点`[611,176]`） | COMPLETE |
+| 1 | C 数字150 | `[605,198,65,35]` | `{"found":true,"clicked":false,"x":637,"y":215,"point":"{\"x\":637.0,\"y\":215.0}"}` | `true / false` | true | `dx=0, dy=0`（锚点`[637,215]`） | COMPLETE |
+| 1 | D 红宝石图标 | `[580,205,20,20]` | `{"found":true,"clicked":false,"x":590,"y":211,"point":"{\"x\":590.0,\"y\":211.0}"}` | `true / false` | true | `dx=+1, dy=-3`（锚点`[589,214]`） | COMPLETE |
+| 2 | B 强化生命文字 | `[540,155,150,40]` | `{"found":true,"clicked":false,"x":611,"y":176,"point":"{\"x\":611.0,\"y\":176.0}"}` | `true / false` | true | `dx=0, dy=0` | COMPLETE |
+| 2 | C 数字150 | `[605,198,65,35]` | `{"found":true,"clicked":false,"x":637,"y":215,"point":"{\"x\":637.0,\"y\":215.0}"}` | `true / false` | true | `dx=0, dy=0` | COMPLETE |
+| 2 | D 红宝石图标 | `[580,205,20,20]` | `{"found":true,"clicked":false,"x":590,"y":211,"point":"{\"x\":590.0,\"y\":211.0}"}` | `true / false` | true | `dx=+1, dy=-3` | COMPLETE |
+| 3 | B 强化生命文字 | `[540,155,150,40]` | `{"found":true,"clicked":false,"x":611,"y":176,"point":"{\"x\":611.0,\"y\":176.0}"}` | `true / false` | true | `dx=0, dy=0` | COMPLETE |
+| 3 | C 数字150 | `[605,198,65,35]` | `{"found":true,"clicked":false,"x":637,"y":215,"point":"{\"x\":637.0,\"y\":215.0}"}` | `true / false` | true | `dx=0, dy=0` | COMPLETE |
+| 3 | D 红宝石图标 | `[580,205,20,20]` | `{"found":true,"clicked":false,"x":590,"y":211,"point":"{\"x\":590.0,\"y\":211.0}"}` | `true / false` | true | `dx=+1, dy=-3` | COMPLETE |
+
+- **原始返回值完整保留**：每帧每Helper的 `helperRaw`、`region`、`threshold`、`rawReturnJson`、`rawException`、`returnedFieldsPresent`、`found/clicked/x/y/point`、`coordinateInsideAuthorizedRegion`、`deltaFromPhase3446CandidateAnchor` 已逐条写入证据JSON `phase_3447_post_claim_helper_three_frame_repeatability_validation.frames[].findResults`。
+- 九次调用全部为 `found=true` 且 `clicked=false`，故均为**只读命中**；`buttonTools.find()` 内部按设计完成对应多点找色，脚本没有直接调用底层找色 API。
+
+### 54.6 三帧坐标重复性汇总
+
+| Helper | 参考锚点 | 三帧实际命中点 | 三帧命中次数 | 帧间最大 ΔX / ΔY | 帧间最大Chebyshev / Euclidean | 相对参考锚点最大ΔX / ΔY / Chebyshev |
+|---|---|---|---|---|---:|---:|---:|
+| B | `[611,176]` | 帧1 `(611,176)`；帧2 `(611,176)`；帧3 `(611,176)` | 3/3 | 0 / 0 | 0 / 0.0 | 0 / 0 / 0 |
+| C | `[637,215]` | 帧1 `(637,215)`；帧2 `(637,215)`；帧3 `(637,215)` | 3/3 | 0 / 0 | 0 / 0.0 | 0 / 0 / 0 |
+| D | `[589,214]` | 帧1 `(590,211)`；帧2 `(590,211)`；帧3 `(590,211)` | 3/3 | 0 / 0 | 0 / 0.0 | 1 / 3 / 3 |
+
+- **重复性结论**：B/C/D三个Helper在三帧独立新鲜截图上均各3/3只读命中、全部命中点在授权region内；三Helper各自三帧命中坐标逐帧完全相同（帧间最大偏差0像素）。D相对Phase 3.4.46参考锚点`[589,214]`的`(+1,-3)`偏移在Phase 3.4.46单帧和本阶段三帧中稳定复现（每帧均`[590,211]`），未因该偏移修改Helper；脚本原始 `finalStatus="THREE_FRAME_HELPER_REPEATABILITY_PASS"`。
+- **边界（不追加声明）**：即使三帧全部命中，也只证明当前设备、当前UI状态下的三帧重复性；不声称跨设备/跨分辨率/跨UI改版泛化、全屏唯一性、整体奖励面板识别完成、OCR已验证、find坐标可直接作为可点击坐标或已获点击授权。
+
+### 54.7 安全计数、清理与前后门禁
+
+- **安全计数（脚本原始 counts）**：`ensureScreenCaptureCalls=1`；`captureScreenOnceCalls=3`；`imagesSaveCalls=3`；`imagesReadCalls=0`；`buttonToolsFindCalls=9`（上限9）；`buttonToolsClickCalls=0`；`inputToolsCalls=0`；`findMultiColorsDirectCalls=0`；`detectsMultiColorsCalls=0`；`findImageCalls=0`；`ocrDetectCalls=0`；`ocrSessionCreateCalls=0`；`extraScreenshots=0`；`autoRetry=0`；`gameClickOrInput=0`；`gameAdbInput=0`；`productionCodeModified=0`；`mainJsExecuted=0`；`forceStop=0`；`restart=0`；`accessibilitySettingsModified=0`；`errors=[]`。
+- **系统授权点击单独计数**：`system_auth_click_count=1`（auto.js自动点击系统“立即开始”一次），不属于游戏输入；游戏点击/输入0。
+- **临时脚本清理**：执行后删除设备端 `/storage/emulated/0/botjs/mcp/phase-3447-post-claim-helper-three-frame-repeatability.js`，复查 `test -e ... && echo EXISTS || echo NOT_FOUND` 得到 `NOT_FOUND`；设备端仅保留三张证据PNG（frame1/2/3），临时脚本不提交仓库。
+- **执行后门禁**（`2027-01-02T14:37:35.2311286+08:00`，PASS）：七个生产文件SHA-256仍全部匹配基线（7/7）；`main.js`锁计数与执行前逐字段相同；ADB top/Resumed仍为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405`；Bot.js/AutoJs6 Enabled+Bound；MCP `engines op=list` 为 `{"count":0,"executions":[]}`，无残留引擎。
+- **七生产文件未改**：证据提交仅报告第54节+证据JSON新对象；三张PNG仅保留工作区证据目录与设备端，不提交到生产目录。
+
+### 54.8 结论与归档范围
+
+- **结论**：在领取后主界面连续三张新鲜截图（间隔约501ms）中，B/C/D按要求固定顺序共执行9次只读 `buttonTools.find()`，全部完整命中且坐标逐帧完全相同，全部在各自region内，D的`(+1,-3)`锚点偏移稳定复现；脚本状态为 `THREE_FRAME_HELPER_REPEATABILITY_PASS`。本阶段仅只读重复性验证，未点击游戏、未输入、未OCR、未进入奖励流程、未修改任何生产文件。
+- **待审核**：**是**。请 ChatGPT 审核三帧重复性证据；等待下一阶段任务书前不自行执行任何点击/输入/领奖流程，且不把find坐标视为可点击授权。
+- **归档范围**：仅修改本报告追加第54节与证据JSON追加 `phase_3447_post_claim_helper_three_frame_repeatability_validation`；原有41个 `phase_*` 对象逐字段保持不变、总数升为42（归档脚本重载校验 `old_history_equal=True`）；七个生产文件未改；未新增生产/测试脚本到仓库；未打包ZIP；临时脚本已从设备删除并复查 `NOT_FOUND`。
+- GitHub 证据提交 SHA：`PENDING_EVIDENCE_COMMIT_SHA_3447`；Compare：`PENDING_COMPARE_URL_3447`；Compare回填提交只补录本行，不改生产/JSON/报告正文，最终HEAD以仓库最新提交为准。
