@@ -1,12 +1,12 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.41",
-  "revision_name": "领取奖励后主界面状态只读复核（一次截图+一次全屏OCR；严格仅命中“任务3”，“强化生命(1/5)”OCR为“强化生命s)”，“250”OCR为“2501”，最终POST_CLAIM_STATE_PARTIAL待复核）",
-  "previous_revision": "3.4.40.3",
-  "previous_revision_name": "主界面“领取奖励”单次真实点击及点击后只读观察（G1-G7全PASS，唯一一次inputTools(612,134)返回true，点击后面板刷新且资源100→250，已停止待复核）",
-  "previous_status": "CLICK_ATTEMPTED_ONCE_RETURNED_TRUE_PENDING_REVIEW",
+  "revision": "3.4.42",
+  "revision_name": "领取后奖励面板局部OCR只读复核（原图SHA校验通过，clip530/110/170/130，OCR原始3项；严格仅命中“任务3”，“强化生命(1/5)”为“强化生命5)”，“红宝石150”仅“150”，最终PANEL_OCR_PARTIAL待复核）",
+  "previous_revision": "3.4.41",
+  "previous_revision_name": "领取奖励后主界面状态只读复核（一次截图+一次全屏OCR；严格仅命中“任务3”，“强化生命(1/5)”OCR为“强化生命s)”，“250”OCR为“2501”，最终POST_CLAIM_STATE_PARTIAL待复核）",
+  "previous_status": "POST_CLAIM_STATE_PARTIAL_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "POST_CLAIM_STATE_PARTIAL_PENDING_REVIEW",
+  "status": "PANEL_OCR_PARTIAL_PENDING_REVIEW",
   "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T13:44:33+08:00",
+  "generated_at": "2027-01-02T13:50:17+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -20595,6 +20595,620 @@
       "second_capture_or_ocr": 0,
       "retry_or_manual_remedy": 0,
       "note": "唯一一次全屏OCR共32项原始结果全部保存；严格完整相等仅命中“任务3”（index14,bounds 589/126/638/144）。邻近原文“强化生命s)”(index15)与目标“强化生命(1/5)”不相等、“2501”(index11)与目标“250”不相等，均不计命中；“领取奖励”严格匹配0。最终POST_CLAIM_STATE_PARTIAL。拉回截图目视见任务3/强化生命(1/5)/250，但仅作辅助，不修改严格判定。全程零游戏输入零点击零重试，资源释放成功、前后门禁PASS、临时脚本DELETED_OK、无残留引擎，已停止设备操作等待ChatGPT独立复核。"
+    }
+  },
+  "phase_3442_claim_panel_crop_ocr_readonly_verification": {
+    "phase": "3.4.42",
+    "name": "领取后奖励面板局部 OCR 只读复核（已有截图SHA校验通过，read 720x1280，clip 530/110/170/130，OCR原始3项；严格仅命中“任务3”，“强化生命(1/5)”OCR为“强化生命5)”，“红宝石150”仅OCR出150，最终PANEL_OCR_PARTIAL）",
+    "status": "PANEL_OCR_PARTIAL",
+    "archive_status": "PANEL_OCR_PARTIAL_PENDING_REVIEW",
+    "baseline_head": "8d9a643cf63162c1c4df9655d458e42377afa080",
+    "authorization_basis": "ChatGPT 对 Phase 3.4.41 独立复核保留 POST_CLAIM_STATE_PARTIAL，并批准 Phase 3.4.42：仅读取已保存原始截图做一次面板局部裁剪与一次 OCR，禁止新截图/ensureScreenCapture/游戏输入/找色/重试。",
+    "targets": {
+      "task": "任务3",
+      "strengthenLife": "强化生命(1/5)",
+      "ruby150": "红宝石150"
+    },
+    "strict_match_rule": "STRICT_EQUAL_RAW_OCR_TEXT_NO_TRIM_NO_FUZZY_NO_JOIN_NO_CORRECTION",
+    "gates": {
+      "pre": {
+        "phase": "3.4.42-pre",
+        "generated_at": "2027-01-02T13:48:19.7671225+08:00",
+        "serial": "127.0.0.1:16384",
+        "device_dir": "/storage/emulated/0/botjs/mcp/",
+        "expected": {
+          "main.js": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+          "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+          "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+          "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+          "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+          "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+          "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+        },
+        "actual": {
+          "image.js": {
+            "actual": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+            "expected": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+            "match": true,
+            "raw": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04  /storage/emulated/0/botjs/mcp/image.js"
+          },
+          "button.js": {
+            "actual": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+            "expected": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+            "match": true,
+            "raw": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079  /storage/emulated/0/botjs/mcp/button.js"
+          },
+          "auto.js": {
+            "actual": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+            "expected": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+            "match": true,
+            "raw": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b  /storage/emulated/0/botjs/mcp/auto.js"
+          },
+          "input.js": {
+            "actual": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+            "expected": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+            "match": true,
+            "raw": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8  /storage/emulated/0/botjs/mcp/input.js"
+          },
+          "ocr.js": {
+            "actual": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+            "expected": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+            "match": true,
+            "raw": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42  /storage/emulated/0/botjs/mcp/ocr.js"
+          },
+          "main.js": {
+            "actual": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+            "expected": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+            "match": true,
+            "raw": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad  /storage/emulated/0/botjs/mcp/main.js"
+          },
+          "app.js": {
+            "actual": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+            "expected": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+            "match": true,
+            "raw": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38  /storage/emulated/0/botjs/mcp/app.js"
+          }
+        },
+        "lock_check": {
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+          "assignment_PREFLIGHT_ONLY_true_count": 1,
+          "assignment_PREFLIGHT_ONLY_false_count": 0,
+          "inputTools_call_count": 1,
+          "comparison_not_equal_lines": [
+            "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+          ]
+        },
+        "top_resumed_activity": "topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}\n  ResumedActivity: ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+        "top_matches_game": true,
+        "accessibility_botjs_enabled": true,
+        "accessibility_autojs_enabled": true,
+        "accessibility_botjs_bound": true,
+        "accessibility_autojs_bound": true,
+        "gate_pass": true
+      },
+      "post": {
+        "phase": "3.4.42-post",
+        "generated_at": "2027-01-02T13:48:57.8647381+08:00",
+        "serial": "127.0.0.1:16384",
+        "device_dir": "/storage/emulated/0/botjs/mcp/",
+        "expected": {
+          "main.js": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+          "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+          "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+          "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+          "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+          "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+          "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+        },
+        "actual": {
+          "auto.js": {
+            "match": true,
+            "expected": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+            "actual": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+            "raw": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b  /storage/emulated/0/botjs/mcp/auto.js"
+          },
+          "image.js": {
+            "match": true,
+            "expected": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+            "actual": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+            "raw": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04  /storage/emulated/0/botjs/mcp/image.js"
+          },
+          "ocr.js": {
+            "match": true,
+            "expected": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+            "actual": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+            "raw": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42  /storage/emulated/0/botjs/mcp/ocr.js"
+          },
+          "button.js": {
+            "match": true,
+            "expected": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+            "actual": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+            "raw": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079  /storage/emulated/0/botjs/mcp/button.js"
+          },
+          "app.js": {
+            "match": true,
+            "expected": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+            "actual": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+            "raw": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38  /storage/emulated/0/botjs/mcp/app.js"
+          },
+          "main.js": {
+            "match": true,
+            "expected": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+            "actual": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+            "raw": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad  /storage/emulated/0/botjs/mcp/main.js"
+          },
+          "input.js": {
+            "match": true,
+            "expected": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+            "actual": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+            "raw": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8  /storage/emulated/0/botjs/mcp/input.js"
+          }
+        },
+        "lock_check": {
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+          "assignment_PREFLIGHT_ONLY_true_count": 1,
+          "assignment_PREFLIGHT_ONLY_false_count": 0,
+          "inputTools_call_count": 1,
+          "comparison_not_equal_lines": [
+            "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+          ]
+        },
+        "top_resumed_activity": "topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}\n  ResumedActivity: ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+        "top_matches_game": true,
+        "accessibility_botjs_enabled": true,
+        "accessibility_autojs_enabled": true,
+        "accessibility_botjs_bound": true,
+        "accessibility_autojs_bound": true,
+        "gate_pass": true
+      }
+    },
+    "environment_check_no_other_running_script": {
+      "mcp_engines_list_before_gate": {
+        "count": 0,
+        "executions": []
+      },
+      "mcp_engines_list_after_execution": {
+        "count": 0,
+        "executions": []
+      },
+      "note": "执行前/后 MCP engines op=list 均 count=0；无其他运行中临时脚本。"
+    },
+    "original_screenshot_precheck": {
+      "devicePath": "/storage/emulated/0/botjs/mcp/post-claim-state-readonly-3441.png",
+      "expectedSha256": "872bc6c7db086534b50cf78e8bd55b4e74f661477e6bf83713f47be051add9f2",
+      "deviceCheckBeforeRun": [
+        "-rw-rw---- 1 u0_a39 media_rw 575065 2027-01-02 13:42 /storage/emulated/0/botjs/mcp/post-claim-state-readonly-3441.png",
+        "872bc6c7db086534b50cf78e8bd55b4e74f661477e6bf83713f47be051add9f2  /storage/emulated/0/botjs/mcp/post-claim-state-readonly-3441.png"
+      ],
+      "deviceCheckAfterRun": [
+        "872bc6c7db086534b50cf78e8bd55b4e74f661477e6bf83713f47be051add9f2  /storage/emulated/0/botjs/mcp/post-claim-state-readonly-3441.png",
+        "-rw-rw---- 1 u0_a39 media_rw 575065 2027-01-02 13:42 /storage/emulated/0/botjs/mcp/post-claim-state-readonly-3441.png"
+      ],
+      "note": "原始截图未改动（哈希与大小均不变），仅由脚本读取/裁剪/OCR，未新截屏。"
+    },
+    "execution": {
+      "tool": "MCP engines/run_file",
+      "execution_id": 21,
+      "script_execution_id": 21,
+      "script_name": "phase-3442-claim-panel-crop-ocr-readonly.js",
+      "script_workspace_bytes": 16137,
+      "script_sha256_workspace": "b95bc6dfe55a4742d152834a76cec1550992d95abc7e06687a17b3d65c038bd7",
+      "script_sha256_device_before_run": "b95bc6dfe55a4742d152834a76cec1550992d95abc7e06687a17b3d65c038bd7",
+      "script_committed_to_repo": false,
+      "device_script_deleted": true,
+      "device_script_delete_check": "DELETED_OK",
+      "engine": "unknown",
+      "status": "finished",
+      "duration_ms": 2081,
+      "console_count": 16,
+      "console_count_actual": 16,
+      "console_truncated": false,
+      "result_reported": false,
+      "auto_retry": false,
+      "second_execution": false,
+      "host_started_local": "2027-01-02T13:48:35.0515958+08:00",
+      "host_ended_local": "2027-01-02T13:48:37.3228513+08:00",
+      "host_elapsed_ms": 2266,
+      "console_first_ms": 1798868934260,
+      "console_last_ms": 1798868936028,
+      "structured_timestamps": {
+        "scriptStart": "2027-01-02T05:48:54.291Z",
+        "scriptEnd": "2027-01-02T05:48:56.023Z"
+      },
+      "clock_note": "宿主 MCP 记录与设备脚本结构化时间戳存在已知时钟偏移，两套原始值如实保留，不改写不对齐。",
+      "static_call_budget_check_on_executed_script": {
+        "images.read(": 1,
+        "images.clip(": 1,
+        "images.save(": 1,
+        "ocrTools.create(": 1,
+        ".detect(": 1,
+        ".release(": 1,
+        ".recycle(": 2,
+        "ensureScreenCapture(": 0,
+        "captureScreenOnce(": 0,
+        "inputTools(": 0,
+        "buttonTools.click(": 0,
+        "buttonTools.find(": 0,
+        "findMultiColors(": 0,
+        "const": 0,
+        "var": 0,
+        "node_check": "PASS"
+      },
+      "key_console_logs": [
+        {
+          "time_ms": 1798868934260,
+          "level": "TRACE",
+          "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-3442-claim-panel-crop-ocr-readonly.js]"
+        },
+        {
+          "time_ms": 1798868934291,
+          "level": "DEBUG",
+          "text": "[P3442] source exists=true path=/storage/emulated/0/botjs/mcp/post-claim-state-readonly-3441.png"
+        },
+        {
+          "time_ms": 1798868934308,
+          "level": "DEBUG",
+          "text": "[P3442] source sha256=872bc6c7db086534b50cf78e8bd55b4e74f661477e6bf83713f47be051add9f2 expected=872bc6c7db086534b50cf78e8bd55b4e74f661477e6bf83713f47be051add9f2 matches=true"
+        },
+        {
+          "time_ms": 1798868934359,
+          "level": "DEBUG",
+          "text": "[P3442] source read ok size=720x1280"
+        },
+        {
+          "time_ms": 1798868934366,
+          "level": "DEBUG",
+          "text": "[P3442] panel crop size=170x130"
+        },
+        {
+          "time_ms": 1798868934381,
+          "level": "DEBUG",
+          "text": "[P3442] panel crop saveResult=true path=/storage/emulated/0/botjs/mcp/claim-panel-crop-3442.png"
+        },
+        {
+          "time_ms": 1798868936016,
+          "level": "DEBUG",
+          "text": "[P3442] OCR[0] text=\"任务3\" confidence=0.5794270634651184 boundsLocal={\"left\":47,\"top\":13,\"right\":115,\"bottom\":37} boundsAbsolute={\"left\":577,\"top\":123,\"right\":645,\"bottom\":147}"
+        },
+        {
+          "time_ms": 1798868936017,
+          "level": "DEBUG",
+          "text": "[P3442] OCR[1] text=\"强化生命5)\" confidence=0.6868489384651184 boundsLocal={\"left\":19,\"top\":55,\"right\":149,\"bottom\":77} boundsAbsolute={\"left\":549,\"top\":165,\"right\":679,\"bottom\":187}"
+        },
+        {
+          "time_ms": 1798868936018,
+          "level": "DEBUG",
+          "text": "[P3442] OCR[2] text=\"150\" confidence=0.6927083134651184 boundsLocal={\"left\":80,\"top\":92,\"right\":133,\"bottom\":119} boundsAbsolute={\"left\":610,\"top\":202,\"right\":663,\"bottom\":229}"
+        },
+        {
+          "time_ms": 1798868936019,
+          "level": "DEBUG",
+          "text": "[P3442] OCR resultCount=3"
+        },
+        {
+          "time_ms": 1798868936020,
+          "level": "DEBUG",
+          "text": "[P3442] OCR session release=RELEASED_OK"
+        },
+        {
+          "time_ms": 1798868936022,
+          "level": "DEBUG",
+          "text": "[P3442] panel recycle=RECYCLED_OK"
+        },
+        {
+          "time_ms": 1798868936022,
+          "level": "DEBUG",
+          "text": "[P3442] source recycle=RECYCLED_OK"
+        },
+        {
+          "time_ms": 1798868936026,
+          "level": "DEBUG",
+          "text": "[P3442] STRUCTURED_RESULT=<omitted here; full structured result including all 3 OCR raw items with local and absolute bounds is stored separately in structured-result.json and in this JSON object run.ocr>"
+        },
+        {
+          "time_ms": 1798868936027,
+          "level": "DEBUG",
+          "text": "[P3442] STATUS=PANEL_OCR_PARTIAL"
+        },
+        {
+          "time_ms": 1798868936028,
+          "level": "TRACE",
+          "text": "\n------------\n[/storage/emulated/0/botjs/mcp/phase-3442-claim-panel-crop-ocr-readonly.js]运行结束，用时1.767000秒"
+        }
+      ]
+    },
+    "run": {
+      "source": {
+        "devicePath": "/storage/emulated/0/botjs/mcp/post-claim-state-readonly-3441.png",
+        "expectedSha256": "872bc6c7db086534b50cf78e8bd55b4e74f661477e6bf83713f47be051add9f2",
+        "exists": true,
+        "existsError": null,
+        "hashAttempted": true,
+        "hashOk": true,
+        "hashComputed": "872bc6c7db086534b50cf78e8bd55b4e74f661477e6bf83713f47be051add9f2",
+        "hashError": null,
+        "hashMatchesExpected": true,
+        "readAttempted": true,
+        "readCalls": 1,
+        "readOk": true,
+        "width": 720,
+        "height": 1280,
+        "readError": null
+      },
+      "crop": {
+        "attempted": true,
+        "clipCalls": 1,
+        "clipOk": true,
+        "x": 530,
+        "y": 110,
+        "width": 170,
+        "height": 130,
+        "dimensionsExpected": [
+          170,
+          130
+        ],
+        "dimensionsOk": true,
+        "saveDevicePath": "/storage/emulated/0/botjs/mcp/claim-panel-crop-3442.png",
+        "saveAttempted": true,
+        "saveResult": true,
+        "error": null
+      },
+      "ocr": {
+        "status": "PASS",
+        "createAttempted": true,
+        "createCalls": 1,
+        "detectAttempted": true,
+        "detectCalls": 1,
+        "rawResultCount": 3,
+        "rawResults": [
+          {
+            "index": 0,
+            "text": "任务3",
+            "confidence": 0.5794270634651184,
+            "boundsLocal": {
+              "left": 47,
+              "top": 13,
+              "right": 115,
+              "bottom": 37
+            },
+            "boundsAbsolute": {
+              "left": 577,
+              "top": 123,
+              "right": 645,
+              "bottom": 147
+            }
+          },
+          {
+            "index": 1,
+            "text": "强化生命5)",
+            "confidence": 0.6868489384651184,
+            "boundsLocal": {
+              "left": 19,
+              "top": 55,
+              "right": 149,
+              "bottom": 77
+            },
+            "boundsAbsolute": {
+              "left": 549,
+              "top": 165,
+              "right": 679,
+              "bottom": 187
+            }
+          },
+          {
+            "index": 2,
+            "text": "150",
+            "confidence": 0.6927083134651184,
+            "boundsLocal": {
+              "left": 80,
+              "top": 92,
+              "right": 133,
+              "bottom": 119
+            },
+            "boundsAbsolute": {
+              "left": 610,
+              "top": 202,
+              "right": 663,
+              "bottom": 229
+            }
+          }
+        ],
+        "error": null
+      },
+      "release": {
+        "sessionReleaseAttempted": true,
+        "sessionReleaseCalls": 1,
+        "sessionReleaseStatus": "RELEASED_OK",
+        "sessionReleaseError": null
+      },
+      "recycle": {
+        "panelAttempted": true,
+        "panelCalls": 1,
+        "panelStatus": "RECYCLED_OK",
+        "panelError": null,
+        "sourceAttempted": true,
+        "sourceCalls": 1,
+        "sourceStatus": "RECYCLED_OK",
+        "sourceError": null
+      },
+      "strictMatches": {
+        "task3": {
+          "target": "任务3",
+          "matchCount": 1,
+          "matchedItems": [
+            {
+              "index": 0,
+              "text": "任务3",
+              "confidence": 0.5794270634651184,
+              "boundsLocal": {
+                "left": 47,
+                "top": 13,
+                "right": 115,
+                "bottom": 37
+              },
+              "boundsAbsolute": {
+                "left": 577,
+                "top": 123,
+                "right": 645,
+                "bottom": 147
+              }
+            }
+          ]
+        },
+        "strengthenLife": {
+          "target": "强化生命(1/5)",
+          "matchCount": 0,
+          "matchedItems": []
+        },
+        "ruby150": {
+          "target": "红宝石150",
+          "matchCount": 0,
+          "matchedItems": []
+        }
+      },
+      "verdict": {
+        "status": "PANEL_OCR_PARTIAL",
+        "task3StrictMatched": true,
+        "strengthenLifeStrictMatched": false,
+        "ruby150StrictMatched": false,
+        "rationale": "仅部分目标被严格完整识别；不trim、不拼接、不模糊、不纠错、不重试。"
+      },
+      "failureStage": null,
+      "errors": [],
+      "finalStatus_from_script": "PANEL_OCR_PARTIAL"
+    },
+    "screenshot_evidence": {
+      "original_screenshot_used_as_only_input": {
+        "devicePath": "/storage/emulated/0/botjs/mcp/post-claim-state-readonly-3441.png",
+        "workspaceCopyAlreadyArchived": "p3441/post-claim-state-readonly-3441.png",
+        "width": 720,
+        "height": 1280,
+        "bytes": 575065,
+        "sha256": "872bc6c7db086534b50cf78e8bd55b4e74f661477e6bf83713f47be051add9f2",
+        "unchanged_after_run": true
+      },
+      "deviceCropSavedAndPulledAsEvidence": {
+        "devicePath": "/storage/emulated/0/botjs/mcp/claim-panel-crop-3442.png",
+        "workspaceFile": "p3442/claim-panel-crop-3442.png",
+        "cropRequest": {
+          "x": 530,
+          "y": 110,
+          "width": 170,
+          "height": 130
+        },
+        "width": 170,
+        "height": 130,
+        "bytes": 22451,
+        "sha256": "eb9f08e249c3e95c99a5cbd929aa25b1ae6abcc87b096078e54d705e82d31562",
+        "saved_by": "images.save(panel, PANEL_CROP_PATH)（保存裁剪图，不是新截图）",
+        "pulled_with": "adb pull（文件拉取，不是第二次截图或OCR）"
+      },
+      "direct_visual_check_by_executor": "直接目视裁剪图：170x130 内清晰可见“任务3”“强化生命(1/5)”文字以及红宝石图标+数字“150”。",
+      "ocr_vs_visual_note": "目视仅辅助说明裁剪区域正确，不是OCR结果；OCR原始字符串是“任务3”“强化生命5)”“150”，严格匹配只命中“任务3”，不拼接/不纠错/不将目视替代OCR，不把状态升级为PANEL_OCR_STRICT_CONFIRMED。"
+    },
+    "safety_counts": {
+      "temporaryScriptExecutionCount": 1,
+      "imagesReadCalls": 1,
+      "imagesClipCalls": 1,
+      "imagesSaveCalls": 1,
+      "ocrSessionCreateCalls": 1,
+      "ocrDetectCalls": 1,
+      "ocrSessionReleaseCalls": 1,
+      "sourceRecycleCalls": 1,
+      "panelRecycleCalls": 1,
+      "newScreenshots": 0,
+      "ensureScreenCaptureCalls": 0,
+      "captureScreenOnceCalls": 0,
+      "gameInputOrClick": 0,
+      "inputToolsCalls": 0,
+      "buttonToolsClickCalls": 0,
+      "buttonToolsFindCalls": 0,
+      "findMultiColorsCalls": 0,
+      "gameAdbInput": 0,
+      "secondOcrOrRetry": 0,
+      "autoRetry": 0,
+      "manualRemedy": 0,
+      "mainJsExecuted": 0,
+      "productionCodeModified": 0,
+      "forceStop": 0,
+      "clearData": 0,
+      "uninstall": 0,
+      "restart": 0,
+      "accessibilitySettingsModified": 0
+    },
+    "cleanup": {
+      "device_script_path": "/storage/emulated/0/botjs/mcp/phase-3442-claim-panel-crop-ocr-readonly.js",
+      "device_script_deleted": true,
+      "delete_check": "DELETED_OK",
+      "workspace_script_not_committed": true,
+      "ocr_session_release": "RELEASED_OK",
+      "panel_crop_recycle": "RECYCLED_OK",
+      "source_image_recycle": "RECYCLED_OK",
+      "original_screenshot_retained_on_device": true,
+      "crop_evidence_retained_workspace_and_device": true
+    },
+    "conclusion": {
+      "original_screenshot_exists_and_sha_matches": true,
+      "images_read_ok_720x1280": true,
+      "images_clip_ok_170x130": true,
+      "ocr_raw_result_count": 3,
+      "strict_results": {
+        "任务3": {
+          "matchCount": 1,
+          "raw_text": "任务3",
+          "boundsLocal": [
+            47,
+            13,
+            115,
+            37
+          ],
+          "boundsAbsolute": [
+            577,
+            123,
+            645,
+            147
+          ]
+        },
+        "强化生命(1/5)": {
+          "matchCount": 0,
+          "raw_nearby_text": "强化生命5)",
+          "boundsLocal": [
+            19,
+            55,
+            149,
+            77
+          ],
+          "boundsAbsolute": [
+            549,
+            165,
+            679,
+            187
+          ]
+        },
+        "红宝石150": {
+          "matchCount": 0,
+          "raw_nearby_text": "150",
+          "boundsLocal": [
+            80,
+            92,
+            133,
+            119
+          ],
+          "boundsAbsolute": [
+            610,
+            202,
+            663,
+            229
+          ]
+        }
+      },
+      "final_status": "PANEL_OCR_PARTIAL",
+      "new_screenshots": 0,
+      "game_input_or_click": 0,
+      "retry_or_manual_remedy": 0,
+      "note": "唯一一次局部OCR原始3项全部保存；严格完整匹配仅命中“任务3”。局部OCR将生命行识别为“强化生命5)”(无字符(1/)，红宝石图标+150仅识别为“150”，因此目标“强化生命(1/5)”与“红宝石150”严格匹配0，最终PANEL_OCR_PARTIAL。未重试未调参未拼接；会话释放与两图recycle均成功、无新截图零输入、前后门禁PASS、临时脚本DELETED_OK、无残留引擎，设备已停止等待复核。"
     }
   }
 }

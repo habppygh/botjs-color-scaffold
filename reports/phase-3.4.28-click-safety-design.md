@@ -4137,3 +4137,99 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 - **阶段结论**：本轮一次只读新鲜截图与一次全屏 OCR 成功，严格唯一命中“任务3”；“强化生命(1/5)”未精确命中（原始 OCR `强化生命s)`）、“250”未精确命中（原始 OCR `2501`）、“领取奖励”严格匹配 0；最终为 `POST_CLAIM_STATE_PARTIAL`。截图目视与领取后界面一致，但严格 OCR 判定不升级、不推断、不重试、不补救。零游戏输入零点击，前后门禁 PASS，OCR session 已释放，临时脚本 DELETED_OK，无残留引擎，设备已停止操作并保持游戏主界面。
 - GitHub 证据 Compare：https://github.com/habppygh/botjs-color-scaffold/compare/9dd440aa6d894fa8c90f7667bcfc3294e20e4a04...fd8f2d8aae359b59cbc08b0a240c185f67994489 。证据提交 SHA：`fd8f2d8aae359b59cbc08b0a240c185f67994489`。Compare 回填提交为最终 HEAD（仅报告回填，不改生产代码、证据 JSON、截图；具体 SHA 以 GitHub `main` 当前提交为准，并在完成回报中提供）。
 
+
+## 49. Phase 3.4.42 领取后奖励面板局部 OCR 只读复核
+
+### 49.1 授权依据、基线与本阶段目标
+
+- ChatGPT 对 Phase 3.4.41 独立复核：承认只读运行成功、资源释放成功、OCR 原始严格匹配仅命中“任务3”，`强化生命(1/5)` 被全屏 OCR 识别为 `强化生命s)`、`250` 被识别为 `2501`，最终 `POST_CLAIM_STATE_PARTIAL` 保留，不返工、不重新截图。
+- ChatGPT 批准 **Phase 3.4.42：领取后奖励面板局部 OCR 只读复核**，基线 HEAD `8d9a643cf63162c1c4df9655d458e42377afa080`。仅读取 Phase 3.4.41 已保存的原始截图，针对右上任务面板裁剪一次、OCR 一次；严格禁止新截图、`ensureScreenCapture()`、游戏输入、找色、第二 OCR/重试或补救。
+- 目标截图：设备路径 `/storage/emulated/0/botjs/mcp/post-claim-state-readonly-3441.png`，基线 SHA-256 `872bc6c7db086534b50cf78e8bd55b4e74f661477e6bf83713f47be051add9f2`。
+- 本阶段实际结果：**原图存在与 SHA-256 校验通过；`images.read()` 720×1280；`images.clip(530,110,170,130)` 170×130；一次 OCR 返回 3 项原始结果；会话 `RELEASED_OK`、裁剪图 `RECYCLED_OK`、原图 `RECYCLED_OK`；严格完整匹配仅命中“任务3”，最终 `PANEL_OCR_PARTIAL`。**
+
+### 49.2 执行前门禁与原始截图核对
+
+- `p3442/pre_gate_3442.ps1` / `pre-gate-result.json`，phase `3.4.42-pre`，generated_at `2027-01-02T13:48:19.7671225+08:00`，`gate_pass=true`。
+- 七个生产文件 SHA-256 与基线一致；`main.js` 安全锁 `REAL_CLICK_ONCE_AUTHORIZED=false` 1 处 / `=true` 0 处、`PREFLIGHT_ONLY=true` 1 处 / `=false` 0 处、`inputTools(` 1 处（比较表达式不计赋值）；生产代码未修改。
+- ADB top：`topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}`，游戏前台；Bot.js、AutoJs6 Enabled+Bound。
+- MCP `engines` `op=list` 执行前 `{"count":0,"executions":[]}`（`p3442/engines-list-before.json`）。
+- ADB 只读文件核对（`p3442/device-source-check-before.txt`）：原截图存在，`575065 bytes`，修改时间 `2027-01-02 13:42`，设备 `sha256sum=872bc6c7db086534b50cf78e8bd55b4e74f661477e6bf83713f47be051add9f2`，与基线一致。
+
+### 49.3 临时脚本、静态预算与唯一执行
+
+- 临时脚本（不提交仓库）：`p3442/phase-3442-claim-panel-crop-ocr-readonly.js`，`16137 bytes`，SHA-256 `b95bc6dfe55a4742d152834a76cec1550992d95abc7e06687a17b3d65c038bd7`；推设备后 `sha256sum` 同哈希（`p3442/script-sha-info.txt`）。
+- `node --check` PASS；静态调用点：`images.read(` 1、`images.clip(` 1、`images.save(` 1（保存裁剪图证据）、`ocrTools.create(` 1、`.detect(` 1、`.release(` 1、`.recycle(` 2（裁剪图与原图各一）；`ensureScreenCapture(` 0、`captureScreenOnce(` 0、`inputTools(` 0、buttonTools 找色/点击调用 0、`findMultiColors(` 0、`const` 0、`var` 0。脚本仅加载 `ocr.js`，无 input/button 模块，无任何捕获屏幕或游戏输入路径。
+- 唯一一次 MCP `engines/run_file`：`executionId=21`、`scriptExecutionId=21`、`name=phase-3442-claim-panel-crop-ocr-readonly.js`、`engine=rhino`、`status=finished`、`durationMs=2081`、`consoleCount=16`、`consoleTruncated=false`、`resultReported=false`；无重试、无第二次执行。
+- 宿主 MCP 记录 `p3442/run-meta.json`：hostStart `2027-01-02T13:48:35.0515958+08:00`、hostEnd `2027-01-02T13:48:37.3228513+08:00`、宿主 elapsedMs `2266`。脚本结构化时间 `timestamps.scriptStart=2027-01-02T05:48:54.291Z`、`scriptEnd=2027-01-02T05:48:56.023Z`；设备 console 条目 first_ms `1798868934260`、last_ms `1798868936028`（设备时钟偏移按原始值保留）。原始响应 `p3442/run-response-text.txt` / `run-response-full.json`，结构化结果 `p3442/structured-result.json`。
+
+### 49.4 只读运行过程、哈希校验与资源释放
+
+| 步骤 | 实际结果 |
+|---|---|
+| 原始截图存在检查 | `java.io.File(SOURCE_PATH).isFile()` 返回 `true`，`source.exists=true`，`existsError=null` |
+| 原始截图 SHA-256 校验 | 脚本内用 `java.security.MessageDigest.getInstance("SHA-256")` 读取设备原始文件计算，`hashComputed=872bc6c7db086534b50cf78e8bd55b4e74f661477e6bf83713f47be051add9f2`，`expectedSha256` 同值，`hashMatchesExpected=true`、`hashOk=true` |
+| `images.read()` | 唯一 1 次，返回非空，`readOk=true`、`width=720`、`height=1280` |
+| `images.clip()` | `images.clip(source,530,110,170,130)` 唯一 1 次，返回非空，`clipOk=true`、`width=170`、`height=130`、`dimensionsOk=true` |
+| 裁剪图保存证据 | `images.save(panel, "/storage/emulated/0/botjs/mcp/claim-panel-crop-3442.png")` 返回 `true`（保存已有裁剪图，不是新截图） |
+| OCR session 创建 | `ocrTools.create()` 唯一 1 次，`createCalls=1` |
+| OCR detect | 对裁剪图唯一 `detect(panel)` 1 次，返回原生数组长度 `3`，`ocr.status=PASS`、`error=null` |
+| OCR session 释放 | `release()` 唯一 1 次，`RELEASED_OK`、`sessionReleaseCalls=1`、`sessionReleaseError=null` |
+| 裁剪图回收 | `panel.recycle()` 唯一 1 次，`RECYCLED_OK`、`panelCalls=1`、`panelError=null` |
+| 原图回收 | `source.recycle()` 唯一 1 次，`RECYCLED_OK`、`sourceCalls=1`、`sourceError=null` |
+| 失败阶段/错误 | `failureStage=null`、`errors=[]` |
+| 原图执行后不变 | 后置 ADB `sha256sum` 仍 `872bc6c7db086534b50cf78e8bd55b4e74f661477e6bf83713f47be051add9f2`，仍 `575065 bytes`（`p3442/device-source-check-after.txt`） |
+
+### 49.5 局部 OCR 原始结果、局部/绝对 bounds 与严格匹配
+
+**严格匹配规则**：`STRICT_EQUAL_RAW_OCR_TEXT_NO_TRIM_NO_FUZZY_NO_JOIN_NO_CORRECTION`；只对原始 `item.text` 严格完整相等判断，不 trim、不拼接、不替换字符、不模糊、不按目视改写 OCR、不调阈值重试。OCR 原始 `bounds` 为裁剪图局部坐标，加 `(530,110)` 得屏幕绝对坐标（右/下边界同样加偏移）。
+
+| # | 原始 text | confidence（精确值见 JSON） | 局部 bounds `[l,t,r,b]` | 绝对 bounds `[l,t,r,b]` |
+|---:|---|---:|---|---|
+| 0 | `任务3` | `0.5794270634651184` | `[47,13,115,37]` | `[577,123,645,147]` |
+| 1 | `强化生命5)` | `0.6868489384651184` | `[19,55,149,77]` | `[549,165,679,187]` |
+| 2 | `150` | `0.6927083134651184` | `[80,92,133,119]` | `[610,202,663,229]` |
+
+| 观察目标 | 严格匹配数 | 原始 OCR 对照 | 结论 |
+|---|---:|---|---|
+| `任务3` | **1** | index0 `text="任务3"`，local `(47,13)-(115,37)`，abs `(577,123)-(645,147)` | **严格完整命中** |
+| `强化生命(1/5)` | **0** | index1 `text="强化生命5)"`，local `(19,55)-(149,77)`，abs `(549,165)-(679,187)`；与目标字符串不相等，缺少目标中的部分字符/标点，不按近似命中 | **未严格命中** |
+| `红宝石150` | **0** | index2 `text="150"`；没有 `text==="红宝石150"` 的 OCR 原始项（红宝石为图标，OCR 仅返回数字 `150`）；不拼接“红宝石”与“150” | **未严格命中** |
+
+- 判定：三个目标中仅 `任务3` 严格命中，属于“部分目标严格命中”，脚本最终状态 **`PANEL_OCR_PARTIAL`**、`verdict.task3StrictMatched=true`、`strengthenLifeStrictMatched=false`、`ruby150StrictMatched=false`。未调参、未重跑 OCR、未拼接、未模糊、未把目视当 OCR 命中。
+- 裁剪图证据 `p3442/claim-panel-crop-3442.png`（从设备拉回，不是第二次截图或 OCR）：`170×130`、`22451 bytes`、SHA-256 `eb9f08e249c3e95c99a5cbd929aa25b1ae6abcc87b096078e54d705e82d31562`。直接目视裁剪图清晰显示“任务3”“强化生命(1/5)”以及红宝石图标+“150”。该目视仅用于说明裁剪区域正确与辅助查看，**不修改 OCR 原始文本 `强化生命5)` / `150`，不将最终状态提升为 `PANEL_OCR_STRICT_CONFIRMED`**。
+- 与全屏 Phase 3.4.41 OCR 的观察差异如实记录：全屏 OCR 对同一面板行返回 `强化生命s)`，局部裁剪 OCR 返回 `强化生命5)`；两者均不等于目标 `强化生命(1/5)`。未因此重试或调整。
+
+### 49.6 后置门禁、清理与安全计数
+
+- `p3442/post_gate_3442.ps1` / `post-gate-result.json`，phase `3.4.42-post`，generated_at `2027-01-02T13:48:57.8647381+08:00`，`gate_pass=true`；七生产文件 SHA-256 与基线一致，安全锁不变；ADB top 仍为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405`；Bot.js/AutoJs6 Enabled+Bound（`p3442/post-gate-output.txt`、`adb-top-after-raw.txt`、`dumpsys-accessibility-after-raw.txt`）。
+- MCP `engines op=list` 执行后 `{"count":0,"executions":[]}`，无残留运行脚本（`p3442/engines-list-after.json`）。
+- 设备临时脚本 `/storage/emulated/0/botjs/mcp/phase-3442-claim-panel-crop-ocr-readonly.js` 已删除，`DELETED_OK`（`p3442/delete-check.txt`）；临时脚本未提交仓库。原始截图 `/storage/emulated/0/botjs/mcp/post-claim-state-readonly-3441.png` 保留且 SHA-256 未变；裁剪图证据已拉回工作区。
+
+| 安全计数项 | 实际 | 上限/要求 |
+|---|---:|---:|
+| 临时脚本执行 | 1 | 1 |
+| `images.read()` | 1 | 1 |
+| `images.clip()` | 1 | 1 |
+| `images.save()` 裁剪图证据 | 1 | 允许（非截图） |
+| OCR session 创建 | 1 | 1 |
+| OCR `detect()` | 1 | 1 |
+| OCR session `release()` | 1 | 1，已 `RELEASED_OK` |
+| 原图 `recycle()` | 1 | 1，已 `RECYCLED_OK` |
+| 裁剪图 `recycle()` | 1 | 1，已 `RECYCLED_OK` |
+| 新截图 / `ensureScreenCapture()` / `captureScreenOnce()` | 0 / 0 / 0 | 0 |
+| 游戏输入 / 点击 / `inputTools()` | 0 / 0 / 0 | 0 |
+| `buttonTools.click()` / `buttonTools.find()` / `findMultiColors()` | 0 / 0 / 0 | 0 |
+| 游戏 ADB input | 0 | 0 |
+| 第二 OCR / 自动重试 / 手动补救 | 0 / 0 / 0 | 0 |
+| 执行 main.js / 生产代码修改 | 0 / 0 | 0 |
+| force-stop / 清数据 / 卸载 / 重启 / 无障碍设置修改 | 0 | 0 |
+
+- `errors=[]`；OCR session 与两张图像均确认释放成功；无新截图、无游戏输入、无残留运行脚本。
+
+### 49.7 归档范围、结论与停止状态
+
+- Git 仅修改本报告（追加第 49 节）与证据 JSON：新增 `phase_3442_claim_panel_crop_ocr_readonly_verification`，历史 38 个 `phase_*` 对象逐字段不变，总 39 个；revision `3.4.42`；七生产文件不变；临时脚本/门禁辅助脚本不提交仓库。
+- 原始证据保存于 `p3442/`：`phase-3442-claim-panel-crop-ocr-readonly.js`、`script-sha-info.txt`、`pre_gate_3442.ps1`、`post_gate_3442.ps1`、`pre-gate-result.json`、`post-gate-result.json`、`engines-list-before.json`、`engines-list-after.json`、`device-source-check-before.txt`、`device-source-check-after.txt`、`run-meta.json`、`run-response-text.txt`、`run-response-full.json`、`structured-result.json`、`claim-panel-crop-3442.png`、`delete-check.txt`。
+- **阶段结论**：原图校验和 SHA-256 通过；唯一一次裁剪 170×130 与唯一一次局部 OCR 返回 3 项原始结果；严格完整匹配仅“任务3”，`强化生命(1/5)` 原始为 `强化生命5)`、`红宝石150` 无完整命中（仅 `150`），最终 `PANEL_OCR_PARTIAL`。裁剪图目视清晰但仅作辅助，不改变 OCR 严格结果。会话/图像回收全部成功，无新截图、零游戏输入零重试，前后门禁 PASS，临时脚本 DELETED_OK，无残留引擎，设备已停止操作。
+- GitHub 证据 Compare：待回填；证据提交 SHA：待回填；最终 HEAD：待回填。
+
