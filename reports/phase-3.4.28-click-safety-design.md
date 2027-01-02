@@ -3799,3 +3799,98 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 - **结论状态**：`VALID_STABLE_BUTTON_REGION_FOUND`（仅供审核的离线稳定性候选；未验证 find 命中，不是点击成功声明）。
 - 本阶段全程零 `buttonTools.find()`、零 `findMultiColors()`、零 `buttonTools.click()`、零 `inputTools()`、零游戏输入/ADB input、零重试、零生产代码修改；执行后门禁 PASS，游戏仍为前台主界面。已停止设备操作，等待 ChatGPT 复核离线统计与候选 Helper；未经后续独立授权不会对该候选执行找色或点击。
 - GitHub 归档 Compare：https://github.com/habppygh/botjs-color-scaffold/compare/d7c0c9aa1db9638cf8efcd60d43a6b947fb5572b...5dabb323f7b1e79295d4534edafcda855f9e54ca 。
+
+## 46. Phase 3.4.40.2 主界面“领取奖励”候选 Helper 单次只读 find 验证（API 原始返回 found=true/clicked=false/x=612/y=134；脚本内校验器误报 ERROR 如实保留；零点击，已停止）
+
+### 46.1 基线、授权与任务边界
+
+- **基线 HEAD**：`9ba1a698b28e4dd4785db659d908843c3c3b730c`（Phase 3.4.40/3.4.40.1 归档 Compare 回填提交）。
+- **授权来源**：ChatGPT 对 Phase 3.4.40/3.4.40.1 独立审核裁定 **PASS：归档与安全合规，批准 Phase 3.4.40.2**。本阶段只验证候选 Helper 能否在一张新鲜主界面截图上被 `buttonTools.find()` 命中；明确不批准任何点击。
+- **唯一候选 Helper（逐字使用，未改颜色/偏移/region/threshold）**：
+```
+"#473323",[[-20,-10,"#4a3727"],[20,-8,"#463222"],[-39,-6,"#473424"],[39,-5,"#c0ab5f"],[17,9,"#c1ac5f"],[-20,10,"#463322"]],{region:[559,112,107,45],threshold:[10]}
+```
+- **允许**：一次临时 Rhino 脚本、一次 `ensureScreenCapture()`、一次截图、一次 `buttonTools.find(img, helper)`（不传 options；内部解析 Helper 属于该次 find）、截图保存。
+- **禁止**：OCR、第二次截图、第二次 find、直接 `parseHelperFormat()`、直接 `findMultiColors()`、`buttonTools.click()`、`inputTools()`、任何游戏点击/输入、游戏 ADB input、改生产代码/锁、force-stop/清数据/重启、自动重试或手动补救。本阶段全程未触发禁止项。
+
+### 46.2 执行前门禁与环境确认
+
+- **门禁脚本**：`p34402/pre_gate_34402.ps1` / `pre-gate-result.json`，phase `3.4.40.2-pre`，generated_at `2027-01-02T13:25:25.6842094+08:00`，`gate_pass=true`。
+- **七文件 SHA-256**（与基线完全一致）：`main.js 2b17f196...`、`app.js b5a9c3b4...`、`auto.js 4087e166...`、`image.js dde0d61c...`、`button.js 3de4a094...`、`input.js 1f6ba564...`、`ocr.js 5af60ad1...`（完整值见 pre-gate JSON）。
+- **安全锁**：`REAL_CLICK_ONCE_AUTHORIZED=false` 1 处/`=true` 0 处；`PREFLIGHT_ONLY=true` 1 处/`=false` 0 处；`inputTools(` 1 处（比较表达式行 `if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {` 不计赋值）。
+- **前台与无障碍**：ADB `topResumedActivity` 与 `ResumedActivity` 均为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405`；Bot.js 与 AutoJs6 均 Enabled 且 Bound。
+- **无其他运行中脚本**：执行前通过 MCP `engines` `op=list` 只读查询，返回 `{"count":0,"executions":[]}`；ADB 进程列表仅见 Bot.js/AutoJs6 常驻进程，无第二脚本引擎。记录：`p34402/engines-list-before.json`、`adb-top-before-raw.txt`、`dumpsys-accessibility-before-raw.txt`。
+
+### 46.3 唯一一次设备执行（executionId=18）
+
+- **临时脚本**：`phase-34402-claim-reward-helper-single-find.js`，本机/设备 SHA-256 均为 `5cb4eacd4725513db2598c5df46802285b9a0d48efb0918f8cd1dcdc6ea6f97a`，本机 `15381 bytes`；`node --check` 通过；静态调用计数：`imageTools.ensureScreenCapture(` 1、`imageTools.captureScreenOnce(` 1、`buttonTools.find(` 1、`.parseHelperFormat(` 0、`.findMultiColors(` 0、`buttonTools.click(` 0、`inputTools(` 0；`const`/`var` 均 0。设备端临时脚本执行后已删除并核验 `DELETED_OK`，不提交仓库。
+- **MCP 执行**：`engines/run_file` **1 次**，`executionId=18`、`scriptExecutionId=18`、engine `rhino`、`status=finished`、`durationMs=2936`、console 32 条未截断、`resultReported=false`、无重试。宿主记录 MCP 调用起止 `2027-01-02T13:26:32.5710127+08:00` 至 `2027-01-02T13:26:35.6990594+08:00`；脚本结构化时间戳 UTC `2027-01-02T05:26:51.752Z` 至 `05:26:54.391Z`（东八区 13:26:51.752–13:26:54.391）。宿主记录与设备脚本时钟存在偏移，两套原始值如实保留。
+- **执行前运行时记录**：`currentPackage()=com.ninestudio.qycs.cn`；`currentActivity()=com.android.systemui.media.MediaProjectionPermissionActivity`（运行时原样字段）。
+- **截图授权**：`imageTools.ensureScreenCapture()` 调用 1 次并返回 `true`。日志显示现有 auto.js 自动授权模块请求截屏权限、识别并点击系统授权按钮“立即开始”、确认弹窗消失且复查通过；该点击属于允许的系统截屏授权自动处理，不是游戏输入。
+- **授权后复查**：`packageAfterPermission=com.ninestudio.qycs.cn`、`activityAfterPermission=com.android.systemui.media.MediaProjectionPermissionActivity`；包名严格等于游戏包名后继续。
+- **唯一一次截图**：`imageTools.captureScreenOnce()` 返回非空，`width=720`、`height=1280`、`captureCount=1`；`images.save(captured, "/storage/emulated/0/botjs/mcp/main-ui-claim-reward-helper-find-34402.png")` 返回 `true`。该截图为本次 find 实际输入图；`captureScreenOnce()` 原图未手动 recycle（遵循生产模块约定）。
+- **截图证据**：工作区 `p34402/main-ui-claim-reward-helper-find-34402.png`，`573318 bytes`，SHA-256 `9c56af27502d6496f4e7a4bef662231a08cafc75bbaa1a6a1c16ec57e0c71603`；目视 720×1280 游戏主界面，右上角“领取奖励”面板可见，无系统授权弹窗。
+
+### 46.4 唯一一次 `buttonTools.find()` 原始返回（API 事实）
+
+- **调用**：`let rawFind = buttonTools.find(captured, CLAIM_REWARD_HELPER);`，恰好 1 次、无 options、无异常；日志显示 `[BUTTON] 原始 threshold: 10, 实际 threshold: 10`，随后 `[IMAGE] 多点找色开始`、`[IMAGE] 多点找色找到坐标: (612, 134)`。Helper 内部解析计 1 次（随该次 find 调用发生）；未直接调用 `parseHelperFormat()`，未直接调用 `findMultiColors()`。
+- **原始返回对象类型**：`object`；`rawException=null`、`find.error=null`。
+- **原始 JSON（`JSON.stringify(rawFind)` 原样）**：
+```json
+{"found":true,"clicked":false,"x":612,"y":134,"point":"{\"x\":612.0,\"y\":134.0}"}
+```
+- **字段逐项**：
+
+| 字段 | 是否存在于 rawFind | 原始值/类型 |
+|---|---|---|
+| found | true | `true`（布尔） |
+| clicked | true | `false`（布尔，未点击） |
+| x | true | `612`（number） |
+| y | true | `134`（number） |
+| point | true | 非空原生 point 对象；`typeof point` 在 Rhino 记录为 `object`；`JSON.stringify(point)` 输出 `"{\"x\":612.0,\"y\":134.0}"`（与历史成功 find 的 point 序列化形态一致） |
+
+### 46.5 按任务书判定的实际结论与脚本校验器缺陷（如实保留）
+
+- **按任务书原始返回值直接判定（情况 A：找到）**：`found=true`、`clicked=false`、`x=612`、`y=134`、`point` 非空、无异常。额外坐标检查：`559 ≤ 612 ≤ 666` 成立、`112 ≤ 134 ≤ 157` 成立。因此**原始证据满足命中通过条件**，事实结论记为 `CLAIM_REWARD_HELPER_FIND_PASSED_READONLY`（只读找色命中；不代表授权点击，更不代表点击坐标安全）。
+- **脚本自动生成的 validation/finalStatus（如实保留，不改写）**：脚本最终日志和结构化结果输出 `validation.status=CLAIM_REWARD_HELPER_FIND_ERROR`、`passed=false`、`reasons=["found=true 但 x/y/point 缺失、类型错误或非整数"]`、`finalStatus=CLAIM_REWARD_HELPER_FIND_ERROR`、`geometry.attempted=false`。
+- **该 ERROR 是临时脚本校验器自身缺陷，不是 API 异常、不是未找到、也不是坐标非法**：脚本只在 `result.find` 中保存了 `pointRawType`/`pointRawJson`，没有给 `result.find.point` 赋值，但校验条件写了 `|| result.find.point == null`；因此即使 `rawFind.point` 非空，`result.find.point` 恒为 `undefined` 并使该分支误触发。原始 `rawFind` 字段完整且 `x/y` 均为合法数字、在授权范围内。该缺陷仅影响脚本执行后的自动判定字符串，不影响 find 原始返回、不产生点击、不触发重试；按任务书禁止第二次 find/重试，本轮未重跑，也未修改已执行临时脚本。
+- **最终状态边界**：本阶段 API 原始事实为“一次只读 find 命中 (612,134)，未点击”；脚本记录中同时保留其自动校验器误报 ERROR 的原始事实，待 ChatGPT 独立复核两者。未执行任何点击/输入，未进行第二次截图、OCR 或 find。
+
+### 46.6 截图前后对比（用户要求的前后留证）
+
+- ADB 只读前截图：`p34402/pre-ui.png`，720×1280，`558404 bytes`，SHA-256 `2fe00786957990a9c9c6bea0a726c42090c3a75eada435da60eb77dcee23e508`；目视游戏主界面含右上“领取奖励”面板。
+- 脚本新鲜截图：`p34402/main-ui-claim-reward-helper-find-34402.png`，SHA-256 见 46.3；主界面同上。
+- ADB 只读后截图：`p34402/post-ui.png`，720×1280，`587440 bytes`，SHA-256 `b2d1e456d4ca944c3c8ea15d7bddd9f46c408d7c2e4dcdea8b2e0ea78dca2d1b`；目视仍为游戏主界面，无弹窗/无跳转。
+- 离线像素差异（仅辅助说明，画面背景/角色有动画）：pre vs 脚本截图 meanAbs=13.326、maxChannelDiff>20 像素占比 0.2077；脚本截图 vs post meanAbs=13.644、>20 占比 0.2085；pre vs post meanAbs=15.561、>20 占比 0.2251；三者尺寸均 720×1280，界面结构一致。结合 `clicked=false`、零输入调用、后置 ADB top 仍为游戏主界面，可确认本阶段没有发生点击或界面跳转。
+
+### 46.7 后置门禁、清理与安全计数
+
+- **后置门禁**：`p34402/post_gate_34402.ps1` / `post-gate-result.json`，phase `3.4.40.2-post`，generated_at `2027-01-02T13:27:52.4393419+08:00`，`gate_pass=true`；七文件 SHA-256 与前置/基线完全一致；安全锁不变；ADB top 仍为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405`；Bot.js/AutoJs6 仍 Enabled+Bound。原始输出：`p34402/adb-top-after-raw.txt`、`dumpsys-accessibility-after-raw.txt`。
+- **执行后无残留运行脚本**：MCP `engines` `op=list` 返回 `{"count":0,"executions":[]}`，记录 `p34402/engines-list-after.json`。
+- **临时脚本清理**：设备端 `/storage/emulated/0/botjs/mcp/phase-34402-claim-reward-helper-single-find.js` 已删除，ADB 检查 `DELETED_OK`（`p34402/delete-check.txt`）；临时脚本不提交仓库。
+
+| 安全计数项 | 实际 | 允许上限 |
+|---|---:|---:|
+| 临时脚本执行 | 1 | 1 |
+| 新截图 captureScreenOnce | 1 | 1 |
+| 截图保存 | 1 | 允许（证据保存） |
+| `buttonTools.find()` | 1 | 1 |
+| find 内部 Helper 解析 | 1 | 1 |
+| OCR | 0 | 0 |
+| 直接 `parseHelperFormat()` | 0 | 0 |
+| 直接 `findMultiColors()` | 0 | 0 |
+| `buttonTools.click()` | 0 | 0 |
+| `inputTools()` | 0 | 0 |
+| 游戏点击 / 输入 | 0 | 0 |
+| 游戏 ADB input | 0 | 0 |
+| 自动重试 / 手动补救 | 0 | 0 |
+| 生产代码修改 / main.js 执行 | 0 | 0 |
+| force-stop / 清数据 / 卸载 / 重启 / 无障碍设置修改 | 0 | 0 |
+
+- **资源**：`captureScreenOnce()` 原图未手动回收（按约定）；未创建任何临时 OCR session 或 clip；无生产文件改动。
+
+### 46.8 归档范围与停止状态
+
+- Git 仅修改本报告第 46 节与证据 JSON：新增 `phase_34402_claim_reward_helper_single_find_validation`，历史 35 个 `phase_*` 对象逐字段不变，总 36 个；revision `3.4.40.2`；七生产文件不变；未提交临时脚本/门禁辅助脚本。
+- 原始执行结果完整保存：`p34402/structured-result.json`、`run-response-text.json`、`run-meta.json`、`main-ui-claim-reward-helper-find-34402.png`、`pre-ui.png`、`post-ui.png`、门禁前后 JSON、删除检查。报告与 JSON 同时保留 API 原始命中事实和脚本校验器误报 ERROR 的事实，不重试、不修正执行结果。
+- 已停止所有设备操作，游戏保持前台主界面。等待 ChatGPT 复核原始命中结果及临时脚本校验器缺陷；本阶段不包含任何点击授权，不会点击“领取奖励”。

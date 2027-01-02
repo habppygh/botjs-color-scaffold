@@ -1,12 +1,12 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.40.1",
-  "revision_name": "主界面“领取奖励”按钮跨帧稳定性采样与离线纠正（首次exec16资源异常保留；3.4.40.1得到稳定候选，未find未点击）",
-  "previous_revision": "3.4.39",
-  "previous_revision_name": "主界面“领取奖励”候选Helper单次只读找色验证（found=false未命中，零点击，已停止）",
-  "previous_status": "CLAIM_REWARD_HELPER_SINGLE_FIND_NOT_FOUND_FAIL",
+  "revision": "3.4.40.2",
+  "revision_name": "主界面“领取奖励”候选Helper单次只读find验证（原始返回found=true/clicked=false/x=612/y=134，脚本内校验器误报ERROR如实保留，零点击）",
+  "previous_revision": "3.4.40.1",
+  "previous_revision_name": "主界面“领取奖励”按钮跨帧稳定性采样与离线纠正（首次exec16资源异常保留；3.4.40.1得到稳定候选，未find未点击）",
+  "previous_status": "CLAIM_REWARD_HELPER_STABILITY_OFFLINE_RECOVERY_VALID_CANDIDATE_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "CLAIM_REWARD_HELPER_STABILITY_OFFLINE_RECOVERY_VALID_CANDIDATE_PENDING_REVIEW",
+  "status": "CLAIM_REWARD_HELPER_SINGLE_FIND_RAW_FOUND_TRUE_SCRIPT_VALIDATOR_FALSE_ERROR_PENDING_REVIEW",
   "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T13:18:30+08:00",
+  "generated_at": "2027-01-02T13:30:00+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -18197,6 +18197,570 @@
       "candidate_find_verified": false,
       "candidate_click_authorized": false,
       "text": "Phase 3.4.40 首次执行已成功保存三帧截图并完成三帧严格唯一 OCR，但脚本同时持有多个原生 Image 导致 image has been recycled，像素分析未执行；该原始异常未被覆盖。Phase 3.4.40.1 按授权仅逐张读取设备已保存三张 PNG、逐张拒绝并发并回收，复用已有 OCR，得到文字框跨帧稳定占比 96.20%，背景/面板大区域显著不稳定；按暖色文字/描边且三帧稳定规则生成唯一候选并通过 parseHelperFormat。全程零 find、零 findMultiColors、零点击、零 inputTools、零游戏输入、零重试、零生产代码修改，前后门禁 PASS，游戏保持前台主界面。已停止设备操作，候选待 ChatGPT 独立复核；未获后续授权前不执行 find 或点击。"
+    }
+  },
+  "phase_34402_claim_reward_helper_single_find_validation": {
+    "phase": "3.4.40.2",
+    "name": "主界面“领取奖励”候选 Helper 单次只读 find 验证（API 原始返回 found=true/clicked=false/x=612/y=134；脚本内部校验器误报 ERROR 如实保留；零点击）",
+    "status": "CLAIM_REWARD_HELPER_FIND_PASSED_READONLY",
+    "archive_status": "CLAIM_REWARD_HELPER_SINGLE_FIND_RAW_FOUND_TRUE_SCRIPT_VALIDATOR_FALSE_ERROR_PENDING_REVIEW",
+    "script_recorded_validation_status": "CLAIM_REWARD_HELPER_FIND_ERROR",
+    "verdict_basis": "任务书情况 A：rawFind.found=true、clicked=false、x=612、y=134、point 非空、无异常，且 559<=612<=666、112<=134<=157。脚本自身 validation/finalStatus 因校验器缺陷记录为 CLAIM_REWARD_HELPER_FIND_ERROR，原始事实与脚本误报均保留；未重试。",
+    "baseline_head": "9ba1a698b28e4dd4785db659d908843c3c3b730c",
+    "authorization_basis": "ChatGPT 对 Phase 3.4.40/3.4.40.1 独立审核 PASS 并批准 Phase 3.4.40.2：最多一次临时 Rhino 脚本、一次截图、一次只读 buttonTools.find，不批准任何点击",
+    "candidate_helper_raw": "\"#473323\",[[-20,-10,\"#4a3727\"],[20,-8,\"#463222\"],[-39,-6,\"#473424\"],[39,-5,\"#c0ab5f\"],[17,9,\"#c1ac5f\"],[-20,10,\"#463322\"]],{region:[559,112,107,45],threshold:[10]}",
+    "expected_search_region": {
+      "regionXYWH": [
+        559,
+        112,
+        107,
+        45
+      ],
+      "threshold": 10,
+      "authorized_coordinate_inclusive_check": {
+        "xMin": 559,
+        "xMax": 666,
+        "yMin": 112,
+        "yMax": 157
+      },
+      "note": "helper 逐字未改；find 未传 options，实际 threshold 日志为 10"
+    },
+    "gates": {
+      "pre": {
+        "phase": "3.4.40.2-pre",
+        "generated_at": "2027-01-02T13:25:25.6842094+08:00",
+        "serial": "127.0.0.1:16384",
+        "device_dir": "/storage/emulated/0/botjs/mcp/",
+        "expected": {
+          "main.js": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+          "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+          "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+          "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+          "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+          "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+          "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+        },
+        "actual": {
+          "main.js": {
+            "match": true,
+            "raw": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad  /storage/emulated/0/botjs/mcp/main.js",
+            "expected": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+            "actual": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+          },
+          "input.js": {
+            "match": true,
+            "raw": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8  /storage/emulated/0/botjs/mcp/input.js",
+            "expected": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+            "actual": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+          },
+          "button.js": {
+            "match": true,
+            "raw": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079  /storage/emulated/0/botjs/mcp/button.js",
+            "expected": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+            "actual": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+          },
+          "ocr.js": {
+            "match": true,
+            "raw": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42  /storage/emulated/0/botjs/mcp/ocr.js",
+            "expected": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+            "actual": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+          },
+          "auto.js": {
+            "match": true,
+            "raw": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b  /storage/emulated/0/botjs/mcp/auto.js",
+            "expected": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+            "actual": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+          },
+          "app.js": {
+            "match": true,
+            "raw": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38  /storage/emulated/0/botjs/mcp/app.js",
+            "expected": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+            "actual": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+          },
+          "image.js": {
+            "match": true,
+            "raw": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04  /storage/emulated/0/botjs/mcp/image.js",
+            "expected": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+            "actual": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+          }
+        },
+        "lock_check": {
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+          "assignment_PREFLIGHT_ONLY_true_count": 1,
+          "assignment_PREFLIGHT_ONLY_false_count": 0,
+          "inputTools_call_count": 1,
+          "comparison_not_equal_lines": [
+            "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+          ]
+        },
+        "top_resumed_activity": "topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}\n  ResumedActivity: ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+        "top_matches_game": true,
+        "accessibility_botjs_enabled": true,
+        "accessibility_autojs_enabled": true,
+        "accessibility_botjs_bound": true,
+        "accessibility_autojs_bound": true,
+        "gate_pass": true
+      },
+      "post": {
+        "phase": "3.4.40.2-post",
+        "generated_at": "2027-01-02T13:27:52.4393419+08:00",
+        "serial": "127.0.0.1:16384",
+        "device_dir": "/storage/emulated/0/botjs/mcp/",
+        "expected": {
+          "main.js": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+          "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+          "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+          "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+          "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+          "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+          "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+        },
+        "actual": {
+          "app.js": {
+            "expected": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+            "match": true,
+            "raw": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38  /storage/emulated/0/botjs/mcp/app.js",
+            "actual": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+          },
+          "input.js": {
+            "expected": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+            "match": true,
+            "raw": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8  /storage/emulated/0/botjs/mcp/input.js",
+            "actual": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+          },
+          "image.js": {
+            "expected": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+            "match": true,
+            "raw": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04  /storage/emulated/0/botjs/mcp/image.js",
+            "actual": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+          },
+          "button.js": {
+            "expected": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+            "match": true,
+            "raw": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079  /storage/emulated/0/botjs/mcp/button.js",
+            "actual": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+          },
+          "main.js": {
+            "expected": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+            "match": true,
+            "raw": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad  /storage/emulated/0/botjs/mcp/main.js",
+            "actual": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+          },
+          "auto.js": {
+            "expected": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+            "match": true,
+            "raw": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b  /storage/emulated/0/botjs/mcp/auto.js",
+            "actual": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+          },
+          "ocr.js": {
+            "expected": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+            "match": true,
+            "raw": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42  /storage/emulated/0/botjs/mcp/ocr.js",
+            "actual": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+          }
+        },
+        "lock_check": {
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+          "assignment_PREFLIGHT_ONLY_true_count": 1,
+          "assignment_PREFLIGHT_ONLY_false_count": 0,
+          "inputTools_call_count": 1,
+          "comparison_not_equal_lines": [
+            "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+          ]
+        },
+        "top_resumed_activity": "topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}\n  ResumedActivity: ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+        "top_matches_game": true,
+        "accessibility_botjs_enabled": true,
+        "accessibility_autojs_enabled": true,
+        "accessibility_botjs_bound": true,
+        "accessibility_autojs_bound": true,
+        "gate_pass": true
+      }
+    },
+    "environment_check_no_other_running_script": {
+      "mcp_engines_list_before_gate": {
+        "count": 0,
+        "executions": []
+      },
+      "mcp_engines_list_after_execution": {
+        "count": 0,
+        "executions": []
+      },
+      "note": "MCP engines op=list 只读查询确认执行前/后均无其他运行中的临时脚本引擎；设备存在部分历史阶段遗留 phase-*.js 文件但均未在运行。"
+    },
+    "execution": {
+      "tool": "MCP engines/run_file",
+      "execution_id": 18,
+      "script_execution_id": 18,
+      "script_name": "phase-34402-claim-reward-helper-single-find.js",
+      "script_workspace_bytes": 15381,
+      "script_sha256_workspace": "5cb4eacd4725513db2598c5df46802285b9a0d48efb0918f8cd1dcdc6ea6f97a",
+      "script_sha256_device_before_run": "5cb4eacd4725513db2598c5df46802285b9a0d48efb0918f8cd1dcdc6ea6f97a",
+      "script_committed_to_repo": false,
+      "device_script_deleted": true,
+      "device_script_delete_check": "DELETED_OK",
+      "engine": "rhino",
+      "status": "finished",
+      "duration_ms": 2936,
+      "console_count": 32,
+      "console_truncated": false,
+      "result_reported": false,
+      "auto_retry": false,
+      "mcp_call_started_local": "2027-01-02T13:26:32.5710127+08:00",
+      "mcp_call_ended_local": "2027-01-02T13:26:35.6990594+08:00",
+      "console_first_ms": 1798867611697,
+      "console_last_ms": 1798867614393,
+      "structured_timestamps": {
+        "scriptStart": "2027-01-02T05:26:51.752Z",
+        "scriptEnd": "2027-01-02T05:26:54.391Z"
+      },
+      "clock_note": "宿主 MCP 记录与设备脚本结构化时间戳存在已知时钟偏移，两套原始值如实保留，不改写不对齐",
+      "static_call_budget_check_on_executed_script": {
+        "imageTools.ensureScreenCapture(": 1,
+        "imageTools.captureScreenOnce(": 1,
+        "buttonTools.find(": 1,
+        ".parseHelperFormat(": 0,
+        ".findMultiColors(": 0,
+        "buttonTools.click(": 0,
+        "inputTools(": 0,
+        "ocrTools/ocr.js": 0,
+        "const": 0,
+        "var": 0,
+        "node_check": "PASS"
+      },
+      "key_console_logs": [
+        {
+          "time_ms": 1798867611697,
+          "level": "TRACE",
+          "text": "开始运行[/storage/emulated/0/botjs/mcp/phase-34402-claim-reward-helper-single-find.js]"
+        },
+        {
+          "time_ms": 1798867611755,
+          "level": "DEBUG",
+          "text": "[P34402] before package=com.ninestudio.qycs.cn activity=com.android.systemui.media.MediaProjectionPermissionActivity"
+        },
+        {
+          "time_ms": 1798867611756,
+          "level": "DEBUG",
+          "text": "[IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次"
+        },
+        {
+          "time_ms": 1798867611788,
+          "level": "DEBUG",
+          "text": "[AUTO] 开始自动授权"
+        },
+        {
+          "time_ms": 1798867611788,
+          "level": "DEBUG",
+          "text": "[AUTO] 权限状态预检查: 未授权，进入自动授权流程"
+        },
+        {
+          "time_ms": 1798867611793,
+          "level": "DEBUG",
+          "text": "[AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）"
+        },
+        {
+          "time_ms": 1798867612093,
+          "level": "DEBUG",
+          "text": "[AUTO] 请求截屏权限"
+        },
+        {
+          "time_ms": 1798867613084,
+          "level": "DEBUG",
+          "text": "[AUTO] 找到授权按钮: 立即开始"
+        },
+        {
+          "time_ms": 1798867613131,
+          "level": "DEBUG",
+          "text": "[AUTO] 点击结果: true"
+        },
+        {
+          "time_ms": 1798867613132,
+          "level": "DEBUG",
+          "text": "[AUTO] worker 退出"
+        },
+        {
+          "time_ms": 1798867613382,
+          "level": "DEBUG",
+          "text": "[AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true"
+        },
+        {
+          "time_ms": 1798867613386,
+          "level": "DEBUG",
+          "text": "[AUTO] 子线程点击状态: true"
+        },
+        {
+          "time_ms": 1798867613386,
+          "level": "DEBUG",
+          "text": "[AUTO] 截屏权限请求成功"
+        },
+        {
+          "time_ms": 1798867613387,
+          "level": "DEBUG",
+          "text": "[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2"
+        },
+        {
+          "time_ms": 1798867613486,
+          "level": "DEBUG",
+          "text": "[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=99"
+        },
+        {
+          "time_ms": 1798867613646,
+          "level": "DEBUG",
+          "text": "[AUTO] CONFIRM_QUERY: index=2, elapsedMs=250, result=null, consecutiveNull=2, queryCostMs=9"
+        },
+        {
+          "time_ms": 1798867613646,
+          "level": "DEBUG",
+          "text": "[AUTO] 授权弹窗已消失确认: elapsedMs=259, queries=2, consecutiveNull=2, requiredConsecutiveNull=2"
+        },
+        {
+          "time_ms": 1798867613647,
+          "level": "DEBUG",
+          "text": "[AUTO] 最终截图权限复查: 已授权且返回有效对象"
+        },
+        {
+          "time_ms": 1798867613647,
+          "level": "DEBUG",
+          "text": "[AUTO] 最终返回: true"
+        },
+        {
+          "time_ms": 1798867613647,
+          "level": "DEBUG",
+          "text": "[IMAGE] 截图权限门禁: 授权后复查通过"
+        },
+        {
+          "time_ms": 1798867613647,
+          "level": "DEBUG",
+          "text": "[P34402] ensureScreenCapture=true"
+        },
+        {
+          "time_ms": 1798867613648,
+          "level": "DEBUG",
+          "text": "[P34402] afterPermission package=com.ninestudio.qycs.cn activity=com.android.systemui.media.MediaProjectionPermissionActivity"
+        },
+        {
+          "time_ms": 1798867613649,
+          "level": "DEBUG",
+          "text": "[IMAGE] 截图成功"
+        },
+        {
+          "time_ms": 1798867613649,
+          "level": "DEBUG",
+          "text": "[P34402] capture size=720x1280"
+        },
+        {
+          "time_ms": 1798867614382,
+          "level": "DEBUG",
+          "text": "[P34402] screenshot saveResult=true path=/storage/emulated/0/botjs/mcp/main-ui-claim-reward-helper-find-34402.png"
+        },
+        {
+          "time_ms": 1798867614387,
+          "level": "DEBUG",
+          "text": "[BUTTON] 原始 threshold: 10, 实际 threshold: 10"
+        },
+        {
+          "time_ms": 1798867614388,
+          "level": "DEBUG",
+          "text": "[IMAGE] 多点找色开始"
+        },
+        {
+          "time_ms": 1798867614390,
+          "level": "DEBUG",
+          "text": "[IMAGE] 多点找色找到坐标: (612, 134)"
+        },
+        {
+          "time_ms": 1798867614391,
+          "level": "DEBUG",
+          "text": "[P34402] find raw={\"found\":true,\"clicked\":false,\"x\":612,\"y\":134,\"point\":\"{\\\"x\\\":612.0,\\\"y\\\":134.0}\"}"
+        },
+        {
+          "time_ms": 1798867614391,
+          "level": "DEBUG",
+          "text": "[P34402] validation=CLAIM_REWARD_HELPER_FIND_ERROR passed=false"
+        },
+        {
+          "time_ms": 1798867614392,
+          "level": "DEBUG",
+          "text": "[P34402] STRUCTURED_RESULT=<omitted here; full structured result stored separately in structured-result.json and in this JSON object>"
+        },
+        {
+          "time_ms": 1798867614393,
+          "level": "DEBUG",
+          "text": "[P34402] STATUS=CLAIM_REWARD_HELPER_FIND_ERROR"
+        }
+      ]
+    },
+    "runtime_observation": {
+      "packageBefore": "com.ninestudio.qycs.cn",
+      "activityBefore": "com.android.systemui.media.MediaProjectionPermissionActivity",
+      "activityNote": "运行时原样字段；随后 ensureScreenCapture 内部 auto.js 自动处理系统截屏授权弹窗并返回 true，实际截图为无弹窗游戏主界面，ADB top 前后均为游戏 AppActivity",
+      "permissionResult": true,
+      "auto_js_auto_authorization_observed": {
+        "function": "imageTools.ensureScreenCapture()",
+        "returned": true,
+        "auto": "existing auto.js auto-auth flow requested screen capture permission, found system button 立即开始, clicked true, worker joined true, dialog dismissed confirmed, final true",
+        "game_input_involved": false
+      },
+      "afterPermission": {
+        "packageAfterPermission": "com.ninestudio.qycs.cn",
+        "activityAfterPermission": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "packageAfterPermissionError": null,
+        "activityAfterPermissionError": null
+      }
+    },
+    "capture": {
+      "attempted": true,
+      "captureCount": 1,
+      "captureOk": true,
+      "width": 720,
+      "height": 1280,
+      "devicePath": "/storage/emulated/0/botjs/mcp/main-ui-claim-reward-helper-find-34402.png",
+      "saveAttempted": true,
+      "saveResult": true,
+      "error": null
+    },
+    "find": {
+      "attempted": true,
+      "invocationCount": 1,
+      "rawReturnType": "object",
+      "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":612,\"y\":134,\"point\":\"{\\\"x\\\":612.0,\\\"y\\\":134.0}\"}",
+      "fieldsPresent": {
+        "found": true,
+        "clicked": true,
+        "x": true,
+        "y": true,
+        "point": true
+      },
+      "found": true,
+      "clicked": false,
+      "x": 612,
+      "y": 134,
+      "pointRawType": "object",
+      "pointRawJson": "\"{\\\"x\\\":612.0,\\\"y\\\":134.0}\"",
+      "rawException": null,
+      "error": null
+    },
+    "geometry_from_raw_return": {
+      "attempted": true,
+      "rule": "559 <= x <= 666 && 112 <= y <= 157",
+      "source": "独立按原始 rawFind.x/rawFind.y 计算，不使用脚本内部误跳过的 geometry 字段",
+      "x": 612,
+      "y": 134,
+      "leftOk": true,
+      "rightOk": true,
+      "topOk": true,
+      "bottomOk": true,
+      "insideInclusive": true,
+      "outsideReason": null
+    },
+    "validation": {
+      "raw_fact_validation": {
+        "status": "CLAIM_REWARD_HELPER_FIND_PASSED_READONLY",
+        "passed": true,
+        "reasons": [
+          "rawFind.found === true",
+          "rawFind.clicked === false",
+          "x=612,y=134 为合法整数且位于授权闭区间 559..666 / 112..157 内",
+          "rawFind.point 非空（原生 point 对象，JSON 序列化为 {\"x\":612.0,\"y\":134.0}）",
+          "rawException=null、error=null"
+        ]
+      },
+      "script_recorded_validation": {
+        "status": "CLAIM_REWARD_HELPER_FIND_ERROR",
+        "passed": false,
+        "reasons": [
+          "found=true 但 x/y/point 缺失、类型错误或非整数"
+        ]
+      },
+      "script_recorded_geometry": {
+        "attempted": false,
+        "rule": "559 <= x <= 666 && 112 <= y <= 157",
+        "allowedXInclusive": [
+          559,
+          666
+        ],
+        "allowedYInclusive": [
+          112,
+          157
+        ],
+        "x": null,
+        "y": null,
+        "leftOk": null,
+        "rightOk": null,
+        "topOk": null,
+        "bottomOk": null,
+        "insideInclusive": null,
+        "outsideReason": null
+      },
+      "script_recorded_finalStatus": "CLAIM_REWARD_HELPER_FIND_ERROR",
+      "root_cause_of_false_error": "临时脚本校验分支写了 result.find.point == null，但脚本只将 point 原始信息保存到 result.find.pointRawType / result.find.pointRawJson，未给 result.find.point 赋值；该字段恒为 undefined，导致 found=true 后被错误判入 ERROR。API 原始返回字段完整、x/y=612/134 合法且在授权范围内。此缺陷只影响脚本执行后的本地判定字符串，不影响真实 find 返回，不触发点击，不触发重试。按任务书未执行第二次 find 或任何补救；已执行的临时脚本保持原样用于审计。"
+    },
+    "screenshot_evidence": {
+      "fresh_capture_used_for_find": {
+        "devicePath": "/storage/emulated/0/botjs/mcp/main-ui-claim-reward-helper-find-34402.png",
+        "workspaceFile": "p34402/main-ui-claim-reward-helper-find-34402.png",
+        "bytes": 573318,
+        "sha256": "9c56af27502d6496f4e7a4bef662231a08cafc75bbaa1a6a1c16ec57e0c71603",
+        "visual": "720x1280 游戏主界面，右上角“领取奖励”面板可见，无系统授权弹窗"
+      },
+      "pre_adb_readonly": {
+        "workspaceFile": "p34402/pre-ui.png",
+        "bytes": 558404,
+        "sha256": "2fe00786957990a9c9c6bea0a726c42090c3a75eada435da60eb77dcee23e508",
+        "width": 720,
+        "height": 1280
+      },
+      "post_adb_readonly": {
+        "workspaceFile": "p34402/post-ui.png",
+        "bytes": 587440,
+        "sha256": "b2d1e456d4ca944c3c8ea15d7bddd9f46c408d7c2e4dcdea8b2e0ea78dca2d1b",
+        "width": 720,
+        "height": 1280
+      },
+      "comparison_note": "仅离线辅助：pre vs 脚本截图 meanAbs=13.326、maxChannelDiff>20 像素占比 0.2077；脚本截图 vs post meanAbs=13.644、>20 占比 0.2085；pre vs post meanAbs=15.561、>20 占比 0.2251；三者 720x1280，界面结构一致为主界面（背景/角色存在动画差异）。结合 clicked=false、零输入调用、后置 ADB top 游戏，确认没有点击或界面跳转。"
+    },
+    "safety_counts": {
+      "temporaryScriptExecutionCount": 1,
+      "screenshotCaptureCount": 1,
+      "screenshotSavedCount": 1,
+      "ocrCalls": 0,
+      "directParseHelperFormatCalls": 0,
+      "buttonToolsFindCalls": 1,
+      "findInternalHelperParseCalls": 1,
+      "buttonToolsFindMaxAllowed": 1,
+      "findMultiColorsDirectCalls": 0,
+      "buttonToolsClickCalls": 0,
+      "inputToolsCalls": 0,
+      "gameClickOrInput": 0,
+      "gameAdbInput": 0,
+      "autoRetry": 0,
+      "productionCodeModified": 0,
+      "mainJsExecuted": 0,
+      "forceStop": 0,
+      "clearData": 0,
+      "uninstall": 0,
+      "restart": 0,
+      "accessibilitySettingsModified": 0
+    },
+    "errors": [],
+    "finalStatus_from_script": "CLAIM_REWARD_HELPER_FIND_ERROR",
+    "finalStatus_from_raw_evidence": "CLAIM_REWARD_HELPER_FIND_PASSED_READONLY",
+    "cleanup": {
+      "device_script_path": "/storage/emulated/0/botjs/mcp/phase-34402-claim-reward-helper-single-find.js",
+      "device_script_deleted": true,
+      "delete_check": "DELETED_OK",
+      "workspace_script_not_committed": true,
+      "capture_image_recycled_manually": false
+    },
+    "conclusion": {
+      "readonly_find_raw_result": "found=true, clicked=false, x=612, y=134, point={\"x\":612.0,\"y\":134.0}",
+      "coordinate_check_passed": true,
+      "click_performed": false,
+      "click_authorized": false,
+      "note": "唯一一次只读 find 在新鲜截图上命中，点击字段 clicked=false；脚本自身校验器误报 ERROR 已如实保留并说明根因，未重试未补测。全程无 OCR、无直接 parseHelperFormat、无直接 findMultiColors、无 buttonTools.click、无 inputTools、无游戏输入、无生产代码修改；前后门禁 PASS，临时脚本已删除，游戏仍为前台主界面。已停止设备操作，等待 ChatGPT 独立复核；本阶段不授权点击。"
     }
   }
 }
