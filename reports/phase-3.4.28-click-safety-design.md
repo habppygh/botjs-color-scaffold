@@ -3468,7 +3468,7 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 - `packageBefore=com.ninestudio.qycs.cn`、`activityBefore=com.cocos.game.AppActivity`，无异常；`ensureScreenCapture()=true`。
 - **当前截图**：`p3438/main-ui-claim-reward-helper.png`（设备端 `/storage/emulated/0/botjs/mcp/main-ui-claim-reward-helper-3438.png`），720×1280，576650 bytes，SHA-256 `bbbbc10236c18a5d53dad9e877743062b8d0b73a7b93cbdac82da243423e6ec2`；目视为主界面，右上角“领取奖励”区域无弹窗。
 - **全屏原图 OCR**：未裁剪，detect 一次，共 **34 项**；OCR session 释放 `RELEASED_OK`。
-- **目标**：严格等于“领取奖励”命中 **1 项**（唯一）：`index=12`、`confidence=0.5654296875`、`bounds={"left":574,"top":126,"right":652,"bottom":146}`；本次 bounds 为 `[574,126,652,146]`（宽78、高20，共1560像素），未沿用 3.4.37 旧坐标。
+- **目标**：严格等于“领取奖励”命中 **1 项**（唯一）：`index=13`、`confidence=0.5654296875`、`bounds={"left":574,"top":126,"right":652,"bottom":146}`；本次 bounds 为 `[574,126,652,146]`（宽78、高20，共1560像素），未沿用 3.4.37 旧坐标。
 
 **完整 OCR 原始结果（34项）**：
 
