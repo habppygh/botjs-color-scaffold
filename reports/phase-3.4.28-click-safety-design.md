@@ -5229,3 +5229,78 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - **归档范围**：仅修改本报告追加第59节与证据 JSON 新增 key `phase_3452_b_candidate_raw_rgb_distribution_audit`；旧46个 `phase_*` 对象逐字段不变 → 总数47；`revision=3.4.52`；七生产文件未改；证据 JSON 保留输入22张清单+原始SHA、B Helper原始字符串及解析、22张×6点原始R/G/B/RGBA、逐点分组统计、重叠/差异判据、方法、技术回答、安全计数、前后生产文件SHA；未提交临时Python脚本、PNG副本、临时统计文件或ZIP。
 - **证据边界与结论**：当前22张历史PNG在固定对齐坐标的6个采样点上给出完全一致的正白/负非白原始RGB分离，B可继续作为唯一候选做离线探索；但组内颜色零离散、样本可能同源相关，且未验证跨设备/分辨率/UI/字体抗锯齿/动态背景及真实threshold算法，不构成生产可靠性，不授权点击/输入/OCR/领奖/生产集成。
 - **GitHub 证据提交 SHA**：`66c9970e8d2c2e8af179022c65b09c1d18083b2b`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/065fb4425a80a9fd7d96d72be908ece5ea56e703...66c9970e8d2c2e8af179022c65b09c1d18083b2b`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+
+---
+
+## 60. Phase 3.4.53 B 候选全 ROI 精确 RGB 空间唯一性离线审计
+
+### 60.1 结论（最终以 ChatGPT 独立复核为准）
+
+- **阶段状态**：`B_ROI_EXACT_RGB_SPATIAL_AUDIT_COMPLETE`；`analysis_verdict=POSITIVE_12_OF_12_SIX_POINT_EXACT_WHITE_COMBO_UNIQUE_AT_611_176_AND_NEGATIVE_0_OF_10_COMBO_MATCH_IN_CURRENT_22_HISTORICAL_PNG_BUT_ANCHOR_SINGLE_POINT_NOT_UNIQUE_IN_POSITIVES_AND_NOT_PRODUCTION_RELIABILITY`。本阶段只是离线精确 RGB 空间扫描；未使用 `B_RELIABLE`、`B_PRODUCTION_READY`。
+- **输入与完整性**：Phase 3.4.52 同一批22张历史原始完整 PNG 重新核对 bytes/SHA-256/720×1280 全部一致，22个唯一SHA、12正（P1–P11、SP1）+10负（N1–N5、SN1–SN5）；未裁剪/缩放/压缩/修改/保存；纯离线 Python/Pillow，无设备/ADB/脚本/OCR/截图/点击/输入。
+- **B Helper 原文与参数**：从基线 `1d2940dcae6f95012175e4e374fd2c64e336de6a` Git 对象 `phase_3450_b_single_helper_extended_historical_validation.helper_definitions_two_fixed[0]` 原样读取：`"#ffffff",[[8,-1,"#ffffff"],[7,-6,"#ffffff"],[8,2,"#ffffff"],[-3,0,"#ffffff"],[11,-2,"#ffffff"]],{region:[540,155,150,40],threshold:[10]}`；锚点颜色 `#ffffff`、六个偏移 `[0,0] [8,-1] [7,-6] [8,2] [-3,0] [11,-2]` 全部期望 `#ffffff`，ROI `[540,155,150,40]`，threshold `[10]` 仅记录未使用。
+- **扫描边界**：ROI按 `[x,y,w,h]=[540,155,150,40]` 解释为像素 x`540..689`、y`155..194`；每个候选锚点必须保证锚点及5个偏移全部落在ROI内，不越界采样。合法候选锚点域为 x`543..678`（136个）× y`161..192`（32个）= **4352** 个/张；未缩小ROI、未改偏移、未移动锚点。
+- **核心结果（严格区分三类事实）**：
+  - **锚点单点扫描（仅锚点像素纯白）**：正样本12/12每张在4352个合法锚点中有 **493** 个纯白匹配位置（各图坐标集完全一致，首个行优先匹配 `[550,166]`、最后 `[675,185]`；完整493坐标列表已存JSON）；正样本12/12锚点单点**非唯一**。负样本10/10每张 **0** 个纯白锚点匹配。
+  - **六点完整组合扫描（锚点+5偏移全部精确白）**：正样本12/12每张恰好 **1** 个完整组合匹配 `[611,176]`；正样本完整组合唯一命中 **12/12**、多重命中 **0/12**、未命中 **0/12**。负样本10/10每张 **0** 个完整组合匹配（负样本出现完整组合匹配的图片数 **0/10**）。
+  - **归档B历史结果**：正样本归档 found=true `(611,176)`，负样本归档 found=false；本阶段离线精确扫描与归档结果在22张上同向一致，但这是原始RGB精确数学扫描，不是 Bot.js `findMultiColors`/`threshold` 实测或等价证明。
+- **匹配坐标空间**：22张中所有完整组合匹配坐标共12个，全部且仅为 `[611,176]`；无任何其他位置的多重或漂移匹配。正样本493个锚点纯白坐标集12/12完全相同，说明该 UI 状态下白色像素空间布局高度一致，也再次提示样本非独立。
+
+### 60.2 逐图统计（完整锚点坐标列表/组合坐标写入证据JSON）
+
+| 序 | 样本 | 类型 | 来源/执行ID | 归档B | 锚点纯白匹配数 | 锚点首/末匹配 | 六点组合匹配数 | 六点组合全部坐标 | 组合唯一? | 锚点单点唯一? | 与归档B同向? |
+|---:|---|---|---|---|---:|---|---:|---|---|---|---|
+| 1 | N1 | 负/领取前 | 3.4.40/exec16 | found=false (无坐标) | 0 | null / null | 0 | [] | false | false | true |
+| 2 | N2 | 负/领取前 | 3.4.40/exec16 | found=false (无坐标) | 0 | null / null | 0 | [] | false | false | true |
+| 3 | N3 | 负/领取前 | 3.4.40/exec16 | found=false (无坐标) | 0 | null / null | 0 | [] | false | false | true |
+| 4 | N4 | 负/领取前 | 3.4.40.2/exec18 | found=false (无坐标) | 0 | null / null | 0 | [] | false | false | true |
+| 5 | N5 | 负/领取前 | 3.4.40.3/exec19 | found=false (无坐标) | 0 | null / null | 0 | [] | false | false | true |
+| 6 | SN1 | 负/领取前 | 3.4.40/exec16 | found=false (无坐标) | 0 | null / null | 0 | [] | false | false | true |
+| 7 | SN2 | 负/领取前 | 3.4.40/exec16 | found=false (无坐标) | 0 | null / null | 0 | [] | false | false | true |
+| 8 | SN3 | 负/领取前 | 3.4.40.2/exec18 | found=false (无坐标) | 0 | null / null | 0 | [] | false | false | true |
+| 9 | SN4 | 负/领取前 | 3.4.40.2/exec18 | found=false (无坐标) | 0 | null / null | 0 | [] | false | false | true |
+| 10 | SN5 | 负/领取前 | 3.4.40.3/exec19 | found=false (无坐标) | 0 | null / null | 0 | [] | false | false | true |
+| 11 | P1 | 正/领取后 | 3.4.40.3/exec19 | found=true (611,176) | 493 | [550, 166] / [675, 185] | 1 | [[611, 176]] | true | false | true |
+| 12 | P2 | 正/领取后 | 3.4.45/exec22 | found=true (611,176) | 493 | [550, 166] / [675, 185] | 1 | [[611, 176]] | true | false | true |
+| 13 | P3 | 正/领取后 | 3.4.45/exec22 | found=true (611,176) | 493 | [550, 166] / [675, 185] | 1 | [[611, 176]] | true | false | true |
+| 14 | P4 | 正/领取后 | 3.4.45/exec22 | found=true (611,176) | 493 | [550, 166] / [675, 185] | 1 | [[611, 176]] | true | false | true |
+| 15 | P5 | 正/领取后 | 3.4.46/exec23 | found=true (611,176) | 493 | [550, 166] / [675, 185] | 1 | [[611, 176]] | true | false | true |
+| 16 | P6 | 正/领取后 | 3.4.47/exec24 | found=true (611,176) | 493 | [550, 166] / [675, 185] | 1 | [[611, 176]] | true | false | true |
+| 17 | P7 | 正/领取后 | 3.4.47/exec24 | found=true (611,176) | 493 | [550, 166] / [675, 185] | 1 | [[611, 176]] | true | false | true |
+| 18 | P8 | 正/领取后 | 3.4.47/exec24 | found=true (611,176) | 493 | [550, 166] / [675, 185] | 1 | [[611, 176]] | true | false | true |
+| 19 | P9 | 正/领取后 | 3.4.48/exec25 | found=true (611,176) | 493 | [550, 166] / [675, 185] | 1 | [[611, 176]] | true | false | true |
+| 20 | P10 | 正/领取后 | 3.4.48/exec25 | found=true (611,176) | 493 | [550, 166] / [675, 185] | 1 | [[611, 176]] | true | false | true |
+| 21 | P11 | 正/领取后 | 3.4.48/exec25 | found=true (611,176) | 493 | [550, 166] / [675, 185] | 1 | [[611, 176]] | true | false | true |
+| 22 | SP1 | 正/领取后 | 3.4.40.3/exec19 | found=true (611,176) | 493 | [550, 166] / [675, 185] | 1 | [[611, 176]] | true | false | true |
+
+### 60.3 汇总分布与必须回答的问题
+
+- **正样本锚点纯白匹配数量分布**：`{"493": 12}`（12张全部493）。
+- **负样本锚点纯白匹配数量分布**：`{"0": 10}`（10张全部0）。
+- **正样本六点组合匹配数量分布**：`{"1": 12}`（12张全部1）。
+- **负样本六点组合匹配数量分布**：`{"0": 10}`（10张全部0）。
+- **正样本完整组合唯一/多重/未命中**：`12 / 0 / 0`。
+- **负样本出现完整组合匹配的图片数**：`0`（10/10均为0匹配）。
+- **所有匹配坐标是否集中在归档位置(611,176)**：`true`；完整组合匹配坐标去重集合 `[[611, 176]]`，全部12个正样本匹配均为 `[611,176]`。
+- **技术解读**：锚点单点在正样本ROI内大量命中（493/4352），因此若只看锚点纯白不能唯一定位；必须六点完整组合后才在12/12正样本唯一定位于 `(611,176)`，且10/10负样本无组合命中。该结果支持 B 在当前历史图集上值得继续下一层离线验证，但不代表生产可靠性。
+
+### 60.4 方法、安全计数与生产文件校验
+
+- **方法**：Python Pillow Image.open + load + getpixel，不convert/不修改/不保存；原始PNG RGBA取R,G,B比较。 对每个合法候选锚点坐标仅检查该点原始RGB是否精确=(255,255,255)；记录匹配总数、全部坐标、首末坐标（行优先y升序x升序）。；扫描顺序行优先（y升序再x升序）；所有匹配坐标完整保存，不只保存是否至少一个。对每个合法候选锚点，同时检查锚点[0,0]及偏移[8,-1],[7,-6],[8,2],[-3,0],[11,-2]六点原始RGB是否全部精确=(255,255,255)；全部满足才记一次完整组合匹配；保存全部匹配锚点坐标。
+- **threshold 边界**：未模拟/未猜测Bot.js threshold、未声称等价RGB距离公式、未调用findMultiColors、未将本离线扫描称为Bot.js API实测。
+- **安全计数**：Bot.js/Rhino/AutoJs=0；设备连接/ADB=0；启动/切换游戏0；截图0/点击0/输入0/领奖强化0；`buttonTools.find()`/`buttonTools.click()`/`inputTools()`/OCR=0；模拟/猜测threshold=0；修改Helper/threshold/region/offset=0；缩小/移动ROI=0；生产文件修改0；提交PNG副本/临时脚本/临时统计/ZIP=0；允许操作仅 Python/Pillow 打开22张图、每张扫描4352候选、22×4352=95744次候选锚点检查、Git对象证据读取1次。
+- **七个生产文件执行/归档前后SHA-256**（全部与基线一致）：
+
+  - `main.js`：前 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 后 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 一致 `true`
+  - `app.js`：前 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 后 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 一致 `true`
+  - `auto.js`：前 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 后 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 一致 `true`
+  - `image.js`：前 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 后 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 一致 `true`
+  - `button.js`：前 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 后 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 一致 `true`
+  - `input.js`：前 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 后 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 一致 `true`
+  - `ocr.js`：前 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 后 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 一致 `true`
+
+### 60.5 归档范围与结论边界
+
+- **归档范围**：仅追加本报告第60节与证据 JSON 新 key `phase_3453_b_candidate_roi_exact_rgb_spatial_uniqueness_audit`；旧47个 `phase_*` 对象逐字段不变 → 总数48；`revision=3.4.53`；七生产文件未改；JSON保存22张SHA/尺寸核验、B Helper原文、每张完整锚点匹配坐标列表（493×12/0×10）与完整六点组合匹配坐标、边界/方法、汇总、安全计数、前后生产SHA；未提交临时Python脚本/PNG副本/临时统计/ZIP。
+- **结论边界**：当前22张历史图中正样本12/12六点精确组合唯一匹配(611,176)、负样本10/10零组合匹配，但这只是当前图集上的精确RGB空间结果，不能证明跨设备/分辨率/UI改版/字体抗锯齿/动态背景鲁棒性、真实 threshold/findMultiColors 行为、生产误报率或长期稳定性；不授权设备操作、真实点击/输入/OCR/领奖/生产集成。
+- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
