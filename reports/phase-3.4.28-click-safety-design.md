@@ -3421,7 +3421,7 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
   - pixelCount `1404`、uniqueColorCount `397`；
   - meanRgb `r=177.42663817663816, g=156.77920227920228, b=87.33262108262109`（约 177.427/156.779/87.333）；
   - minRgb `r=70, g=50, b=34`；maxRgb `r=255, g=234, b=126`；
-  - topColors：`#ffea7e` 225（16.03%）、`#473323` 205（14.60%）、`#fde87d` 35（2.49%）、`#fee97d` 24（1.71%）、`#fce77c` 23（1.64%）、`#fee97d` 18（1.28%）、`#fce77d` 18（1.28%）、`#fee97e` 18（1.28%）、`#c1ac5f` 17（1.21%）。
+  - topColors：`#ffea7e` 225（16.03%）、`#473323` 205（14.60%）、`#fde87d` 35（2.49%）、`#fee97d` 24（1.71%）、`#fce77c` 23（1.64%）、`#fce77d` 18（1.28%）、`#fee97e` 18（1.28%）、`#c1ac5f` 17（1.21%）。
 - `g3.error=null`；crop 回收：`cropRecycleStatus=RECYCLED_OK`；原截图未回收（`captureRecycled=false`）。
 
 ### 42.4 G4 按钮查找/点击：NOT_EXECUTED_NO_VERIFIED_HELPER
