@@ -4858,3 +4858,134 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - **待审核**：**是**。执行完成后立即停止，提交报告与证据等待本轮独立审核；收到明确下一阶段任务书前不自行执行任何游戏点击/输入/领奖流程。
 - **归档范围**：仅修改本报告追加第55节与证据 JSON 新增 `phase_3448_post_claim_helper_three_frame_positive_negative_repeatability_validation`；原有42个 `phase_*` 对象逐字段保持不变、总数升为43（归档脚本重载逐对象JSON相等校验 `old_history_equal=True`）；七个生产文件未改；未新增生产/测试脚本到仓库；未打包 ZIP；临时脚本已从设备删除并复查 `NOT_FOUND`；证据 JSON 保留18次调用完整原始结果。
 - GitHub 证据提交 SHA：`4c41a2d629010ebfd2dc513923100def39f908ee`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/ce62f1bb4d405deeebea85333fc5ff803bb758b6...4c41a2d629010ebfd2dc513923100def39f908ee`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+
+## 56. Phase 3.4.49 奖励面板状态识别历史负样本离线交叉验证
+
+### 56.1 阶段授权与基线
+
+- **阶段目标**：按 ChatGPT Phase 3.4.49 任务书，利用已经归档的历史截图验证 Phase 3.4.47/48 的 B/C/D Helper 能否区分领取奖励后的目标主界面（任务3 / 强化生命(1/5) / 红宝石图标 / 150，正样本）与领取奖励前或其他明确非目标主界面（负样本）；本阶段离线只读，不采集新设备截图、不改变游戏状态、不点击任何按钮。
+- **基线 HEAD**：`1388c40f6e139f1420d485f46e84e8e4a4715962`（Phase 3.4.48 已获 ChatGPT 独立复核 PASS 并归档）；仓库 `habppygh/botjs-color-scaffold`；设备 Bot.js Pro 1.0.5 / 第一代 Rhino。
+- **授权与禁用边界**：仅允许 `images.read()` 读取既有历史原始 PNG、在同一张 Image 上执行六次只读 `buttonTools.find()`、保存完整原始返回、释放该图片资源；禁止任何游戏点击/输入/领奖/强化/界面切换、ADB input/无障碍点击、新截图/额外截图/截图授权、OCR、修改 Helper/threshold/region、修改生产代码、把 find 坐标当点击坐标、为获得负样本改变游戏状态。
+- **运行方式**：使用一次性临时脚本 `phase-3449-post-claim-state-detector-historical-negative-image-validation.js`（未提交仓库）在 Bot.js Rhino 离线执行，仅把 Rhino 当既有 PNG 的只读颜色计算运行环境；未调用 `ensureScreenCapture()`/`captureScreenOnce()`/`images.save()`。脚本本地 33074 bytes，SHA-256 `950e6ec90cf40b2b5db771f6620623b03d2bff861af7251dfb2384325509022c`，推送设备后 SHA-256 一致。
+- **静态词法检查（非注释代码，`verify_script_3449.py`）**：`let` 声明；`const` 声明 0、`var` 声明 0；`buttonTools.find(` 1个词法调用点（每张同一 Image 按固定6项计划每项一次，16张共96次运行调用）；`buttonTools.click(` 0、`inputTools(` 0、`captureScreenOnce(` 0、`ensureScreenCapture(` 0、`images.save(` 0、`shell(` 0；`findMultiColors`/`detectsMultiColors`/`findImage`/`ocr` 独立 API 调用点均为 0（底层计数对象字段 `findMultiColorsDirectCalls:0`、`detectsMultiColorsCalls:0`、`findImageCalls:0`、`ocrDetectCalls:0`、`ocrSessionCreateCalls:0` 只是字段名，不是调用）；`images.read(` 1个词法调用点（每张一次，16次运行调用）；原生 Image 数组 0。
+- **固定六组 Helper（逐字复用归档原文）**：
+  - B 正向（Phase3.4.47 B 原文）：`"#ffffff",[[8,-1,"#ffffff"],[7,-6,"#ffffff"],[8,2,"#ffffff"],[-3,0,"#ffffff"],[11,-2,"#ffffff"]],{region:[540,155,150,40],threshold:[10]}`
+  - B 负向（Phase3.4.46 B→C 原文）：`"#ffffff",[[8,-1,"#ffffff"],[7,-6,"#ffffff"],[8,2,"#ffffff"],[-3,0,"#ffffff"],[11,-2,"#ffffff"]],{region:[605,198,65,35],threshold:[10]}`
+  - C 正向（Phase3.4.47 C 原文）：`"#ffffff",[[3,0,"#ffffff"],[-1,-3,"#ffffff"],[4,3,"#ffffff"],[2,-5,"#ffffff"],[-3,6,"#ffffff"]],{region:[605,198,65,35],threshold:[10]}`
+  - C 负向（Phase3.4.46 C→B 原文）：`"#ffffff",[[3,0,"#ffffff"],[-1,-3,"#ffffff"],[4,3,"#ffffff"],[2,-5,"#ffffff"],[-3,6,"#ffffff"]],{region:[540,155,150,40],threshold:[10]}`
+  - D 正向（Phase3.4.47 D 原文）：`"#ff0017",[[3,0,"#ff0017"],[0,3,"#ff0017"],[0,-3,"#ff0017"],[-3,0,"#ff0017"],[3,3,"#ff0017"]],{region:[580,205,20,20],threshold:[10]}`
+  - D 负向（Phase3.4.46 D→A 原文）：`"#ff0017",[[3,0,"#ff0017"],[0,3,"#ff0017"],[0,-3,"#ff0017"],[-3,0,"#ff0017"],[3,3,"#ff0017"]],{region:[570,118,85,35],threshold:[10]}`
+  - 归档原文校验：六个脚本常量与证据 JSON 中 Phase3.4.47 正向三 Helper / Phase3.4.46 负向三 Helper 逐字相等全部为 `True`；颜色/偏移/region/threshold均未修改。
+
+### 56.2 历史截图证据盘点
+
+共盘点并选择 **16 张历史原始 PNG**：**5 张领取前负样本（N1–N5）**、**11 张领取后正样本（P1–P11）**。全部为 `captureScreenOnce()` 原始全帧 PNG（720×1280、PNG签名与Pillow校验通过、未裁剪/未压缩/未缩放），不是报告缩略图或裁剪图；设备端与工作区 host bytes/SHA-256 逐一匹配（执行前后各核对一次，16/16 match）。
+
+| 序号 | ID / 类型 | 来源阶段 / 执行记录 | 原始文件（工作区相对路径；设备端 `/storage/emulated/0/botjs/mcp/` 对应文件） | 尺寸 | bytes | SHA-256（host=device） | 代表UI状态及判断依据 | 原始PNG/裁剪压缩缩放/适合性 |
+|---:|---|---|---|---:|---:|---|---|---|
+| N1 | 负样本/领取前 | Phase 3.4.40 / executionId=16 / phase-3440-claim-reward-stability-sampling.js | `p3440/frame1.png`；设备 `/storage/emulated/0/botjs/mcp/phase3440-stability-frame1.png` | 720×1280 | 573669 | `901dfbb19dcfa9de1e9656f09e83400dbb6c0e8e0052fdc89e7869ec1971232e` | 领取奖励前主界面（Phase3.4.40连续三帧之一）；依据：report section45：Phase3.4.40首次执行captureScreenOnce连续3帧，OCR唯一命中领取奖励；右侧仍为领取前领取奖励按钮，未点击。 | 原始全帧PNG；未裁剪/未压缩/未缩放；适合 |
+| N2 | 负样本/领取前 | Phase 3.4.40 / executionId=16 / phase-3440-claim-reward-stability-sampling.js | `p3440/frame2.png`；设备 `/storage/emulated/0/botjs/mcp/phase3440-stability-frame2.png` | 720×1280 | 584107 | `a2246cfe7fc4d68710c380f6ff1f1ee5f054e4609a1ae691411f534589d2edf0` | 领取奖励前主界面（Phase3.4.40连续三帧之二）；依据：report section45：Phase3.4.40首次执行captureScreenOnce连续3帧，OCR唯一命中领取奖励；右侧仍为领取前领取奖励按钮，未点击。 | 原始全帧PNG；未裁剪/未压缩/未缩放；适合 |
+| N3 | 负样本/领取前 | Phase 3.4.40 / executionId=16 / phase-3440-claim-reward-stability-sampling.js | `p3440/frame3.png`；设备 `/storage/emulated/0/botjs/mcp/phase3440-stability-frame3.png` | 720×1280 | 554312 | `d1530711c044200761e5d8fd4b34a0c3f6ac875f05635b045e6320274ed6b71a` | 领取奖励前主界面（Phase3.4.40连续三帧之三）；依据：report section45：Phase3.4.40首次执行captureScreenOnce连续3帧，OCR唯一命中领取奖励；右侧仍为领取前领取奖励按钮，未点击。 | 原始全帧PNG；未裁剪/未压缩/未缩放；适合 |
+| N4 | 负样本/领取前 | Phase 3.4.40.2 / executionId=18 / phase-34402-claim-reward-helper-single-find.js | `p34402/main-ui-claim-reward-helper-find-34402.png`；设备 `/storage/emulated/0/botjs/mcp/main-ui-claim-reward-helper-find-34402.png` | 720×1280 | 573318 | `9c56af27502d6496f4e7a4bef662231a08cafc75bbaa1a6a1c16ec57e0c71603` | 领取奖励前主界面（Phase3.4.40.2唯一新鲜截图）；依据：report section46/归档截图目视：右上角领取奖励面板可见，只读find found=true x612 y134，零点击。 | 原始全帧PNG；未裁剪/未压缩/未缩放；适合 |
+| N5 | 负样本/领取前 | Phase 3.4.40.3 / executionId=19 / phase-34403-claim-reward-single-click.js | `p34403/before.png`；设备 `/storage/emulated/0/botjs/mcp/main-ui-claim-reward-click-34403-before.png` | 720×1280 | 586816 | `45fc91cb45662bc8159a02372d3da4464df3f211b79d15cee12349cf67d64810` | 领取奖励前主界面（Phase3.4.40.3 G3点击前新鲜截图）；依据：report section47/归档截图目视：右上角领取奖励按钮可见、领取前任务/资源状态，G4 find/G5 OCR成功，随后才G8单次点击。 | 原始全帧PNG；未裁剪/未压缩/未缩放；适合 |
+| P1 | 正样本/领取后 | Phase 3.4.40.3 / executionId=19 / phase-34403-claim-reward-single-click.js | `p34403/after.png`；设备 `/storage/emulated/0/botjs/mcp/main-ui-claim-reward-click-34403-after.png` | 720×1280 | 584239 | `8feb8d9ed9b407dc731d70a6b2d1d558ec6732afa0620a0c09eebfddfde51d6c` | 领取奖励后主界面（Phase3.4.40.3 G9固定等待5秒截图）；依据：report section47/归档截图目视：唯一一次领取奖励点击后固定等待5秒，右上任务面板为任务3/强化生命(1/5)/红宝石图标/150，资源250。 | 原始全帧PNG；未裁剪/未压缩/未缩放；适合 |
+| P2 | 正样本/领取后 | Phase 3.4.45 / executionId=22 / phase-3445-post-claim-panel-three-frame-stability-sampling.js | `p3445/post-claim-three-frame-3445-frame1.png`；设备 `/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame1.png` | 720×1280 | 592755 | `08d012ca93abf5192de00fcb041916e70b13dd133ad21eb3a37ae6664ba6b495` | 领取后主界面任务3/强化生命(1/5)/红宝石/150（3.4.45帧1）；依据：report section52/归档截图目视：领取后三帧之一。 | 原始全帧PNG；未裁剪/未压缩/未缩放；适合 |
+| P3 | 正样本/领取后 | Phase 3.4.45 / executionId=22 / phase-3445-post-claim-panel-three-frame-stability-sampling.js | `p3445/post-claim-three-frame-3445-frame2.png`；设备 `/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame2.png` | 720×1280 | 604680 | `6a589ad655e7cb0d3229ac3142c77e8e02690a01ab3d573a2583f35fd7b56808` | 领取后主界面任务3/强化生命(1/5)/红宝石/150（3.4.45帧2）；依据：report section52/归档截图目视：领取后三帧之二。 | 原始全帧PNG；未裁剪/未压缩/未缩放；适合 |
+| P4 | 正样本/领取后 | Phase 3.4.45 / executionId=22 / phase-3445-post-claim-panel-three-frame-stability-sampling.js | `p3445/post-claim-three-frame-3445-frame3.png`；设备 `/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame3.png` | 720×1280 | 578685 | `9a42d6c73b2501e22e1316e379881a01e738439e20a1a7f355e40cb565052ec1` | 领取后主界面任务3/强化生命(1/5)/红宝石/150（3.4.45帧3）；依据：report section52/归档截图目视：领取后三帧之三。 | 原始全帧PNG；未裁剪/未压缩/未缩放；适合 |
+| P5 | 正样本/领取后 | Phase 3.4.46 / executionId=23 / phase-3446-post-claim-helper-readonly-discrimination.js | `p3446/post-claim-helper-discrimination-3446.png`；设备 `/storage/emulated/0/botjs/mcp/post-claim-helper-discrimination-3446.png` | 720×1280 | 613642 | `fbff72e3b84d2275a13a18a9de4ba459e1596d1112f7d1c2705c858d97e7d8e6` | 领取后主界面任务3/强化生命(1/5)/红宝石/150（3.4.46唯一单帧）；依据：report section53/归档截图目视：领取后主界面，任务3/强化生命(1/5)/红宝石图标/150。 | 原始全帧PNG；未裁剪/未压缩/未缩放；适合 |
+| P6 | 正样本/领取后 | Phase 3.4.47 / executionId=24 / phase-3447-post-claim-helper-three-frame-repeatability.js | `p3447/post-claim-helper-repeatability-3447-frame1.png`；设备 `/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame1.png` | 720×1280 | 612010 | `f316b16e664cdf1d08bca4baef4f044ac2944058fcda28fce8733443c0569b8e` | 领取后主界面任务3/强化生命(1/5)/红宝石/150（3.4.47帧1）；依据：report section54/归档截图目视：领取后三帧之一。 | 原始全帧PNG；未裁剪/未压缩/未缩放；适合 |
+| P7 | 正样本/领取后 | Phase 3.4.47 / executionId=24 / phase-3447-post-claim-helper-three-frame-repeatability.js | `p3447/post-claim-helper-repeatability-3447-frame2.png`；设备 `/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame2.png` | 720×1280 | 586704 | `d07f30bb122cd8b27f318a8f7d58888b5242c167b9849b64cc19445ba56adc9f` | 领取后主界面任务3/强化生命(1/5)/红宝石/150（3.4.47帧2）；依据：report section54/归档截图目视：领取后三帧之二。 | 原始全帧PNG；未裁剪/未压缩/未缩放；适合 |
+| P8 | 正样本/领取后 | Phase 3.4.47 / executionId=24 / phase-3447-post-claim-helper-three-frame-repeatability.js | `p3447/post-claim-helper-repeatability-3447-frame3.png`；设备 `/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame3.png` | 720×1280 | 604815 | `1889f249fc48b44d30f2f1c989fa6cac1af1b4414041ccc0888468703b445a79` | 领取后主界面任务3/强化生命(1/5)/红宝石/150（3.4.47帧3）；依据：report section54/归档截图目视：领取后三帧之三。 | 原始全帧PNG；未裁剪/未压缩/未缩放；适合 |
+| P9 | 正样本/领取后 | Phase 3.4.48 / executionId=25 / phase-3448-post-claim-helper-posneg-three-frame-repeatability.js | `p3448/post-claim-helper-posneg-repeatability-3448-frame1.png`；设备 `/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame1.png` | 720×1280 | 584826 | `4b9d080331885f12c67c05b176fde86a0126fb142b601a53b7f4a673b76406f8` | 领取后主界面任务3/强化生命(1/5)/红宝石/150（3.4.48帧1）；依据：report section55/归档截图目视：领取后三帧之一。 | 原始全帧PNG；未裁剪/未压缩/未缩放；适合 |
+| P10 | 正样本/领取后 | Phase 3.4.48 / executionId=25 / phase-3448-post-claim-helper-posneg-three-frame-repeatability.js | `p3448/post-claim-helper-posneg-repeatability-3448-frame2.png`；设备 `/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame2.png` | 720×1280 | 582316 | `86bdc3d0586134e794fd52d68f6b5a8a91fe600ede58435827df3ff69a72cf45` | 领取后主界面任务3/强化生命(1/5)/红宝石/150（3.4.48帧2）；依据：report section55/归档截图目视：领取后三帧之二。 | 原始全帧PNG；未裁剪/未压缩/未缩放；适合 |
+| P11 | 正样本/领取后 | Phase 3.4.48 / executionId=25 / phase-3448-post-claim-helper-posneg-three-frame-repeatability.js | `p3448/post-claim-helper-posneg-repeatability-3448-frame3.png`；设备 `/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame3.png` | 720×1280 | 582312 | `579b75dc444dbe506960aa66361ec954bbfc7b1ad8fb6e90bdf307a88f14e70b` | 领取后主界面任务3/强化生命(1/5)/红宝石/150（3.4.48帧3）；依据：report section55/归档截图目视：领取后三帧之三。 | 原始全帧PNG；未裁剪/未压缩/未缩放；适合 |
+
+- **负样本有效性确认**：N1–N3 为 Phase 3.4.40 首次执行 `captureScreenOnce()` 连续三帧，报告第45节与 Phase 3.4.40.1 离线OCR/像素统计确认三帧右上均为“领取奖励”按钮；N4 为 Phase 3.4.40.2 唯一新鲜截图，`find`/OCR确认“领取奖励”；N5 为 Phase 3.4.40.3 G3 点击前新鲜截图，G4 find/G5 OCR通过后才发生 G8 唯一一次真实点击。目视五张均为领取前主界面（右上“领取奖励”按钮，下面可见“强化攻击力(5/5) / 150”与红点），与领取后“任务3 / 强化生命(1/5) / 150”不同。**有效负样本存在，未触发 `BLOCKED_NO_VALID_NEGATIVE_IMAGE`，未拿领取后截图冒充负样本，未改变游戏状态。**
+- **正样本确认**：P1 为 Phase 3.4.40.3 点击后固定等待5秒的 G9 原始截图；P2–P4 为 Phase 3.4.45 领取后连续三帧；P5 为 Phase 3.4.46 领取后单帧；P6–P8 为 Phase 3.4.47 领取后三帧；P9–P11 为 Phase 3.4.48 领取后三帧。目视/联系表确认 11 张右上均为领取后“任务3 / 强化生命(1/5) / 红宝石图标 / 150”，背景战斗画面各不相同，均为独立历史截图。
+- **盘点但未纳入验证集的附属/裁剪文件（已检查元数据）**：
+
+| 工作区相对路径 | 尺寸 / bytes | 不纳入原因 |
+|---|---|---|
+| `p3440/frame3-context.png` | 243×191 / 53249 | 裁剪上下文图，非720x1280完整原始帧；不适合直接执行固定坐标Helper验证。 |
+| `p34403/crop.png` | 107×45 / 7125 | 107x45 OCR局部裁剪图，非完整帧；不适合。 |
+| `p3440/pre-ui.png` | 720×1280 / 606097 | ADB辅助观察截图（非脚本captureScreenOnce原始帧）；已有同阶段captureScreenOnce原始三帧N1–N3作为负样本，未纳入验证集。 |
+| `p3440/post-ui.png` | 720×1280 / 593463 | ADB执行后辅助观察截图（领取前主界面未点击）；非脚本原始帧，未纳入验证集。 |
+| `p34402/pre-ui.png` | 720×1280 / 558404 | ADB辅助观察截图；已有同阶段脚本原始帧N4，未纳入验证集。 |
+| `p34402/post-ui.png` | 720×1280 / 587440 | ADB辅助观察截图；已有同阶段脚本原始帧N4，未纳入验证集。 |
+| `p34403/pre-ui.png` | 720×1280 / 581580 | ADB点击前辅助观察截图；已有同阶段脚本G3原始帧N5，未纳入验证集。 |
+| `p34403/post-ui.png` | 720×1280 / 567453 | ADB点击后辅助观察截图；已有同阶段脚本G9原始帧P1，未纳入验证集。 |
+
+- `device-sha-check.json`/`device-sha-check-after.json` 均 `all_16_host_device_sha_bytes_match=true`；执行后再次核对设备端16张原图 bytes/SHA-256 全部与盘点一致，历史原图未被修改。
+
+### 56.3 执行前后门禁与设备环境
+
+- **执行前门禁**：`2027-01-02T14:52:34.6249365+08:00` **PASS**；设备端7个生产文件 SHA-256 与基线全部一致（7/7 match）；`main.js` 锁计数保持 `REAL_CLICK_ONCE_AUTHORIZED` false=1/true=0、`PREFLIGHT_ONLY` true=1/false=0、`inputTools(` 1处；ADB top/Resumed 为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405`；Bot.js/AutoJs6 Enabled+Bound；Bot.js 1.0.5/10005；`wm size=720x1280`；MCP `engines op=list`=`{"count": 0, "executions": []}`（count=0）。
+- **执行后门禁**：`2027-01-02T14:53:31.0868104+08:00` **PASS**；7个生产文件 SHA-256 仍全部匹配基线（7/7）；`main.js` 锁计数与执行前逐字段相同；ADB top/Resumed 未变；Bot.js/AutoJs6 Enabled+Bound；MCP `engines op=list`=`{"count": 0, "executions": []}`（count=0）。
+- **游戏状态未操作**：没有新截图、没有截图授权、没有点击/输入/OCR/切页；仅 ADB 读取/dumpsys 核对门禁及列出/校验已有历史PNG，不构成游戏输入。
+
+### 56.4 离线脚本执行与安全计数
+
+- **MCP 执行**：`run_file` 仅执行一次，`executionId=26`、`scriptExecutionId=26`、`engine="rhino"`、`status="finished"`、`durationMs=1922`、`resultReported=false`。MCP外层响应原始 `consoleCount=419`、`consoleTruncated=true`：外层 `console` 数组只回传末尾200条（中间计数的多点找色调试日志被平台截尾），但末尾 `[P3449] STRUCTURED_RESULT=` 事件完整可解析（241172 bytes结构化JSON文本），包含16个样本、96条完整原始返回；最终结构化事件与结束摘要日志均完整在收到范围内。原始外层截断标记如实保留，不改写为 false。
+- **安全计数（脚本原始 counts）**：`imagesReadCalls=16`、`imagesReadAttemptsSuccess=16`；`imageRecycleCalls=16`、`imageRecycleSuccess=16`；`buttonToolsFindCalls=96`、`buttonToolsFindCompleteCalls=96`（16张×6=96）；`buttonToolsClickCalls=0`；`inputToolsCalls=0`；`findMultiColorsDirectCalls=0`；`detectsMultiColorsCalls=0`；`findImageCalls=0`；`imagesSaveCalls=0`；`ocrDetectCalls=0`；`ocrSessionCreateCalls=0`；`ensureScreenCaptureCalls=0`；`captureScreenOnceCalls=0`；`extraScreenshots=0`；`adbInputCalls=0`；`autoRetry=0`；`gameClickOrInput=0`；`imageResizeOrModifyCalls=0`；`productionCodeModified=0`；`mainJsExecuted=0`；`zipCreated=0`；`errors=[]`。
+- **逐张资源生命周期**：每张严格按“文件 bytes/SHA 与盘点期望核对 → `images.read()` 读取该张既有原始 PNG → 检查720×1280 → 同一 Image 顺序六次 `buttonTools.find()` → 记录完整原始返回 → `img.recycle()` → 局部引用清空 → 下一张”；16次读取全部成功、16次释放全部成功；没有把多张原生 Image 放进数组，没有重试/修图/缩放/重采样。
+
+### 56.5 每张历史图片六项结果总表
+
+表中每格：`true` 表示 `found=true, clicked=false` 并附命中坐标；`false` 表示真实返回 `{"found":false,"clicked":false,"x":null,"y":null,"point":null}`。全部96次 `status=COMPLETE`、`rawException=null`、`clicked=false`、`errors=[]`。
+
+| ID / 类型 / 阶段 | 1 B正向 | 2 B→C负向 | 3 C正向 | 4 C→B负向 | 5 D正向 | 6 D→A负向 | 正向命中数 |
+|---|---|---|---|---|---|---|---:|
+| P1 / 正样本/领取后 / Phase3.4.40.3 | true (611,176) | false | true (637,215) | false | true (590,211) | false | 3/3 |
+| P2 / 正样本/领取后 / Phase3.4.45 | true (611,176) | false | true (637,215) | false | true (590,211) | false | 3/3 |
+| P3 / 正样本/领取后 / Phase3.4.45 | true (611,176) | false | true (637,215) | false | true (590,211) | false | 3/3 |
+| P4 / 正样本/领取后 / Phase3.4.45 | true (611,176) | false | true (637,215) | false | true (590,211) | false | 3/3 |
+| P5 / 正样本/领取后 / Phase3.4.46 | true (611,176) | false | true (637,215) | false | true (590,211) | false | 3/3 |
+| P6 / 正样本/领取后 / Phase3.4.47 | true (611,176) | false | true (637,215) | false | true (590,211) | false | 3/3 |
+| P7 / 正样本/领取后 / Phase3.4.47 | true (611,176) | false | true (637,215) | false | true (590,211) | false | 3/3 |
+| P8 / 正样本/领取后 / Phase3.4.47 | true (611,176) | false | true (637,215) | false | true (590,211) | false | 3/3 |
+| P9 / 正样本/领取后 / Phase3.4.48 | true (611,176) | false | true (637,215) | false | true (590,211) | false | 3/3 |
+| P10 / 正样本/领取后 / Phase3.4.48 | true (611,176) | false | true (637,215) | false | true (590,211) | false | 3/3 |
+| P11 / 正样本/领取后 / Phase3.4.48 | true (611,176) | false | true (637,215) | false | true (590,211) | false | 3/3 |
+| N1 / 负样本/领取前 / Phase3.4.40 | false | false | false | false | true (590,211) | false | 1/3 |
+| N2 / 负样本/领取前 / Phase3.4.40 | false | false | false | false | true (590,211) | false | 1/3 |
+| N3 / 负样本/领取前 / Phase3.4.40 | false | false | true (612,231) | false | true (590,211) | false | 2/3 |
+| N4 / 负样本/领取前 / Phase3.4.40.2 | false | false | true (611,223) | false | true (590,211) | false | 2/3 |
+| N5 / 负样本/领取前 / Phase3.4.40.3 | false | false | true (612,220) | false | true (590,211) | false | 2/3 |
+
+- **正样本11张完整原始返回模式**：每张均与 Phase3.4.47/48 相同——B正向 `{"found":true,"clicked":false,"x":611,"y":176,"point":"{\"x\":611.0,\"y\":176.0}"}`；B→C负向 `{"found":false,"clicked":false,"x":null,"y":null,"point":null}`；C正向 `{"found":true,"clicked":false,"x":637,"y":215,"point":"{\"x\":637.0,\"y\":215.0}"}`；C→B负向 `{"found":false,"clicked":false,"x":null,"y":null,"point":null}`；D正向 `{"found":true,"clicked":false,"x":590,"y":211,"point":"{\"x\":590.0,\"y\":211.0}"}`；D→A负向 `{"found":false,"clicked":false,"x":null,"y":null,"point":null}`。11张（含 Phase3.4.40.3 更早领取后画面）逐字一致；完整96条逐条原文均保存在证据 JSON 的 `samples[].findResults[].rawReturnJson`，未省略。
+- **负样本单Helper误命中明细（原始返回）**：
+
+  - **N1**（Phase3.4.40）：B正向未命中；C正向未命中；D正向命中 `(590,211)`，raw=`{"found":true,"clicked":false,"x":590,"y":211,"point":"{\"x\":590.0,\"y\":211.0}"}`；三个负向对照 B→C / C→B / D→A 全部 `found=false`。
+  - **N2**（Phase3.4.40）：B正向未命中；C正向未命中；D正向命中 `(590,211)`，raw=`{"found":true,"clicked":false,"x":590,"y":211,"point":"{\"x\":590.0,\"y\":211.0}"}`；三个负向对照 B→C / C→B / D→A 全部 `found=false`。
+  - **N3**（Phase3.4.40）：B正向未命中；C正向命中 `(612,231)`，raw=`{"found":true,"clicked":false,"x":612,"y":231,"point":"{\"x\":612.0,\"y\":231.0}"}`；D正向命中 `(590,211)`，raw=`{"found":true,"clicked":false,"x":590,"y":211,"point":"{\"x\":590.0,\"y\":211.0}"}`；三个负向对照 B→C / C→B / D→A 全部 `found=false`。
+  - **N4**（Phase3.4.40.2）：B正向未命中；C正向命中 `(611,223)`，raw=`{"found":true,"clicked":false,"x":611,"y":223,"point":"{\"x\":611.0,\"y\":223.0}"}`；D正向命中 `(590,211)`，raw=`{"found":true,"clicked":false,"x":590,"y":211,"point":"{\"x\":590.0,\"y\":211.0}"}`；三个负向对照 B→C / C→B / D→A 全部 `found=false`。
+  - **N5**（Phase3.4.40.3）：B正向未命中；C正向命中 `(612,220)`，raw=`{"found":true,"clicked":false,"x":612,"y":220,"point":"{\"x\":612.0,\"y\":220.0}"}`；D正向命中 `(590,211)`，raw=`{"found":true,"clicked":false,"x":590,"y":211,"point":"{\"x\":590.0,\"y\":211.0}"}`；三个负向对照 B→C / C→B / D→A 全部 `found=false`。
+
+### 56.6 正负样本交叉验证汇总与判定
+
+| 条件 | 正样本（11张） found=true / false / 异常 / 不完整 | 负样本（5张） found=true / false / 异常 / 不完整 |
+|---|---|---|
+| B_positive_B（B正向，region `[540, 155, 150, 40]`，threshold 10） | 11 / 0 / 0 / 0 | 0 / 5 / 0 / 0 |
+| B_negative_C（B→C负向，region `[605, 198, 65, 35]`，threshold 10） | 0 / 11 / 0 / 0 | 0 / 5 / 0 / 0 |
+| C_positive_C（C正向，region `[605, 198, 65, 35]`，threshold 10） | 11 / 0 / 0 / 0 | 3 / 2 / 0 / 0 |
+| C_negative_B（C→B负向，region `[540, 155, 150, 40]`，threshold 10） | 0 / 11 / 0 / 0 | 0 / 5 / 0 / 0 |
+| D_positive_D（D正向，region `[580, 205, 20, 20]`，threshold 10） | 11 / 0 / 0 / 0 | 5 / 0 / 0 / 0 |
+| D_negative_A（D→A负向，region `[570, 118, 85, 35]`，threshold 10） | 0 / 11 / 0 / 0 | 0 / 5 / 0 / 0 |
+
+- **正样本结果**：`positiveSamplesAllThreeForwardHelpersHitCount=11/11` = `1`；B/C/D 三个正向 Helper 在 11 张领取后图片上全部同时只读命中且坐标均落在各自 region 内（B `(611,176)`、C `(637,215)`、D `(590,211)`），`positiveSamplesExpectedPositiveMissCount=0`；三个相邻负向对照在 11 张正样本上全部未命中（`positiveSamplesNegativeControlsAllMissCount=11`），`positiveSamplesAllExpectedWithNegControlsMissCount=11`。
+- **负样本结果（关键）**：5 张领取前负样本中没有任何一张出现“B/C/D三个正向同时命中”（`negativeSamplesAllThreePositiveHelpersHitCount=0`，`anyNegativeSampleAllThreePositiveHelpersHit=false`）；但**没有任何一张做到三个正向全部不命中**：`negativeSamplesNoPositiveHelperHitCount=0/5` = `0`，`negativeSamplesAnyPositiveHelperFalseHitCount=5/5`，其中单个或两个 Helper 误命中 `negativeSamplesSingleOrTwoPositiveHelperFalseHitCount=5/5`。三个负向对照在 5 张负样本上仍全部未命中（`negativeSamplesNegativeControlsAllMissCount=5/5`）。
+- **分 Helper 结论**：
+  - **B（强化生命文字）**：正样本 11/11 只读命中 `(611,176)`，负样本 5/5 真实未命中；B 的三个负向对照（B→C）在全部16张均未命中。在本批历史样本上 B 是唯一正负分离的单特征候选。
+  - **C（数字150）**：正样本 11/11 只读命中 `(637,215)`，但负样本 N3/N4/N5 三张 **误命中**为 `(612,231)`、`(611,223)`、`(612,220)`（均 `found=true,clicked=false` 且在 C region `[605,198,65,35]` 内），N1/N2 未命中；即 C 正向 Helper 在领取前“领取奖励”面板上也能匹配到白色笔画，单项特异性不足。
+  - **D（红宝石图标）**：正样本 11/11 命中 `(590,211)`，负样本 N1–N5 **5/5 全部误命中同一坐标 `(590,211)`**（`found=true,clicked=false`，在 D region `[580,205,20,20]` 内）；D 正向特征本身无法区分领取前/后。
+  - **相邻区域负向对照 B→C、C→B、D→A**：共48次（16张×3）全部真实 `found=false`，仍保持未命中；但这只证明相邻区域不串色，不代表对领取前状态有整体区分力。
+- **是否只看三特征AND组合**：如果只把 B∧C∧D 同时命中当作“领取后状态”，本批5张负样本因 B 全部未命中，组合结果恰好为0/5；但按任务书明确要求，**不能只看组合结果掩盖单项误命中**。C 在 3/5 负样本误命中、D 在 5/5 负样本误命中，必须如实记录为单项假阳性，因此不能判定为干净 `HISTORICAL_NEGATIVE_IMAGE_VALIDATION_PASS`。
+- **脚本原始 `finalStatus`：`PARTIAL_HISTORICAL_IMAGE_VALIDATION`**；脚本原始 `validationVerdict`：`NEEDS_CHANGES_SINGLE_OR_PARTIAL_HELPER_FALSE_HIT_ON_NEGATIVE_SAMPLE`。语义：离线流程/图片/96次调用全部完整有效，但C/D存在非目标状态单项误命中，当前 B/C/D 组合不能原样作为可靠的领取后奖励面板状态识别器，需要重新设计/筛选更具特异性的特征（任务书§5要求判为NEEDS CHANGES；枚举中用PARTIAL历史图片验证状态承载）。
+
+### 56.7 归档、清理与结论
+
+- **临时脚本清理**：执行后删除设备端 `/storage/emulated/0/botjs/mcp/phase-3449-post-claim-state-detector-historical-negative-image-validation.js`，复查 `NOT_FOUND`；原16张历史证据PNG保持设备端原样（执行前后SHA-256均一致），不提交任何原始截图副本到仓库。
+- **归档范围**：仅修改本报告追加第56节与证据 JSON 新增 `phase_3449_post_claim_state_detector_historical_negative_image_validation`；原有43个 `phase_*` 对象逐字段保持不变、总数升为44（归档脚本重载逐对象JSON相等校验 `old_history_equal=True`）；七个生产文件未改；未新增生产/测试脚本或截图副本到仓库；未打包 ZIP；证据 JSON 保留16张×6=96次调用完整原始结果与历史截图盘点元数据。
+- **边界**：本阶段仅针对已归档的5张领取前与11张领取后历史截图做离线只读交叉验证，不代表全屏唯一性、跨设备/跨分辨率/跨UI改版泛化、OCR已验证或整体奖励面板识别完成，更不构成任何游戏点击/输入/领奖授权。本阶段未操作游戏、未改变游戏状态、未点击、未输入、未OCR、未修改生产代码。结果不是 PASS：C/D 存在负样本单项误命中，当前组合不可直接投入作为状态识别器，等待 ChatGPT 独立复核并决定后续特征设计/筛选任务。
+- **建议后续方向（仅供 ChatGPT 架构决策，不擅自改生产）**：B 在历史正负样本上 11/11 命中且 5/5 未命中，可作为主要候选；C/D 当前正向 Helper 对领取前同名/相似UI（强化攻击力面板的红色图标/白色数字）误命中，需要更换为领取后独有的结构/区域/多点组合或增加其他负样本验证，而不是只依赖三特征 AND 掩盖单项假阳性。
+- GitHub 证据提交 SHA：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
