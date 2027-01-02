@@ -20799,7 +20799,7 @@
       "script_committed_to_repo": false,
       "device_script_deleted": true,
       "device_script_delete_check": "DELETED_OK",
-      "engine": "unknown",
+      "engine": "rhino",
       "status": "finished",
       "duration_ms": 2081,
       "console_count": 16,
