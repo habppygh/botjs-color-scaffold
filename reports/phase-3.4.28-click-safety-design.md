@@ -5742,3 +5742,90 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - **归档范围**：仅追加本报告第66节，并在证据 JSON 新增 key `phase_3459_target_game_launch_and_foreground_visual_confirmation`、顶层 revision 更新为 `3.4.59`；旧53个 `phase_*` 对象逐字段不变→新增第54个对象；七生产文件未改；未提交临时脚本、frame1.png本地副本、日志副本、统计文件或ZIP。
 - 清理：设备 `.p3459_tmp` 内 frame1.png、visual-gate.txt、result.json 已通过 MCP `files.delete recursive=true` 删除（`deleted=true`），随后 `files.stat` 返回 `exists=false/type=none/size=0`；`engines op=list` 返回 `count=0, executions=[]`；宿主工作区 `frame1.png` 仅作本地目视证据，不入库。
 - **GitHub 证据提交 SHA**：`32e90a927dd315de2b62ba4dbf9ed930ba437fe9`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/cb83dc943c69500ff6e20463c687c17dd1cd07ef...32e90a927dd315de2b62ba4dbf9ed930ba437fe9`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+
+## 67. Phase 3.4.60 — 主界面“领取奖励”单次点击与点击后奖励面板确认（G4 未命中，未发生点击）
+
+### 67.1 本阶段结论
+
+- **实质结果状态：`BLOCKED_CLAIM_REWARD_FIND_NOT_FOUND`；原始临时脚本记录的 `finalStatus=STOPPED_CAPTURE_OR_RUNTIME_ERROR`，`stopReason=G4 buttonTools.find 返回结构不完整`。** 需要明确披露：唯一设备执行 **executionId 36** 正常到达 G4，生产 `buttonTools.find(captured, CLAIM_REWARD_HELPER)` 只读调用恰好 1 次、无异常，原始返回 **`{"found":false,"clicked":false,"x":null,"y":null,"point":null}`** —— 这是一个有效的“未命中”返回结构（生产 `button.js` 未命中时固定 `point:null`）。临时脚本的 G4 校验顺序有缺陷：在判断 `found === true` 之前先要求 `pointPresent === true`，把有效未命中误判成“返回结构不完整”，因此写出的 `finalStatus` 是 `STOPPED_CAPTURE_OR_RUNTIME_ERROR`。按任务枚举，真实结果应为 **`BLOCKED_CLAIM_REWARD_FIND_NOT_FOUND`**。本归档如实保留原始脚本字段并给出实质分类；按“不重试”规则未重跑。
+- **安全结果**：G5–G9 全部未执行；`inputToolsCalls=0`、`gameActualClickAttempts=0`、`buttonToolsClickCalls=0`、`ocrCreateCalls=0`、`ocrDetectCalls=0`、`imagesClipCalls=0`、`ocrCropRecycleCalls=0`、`ocrSessionReleaseCalls=0`、点击后截图 0、`retryOrResupplementCalls=0`。**没有发生任何游戏点击，没有点击后截图，奖励面板未评估；也不存在“输入 API 返回 true”，因为 G8 从未到达。** 未启动/切换/关闭应用，未执行 main.js，无 ADB，未修改生产/Helper。
+- **唯一一次设备执行**：`executionId=36`、`scriptExecutionId=36`、name=`mcp_script`、engine=`rhino`、workingDirectory=`/storage/emulated/0/botjs/mcp`，MCP `engines op=run` 内联启动（waitForCompletion=false、captureConsole=true、maxConsoleLines=500）。脚本时间 `2027-01-02T08:47:06.543Z`→`2027-01-02T08:47:08.349Z`（时间差1.806秒；控制台结束 trace 1.835秒）。结束后 `engines.list` count=0。
+- **G0（通过）**：`currentPackage()=com.ninestudio.qycs.cn`、`currentActivity()=com.android.systemui.media.MediaProjectionPermissionActivity`，packageError=null；包名严格等于目标包名。未调用 launchGame/launchApp/app.launch，未切换应用。
+- **G1（通过）**：生产 `imageTools.ensureScreenCapture()` 调用恰好 1 次，返回 **true**、无异常。日志显示权限未授权→生产 auto.js 自动处理系统截图授权：找到授权按钮“立即开始”→点击结果 true→worker 干净退出（cancelSet=true/joined=true/isAlive=false/phase=DONE/clickDone=true/workerFinished=true）→弹窗消失确认2次查询（耗时247ms）→最终返回 true→权限门禁授权后复查通过。系统授权按钮自动点击属于任务允许的非游戏输入。
+- **G2（通过）**：授权后 `currentPackage()=com.ninestudio.qycs.cn` 严格匹配，`currentActivity()=com.android.systemui.media.MediaProjectionPermissionActivity`（仅诊断，不作为门禁），packageError=null。
+- **G3（通过）**：点击前 `imageTools.captureScreenOnce()` 调用 1 次（`08:47:08.058Z`→`08:47:08.059Z`，1ms），非空，尺寸 **720×1280**；`images.save()` 1 次返回 true，保存 `.p3460_tmp/before.png`，设备文件 **573414 bytes**，SHA-256 **`4d9c242ae0f3d793fd607b903cd7df430d243eec11f62eecb865a7355362efac`**；宿主经 MCP base64 拉回解码到本地 `WS\p3460\before.png`，bytes 与 SHA-256 完全一致。未对 `captureScreenOnce()` 返回 Image 调用 recycle。
+- **G4（生产 find 只读执行1次，未命中）**：对 G3 同一张截图调用 `buttonTools.find(captured, CLAIM_REWARD_HELPER)` 1 次，不传 options。日志 `[BUTTON] 原始 threshold: 10, 实际 threshold: 10`→`[IMAGE] 多点找色开始`→`[IMAGE] 多点找色未找到`；返回对象字段全部存在：`found=false`、`clicked=false`、`x=null`、`y=null`、`point=null`，无异常。未发生点击。由于临时脚本 G4 校验顺序缺陷（先检查 `pointPresent` 再检查 `found`），脚本进入“返回结构不完整”分支并写 `STOPPED_CAPTURE_OR_RUNTIME_ERROR`；实质结果按任务状态枚举为 `BLOCKED_CLAIM_REWARD_FIND_NOT_FOUND`。
+- **G5–G9（均未执行）**：OCR 裁剪/创建/detect 均 0 次；crop 与 ocrSession 从未创建，故 G6 `cropRecycle=NOT_ATTEMPTED`、`sessionRelease=NOT_ATTEMPTED`；G7 未评估；G8 `inputTools` 0 次；G9 未执行（无 sleep(5000)、无点击后包名/Activity、无 after.png、无 visual gate）。`errors=["main: Error: buttonTools.find 返回结构不完整"]`（临时脚本标签缺陷所致，不是生产 find 抛异常）。
+
+### 67.2 点击前新鲜截图目视核对（区分视觉事实与原因判断）
+
+- **视觉事实（宿主 Read 本地 `WS\p3460\before.png`）**：画面为目标游戏主界面，布局与 3.4.59 同一类：顶部资源条（金币3.78B/钻石250等）、关卡“普通1-3”和“点击挑战”、角色/史莱姆战斗区、下方“攻击力153.23 / Lv.5 / 强化15”“生命100 / Lv.1 / 强化7”、底部“角色/领地/副本/公会/召唤”。**右上任务卡当前显示“任务3 / 强化生命(1/5) / 150”，没有“领取奖励”金色标题，也没有右上角红点**；屏幕左上另有一个“奖励”宝箱图标（位置约在左侧，和右上任务卡不是同一控件）。画面最顶部有系统指针位置调试条（Pointer location），不覆盖搜索区域。离线裁剪固定区域 `[559,112,107,45]` 仅见“任务3”字样（本地 `before-region-offline.png`，仅供核对不入库）。**本轮未执行 OCR，上述文字均为宿主目视读取，不是 OCR 结果。**
+- **历史对照（视觉事实）**：Phase 3.4.37 历史主界面截图 `WS\p3437\main-ui-claim-reward.png` 右上任务卡为金色标题“领取奖励”+ 子项“强化攻击力(5/5)”+ 150 + 右上红点；历史 Helper 针对的是该“领取奖励”可见状态。
+- **未命中的合理解释（据此画面作出的判断）**：本轮新鲜截图右上任务卡处于未完成任务状态“任务3 强化生命(1/5)”，画面不存在历史 Helper 所匹配的“领取奖励”标题/红点控件，因此生产 `buttonTools.find` 返回 found=false 与画面状态差异一致；本轮没有点击权限去点“强化”“奖励”“点击挑战”或完成任务，未做任何尝试。下一步如何到达“领取奖励”可点状态需 ChatGPT 复核并另行授权。
+
+### 67.3 安全计数与清理
+
+- 计数：`tempInlineScriptExecutions=1`、`ensureScreenCaptureCalls=1`、`screenshotCaptureCalls=1`、`imagesSaveCalls=1`、`imagesClipCalls=0`、`buttonToolsFindCalls=1`、`findInternalHelperParseCalls=1`、`buttonToolsClickCalls=0`、`ocrCreateCalls=0`、`ocrDetectCalls=0`、`ocrCropRecycleCalls=0`、`ocrSessionReleaseCalls=0`、`inputToolsCalls=0`、`gameActualClickAttempts=0`、`currentPackageCalls=2`、`currentActivityCalls=2`、`secondFindOrOcrOrInput=0`、`gameAdbInput=0`、`gameLaunchOrSwitch=0`、`manualSecondLaunchCalls=0`、`productionCodeModified=0`、`helperThresholdRegionColorModified=0`、`mainJsExecuted=0`、`historyPngReadCalls=0`、`captureScreenImageRecycleCalls=0`、`retryOrResupplementCalls=0`、`manualRemedyCalls=0`、`postVisualOcrCalls=0`、`postVisualFindCalls=0`。
+- 清理：设备 `.p3460_tmp` 删除前仅含 `before.png`(573414 bytes) 与 `result.json`(7060 bytes)，无 crop.png / after.png / visual-ready.txt；已通过 MCP `files.delete recursive=true` 删除（`deleted=true`），随后 `files.stat` 返回 `exists=false/type=none/size=0`；`engines op=list` 返回 `count=0, executions=[]`；宿主工作区 `before.png` 仅作本地目视证据不入库。
+- 执行前静态门禁：基线 HEAD `27f297d2aa27198f07e4ff6e9c7823d86ccb694d`；七生产文件 SHA-256 全部与基线一致；临时脚本 `phase-3460-claim-reward-single-click.js` 45883 bytes，SHA-256=`1a46c7299cdb9f9ce6000f9c707a8d7fdf694c7d0be213cd7b5c18781336d352`；`node --check` 退出0；剥离注释后静态计数：`ensureScreenCapture` 1、`captureScreenOnce` 2、`buttonTools.find` 1、`buttonTools.click` 0、`inputTools` 1、`ocrSession.detect` 1、`ocrSession.release` 1、`crop.recycle` 1、`launchGame` 0、`app.launch*` 0、`sleep(5000)` 1、`sleep(250)` 1、`const` 0、`var` 0、箭头 0、模板反引号 0、main.js require 0、ADB字面 0；`all_static_gates_pass=true`。生产代码未修改，临时脚本缺陷不影响生产。
+
+### 67.4 执行36完整控制台日志（共39条）
+
+```text
+[2391] TRACE 开始运行[mcp_script]
+[2392] DEBUG [P3460] modules loaded=true method=relative_workspace ensure=function captureOnce=function find=function input=function ocrCreate=function save=function clip=function
+[2393] DEBUG [P3460] G0 prePackage=com.ninestudio.qycs.cn preActivity=com.android.systemui.media.MediaProjectionPermissionActivity packageError=null activityError=null
+[2394] DEBUG [P3460] G1 calling ensureScreenCapture() once
+[2395] DEBUG [IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次
+[2396] DEBUG [AUTO] 开始自动授权
+[2397] DEBUG [AUTO] 权限状态预检查: 未授权，进入自动授权流程
+[2398] DEBUG [AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）
+[2399] DEBUG [AUTO] 请求截屏权限
+[2400] DEBUG [AUTO] 找到授权按钮: 立即开始
+[2401] DEBUG [AUTO] 点击结果: true
+[2402] DEBUG [AUTO] worker 退出
+[2403] DEBUG [AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true
+[2404] DEBUG [AUTO] 子线程点击状态: true
+[2405] DEBUG [AUTO] 截屏权限请求成功
+[2406] DEBUG [AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2
+[2407] DEBUG [AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=61
+[2408] DEBUG [AUTO] CONFIRM_QUERY: index=2, elapsedMs=226, result=null, consecutiveNull=2, queryCostMs=21
+[2409] DEBUG [AUTO] 授权弹窗已消失确认: elapsedMs=247, queries=2, consecutiveNull=2, requiredConsecutiveNull=2
+[2410] DEBUG [AUTO] 最终截图权限复查: 已授权且返回有效对象
+[2411] DEBUG [AUTO] 最终返回: true
+[2412] DEBUG [IMAGE] 截图权限门禁: 授权后复查通过
+[2413] DEBUG [P3460] G1 ensureScreenCapture return=true exception=null
+[2414] DEBUG [P3460] G2 packageAfterPermission=com.ninestudio.qycs.cn activityAfterPermission=com.android.systemui.media.MediaProjectionPermissionActivity packageError=null activityError=null
+[2415] DEBUG [IMAGE] 截图成功
+[2416] DEBUG [P3460] G3 capture nonNull=true durationMs=1 error=null
+[2417] DEBUG [P3460] G3 size=720x1280 sizeOk=true
+[2418] DEBUG [P3460] G3 saveResult=true bytes=573414 sha256=4d9c242ae0f3d793fd607b903cd7df430d243eec11f62eecb865a7355362efac path=/storage/emulated/0/botjs/mcp/.p3460_tmp/before.png
+[2419] DEBUG [BUTTON] 原始 threshold: 10, 实际 threshold: 10
+[2420] DEBUG [IMAGE] 多点找色开始
+[2421] DEBUG [IMAGE] 多点找色未找到
+[2422] DEBUG [P3460] G4 find raw={"found":false,"clicked":false,"x":null,"y":null,"point":null} exception=null
+[2423] DEBUG [P3460] MARK_STATUS=STOPPED_CAPTURE_OR_RUNTIME_ERROR reason=G4 buttonTools.find 返回结构不完整
+[2424] DEBUG [P3460] G6 finally cropRecycle=NOT_ATTEMPTED sessionRelease=NOT_ATTEMPTED bothSucceeded=false
+[2425] DEBUG [P3460] ERROR: Error: buttonTools.find 返回结构不完整
+[2426] DEBUG [P3460] COUNTS={"tempInlineScriptExecutions":1,"ensureScreenCaptureCalls":1,"screenshotCaptureCalls":1,"imagesSaveCalls":1,"imagesClipCalls":0,"buttonToolsFindCalls":1,"findInternalHelperParseCalls":1,"buttonToolsClickCalls":0,"ocrCreateCalls":0,"ocrDetectCalls":0,"ocrCropRecycleCalls":0,"ocrSessionReleaseCalls":0,"inputToolsCalls":0,"gameActualClickAttempts":0,"currentPackageCalls":2,"currentActivityCalls":2,"secondFindOrOcrOrInput":0,"gameAdbInput":0,"gameLaunchOrSwitch":0,"manualSecondLaunchCalls":0,"productionCodeModified":0,"helperThresholdRegionColorModified":0,"mainJsExecuted":0,"historyPngReadCalls":0,"captureScreenImageRecycleCalls":0,"retryOrResupplementCalls":0,"manualRemedyCalls":0,"postVisualOcrCalls":0,"postVisualFindCalls":0}
+[2427] DEBUG [P3460] STRUCTURED_RESULT=<完整JSON见证据对象current_execution_36_console.entries>
+[2428] DEBUG [P3460] STATUS=STOPPED_CAPTURE_OR_RUNTIME_ERROR RESULT_WRITTEN=true CLICK_CALLS=0 FIND_CALLS=1 OCR_DETECT=0 ENSURE=1 CAPTURES=1
+[2429] TRACE 
+------------
+[mcp_script]运行结束，用时1.835000秒
+```
+
+- 完整39条（含 `STRUCTURED_RESULT` 全文）保存在证据对象 `current_execution_36_console.entries`；由 MCP `console op=tail scriptExecutionId=36 lines=500` 在结束后取得，首条 id=2391（开始运行），末条 id=2429（运行结束，用时1.835秒）。
+
+### 67.5 七个生产文件 SHA-256 前后对照（全部未改）
+
+- `main.js`：前 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 后 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 一致 `true`
+- `app.js`：前 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 后 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 一致 `true`
+- `auto.js`：前 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 后 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 一致 `true`
+- `image.js`：前 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 后 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 一致 `true`
+- `button.js`：前 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 后 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 一致 `true`
+- `input.js`：前 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 后 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 一致 `true`
+- `ocr.js`：前 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 后 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 一致 `true`
+
+- **归档范围**：仅追加本报告第67节，并在证据 JSON 新增 key `phase_3460_claim_reward_single_click_and_post_ui_confirmation`、顶层 revision 更新为 `3.4.60`；旧54个 `phase_*` 对象逐字段不变→新增第55个对象；七生产文件未改；未提交临时脚本、before.png本地副本、日志副本、统计文件或ZIP。
+- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
