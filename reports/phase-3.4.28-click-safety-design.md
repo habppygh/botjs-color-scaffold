@@ -3580,3 +3580,105 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 - 候选锚点为 `#473323`，9 个偏移点颜色与坐标见 43.6；候选未经 `buttonTools.find()` 命中验证，本阶段不测试命中、不点击。
 - GitHub 归档已提交，Compare：https://github.com/habppygh/botjs-color-scaffold/compare/c4e691d6e7311c6a1107876126fb6edc83336ec9...028b414162337d56c2464b61daae3f3dccf788cb。
 - 已停止设备操作，等待 ChatGPT 审核候选 Helper 及后续只读找色验证任务书。
+
+## 44. Phase 3.4.39 主界面“领取奖励”候选 Helper 单次只读找色验证（found=false 未命中，零点击，按任务书停止）
+
+### 44.1 归档前置修正与本阶段结论
+
+- **Phase 3.4.38 归档修正**：按 ChatGPT Phase 3.4.38 复核意见，仅修改报告 43.3 节目标索引 `index=12` → `index=13`（完整 OCR 数组第 14 项，从 0 起索引 13；JSON 的 `matchedItem.index` 为 13，无需修改）。提交 `15d6a701a4c201fd9de1e4fe48fa891e8897d257`（仅报告 1 行改动），Compare：https://github.com/habppygh/botjs-color-scaffold/compare/a1a03a937e717e9b5a9ce7363c360c2f2a04e576...15d6a701a4c201fd9de1e4fe48fa891e8897d257 。
+- **另说明**：上一轮聊天回报中误写的脚本起止时间不准确；归档报告/JSON 的时间字段一直使用实际设备/主机记录值，本阶段起以归档值为准，不再手抄估算时间。
+- **本阶段基线 HEAD**：`15d6a701a4c201fd9de1e4fe48fa891e8897d257`（生产文件与 JSON 未修改）。
+- **阶段结论**：**候选 Helper 单次只读找色验证失败（CLAIM_REWARD_HELPER_SINGLE_FIND_NOT_FOUND_FAIL）**。一次性临时脚本执行 **1 次**（无自动重试）：`executionId=15`、`scriptExecutionId=15`、engine `rhino`、`status=finished`、`durationMs=10270`、console `69` 条未截断、`resultReported=false`；脚本开始 `2027-01-02T05:01:54.382Z`、结束 `2027-01-02T05:02:03.870Z`（本地 console 时间 2027-01-02T13:01:54.228+08:00 → 2027-01-02T13:02:03.879+08:00）。
+- **链路结果**：`ensureScreenCapture()=true` → `captureScreenOnce()` 720×1280 保存成功 → 一次全屏 MLKitOCR 识别 34 项 → “领取奖励”严格唯一命中（index=13、confidence 0.6552734375、bounds `[574,126,652,144]`）→ 满足全部门禁后仅调用一次 `buttonTools.find(captured, candidateHelper)` → 原始返回 `{"found":false,"clicked":false,"x":null,"y":null,"point":null}` → 判定 `CANDIDATE_NOT_FOUND_FAIL`、`passed=false`，未进入坐标几何比较，按任务书记录失败并停止。
+- **严格边界**：未点击、未调用 `buttonTools.click()` / `inputTools()` / 任何游戏输入、未调用 `findMultiColors()` 或任何第二次找色、未改候选 Helper 参数、未重试、未自动补救、未修改生产代码/锁/无障碍、未执行 main.js、未 force-stop/清数据/卸载/重启。
+
+### 44.2 前后门禁、设备状态与截图
+
+- **前置门禁**：`p3439/pre-gate-result.json`，phase `3.4.39-pre`，`gate_pass=true`；七文件 SHA-256 全匹配；main.js 锁 `REAL_CLICK_ONCE_AUTHORIZED=false` 1 处/`=true` 0 处、`PREFLIGHT_ONLY=true` 1 处/`=false` 0 处、`inputTools(` 1 处（比较表达式行未计赋值）；ADB `topResumedActivity` 与 `ResumedActivity` 均为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405`；Bot.js 与 AutoJs6 均 Enabled 且 Bound。原始输出：`p3439/adb-top-before.txt`、`p3439/dumpsys-accessibility-before.txt`。
+- **后置门禁**：`p3439/post-gate-result.json`，phase `3.4.39-post`，`gate_pass=true`；七文件 SHA-256 全匹配且与前置一致；安全锁一致；ADB top 仍为游戏 t405；Bot.js 与 AutoJs6 仍均 Enabled 且 Bound。原始输出：`p3439/adb-top-after.txt`、`p3439/dumpsys-accessibility-after.txt`。
+- **前 ADB 只读截图**：`p3439/pre-ui.png`，720×1280，570370 bytes，SHA-256 `0abfbdce32b8cf4702dac10d5125c2beadfe5b4659c69bdfd32de65d8704cee9`；目视游戏主界面正在战斗动画，右上角有“领取奖励”面板。
+- **本次脚本截图**：`p3439/main-ui-claim-reward-helper-find.png`（设备端 `/storage/emulated/0/botjs/mcp/main-ui-claim-reward-helper-find-3439.png`），720×1280，618816 bytes，SHA-256 `76b62a5e4f8ee94da71e1f2a177b1c4a3011bd30035f3e86f9f2682517478344`；目视游戏主界面，右上角“领取奖励”，未含授权弹窗。
+- **后 ADB 只读截图**：`p3439/post-ui.png`，720×1280，575773 bytes，SHA-256 `1dec32faa714a77c131a9f9aaec3a6ed49876b86664409ed6d9f93c62327a98b`；目视仍为主界面。
+- **运行时字段如实记录**：脚本入口 `currentPackage()` 返回 `com.ninestudio.qycs.cn`，`currentActivity()` 返回 `com.android.systemui.media.MediaProjectionPermissionActivity`（与上一阶段运行时同类字段；系统截屏授权 Activity 在活动记录中）。随后 `ensureScreenCapture()` 返回 true，实际捕获图为上述 720×1280 游戏主界面，目视无弹窗；ADB 前后门禁 top 均为游戏 AppActivity。该字段未修改、未隐瞒。
+
+### 44.3 单次 OCR 完整结果（34 项）
+
+- 全屏原图 OCR，未裁剪，detect 一次，共 **34 项**；OCR session 释放 `RELEASED_OK`。
+- **目标严格唯一命中**：text=`领取奖励`，index=13，confidence=0.6552734375，bounds `{"left":574,"top":126,"right":652,"bottom":144}`（宽 78、高 18）。本轮 bounds 来自本轮 OCR，不是复用 3.4.38 或 3.4.37 坐标。
+
+| # | text | confidence | bounds [left,top,right,bottom] |
+|---:|---|---:|---|
+| 0 | 0:0 | 0.5286458134651184 | [244,0,267,20] |
+| 1 | X:0.0 | 0.500781238079071 | [95,1,180,22] |
+| 2 | dY | 0.314453125 | [206,1,231,20] |
+| 3 | Xv: | 0.3424479067325592 | [284,3,337,23] |
+| 4 | 0.0 | 0.5234375 | [345,3,375,23] |
+| 5 | Prs: | 0.8623046875 | [509,3,545,23] |
+| 6 | 0.0 | 0.8294270634651184 | [552,3,577,23] |
+| 7 | Size: | 0.8570312261581421 | [613,5,654,20] |
+| 8 | 1.0 | 0.8216145634651184 | [662,5,686,20] |
+| 9 | Yw0.0 | 0.5546875 | [399,6,467,23] |
+| 10 | O3.56B | 0.5247395634651184 | [117,21,248,40] |
+| 11 | 普通-8@ | 0.29296875 | [262,83,441,117] |
+| 12 | VIPU | 0.6201171875 | [29,99,84,118] |
+| 13 | 领取奖励 | 0.6552734375 | [574,126,652,144] |
+| 14 | 强化攻击力(6/5) | 0.5308593511581421 | [534,163,692,186] |
+| 15 | BJ | 0.91796875 | [8,189,65,220] |
+| 16 | h150 | 0.5693359375 | [603,209,658,228] |
+| 17 | 点击挑战 | 0.7919921875 | [315,233,406,254] |
+| 18 | 活动 | 0.36328125 | [638,401,708,431] |
+| 19 | BJ | 0.623046875 | [674,666,720,687] |
+| 20 | 自动 | 0.869140625 | [38,696,83,718] |
+| 21 | 253.23 | 0.890625 | [283,794,432,825] |
+| 22 | 攻击力 | 0.2356770783662796 | [181,868,263,900] |
+| 23 | 强化 | 0.33984375 | [541,875,596,905] |
+| 24 | 153.23 | 0.7942708134651184 | [182,907,285,937] |
+| 25 | O15 | 0.56640625 | [540,909,595,931] |
+| 26 | Lv.5 | 0.3798828125 | [59,922,103,944] |
+| 27 | 生命 | 0.404296875 | [182,993,238,1022] |
+| 28 | 强化 | 0.1640625 | [541,999,596,1028] |
+| 29 | 100 | 0.6302083134651184 | [182,1030,237,1060] |
+| 30 | 7 | 0.57421875 | [545,1032,589,1053] |
+| 31 | Lv.) | 0.3955078125 | [61,1046,100,1067] |
+| 32 | 角色 | 0.36328125 | [48,1235,103,1259] |
+| 33 | 召唤 | 0.22265625 | [623,1235,674,1258] |
+
+### 44.4 唯一一次 `buttonTools.find()` 原始返回与判定
+
+- **候选 Helper 原文（逐字未改）**：
+```
+"#473323",[[-20,-4,"#473323"],[18,-4,"#463222"],[-10,6,"#e9d373"],[12,6,"#473323"],[30,4,"#edd874"],[36,-11,"#473323"],[-30,8,"#473323"],[60,14,"#857926"],[-50,30,"#cab564"]],{region:[520,104,192,68],threshold:[26]}
+```
+- **调用次数**：`buttonTools.find` 1 次（最大允许 1）；`findMultiColors` 直接/补测 0 次；未传 options，未覆盖 threshold；解析/搜索 region `[520,104,192,68]`、threshold `26` 均由候选原文提供。
+- **原始返回值类型**：`object`；**原始 JSON**：`{"found":false,"clicked":false,"x":null,"y":null,"point":null}`。
+- **字段逐项**：`found=false`、`clicked=false`、`x=null`、`y=null`、`point=null`；`rawException=null`；字段均存在（`fieldsPresent` 全 true）。
+- **坐标几何比较**：未执行（`attempted=false`）；因 `found=false` 且 x/y/point 为 null，按任务书直接短路判失败，不构造坐标。若未来误报 found=true，位置门禁仍要求 `bounds.left <= x <= bounds.right && bounds.top <= y <= bounds.bottom`。
+- **判定**：`CANDIDATE_NOT_FOUND_FAIL`，`passed=false`，原因 `found!=true`；未调整 threshold、未扩大 region、未改偏移颜色、未二次查找、未补测、未重试。
+- **结论边界**：仅说明该候选 Helper 在本轮新鲜截图、单次只读 find 条件下未命中；不代表主界面不存在其他可用 Helper，也不授权点击“领取奖励”。
+
+### 44.5 资源释放与安全计数
+
+- **资源释放**：OCR session `RELEASED_OK`；未创建任何 `images.clip()` 裁剪图（`clipCreated=false`、状态 `NOT_CREATED`）；`captureScreenOnce()` 原图未手动 recycle（`captureRecycled=false`）；释放 errors=[]；脚本 errors=[]。
+- **安全计数**：
+| 项目 | 实际 | 允许 |
+|---|---:|---:|
+| 临时脚本执行 | 1 | 1 |
+| OCR detect | 1 | 1 |
+| buttonTools.find | 1 | 最多 1 |
+| 游戏输入 / 点击 | 0 | 0 |
+| inputTools | 0 | 0 |
+| buttonTools.click | 0 | 0 |
+| findMultiColors / 补测 | 0 | 0 |
+| 游戏 ADB input | 0 | 0 |
+| 自动重试 | 0 | 0 |
+| 生产代码修改 / main.js 执行 | 0 | 0 |
+| force-stop / 清数据 / 卸载 / 重启 / 无障碍设置修改 | 0 | 0 |
+| images.clip 创建 / recycle | 0 / 0 | 0 |
+- **临时脚本清理**：设备端 `/storage/emulated/0/botjs/mcp/phase-3439-claim-reward-helper-find-validation.js` 已删除，ADB 检查返回 `DELETED_OK`；工作区临时脚本不提交仓库；未提交门禁/辅助脚本；仅修改报告和 JSON。
+- **归档完整性**：JSON 新增 `phase_3439_claim_reward_helper_readonly_find_validation`，revision `3.4.39`，历史 33 个 `phase_*` 对象（含 3.4.38）逐字段保持原样，总 34 个。
+
+### 44.6 停止状态与待审核
+
+- 本阶段按任务书在唯一一次 find 返回 found=false 后立即判定失败并停止；设备已无进一步操作，游戏仍在主界面。
+- 已提交证据并停止，等待 ChatGPT 复核失败结果并决定下一步（例如是否重新采样/更换候选或设计其他只读验证）；本阶段未获任何点击授权。
+- GitHub 归档 Compare：https://github.com/habppygh/botjs-color-scaffold/compare/15d6a701a4c201fd9de1e4fe48fa891e8897d257...FINAL_HEAD_PENDING 。
