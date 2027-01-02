@@ -5658,4 +5658,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 - 同时核对 Git Blob SHA 将由 ChatGPT 独立复核；本阶段仅新增报告第65节和证据 JSON 新对象，顶层 revision 更新至 `3.4.58`，旧 52 个 `phase_*` 对象逐字段不变→新增第 53 个对象。未提交临时脚本、截图、日志副本、统计文件或 ZIP。
 - **声明**：本阶段设备执行次数 **0**，设备输入次数 **0**，未调用任何设备执行/文件/控制台工具，未启动/切换/关闭游戏或 Bot.js，未 captureScreen/images.save/buttonTools.find/click/inputTools/OCR/ADB/系统权限操作，未修改七个生产文件或 B Helper/threshold/region/颜色点，未重跑 Phase 3.4.57。
-- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+- **GitHub 证据提交 SHA**：`3cb0ef8968ab36ec6b95f6d10525145659efcb01`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/f2b61a34b5944e37386bc964d459a33cccc8a713...3cb0ef8968ab36ec6b95f6d10525145659efcb01`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
