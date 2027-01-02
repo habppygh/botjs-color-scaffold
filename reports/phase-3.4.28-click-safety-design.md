@@ -5304,3 +5304,80 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - **归档范围**：仅追加本报告第60节与证据 JSON 新 key `phase_3453_b_candidate_roi_exact_rgb_spatial_uniqueness_audit`；旧47个 `phase_*` 对象逐字段不变 → 总数48；`revision=3.4.53`；七生产文件未改；JSON保存22张SHA/尺寸核验、B Helper原文、每张完整锚点匹配坐标列表（493×12/0×10）与完整六点组合匹配坐标、边界/方法、汇总、安全计数、前后生产SHA；未提交临时Python脚本/PNG副本/临时统计/ZIP。
 - **结论边界**：当前22张历史图中正样本12/12六点精确组合唯一匹配(611,176)、负样本10/10零组合匹配，但这只是当前图集上的精确RGB空间结果，不能证明跨设备/分辨率/UI改版/字体抗锯齿/动态背景鲁棒性、真实 threshold/findMultiColors 行为、生产误报率或长期稳定性；不授权设备操作、真实点击/输入/OCR/领奖/生产集成。
 - **GitHub 证据提交 SHA**：`8ea6f4ac29b8870f6b7b95d8c32e6a13ff4e6ec0`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/1d2940dcae6f95012175e4e374fd2c64e336de6a...8ea6f4ac29b8870f6b7b95d8c32e6a13ff4e6ec0`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+
+---
+
+## 61. Phase 3.4.54 B Helper 历史 PNG 的 Bot.js Rhino 原生查找链验证
+
+### 61.1 结论（最终以 ChatGPT 独立复核为准）
+
+- **阶段状态**：`B_RHINO_NATIVE_FIND_MATCHED_HISTORICAL_RESULTS`；`validationVerdict=ALL_22_NATIVE_FINDS_RETURNED_EXPECTED_HISTORICAL_AND_OFFLINE_RESULTS_CLICKED_FALSE`。本阶段仅验证第一代 Rhino 生产 `buttonTools.find()` 对22张历史原始PNG的原生查找链，不构成生产可靠性验收。
+- **核心结果（attempt2 / executionId 31）**：在 Bot.js Pro 1.0.5 / Rhino 离线临时脚本中，对22张已核验原始完整PNG每张恰好调用一次 `buttonTools.find(img, B_HELPER_RAW)`，总计 **22次调用、22次返回、0异常、0重试**；全部 `clicked=false`（`clicked=true` 计数0），结果结构22/22合法，`images.read` 22/22成功、`img.recycle()` 22/22成功；`buttonTools.click()`/`inputTools()`/`captureScreen()`/`ensureScreenCapture()`/OCR/ADB/Node第二代均为0；没有游戏输入或生产代码修改。
+- **正负样本对照**：正样本 **12/12** `found=true, x=611, y=176, clicked=false, point={611.0, 176.0}`；负样本 **10/10** `found=false, clicked=false, x=null, y=null, point=null`。与历史归档 B 查找结果 **22/22** 同向一致；与 Phase 3.4.53 离线精确 RGB 空间扫描结果 **22/22** 同向一致。
+- **诚实披露两次设备 Rhino 执行**：
+  - **attempt1 / executionId 30（测试脚本前置指纹逻辑失败，未接触测试对象）**：脚本加载生产 `button.js`/`image.js` 并成功调用生产 `imageTools.parseHelperFormat(B_HELPER_RAW)`（解析配置匹配期望=true），但测试脚本自写的辅助函数 `sha256Text()` 因对 Rhino JS String 直接调用 `.getBytes("UTF-8")` 返回 null，导致额外加入的 Helper 文本 SHA 指纹校验得到 `sha256Before=null`，脚本按保守门禁输出 `STOPPED_STATIC_SAFETY_GATE_FAILED`。该次 `imagesReadCalls=0`、`buttonToolsFindCalls=0`、preflight 0条、samples 0条，未读取任何PNG、未解码、未调用任何 find/点击/输入。失败证据完整保留，测试脚本 SHA-256=`f1fec025af7bfd9af2becb8093a7e8a6f982f0829adc35add35c56bf7fed9172`。
+  - **attempt2 / executionId 31（修正测试脚本辅助函数后的唯一真实查找执行）**：将辅助函数修正为 `new java.lang.String(String(text)).getBytes("UTF-8")` 后覆盖上传同一临时脚本名并执行；`parseHelperFormat` 配置匹配=true，`sha256Before=sha256After=9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60`，`unchangedStringAfterCalls=true`。全部22次 `buttonTools.find()` 仅发生在 attempt2；每张图恰好一次，未对任何图重复查找、未因结果重试、未补点。测试脚本 SHA-256=`078e113c140a92716168eaf7254d419039d41bc3ad5eb3e372a4d588a916ffe7`。
+
+### 61.2 输入、MCP 传输与设备端完整性预检
+
+- **基线**：`70dae9b6761be61c283919879400036eec5d0ff6`。输入为 Phase 3.4.53 同一批22张历史原始完整 PNG：正样本 P1–P11、SP1 共12张；负样本 N1–N5、SN1–SN5 共10张；720×1280；22个唯一SHA-256。
+- **原图取得方式（不使用ADB）**：设备 MCP 工作区 `/storage/emulated/0/botjs/mcp` 中已有16张历史原始PNG（N1–N5、P1–P11）直接作为原始对象使用，执行前后未修改、未删除。另6张补充原图（SN1–SN5、SP1）设备工作区原不存在，经 MCP 文件能力 `files.write` 将主机原始PNG字节的 Base64 文本暂存到 `.p3454_tmp/<ID>.b64`（6次写入均 `written=true`），再由临时 Rhino 脚本以 `android.util.Base64.decode` 解码并通过 `java.nio.file.Files.write` 写到 `.p3454_tmp/p3454-<ID>.png`（6次解码/写入成功）。
+- **传输校验**：6张上传前主机字节数与SHA-256均与Phase 3.4.53清单一致，Base64字符数分别为 SN1 808132、SN2 791284、SN3 744540、SN4 783256、SN5 775440、SP1 756604；设备脚本预检解码后文件字节数分别为 606097、593463、558404、587440、581580、567453，SHA-256全部精确匹配。
+- **设备端预检（任何 find 调用之前）**：22/22 文件存在、字节数与 SHA-256 全部精确匹配（`preflightUnavailableCount=0`、`preflightErrorCount=0`）；随后 `images.read()` 读取并检查实际 Image 尺寸均为720×1280，22/22通过。未裁剪/缩放/重新压缩/替换/保存任何图片。
+
+### 61.3 执行前静态门禁（PASS）
+
+- **生产查找链**：`button.js` `findButton` 定义于第115行，调用 `imageTools.findMultiColors(...)` 于第128行；命中返回第144行 `{found:true, clicked:false, x:point.x, y:point.y, point:point}`，未命中返回第143行附近 `{found:false, clicked:false, x:null, y:null, point:null}`；`findButton` 函数体内无 `inputTools()`、无 `click()` 调用。独立函数 `clickButton` 始于第160行，唯一 `inputTools(result.x, result.y)` 调用在第170行。
+- **底层实现**：`image.js` `findMultiColors` 定义于第183行，经输入校验后在第194行调用原生 `images.findMultiColors(img, firstColor, colors, options)`；`parseHelperFormat` 定义于第472行（格式2解析始于第361行）并通过 `module.exports` 导出。`input.js` 第6行仅导出坐标点击函数，内部 `click(x,y)` 无顶层执行。
+- **Helper 原文与解析**：从基线 Git 归档对象 `phase_3450_b_single_helper_extended_historical_validation.helper_definitions_two_fixed[0].helperRaw` 逐字读取并与任务书原文比对一致（SHA-256 `9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60`）：`"#ffffff",[[8,-1,"#ffffff"],[7,-6,"#ffffff"],[8,2,"#ffffff"],[-3,0,"#ffffff"],[11,-2,"#ffffff"]],{region:[540,155,150,40],threshold:[10]}`。生产 `imageTools.parseHelperFormat(B_HELPER_RAW)` 实际返回：`firstColor="#ffffff"`、5个偏移 `[[8,-1,"#ffffff"],[7,-6,"#ffffff"],[8,2,"#ffffff"],[-3,0,"#ffffff"],[11,-2,"#ffffff"]]`、`region=[540,155,150,40]`、`threshold=10`、`meta.format="autojs"`；与期望完全一致，测试脚本调用前后 Helper 字符串 SHA-256 不变。
+- **零点击隔离**：测试临时脚本仅 `require("./button.js")` 与 `require("./image.js")`，不 require/不执行 `main.js`；不调用 `buttonTools.click()`、`inputTools()`、`captureScreen()`、`ensureScreenCapture()`、OCR、Node API、第二代引擎。静态扫描临时脚本实际 `buttonTools.find(img, B_HELPER_RAW)` 调用点仅1处、`buttonTools.click(` 0处、`inputTools(` 0处、`captureScreen(` 0处、`ensureScreenCapture(` 0处、OCR调用0处。
+- **静态检查**：11/11 项通过；设备引擎 `engines.run_file` 以 `engine=rhino` 执行，无 ADB。
+
+### 61.4 逐图原生查找结果（22次调用，来源路径/预检字节与SHA均写入证据JSON）
+
+| 序 | 样本 | 类型 | 图片来源 | 字节数/SHA核验 | 调用/返回 | found | clicked | x | y | point | 归档B一致? | 3.4.53离线一致? | read/recycle |
+|---:|---|---|---|---|---|---:|---|---:|---:|---|---|---|---|
+| 1 | N1 | 负/领取前 | 工作区既有原图 | 573669 / 901dfbb19dcf…1971232e | 1/true | false | false | null | null | null | true | true | true/true |
+| 2 | N2 | 负/领取前 | 工作区既有原图 | 584107 / a2246cfe7fc4…89d2edf0 | 1/true | false | false | null | null | null | true | true | true/true |
+| 3 | N3 | 负/领取前 | 工作区既有原图 | 554312 / d1530711c044…4ed6b71a | 1/true | false | false | null | null | null | true | true | true/true |
+| 4 | N4 | 负/领取前 | 工作区既有原图 | 573318 / 9c56af27502d…e0c71603 | 1/true | false | false | null | null | null | true | true | true/true |
+| 5 | N5 | 负/领取前 | 工作区既有原图 | 586816 / 45fc91cb4566…67d64810 | 1/true | false | false | null | null | null | true | true | true/true |
+| 6 | SN1 | 负/领取前 | MCP传输→临时PNG | 606097 / 1006ae1b75dc…c3e75e3e | 1/true | false | false | null | null | null | true | true | true/true |
+| 7 | SN2 | 负/领取前 | MCP传输→临时PNG | 593463 / a978d8d9b2c2…3b395e5f | 1/true | false | false | null | null | null | true | true | true/true |
+| 8 | SN3 | 负/领取前 | MCP传输→临时PNG | 558404 / 2fe007869579…ee23e508 | 1/true | false | false | null | null | null | true | true | true/true |
+| 9 | SN4 | 负/领取前 | MCP传输→临时PNG | 587440 / b2d1e456d4ca…8dca2d1b | 1/true | false | false | null | null | null | true | true | true/true |
+| 10 | SN5 | 负/领取前 | MCP传输→临时PNG | 581580 / d081f922ffe0…920d9a25 | 1/true | false | false | null | null | null | true | true | true/true |
+| 11 | P1 | 正/领取后 | 工作区既有原图 | 584239 / 8feb8d9ed9b4…fde51d6c | 1/true | true | false | 611 | 176 | {611.0, 176.0} | true | true | true/true |
+| 12 | P2 | 正/领取后 | 工作区既有原图 | 592755 / 08d012ca93ab…4ba6b495 | 1/true | true | false | 611 | 176 | {611.0, 176.0} | true | true | true/true |
+| 13 | P3 | 正/领取后 | 工作区既有原图 | 604680 / 6a589ad655e7…d7b56808 | 1/true | true | false | 611 | 176 | {611.0, 176.0} | true | true | true/true |
+| 14 | P4 | 正/领取后 | 工作区既有原图 | 578685 / 9a42d6c73b25…65052ec1 | 1/true | true | false | 611 | 176 | {611.0, 176.0} | true | true | true/true |
+| 15 | P5 | 正/领取后 | 工作区既有原图 | 613642 / fbff72e3b84d…97e7d8e6 | 1/true | true | false | 611 | 176 | {611.0, 176.0} | true | true | true/true |
+| 16 | P6 | 正/领取后 | 工作区既有原图 | 612010 / f316b16e664c…c0569b8e | 1/true | true | false | 611 | 176 | {611.0, 176.0} | true | true | true/true |
+| 17 | P7 | 正/领取后 | 工作区既有原图 | 586704 / d07f30bb122c…a56adc9f | 1/true | true | false | 611 | 176 | {611.0, 176.0} | true | true | true/true |
+| 18 | P8 | 正/领取后 | 工作区既有原图 | 604815 / 1889f249fc48…3b445a79 | 1/true | true | false | 611 | 176 | {611.0, 176.0} | true | true | true/true |
+| 19 | P9 | 正/领取后 | 工作区既有原图 | 584826 / 4b9d08033188…b76406f8 | 1/true | true | false | 611 | 176 | {611.0, 176.0} | true | true | true/true |
+| 20 | P10 | 正/领取后 | 工作区既有原图 | 582316 / 86bdc3d05861…9a72cf45 | 1/true | true | false | 611 | 176 | {611.0, 176.0} | true | true | true/true |
+| 21 | P11 | 正/领取后 | 工作区既有原图 | 582312 / 579b75dc444d…8f14e70b | 1/true | true | false | 611 | 176 | {611.0, 176.0} | true | true | true/true |
+| 22 | SP1 | 正/领取后 | MCP传输→临时PNG | 567453 / 15a2cf06e022…85455fa8 | 1/true | true | false | 611 | 176 | {611.0, 176.0} | true | true | true/true |
+
+### 61.5 汇总、运行时日志与安全计数
+
+- **调用预算与结果汇总**：总图22（正12/负10）；`buttonTools.find` 调用22、返回22、异常0；`clicked=true` 0、结构非法0；正样本 `found=true` 12/12且全部 `(611,176)`、`clicked=false` 12/12；负样本 `found=false` 10/10、`found=true` 0/10；与历史归档一致22/22；与Phase3.4.53离线精确扫描一致22/22；`imagesReadSuccess=22`、`imageRecycleSuccess=22`。
+- **真实运行日志交叉证据（executionId 31，console 91行）**：`[BUTTON] 原始 threshold: 10, 实际 threshold: 10` 出现 **22** 次；`[IMAGE] 多点找色开始` **22** 次；`[IMAGE] 多点找色找到坐标: (611, 176)` **12** 次；`[IMAGE] 多点找色未找到` **10** 次；`[P3454] SAMPLE` 22行逐图记录 found/clicked/x/y/point/read/recycle 与结构化JSON一致。生产日志表明实际 threshold 10 且 `findButton` 确已进入 `imageTools.findMultiColors`。
+- **安全计数（attempt2 实际查找执行）**：`buttonTools.find` 22、返回22、异常0、重试0；`images.read` 22、`img.recycle` 22；MCP Base64解码6、临时PNG写入6；`buttonTools.click` 0、`inputTools` 0、直接 `imageTools.findMultiColors` 0、原生 `images.findMultiColors` 直接调用0（仅经生产 `buttonTools.find` 内部）、`captureScreen` 0、`ensureScreenCapture` 0、OCR 0、ADB 0、Node API 0、第二代引擎0、自动重试0、游戏点击/输入0、生产修改0、main.js执行0、ZIP创建0、Helper变更0。加上 attempt1（读图0/find0/点击输入0），设备端临时脚本执行共2次（exec30前置门禁失败、exec31真实查找），22次 find 全部且仅在 exec31。
+- **清理验证**：执行后通过 MCP `files.delete` 删除本次创建的 `.p3454_tmp`（recursive=true，返回 `deleted=true`，内含6个 `.b64` 暂存文本与6个解码临时PNG）和临时测试脚本（返回 `deleted=true`）；随后 `files.stat` 两者均 `exists=false`，根目录 `files.list` 2000条上限列出103项，不含 `.p3454_tmp` 或测试脚本，无任何名称含 `p3454` 的条目；`engines.list` 返回 `count=0`。执行前已存在的16张历史原始PNG不属于本次临时副本，未删除/未修改。
+
+### 61.6 生产文件哈希与归档范围
+
+- **七个生产文件执行/归档前后SHA-256**（全部与基线一致，Git Blob SHA预期复核由ChatGPT独立执行）：
+
+  - `main.js`：前 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 后 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 一致 `true`
+  - `app.js`：前 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 后 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 一致 `true`
+  - `auto.js`：前 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 后 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 一致 `true`
+  - `image.js`：前 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 后 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 一致 `true`
+  - `button.js`：前 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 后 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 一致 `true`
+  - `input.js`：前 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 后 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 一致 `true`
+  - `ocr.js`：前 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 后 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 一致 `true`
+- **归档范围**：仅追加本报告第61节，并在证据 JSON 新增 key `phase_3454_b_helper_rhino_historical_png_native_find_validation`、更新顶层 revision 元数据至 `3.4.54`；旧48个 `phase_*` 对象逐字段不变 → 新增第49个对象；七生产文件未改；未提交临时PNG、Base64暂存文本、临时测试脚本、临时统计文件或ZIP。JSON保留22张原始清单/SHA、MCP 6张上传元数据、设备端22条预检记录、静态门禁、attempt1失败证据、attempt2逐图22条完整返回与比较、控制台证据、清理验证、安全计数、生产文件前后SHA。
+- **结论边界**：本阶段证明的是当前22张历史原始PNG上，Bot.js Pro 1.0.5 第一代 Rhino 生产 `buttonTools.find(img, rawHelper)`（生产解析原文、threshold 10）返回结果与历史归档及 Phase 3.4.53 离线精确 RGB 空间结果同向一致，且 `clicked` 恒为 false、无输入。该结果不代表跨状态/跨设备/分辨率/UI改版/字体抗锯齿/动态背景的生产可靠性，不授权真实点击、输入、OCR、领奖、强化、游戏操作或生产集成；后续授权以 ChatGPT 独立复核与下一阶段任务书为准。
+- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。

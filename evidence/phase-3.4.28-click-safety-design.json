@@ -1,13 +1,13 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.53",
-  "revision_name": "B候选全ROI精确RGB空间唯一性离线审计（22张历史完整PNG；合法锚点域543..678×161..192共4352候选/张；正样本锚点纯白493/张非唯一、六点完整组合唯一1/张(611,176)12/12；负样本锚点0、完整组合0/10；无其他组合位置；仅离线精确RGB扫描，不构成生产可靠性）",
-  "previous_revision": "3.4.52",
-  "previous_revision_name": "B候选像素采样点原始RGB分布离线审计（22张历史完整PNG=12正+10负；B Helper原文读取；6采样点=锚点(611,176)+5偏移；正样本72/72精确255,255,255、负样本0/60白且每点组内固定；6/6点明显分离/无完整RGB重叠但每组6点向量仅1种、组内零离散；仅离线分析完成，不构成生产可靠性）",
-  "previous_status": "B_RGB_DISTRIBUTION_ANALYSIS_COMPLETE_PENDING_REVIEW",
+  "revision": "3.4.54",
+  "revision_name": "B Helper历史PNG的Bot.js Rhino原生查找链验证（22张历史原始PNG；MCP传输6张缺失原图并暂存解码；每张恰好1次buttonTools.find共22次返回22、异常0、clicked=true 0；正样本12/12 found=true(611,176)、负样本10/10 found=false；与历史归档及3.4.53离线结果22/22同向；仅查找链验证非生产可靠性）",
+  "previous_revision": "3.4.53",
+  "previous_revision_name": "B候选全ROI精确RGB空间唯一性离线审计（22张历史完整PNG；合法锚点域543..678×161..192共4352候选/张；正样本锚点纯白493/张非唯一、六点完整组合唯一1/张(611,176)12/12；负样本锚点0、完整组合0/10；无其他组合位置；仅离线精确RGB扫描，不构成生产可靠性）",
+  "previous_status": "B_ROI_EXACT_RGB_SPATIAL_AUDIT_COMPLETE_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "B_ROI_EXACT_RGB_SPATIAL_AUDIT_COMPLETE_PENDING_REVIEW",
-  "verdict_scope": "OFFLINE_HISTORICAL_PNG_EXACT_RGB_SPATIAL_SCAN_ONLY_NO_DEVICE_NO_ADB_NO_SCRIPT_NO_OCR_NO_CLICK_NO_THRESHOLD_SIMULATION_NO_PRODUCTION_CHANGE_PENDING_REVIEW",
+  "status": "B_RHINO_NATIVE_FIND_MATCHED_HISTORICAL_RESULTS_PENDING_REVIEW",
+  "verdict_scope": "BOTJS_RHINO_NATIVE_BUTTON_FIND_HISTORICAL_PNG_ONLY_VIA_PRODUCTION_CHAIN_NO_GAME_NO_CAPTURE_NO_CLICK_NO_INPUT_NO_OCR_NO_PRODUCTION_CHANGE_PENDING_REVIEW",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
     "note": "Phase 3.4.29 PASS 基线；本阶段仅 ADB 只读观察 60 秒前后状态，不运行任何脚本、不输入、不修改生产代码"
@@ -139349,6 +139349,3517 @@
       "total_six_point_combo_match_entries": 12,
       "positive_combo_unique_count": 12,
       "negative_combo_any_match_count": 0,
+      "production_files_after_archive_all_unchanged": true,
+      "status_enum_allowed_only": true
+    }
+  },
+  "phase_3454_b_helper_rhino_historical_png_native_find_validation": {
+    "phase": "3.4.54",
+    "name": "B Helper历史PNG的Bot.js Rhino原生查找链验证（22张历史原始完整PNG；每张一次buttonTools.find共22次；正12/12 found=true(611,176)、负10/10 found=false、clicked全false；B_RHINO_NATIVE_FIND_MATCHED_HISTORICAL_RESULTS，仅查找链验证非生产可靠性）",
+    "status": "B_RHINO_NATIVE_FIND_MATCHED_HISTORICAL_RESULTS",
+    "archive_status": "B_RHINO_NATIVE_FIND_MATCHED_HISTORICAL_RESULTS_PENDING_REVIEW",
+    "validation_verdict": "ALL_22_NATIVE_FINDS_RETURNED_EXPECTED_HISTORICAL_AND_OFFLINE_RESULTS_CLICKED_FALSE",
+    "baseline_head": "70dae9b6761be61c283919879400036eec5d0ff6",
+    "authorization_basis": {
+      "task": "Phase 3.4.54 — B Helper 历史 PNG 的 Bot.js Rhino 原生查找链验证",
+      "baseline_head": "70dae9b6761be61c283919879400036eec5d0ff6",
+      "allowed": [
+        "MCP files.write temporarily place original PNGs into MCP workspace",
+        "images.read historical PNG",
+        "one production buttonTools.find(img, helperRaw) per image total 22",
+        "record actual returned fields",
+        "img.recycle()",
+        "delete temporary PNGs and test script after execution"
+      ],
+      "explicitly_forbidden": [
+        "ADB commands",
+        "launch/switch/operate game",
+        "captureScreen/new screen capture permission",
+        "buttonTools.click/inputTools",
+        "OCR",
+        "modify production/Helper/threshold/region/offset",
+        "add production code/framework/abstraction",
+        "commit temp PNG/script/stats/ZIP"
+      ],
+      "compliance_note": "无ADB；无游戏启动/切换/操作；无截图/点击/输入/OCR；未修改生产文件或Helper配置；仅MCP files.write传输、engines.run_file执行临时Rhino脚本、files.delete清理；未提交任何临时文件。"
+    },
+    "execution_environment": {
+      "mcp_endpoint_transport": "http://127.0.0.1:19637/mcp (local Bot.js MCP HTTP)",
+      "mcp_client_name": "verify-agent",
+      "botjs_version": "Bot.js Pro 1.0.5 / Rhino (第一代)",
+      "device_workspace": "/storage/emulated/0/botjs/mcp",
+      "adb_used": false
+    },
+    "helper": {
+      "raw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+      "raw_sha256": "9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60",
+      "exact_match_archived_phase3450_and_task_text": true,
+      "parsed_config_from_production_parseHelperFormat": {
+        "firstColor": "#ffffff",
+        "colors": [
+          [
+            8,
+            -1,
+            "#ffffff"
+          ],
+          [
+            7,
+            -6,
+            "#ffffff"
+          ],
+          [
+            8,
+            2,
+            "#ffffff"
+          ],
+          [
+            -3,
+            0,
+            "#ffffff"
+          ],
+          [
+            11,
+            -2,
+            "#ffffff"
+          ]
+        ],
+        "region": [
+          540,
+          155,
+          150,
+          40
+        ],
+        "threshold": 10,
+        "meta": {
+          "format": "autojs"
+        }
+      },
+      "parsed_config_matches_expected": true,
+      "sha256_before_calls": "9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60",
+      "sha256_after_calls": "9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60",
+      "unchanged_after_calls": true
+    },
+    "static_gate": {
+      "phase": "3.4.54",
+      "baseline_head": "70dae9b6761be61c283919879400036eec5d0ff6",
+      "helper_raw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+      "helper_raw_sha256": "9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60",
+      "helper_exact_match_archived_and_task": true,
+      "production_files_hash_gate": {
+        "main.js": {
+          "bytes": 32356,
+          "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+        },
+        "app.js": {
+          "bytes": 5257,
+          "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+        },
+        "auto.js": {
+          "bytes": 23124,
+          "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+        },
+        "image.js": {
+          "bytes": 20367,
+          "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+        },
+        "button.js": {
+          "bytes": 5161,
+          "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+        },
+        "input.js": {
+          "bytes": 258,
+          "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+        },
+        "ocr.js": {
+          "bytes": 3123,
+          "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+        }
+      },
+      "production_files_expected_sha256_match": true,
+      "static_checks": {
+        "button_find_returns_clicked_false_on_hit": true,
+        "button_find_returns_clicked_false_on_miss": true,
+        "button_find_calls_imageTools_findMultiColors": true,
+        "button_find_does_not_call_inputTools": true,
+        "button_find_does_not_call_native_click": true,
+        "button_click_is_separate_function_and_only_there_inputTools_called": true,
+        "button_exports_find_and_click": true,
+        "image_findMultiColors_calls_native_images_findMultiColors": true,
+        "image_parseHelperFormat_exported": true,
+        "input_exports_function_only": true,
+        "input_function_calls_native_click_only": true
+      },
+      "all_static_checks_pass": true,
+      "source_line_refs_1based": {
+        "button_findButton_start": 115,
+        "button_findButton_calls_imageTools": 128,
+        "button_findButton_hit_return_clicked_false": 144,
+        "button_findButton_miss_return_clicked_false": 143,
+        "button_clickButton_start": 160,
+        "button_clickButton_inputTools_call": 170,
+        "image_findMultiColors_start": 183,
+        "image_findMultiColors_native_call": 194,
+        "image_parseHelperFormat_start": 472,
+        "image_parseFormat2_start": 361,
+        "input_export_start": 6
+      },
+      "required_modules_by_temp_script": [
+        "./button.js",
+        "./image.js"
+      ],
+      "note": "静态检查基于基线工作树源码；buttonTools.find内部仅调用imageTools.findMultiColors(native images.findMultiColors)，不调用inputTools/click；inputTools调用仅存在于独立clickButton函数。测试脚本不require main.js，不调用buttonTools.click/inputTools。"
+    },
+    "input_inventory": {
+      "source": "Phase 3.4.53 same 22 historical original full PNGs; Phase3.4.51 inventory-data.json",
+      "total_expected": 22,
+      "positive_count": 12,
+      "negative_count": 10,
+      "unique_sha_count": 22,
+      "resolution": [
+        720,
+        1280
+      ],
+      "positive_ids": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10",
+        "P11",
+        "SP1"
+      ],
+      "negative_ids": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N5",
+        "SN1",
+        "SN2",
+        "SN3",
+        "SN4",
+        "SN5"
+      ],
+      "pre_existing_original_files_in_device_workspace_count": 16,
+      "mcp_transferred_base64_temp_files_count": 6,
+      "mcp_transfers": [
+        {
+          "id": "SN1",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3440\\pre-ui.png",
+          "expected_bytes": 606097,
+          "expected_sha256": "1006ae1b75dc19356378fce7447ef495407b490396dc8b6a79e4f0e7c3e75e3e",
+          "host_sha256": "1006ae1b75dc19356378fce7447ef495407b490396dc8b6a79e4f0e7c3e75e3e",
+          "host_bytes": 606097,
+          "base64_chars": 808132,
+          "staging_rel": ".p3454_tmp/SN1.b64",
+          "mcp_write_text": "{\"path\":\".p3454_tmp/SN1.b64\",\"bytes\":808132,\"written\":true}"
+        },
+        {
+          "id": "SN2",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3440\\post-ui.png",
+          "expected_bytes": 593463,
+          "expected_sha256": "a978d8d9b2c23cbe73355c214ea0f5d425950de39b3572bfab3168cc3b395e5f",
+          "host_sha256": "a978d8d9b2c23cbe73355c214ea0f5d425950de39b3572bfab3168cc3b395e5f",
+          "host_bytes": 593463,
+          "base64_chars": 791284,
+          "staging_rel": ".p3454_tmp/SN2.b64",
+          "mcp_write_text": "{\"path\":\".p3454_tmp/SN2.b64\",\"bytes\":791284,\"written\":true}"
+        },
+        {
+          "id": "SN3",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34402\\pre-ui.png",
+          "expected_bytes": 558404,
+          "expected_sha256": "2fe00786957990a9c9c6bea0a726c42090c3a75eada435da60eb77dcee23e508",
+          "host_sha256": "2fe00786957990a9c9c6bea0a726c42090c3a75eada435da60eb77dcee23e508",
+          "host_bytes": 558404,
+          "base64_chars": 744540,
+          "staging_rel": ".p3454_tmp/SN3.b64",
+          "mcp_write_text": "{\"path\":\".p3454_tmp/SN3.b64\",\"bytes\":744540,\"written\":true}"
+        },
+        {
+          "id": "SN4",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34402\\post-ui.png",
+          "expected_bytes": 587440,
+          "expected_sha256": "b2d1e456d4ca944c3c8ea15d7bddd9f46c408d7c2e4dcdea8b2e0ea78dca2d1b",
+          "host_sha256": "b2d1e456d4ca944c3c8ea15d7bddd9f46c408d7c2e4dcdea8b2e0ea78dca2d1b",
+          "host_bytes": 587440,
+          "base64_chars": 783256,
+          "staging_rel": ".p3454_tmp/SN4.b64",
+          "mcp_write_text": "{\"path\":\".p3454_tmp/SN4.b64\",\"bytes\":783256,\"written\":true}"
+        },
+        {
+          "id": "SN5",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34403\\pre-ui.png",
+          "expected_bytes": 581580,
+          "expected_sha256": "d081f922ffe0d29eeb4ceb05e2e70aacc99c8201363a14a5b9b819ae920d9a25",
+          "host_sha256": "d081f922ffe0d29eeb4ceb05e2e70aacc99c8201363a14a5b9b819ae920d9a25",
+          "host_bytes": 581580,
+          "base64_chars": 775440,
+          "staging_rel": ".p3454_tmp/SN5.b64",
+          "mcp_write_text": "{\"path\":\".p3454_tmp/SN5.b64\",\"bytes\":775440,\"written\":true}"
+        },
+        {
+          "id": "SP1",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34403\\post-ui.png",
+          "expected_bytes": 567453,
+          "expected_sha256": "15a2cf06e02227147c7c23d389bc4ecf613a819b7c9d2bc7570b4fb785455fa8",
+          "host_sha256": "15a2cf06e02227147c7c23d389bc4ecf613a819b7c9d2bc7570b4fb785455fa8",
+          "host_bytes": 567453,
+          "base64_chars": 756604,
+          "staging_rel": ".p3454_tmp/SP1.b64",
+          "mcp_write_text": "{\"path\":\".p3454_tmp/SP1.b64\",\"bytes\":756604,\"written\":true}"
+        }
+      ],
+      "transfer_method_note": "MCP files.write只能写UTF-8文本，故6张缺失原图以完整原始PNG字节Base64文本暂存至.p3454_tmp/<ID>.b64；临时Rhino脚本使用android.util.Base64.decode解码并通过java.nio.file.Files.write写出临时PNG；随后按预期字节/SHA-256核验。16张已存在原图直接使用未复制、未修改、未删除。",
+      "device_preflight_all_22": [
+        {
+          "order": 1,
+          "id": "N1",
+          "sampleType": "negative_pre_claim",
+          "storageMode": "preExistingOriginalInWorkspace",
+          "expectedBytes": 573669,
+          "expectedSha256": "901dfbb19dcfa9de1e9656f09e83400dbb6c0e8e0052fdc89e7869ec1971232e",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/phase3440-stability-frame1.png",
+          "b64Path": null,
+          "tempTargetPath": null,
+          "b64Exists": null,
+          "b64Bytes": null,
+          "decodeAttempted": null,
+          "decodeOk": null,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/phase3440-stability-frame1.png",
+          "exists": true,
+          "bytes": 573669,
+          "sha256": "901dfbb19dcfa9de1e9656f09e83400dbb6c0e8e0052fdc89e7869ec1971232e",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "preExistingOriginalPNGInWorkspace"
+        },
+        {
+          "order": 2,
+          "id": "N2",
+          "sampleType": "negative_pre_claim",
+          "storageMode": "preExistingOriginalInWorkspace",
+          "expectedBytes": 584107,
+          "expectedSha256": "a2246cfe7fc4d68710c380f6ff1f1ee5f054e4609a1ae691411f534589d2edf0",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/phase3440-stability-frame2.png",
+          "b64Path": null,
+          "tempTargetPath": null,
+          "b64Exists": null,
+          "b64Bytes": null,
+          "decodeAttempted": null,
+          "decodeOk": null,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/phase3440-stability-frame2.png",
+          "exists": true,
+          "bytes": 584107,
+          "sha256": "a2246cfe7fc4d68710c380f6ff1f1ee5f054e4609a1ae691411f534589d2edf0",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "preExistingOriginalPNGInWorkspace"
+        },
+        {
+          "order": 3,
+          "id": "N3",
+          "sampleType": "negative_pre_claim",
+          "storageMode": "preExistingOriginalInWorkspace",
+          "expectedBytes": 554312,
+          "expectedSha256": "d1530711c044200761e5d8fd4b34a0c3f6ac875f05635b045e6320274ed6b71a",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/phase3440-stability-frame3.png",
+          "b64Path": null,
+          "tempTargetPath": null,
+          "b64Exists": null,
+          "b64Bytes": null,
+          "decodeAttempted": null,
+          "decodeOk": null,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/phase3440-stability-frame3.png",
+          "exists": true,
+          "bytes": 554312,
+          "sha256": "d1530711c044200761e5d8fd4b34a0c3f6ac875f05635b045e6320274ed6b71a",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "preExistingOriginalPNGInWorkspace"
+        },
+        {
+          "order": 4,
+          "id": "N4",
+          "sampleType": "negative_pre_claim",
+          "storageMode": "preExistingOriginalInWorkspace",
+          "expectedBytes": 573318,
+          "expectedSha256": "9c56af27502d6496f4e7a4bef662231a08cafc75bbaa1a6a1c16ec57e0c71603",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/main-ui-claim-reward-helper-find-34402.png",
+          "b64Path": null,
+          "tempTargetPath": null,
+          "b64Exists": null,
+          "b64Bytes": null,
+          "decodeAttempted": null,
+          "decodeOk": null,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/main-ui-claim-reward-helper-find-34402.png",
+          "exists": true,
+          "bytes": 573318,
+          "sha256": "9c56af27502d6496f4e7a4bef662231a08cafc75bbaa1a6a1c16ec57e0c71603",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "preExistingOriginalPNGInWorkspace"
+        },
+        {
+          "order": 5,
+          "id": "N5",
+          "sampleType": "negative_pre_claim",
+          "storageMode": "preExistingOriginalInWorkspace",
+          "expectedBytes": 586816,
+          "expectedSha256": "45fc91cb45662bc8159a02372d3da4464df3f211b79d15cee12349cf67d64810",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/main-ui-claim-reward-click-34403-before.png",
+          "b64Path": null,
+          "tempTargetPath": null,
+          "b64Exists": null,
+          "b64Bytes": null,
+          "decodeAttempted": null,
+          "decodeOk": null,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/main-ui-claim-reward-click-34403-before.png",
+          "exists": true,
+          "bytes": 586816,
+          "sha256": "45fc91cb45662bc8159a02372d3da4464df3f211b79d15cee12349cf67d64810",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "preExistingOriginalPNGInWorkspace"
+        },
+        {
+          "order": 6,
+          "id": "SN1",
+          "sampleType": "negative_pre_claim",
+          "storageMode": "mcpTransferredBase64ToTempPng",
+          "expectedBytes": 606097,
+          "expectedSha256": "1006ae1b75dc19356378fce7447ef495407b490396dc8b6a79e4f0e7c3e75e3e",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/phase3451-sup-p3440-pre-ui.png",
+          "b64Path": "/storage/emulated/0/botjs/mcp/.p3454_tmp/SN1.b64",
+          "tempTargetPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN1.png",
+          "b64Exists": true,
+          "b64Bytes": 808132,
+          "decodeAttempted": true,
+          "decodeOk": true,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN1.png",
+          "exists": true,
+          "bytes": 606097,
+          "sha256": "1006ae1b75dc19356378fce7447ef495407b490396dc8b6a79e4f0e7c3e75e3e",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "temporaryPNGDecodedFromMCPBase64Staging"
+        },
+        {
+          "order": 7,
+          "id": "SN2",
+          "sampleType": "negative_pre_claim",
+          "storageMode": "mcpTransferredBase64ToTempPng",
+          "expectedBytes": 593463,
+          "expectedSha256": "a978d8d9b2c23cbe73355c214ea0f5d425950de39b3572bfab3168cc3b395e5f",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/phase3451-sup-p3440-post-ui.png",
+          "b64Path": "/storage/emulated/0/botjs/mcp/.p3454_tmp/SN2.b64",
+          "tempTargetPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN2.png",
+          "b64Exists": true,
+          "b64Bytes": 791284,
+          "decodeAttempted": true,
+          "decodeOk": true,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN2.png",
+          "exists": true,
+          "bytes": 593463,
+          "sha256": "a978d8d9b2c23cbe73355c214ea0f5d425950de39b3572bfab3168cc3b395e5f",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "temporaryPNGDecodedFromMCPBase64Staging"
+        },
+        {
+          "order": 8,
+          "id": "SN3",
+          "sampleType": "negative_pre_claim",
+          "storageMode": "mcpTransferredBase64ToTempPng",
+          "expectedBytes": 558404,
+          "expectedSha256": "2fe00786957990a9c9c6bea0a726c42090c3a75eada435da60eb77dcee23e508",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/phase3451-sup-p34402-pre-ui.png",
+          "b64Path": "/storage/emulated/0/botjs/mcp/.p3454_tmp/SN3.b64",
+          "tempTargetPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN3.png",
+          "b64Exists": true,
+          "b64Bytes": 744540,
+          "decodeAttempted": true,
+          "decodeOk": true,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN3.png",
+          "exists": true,
+          "bytes": 558404,
+          "sha256": "2fe00786957990a9c9c6bea0a726c42090c3a75eada435da60eb77dcee23e508",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "temporaryPNGDecodedFromMCPBase64Staging"
+        },
+        {
+          "order": 9,
+          "id": "SN4",
+          "sampleType": "negative_pre_claim",
+          "storageMode": "mcpTransferredBase64ToTempPng",
+          "expectedBytes": 587440,
+          "expectedSha256": "b2d1e456d4ca944c3c8ea15d7bddd9f46c408d7c2e4dcdea8b2e0ea78dca2d1b",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/phase3451-sup-p34402-post-ui.png",
+          "b64Path": "/storage/emulated/0/botjs/mcp/.p3454_tmp/SN4.b64",
+          "tempTargetPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN4.png",
+          "b64Exists": true,
+          "b64Bytes": 783256,
+          "decodeAttempted": true,
+          "decodeOk": true,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN4.png",
+          "exists": true,
+          "bytes": 587440,
+          "sha256": "b2d1e456d4ca944c3c8ea15d7bddd9f46c408d7c2e4dcdea8b2e0ea78dca2d1b",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "temporaryPNGDecodedFromMCPBase64Staging"
+        },
+        {
+          "order": 10,
+          "id": "SN5",
+          "sampleType": "negative_pre_claim",
+          "storageMode": "mcpTransferredBase64ToTempPng",
+          "expectedBytes": 581580,
+          "expectedSha256": "d081f922ffe0d29eeb4ceb05e2e70aacc99c8201363a14a5b9b819ae920d9a25",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/phase3451-sup-p34403-pre-ui.png",
+          "b64Path": "/storage/emulated/0/botjs/mcp/.p3454_tmp/SN5.b64",
+          "tempTargetPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN5.png",
+          "b64Exists": true,
+          "b64Bytes": 775440,
+          "decodeAttempted": true,
+          "decodeOk": true,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN5.png",
+          "exists": true,
+          "bytes": 581580,
+          "sha256": "d081f922ffe0d29eeb4ceb05e2e70aacc99c8201363a14a5b9b819ae920d9a25",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "temporaryPNGDecodedFromMCPBase64Staging"
+        },
+        {
+          "order": 11,
+          "id": "P1",
+          "sampleType": "positive_post_claim",
+          "storageMode": "preExistingOriginalInWorkspace",
+          "expectedBytes": 584239,
+          "expectedSha256": "8feb8d9ed9b407dc731d70a6b2d1d558ec6732afa0620a0c09eebfddfde51d6c",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/main-ui-claim-reward-click-34403-after.png",
+          "b64Path": null,
+          "tempTargetPath": null,
+          "b64Exists": null,
+          "b64Bytes": null,
+          "decodeAttempted": null,
+          "decodeOk": null,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/main-ui-claim-reward-click-34403-after.png",
+          "exists": true,
+          "bytes": 584239,
+          "sha256": "8feb8d9ed9b407dc731d70a6b2d1d558ec6732afa0620a0c09eebfddfde51d6c",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "preExistingOriginalPNGInWorkspace"
+        },
+        {
+          "order": 12,
+          "id": "P2",
+          "sampleType": "positive_post_claim",
+          "storageMode": "preExistingOriginalInWorkspace",
+          "expectedBytes": 592755,
+          "expectedSha256": "08d012ca93abf5192de00fcb041916e70b13dd133ad21eb3a37ae6664ba6b495",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame1.png",
+          "b64Path": null,
+          "tempTargetPath": null,
+          "b64Exists": null,
+          "b64Bytes": null,
+          "decodeAttempted": null,
+          "decodeOk": null,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame1.png",
+          "exists": true,
+          "bytes": 592755,
+          "sha256": "08d012ca93abf5192de00fcb041916e70b13dd133ad21eb3a37ae6664ba6b495",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "preExistingOriginalPNGInWorkspace"
+        },
+        {
+          "order": 13,
+          "id": "P3",
+          "sampleType": "positive_post_claim",
+          "storageMode": "preExistingOriginalInWorkspace",
+          "expectedBytes": 604680,
+          "expectedSha256": "6a589ad655e7cb0d3229ac3142c77e8e02690a01ab3d573a2583f35fd7b56808",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame2.png",
+          "b64Path": null,
+          "tempTargetPath": null,
+          "b64Exists": null,
+          "b64Bytes": null,
+          "decodeAttempted": null,
+          "decodeOk": null,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame2.png",
+          "exists": true,
+          "bytes": 604680,
+          "sha256": "6a589ad655e7cb0d3229ac3142c77e8e02690a01ab3d573a2583f35fd7b56808",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "preExistingOriginalPNGInWorkspace"
+        },
+        {
+          "order": 14,
+          "id": "P4",
+          "sampleType": "positive_post_claim",
+          "storageMode": "preExistingOriginalInWorkspace",
+          "expectedBytes": 578685,
+          "expectedSha256": "9a42d6c73b2501e22e1316e379881a01e738439e20a1a7f355e40cb565052ec1",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame3.png",
+          "b64Path": null,
+          "tempTargetPath": null,
+          "b64Exists": null,
+          "b64Bytes": null,
+          "decodeAttempted": null,
+          "decodeOk": null,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame3.png",
+          "exists": true,
+          "bytes": 578685,
+          "sha256": "9a42d6c73b2501e22e1316e379881a01e738439e20a1a7f355e40cb565052ec1",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "preExistingOriginalPNGInWorkspace"
+        },
+        {
+          "order": 15,
+          "id": "P5",
+          "sampleType": "positive_post_claim",
+          "storageMode": "preExistingOriginalInWorkspace",
+          "expectedBytes": 613642,
+          "expectedSha256": "fbff72e3b84d2275a13a18a9de4ba459e1596d1112f7d1c2705c858d97e7d8e6",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-discrimination-3446.png",
+          "b64Path": null,
+          "tempTargetPath": null,
+          "b64Exists": null,
+          "b64Bytes": null,
+          "decodeAttempted": null,
+          "decodeOk": null,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-helper-discrimination-3446.png",
+          "exists": true,
+          "bytes": 613642,
+          "sha256": "fbff72e3b84d2275a13a18a9de4ba459e1596d1112f7d1c2705c858d97e7d8e6",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "preExistingOriginalPNGInWorkspace"
+        },
+        {
+          "order": 16,
+          "id": "P6",
+          "sampleType": "positive_post_claim",
+          "storageMode": "preExistingOriginalInWorkspace",
+          "expectedBytes": 612010,
+          "expectedSha256": "f316b16e664cdf1d08bca4baef4f044ac2944058fcda28fce8733443c0569b8e",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame1.png",
+          "b64Path": null,
+          "tempTargetPath": null,
+          "b64Exists": null,
+          "b64Bytes": null,
+          "decodeAttempted": null,
+          "decodeOk": null,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame1.png",
+          "exists": true,
+          "bytes": 612010,
+          "sha256": "f316b16e664cdf1d08bca4baef4f044ac2944058fcda28fce8733443c0569b8e",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "preExistingOriginalPNGInWorkspace"
+        },
+        {
+          "order": 17,
+          "id": "P7",
+          "sampleType": "positive_post_claim",
+          "storageMode": "preExistingOriginalInWorkspace",
+          "expectedBytes": 586704,
+          "expectedSha256": "d07f30bb122cd8b27f318a8f7d58888b5242c167b9849b64cc19445ba56adc9f",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame2.png",
+          "b64Path": null,
+          "tempTargetPath": null,
+          "b64Exists": null,
+          "b64Bytes": null,
+          "decodeAttempted": null,
+          "decodeOk": null,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame2.png",
+          "exists": true,
+          "bytes": 586704,
+          "sha256": "d07f30bb122cd8b27f318a8f7d58888b5242c167b9849b64cc19445ba56adc9f",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "preExistingOriginalPNGInWorkspace"
+        },
+        {
+          "order": 18,
+          "id": "P8",
+          "sampleType": "positive_post_claim",
+          "storageMode": "preExistingOriginalInWorkspace",
+          "expectedBytes": 604815,
+          "expectedSha256": "1889f249fc48b44d30f2f1c989fa6cac1af1b4414041ccc0888468703b445a79",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame3.png",
+          "b64Path": null,
+          "tempTargetPath": null,
+          "b64Exists": null,
+          "b64Bytes": null,
+          "decodeAttempted": null,
+          "decodeOk": null,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame3.png",
+          "exists": true,
+          "bytes": 604815,
+          "sha256": "1889f249fc48b44d30f2f1c989fa6cac1af1b4414041ccc0888468703b445a79",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "preExistingOriginalPNGInWorkspace"
+        },
+        {
+          "order": 19,
+          "id": "P9",
+          "sampleType": "positive_post_claim",
+          "storageMode": "preExistingOriginalInWorkspace",
+          "expectedBytes": 584826,
+          "expectedSha256": "4b9d080331885f12c67c05b176fde86a0126fb142b601a53b7f4a673b76406f8",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame1.png",
+          "b64Path": null,
+          "tempTargetPath": null,
+          "b64Exists": null,
+          "b64Bytes": null,
+          "decodeAttempted": null,
+          "decodeOk": null,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame1.png",
+          "exists": true,
+          "bytes": 584826,
+          "sha256": "4b9d080331885f12c67c05b176fde86a0126fb142b601a53b7f4a673b76406f8",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "preExistingOriginalPNGInWorkspace"
+        },
+        {
+          "order": 20,
+          "id": "P10",
+          "sampleType": "positive_post_claim",
+          "storageMode": "preExistingOriginalInWorkspace",
+          "expectedBytes": 582316,
+          "expectedSha256": "86bdc3d0586134e794fd52d68f6b5a8a91fe600ede58435827df3ff69a72cf45",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame2.png",
+          "b64Path": null,
+          "tempTargetPath": null,
+          "b64Exists": null,
+          "b64Bytes": null,
+          "decodeAttempted": null,
+          "decodeOk": null,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame2.png",
+          "exists": true,
+          "bytes": 582316,
+          "sha256": "86bdc3d0586134e794fd52d68f6b5a8a91fe600ede58435827df3ff69a72cf45",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "preExistingOriginalPNGInWorkspace"
+        },
+        {
+          "order": 21,
+          "id": "P11",
+          "sampleType": "positive_post_claim",
+          "storageMode": "preExistingOriginalInWorkspace",
+          "expectedBytes": 582312,
+          "expectedSha256": "579b75dc444dbe506960aa66361ec954bbfc7b1ad8fb6e90bdf307a88f14e70b",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame3.png",
+          "b64Path": null,
+          "tempTargetPath": null,
+          "b64Exists": null,
+          "b64Bytes": null,
+          "decodeAttempted": null,
+          "decodeOk": null,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame3.png",
+          "exists": true,
+          "bytes": 582312,
+          "sha256": "579b75dc444dbe506960aa66361ec954bbfc7b1ad8fb6e90bdf307a88f14e70b",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "preExistingOriginalPNGInWorkspace"
+        },
+        {
+          "order": 22,
+          "id": "SP1",
+          "sampleType": "positive_post_claim",
+          "storageMode": "mcpTransferredBase64ToTempPng",
+          "expectedBytes": 567453,
+          "expectedSha256": "15a2cf06e02227147c7c23d389bc4ecf613a819b7c9d2bc7570b4fb785455fa8",
+          "sourcePath": "/storage/emulated/0/botjs/mcp/phase3451-sup-p34403-post-ui.png",
+          "b64Path": "/storage/emulated/0/botjs/mcp/.p3454_tmp/SP1.b64",
+          "tempTargetPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SP1.png",
+          "b64Exists": true,
+          "b64Bytes": 756604,
+          "decodeAttempted": true,
+          "decodeOk": true,
+          "decodeError": null,
+          "resolvedPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SP1.png",
+          "exists": true,
+          "bytes": 567453,
+          "sha256": "15a2cf06e02227147c7c23d389bc4ecf613a819b7c9d2bc7570b4fb785455fa8",
+          "bytesMatch": true,
+          "shaMatch": true,
+          "ok": true,
+          "role": "temporaryPNGDecodedFromMCPBase64Staging"
+        }
+      ]
+    },
+    "execution_attempts": [
+      {
+        "attempt": 1,
+        "execution_id": 30,
+        "outcome": "STOPPED_STATIC_SAFETY_GATE_FAILED",
+        "images_read_calls": 0,
+        "button_tools_find_calls": 0,
+        "note": "前置测试脚本指纹辅助函数异常，未接触PNG/find；失败证据保留"
+      },
+      {
+        "attempt": 2,
+        "execution_id": 31,
+        "outcome": "B_RHINO_NATIVE_FIND_MATCHED_HISTORICAL_RESULTS",
+        "images_read_calls": 22,
+        "button_tools_find_calls": 22,
+        "note": "修正测试脚本辅助函数后的唯一真实查找执行；每图恰好一次"
+      }
+    ],
+    "attempt1_evidence": {
+      "execution_id": 30,
+      "engine": "rhino",
+      "script_name": "phase-3454-b-helper-rhino-historical-png-native-find-validation.js",
+      "script_sha256": "f1fec025af7bfd9af2becb8093a7e8a6f982f0829adc35add35c56bf7fed9172",
+      "script_status": "finished",
+      "duration_ms": 1269,
+      "final_status": "STOPPED_STATIC_SAFETY_GATE_FAILED",
+      "validation_verdict": "STATIC_OR_RUNTIME_HELPER_PARSE_GATE_FAILED_NO_CALL",
+      "errors": [
+        "helper raw sha mismatch"
+      ],
+      "root_cause": "测试脚本额外加入的Helper文本SHA指纹辅助函数sha256Text()对Rhino JS String直接调用.getBytes(\"UTF-8\")返回null，导致sha256Before=null并按保守门禁停止；生产imageTools.parseHelperFormat(B_HELPER_RAW)已成功且parsedConfigMatchesExpected=true；非生产代码问题、非Helper被修改、非find调用异常。",
+      "helper_raw_sha256_before": null,
+      "helper_raw_sha256_after": null,
+      "helper_parsed_config_matches_expected": true,
+      "helper_string_mutated_counter_note": "attempt1计数中helperStringMutated=1是哈希为null时unchanged=false触发的保守计数，实际Helper常量未改变，attempt2哈希before=after与期望完全一致。",
+      "counts": {
+        "temporaryScriptExecutions": 1,
+        "imagesReadCalls": 0,
+        "imagesReadSuccess": 0,
+        "imageRecycleCalls": 0,
+        "imageRecycleSuccess": 0,
+        "buttonToolsFindCalls": 0,
+        "buttonToolsFindReturns": 0,
+        "buttonToolsFindExceptions": 0,
+        "directImageToolsFindMultiColorsCalls": 0,
+        "directImagesFindMultiColorsCalls": 0,
+        "buttonToolsClickCalls": 0,
+        "inputToolsCalls": 0,
+        "ensureScreenCaptureCalls": 0,
+        "captureScreenCalls": 0,
+        "ocrCalls": 0,
+        "adbCalls": 0,
+        "nodeApiCalls": 0,
+        "secondGenEngineCalls": 0,
+        "mcpBase64DecodeCalls": 0,
+        "mcpBase64DecodeSuccess": 0,
+        "mcpTempPngWrites": 0,
+        "autoRetry": 0,
+        "gameClickOrInput": 0,
+        "productionCodeModified": 0,
+        "mainJsExecuted": 0,
+        "zipCreated": 0,
+        "helperStringMutated": 1,
+        "unexpectedClickedTrue": 0
+      },
+      "preflight_count": 0,
+      "samples_count": 0,
+      "images_read_calls": 0,
+      "button_tools_find_calls": 0,
+      "click_or_input_calls": 0,
+      "note": "attempt1在任何PNG读取、任何Base64解码、任何预检和任何buttonTools.find调用之前停止；保留完整失败证据。修正测试脚本辅助函数后执行的attempt2包含全部22次buttonTools.find；没有任何图片被重复查找或重试。"
+    },
+    "attempt2_evidence": {
+      "execution_id": 31,
+      "script_execution_id": 31,
+      "engine": "rhino",
+      "script_name": "phase-3454-b-helper-rhino-historical-png-native-find-validation.js",
+      "working_directory": "/storage/emulated/0/botjs/mcp",
+      "script_sha256": "078e113c140a92716168eaf7254d419039d41bc3ad5eb3e372a4d588a916ffe7",
+      "mcp_engine_status": "finished",
+      "engine_duration_ms": 4097,
+      "waited": true,
+      "waitMs": 240000,
+      "final_status": "B_RHINO_NATIVE_FIND_MATCHED_HISTORICAL_RESULTS",
+      "validation_verdict": "ALL_22_NATIVE_FINDS_RETURNED_EXPECTED_HISTORICAL_AND_OFFLINE_RESULTS_CLICKED_FALSE",
+      "errors": [],
+      "console_evidence": {
+        "execution_id": 31,
+        "engine": "rhino",
+        "working_directory": "/storage/emulated/0/botjs/mcp",
+        "script_status": "finished",
+        "duration_ms": 4097,
+        "console_line_count": 91,
+        "button_threshold_original_10_actual_10_lines": 22,
+        "image_find_start_lines": 22,
+        "image_found_coordinate_lines": 12,
+        "image_not_found_lines": 10,
+        "sample_log_lines": 22,
+        "found_coordinate_lines_verbatim": [
+          "[IMAGE] 多点找色找到坐标: (611, 176)",
+          "[IMAGE] 多点找色找到坐标: (611, 176)",
+          "[IMAGE] 多点找色找到坐标: (611, 176)",
+          "[IMAGE] 多点找色找到坐标: (611, 176)",
+          "[IMAGE] 多点找色找到坐标: (611, 176)",
+          "[IMAGE] 多点找色找到坐标: (611, 176)",
+          "[IMAGE] 多点找色找到坐标: (611, 176)",
+          "[IMAGE] 多点找色找到坐标: (611, 176)",
+          "[IMAGE] 多点找色找到坐标: (611, 176)",
+          "[IMAGE] 多点找色找到坐标: (611, 176)",
+          "[IMAGE] 多点找色找到坐标: (611, 176)",
+          "[IMAGE] 多点找色找到坐标: (611, 176)"
+        ],
+        "sample_log_lines_verbatim": [
+          "[P3454] SAMPLE N1 type=negative_pre_claim status=FIND_COMPLETED_ONCE found=false clicked=false x=null y=null point=null readOk=true recycle=true findMs=30",
+          "[P3454] SAMPLE N2 type=negative_pre_claim status=FIND_COMPLETED_ONCE found=false clicked=false x=null y=null point=null readOk=true recycle=true findMs=11",
+          "[P3454] SAMPLE N3 type=negative_pre_claim status=FIND_COMPLETED_ONCE found=false clicked=false x=null y=null point=null readOk=true recycle=true findMs=11",
+          "[P3454] SAMPLE N4 type=negative_pre_claim status=FIND_COMPLETED_ONCE found=false clicked=false x=null y=null point=null readOk=true recycle=true findMs=25",
+          "[P3454] SAMPLE N5 type=negative_pre_claim status=FIND_COMPLETED_ONCE found=false clicked=false x=null y=null point=null readOk=true recycle=true findMs=10",
+          "[P3454] SAMPLE SN1 type=negative_pre_claim status=FIND_COMPLETED_ONCE found=false clicked=false x=null y=null point=null readOk=true recycle=true findMs=17",
+          "[P3454] SAMPLE SN2 type=negative_pre_claim status=FIND_COMPLETED_ONCE found=false clicked=false x=null y=null point=null readOk=true recycle=true findMs=16",
+          "[P3454] SAMPLE SN3 type=negative_pre_claim status=FIND_COMPLETED_ONCE found=false clicked=false x=null y=null point=null readOk=true recycle=true findMs=12",
+          "[P3454] SAMPLE SN4 type=negative_pre_claim status=FIND_COMPLETED_ONCE found=false clicked=false x=null y=null point=null readOk=true recycle=true findMs=13",
+          "[P3454] SAMPLE SN5 type=negative_pre_claim status=FIND_COMPLETED_ONCE found=false clicked=false x=null y=null point=null readOk=true recycle=true findMs=27",
+          "[P3454] SAMPLE P1 type=positive_post_claim status=FIND_COMPLETED_ONCE found=true clicked=false x=611 y=176 point={611.0, 176.0} readOk=true recycle=true findMs=34",
+          "[P3454] SAMPLE P2 type=positive_post_claim status=FIND_COMPLETED_ONCE found=true clicked=false x=611 y=176 point={611.0, 176.0} readOk=true recycle=true findMs=34",
+          "[P3454] SAMPLE P3 type=positive_post_claim status=FIND_COMPLETED_ONCE found=true clicked=false x=611 y=176 point={611.0, 176.0} readOk=true recycle=true findMs=37",
+          "[P3454] SAMPLE P4 type=positive_post_claim status=FIND_COMPLETED_ONCE found=true clicked=false x=611 y=176 point={611.0, 176.0} readOk=true recycle=true findMs=35",
+          "[P3454] SAMPLE P5 type=positive_post_claim status=FIND_COMPLETED_ONCE found=true clicked=false x=611 y=176 point={611.0, 176.0} readOk=true recycle=true findMs=31",
+          "[P3454] SAMPLE P6 type=positive_post_claim status=FIND_COMPLETED_ONCE found=true clicked=false x=611 y=176 point={611.0, 176.0} readOk=true recycle=true findMs=15",
+          "[P3454] SAMPLE P7 type=positive_post_claim status=FIND_COMPLETED_ONCE found=true clicked=false x=611 y=176 point={611.0, 176.0} readOk=true recycle=true findMs=21",
+          "[P3454] SAMPLE P8 type=positive_post_claim status=FIND_COMPLETED_ONCE found=true clicked=false x=611 y=176 point={611.0, 176.0} readOk=true recycle=true findMs=18",
+          "[P3454] SAMPLE P9 type=positive_post_claim status=FIND_COMPLETED_ONCE found=true clicked=false x=611 y=176 point={611.0, 176.0} readOk=true recycle=true findMs=13",
+          "[P3454] SAMPLE P10 type=positive_post_claim status=FIND_COMPLETED_ONCE found=true clicked=false x=611 y=176 point={611.0, 176.0} readOk=true recycle=true findMs=17",
+          "[P3454] SAMPLE P11 type=positive_post_claim status=FIND_COMPLETED_ONCE found=true clicked=false x=611 y=176 point={611.0, 176.0} readOk=true recycle=true findMs=13",
+          "[P3454] SAMPLE SP1 type=positive_post_claim status=FIND_COMPLETED_ONCE found=true clicked=false x=611 y=176 point={611.0, 176.0} readOk=true recycle=true findMs=23"
+        ]
+      },
+      "summary": {
+        "totalExpectedImages": 22,
+        "totalProcessedSamples": 22,
+        "positiveSelected": 12,
+        "negativeSelected": 10,
+        "completeFindOnceSamples": 22,
+        "readOkCount": 22,
+        "readErrorCount": 0,
+        "findExceptionCount": 0,
+        "recycleErrorCount": 0,
+        "actualButtonToolsFindCalls": 22,
+        "actualButtonToolsFindReturns": 22,
+        "clickedTrueCount": 0,
+        "unexpectedClickedTrueCount": 0,
+        "resultStructureInvalidCount": 0,
+        "positiveFoundTrueCount": 12,
+        "positiveFoundAt611_176ClickedFalseCount": 12,
+        "negativeFoundFalseCount": 10,
+        "negativeFoundTrueCount": 0,
+        "matchedArchivedHistoricalBFindingCount": 22,
+        "matchedPhase3453OfflineExactRgbSpatialCount": 22,
+        "all22CompleteAndNoError": true,
+        "callsInvariantOk": true,
+        "allMatchedArchivedAndOffline": true,
+        "preflightUnavailableCount": 0,
+        "preflightErrorCount": 0,
+        "helperStringUnchanged": true,
+        "note": "每张图仅一次buttonTools.find(img, rawHelper)，clicked应恒false；结果与历史归档find及Phase3.4.53离线精确RGB空间扫描同向不代表生产可靠性，不授权点击/输入/OCR/领奖/生产集成。"
+      },
+      "counts": {
+        "temporaryScriptExecutions": 1,
+        "imagesReadCalls": 22,
+        "imagesReadSuccess": 22,
+        "imageRecycleCalls": 22,
+        "imageRecycleSuccess": 22,
+        "buttonToolsFindCalls": 22,
+        "buttonToolsFindReturns": 22,
+        "buttonToolsFindExceptions": 0,
+        "directImageToolsFindMultiColorsCalls": 0,
+        "directImagesFindMultiColorsCalls": 0,
+        "buttonToolsClickCalls": 0,
+        "inputToolsCalls": 0,
+        "ensureScreenCaptureCalls": 0,
+        "captureScreenCalls": 0,
+        "ocrCalls": 0,
+        "adbCalls": 0,
+        "nodeApiCalls": 0,
+        "secondGenEngineCalls": 0,
+        "mcpBase64DecodeCalls": 6,
+        "mcpBase64DecodeSuccess": 6,
+        "mcpTempPngWrites": 6,
+        "autoRetry": 0,
+        "gameClickOrInput": 0,
+        "productionCodeModified": 0,
+        "mainJsExecuted": 0,
+        "zipCreated": 0,
+        "helperStringMutated": 0,
+        "unexpectedClickedTrue": 0
+      }
+    },
+    "samples": [
+      {
+        "validationOrder": 1,
+        "id": "N1",
+        "sampleType": "negative_pre_claim",
+        "storageMode": "preExistingOriginalInWorkspace",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/phase3440-stability-frame1.png",
+        "b64Path": null,
+        "tempTargetPath": null,
+        "expectedBytes": 573669,
+        "expectedSha256": "901dfbb19dcfa9de1e9656f09e83400dbb6c0e8e0052fdc89e7869ec1971232e",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/phase3440-stability-frame1.png",
+        "fileBytesAtPreflight": 573669,
+        "fileSha256AtPreflight": "901dfbb19dcfa9de1e9656f09e83400dbb6c0e8e0052fdc89e7869ec1971232e",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:13.466Z",
+          "endedAt": "2027-01-02T07:57:13.589Z",
+          "durationMs": 122
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:13.589Z",
+          "endedAt": "2027-01-02T07:57:13.619Z",
+          "durationMs": 30,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": false,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": null,
+          "xRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "y": null,
+          "yRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "pointPresent": false,
+          "pointTypeof": "object",
+          "pointX": null,
+          "pointY": null,
+          "pointString": null,
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null
+        },
+        "expectedOffline3453": {
+          "found": false,
+          "x": null,
+          "y": null,
+          "comboMatchCount": 0
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 2,
+        "id": "N2",
+        "sampleType": "negative_pre_claim",
+        "storageMode": "preExistingOriginalInWorkspace",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/phase3440-stability-frame2.png",
+        "b64Path": null,
+        "tempTargetPath": null,
+        "expectedBytes": 584107,
+        "expectedSha256": "a2246cfe7fc4d68710c380f6ff1f1ee5f054e4609a1ae691411f534589d2edf0",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/phase3440-stability-frame2.png",
+        "fileBytesAtPreflight": 584107,
+        "fileSha256AtPreflight": "a2246cfe7fc4d68710c380f6ff1f1ee5f054e4609a1ae691411f534589d2edf0",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:13.622Z",
+          "endedAt": "2027-01-02T07:57:13.689Z",
+          "durationMs": 67
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:13.689Z",
+          "endedAt": "2027-01-02T07:57:13.700Z",
+          "durationMs": 11,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": false,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": null,
+          "xRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "y": null,
+          "yRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "pointPresent": false,
+          "pointTypeof": "object",
+          "pointX": null,
+          "pointY": null,
+          "pointString": null,
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null
+        },
+        "expectedOffline3453": {
+          "found": false,
+          "x": null,
+          "y": null,
+          "comboMatchCount": 0
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 3,
+        "id": "N3",
+        "sampleType": "negative_pre_claim",
+        "storageMode": "preExistingOriginalInWorkspace",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/phase3440-stability-frame3.png",
+        "b64Path": null,
+        "tempTargetPath": null,
+        "expectedBytes": 554312,
+        "expectedSha256": "d1530711c044200761e5d8fd4b34a0c3f6ac875f05635b045e6320274ed6b71a",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/phase3440-stability-frame3.png",
+        "fileBytesAtPreflight": 554312,
+        "fileSha256AtPreflight": "d1530711c044200761e5d8fd4b34a0c3f6ac875f05635b045e6320274ed6b71a",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:13.703Z",
+          "endedAt": "2027-01-02T07:57:13.769Z",
+          "durationMs": 66
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:13.769Z",
+          "endedAt": "2027-01-02T07:57:13.780Z",
+          "durationMs": 11,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": false,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": null,
+          "xRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "y": null,
+          "yRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "pointPresent": false,
+          "pointTypeof": "object",
+          "pointX": null,
+          "pointY": null,
+          "pointString": null,
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null
+        },
+        "expectedOffline3453": {
+          "found": false,
+          "x": null,
+          "y": null,
+          "comboMatchCount": 0
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 4,
+        "id": "N4",
+        "sampleType": "negative_pre_claim",
+        "storageMode": "preExistingOriginalInWorkspace",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/main-ui-claim-reward-helper-find-34402.png",
+        "b64Path": null,
+        "tempTargetPath": null,
+        "expectedBytes": 573318,
+        "expectedSha256": "9c56af27502d6496f4e7a4bef662231a08cafc75bbaa1a6a1c16ec57e0c71603",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/main-ui-claim-reward-helper-find-34402.png",
+        "fileBytesAtPreflight": 573318,
+        "fileSha256AtPreflight": "9c56af27502d6496f4e7a4bef662231a08cafc75bbaa1a6a1c16ec57e0c71603",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:13.784Z",
+          "endedAt": "2027-01-02T07:57:13.844Z",
+          "durationMs": 60
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:13.844Z",
+          "endedAt": "2027-01-02T07:57:13.869Z",
+          "durationMs": 25,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": false,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": null,
+          "xRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "y": null,
+          "yRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "pointPresent": false,
+          "pointTypeof": "object",
+          "pointX": null,
+          "pointY": null,
+          "pointString": null,
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null
+        },
+        "expectedOffline3453": {
+          "found": false,
+          "x": null,
+          "y": null,
+          "comboMatchCount": 0
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 5,
+        "id": "N5",
+        "sampleType": "negative_pre_claim",
+        "storageMode": "preExistingOriginalInWorkspace",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/main-ui-claim-reward-click-34403-before.png",
+        "b64Path": null,
+        "tempTargetPath": null,
+        "expectedBytes": 586816,
+        "expectedSha256": "45fc91cb45662bc8159a02372d3da4464df3f211b79d15cee12349cf67d64810",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/main-ui-claim-reward-click-34403-before.png",
+        "fileBytesAtPreflight": 586816,
+        "fileSha256AtPreflight": "45fc91cb45662bc8159a02372d3da4464df3f211b79d15cee12349cf67d64810",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:13.872Z",
+          "endedAt": "2027-01-02T07:57:13.936Z",
+          "durationMs": 65
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:13.937Z",
+          "endedAt": "2027-01-02T07:57:13.947Z",
+          "durationMs": 10,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": false,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": null,
+          "xRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "y": null,
+          "yRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "pointPresent": false,
+          "pointTypeof": "object",
+          "pointX": null,
+          "pointY": null,
+          "pointString": null,
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null
+        },
+        "expectedOffline3453": {
+          "found": false,
+          "x": null,
+          "y": null,
+          "comboMatchCount": 0
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 6,
+        "id": "SN1",
+        "sampleType": "negative_pre_claim",
+        "storageMode": "mcpTransferredBase64ToTempPng",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/phase3451-sup-p3440-pre-ui.png",
+        "b64Path": "/storage/emulated/0/botjs/mcp/.p3454_tmp/SN1.b64",
+        "tempTargetPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN1.png",
+        "expectedBytes": 606097,
+        "expectedSha256": "1006ae1b75dc19356378fce7447ef495407b490396dc8b6a79e4f0e7c3e75e3e",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN1.png",
+        "fileBytesAtPreflight": 606097,
+        "fileSha256AtPreflight": "1006ae1b75dc19356378fce7447ef495407b490396dc8b6a79e4f0e7c3e75e3e",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:13.949Z",
+          "endedAt": "2027-01-02T07:57:14.017Z",
+          "durationMs": 68
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:14.017Z",
+          "endedAt": "2027-01-02T07:57:14.034Z",
+          "durationMs": 17,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": false,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": null,
+          "xRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "y": null,
+          "yRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "pointPresent": false,
+          "pointTypeof": "object",
+          "pointX": null,
+          "pointY": null,
+          "pointString": null,
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null
+        },
+        "expectedOffline3453": {
+          "found": false,
+          "x": null,
+          "y": null,
+          "comboMatchCount": 0
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 7,
+        "id": "SN2",
+        "sampleType": "negative_pre_claim",
+        "storageMode": "mcpTransferredBase64ToTempPng",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/phase3451-sup-p3440-post-ui.png",
+        "b64Path": "/storage/emulated/0/botjs/mcp/.p3454_tmp/SN2.b64",
+        "tempTargetPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN2.png",
+        "expectedBytes": 593463,
+        "expectedSha256": "a978d8d9b2c23cbe73355c214ea0f5d425950de39b3572bfab3168cc3b395e5f",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN2.png",
+        "fileBytesAtPreflight": 593463,
+        "fileSha256AtPreflight": "a978d8d9b2c23cbe73355c214ea0f5d425950de39b3572bfab3168cc3b395e5f",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:14.036Z",
+          "endedAt": "2027-01-02T07:57:14.099Z",
+          "durationMs": 63
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:14.099Z",
+          "endedAt": "2027-01-02T07:57:14.115Z",
+          "durationMs": 16,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": false,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": null,
+          "xRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "y": null,
+          "yRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "pointPresent": false,
+          "pointTypeof": "object",
+          "pointX": null,
+          "pointY": null,
+          "pointString": null,
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null
+        },
+        "expectedOffline3453": {
+          "found": false,
+          "x": null,
+          "y": null,
+          "comboMatchCount": 0
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 8,
+        "id": "SN3",
+        "sampleType": "negative_pre_claim",
+        "storageMode": "mcpTransferredBase64ToTempPng",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/phase3451-sup-p34402-pre-ui.png",
+        "b64Path": "/storage/emulated/0/botjs/mcp/.p3454_tmp/SN3.b64",
+        "tempTargetPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN3.png",
+        "expectedBytes": 558404,
+        "expectedSha256": "2fe00786957990a9c9c6bea0a726c42090c3a75eada435da60eb77dcee23e508",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN3.png",
+        "fileBytesAtPreflight": 558404,
+        "fileSha256AtPreflight": "2fe00786957990a9c9c6bea0a726c42090c3a75eada435da60eb77dcee23e508",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:14.119Z",
+          "endedAt": "2027-01-02T07:57:14.190Z",
+          "durationMs": 71
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:14.190Z",
+          "endedAt": "2027-01-02T07:57:14.202Z",
+          "durationMs": 12,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": false,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": null,
+          "xRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "y": null,
+          "yRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "pointPresent": false,
+          "pointTypeof": "object",
+          "pointX": null,
+          "pointY": null,
+          "pointString": null,
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null
+        },
+        "expectedOffline3453": {
+          "found": false,
+          "x": null,
+          "y": null,
+          "comboMatchCount": 0
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 9,
+        "id": "SN4",
+        "sampleType": "negative_pre_claim",
+        "storageMode": "mcpTransferredBase64ToTempPng",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/phase3451-sup-p34402-post-ui.png",
+        "b64Path": "/storage/emulated/0/botjs/mcp/.p3454_tmp/SN4.b64",
+        "tempTargetPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN4.png",
+        "expectedBytes": 587440,
+        "expectedSha256": "b2d1e456d4ca944c3c8ea15d7bddd9f46c408d7c2e4dcdea8b2e0ea78dca2d1b",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN4.png",
+        "fileBytesAtPreflight": 587440,
+        "fileSha256AtPreflight": "b2d1e456d4ca944c3c8ea15d7bddd9f46c408d7c2e4dcdea8b2e0ea78dca2d1b",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:14.204Z",
+          "endedAt": "2027-01-02T07:57:14.258Z",
+          "durationMs": 54
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:14.258Z",
+          "endedAt": "2027-01-02T07:57:14.272Z",
+          "durationMs": 13,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": false,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": null,
+          "xRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "y": null,
+          "yRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "pointPresent": false,
+          "pointTypeof": "object",
+          "pointX": null,
+          "pointY": null,
+          "pointString": null,
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null
+        },
+        "expectedOffline3453": {
+          "found": false,
+          "x": null,
+          "y": null,
+          "comboMatchCount": 0
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 10,
+        "id": "SN5",
+        "sampleType": "negative_pre_claim",
+        "storageMode": "mcpTransferredBase64ToTempPng",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/phase3451-sup-p34403-pre-ui.png",
+        "b64Path": "/storage/emulated/0/botjs/mcp/.p3454_tmp/SN5.b64",
+        "tempTargetPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN5.png",
+        "expectedBytes": 581580,
+        "expectedSha256": "d081f922ffe0d29eeb4ceb05e2e70aacc99c8201363a14a5b9b819ae920d9a25",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SN5.png",
+        "fileBytesAtPreflight": 581580,
+        "fileSha256AtPreflight": "d081f922ffe0d29eeb4ceb05e2e70aacc99c8201363a14a5b9b819ae920d9a25",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:14.274Z",
+          "endedAt": "2027-01-02T07:57:14.343Z",
+          "durationMs": 69
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:14.343Z",
+          "endedAt": "2027-01-02T07:57:14.370Z",
+          "durationMs": 27,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": false,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": null,
+          "xRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "y": null,
+          "yRaw": {
+            "type": "object",
+            "isNull": true,
+            "isUndefined": false,
+            "value": null
+          },
+          "pointPresent": false,
+          "pointTypeof": "object",
+          "pointX": null,
+          "pointY": null,
+          "pointString": null,
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null
+        },
+        "expectedOffline3453": {
+          "found": false,
+          "x": null,
+          "y": null,
+          "comboMatchCount": 0
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 11,
+        "id": "P1",
+        "sampleType": "positive_post_claim",
+        "storageMode": "preExistingOriginalInWorkspace",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/main-ui-claim-reward-click-34403-after.png",
+        "b64Path": null,
+        "tempTargetPath": null,
+        "expectedBytes": 584239,
+        "expectedSha256": "8feb8d9ed9b407dc731d70a6b2d1d558ec6732afa0620a0c09eebfddfde51d6c",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/main-ui-claim-reward-click-34403-after.png",
+        "fileBytesAtPreflight": 584239,
+        "fileSha256AtPreflight": "8feb8d9ed9b407dc731d70a6b2d1d558ec6732afa0620a0c09eebfddfde51d6c",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:14.391Z",
+          "endedAt": "2027-01-02T07:57:14.509Z",
+          "durationMs": 118
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:14.509Z",
+          "endedAt": "2027-01-02T07:57:14.543Z",
+          "durationMs": 34,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": true,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": true
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": 611,
+          "xRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 611
+          },
+          "y": 176,
+          "yRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 176
+          },
+          "pointPresent": true,
+          "pointTypeof": "object",
+          "pointX": 611,
+          "pointY": 176,
+          "pointString": "{611.0, 176.0}",
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176
+        },
+        "expectedOffline3453": {
+          "found": true,
+          "x": 611,
+          "y": 176,
+          "comboMatchCount": 1
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 12,
+        "id": "P2",
+        "sampleType": "positive_post_claim",
+        "storageMode": "preExistingOriginalInWorkspace",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame1.png",
+        "b64Path": null,
+        "tempTargetPath": null,
+        "expectedBytes": 592755,
+        "expectedSha256": "08d012ca93abf5192de00fcb041916e70b13dd133ad21eb3a37ae6664ba6b495",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame1.png",
+        "fileBytesAtPreflight": 592755,
+        "fileSha256AtPreflight": "08d012ca93abf5192de00fcb041916e70b13dd133ad21eb3a37ae6664ba6b495",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:14.546Z",
+          "endedAt": "2027-01-02T07:57:14.660Z",
+          "durationMs": 114
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:14.660Z",
+          "endedAt": "2027-01-02T07:57:14.694Z",
+          "durationMs": 34,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": true,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": true
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": 611,
+          "xRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 611
+          },
+          "y": 176,
+          "yRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 176
+          },
+          "pointPresent": true,
+          "pointTypeof": "object",
+          "pointX": 611,
+          "pointY": 176,
+          "pointString": "{611.0, 176.0}",
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176
+        },
+        "expectedOffline3453": {
+          "found": true,
+          "x": 611,
+          "y": 176,
+          "comboMatchCount": 1
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 13,
+        "id": "P3",
+        "sampleType": "positive_post_claim",
+        "storageMode": "preExistingOriginalInWorkspace",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame2.png",
+        "b64Path": null,
+        "tempTargetPath": null,
+        "expectedBytes": 604680,
+        "expectedSha256": "6a589ad655e7cb0d3229ac3142c77e8e02690a01ab3d573a2583f35fd7b56808",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame2.png",
+        "fileBytesAtPreflight": 604680,
+        "fileSha256AtPreflight": "6a589ad655e7cb0d3229ac3142c77e8e02690a01ab3d573a2583f35fd7b56808",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:14.699Z",
+          "endedAt": "2027-01-02T07:57:14.822Z",
+          "durationMs": 123
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:14.823Z",
+          "endedAt": "2027-01-02T07:57:14.860Z",
+          "durationMs": 37,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": true,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": true
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": 611,
+          "xRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 611
+          },
+          "y": 176,
+          "yRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 176
+          },
+          "pointPresent": true,
+          "pointTypeof": "object",
+          "pointX": 611,
+          "pointY": 176,
+          "pointString": "{611.0, 176.0}",
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176
+        },
+        "expectedOffline3453": {
+          "found": true,
+          "x": 611,
+          "y": 176,
+          "comboMatchCount": 1
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 14,
+        "id": "P4",
+        "sampleType": "positive_post_claim",
+        "storageMode": "preExistingOriginalInWorkspace",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame3.png",
+        "b64Path": null,
+        "tempTargetPath": null,
+        "expectedBytes": 578685,
+        "expectedSha256": "9a42d6c73b2501e22e1316e379881a01e738439e20a1a7f355e40cb565052ec1",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-three-frame-3445-frame3.png",
+        "fileBytesAtPreflight": 578685,
+        "fileSha256AtPreflight": "9a42d6c73b2501e22e1316e379881a01e738439e20a1a7f355e40cb565052ec1",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:14.864Z",
+          "endedAt": "2027-01-02T07:57:14.948Z",
+          "durationMs": 84
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:14.948Z",
+          "endedAt": "2027-01-02T07:57:14.983Z",
+          "durationMs": 35,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": true,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": true
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": 611,
+          "xRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 611
+          },
+          "y": 176,
+          "yRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 176
+          },
+          "pointPresent": true,
+          "pointTypeof": "object",
+          "pointX": 611,
+          "pointY": 176,
+          "pointString": "{611.0, 176.0}",
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176
+        },
+        "expectedOffline3453": {
+          "found": true,
+          "x": 611,
+          "y": 176,
+          "comboMatchCount": 1
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 15,
+        "id": "P5",
+        "sampleType": "positive_post_claim",
+        "storageMode": "preExistingOriginalInWorkspace",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-discrimination-3446.png",
+        "b64Path": null,
+        "tempTargetPath": null,
+        "expectedBytes": 613642,
+        "expectedSha256": "fbff72e3b84d2275a13a18a9de4ba459e1596d1112f7d1c2705c858d97e7d8e6",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-helper-discrimination-3446.png",
+        "fileBytesAtPreflight": 613642,
+        "fileSha256AtPreflight": "fbff72e3b84d2275a13a18a9de4ba459e1596d1112f7d1c2705c858d97e7d8e6",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:14.992Z",
+          "endedAt": "2027-01-02T07:57:15.088Z",
+          "durationMs": 96
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:15.088Z",
+          "endedAt": "2027-01-02T07:57:15.119Z",
+          "durationMs": 31,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": true,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": true
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": 611,
+          "xRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 611
+          },
+          "y": 176,
+          "yRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 176
+          },
+          "pointPresent": true,
+          "pointTypeof": "object",
+          "pointX": 611,
+          "pointY": 176,
+          "pointString": "{611.0, 176.0}",
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176
+        },
+        "expectedOffline3453": {
+          "found": true,
+          "x": 611,
+          "y": 176,
+          "comboMatchCount": 1
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 16,
+        "id": "P6",
+        "sampleType": "positive_post_claim",
+        "storageMode": "preExistingOriginalInWorkspace",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame1.png",
+        "b64Path": null,
+        "tempTargetPath": null,
+        "expectedBytes": 612010,
+        "expectedSha256": "f316b16e664cdf1d08bca4baef4f044ac2944058fcda28fce8733443c0569b8e",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame1.png",
+        "fileBytesAtPreflight": 612010,
+        "fileSha256AtPreflight": "f316b16e664cdf1d08bca4baef4f044ac2944058fcda28fce8733443c0569b8e",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:15.133Z",
+          "endedAt": "2027-01-02T07:57:15.198Z",
+          "durationMs": 65
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:15.198Z",
+          "endedAt": "2027-01-02T07:57:15.213Z",
+          "durationMs": 15,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": true,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": true
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": 611,
+          "xRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 611
+          },
+          "y": 176,
+          "yRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 176
+          },
+          "pointPresent": true,
+          "pointTypeof": "object",
+          "pointX": 611,
+          "pointY": 176,
+          "pointString": "{611.0, 176.0}",
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176
+        },
+        "expectedOffline3453": {
+          "found": true,
+          "x": 611,
+          "y": 176,
+          "comboMatchCount": 1
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 17,
+        "id": "P7",
+        "sampleType": "positive_post_claim",
+        "storageMode": "preExistingOriginalInWorkspace",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame2.png",
+        "b64Path": null,
+        "tempTargetPath": null,
+        "expectedBytes": 586704,
+        "expectedSha256": "d07f30bb122cd8b27f318a8f7d58888b5242c167b9849b64cc19445ba56adc9f",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame2.png",
+        "fileBytesAtPreflight": 586704,
+        "fileSha256AtPreflight": "d07f30bb122cd8b27f318a8f7d58888b5242c167b9849b64cc19445ba56adc9f",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:15.216Z",
+          "endedAt": "2027-01-02T07:57:15.280Z",
+          "durationMs": 64
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:15.281Z",
+          "endedAt": "2027-01-02T07:57:15.302Z",
+          "durationMs": 21,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": true,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": true
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": 611,
+          "xRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 611
+          },
+          "y": 176,
+          "yRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 176
+          },
+          "pointPresent": true,
+          "pointTypeof": "object",
+          "pointX": 611,
+          "pointY": 176,
+          "pointString": "{611.0, 176.0}",
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176
+        },
+        "expectedOffline3453": {
+          "found": true,
+          "x": 611,
+          "y": 176,
+          "comboMatchCount": 1
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 18,
+        "id": "P8",
+        "sampleType": "positive_post_claim",
+        "storageMode": "preExistingOriginalInWorkspace",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame3.png",
+        "b64Path": null,
+        "tempTargetPath": null,
+        "expectedBytes": 604815,
+        "expectedSha256": "1889f249fc48b44d30f2f1c989fa6cac1af1b4414041ccc0888468703b445a79",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-helper-repeatability-3447-frame3.png",
+        "fileBytesAtPreflight": 604815,
+        "fileSha256AtPreflight": "1889f249fc48b44d30f2f1c989fa6cac1af1b4414041ccc0888468703b445a79",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:15.305Z",
+          "endedAt": "2027-01-02T07:57:15.394Z",
+          "durationMs": 89
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:15.395Z",
+          "endedAt": "2027-01-02T07:57:15.413Z",
+          "durationMs": 18,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": true,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": true
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": 611,
+          "xRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 611
+          },
+          "y": 176,
+          "yRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 176
+          },
+          "pointPresent": true,
+          "pointTypeof": "object",
+          "pointX": 611,
+          "pointY": 176,
+          "pointString": "{611.0, 176.0}",
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176
+        },
+        "expectedOffline3453": {
+          "found": true,
+          "x": 611,
+          "y": 176,
+          "comboMatchCount": 1
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 19,
+        "id": "P9",
+        "sampleType": "positive_post_claim",
+        "storageMode": "preExistingOriginalInWorkspace",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame1.png",
+        "b64Path": null,
+        "tempTargetPath": null,
+        "expectedBytes": 584826,
+        "expectedSha256": "4b9d080331885f12c67c05b176fde86a0126fb142b601a53b7f4a673b76406f8",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame1.png",
+        "fileBytesAtPreflight": 584826,
+        "fileSha256AtPreflight": "4b9d080331885f12c67c05b176fde86a0126fb142b601a53b7f4a673b76406f8",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:15.416Z",
+          "endedAt": "2027-01-02T07:57:15.470Z",
+          "durationMs": 54
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:15.470Z",
+          "endedAt": "2027-01-02T07:57:15.483Z",
+          "durationMs": 13,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": true,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": true
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": 611,
+          "xRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 611
+          },
+          "y": 176,
+          "yRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 176
+          },
+          "pointPresent": true,
+          "pointTypeof": "object",
+          "pointX": 611,
+          "pointY": 176,
+          "pointString": "{611.0, 176.0}",
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176
+        },
+        "expectedOffline3453": {
+          "found": true,
+          "x": 611,
+          "y": 176,
+          "comboMatchCount": 1
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 20,
+        "id": "P10",
+        "sampleType": "positive_post_claim",
+        "storageMode": "preExistingOriginalInWorkspace",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame2.png",
+        "b64Path": null,
+        "tempTargetPath": null,
+        "expectedBytes": 582316,
+        "expectedSha256": "86bdc3d0586134e794fd52d68f6b5a8a91fe600ede58435827df3ff69a72cf45",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame2.png",
+        "fileBytesAtPreflight": 582316,
+        "fileSha256AtPreflight": "86bdc3d0586134e794fd52d68f6b5a8a91fe600ede58435827df3ff69a72cf45",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:15.486Z",
+          "endedAt": "2027-01-02T07:57:15.552Z",
+          "durationMs": 66
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:15.552Z",
+          "endedAt": "2027-01-02T07:57:15.569Z",
+          "durationMs": 17,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": true,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": true
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": 611,
+          "xRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 611
+          },
+          "y": 176,
+          "yRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 176
+          },
+          "pointPresent": true,
+          "pointTypeof": "object",
+          "pointX": 611,
+          "pointY": 176,
+          "pointString": "{611.0, 176.0}",
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176
+        },
+        "expectedOffline3453": {
+          "found": true,
+          "x": 611,
+          "y": 176,
+          "comboMatchCount": 1
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 21,
+        "id": "P11",
+        "sampleType": "positive_post_claim",
+        "storageMode": "preExistingOriginalInWorkspace",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame3.png",
+        "b64Path": null,
+        "tempTargetPath": null,
+        "expectedBytes": 582312,
+        "expectedSha256": "579b75dc444dbe506960aa66361ec954bbfc7b1ad8fb6e90bdf307a88f14e70b",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame3.png",
+        "fileBytesAtPreflight": 582312,
+        "fileSha256AtPreflight": "579b75dc444dbe506960aa66361ec954bbfc7b1ad8fb6e90bdf307a88f14e70b",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:15.572Z",
+          "endedAt": "2027-01-02T07:57:15.636Z",
+          "durationMs": 64
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:15.637Z",
+          "endedAt": "2027-01-02T07:57:15.650Z",
+          "durationMs": 13,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": true,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": true
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": 611,
+          "xRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 611
+          },
+          "y": 176,
+          "yRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 176
+          },
+          "pointPresent": true,
+          "pointTypeof": "object",
+          "pointX": 611,
+          "pointY": 176,
+          "pointString": "{611.0, 176.0}",
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176
+        },
+        "expectedOffline3453": {
+          "found": true,
+          "x": 611,
+          "y": 176,
+          "comboMatchCount": 1
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      },
+      {
+        "validationOrder": 22,
+        "id": "SP1",
+        "sampleType": "positive_post_claim",
+        "storageMode": "mcpTransferredBase64ToTempPng",
+        "sourcePath": "/storage/emulated/0/botjs/mcp/phase3451-sup-p34403-post-ui.png",
+        "b64Path": "/storage/emulated/0/botjs/mcp/.p3454_tmp/SP1.b64",
+        "tempTargetPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SP1.png",
+        "expectedBytes": 567453,
+        "expectedSha256": "15a2cf06e02227147c7c23d389bc4ecf613a819b7c9d2bc7570b4fb785455fa8",
+        "preflightOk": true,
+        "resolvedPath": "/storage/emulated/0/botjs/mcp/.p3454_tmp/p3454-SP1.png",
+        "fileBytesAtPreflight": 567453,
+        "fileSha256AtPreflight": "15a2cf06e02227147c7c23d389bc4ecf613a819b7c9d2bc7570b4fb785455fa8",
+        "read": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "error": null,
+          "startedAt": "2027-01-02T07:57:15.654Z",
+          "endedAt": "2027-01-02T07:57:15.724Z",
+          "durationMs": 70
+        },
+        "imageInfo": {
+          "width": 720,
+          "height": 1280,
+          "widthHeightOk720x1280": true
+        },
+        "find": {
+          "attempted": true,
+          "calls": 1,
+          "ok": true,
+          "returned": true,
+          "startedAt": "2027-01-02T07:57:15.724Z",
+          "endedAt": "2027-01-02T07:57:15.747Z",
+          "durationMs": 23,
+          "error": null,
+          "resultObjectPresent": true,
+          "resultKeys": [
+            "found",
+            "clicked",
+            "x",
+            "y",
+            "point"
+          ],
+          "found": true,
+          "foundRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": true
+          },
+          "clicked": false,
+          "clickedRaw": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "x": 611,
+          "xRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 611
+          },
+          "y": 176,
+          "yRaw": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 176
+          },
+          "pointPresent": true,
+          "pointTypeof": "object",
+          "pointX": 611,
+          "pointY": 176,
+          "pointString": "{611.0, 176.0}",
+          "structureValid": true
+        },
+        "expectedArchived": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176
+        },
+        "expectedOffline3453": {
+          "found": true,
+          "x": 611,
+          "y": 176,
+          "comboMatchCount": 1
+        },
+        "comparison": {
+          "matchesArchivedHistoricalBFinding": true,
+          "matchesPhase3453OfflineExactRgbSpatial": true,
+          "unexpectedClickedTrue": false
+        },
+        "sampleStatus": "FIND_COMPLETED_ONCE",
+        "stopReason": null,
+        "release": {
+          "recycleAttempted": true,
+          "recycleOk": true,
+          "error": null
+        }
+      }
+    ],
+    "summary": {
+      "totalExpectedImages": 22,
+      "totalProcessedSamples": 22,
+      "positiveSelected": 12,
+      "negativeSelected": 10,
+      "completeFindOnceSamples": 22,
+      "readOkCount": 22,
+      "readErrorCount": 0,
+      "findExceptionCount": 0,
+      "recycleErrorCount": 0,
+      "actualButtonToolsFindCalls": 22,
+      "actualButtonToolsFindReturns": 22,
+      "clickedTrueCount": 0,
+      "unexpectedClickedTrueCount": 0,
+      "resultStructureInvalidCount": 0,
+      "positiveFoundTrueCount": 12,
+      "positiveFoundAt611_176ClickedFalseCount": 12,
+      "negativeFoundFalseCount": 10,
+      "negativeFoundTrueCount": 0,
+      "matchedArchivedHistoricalBFindingCount": 22,
+      "matchedPhase3453OfflineExactRgbSpatialCount": 22,
+      "all22CompleteAndNoError": true,
+      "callsInvariantOk": true,
+      "allMatchedArchivedAndOffline": true,
+      "preflightUnavailableCount": 0,
+      "preflightErrorCount": 0,
+      "helperStringUnchanged": true,
+      "note": "每张图仅一次buttonTools.find(img, rawHelper)，clicked应恒false；结果与历史归档find及Phase3.4.53离线精确RGB空间扫描同向不代表生产可靠性，不授权点击/输入/OCR/领奖/生产集成。"
+    },
+    "safety_counts_attempt2": {
+      "temporaryScriptExecutions": 1,
+      "imagesReadCalls": 22,
+      "imagesReadSuccess": 22,
+      "imageRecycleCalls": 22,
+      "imageRecycleSuccess": 22,
+      "buttonToolsFindCalls": 22,
+      "buttonToolsFindReturns": 22,
+      "buttonToolsFindExceptions": 0,
+      "directImageToolsFindMultiColorsCalls": 0,
+      "directImagesFindMultiColorsCalls": 0,
+      "buttonToolsClickCalls": 0,
+      "inputToolsCalls": 0,
+      "ensureScreenCaptureCalls": 0,
+      "captureScreenCalls": 0,
+      "ocrCalls": 0,
+      "adbCalls": 0,
+      "nodeApiCalls": 0,
+      "secondGenEngineCalls": 0,
+      "mcpBase64DecodeCalls": 6,
+      "mcpBase64DecodeSuccess": 6,
+      "mcpTempPngWrites": 6,
+      "autoRetry": 0,
+      "gameClickOrInput": 0,
+      "productionCodeModified": 0,
+      "mainJsExecuted": 0,
+      "zipCreated": 0,
+      "helperStringMutated": 0,
+      "unexpectedClickedTrue": 0
+    },
+    "cleanup_evidence": {
+      "delete_operations": [
+        {
+          "target": ".p3454_tmp",
+          "op": "files.delete",
+          "recursive": true,
+          "response": {
+            "path": ".p3454_tmp",
+            "deleted": true
+          }
+        },
+        {
+          "target": "phase-3454-b-helper-rhino-historical-png-native-find-validation.js",
+          "op": "files.delete",
+          "recursive": false,
+          "response": {
+            "path": "phase-3454-b-helper-rhino-historical-png-native-find-validation.js",
+            "deleted": true
+          }
+        }
+      ],
+      "post_delete_stat": [
+        {
+          "target": ".p3454_tmp",
+          "response": {
+            "path": ".p3454_tmp",
+            "exists": false,
+            "type": "none",
+            "size": 0,
+            "mtime": 0
+          }
+        },
+        {
+          "target": "phase-3454-b-helper-rhino-historical-png-native-find-validation.js",
+          "response": {
+            "path": "phase-3454-b-helper-rhino-historical-png-native-find-validation.js",
+            "exists": false,
+            "type": "none",
+            "size": 0,
+            "mtime": 0
+          }
+        }
+      ],
+      "post_delete_list": [
+        {
+          "maxEntries": 2000,
+          "listed_count": 103,
+          "has_tmp_dir": false,
+          "has_test_script": false,
+          "phase3454_named_entries": []
+        }
+      ],
+      "engines_list_after": {
+        "count": 0,
+        "executions": []
+      },
+      "note": "仅删除本次创建的MCP暂存目录.p3454_tmp（含6个.b64暂存文本和6个解码临时PNG）与临时测试脚本；16张执行前已存在的历史原始PNG未删除、未修改。"
+    },
+    "production_files_before_execution": {
+      "main.js": {
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+        "bytes": 32356
+      },
+      "app.js": {
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+        "bytes": 5257
+      },
+      "auto.js": {
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "bytes": 23124
+      },
+      "image.js": {
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "bytes": 20367
+      },
+      "button.js": {
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "bytes": 5161
+      },
+      "input.js": {
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "bytes": 258
+      },
+      "ocr.js": {
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+        "bytes": 3123
+      }
+    },
+    "production_files_after_archive": {
+      "main.js": {
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+        "bytes": 32356,
+        "unchanged": true
+      },
+      "app.js": {
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+        "bytes": 5257,
+        "unchanged": true
+      },
+      "auto.js": {
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "bytes": 23124,
+        "unchanged": true
+      },
+      "image.js": {
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "bytes": 20367,
+        "unchanged": true
+      },
+      "button.js": {
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "bytes": 5161,
+        "unchanged": true
+      },
+      "input.js": {
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "bytes": 258,
+        "unchanged": true
+      },
+      "ocr.js": {
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+        "bytes": 3123,
+        "unchanged": true
+      }
+    },
+    "production_files_all_unchanged_sha256_match": true,
+    "archive_scope": [
+      "append reports/phase-3.4.28-click-safety-design.md section 61",
+      "add evidence JSON key phase_3454_b_helper_rhino_historical_png_native_find_validation",
+      "update top-level revision metadata to 3.4.54"
+    ],
+    "json_archive_integrity": {
+      "old_phase_object_count": 48,
+      "old_phase_objects_all_field_equal_after_reload": true,
+      "new_phase_object_count": 49,
+      "new_key": "phase_3454_b_helper_rhino_historical_png_native_find_validation",
+      "revision_before": "3.4.53",
+      "revision_after": "3.4.54",
+      "new_samples_count": 22,
+      "actual_button_tools_find_calls": 22,
+      "positive_found_true_count": 12,
+      "negative_found_false_count": 10,
+      "clicked_true_count": 0,
+      "matched_archived_count": 22,
+      "matched_offline_3453_count": 22,
       "production_files_after_archive_all_unchanged": true,
       "status_enum_allowed_only": true
     }
