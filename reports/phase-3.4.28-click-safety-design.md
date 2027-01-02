@@ -4135,5 +4135,5 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 - Git 仅修改本报告（追加第 48 节）与证据 JSON：新增 `phase_3441_post_claim_state_readonly_verification`，历史 37 个 `phase_*` 对象逐字段不变，总 38 个；revision `3.4.41`；七生产文件不变；临时脚本/门禁辅助脚本不提交仓库。
 - 原始证据保存于 `p3441/`：`phase-3441-post-claim-state-readonly.js`、`script-sha-info.txt`、`pre_gate_3441.ps1`、`post_gate_3441.ps1`、`pre-gate-result.json`、`post-gate-result.json`、`engines-list-before.json`、`engines-list-after.json`、`run-meta.json`、`run-response-text.txt`、`run-response-full.json`、`structured-result.json`、`post-claim-state-readonly-3441.png`、`delete-check.txt`。
 - **阶段结论**：本轮一次只读新鲜截图与一次全屏 OCR 成功，严格唯一命中“任务3”；“强化生命(1/5)”未精确命中（原始 OCR `强化生命s)`）、“250”未精确命中（原始 OCR `2501`）、“领取奖励”严格匹配 0；最终为 `POST_CLAIM_STATE_PARTIAL`。截图目视与领取后界面一致，但严格 OCR 判定不升级、不推断、不重试、不补救。零游戏输入零点击，前后门禁 PASS，OCR session 已释放，临时脚本 DELETED_OK，无残留引擎，设备已停止操作并保持游戏主界面。
-- GitHub 证据 Compare：待回填；证据提交 SHA：待回填；最终 HEAD：待回填。
+- GitHub 证据 Compare：https://github.com/habppygh/botjs-color-scaffold/compare/9dd440aa6d894fa8c90f7667bcfc3294e20e4a04...fd8f2d8aae359b59cbc08b0a240c185f67994489 。证据提交 SHA：`fd8f2d8aae359b59cbc08b0a240c185f67994489`。Compare 回填提交为最终 HEAD（仅报告回填，不改生产代码、证据 JSON、截图；具体 SHA 以 GitHub `main` 当前提交为准，并在完成回报中提供）。
 
