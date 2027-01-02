@@ -1,12 +1,12 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.14.2.1：证据字段语义已纠正；非破坏性 force-stop + 冷启动后游戏已回到登录页“进入游戏”；无游戏输入、无 run_file；历史记录保留）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.14.2.2：设备七文件门禁 PASS，登录页零点击预检 G0–G7 全部通过，预检锁阻止 G8/G9，零游戏输入；历史记录保留）
 
-- **当前阶段**：Phase 3.4.28.14.2.1 游戏进度非破坏性恢复诊断与 14.2 结构化证据纠正。
-- **当前基线 HEAD**：`9f76fdf70abcde14b45158c02984885e608e292d`；最终 HEAD 为本次交付提交。
-- **当前阶段状态**：`EVIDENCE_FIELD_SEMANTICS_CORRECTED_COLD_START_RETURNED_TO_LOGIN_PAGE_ZERO_GAME_INPUT`。
-- **修改文件（仅 2 个既有文件）**：`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；未改七个生产文件，未新增仓库脚本/ZIP。
-- **证据纠正**：保留 14.2 原始歧义字段与原始门禁输出；新增精确行首赋值计数：`REAL_CLICK_ONCE_AUTHORIZED=false` 1 处、`=true` 0 处；`PREFLIGHT_ONLY=true` 1 处、`=false` 0 处；`!== true` 仅比较表达式不计入赋值；`inputTools(` 1 处。
-- **恢复诊断**：未清数据/未卸载；仅一次 `am force-stop com.ninestudio.qycs.cn` + 一次 `am start -n com.ninestudio.qycs.cn/com.cocos.game.AppActivity` + 等待 30 秒；冷启动后截图显示登录页“进入游戏”按钮清晰可见，奖励弹窗消失；`run_file` 0 次、游戏输入 0 次。
-- **当前设备端 main.js 仍为锁定版 false（SHA-256 `2b17f196...`）；app.js 为 30 秒版。**
+- **当前阶段**：Phase 3.4.28.14.2.2 登录页零点击 G0–G7 复验。
+- **当前基线 HEAD**：`b8498beec6b3a9c7feac4df0a824db33b01c35ef`；最终 HEAD 为本次交付提交。
+- **当前阶段状态**：`PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK_ZERO_INPUT_DEVICE_GATE_PASS`。
+- **修改文件（仅 2 个既有文件）**：`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；未改生产文件，无新增/ZIP。
+- **执行前强门禁**：设备端 7 文件 SHA-256 全部匹配，`main.js` 锁定 `REAL_CLICK_ONCE_AUTHORIZED=false` 唯一、`PREFLIGHT_ONLY=true` 唯一、`inputTools(`=1；门禁 PASS。
+- **唯一一次执行**：MCP `run_file` 恰好 1 次，executionId=3、durationMs=32858、status=finished；G0–G7 全部通过；G4 `found=true, clicked=false, x=358, y=928`；G5 OCR 唯一精确“进入游戏”，boundsScreen=[283,907,436,941]；G6 释放正常；G7 包名复核通过；G7 后默认预检锁返回 `PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK`。
+- **零点击证明**：`g8Attempted=false`、`g8Executed=false`、`clickCount=0`、`gameClickCount=0`、`g9Executed=false`、重试 0；仅系统截图授权由 `auto.js` 自动点击“立即开始”。
 ---
 
 ## 1. 设计目标与硬边界
@@ -2330,3 +2330,30 @@ Phase 3.4.28.13 静态实现完成，默认预检锁定不变，一次性真实�
 ### 29.3 结论
 
 非破坏性 force-stop 后一次冷启动已使游戏回到登录页，数据未清除、奖励弹窗不再占用画面，登录页“进入游戏”按钮清晰可见。设备端 main.js 仍为默认锁定版本，app.js 30 秒版本。等待 ChatGPT 复核后安排零点击复验/正式单次点击验证；本阶段不写成 14.2 G0–G7 全通过。
+
+---
+
+## 30. Phase 3.4.28.14.2.2 登录页零点击 G0–G7 复验（全部通过，G8/G9 未执行）
+
+### 30.1 执行前强制门禁
+
+- 工作区脚本 `p34281422/device_gate_34281422.ps1`，结果 `p34281422/device-gate-result.json`；ADB 只读核对设备端 7 文件 SHA-256 全部匹配（main.js `2b17f196...`，app.js `b5a9c3b4...`，其余 5 文件与批准基线一致）。
+- 设备端 `main.js` 行首赋值检查：`REAL_CLICK_ONCE_AUTHORIZED=false` 1 处、`=true` 0 处；`PREFLIGHT_ONLY=true` 1 处、`=false` 0 处；`inputTools(` 1 处；`if (...REAL_CLICK_ONCE_AUTHORIZED !== true)` 仅比较表达式。门禁 `gate_pass=true` 后才执行。
+- 执行前 ADB 只读截图 `p34281422/before-run.png`，确认游戏处于登录页。
+
+### 30.2 唯一一次设备执行结果
+
+- MCP `engines op=run_file` 恰好 1 次；status=`finished`、durationMs=`32858`、executionId=`3`、无异常；原始响应 `p34281422/main-run-response.json`。
+- 启动：名称启动成功，`LAUNCH_WAIT_MS=30000`，等待 30000ms。
+- G0 通过（静态配置校验通过，`PREFLIGHT_ONLY=true`）；G1 通过 package=`com.ninestudio.qycs.cn`、activity=`com.cocos.game.AppActivity`；G2 `auto.js` 自动点击系统“立即开始”成功、worker 退出确认、弹窗消失 `elapsedMs=249, queries=2`、授权后包名复核通过；G3 720×1280。
+- G4 通过：`found=true, clicked=false, x=358, y=928, point={"x":358.0,"y":928.0}`。
+- G5 通过：OCR 唯一精确命中“进入游戏”，confidence=0.4296875，boundsLocal=[23,17,176,51]，boundsScreen=[283,907,436,941]。
+- G6 通过：cropRecycleStatus=`RELEASED_OK`、ocrSessionReleaseStatus=`RELEASED_OK`、releaseErrors=[]。
+- G7 通过：package=`com.ninestudio.qycs.cn`。
+- G7 后进入无点击预检安全锁：`PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK`；`realClickAuthorized=false`、`realClickOnceAuthorized=false`、`gameClickCount=0`、`g8Attempted=false`、`g8Executed=false`、`g9Executed=false`。
+
+### 30.3 截图对比与结论
+
+- 执行前后 ADB 只读截图 `p34281422/before-run.png`、`p34281422/after-run.png`；平均绝对 RGB 差 `37.197`，差值>20 像素比例 `0.4891`，`identical=false`；均停留登录页，差异来自背景动画，无点击造成的变化。
+- 执行后设备端 main.js SHA-256 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`、app.js `b5a9c3b4...` 未变。
+- **结论**：G0–G7 全部通过，G8/G9 不可达未执行；游戏输入 0、点击 0、重试 0；达到 14.2.2 验收标准。等待 ChatGPT 复核并下发 Phase 3.4.29 正式 G8 单次点击授权。
