@@ -7177,5 +7177,5 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 | `evidence/phase-3.4.78-mcp-list-before.json` | 278 | `f19a50828e9966e351e99fbcc71a231f5439ec2f40a5684d00d6208f5f9295fc` |
 
 - 证据 JSON：revision `3.4.78`，新增 `phase_3478_start_gate_blocked_no_g2_target`；旧 71 个阶段对象逐字段不变（校验 `oldPhases=71 changed=0 newPhaseKeys=72`）。
-- **GitHub 归档提交 SHA**：`__ARCHIVE_COMMIT__`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/b13f1572c8228eacc57e23199efaffa364946861...__ARCHIVE_COMMIT__。
+- **GitHub 归档提交 SHA**：`110fd0f87579044b6305b5508b7f321d6b3da78e`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/b13f1572c8228eacc57e23199efaffa364946861...110fd0f87579044b6305b5508b7f321d6b3da78e。
 - 后续需要 ChatGPT 针对当前「放置奖励」弹窗（仅灰色「24分钟 下次额外领奖」与绿色「确定」，无 G2 目标）单独下发恢复/进入 G2 画面任务书；本阶段严格未点击任何按钮。
