@@ -1,12 +1,12 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.47",
-  "revision_name": "领取后奖励面板 B/C/D Helper 三帧重复性只读验证（三帧各B→C→D共9次只读命中，坐标逐帧完全一致，无点击无输入无OCR）",
-  "previous_revision": "3.4.46",
-  "previous_revision_name": "领取后奖励面板候选Helper单次只读区分性验证（单张新鲜截图，B/C/D正区3/3只读命中，三个相邻候选负向对照3/3未命中，零点击零OCR零输入）",
-  "previous_status": "READONLY_FIND_DISCRIMINATION_OBSERVATION_COMPLETE_PENDING_REVIEW",
+  "revision": "3.4.48",
+  "revision_name": "领取后奖励面板 B/C/D 正负向对照三帧联合重复性只读验证（三帧各B→B/C→C/D→D正区与B→C/C→B/D→A负区共18次只读find，正向9/9命中、负向9/9真实未命中，零点击零输入零OCR）",
+  "previous_revision": "3.4.47",
+  "previous_revision_name": "领取后奖励面板 B/C/D Helper 三帧重复性只读验证（三帧各B→C→D共9次只读命中，坐标逐帧完全一致，无点击无输入无OCR）",
+  "previous_status": "THREE_FRAME_HELPER_REPEATABILITY_PASS_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "THREE_FRAME_HELPER_REPEATABILITY_PASS_PENDING_REVIEW",
+  "status": "THREE_FRAME_POSITIVE_NEGATIVE_REPEATABILITY_PASS_PENDING_REVIEW",
   "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T14:38:23+08:00",
+  "generated_at": "2027-01-02T14:45:06+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -27365,5 +27365,3614 @@
       "next_step": "停止并提交ChatGPT审核；不自行进入点击验证或领奖流程。Phase3.4.47仍只读，不给find坐标赋予可点击授权。",
       "review_question": "三帧B/C/D各3/3只读命中、坐标逐帧完全稳定且全在授权区域，状态=THREE_FRAME_HELPER_REPEATABILITY_PASS；请审核该三帧重复性证据并下发下一阶段。"
     }
+  },
+  "phase_3448_post_claim_helper_three_frame_positive_negative_repeatability_validation": {
+    "phase": "3.4.48",
+    "name": "领取后奖励面板 B/C/D 正负向对照三帧联合重复性只读验证",
+    "status": "THREE_FRAME_POSITIVE_NEGATIVE_REPEATABILITY_PASS",
+    "archive_status": "THREE_FRAME_POSITIVE_NEGATIVE_REPEATABILITY_PASS_PENDING_REVIEW",
+    "baseline_head": "ce62f1bb4d405deeebea85333fc5ff803bb758b6",
+    "authorization_basis": "ChatGPT Phase 3.4.48 任务书：领取后主界面连续采集三张新鲜截图；每帧同一 capture Image 严格按顺序执行六次只读 buttonTools.find：B→B正区（预期命中）、B→C负区（不命中）、C→C正区（命中）、C→B负区（不命中）、D→D正区（命中）、D→A负区（不命中）；三帧总计最多3次captureScreenOnce、3次images.save、18次find（正向9次预期命中、负向9次预期未命中）；正向Helper逐字沿用Phase 3.4.47，负向控件参数逐字复用Phase 3.4.46归档原始调用记录；禁止点击/输入/OCR/读取截图像素/额外截图/重试/改参数/生产修改。",
+    "scope": {
+      "mode": "READONLY_THREE_FRAME_B_C_D_POSITIVE_NEGATIVE_CONTROL_REPEATABILITY_NO_CLICK_NO_INPUT_NO_OCR",
+      "frames_max": 3,
+      "frames_actual": 3,
+      "captureScreenOnce_max": 3,
+      "captureScreenOnce_actual": 3,
+      "images_save_max": 3,
+      "images_save_actual": 3,
+      "buttonTools_find_max": 18,
+      "buttonTools_find_actual": 18,
+      "positive_expected_hits": 9,
+      "positive_actual_hits": 9,
+      "negative_expected_misses": 9,
+      "negative_actual_misses": 9,
+      "each_frame_find_order": [
+        "B_positive_B",
+        "B_negative_C",
+        "C_positive_C",
+        "C_negative_B",
+        "D_positive_D",
+        "D_negative_A"
+      ],
+      "same_capture_image_for_six_finds_per_frame": true,
+      "native_capture_images_held_in_array": false,
+      "capture_images_manually_recycled": false,
+      "target_interval_ms": 500,
+      "actual_capture_start_intervals_ms": [
+        null,
+        502,
+        500
+      ],
+      "positive_helpers_verbatim_phase_3447": true,
+      "negative_control_raw_helpers_verbatim_phase_3446_archive": true,
+      "negative_control_call_form": "buttonTools.find(frameImage, exactArchivedHelperRawString)（无options，未猜options结构，未发明新Helper格式）",
+      "threshold_all_fixed_10": true,
+      "new_production_modules": 0,
+      "production_files_modified": 0,
+      "zip_created": false
+    },
+    "environment_gates": {
+      "pre_gate_pass": true,
+      "pre_gate_generated_at": "2027-01-02T14:42:46.3915215+08:00",
+      "pre_top_resumed_activity": "topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}\n  ResumedActivity: ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+      "pre_sha_7_files_match": true,
+      "pre_main_lock": {
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+        "assignment_PREFLIGHT_ONLY_true_count": 1,
+        "assignment_PREFLIGHT_ONLY_false_count": 0,
+        "inputTools_call_count": 1,
+        "comparison_not_equal_lines": [
+          "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+        ]
+      },
+      "pre_accessibility": {
+        "botjs_enabled": true,
+        "autojs_enabled": true,
+        "botjs_bound": true,
+        "autojs_bound": true
+      },
+      "pre_botjs_version_1_0_5_code_10005": true,
+      "pre_wm_size": "Physical size: 720x1280",
+      "pre_wm_size_720x1280": true,
+      "engines_list_before_raw": {
+        "count": 0,
+        "executions": []
+      },
+      "post_gate_pass": true,
+      "post_gate_generated_at": "2027-01-02T14:43:38.0404537+08:00",
+      "post_top_resumed_activity": "topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}\n  ResumedActivity: ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+      "post_sha_7_files_match": true,
+      "post_main_lock": {
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+        "assignment_PREFLIGHT_ONLY_true_count": 1,
+        "assignment_PREFLIGHT_ONLY_false_count": 0,
+        "inputTools_call_count": 1,
+        "comparison_not_equal_lines": [
+          "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+        ]
+      },
+      "post_accessibility": {
+        "botjs_enabled": true,
+        "autojs_enabled": true,
+        "botjs_bound": true,
+        "autojs_bound": true
+      },
+      "engines_list_after_raw": {
+        "count": 0,
+        "executions": []
+      },
+      "auto_permission": {
+        "ensureScreenCaptureCalls": 1,
+        "initial_permission_state_from_log": "未授权",
+        "auto_js_invoked": true,
+        "auto_js_found_button": "立即开始",
+        "auto_js_click_result": true,
+        "auto_js_returned_true": true,
+        "confirmation_elapsed_ms_from_log": 252,
+        "system_auth_click_count": 1,
+        "game_click_from_auto_permission": 0
+      },
+      "runtime_activity_diagnostic_note": "脚本执行前/授权后/每帧截图后/结束时 currentActivity 均返回 com.android.systemui.media.MediaProjectionPermissionActivity，currentPackage 始终为 com.ninestudio.qycs.cn；ensureScreenCapture 内 auto.js 自动找到并点击系统“立即开始”一次返回true；执行前后 ADB top/Resumed 均为 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405；三张拉回PNG目视均干净无系统弹窗。按既有约定 currentActivity 仅诊断不作阻塞条件，原始值如实披露。"
+    },
+    "execution": {
+      "engine": "rhino",
+      "execution_id": 25,
+      "script_execution_id": 25,
+      "script_name": "phase-3448-post-claim-helper-posneg-three-frame-repeatability.js",
+      "status": "finished",
+      "duration_ms": 3157,
+      "console_count": 103,
+      "console_truncated": false,
+      "waited": true,
+      "wait_ms": 180000,
+      "result_reported": false,
+      "script_temp_path_device": "/storage/emulated/0/botjs/mcp/phase-3448-post-claim-helper-posneg-three-frame-repeatability.js",
+      "script_sha256_local": "21e975e909c13ec11b0b97c0bef7e5001b2eff4aa617dcb22ee6db03098737c6",
+      "script_bytes_local": 30073,
+      "device_script_sha256_before_delete": "21e975e909c13ec11b0b97c0bef7e5001b2eff4aa617dcb22ee6db03098737c6",
+      "device_script_sha256_matched": true,
+      "temporary_script_deleted": true,
+      "delete_post_check": "NOT_FOUND",
+      "static_scan_non_comment_code": {
+        "buttonTools_find_call_sites": 1,
+        "buttonTools_click_call_sites": 0,
+        "inputTools_call_sites": 0,
+        "direct_imageTools_findMultiColors_call_sites": 0,
+        "detectsMultiColors_call_sites": 0,
+        "findImage_call_sites": 0,
+        "ocr_call_sites": 0,
+        "images_read_call_sites": 0,
+        "const_declarations": 0,
+        "var_declarations": 0,
+        "note": "脚本头注释/结果说明中的禁止项清单为文字，不构成 API 调用；运行计数见safety_counts_raw_from_script。"
+      }
+    },
+    "helper_definitions_fixed_from_phase_3447": {
+      "B_positive_B": {
+        "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+        "region": [
+          540,
+          155,
+          150,
+          40
+        ],
+        "threshold": 10,
+        "referenceAnchorXY": [
+          611,
+          176
+        ]
+      },
+      "C_positive_C": {
+        "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+        "region": [
+          605,
+          198,
+          65,
+          35
+        ],
+        "threshold": 10,
+        "referenceAnchorXY": [
+          637,
+          215
+        ]
+      },
+      "D_positive_D": {
+        "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[580,205,20,20],threshold:[10]}",
+        "region": [
+          580,
+          205,
+          20,
+          20
+        ],
+        "threshold": 10,
+        "referenceAnchorXY": [
+          589,
+          214
+        ]
+      }
+    },
+    "negative_control_source_and_raw_helpers_verbatim_phase_3446_archive": {
+      "source_phase": "3.4.46",
+      "source_evidence_key": "phase_3446_post_claim_helper_readonly_discrimination_validation.find_results_full_raw",
+      "calls_reused_verbatim": [
+        "B_negative_C",
+        "C_negative_B",
+        "D_negative_A"
+      ],
+      "call_form": "buttonTools.find(frameImage, exactArchivedHelperRawString)",
+      "archived_match_check_all_true": true,
+      "definitions": {
+        "B_negative_C": {
+          "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+          "region": [
+            605,
+            198,
+            65,
+            35
+          ],
+          "threshold": 10,
+          "referenceAnchorXY": [
+            611,
+            176
+          ],
+          "targetRegionLabel": "C_region_negative_control"
+        },
+        "C_negative_B": {
+          "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+          "region": [
+            540,
+            155,
+            150,
+            40
+          ],
+          "threshold": 10,
+          "referenceAnchorXY": [
+            637,
+            215
+          ],
+          "targetRegionLabel": "B_region_negative_control"
+        },
+        "D_negative_A": {
+          "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[570,118,85,35],threshold:[10]}",
+          "region": [
+            570,
+            118,
+            85,
+            35
+          ],
+          "threshold": 10,
+          "referenceAnchorXY": [
+            589,
+            214
+          ],
+          "targetRegionLabel": "A_region_negative_control"
+        }
+      }
+    },
+    "frames": [
+      {
+        "index": 0,
+        "order": 1,
+        "devicePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame1.png",
+        "captureAttempted": true,
+        "captureStartedAt": "2027-01-02T06:43:23.225Z",
+        "captureStartEpochMs": 1798872203225,
+        "intervalFromPreviousCaptureStartMs": null,
+        "captureOk": true,
+        "width": 720,
+        "height": 1280,
+        "saveAttempted": true,
+        "saveResult": true,
+        "savedAt": "2027-01-02T06:43:23.489Z",
+        "savedEpochMs": 1798872203489,
+        "saveDurationMsFromCaptureStart": 264,
+        "fileBytes": 584826,
+        "fileSha256": "4b9d080331885f12c67c05b176fde86a0126fb142b601a53b7f4a673b76406f8",
+        "packageAfterCapture": "com.ninestudio.qycs.cn",
+        "activityAfterCapture": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "packageAfterCaptureError": null,
+        "activityAfterCaptureError": null,
+        "captureStatus": "PASS",
+        "captureError": null,
+        "findResults": [
+          {
+            "frameOrder": 1,
+            "orderInFrame": 1,
+            "callId": "B_positive_B",
+            "helperGroup": "B",
+            "helperLabel": "强化生命文字",
+            "polarity": "positive",
+            "targetRegionLabel": "B_self_positive_region",
+            "expected": "hit",
+            "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+            "region": [
+              540,
+              155,
+              150,
+              40
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              611,
+              176
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":611,\"y\":176,\"point\":\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 611,
+            "y": 176,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"",
+            "pointX": 611,
+            "pointY": 176,
+            "coordinateInsideTargetRegion": true,
+            "deltaFromReferenceAnchor": {
+              "dx": 0,
+              "dy": 0,
+              "reference_anchor_xy": [
+                611,
+                176
+              ],
+              "actual_hit_xy": [
+                611,
+                176
+              ]
+            },
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": true,
+            "isNegativeMiss": false,
+            "error": null
+          },
+          {
+            "frameOrder": 1,
+            "orderInFrame": 2,
+            "callId": "B_negative_C",
+            "helperGroup": "B",
+            "helperLabel": "强化生命文字",
+            "polarity": "negative_control",
+            "targetRegionLabel": "C_region_negative_control",
+            "expected": "miss",
+            "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+            "region": [
+              605,
+              198,
+              65,
+              35
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              611,
+              176
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": false,
+            "clicked": false,
+            "x": null,
+            "y": null,
+            "pointPresent": false,
+            "pointRawType": "null",
+            "pointRawJson": "null",
+            "pointX": null,
+            "pointY": null,
+            "coordinateInsideTargetRegion": null,
+            "deltaFromReferenceAnchor": null,
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": false,
+            "isNegativeMiss": true,
+            "error": null
+          },
+          {
+            "frameOrder": 1,
+            "orderInFrame": 3,
+            "callId": "C_positive_C",
+            "helperGroup": "C",
+            "helperLabel": "数字150",
+            "polarity": "positive",
+            "targetRegionLabel": "C_self_positive_region",
+            "expected": "hit",
+            "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+            "region": [
+              605,
+              198,
+              65,
+              35
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              637,
+              215
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":637,\"y\":215,\"point\":\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 637,
+            "y": 215,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"",
+            "pointX": 637,
+            "pointY": 215,
+            "coordinateInsideTargetRegion": true,
+            "deltaFromReferenceAnchor": {
+              "dx": 0,
+              "dy": 0,
+              "reference_anchor_xy": [
+                637,
+                215
+              ],
+              "actual_hit_xy": [
+                637,
+                215
+              ]
+            },
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": true,
+            "isNegativeMiss": false,
+            "error": null
+          },
+          {
+            "frameOrder": 1,
+            "orderInFrame": 4,
+            "callId": "C_negative_B",
+            "helperGroup": "C",
+            "helperLabel": "数字150",
+            "polarity": "negative_control",
+            "targetRegionLabel": "B_region_negative_control",
+            "expected": "miss",
+            "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+            "region": [
+              540,
+              155,
+              150,
+              40
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              637,
+              215
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": false,
+            "clicked": false,
+            "x": null,
+            "y": null,
+            "pointPresent": false,
+            "pointRawType": "null",
+            "pointRawJson": "null",
+            "pointX": null,
+            "pointY": null,
+            "coordinateInsideTargetRegion": null,
+            "deltaFromReferenceAnchor": null,
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": false,
+            "isNegativeMiss": true,
+            "error": null
+          },
+          {
+            "frameOrder": 1,
+            "orderInFrame": 5,
+            "callId": "D_positive_D",
+            "helperGroup": "D",
+            "helperLabel": "红宝石图标",
+            "polarity": "positive",
+            "targetRegionLabel": "D_self_positive_region",
+            "expected": "hit",
+            "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[580,205,20,20],threshold:[10]}",
+            "region": [
+              580,
+              205,
+              20,
+              20
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              589,
+              214
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":590,\"y\":211,\"point\":\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 590,
+            "y": 211,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"",
+            "pointX": 590,
+            "pointY": 211,
+            "coordinateInsideTargetRegion": true,
+            "deltaFromReferenceAnchor": {
+              "dx": 1,
+              "dy": -3,
+              "reference_anchor_xy": [
+                589,
+                214
+              ],
+              "actual_hit_xy": [
+                590,
+                211
+              ]
+            },
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": true,
+            "isNegativeMiss": false,
+            "error": null
+          },
+          {
+            "frameOrder": 1,
+            "orderInFrame": 6,
+            "callId": "D_negative_A",
+            "helperGroup": "D",
+            "helperLabel": "红宝石图标",
+            "polarity": "negative_control",
+            "targetRegionLabel": "A_region_negative_control",
+            "expected": "miss",
+            "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[570,118,85,35],threshold:[10]}",
+            "region": [
+              570,
+              118,
+              85,
+              35
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              589,
+              214
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": false,
+            "clicked": false,
+            "x": null,
+            "y": null,
+            "pointPresent": false,
+            "pointRawType": "null",
+            "pointRawJson": "null",
+            "pointX": null,
+            "pointY": null,
+            "coordinateInsideTargetRegion": null,
+            "deltaFromReferenceAnchor": null,
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": false,
+            "isNegativeMiss": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "order": 2,
+        "devicePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame2.png",
+        "captureAttempted": true,
+        "captureStartedAt": "2027-01-02T06:43:23.726Z",
+        "captureStartEpochMs": 1798872203727,
+        "intervalFromPreviousCaptureStartMs": 502,
+        "captureOk": true,
+        "width": 720,
+        "height": 1280,
+        "saveAttempted": true,
+        "saveResult": true,
+        "savedAt": "2027-01-02T06:43:23.967Z",
+        "savedEpochMs": 1798872203967,
+        "saveDurationMsFromCaptureStart": 240,
+        "fileBytes": 582316,
+        "fileSha256": "86bdc3d0586134e794fd52d68f6b5a8a91fe600ede58435827df3ff69a72cf45",
+        "packageAfterCapture": "com.ninestudio.qycs.cn",
+        "activityAfterCapture": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "packageAfterCaptureError": null,
+        "activityAfterCaptureError": null,
+        "captureStatus": "PASS",
+        "captureError": null,
+        "findResults": [
+          {
+            "frameOrder": 2,
+            "orderInFrame": 1,
+            "callId": "B_positive_B",
+            "helperGroup": "B",
+            "helperLabel": "强化生命文字",
+            "polarity": "positive",
+            "targetRegionLabel": "B_self_positive_region",
+            "expected": "hit",
+            "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+            "region": [
+              540,
+              155,
+              150,
+              40
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              611,
+              176
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":611,\"y\":176,\"point\":\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 611,
+            "y": 176,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"",
+            "pointX": 611,
+            "pointY": 176,
+            "coordinateInsideTargetRegion": true,
+            "deltaFromReferenceAnchor": {
+              "dx": 0,
+              "dy": 0,
+              "reference_anchor_xy": [
+                611,
+                176
+              ],
+              "actual_hit_xy": [
+                611,
+                176
+              ]
+            },
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": true,
+            "isNegativeMiss": false,
+            "error": null
+          },
+          {
+            "frameOrder": 2,
+            "orderInFrame": 2,
+            "callId": "B_negative_C",
+            "helperGroup": "B",
+            "helperLabel": "强化生命文字",
+            "polarity": "negative_control",
+            "targetRegionLabel": "C_region_negative_control",
+            "expected": "miss",
+            "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+            "region": [
+              605,
+              198,
+              65,
+              35
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              611,
+              176
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": false,
+            "clicked": false,
+            "x": null,
+            "y": null,
+            "pointPresent": false,
+            "pointRawType": "null",
+            "pointRawJson": "null",
+            "pointX": null,
+            "pointY": null,
+            "coordinateInsideTargetRegion": null,
+            "deltaFromReferenceAnchor": null,
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": false,
+            "isNegativeMiss": true,
+            "error": null
+          },
+          {
+            "frameOrder": 2,
+            "orderInFrame": 3,
+            "callId": "C_positive_C",
+            "helperGroup": "C",
+            "helperLabel": "数字150",
+            "polarity": "positive",
+            "targetRegionLabel": "C_self_positive_region",
+            "expected": "hit",
+            "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+            "region": [
+              605,
+              198,
+              65,
+              35
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              637,
+              215
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":637,\"y\":215,\"point\":\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 637,
+            "y": 215,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"",
+            "pointX": 637,
+            "pointY": 215,
+            "coordinateInsideTargetRegion": true,
+            "deltaFromReferenceAnchor": {
+              "dx": 0,
+              "dy": 0,
+              "reference_anchor_xy": [
+                637,
+                215
+              ],
+              "actual_hit_xy": [
+                637,
+                215
+              ]
+            },
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": true,
+            "isNegativeMiss": false,
+            "error": null
+          },
+          {
+            "frameOrder": 2,
+            "orderInFrame": 4,
+            "callId": "C_negative_B",
+            "helperGroup": "C",
+            "helperLabel": "数字150",
+            "polarity": "negative_control",
+            "targetRegionLabel": "B_region_negative_control",
+            "expected": "miss",
+            "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+            "region": [
+              540,
+              155,
+              150,
+              40
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              637,
+              215
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": false,
+            "clicked": false,
+            "x": null,
+            "y": null,
+            "pointPresent": false,
+            "pointRawType": "null",
+            "pointRawJson": "null",
+            "pointX": null,
+            "pointY": null,
+            "coordinateInsideTargetRegion": null,
+            "deltaFromReferenceAnchor": null,
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": false,
+            "isNegativeMiss": true,
+            "error": null
+          },
+          {
+            "frameOrder": 2,
+            "orderInFrame": 5,
+            "callId": "D_positive_D",
+            "helperGroup": "D",
+            "helperLabel": "红宝石图标",
+            "polarity": "positive",
+            "targetRegionLabel": "D_self_positive_region",
+            "expected": "hit",
+            "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[580,205,20,20],threshold:[10]}",
+            "region": [
+              580,
+              205,
+              20,
+              20
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              589,
+              214
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":590,\"y\":211,\"point\":\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 590,
+            "y": 211,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"",
+            "pointX": 590,
+            "pointY": 211,
+            "coordinateInsideTargetRegion": true,
+            "deltaFromReferenceAnchor": {
+              "dx": 1,
+              "dy": -3,
+              "reference_anchor_xy": [
+                589,
+                214
+              ],
+              "actual_hit_xy": [
+                590,
+                211
+              ]
+            },
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": true,
+            "isNegativeMiss": false,
+            "error": null
+          },
+          {
+            "frameOrder": 2,
+            "orderInFrame": 6,
+            "callId": "D_negative_A",
+            "helperGroup": "D",
+            "helperLabel": "红宝石图标",
+            "polarity": "negative_control",
+            "targetRegionLabel": "A_region_negative_control",
+            "expected": "miss",
+            "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[570,118,85,35],threshold:[10]}",
+            "region": [
+              570,
+              118,
+              85,
+              35
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              589,
+              214
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": false,
+            "clicked": false,
+            "x": null,
+            "y": null,
+            "pointPresent": false,
+            "pointRawType": "null",
+            "pointRawJson": "null",
+            "pointX": null,
+            "pointY": null,
+            "coordinateInsideTargetRegion": null,
+            "deltaFromReferenceAnchor": null,
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": false,
+            "isNegativeMiss": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "order": 3,
+        "devicePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame3.png",
+        "captureAttempted": true,
+        "captureStartedAt": "2027-01-02T06:43:24.227Z",
+        "captureStartEpochMs": 1798872204227,
+        "intervalFromPreviousCaptureStartMs": 500,
+        "captureOk": true,
+        "width": 720,
+        "height": 1280,
+        "saveAttempted": true,
+        "saveResult": true,
+        "savedAt": "2027-01-02T06:43:24.416Z",
+        "savedEpochMs": 1798872204416,
+        "saveDurationMsFromCaptureStart": 189,
+        "fileBytes": 582312,
+        "fileSha256": "579b75dc444dbe506960aa66361ec954bbfc7b1ad8fb6e90bdf307a88f14e70b",
+        "packageAfterCapture": "com.ninestudio.qycs.cn",
+        "activityAfterCapture": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "packageAfterCaptureError": null,
+        "activityAfterCaptureError": null,
+        "captureStatus": "PASS",
+        "captureError": null,
+        "findResults": [
+          {
+            "frameOrder": 3,
+            "orderInFrame": 1,
+            "callId": "B_positive_B",
+            "helperGroup": "B",
+            "helperLabel": "强化生命文字",
+            "polarity": "positive",
+            "targetRegionLabel": "B_self_positive_region",
+            "expected": "hit",
+            "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+            "region": [
+              540,
+              155,
+              150,
+              40
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              611,
+              176
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":611,\"y\":176,\"point\":\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 611,
+            "y": 176,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"",
+            "pointX": 611,
+            "pointY": 176,
+            "coordinateInsideTargetRegion": true,
+            "deltaFromReferenceAnchor": {
+              "dx": 0,
+              "dy": 0,
+              "reference_anchor_xy": [
+                611,
+                176
+              ],
+              "actual_hit_xy": [
+                611,
+                176
+              ]
+            },
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": true,
+            "isNegativeMiss": false,
+            "error": null
+          },
+          {
+            "frameOrder": 3,
+            "orderInFrame": 2,
+            "callId": "B_negative_C",
+            "helperGroup": "B",
+            "helperLabel": "强化生命文字",
+            "polarity": "negative_control",
+            "targetRegionLabel": "C_region_negative_control",
+            "expected": "miss",
+            "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+            "region": [
+              605,
+              198,
+              65,
+              35
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              611,
+              176
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": false,
+            "clicked": false,
+            "x": null,
+            "y": null,
+            "pointPresent": false,
+            "pointRawType": "null",
+            "pointRawJson": "null",
+            "pointX": null,
+            "pointY": null,
+            "coordinateInsideTargetRegion": null,
+            "deltaFromReferenceAnchor": null,
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": false,
+            "isNegativeMiss": true,
+            "error": null
+          },
+          {
+            "frameOrder": 3,
+            "orderInFrame": 3,
+            "callId": "C_positive_C",
+            "helperGroup": "C",
+            "helperLabel": "数字150",
+            "polarity": "positive",
+            "targetRegionLabel": "C_self_positive_region",
+            "expected": "hit",
+            "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+            "region": [
+              605,
+              198,
+              65,
+              35
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              637,
+              215
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":637,\"y\":215,\"point\":\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 637,
+            "y": 215,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"",
+            "pointX": 637,
+            "pointY": 215,
+            "coordinateInsideTargetRegion": true,
+            "deltaFromReferenceAnchor": {
+              "dx": 0,
+              "dy": 0,
+              "reference_anchor_xy": [
+                637,
+                215
+              ],
+              "actual_hit_xy": [
+                637,
+                215
+              ]
+            },
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": true,
+            "isNegativeMiss": false,
+            "error": null
+          },
+          {
+            "frameOrder": 3,
+            "orderInFrame": 4,
+            "callId": "C_negative_B",
+            "helperGroup": "C",
+            "helperLabel": "数字150",
+            "polarity": "negative_control",
+            "targetRegionLabel": "B_region_negative_control",
+            "expected": "miss",
+            "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+            "region": [
+              540,
+              155,
+              150,
+              40
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              637,
+              215
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": false,
+            "clicked": false,
+            "x": null,
+            "y": null,
+            "pointPresent": false,
+            "pointRawType": "null",
+            "pointRawJson": "null",
+            "pointX": null,
+            "pointY": null,
+            "coordinateInsideTargetRegion": null,
+            "deltaFromReferenceAnchor": null,
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": false,
+            "isNegativeMiss": true,
+            "error": null
+          },
+          {
+            "frameOrder": 3,
+            "orderInFrame": 5,
+            "callId": "D_positive_D",
+            "helperGroup": "D",
+            "helperLabel": "红宝石图标",
+            "polarity": "positive",
+            "targetRegionLabel": "D_self_positive_region",
+            "expected": "hit",
+            "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[580,205,20,20],threshold:[10]}",
+            "region": [
+              580,
+              205,
+              20,
+              20
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              589,
+              214
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":590,\"y\":211,\"point\":\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": true,
+            "clicked": false,
+            "x": 590,
+            "y": 211,
+            "pointPresent": true,
+            "pointRawType": "object",
+            "pointRawJson": "\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"",
+            "pointX": 590,
+            "pointY": 211,
+            "coordinateInsideTargetRegion": true,
+            "deltaFromReferenceAnchor": {
+              "dx": 1,
+              "dy": -3,
+              "reference_anchor_xy": [
+                589,
+                214
+              ],
+              "actual_hit_xy": [
+                590,
+                211
+              ]
+            },
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": true,
+            "isNegativeMiss": false,
+            "error": null
+          },
+          {
+            "frameOrder": 3,
+            "orderInFrame": 6,
+            "callId": "D_negative_A",
+            "helperGroup": "D",
+            "helperLabel": "红宝石图标",
+            "polarity": "negative_control",
+            "targetRegionLabel": "A_region_negative_control",
+            "expected": "miss",
+            "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[570,118,85,35],threshold:[10]}",
+            "region": [
+              570,
+              118,
+              85,
+              35
+            ],
+            "threshold": 10,
+            "referenceAnchorXY": [
+              589,
+              214
+            ],
+            "attempted": true,
+            "status": "COMPLETE",
+            "rawReturnType": "object",
+            "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+            "rawException": null,
+            "returnedFieldsPresent": {
+              "found": true,
+              "clicked": true,
+              "x": true,
+              "y": true,
+              "point": true
+            },
+            "found": false,
+            "clicked": false,
+            "x": null,
+            "y": null,
+            "pointPresent": false,
+            "pointRawType": "null",
+            "pointRawJson": "null",
+            "pointX": null,
+            "pointY": null,
+            "coordinateInsideTargetRegion": null,
+            "deltaFromReferenceAnchor": null,
+            "expectedOutcomeMet": true,
+            "isReadonlyHit": false,
+            "isNegativeMiss": true,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "summary_raw_from_script": {
+      "totalFindResults": 18,
+      "totalFindAttempted": 18,
+      "totalFindComplete": 18,
+      "positiveFindCalls": 9,
+      "positiveComplete": 9,
+      "positiveReadonlyHits": 9,
+      "positiveExpectedMetCount": 9,
+      "positiveHitRate": 1,
+      "positiveExpectedRate": "3 frames x 3 helpers = 9 expected hits",
+      "negativeFindCalls": 9,
+      "negativeComplete": 9,
+      "negativeFoundFalseMisses": 9,
+      "negativeExpectedMetCount": 9,
+      "negativeMissRate": 1,
+      "negativeUnexpectedFoundTrueCount": 0,
+      "anyNegativeFalsePositive": false,
+      "allPositiveHitAllThreeFrames": true,
+      "allNegativeMissAllThreeFrames": true,
+      "allConditionsThreeFrameConsistent": true,
+      "anyPositiveCoordinateDrift": false,
+      "perConditionSummary": [
+        {
+          "callId": "B_positive_B",
+          "orderInFrame": 1,
+          "helperGroup": "B",
+          "polarity": "positive",
+          "targetRegionLabel": "B_self_positive_region",
+          "expected": "hit",
+          "region": [
+            540,
+            155,
+            150,
+            40
+          ],
+          "threshold": 10,
+          "framesAttempted": 3,
+          "framesComplete": 3,
+          "foundTrueCount": 3,
+          "foundFalseCount": 0,
+          "expectedOutcomeMetCount": 3,
+          "threeFrameAllComplete": true,
+          "threeFrameConsistency": true,
+          "anyNegativeUnexpectedHit": false,
+          "hitCoordinates": [
+            {
+              "frame": 1,
+              "x": 611,
+              "y": 176
+            },
+            {
+              "frame": 2,
+              "x": 611,
+              "y": 176
+            },
+            {
+              "frame": 3,
+              "x": 611,
+              "y": 176
+            }
+          ],
+          "allHitCoordinatesInsideRegion": true,
+          "coordinateDriftAcrossFrames": {
+            "maxAbsDeltaX": 0,
+            "maxAbsDeltaY": 0,
+            "anyDrift": false
+          }
+        },
+        {
+          "callId": "B_negative_C",
+          "orderInFrame": 2,
+          "helperGroup": "B",
+          "polarity": "negative_control",
+          "targetRegionLabel": "C_region_negative_control",
+          "expected": "miss",
+          "region": [
+            605,
+            198,
+            65,
+            35
+          ],
+          "threshold": 10,
+          "framesAttempted": 3,
+          "framesComplete": 3,
+          "foundTrueCount": 0,
+          "foundFalseCount": 3,
+          "expectedOutcomeMetCount": 3,
+          "threeFrameAllComplete": true,
+          "threeFrameConsistency": true,
+          "anyNegativeUnexpectedHit": false,
+          "hitCoordinates": [],
+          "allHitCoordinatesInsideRegion": true,
+          "coordinateDriftAcrossFrames": {
+            "appliesToNegativeControl": false,
+            "note": "负向对照期望found=false，无命中坐标漂移；若误命中则已计入anyNegativeUnexpectedHit"
+          }
+        },
+        {
+          "callId": "C_positive_C",
+          "orderInFrame": 3,
+          "helperGroup": "C",
+          "polarity": "positive",
+          "targetRegionLabel": "C_self_positive_region",
+          "expected": "hit",
+          "region": [
+            605,
+            198,
+            65,
+            35
+          ],
+          "threshold": 10,
+          "framesAttempted": 3,
+          "framesComplete": 3,
+          "foundTrueCount": 3,
+          "foundFalseCount": 0,
+          "expectedOutcomeMetCount": 3,
+          "threeFrameAllComplete": true,
+          "threeFrameConsistency": true,
+          "anyNegativeUnexpectedHit": false,
+          "hitCoordinates": [
+            {
+              "frame": 1,
+              "x": 637,
+              "y": 215
+            },
+            {
+              "frame": 2,
+              "x": 637,
+              "y": 215
+            },
+            {
+              "frame": 3,
+              "x": 637,
+              "y": 215
+            }
+          ],
+          "allHitCoordinatesInsideRegion": true,
+          "coordinateDriftAcrossFrames": {
+            "maxAbsDeltaX": 0,
+            "maxAbsDeltaY": 0,
+            "anyDrift": false
+          }
+        },
+        {
+          "callId": "C_negative_B",
+          "orderInFrame": 4,
+          "helperGroup": "C",
+          "polarity": "negative_control",
+          "targetRegionLabel": "B_region_negative_control",
+          "expected": "miss",
+          "region": [
+            540,
+            155,
+            150,
+            40
+          ],
+          "threshold": 10,
+          "framesAttempted": 3,
+          "framesComplete": 3,
+          "foundTrueCount": 0,
+          "foundFalseCount": 3,
+          "expectedOutcomeMetCount": 3,
+          "threeFrameAllComplete": true,
+          "threeFrameConsistency": true,
+          "anyNegativeUnexpectedHit": false,
+          "hitCoordinates": [],
+          "allHitCoordinatesInsideRegion": true,
+          "coordinateDriftAcrossFrames": {
+            "appliesToNegativeControl": false,
+            "note": "负向对照期望found=false，无命中坐标漂移；若误命中则已计入anyNegativeUnexpectedHit"
+          }
+        },
+        {
+          "callId": "D_positive_D",
+          "orderInFrame": 5,
+          "helperGroup": "D",
+          "polarity": "positive",
+          "targetRegionLabel": "D_self_positive_region",
+          "expected": "hit",
+          "region": [
+            580,
+            205,
+            20,
+            20
+          ],
+          "threshold": 10,
+          "framesAttempted": 3,
+          "framesComplete": 3,
+          "foundTrueCount": 3,
+          "foundFalseCount": 0,
+          "expectedOutcomeMetCount": 3,
+          "threeFrameAllComplete": true,
+          "threeFrameConsistency": true,
+          "anyNegativeUnexpectedHit": false,
+          "hitCoordinates": [
+            {
+              "frame": 1,
+              "x": 590,
+              "y": 211
+            },
+            {
+              "frame": 2,
+              "x": 590,
+              "y": 211
+            },
+            {
+              "frame": 3,
+              "x": 590,
+              "y": 211
+            }
+          ],
+          "allHitCoordinatesInsideRegion": true,
+          "coordinateDriftAcrossFrames": {
+            "maxAbsDeltaX": 0,
+            "maxAbsDeltaY": 0,
+            "anyDrift": false
+          }
+        },
+        {
+          "callId": "D_negative_A",
+          "orderInFrame": 6,
+          "helperGroup": "D",
+          "polarity": "negative_control",
+          "targetRegionLabel": "A_region_negative_control",
+          "expected": "miss",
+          "region": [
+            570,
+            118,
+            85,
+            35
+          ],
+          "threshold": 10,
+          "framesAttempted": 3,
+          "framesComplete": 3,
+          "foundTrueCount": 0,
+          "foundFalseCount": 3,
+          "expectedOutcomeMetCount": 3,
+          "threeFrameAllComplete": true,
+          "threeFrameConsistency": true,
+          "anyNegativeUnexpectedHit": false,
+          "hitCoordinates": [],
+          "allHitCoordinatesInsideRegion": true,
+          "coordinateDriftAcrossFrames": {
+            "appliesToNegativeControl": false,
+            "note": "负向对照期望found=false，无命中坐标漂移；若误命中则已计入anyNegativeUnexpectedHit"
+          }
+        }
+      ],
+      "positiveByGroup": [
+        {
+          "callId": "B_positive_B",
+          "orderInFrame": 1,
+          "helperGroup": "B",
+          "polarity": "positive",
+          "targetRegionLabel": "B_self_positive_region",
+          "expected": "hit",
+          "region": [
+            540,
+            155,
+            150,
+            40
+          ],
+          "threshold": 10,
+          "framesAttempted": 3,
+          "framesComplete": 3,
+          "foundTrueCount": 3,
+          "foundFalseCount": 0,
+          "expectedOutcomeMetCount": 3,
+          "threeFrameAllComplete": true,
+          "threeFrameConsistency": true,
+          "anyNegativeUnexpectedHit": false,
+          "hitCoordinates": [
+            {
+              "frame": 1,
+              "x": 611,
+              "y": 176
+            },
+            {
+              "frame": 2,
+              "x": 611,
+              "y": 176
+            },
+            {
+              "frame": 3,
+              "x": 611,
+              "y": 176
+            }
+          ],
+          "allHitCoordinatesInsideRegion": true,
+          "coordinateDriftAcrossFrames": {
+            "maxAbsDeltaX": 0,
+            "maxAbsDeltaY": 0,
+            "anyDrift": false
+          }
+        },
+        {
+          "callId": "C_positive_C",
+          "orderInFrame": 3,
+          "helperGroup": "C",
+          "polarity": "positive",
+          "targetRegionLabel": "C_self_positive_region",
+          "expected": "hit",
+          "region": [
+            605,
+            198,
+            65,
+            35
+          ],
+          "threshold": 10,
+          "framesAttempted": 3,
+          "framesComplete": 3,
+          "foundTrueCount": 3,
+          "foundFalseCount": 0,
+          "expectedOutcomeMetCount": 3,
+          "threeFrameAllComplete": true,
+          "threeFrameConsistency": true,
+          "anyNegativeUnexpectedHit": false,
+          "hitCoordinates": [
+            {
+              "frame": 1,
+              "x": 637,
+              "y": 215
+            },
+            {
+              "frame": 2,
+              "x": 637,
+              "y": 215
+            },
+            {
+              "frame": 3,
+              "x": 637,
+              "y": 215
+            }
+          ],
+          "allHitCoordinatesInsideRegion": true,
+          "coordinateDriftAcrossFrames": {
+            "maxAbsDeltaX": 0,
+            "maxAbsDeltaY": 0,
+            "anyDrift": false
+          }
+        },
+        {
+          "callId": "D_positive_D",
+          "orderInFrame": 5,
+          "helperGroup": "D",
+          "polarity": "positive",
+          "targetRegionLabel": "D_self_positive_region",
+          "expected": "hit",
+          "region": [
+            580,
+            205,
+            20,
+            20
+          ],
+          "threshold": 10,
+          "framesAttempted": 3,
+          "framesComplete": 3,
+          "foundTrueCount": 3,
+          "foundFalseCount": 0,
+          "expectedOutcomeMetCount": 3,
+          "threeFrameAllComplete": true,
+          "threeFrameConsistency": true,
+          "anyNegativeUnexpectedHit": false,
+          "hitCoordinates": [
+            {
+              "frame": 1,
+              "x": 590,
+              "y": 211
+            },
+            {
+              "frame": 2,
+              "x": 590,
+              "y": 211
+            },
+            {
+              "frame": 3,
+              "x": 590,
+              "y": 211
+            }
+          ],
+          "allHitCoordinatesInsideRegion": true,
+          "coordinateDriftAcrossFrames": {
+            "maxAbsDeltaX": 0,
+            "maxAbsDeltaY": 0,
+            "anyDrift": false
+          }
+        }
+      ],
+      "negativeByControl": [
+        {
+          "callId": "B_negative_C",
+          "orderInFrame": 2,
+          "helperGroup": "B",
+          "polarity": "negative_control",
+          "targetRegionLabel": "C_region_negative_control",
+          "expected": "miss",
+          "region": [
+            605,
+            198,
+            65,
+            35
+          ],
+          "threshold": 10,
+          "framesAttempted": 3,
+          "framesComplete": 3,
+          "foundTrueCount": 0,
+          "foundFalseCount": 3,
+          "expectedOutcomeMetCount": 3,
+          "threeFrameAllComplete": true,
+          "threeFrameConsistency": true,
+          "anyNegativeUnexpectedHit": false,
+          "hitCoordinates": [],
+          "allHitCoordinatesInsideRegion": true,
+          "coordinateDriftAcrossFrames": {
+            "appliesToNegativeControl": false,
+            "note": "负向对照期望found=false，无命中坐标漂移；若误命中则已计入anyNegativeUnexpectedHit"
+          }
+        },
+        {
+          "callId": "C_negative_B",
+          "orderInFrame": 4,
+          "helperGroup": "C",
+          "polarity": "negative_control",
+          "targetRegionLabel": "B_region_negative_control",
+          "expected": "miss",
+          "region": [
+            540,
+            155,
+            150,
+            40
+          ],
+          "threshold": 10,
+          "framesAttempted": 3,
+          "framesComplete": 3,
+          "foundTrueCount": 0,
+          "foundFalseCount": 3,
+          "expectedOutcomeMetCount": 3,
+          "threeFrameAllComplete": true,
+          "threeFrameConsistency": true,
+          "anyNegativeUnexpectedHit": false,
+          "hitCoordinates": [],
+          "allHitCoordinatesInsideRegion": true,
+          "coordinateDriftAcrossFrames": {
+            "appliesToNegativeControl": false,
+            "note": "负向对照期望found=false，无命中坐标漂移；若误命中则已计入anyNegativeUnexpectedHit"
+          }
+        },
+        {
+          "callId": "D_negative_A",
+          "orderInFrame": 6,
+          "helperGroup": "D",
+          "polarity": "negative_control",
+          "targetRegionLabel": "A_region_negative_control",
+          "expected": "miss",
+          "region": [
+            570,
+            118,
+            85,
+            35
+          ],
+          "threshold": 10,
+          "framesAttempted": 3,
+          "framesComplete": 3,
+          "foundTrueCount": 0,
+          "foundFalseCount": 3,
+          "expectedOutcomeMetCount": 3,
+          "threeFrameAllComplete": true,
+          "threeFrameConsistency": true,
+          "anyNegativeUnexpectedHit": false,
+          "hitCoordinates": [],
+          "allHitCoordinatesInsideRegion": true,
+          "coordinateDriftAcrossFrames": {
+            "appliesToNegativeControl": false,
+            "note": "负向对照期望found=false，无命中坐标漂移；若误命中则已计入anyNegativeUnexpectedHit"
+          }
+        }
+      ],
+      "note": "正向命中率=正向found=true&&clicked=false次数/9；负向未命中率=负向found=false&&clicked=false次数/9；异常/未执行/结构不完整均不计入负向未命中。",
+      "allFindStatusesComplete": true,
+      "runtimeOk": true,
+      "anyFindExceptionOrIncomplete": false
+    },
+    "safety_counts_raw_from_script": {
+      "temporaryScriptExecutionCount": 1,
+      "ensureScreenCaptureCalls": 1,
+      "captureScreenOnceCalls": 3,
+      "imagesSaveCalls": 3,
+      "imagesReadCalls": 0,
+      "buttonToolsFindCalls": 18,
+      "buttonToolsFindMaxAllowed": 18,
+      "buttonToolsClickCalls": 0,
+      "inputToolsCalls": 0,
+      "findMultiColorsDirectCalls": 0,
+      "detectsMultiColorsCalls": 0,
+      "findImageCalls": 0,
+      "ocrDetectCalls": 0,
+      "ocrSessionCreateCalls": 0,
+      "extraScreenshots": 0,
+      "autoRetry": 0,
+      "gameClickOrInput": 0,
+      "gameAdbInput": 0,
+      "productionCodeModified": 0,
+      "mainJsExecuted": 0,
+      "forceStop": 0,
+      "restart": 0,
+      "accessibilitySettingsModified": 0
+    },
+    "errors_raw_from_script": [],
+    "structured_result_raw_from_script": {
+      "phase": "3.4.48",
+      "status": "THREE_FRAME_POSITIVE_NEGATIVE_REPEATABILITY_PASS",
+      "mode": "READONLY_THREE_FRAME_B_C_D_POSITIVE_NEGATIVE_CONTROL_REPEATABILITY_NO_CLICK_NO_INPUT_NO_OCR",
+      "timestamps": {
+        "scriptStart": "2027-01-02T06:43:21.577Z",
+        "scriptEnd": "2027-01-02T06:43:24.459Z"
+      },
+      "packageBefore": "com.ninestudio.qycs.cn",
+      "activityBefore": "com.android.systemui.media.MediaProjectionPermissionActivity",
+      "packageBeforeError": null,
+      "activityBeforeError": null,
+      "ensureScreenCapture": {
+        "attempted": true,
+        "calls": 1,
+        "permissionResult": true,
+        "error": null,
+        "status": "PASS"
+      },
+      "afterPermission": {
+        "package": "com.ninestudio.qycs.cn",
+        "activity": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "packageError": null,
+        "activityError": null
+      },
+      "findPlan": [
+        {
+          "orderInFrame": 1,
+          "callId": "B_positive_B",
+          "helperGroup": "B",
+          "helperLabel": "强化生命文字",
+          "polarity": "positive",
+          "targetRegionLabel": "B_self_positive_region",
+          "expected": "hit",
+          "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+          "region": [
+            540,
+            155,
+            150,
+            40
+          ],
+          "threshold": 10,
+          "referenceAnchorXY": [
+            611,
+            176
+          ]
+        },
+        {
+          "orderInFrame": 2,
+          "callId": "B_negative_C",
+          "helperGroup": "B",
+          "helperLabel": "强化生命文字",
+          "polarity": "negative_control",
+          "targetRegionLabel": "C_region_negative_control",
+          "expected": "miss",
+          "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+          "region": [
+            605,
+            198,
+            65,
+            35
+          ],
+          "threshold": 10,
+          "referenceAnchorXY": [
+            611,
+            176
+          ]
+        },
+        {
+          "orderInFrame": 3,
+          "callId": "C_positive_C",
+          "helperGroup": "C",
+          "helperLabel": "数字150",
+          "polarity": "positive",
+          "targetRegionLabel": "C_self_positive_region",
+          "expected": "hit",
+          "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+          "region": [
+            605,
+            198,
+            65,
+            35
+          ],
+          "threshold": 10,
+          "referenceAnchorXY": [
+            637,
+            215
+          ]
+        },
+        {
+          "orderInFrame": 4,
+          "callId": "C_negative_B",
+          "helperGroup": "C",
+          "helperLabel": "数字150",
+          "polarity": "negative_control",
+          "targetRegionLabel": "B_region_negative_control",
+          "expected": "miss",
+          "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+          "region": [
+            540,
+            155,
+            150,
+            40
+          ],
+          "threshold": 10,
+          "referenceAnchorXY": [
+            637,
+            215
+          ]
+        },
+        {
+          "orderInFrame": 5,
+          "callId": "D_positive_D",
+          "helperGroup": "D",
+          "helperLabel": "红宝石图标",
+          "polarity": "positive",
+          "targetRegionLabel": "D_self_positive_region",
+          "expected": "hit",
+          "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[580,205,20,20],threshold:[10]}",
+          "region": [
+            580,
+            205,
+            20,
+            20
+          ],
+          "threshold": 10,
+          "referenceAnchorXY": [
+            589,
+            214
+          ]
+        },
+        {
+          "orderInFrame": 6,
+          "callId": "D_negative_A",
+          "helperGroup": "D",
+          "helperLabel": "红宝石图标",
+          "polarity": "negative_control",
+          "targetRegionLabel": "A_region_negative_control",
+          "expected": "miss",
+          "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[570,118,85,35],threshold:[10]}",
+          "region": [
+            570,
+            118,
+            85,
+            35
+          ],
+          "threshold": 10,
+          "referenceAnchorXY": [
+            589,
+            214
+          ]
+        }
+      ],
+      "negativeControlSource": {
+        "source_phase": "3.4.46",
+        "source_evidence_key": "phase_3446_post_claim_helper_readonly_discrimination_validation.find_results_full_raw",
+        "calls_reused_verbatim": [
+          "B_negative_C",
+          "C_negative_B",
+          "D_negative_A"
+        ],
+        "call_form": "buttonTools.find(frameImage, exactArchivedHelperRawString)（无options参数，未猜测新options/未发明新Helper格式）"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "order": 1,
+          "devicePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame1.png",
+          "captureAttempted": true,
+          "captureStartedAt": "2027-01-02T06:43:23.225Z",
+          "captureStartEpochMs": 1798872203225,
+          "intervalFromPreviousCaptureStartMs": null,
+          "captureOk": true,
+          "width": 720,
+          "height": 1280,
+          "saveAttempted": true,
+          "saveResult": true,
+          "savedAt": "2027-01-02T06:43:23.489Z",
+          "savedEpochMs": 1798872203489,
+          "saveDurationMsFromCaptureStart": 264,
+          "fileBytes": 584826,
+          "fileSha256": "4b9d080331885f12c67c05b176fde86a0126fb142b601a53b7f4a673b76406f8",
+          "packageAfterCapture": "com.ninestudio.qycs.cn",
+          "activityAfterCapture": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "packageAfterCaptureError": null,
+          "activityAfterCaptureError": null,
+          "captureStatus": "PASS",
+          "captureError": null,
+          "findResults": [
+            {
+              "frameOrder": 1,
+              "orderInFrame": 1,
+              "callId": "B_positive_B",
+              "helperGroup": "B",
+              "helperLabel": "强化生命文字",
+              "polarity": "positive",
+              "targetRegionLabel": "B_self_positive_region",
+              "expected": "hit",
+              "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+              "region": [
+                540,
+                155,
+                150,
+                40
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                611,
+                176
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":611,\"y\":176,\"point\":\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": true,
+              "clicked": false,
+              "x": 611,
+              "y": 176,
+              "pointPresent": true,
+              "pointRawType": "object",
+              "pointRawJson": "\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"",
+              "pointX": 611,
+              "pointY": 176,
+              "coordinateInsideTargetRegion": true,
+              "deltaFromReferenceAnchor": {
+                "dx": 0,
+                "dy": 0,
+                "reference_anchor_xy": [
+                  611,
+                  176
+                ],
+                "actual_hit_xy": [
+                  611,
+                  176
+                ]
+              },
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": true,
+              "isNegativeMiss": false,
+              "error": null
+            },
+            {
+              "frameOrder": 1,
+              "orderInFrame": 2,
+              "callId": "B_negative_C",
+              "helperGroup": "B",
+              "helperLabel": "强化生命文字",
+              "polarity": "negative_control",
+              "targetRegionLabel": "C_region_negative_control",
+              "expected": "miss",
+              "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+              "region": [
+                605,
+                198,
+                65,
+                35
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                611,
+                176
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": false,
+              "clicked": false,
+              "x": null,
+              "y": null,
+              "pointPresent": false,
+              "pointRawType": "null",
+              "pointRawJson": "null",
+              "pointX": null,
+              "pointY": null,
+              "coordinateInsideTargetRegion": null,
+              "deltaFromReferenceAnchor": null,
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": false,
+              "isNegativeMiss": true,
+              "error": null
+            },
+            {
+              "frameOrder": 1,
+              "orderInFrame": 3,
+              "callId": "C_positive_C",
+              "helperGroup": "C",
+              "helperLabel": "数字150",
+              "polarity": "positive",
+              "targetRegionLabel": "C_self_positive_region",
+              "expected": "hit",
+              "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+              "region": [
+                605,
+                198,
+                65,
+                35
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                637,
+                215
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":637,\"y\":215,\"point\":\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": true,
+              "clicked": false,
+              "x": 637,
+              "y": 215,
+              "pointPresent": true,
+              "pointRawType": "object",
+              "pointRawJson": "\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"",
+              "pointX": 637,
+              "pointY": 215,
+              "coordinateInsideTargetRegion": true,
+              "deltaFromReferenceAnchor": {
+                "dx": 0,
+                "dy": 0,
+                "reference_anchor_xy": [
+                  637,
+                  215
+                ],
+                "actual_hit_xy": [
+                  637,
+                  215
+                ]
+              },
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": true,
+              "isNegativeMiss": false,
+              "error": null
+            },
+            {
+              "frameOrder": 1,
+              "orderInFrame": 4,
+              "callId": "C_negative_B",
+              "helperGroup": "C",
+              "helperLabel": "数字150",
+              "polarity": "negative_control",
+              "targetRegionLabel": "B_region_negative_control",
+              "expected": "miss",
+              "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+              "region": [
+                540,
+                155,
+                150,
+                40
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                637,
+                215
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": false,
+              "clicked": false,
+              "x": null,
+              "y": null,
+              "pointPresent": false,
+              "pointRawType": "null",
+              "pointRawJson": "null",
+              "pointX": null,
+              "pointY": null,
+              "coordinateInsideTargetRegion": null,
+              "deltaFromReferenceAnchor": null,
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": false,
+              "isNegativeMiss": true,
+              "error": null
+            },
+            {
+              "frameOrder": 1,
+              "orderInFrame": 5,
+              "callId": "D_positive_D",
+              "helperGroup": "D",
+              "helperLabel": "红宝石图标",
+              "polarity": "positive",
+              "targetRegionLabel": "D_self_positive_region",
+              "expected": "hit",
+              "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[580,205,20,20],threshold:[10]}",
+              "region": [
+                580,
+                205,
+                20,
+                20
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                589,
+                214
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":590,\"y\":211,\"point\":\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": true,
+              "clicked": false,
+              "x": 590,
+              "y": 211,
+              "pointPresent": true,
+              "pointRawType": "object",
+              "pointRawJson": "\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"",
+              "pointX": 590,
+              "pointY": 211,
+              "coordinateInsideTargetRegion": true,
+              "deltaFromReferenceAnchor": {
+                "dx": 1,
+                "dy": -3,
+                "reference_anchor_xy": [
+                  589,
+                  214
+                ],
+                "actual_hit_xy": [
+                  590,
+                  211
+                ]
+              },
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": true,
+              "isNegativeMiss": false,
+              "error": null
+            },
+            {
+              "frameOrder": 1,
+              "orderInFrame": 6,
+              "callId": "D_negative_A",
+              "helperGroup": "D",
+              "helperLabel": "红宝石图标",
+              "polarity": "negative_control",
+              "targetRegionLabel": "A_region_negative_control",
+              "expected": "miss",
+              "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[570,118,85,35],threshold:[10]}",
+              "region": [
+                570,
+                118,
+                85,
+                35
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                589,
+                214
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": false,
+              "clicked": false,
+              "x": null,
+              "y": null,
+              "pointPresent": false,
+              "pointRawType": "null",
+              "pointRawJson": "null",
+              "pointX": null,
+              "pointY": null,
+              "coordinateInsideTargetRegion": null,
+              "deltaFromReferenceAnchor": null,
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": false,
+              "isNegativeMiss": true,
+              "error": null
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "order": 2,
+          "devicePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame2.png",
+          "captureAttempted": true,
+          "captureStartedAt": "2027-01-02T06:43:23.726Z",
+          "captureStartEpochMs": 1798872203727,
+          "intervalFromPreviousCaptureStartMs": 502,
+          "captureOk": true,
+          "width": 720,
+          "height": 1280,
+          "saveAttempted": true,
+          "saveResult": true,
+          "savedAt": "2027-01-02T06:43:23.967Z",
+          "savedEpochMs": 1798872203967,
+          "saveDurationMsFromCaptureStart": 240,
+          "fileBytes": 582316,
+          "fileSha256": "86bdc3d0586134e794fd52d68f6b5a8a91fe600ede58435827df3ff69a72cf45",
+          "packageAfterCapture": "com.ninestudio.qycs.cn",
+          "activityAfterCapture": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "packageAfterCaptureError": null,
+          "activityAfterCaptureError": null,
+          "captureStatus": "PASS",
+          "captureError": null,
+          "findResults": [
+            {
+              "frameOrder": 2,
+              "orderInFrame": 1,
+              "callId": "B_positive_B",
+              "helperGroup": "B",
+              "helperLabel": "强化生命文字",
+              "polarity": "positive",
+              "targetRegionLabel": "B_self_positive_region",
+              "expected": "hit",
+              "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+              "region": [
+                540,
+                155,
+                150,
+                40
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                611,
+                176
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":611,\"y\":176,\"point\":\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": true,
+              "clicked": false,
+              "x": 611,
+              "y": 176,
+              "pointPresent": true,
+              "pointRawType": "object",
+              "pointRawJson": "\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"",
+              "pointX": 611,
+              "pointY": 176,
+              "coordinateInsideTargetRegion": true,
+              "deltaFromReferenceAnchor": {
+                "dx": 0,
+                "dy": 0,
+                "reference_anchor_xy": [
+                  611,
+                  176
+                ],
+                "actual_hit_xy": [
+                  611,
+                  176
+                ]
+              },
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": true,
+              "isNegativeMiss": false,
+              "error": null
+            },
+            {
+              "frameOrder": 2,
+              "orderInFrame": 2,
+              "callId": "B_negative_C",
+              "helperGroup": "B",
+              "helperLabel": "强化生命文字",
+              "polarity": "negative_control",
+              "targetRegionLabel": "C_region_negative_control",
+              "expected": "miss",
+              "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+              "region": [
+                605,
+                198,
+                65,
+                35
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                611,
+                176
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": false,
+              "clicked": false,
+              "x": null,
+              "y": null,
+              "pointPresent": false,
+              "pointRawType": "null",
+              "pointRawJson": "null",
+              "pointX": null,
+              "pointY": null,
+              "coordinateInsideTargetRegion": null,
+              "deltaFromReferenceAnchor": null,
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": false,
+              "isNegativeMiss": true,
+              "error": null
+            },
+            {
+              "frameOrder": 2,
+              "orderInFrame": 3,
+              "callId": "C_positive_C",
+              "helperGroup": "C",
+              "helperLabel": "数字150",
+              "polarity": "positive",
+              "targetRegionLabel": "C_self_positive_region",
+              "expected": "hit",
+              "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+              "region": [
+                605,
+                198,
+                65,
+                35
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                637,
+                215
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":637,\"y\":215,\"point\":\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": true,
+              "clicked": false,
+              "x": 637,
+              "y": 215,
+              "pointPresent": true,
+              "pointRawType": "object",
+              "pointRawJson": "\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"",
+              "pointX": 637,
+              "pointY": 215,
+              "coordinateInsideTargetRegion": true,
+              "deltaFromReferenceAnchor": {
+                "dx": 0,
+                "dy": 0,
+                "reference_anchor_xy": [
+                  637,
+                  215
+                ],
+                "actual_hit_xy": [
+                  637,
+                  215
+                ]
+              },
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": true,
+              "isNegativeMiss": false,
+              "error": null
+            },
+            {
+              "frameOrder": 2,
+              "orderInFrame": 4,
+              "callId": "C_negative_B",
+              "helperGroup": "C",
+              "helperLabel": "数字150",
+              "polarity": "negative_control",
+              "targetRegionLabel": "B_region_negative_control",
+              "expected": "miss",
+              "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+              "region": [
+                540,
+                155,
+                150,
+                40
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                637,
+                215
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": false,
+              "clicked": false,
+              "x": null,
+              "y": null,
+              "pointPresent": false,
+              "pointRawType": "null",
+              "pointRawJson": "null",
+              "pointX": null,
+              "pointY": null,
+              "coordinateInsideTargetRegion": null,
+              "deltaFromReferenceAnchor": null,
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": false,
+              "isNegativeMiss": true,
+              "error": null
+            },
+            {
+              "frameOrder": 2,
+              "orderInFrame": 5,
+              "callId": "D_positive_D",
+              "helperGroup": "D",
+              "helperLabel": "红宝石图标",
+              "polarity": "positive",
+              "targetRegionLabel": "D_self_positive_region",
+              "expected": "hit",
+              "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[580,205,20,20],threshold:[10]}",
+              "region": [
+                580,
+                205,
+                20,
+                20
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                589,
+                214
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":590,\"y\":211,\"point\":\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": true,
+              "clicked": false,
+              "x": 590,
+              "y": 211,
+              "pointPresent": true,
+              "pointRawType": "object",
+              "pointRawJson": "\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"",
+              "pointX": 590,
+              "pointY": 211,
+              "coordinateInsideTargetRegion": true,
+              "deltaFromReferenceAnchor": {
+                "dx": 1,
+                "dy": -3,
+                "reference_anchor_xy": [
+                  589,
+                  214
+                ],
+                "actual_hit_xy": [
+                  590,
+                  211
+                ]
+              },
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": true,
+              "isNegativeMiss": false,
+              "error": null
+            },
+            {
+              "frameOrder": 2,
+              "orderInFrame": 6,
+              "callId": "D_negative_A",
+              "helperGroup": "D",
+              "helperLabel": "红宝石图标",
+              "polarity": "negative_control",
+              "targetRegionLabel": "A_region_negative_control",
+              "expected": "miss",
+              "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[570,118,85,35],threshold:[10]}",
+              "region": [
+                570,
+                118,
+                85,
+                35
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                589,
+                214
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": false,
+              "clicked": false,
+              "x": null,
+              "y": null,
+              "pointPresent": false,
+              "pointRawType": "null",
+              "pointRawJson": "null",
+              "pointX": null,
+              "pointY": null,
+              "coordinateInsideTargetRegion": null,
+              "deltaFromReferenceAnchor": null,
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": false,
+              "isNegativeMiss": true,
+              "error": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "order": 3,
+          "devicePath": "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame3.png",
+          "captureAttempted": true,
+          "captureStartedAt": "2027-01-02T06:43:24.227Z",
+          "captureStartEpochMs": 1798872204227,
+          "intervalFromPreviousCaptureStartMs": 500,
+          "captureOk": true,
+          "width": 720,
+          "height": 1280,
+          "saveAttempted": true,
+          "saveResult": true,
+          "savedAt": "2027-01-02T06:43:24.416Z",
+          "savedEpochMs": 1798872204416,
+          "saveDurationMsFromCaptureStart": 189,
+          "fileBytes": 582312,
+          "fileSha256": "579b75dc444dbe506960aa66361ec954bbfc7b1ad8fb6e90bdf307a88f14e70b",
+          "packageAfterCapture": "com.ninestudio.qycs.cn",
+          "activityAfterCapture": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "packageAfterCaptureError": null,
+          "activityAfterCaptureError": null,
+          "captureStatus": "PASS",
+          "captureError": null,
+          "findResults": [
+            {
+              "frameOrder": 3,
+              "orderInFrame": 1,
+              "callId": "B_positive_B",
+              "helperGroup": "B",
+              "helperLabel": "强化生命文字",
+              "polarity": "positive",
+              "targetRegionLabel": "B_self_positive_region",
+              "expected": "hit",
+              "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+              "region": [
+                540,
+                155,
+                150,
+                40
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                611,
+                176
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":611,\"y\":176,\"point\":\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": true,
+              "clicked": false,
+              "x": 611,
+              "y": 176,
+              "pointPresent": true,
+              "pointRawType": "object",
+              "pointRawJson": "\"{\\\"x\\\":611.0,\\\"y\\\":176.0}\"",
+              "pointX": 611,
+              "pointY": 176,
+              "coordinateInsideTargetRegion": true,
+              "deltaFromReferenceAnchor": {
+                "dx": 0,
+                "dy": 0,
+                "reference_anchor_xy": [
+                  611,
+                  176
+                ],
+                "actual_hit_xy": [
+                  611,
+                  176
+                ]
+              },
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": true,
+              "isNegativeMiss": false,
+              "error": null
+            },
+            {
+              "frameOrder": 3,
+              "orderInFrame": 2,
+              "callId": "B_negative_C",
+              "helperGroup": "B",
+              "helperLabel": "强化生命文字",
+              "polarity": "negative_control",
+              "targetRegionLabel": "C_region_negative_control",
+              "expected": "miss",
+              "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+              "region": [
+                605,
+                198,
+                65,
+                35
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                611,
+                176
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": false,
+              "clicked": false,
+              "x": null,
+              "y": null,
+              "pointPresent": false,
+              "pointRawType": "null",
+              "pointRawJson": "null",
+              "pointX": null,
+              "pointY": null,
+              "coordinateInsideTargetRegion": null,
+              "deltaFromReferenceAnchor": null,
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": false,
+              "isNegativeMiss": true,
+              "error": null
+            },
+            {
+              "frameOrder": 3,
+              "orderInFrame": 3,
+              "callId": "C_positive_C",
+              "helperGroup": "C",
+              "helperLabel": "数字150",
+              "polarity": "positive",
+              "targetRegionLabel": "C_self_positive_region",
+              "expected": "hit",
+              "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[605,198,65,35],threshold:[10]}",
+              "region": [
+                605,
+                198,
+                65,
+                35
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                637,
+                215
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":637,\"y\":215,\"point\":\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": true,
+              "clicked": false,
+              "x": 637,
+              "y": 215,
+              "pointPresent": true,
+              "pointRawType": "object",
+              "pointRawJson": "\"{\\\"x\\\":637.0,\\\"y\\\":215.0}\"",
+              "pointX": 637,
+              "pointY": 215,
+              "coordinateInsideTargetRegion": true,
+              "deltaFromReferenceAnchor": {
+                "dx": 0,
+                "dy": 0,
+                "reference_anchor_xy": [
+                  637,
+                  215
+                ],
+                "actual_hit_xy": [
+                  637,
+                  215
+                ]
+              },
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": true,
+              "isNegativeMiss": false,
+              "error": null
+            },
+            {
+              "frameOrder": 3,
+              "orderInFrame": 4,
+              "callId": "C_negative_B",
+              "helperGroup": "C",
+              "helperLabel": "数字150",
+              "polarity": "negative_control",
+              "targetRegionLabel": "B_region_negative_control",
+              "expected": "miss",
+              "helperRaw": "\"#ffffff\",[[3,0,\"#ffffff\"],[-1,-3,\"#ffffff\"],[4,3,\"#ffffff\"],[2,-5,\"#ffffff\"],[-3,6,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+              "region": [
+                540,
+                155,
+                150,
+                40
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                637,
+                215
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": false,
+              "clicked": false,
+              "x": null,
+              "y": null,
+              "pointPresent": false,
+              "pointRawType": "null",
+              "pointRawJson": "null",
+              "pointX": null,
+              "pointY": null,
+              "coordinateInsideTargetRegion": null,
+              "deltaFromReferenceAnchor": null,
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": false,
+              "isNegativeMiss": true,
+              "error": null
+            },
+            {
+              "frameOrder": 3,
+              "orderInFrame": 5,
+              "callId": "D_positive_D",
+              "helperGroup": "D",
+              "helperLabel": "红宝石图标",
+              "polarity": "positive",
+              "targetRegionLabel": "D_self_positive_region",
+              "expected": "hit",
+              "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[580,205,20,20],threshold:[10]}",
+              "region": [
+                580,
+                205,
+                20,
+                20
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                589,
+                214
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":true,\"clicked\":false,\"x\":590,\"y\":211,\"point\":\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": true,
+              "clicked": false,
+              "x": 590,
+              "y": 211,
+              "pointPresent": true,
+              "pointRawType": "object",
+              "pointRawJson": "\"{\\\"x\\\":590.0,\\\"y\\\":211.0}\"",
+              "pointX": 590,
+              "pointY": 211,
+              "coordinateInsideTargetRegion": true,
+              "deltaFromReferenceAnchor": {
+                "dx": 1,
+                "dy": -3,
+                "reference_anchor_xy": [
+                  589,
+                  214
+                ],
+                "actual_hit_xy": [
+                  590,
+                  211
+                ]
+              },
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": true,
+              "isNegativeMiss": false,
+              "error": null
+            },
+            {
+              "frameOrder": 3,
+              "orderInFrame": 6,
+              "callId": "D_negative_A",
+              "helperGroup": "D",
+              "helperLabel": "红宝石图标",
+              "polarity": "negative_control",
+              "targetRegionLabel": "A_region_negative_control",
+              "expected": "miss",
+              "helperRaw": "\"#ff0017\",[[3,0,\"#ff0017\"],[0,3,\"#ff0017\"],[0,-3,\"#ff0017\"],[-3,0,\"#ff0017\"],[3,3,\"#ff0017\"]],{region:[570,118,85,35],threshold:[10]}",
+              "region": [
+                570,
+                118,
+                85,
+                35
+              ],
+              "threshold": 10,
+              "referenceAnchorXY": [
+                589,
+                214
+              ],
+              "attempted": true,
+              "status": "COMPLETE",
+              "rawReturnType": "object",
+              "rawReturnJson": "{\"found\":false,\"clicked\":false,\"x\":null,\"y\":null,\"point\":null}",
+              "rawException": null,
+              "returnedFieldsPresent": {
+                "found": true,
+                "clicked": true,
+                "x": true,
+                "y": true,
+                "point": true
+              },
+              "found": false,
+              "clicked": false,
+              "x": null,
+              "y": null,
+              "pointPresent": false,
+              "pointRawType": "null",
+              "pointRawJson": "null",
+              "pointX": null,
+              "pointY": null,
+              "coordinateInsideTargetRegion": null,
+              "deltaFromReferenceAnchor": null,
+              "expectedOutcomeMet": true,
+              "isReadonlyHit": false,
+              "isNegativeMiss": true,
+              "error": null
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalFindResults": 18,
+        "totalFindAttempted": 18,
+        "totalFindComplete": 18,
+        "positiveFindCalls": 9,
+        "positiveComplete": 9,
+        "positiveReadonlyHits": 9,
+        "positiveExpectedMetCount": 9,
+        "positiveHitRate": 1,
+        "positiveExpectedRate": "3 frames x 3 helpers = 9 expected hits",
+        "negativeFindCalls": 9,
+        "negativeComplete": 9,
+        "negativeFoundFalseMisses": 9,
+        "negativeExpectedMetCount": 9,
+        "negativeMissRate": 1,
+        "negativeUnexpectedFoundTrueCount": 0,
+        "anyNegativeFalsePositive": false,
+        "allPositiveHitAllThreeFrames": true,
+        "allNegativeMissAllThreeFrames": true,
+        "allConditionsThreeFrameConsistent": true,
+        "anyPositiveCoordinateDrift": false,
+        "perConditionSummary": [
+          {
+            "callId": "B_positive_B",
+            "orderInFrame": 1,
+            "helperGroup": "B",
+            "polarity": "positive",
+            "targetRegionLabel": "B_self_positive_region",
+            "expected": "hit",
+            "region": [
+              540,
+              155,
+              150,
+              40
+            ],
+            "threshold": 10,
+            "framesAttempted": 3,
+            "framesComplete": 3,
+            "foundTrueCount": 3,
+            "foundFalseCount": 0,
+            "expectedOutcomeMetCount": 3,
+            "threeFrameAllComplete": true,
+            "threeFrameConsistency": true,
+            "anyNegativeUnexpectedHit": false,
+            "hitCoordinates": [
+              {
+                "frame": 1,
+                "x": 611,
+                "y": 176
+              },
+              {
+                "frame": 2,
+                "x": 611,
+                "y": 176
+              },
+              {
+                "frame": 3,
+                "x": 611,
+                "y": 176
+              }
+            ],
+            "allHitCoordinatesInsideRegion": true,
+            "coordinateDriftAcrossFrames": {
+              "maxAbsDeltaX": 0,
+              "maxAbsDeltaY": 0,
+              "anyDrift": false
+            }
+          },
+          {
+            "callId": "B_negative_C",
+            "orderInFrame": 2,
+            "helperGroup": "B",
+            "polarity": "negative_control",
+            "targetRegionLabel": "C_region_negative_control",
+            "expected": "miss",
+            "region": [
+              605,
+              198,
+              65,
+              35
+            ],
+            "threshold": 10,
+            "framesAttempted": 3,
+            "framesComplete": 3,
+            "foundTrueCount": 0,
+            "foundFalseCount": 3,
+            "expectedOutcomeMetCount": 3,
+            "threeFrameAllComplete": true,
+            "threeFrameConsistency": true,
+            "anyNegativeUnexpectedHit": false,
+            "hitCoordinates": [],
+            "allHitCoordinatesInsideRegion": true,
+            "coordinateDriftAcrossFrames": {
+              "appliesToNegativeControl": false,
+              "note": "负向对照期望found=false，无命中坐标漂移；若误命中则已计入anyNegativeUnexpectedHit"
+            }
+          },
+          {
+            "callId": "C_positive_C",
+            "orderInFrame": 3,
+            "helperGroup": "C",
+            "polarity": "positive",
+            "targetRegionLabel": "C_self_positive_region",
+            "expected": "hit",
+            "region": [
+              605,
+              198,
+              65,
+              35
+            ],
+            "threshold": 10,
+            "framesAttempted": 3,
+            "framesComplete": 3,
+            "foundTrueCount": 3,
+            "foundFalseCount": 0,
+            "expectedOutcomeMetCount": 3,
+            "threeFrameAllComplete": true,
+            "threeFrameConsistency": true,
+            "anyNegativeUnexpectedHit": false,
+            "hitCoordinates": [
+              {
+                "frame": 1,
+                "x": 637,
+                "y": 215
+              },
+              {
+                "frame": 2,
+                "x": 637,
+                "y": 215
+              },
+              {
+                "frame": 3,
+                "x": 637,
+                "y": 215
+              }
+            ],
+            "allHitCoordinatesInsideRegion": true,
+            "coordinateDriftAcrossFrames": {
+              "maxAbsDeltaX": 0,
+              "maxAbsDeltaY": 0,
+              "anyDrift": false
+            }
+          },
+          {
+            "callId": "C_negative_B",
+            "orderInFrame": 4,
+            "helperGroup": "C",
+            "polarity": "negative_control",
+            "targetRegionLabel": "B_region_negative_control",
+            "expected": "miss",
+            "region": [
+              540,
+              155,
+              150,
+              40
+            ],
+            "threshold": 10,
+            "framesAttempted": 3,
+            "framesComplete": 3,
+            "foundTrueCount": 0,
+            "foundFalseCount": 3,
+            "expectedOutcomeMetCount": 3,
+            "threeFrameAllComplete": true,
+            "threeFrameConsistency": true,
+            "anyNegativeUnexpectedHit": false,
+            "hitCoordinates": [],
+            "allHitCoordinatesInsideRegion": true,
+            "coordinateDriftAcrossFrames": {
+              "appliesToNegativeControl": false,
+              "note": "负向对照期望found=false，无命中坐标漂移；若误命中则已计入anyNegativeUnexpectedHit"
+            }
+          },
+          {
+            "callId": "D_positive_D",
+            "orderInFrame": 5,
+            "helperGroup": "D",
+            "polarity": "positive",
+            "targetRegionLabel": "D_self_positive_region",
+            "expected": "hit",
+            "region": [
+              580,
+              205,
+              20,
+              20
+            ],
+            "threshold": 10,
+            "framesAttempted": 3,
+            "framesComplete": 3,
+            "foundTrueCount": 3,
+            "foundFalseCount": 0,
+            "expectedOutcomeMetCount": 3,
+            "threeFrameAllComplete": true,
+            "threeFrameConsistency": true,
+            "anyNegativeUnexpectedHit": false,
+            "hitCoordinates": [
+              {
+                "frame": 1,
+                "x": 590,
+                "y": 211
+              },
+              {
+                "frame": 2,
+                "x": 590,
+                "y": 211
+              },
+              {
+                "frame": 3,
+                "x": 590,
+                "y": 211
+              }
+            ],
+            "allHitCoordinatesInsideRegion": true,
+            "coordinateDriftAcrossFrames": {
+              "maxAbsDeltaX": 0,
+              "maxAbsDeltaY": 0,
+              "anyDrift": false
+            }
+          },
+          {
+            "callId": "D_negative_A",
+            "orderInFrame": 6,
+            "helperGroup": "D",
+            "polarity": "negative_control",
+            "targetRegionLabel": "A_region_negative_control",
+            "expected": "miss",
+            "region": [
+              570,
+              118,
+              85,
+              35
+            ],
+            "threshold": 10,
+            "framesAttempted": 3,
+            "framesComplete": 3,
+            "foundTrueCount": 0,
+            "foundFalseCount": 3,
+            "expectedOutcomeMetCount": 3,
+            "threeFrameAllComplete": true,
+            "threeFrameConsistency": true,
+            "anyNegativeUnexpectedHit": false,
+            "hitCoordinates": [],
+            "allHitCoordinatesInsideRegion": true,
+            "coordinateDriftAcrossFrames": {
+              "appliesToNegativeControl": false,
+              "note": "负向对照期望found=false，无命中坐标漂移；若误命中则已计入anyNegativeUnexpectedHit"
+            }
+          }
+        ],
+        "positiveByGroup": [
+          {
+            "callId": "B_positive_B",
+            "orderInFrame": 1,
+            "helperGroup": "B",
+            "polarity": "positive",
+            "targetRegionLabel": "B_self_positive_region",
+            "expected": "hit",
+            "region": [
+              540,
+              155,
+              150,
+              40
+            ],
+            "threshold": 10,
+            "framesAttempted": 3,
+            "framesComplete": 3,
+            "foundTrueCount": 3,
+            "foundFalseCount": 0,
+            "expectedOutcomeMetCount": 3,
+            "threeFrameAllComplete": true,
+            "threeFrameConsistency": true,
+            "anyNegativeUnexpectedHit": false,
+            "hitCoordinates": [
+              {
+                "frame": 1,
+                "x": 611,
+                "y": 176
+              },
+              {
+                "frame": 2,
+                "x": 611,
+                "y": 176
+              },
+              {
+                "frame": 3,
+                "x": 611,
+                "y": 176
+              }
+            ],
+            "allHitCoordinatesInsideRegion": true,
+            "coordinateDriftAcrossFrames": {
+              "maxAbsDeltaX": 0,
+              "maxAbsDeltaY": 0,
+              "anyDrift": false
+            }
+          },
+          {
+            "callId": "C_positive_C",
+            "orderInFrame": 3,
+            "helperGroup": "C",
+            "polarity": "positive",
+            "targetRegionLabel": "C_self_positive_region",
+            "expected": "hit",
+            "region": [
+              605,
+              198,
+              65,
+              35
+            ],
+            "threshold": 10,
+            "framesAttempted": 3,
+            "framesComplete": 3,
+            "foundTrueCount": 3,
+            "foundFalseCount": 0,
+            "expectedOutcomeMetCount": 3,
+            "threeFrameAllComplete": true,
+            "threeFrameConsistency": true,
+            "anyNegativeUnexpectedHit": false,
+            "hitCoordinates": [
+              {
+                "frame": 1,
+                "x": 637,
+                "y": 215
+              },
+              {
+                "frame": 2,
+                "x": 637,
+                "y": 215
+              },
+              {
+                "frame": 3,
+                "x": 637,
+                "y": 215
+              }
+            ],
+            "allHitCoordinatesInsideRegion": true,
+            "coordinateDriftAcrossFrames": {
+              "maxAbsDeltaX": 0,
+              "maxAbsDeltaY": 0,
+              "anyDrift": false
+            }
+          },
+          {
+            "callId": "D_positive_D",
+            "orderInFrame": 5,
+            "helperGroup": "D",
+            "polarity": "positive",
+            "targetRegionLabel": "D_self_positive_region",
+            "expected": "hit",
+            "region": [
+              580,
+              205,
+              20,
+              20
+            ],
+            "threshold": 10,
+            "framesAttempted": 3,
+            "framesComplete": 3,
+            "foundTrueCount": 3,
+            "foundFalseCount": 0,
+            "expectedOutcomeMetCount": 3,
+            "threeFrameAllComplete": true,
+            "threeFrameConsistency": true,
+            "anyNegativeUnexpectedHit": false,
+            "hitCoordinates": [
+              {
+                "frame": 1,
+                "x": 590,
+                "y": 211
+              },
+              {
+                "frame": 2,
+                "x": 590,
+                "y": 211
+              },
+              {
+                "frame": 3,
+                "x": 590,
+                "y": 211
+              }
+            ],
+            "allHitCoordinatesInsideRegion": true,
+            "coordinateDriftAcrossFrames": {
+              "maxAbsDeltaX": 0,
+              "maxAbsDeltaY": 0,
+              "anyDrift": false
+            }
+          }
+        ],
+        "negativeByControl": [
+          {
+            "callId": "B_negative_C",
+            "orderInFrame": 2,
+            "helperGroup": "B",
+            "polarity": "negative_control",
+            "targetRegionLabel": "C_region_negative_control",
+            "expected": "miss",
+            "region": [
+              605,
+              198,
+              65,
+              35
+            ],
+            "threshold": 10,
+            "framesAttempted": 3,
+            "framesComplete": 3,
+            "foundTrueCount": 0,
+            "foundFalseCount": 3,
+            "expectedOutcomeMetCount": 3,
+            "threeFrameAllComplete": true,
+            "threeFrameConsistency": true,
+            "anyNegativeUnexpectedHit": false,
+            "hitCoordinates": [],
+            "allHitCoordinatesInsideRegion": true,
+            "coordinateDriftAcrossFrames": {
+              "appliesToNegativeControl": false,
+              "note": "负向对照期望found=false，无命中坐标漂移；若误命中则已计入anyNegativeUnexpectedHit"
+            }
+          },
+          {
+            "callId": "C_negative_B",
+            "orderInFrame": 4,
+            "helperGroup": "C",
+            "polarity": "negative_control",
+            "targetRegionLabel": "B_region_negative_control",
+            "expected": "miss",
+            "region": [
+              540,
+              155,
+              150,
+              40
+            ],
+            "threshold": 10,
+            "framesAttempted": 3,
+            "framesComplete": 3,
+            "foundTrueCount": 0,
+            "foundFalseCount": 3,
+            "expectedOutcomeMetCount": 3,
+            "threeFrameAllComplete": true,
+            "threeFrameConsistency": true,
+            "anyNegativeUnexpectedHit": false,
+            "hitCoordinates": [],
+            "allHitCoordinatesInsideRegion": true,
+            "coordinateDriftAcrossFrames": {
+              "appliesToNegativeControl": false,
+              "note": "负向对照期望found=false，无命中坐标漂移；若误命中则已计入anyNegativeUnexpectedHit"
+            }
+          },
+          {
+            "callId": "D_negative_A",
+            "orderInFrame": 6,
+            "helperGroup": "D",
+            "polarity": "negative_control",
+            "targetRegionLabel": "A_region_negative_control",
+            "expected": "miss",
+            "region": [
+              570,
+              118,
+              85,
+              35
+            ],
+            "threshold": 10,
+            "framesAttempted": 3,
+            "framesComplete": 3,
+            "foundTrueCount": 0,
+            "foundFalseCount": 3,
+            "expectedOutcomeMetCount": 3,
+            "threeFrameAllComplete": true,
+            "threeFrameConsistency": true,
+            "anyNegativeUnexpectedHit": false,
+            "hitCoordinates": [],
+            "allHitCoordinatesInsideRegion": true,
+            "coordinateDriftAcrossFrames": {
+              "appliesToNegativeControl": false,
+              "note": "负向对照期望found=false，无命中坐标漂移；若误命中则已计入anyNegativeUnexpectedHit"
+            }
+          }
+        ],
+        "note": "正向命中率=正向found=true&&clicked=false次数/9；负向未命中率=负向found=false&&clicked=false次数/9；异常/未执行/结构不完整均不计入负向未命中。",
+        "allFindStatusesComplete": true,
+        "runtimeOk": true,
+        "anyFindExceptionOrIncomplete": false
+      },
+      "finalRuntime": {
+        "packageAfter": "com.ninestudio.qycs.cn",
+        "activityAfter": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "packageError": null,
+        "activityError": null,
+        "packageStillGame": true
+      },
+      "counts": {
+        "temporaryScriptExecutionCount": 1,
+        "ensureScreenCaptureCalls": 1,
+        "captureScreenOnceCalls": 3,
+        "imagesSaveCalls": 3,
+        "imagesReadCalls": 0,
+        "buttonToolsFindCalls": 18,
+        "buttonToolsFindMaxAllowed": 18,
+        "buttonToolsClickCalls": 0,
+        "inputToolsCalls": 0,
+        "findMultiColorsDirectCalls": 0,
+        "detectsMultiColorsCalls": 0,
+        "findImageCalls": 0,
+        "ocrDetectCalls": 0,
+        "ocrSessionCreateCalls": 0,
+        "extraScreenshots": 0,
+        "autoRetry": 0,
+        "gameClickOrInput": 0,
+        "gameAdbInput": 0,
+        "productionCodeModified": 0,
+        "mainJsExecuted": 0,
+        "forceStop": 0,
+        "restart": 0,
+        "accessibilitySettingsModified": 0
+      },
+      "errors": [],
+      "finalStatus": "THREE_FRAME_POSITIVE_NEGATIVE_REPEATABILITY_PASS"
+    },
+    "visual_check": {
+      "method": "执行者将三张PNG拉回本机后目视；脚本内没有images.read/像素读取/OCR/额外ADB截图",
+      "frame1": "右上奖励面板可见“任务3 / 强化生命(1/5) / 红宝石图标 / 150”；背景普通1-3关卡、角色/小怪/153.23伤害数字；无系统弹窗/奖励弹窗，面板清晰。",
+      "frame2": "同一右上奖励面板同样可见；背景角色移动/光线特效与帧1不同，为独立帧；无系统弹窗/奖励弹窗。",
+      "frame3": "同一右上奖励面板同样可见；背景角色位置/光线与帧1、帧2不同，为独立帧；无系统弹窗/奖励弹窗。",
+      "all_three_clean_no_dialog": true,
+      "panel_state_same_post_claim_task3_strengthen_life_1_of_5_gem_150": true,
+      "top_overlay_note": "三帧顶部均有游戏自带调试/性能叠字，不遮挡右上奖励面板。"
+    },
+    "post_check_and_cleanup": {
+      "post_gate_pass": true,
+      "post_gate_generated_at": "2027-01-02T14:43:38.0404537+08:00",
+      "seven_prod_files_unchanged_sha_match": true,
+      "engines_list_after_raw": {
+        "count": 0,
+        "executions": []
+      },
+      "temporary_script_deleted": true,
+      "delete_post_check": "NOT_FOUND",
+      "device_evidence_pngs_retained": [
+        "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame1.png",
+        "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame2.png",
+        "/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame3.png"
+      ],
+      "host_evidence_pngs_dir": "p3448/（本轮工作区，未加入仓库）",
+      "repo_changes_allowed": [
+        "reports/phase-3.4.28-click-safety-design.md 追加第55节",
+        "evidence/phase-3.4.28-click-safety-design.json 新增本对象"
+      ],
+      "temp_script_committed": false,
+      "png_committed": false,
+      "zip_created": false
+    },
+    "json_archive_integrity": {
+      "old_phase_object_count": 42,
+      "old_phase_objects_all_field_equal_after_reload": true,
+      "new_phase_object_count": 43,
+      "new_key": "phase_3448_post_claim_helper_three_frame_positive_negative_repeatability_validation",
+      "new_frames_count": 3,
+      "new_find_results_count": 18,
+      "all_18_find_results_complete_and_raw_json_present": true,
+      "top_level_revision_before": "3.4.47",
+      "top_level_revision_after": "3.4.48"
+    },
+    "boundary": "即使本阶段全部通过，也只代表当前设备、当前UI下的正负向区域区分性获得三帧重复证据，不代表整体奖励面板状态识别器已完成，不代表跨设备/跨分辨率/跨UI改版泛化或全屏唯一性，不代表OCR已验证，也不构成任何游戏点击/输入/领奖授权。本阶段只读，未点击游戏、未输入、未OCR、未读取截图像素、未进入奖励流程、未修改生产代码。",
+    "conclusion": "领取后主界面连续三张新鲜截图上按固定顺序执行18次只读buttonTools.find：正向9/9只读命中（B(611,176)、C(637,215)、D(590,211)三帧坐标完全一致且均在各自region内）；负向对照9/9真实found=false未命中且三帧一致；无负向误命中、无正向坐标漂移、无异常/未执行/结构不完整。脚本原始finalStatus=THREE_FRAME_POSITIVE_NEGATIVE_REPEATABILITY_PASS。等待ChatGPT独立审核。"
   }
 }

@@ -4743,3 +4743,118 @@ ocr.release();
 - **待审核**：**是**。请 ChatGPT 审核三帧重复性证据；等待下一阶段任务书前不自行执行任何点击/输入/领奖流程，且不把find坐标视为可点击授权。
 - **归档范围**：仅修改本报告追加第54节与证据JSON追加 `phase_3447_post_claim_helper_three_frame_repeatability_validation`；原有41个 `phase_*` 对象逐字段保持不变、总数升为42（归档脚本重载校验 `old_history_equal=True`）；七个生产文件未改；未新增生产/测试脚本到仓库；未打包ZIP；临时脚本已从设备删除并复查 `NOT_FOUND`。
 - GitHub 证据提交 SHA：`5b9ab9e835e62e631b071dfeced19fb38c8117f4`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/e2f2d3a762b8f0beecbc097038c446aab845920e...5b9ab9e835e62e631b071dfeced19fb38c8117f4`；Compare回填提交只补录本行，不改生产/JSON/报告正文，最终HEAD以仓库最新提交为准。
+
+## 55. Phase 3.4.48 领取后奖励面板 B/C/D 正负向对照三帧联合重复性只读验证
+
+### 55.1 阶段授权与基线
+
+- **阶段目标**：按 ChatGPT Phase 3.4.48 任务书，在领取后主界面上连续采集三张新鲜截图；每帧在同一张 `captureScreenOnce()` Image 上严格按固定顺序执行六次只读 `buttonTools.find()`：1) B→B 自身正向区域（预期命中）；2) B→C 区域负向对照（预期不命中）；3) C→C 自身正向区域（命中）；4) C→B 区域负向对照（不命中）；5) D→D 自身正向区域（命中）；6) D→A 区域负向对照（不命中）。三帧总预算上限：`captureScreenOnce()` 3次、`images.save()` 3次、`buttonTools.find()` 18次；正向预期命中9次、负向预期未命中9次。验证 Phase 3.4.46 已观察到的相邻区域区分性能否在 Phase 3.4.47 的三帧条件下重复成立。
+- **基线 HEAD**：`ce62f1bb4d405deeebea85333fc5ff803bb758b6`（Phase 3.4.47 已获 ChatGPT 独立复核 PASS 并归档）。
+- **设备与引擎**：MuMu Android12/SDK32 `SM-A5260/a52xq`，720×1280，density2/dpi320；Bot.js Host `org.botjs.app` 1.0.5/10005 第一代 Rhino；ADB serial `127.0.0.1:16384`；目标游戏 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`。
+- **授权边界**：只读阶段，不授权任何游戏内点击或领奖动作。唯一允许的设备交互是 `ensureScreenCapture()` 最多调用1次，并在需要时由现有 `auto.js` 自动处理系统截图授权弹窗（单独记录系统授权点击，不计入游戏点击）。严格禁止 `buttonTools.click()`、`inputTools()`、ADB input 或任何游戏输入；禁止 OCR、创建OCR会话或读取截图像素；禁止额外截图/重试/补帧；禁止修改 Helper 参数、阈值、region、颜色；禁止修改生产代码；禁止切换游戏界面/领奖/强化/触发其他流程；禁止把 find 命中坐标当作点击坐标。
+- **运行方式**：一次性临时脚本 `phase-3448-post-claim-helper-posneg-three-frame-repeatability.js`（未提交仓库）；本地 30073 bytes，SHA-256 `21e975e909c13ec11b0b97c0bef7e5001b2eff4aa617dcb22ee6db03098737c6`；推送设备后 SHA-256 一致。
+- **变量与静态词法检查（非注释代码）**：`let` 声明；`const` 0、`var` 0；`buttonTools.find(` 1个词法调用点（每帧按固定6项计划顺序每项仅一次，最多18次运行调用）；`buttonTools.click(` 0调用、`inputTools(` 0、直接 `imageTools.findMultiColors(` 0调用、`detectsMultiColors(` 0调用、`findImage(` 0调用、OCR 0调用、`images.read(` 0、`inputTap`/`shell(` 0、原生 Image 数组 0。脚本头注释中的禁止项说明为文字，不构成 API 调用。
+- **负向对照参数来源**：严格从 Phase 3.4.46 已归档证据对象 `phase_3446_post_claim_helper_readonly_discrimination_validation.find_results_full_raw` 中逐字复制 `B_negative_C`、`C_negative_B`、`D_negative_A` 的原始 `helperRaw` 字符串；调用形式沿用 Phase 3.4.46 `buttonTools.find(frameImage, exactArchivedHelperRawString)`（不传 options、不猜测 options 结构、不发明新 Helper 格式）。归档后脚本内三个常量与 Phase 3.4.46 归档 `helperRaw` 逐字相等校验均为 `True`。
+
+### 55.2 执行前门禁
+
+执行前门禁于 `2027-01-02T14:42:46.3915215+08:00` 运行并 **PASS**：
+
+- 设备端 7个生产文件 SHA-256 与基线全部一致（7/7 match）：`main.js` `2b17f196...f2bad`、`app.js` `b5a9c3b4...38d38`、`auto.js` `4087e166...bb1b`、`image.js` `dde0d61c...38a04`、`button.js` `3de4a094...50079`、`input.js` `1f6ba564...b52d8`、`ocr.js` `5af60ad1...464c42`。
+- `main.js` 安全锁计数保持：`REAL_CLICK_ONCE_AUTHORIZED` 赋值 false=1、true=0；`PREFLIGHT_ONLY` 赋值 true=1、false=0；`inputTools(` 1处（比较表达式行不计赋值）。
+- ADB top/Resumed：`ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}`，`top_matches_game=true`。
+- Bot.js Enabled=true、Bound=true；AutoJs6 Enabled=true、Bound=true；Bot.js Host 版本 `1.0.5/10005`；`wm size`=`Physical size: 720x1280`。
+- MCP `engines op=list`：`{"count": 0, "executions": []}`（count=0）。
+
+### 55.3 执行结果、三张新鲜截图与目视复核
+
+- **MCP 执行**：`run_file` 仅执行一次，`executionId=25`、`scriptExecutionId=25`、`engine="rhino"`、`status="finished"`、`durationMs=3157`、`consoleCount=103`、`consoleTruncated=false`、`resultReported=false`。
+- **截图权限**：`imageTools.ensureScreenCapture()` 调用1次（`PASS`），返回 `true`。日志显示预检查未授权，`auto.js` 自动找到系统授权按钮“立即开始”并点击一次，弹窗消失确认 `elapsedMs=252, queries=2, consecutiveNull=2`，最终返回有效截图权限对象；**系统授权点击计数=1，游戏点击/输入=0**。
+- **当前包与 Activity 原始诊断**：脚本执行前/授权后/每帧截图后/结束时 `currentPackage()` 始终为 `com.ninestudio.qycs.cn`；`currentActivity()` 在这些点均返回 `com.android.systemui.media.MediaProjectionPermissionActivity`（仅诊断，按既有约定不作为阻塞条件）；执行后 ADB top/Resumed 为游戏 `AppActivity`，后置门禁 PASS；拉回三张 PNG 目视均干净无弹窗。
+- **三张连续新鲜截图**（全部 `captureScreenOnce()`；每帧同一 `frameImage` 完成六次 find 后 `frameImage=null`；未将多个原生 Image 放数组；未手动 recycle capture Image；未使用上一帧截图重复测试）：
+
+| 帧 | 设备路径 | 尺寸 | 设备/本机 bytes | 设备/本机 SHA-256（一致） | captureStartedAt UTC / captureStartEpochMs / 距上一帧captureStart | savedAt UTC / 保存耗时从captureStart起 |
+|---:|---|---|---:|---|---|---|
+| 1 | `/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame1.png` | 720×1280 | 584826 | `4b9d080331885f12c67c05b176fde86a0126fb142b601a53b7f4a673b76406f8` | `2027-01-02T06:43:23.225Z` / `1798872203225` / —（首帧） | `2027-01-02T06:43:23.489Z` / 264ms |
+| 2 | `/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame2.png` | 720×1280 | 582316 | `86bdc3d0586134e794fd52d68f6b5a8a91fe600ede58435827df3ff69a72cf45` | `2027-01-02T06:43:23.726Z` / `1798872203727` / 502ms | `2027-01-02T06:43:23.967Z` / 240ms |
+| 3 | `/storage/emulated/0/botjs/mcp/post-claim-helper-posneg-repeatability-3448-frame3.png` | 720×1280 | 582312 | `579b75dc444dbe506960aa66361ec954bbfc7b1ad8fb6e90bdf307a88f14e70b` | `2027-01-02T06:43:24.227Z` / `1798872204227` / 500ms | `2027-01-02T06:43:24.416Z` / 189ms |
+
+  - 三帧 captureStart 实际间隔分别为 502ms、500ms（目标约500ms）；三张 PNG 已拉回工作区 `p3448/`，本机 bytes/SHA-256 与设备端逐一完全一致；`images.save` 调用3次均返回 true。
+- **截图目视复核**：执行者只对拉回本机的三张 PNG 逐一目视，脚本内未 `images.read()`、未读取截图像素、未 OCR、未额外 ADB 截图：
+  - 帧1：右上奖励面板可见“任务3 / 强化生命(1/5) / 红宝石图标 / 150”，背景为普通1-3关卡与角色/小怪/153.23伤害数字，无系统弹窗/奖励弹窗，面板清晰。
+  - 帧2：同一右上奖励面板同样可见；背景角色移动、光线特效与帧1不同，为独立帧；无系统弹窗/奖励弹窗。
+  - 帧3：同一右上奖励面板同样可见；背景角色位置/光线与帧1、帧2不同，为独立帧；无系统弹窗/奖励弹窗。
+  - 三帧顶部均有游戏自带调试/性能叠字，不遮挡右上奖励面板；三帧右上奖励面板均为“领取奖励”领取后的当前任务3/强化生命(1/5)/红宝石图标/150状态，无面板消失、无额外奖励弹窗。
+
+### 55.4 固定 Helper 与负向对照（逐字复用归档原文）
+
+B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏移/region/threshold：
+- B 正向：`"#ffffff",[[8,-1,"#ffffff"],[7,-6,"#ffffff"],[8,2,"#ffffff"],[-3,0,"#ffffff"],[11,-2,"#ffffff"]],{region:[540,155,150,40],threshold:[10]}`（参考锚点 `[611,176]`）
+- C 正向：`"#ffffff",[[3,0,"#ffffff"],[-1,-3,"#ffffff"],[4,3,"#ffffff"],[2,-5,"#ffffff"],[-3,6,"#ffffff"]],{region:[605,198,65,35],threshold:[10]}`（参考锚点 `[637,215]`）
+- D 正向：`"#ff0017",[[3,0,"#ff0017"],[0,3,"#ff0017"],[0,-3,"#ff0017"],[-3,0,"#ff0017"],[3,3,"#ff0017"]],{region:[580,205,20,20],threshold:[10]}`（参考锚点 `[589,214]`）
+- 负向 B→C（origin `B_negative_C`）：`"#ffffff",[[8,-1,"#ffffff"],[7,-6,"#ffffff"],[8,2,"#ffffff"],[-3,0,"#ffffff"],[11,-2,"#ffffff"]],{region:[605,198,65,35],threshold:[10]}`（同 B 颜色点/偏移，仅换 C 区 region；调用 `buttonTools.find(frameImage, helperRaw)`）
+- 负向 C→B（origin `C_negative_B`）：`"#ffffff",[[3,0,"#ffffff"],[-1,-3,"#ffffff"],[4,3,"#ffffff"],[2,-5,"#ffffff"],[-3,6,"#ffffff"]],{region:[540,155,150,40],threshold:[10]}`（同 C 颜色点/偏移，仅换 B 区 region；调用 `buttonTools.find(frameImage, helperRaw)`）
+- 负向 D→A（origin `D_negative_A`）：`"#ff0017",[[3,0,"#ff0017"],[0,3,"#ff0017"],[0,-3,"#ff0017"],[-3,0,"#ff0017"],[3,3,"#ff0017"]],{region:[570,118,85,35],threshold:[10]}`（同 D 颜色点/偏移，仅换 A 区 region；调用 `buttonTools.find(frameImage, helperRaw)`）
+
+### 55.5 三帧十八次 `buttonTools.find()` 原始结果
+
+每帧严格按 1 B→B正区、2 B→C负区、3 C→C正区、4 C→B负区、5 D→D正区、6 D→A负区 执行；18次全部 `status=COMPLETE`、`rawException=null`、`clicked=false`、`errors=[]`。
+
+| 帧 | 顺序 | callId / 类型 | 目标 region | 完整原始返回 rawReturnJson | found / clicked | 在目标region内 / 相对锚点 | 预期是否满足 | 状态 |
+|---:|---:|---|---|---|---|---|---|---|
+| 1 | 1 | `B_positive_B` 正向（预期命中） | `[540, 155, 150, 40]` | `{"found":true,"clicked":false,"x":611,"y":176,"point":"{\"x\":611.0,\"y\":176.0}"}` | `true / false` | true；dx=+0, dy=+0 | `true` | `COMPLETE` |
+| 1 | 2 | `B_negative_C` 负向对照（预期不命中） | `[605, 198, 65, 35]` | `{"found":false,"clicked":false,"x":null,"y":null,"point":null}` | `false / false` | null（未命中无坐标） | `true` | `COMPLETE` |
+| 1 | 3 | `C_positive_C` 正向（预期命中） | `[605, 198, 65, 35]` | `{"found":true,"clicked":false,"x":637,"y":215,"point":"{\"x\":637.0,\"y\":215.0}"}` | `true / false` | true；dx=+0, dy=+0 | `true` | `COMPLETE` |
+| 1 | 4 | `C_negative_B` 负向对照（预期不命中） | `[540, 155, 150, 40]` | `{"found":false,"clicked":false,"x":null,"y":null,"point":null}` | `false / false` | null（未命中无坐标） | `true` | `COMPLETE` |
+| 1 | 5 | `D_positive_D` 正向（预期命中） | `[580, 205, 20, 20]` | `{"found":true,"clicked":false,"x":590,"y":211,"point":"{\"x\":590.0,\"y\":211.0}"}` | `true / false` | true；dx=+1, dy=-3 | `true` | `COMPLETE` |
+| 1 | 6 | `D_negative_A` 负向对照（预期不命中） | `[570, 118, 85, 35]` | `{"found":false,"clicked":false,"x":null,"y":null,"point":null}` | `false / false` | null（未命中无坐标） | `true` | `COMPLETE` |
+| 2 | 1 | `B_positive_B` 正向（预期命中） | `[540, 155, 150, 40]` | `{"found":true,"clicked":false,"x":611,"y":176,"point":"{\"x\":611.0,\"y\":176.0}"}` | `true / false` | true；dx=+0, dy=+0 | `true` | `COMPLETE` |
+| 2 | 2 | `B_negative_C` 负向对照（预期不命中） | `[605, 198, 65, 35]` | `{"found":false,"clicked":false,"x":null,"y":null,"point":null}` | `false / false` | null（未命中无坐标） | `true` | `COMPLETE` |
+| 2 | 3 | `C_positive_C` 正向（预期命中） | `[605, 198, 65, 35]` | `{"found":true,"clicked":false,"x":637,"y":215,"point":"{\"x\":637.0,\"y\":215.0}"}` | `true / false` | true；dx=+0, dy=+0 | `true` | `COMPLETE` |
+| 2 | 4 | `C_negative_B` 负向对照（预期不命中） | `[540, 155, 150, 40]` | `{"found":false,"clicked":false,"x":null,"y":null,"point":null}` | `false / false` | null（未命中无坐标） | `true` | `COMPLETE` |
+| 2 | 5 | `D_positive_D` 正向（预期命中） | `[580, 205, 20, 20]` | `{"found":true,"clicked":false,"x":590,"y":211,"point":"{\"x\":590.0,\"y\":211.0}"}` | `true / false` | true；dx=+1, dy=-3 | `true` | `COMPLETE` |
+| 2 | 6 | `D_negative_A` 负向对照（预期不命中） | `[570, 118, 85, 35]` | `{"found":false,"clicked":false,"x":null,"y":null,"point":null}` | `false / false` | null（未命中无坐标） | `true` | `COMPLETE` |
+| 3 | 1 | `B_positive_B` 正向（预期命中） | `[540, 155, 150, 40]` | `{"found":true,"clicked":false,"x":611,"y":176,"point":"{\"x\":611.0,\"y\":176.0}"}` | `true / false` | true；dx=+0, dy=+0 | `true` | `COMPLETE` |
+| 3 | 2 | `B_negative_C` 负向对照（预期不命中） | `[605, 198, 65, 35]` | `{"found":false,"clicked":false,"x":null,"y":null,"point":null}` | `false / false` | null（未命中无坐标） | `true` | `COMPLETE` |
+| 3 | 3 | `C_positive_C` 正向（预期命中） | `[605, 198, 65, 35]` | `{"found":true,"clicked":false,"x":637,"y":215,"point":"{\"x\":637.0,\"y\":215.0}"}` | `true / false` | true；dx=+0, dy=+0 | `true` | `COMPLETE` |
+| 3 | 4 | `C_negative_B` 负向对照（预期不命中） | `[540, 155, 150, 40]` | `{"found":false,"clicked":false,"x":null,"y":null,"point":null}` | `false / false` | null（未命中无坐标） | `true` | `COMPLETE` |
+| 3 | 5 | `D_positive_D` 正向（预期命中） | `[580, 205, 20, 20]` | `{"found":true,"clicked":false,"x":590,"y":211,"point":"{\"x\":590.0,\"y\":211.0}"}` | `true / false` | true；dx=+1, dy=-3 | `true` | `COMPLETE` |
+| 3 | 6 | `D_negative_A` 负向对照（预期不命中） | `[570, 118, 85, 35]` | `{"found":false,"clicked":false,"x":null,"y":null,"point":null}` | `false / false` | null（未命中无坐标） | `true` | `COMPLETE` |
+
+- **完整原始结果留存**：每帧每项的 `callId`、`helperGroup`、`helperLabel`、`polarity`、`targetRegionLabel`、`expected`、`helperRaw`、`region`、`threshold`、`referenceAnchorXY`、`attempted`、`status`、`rawReturnType`、`rawReturnJson`、`rawException`、`returnedFieldsPresent`、`found/clicked/x/y`、`pointPresent/pointRawType/pointRawJson/pointX/pointY`、`coordinateInsideTargetRegion`、`deltaFromReferenceAnchor`、`expectedOutcomeMet`、`isReadonlyHit`、`isNegativeMiss`、`error` 已全部写入证据 JSON 的 `phase_3448_...frames[].findResults[]`，共18条，无省略。
+- **正向结果**：B→B 三帧均 `found=true,x=611,y=176`；C→C 三帧均 `found=true,x=637,y=215`；D→D 三帧均 `found=true,x=590,y=211`；9/9均 `clicked=false`，全部落在各自 region 内。D 相对参考锚点 `[589,214]` 的 `(+1,-3)` 偏移在三帧稳定复现，与 Phase 3.4.46/3.4.47 一致，未改 Helper/锚点。
+- **负向对照结果**：B→C、C→B、D→A 各三帧均真实返回 `{"found":false,"clicked":false,"x":null,"y":null,"point":null}`，9/9均为 COMPLETE 的真实 `found=false`；没有异常、未执行或结构不完整被当成未命中；没有任何负向误命中（`negativeUnexpectedFoundTrueCount=0`）。
+
+### 55.6 三帧正负向汇总与重复性
+
+| callId | 类型 / 预期 | 三帧完成 | 命中(found=true) | 未命中(found=false) | 预期满足次数 | 三帧一致 | 三帧命中坐标 / 帧间漂移 |
+|---|---|---:|---:|---:|---:|---|---|
+| `B_positive_B` | 正向 / 预期命中 | 3/3 | 3 | 0 | 3/3 | `true` | 帧1 `(611,176)`；帧2 `(611,176)`；帧3 `(611,176)`；最大ΔX=0、ΔY=0；anyDrift=false |
+| `B_negative_C` | 负向对照 / 预期不命中 | 3/3 | 0 | 3 | 3/3 | `true` | 无命中坐标；负向误命中=false |
+| `C_positive_C` | 正向 / 预期命中 | 3/3 | 3 | 0 | 3/3 | `true` | 帧1 `(637,215)`；帧2 `(637,215)`；帧3 `(637,215)`；最大ΔX=0、ΔY=0；anyDrift=false |
+| `C_negative_B` | 负向对照 / 预期不命中 | 3/3 | 0 | 3 | 3/3 | `true` | 无命中坐标；负向误命中=false |
+| `D_positive_D` | 正向 / 预期命中 | 3/3 | 3 | 0 | 3/3 | `true` | 帧1 `(590,211)`；帧2 `(590,211)`；帧3 `(590,211)`；最大ΔX=0、ΔY=0；anyDrift=false |
+| `D_negative_A` | 负向对照 / 预期不命中 | 3/3 | 0 | 3 | 3/3 | `true` | 无命中坐标；负向误命中=false |
+
+- **正向命中率**：`9/9` = `1`（B/C/D 各三帧全部只读命中且坐标在各自region内，`allPositiveHitAllThreeFrames=true`）。
+- **负向未命中率**：`9/9` = `1`（B→C、C→B、D→A 各三帧全部真实 `found=false`，`allNegativeMissAllThreeFrames=true`）。
+- **负向误命中**：`anyNegativeFalsePositive=false`、`negativeUnexpectedFoundTrueCount=0`；未出现任何负向 `found=true`。
+- **三帧一致性**：6类条件各自三帧结果与预期全部一致，`allConditionsThreeFrameConsistent=true`。
+- **坐标漂移**：B/C/D正向三帧各自坐标完全相同，帧间最大ΔX=0、ΔY=0，`anyPositiveCoordinateDrift=false`；负向无命中坐标。D 相对参考锚点 `[589,214]` 的 `(+1,-3)` 在正向三帧中一致复现（最大相对锚点 Chebyshev=3），不是帧间漂移。
+- **脚本原始 `finalStatus`：`THREE_FRAME_POSITIVE_NEGATIVE_REPEATABILITY_PASS`**；`summary.allFindStatusesComplete=true`、`summary.runtimeOk=true`、`summary.anyFindExceptionOrIncomplete=false`。
+
+### 55.7 安全计数、清理与前后门禁
+
+- **安全计数（脚本原始 counts）**：`ensureScreenCaptureCalls=1`；`captureScreenOnceCalls=3`；`imagesSaveCalls=3`；`imagesReadCalls=0`；`buttonToolsFindCalls=18`（最大允许 `18`）；`buttonToolsClickCalls=0`；`inputToolsCalls=0`；`findMultiColorsDirectCalls=0`（注意：`buttonTools.find` 内部按设计调用底层多点找色，脚本未直接调用底层找色API）；`detectsMultiColorsCalls=0`；`findImageCalls=0`；`ocrDetectCalls=0`；`ocrSessionCreateCalls=0`；`extraScreenshots=0`；`autoRetry=0`；`gameClickOrInput=0`；`gameAdbInput=0`；`productionCodeModified=0`；`mainJsExecuted=0`；`forceStop=0`；`restart=0`；`accessibilitySettingsModified=0`；`errors=[]`。
+- **系统授权点击单独计数**：`auto.js` 自动点击系统“立即开始”1次，`system_auth_click_count=1`；不计入游戏点击，游戏内点击/输入=0。
+- **临时脚本清理**：执行后删除设备端 `/storage/emulated/0/botjs/mcp/phase-3448-post-claim-helper-posneg-three-frame-repeatability.js`，复查 `NOT_FOUND`；设备端仅保留三张证据 PNG（frame1/2/3）；临时脚本不提交仓库。
+- **执行后门禁**（`2027-01-02T14:43:38.0404537+08:00`，PASS）：七个生产文件 SHA-256 仍全部匹配基线（7/7）；`main.js` 锁计数与执行前逐字段相同（`REAL_CLICK_ONCE_AUTHORIZED` false1/true0，`PREFLIGHT_ONLY` true1/false0，`inputTools(` 1）；ADB top/Resumed 仍为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405`；Bot.js/AutoJs6 Enabled+Bound；MCP `engines op=list` 为 `{"count": 0, "executions": []}`，无残留引擎。
+- **七生产文件未改**：证据提交仅报告第55节 + 证据 JSON 新对象；三张 PNG 仅保留工作区证据目录与设备端，不提交到生产目录。
+
+### 55.8 结论、边界与归档范围
+
+- **结论**：在领取后主界面连续三张新鲜截图（captureStart间隔502ms/500ms）上，按任务书固定顺序共执行18次只读 `buttonTools.find()`：正向9/9（B/C/D三帧全部只读命中，坐标`(611,176)`、`(637,215)`、`(590,211)`逐帧完全一致且都在各自region内），负向对照9/9真实 `found=false` 未命中且三帧一致，无负向误命中、无正向坐标漂移、无异常/未执行/结构不完整。脚本原始 `finalStatus=THREE_FRAME_POSITIVE_NEGATIVE_REPEATABILITY_PASS`。这为**当前设备、当前领取后UI下正负向区域区分性在三帧上重复成立**提供直接证据。
+- **边界（不追加声明）**：即使本阶段全部通过，也只代表当前设备、当前UI下的正负向区域区分性获得三帧重复证据；不证明B/C/D组合已成为可靠的整体奖励面板状态识别器，不证明跨设备/跨分辨率/跨UI改版泛化、全屏唯一性、OCR已验证，也不构成任何游戏点击/输入/领奖授权。本阶段未点击游戏、未输入、未OCR、未读取截图像素、未进入奖励流程、未修改生产代码。
+- **待审核**：**是**。执行完成后立即停止，提交报告与证据等待本轮独立审核；收到明确下一阶段任务书前不自行执行任何游戏点击/输入/领奖流程。
+- **归档范围**：仅修改本报告追加第55节与证据 JSON 新增 `phase_3448_post_claim_helper_three_frame_positive_negative_repeatability_validation`；原有42个 `phase_*` 对象逐字段保持不变、总数升为43（归档脚本重载逐对象JSON相等校验 `old_history_equal=True`）；七个生产文件未改；未新增生产/测试脚本到仓库；未打包 ZIP；临时脚本已从设备删除并复查 `NOT_FOUND`；证据 JSON 保留18次调用完整原始结果。
+- GitHub 证据提交 SHA：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
