@@ -4456,4 +4456,4 @@ ocr.release();
 - 本阶段仅修改既有报告 `reports/phase-3.4.28-click-safety-design.md`，追加本第 51 节；未修改证据 JSON、未修改七个生产文件、未新增测试脚本/辅助模块/图像识别模块；Git 仅报告一个文件。
 - 设备操作 0：无 ADB、无 `engines.run_file`/设备脚本、无新截图、无图片读取/裁剪、无 OCR、无找色/点击/输入、无游戏状态切换。仅静态读取既有代码、报告、JSON 与既有元数据。
 - 结论状态：**静态评估完成；当前证据不足以直接实现非 OCR 面板识别；值得进入“仅只读三帧稳定性采样”的最小验证（需另授权）；`任务3` 保留 OCR 辅助确认；`强化生命(1/5)`/红宝石图标/数字跨帧稳定性暂不能判断；不建议先做模板找图或新增 OCR 抽象层。**
-- GitHub 证据提交 SHA / Compare / 最终 HEAD：待回填。
+- GitHub 证据提交 SHA：`eb4131bef46eba23bc4e69d025a6392fe327dac2`（仅修改报告追加第 51 节）；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/e462431fa688ab242ec9362c2585c2b6810711a9...eb4131bef46eba23bc4e69d025a6392fe327dac2`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
