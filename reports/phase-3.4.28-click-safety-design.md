@@ -5303,4 +5303,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 - **归档范围**：仅追加本报告第60节与证据 JSON 新 key `phase_3453_b_candidate_roi_exact_rgb_spatial_uniqueness_audit`；旧47个 `phase_*` 对象逐字段不变 → 总数48；`revision=3.4.53`；七生产文件未改；JSON保存22张SHA/尺寸核验、B Helper原文、每张完整锚点匹配坐标列表（493×12/0×10）与完整六点组合匹配坐标、边界/方法、汇总、安全计数、前后生产SHA；未提交临时Python脚本/PNG副本/临时统计/ZIP。
 - **结论边界**：当前22张历史图中正样本12/12六点精确组合唯一匹配(611,176)、负样本10/10零组合匹配，但这只是当前图集上的精确RGB空间结果，不能证明跨设备/分辨率/UI改版/字体抗锯齿/动态背景鲁棒性、真实 threshold/findMultiColors 行为、生产误报率或长期稳定性；不授权设备操作、真实点击/输入/OCR/领奖/生产集成。
-- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+- **GitHub 证据提交 SHA**：`8ea6f4ac29b8870f6b7b95d8c32e6a13ff4e6ec0`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/1d2940dcae6f95012175e4e374fd2c64e336de6a...8ea6f4ac29b8870f6b7b95d8c32e6a13ff4e6ec0`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
