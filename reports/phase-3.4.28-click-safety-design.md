@@ -6808,5 +6808,50 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - 证据 JSON：revision 更新为 `3.4.73`，新增 `phase_3473_same_engine_capture_authorization_and_resume_validation`（当前静态阶段记录），旧 66 个阶段对象逐字段不变（脚本校验 `oldPhases=66 changed=0`，新阶段对象共 67 个）。
 - 静态阶段设备状态：未部署新 `resume.js`、未运行任何设备脚本、未申请系统权限、0 真实输入；设备保留 Phase 3.4.72 结束状态（游戏前台、放置奖励弹窗、设备端 `resume.js` 仍为旧哈希 `bce46583...d638ae6`、`flow-core.js` 为 `c90b1f4c...28e220`、`main.js` 为 `813199ea...31fdf`）。
 - **GitHub 静态提交 SHA**：`fac395c08a61ab553fc09f39a7a2324c368bf681`；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/19d2a7fe5ed44d15c4382c82217350317bc88fba...fac395c08a61ab553fc09f39a7a2324c368bf681。
+- ChatGPT 独立复核静态实现：**PASS — 批准进入单次真机续测**（复核基线至 main 共 2 commits、5 文件；resume.js ensureScreenCapture 恰好 1 次严格 `=== true`、R1→R2→G2/G3 顺序符合；离线 64 PASS；旧 66 阶段对象 0 变更；并提示归档细节：JSON 静态对象 `commit_sha`/`compare_url` 为 null 可后补）。随后下发 Phase 3.4.73 第二步「单次真机续测任务书」，明确基线 `c1b33fc9849542f461b95bcaf4dcfa6e63b2d64f`、只部署更新后的 `resume.js` 一次、只运行一次、上限系统授权流程 1 次/G2 1 次/G3 1 次/其他 0 次、不重试不第二轮。
+
+### 79.5 真机执行前检查与部署（2027-01-02）
+
+- 部署前只读检查：ADB `127.0.0.1:16384` 在线；前台 `topResumedActivity`/`ResumedActivity` 均为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`；设备端哈希 `resume.js=bce46583...d638ae6`（旧版），`flow-core.js=c90b1f4cafe190c85070f1328c53a5ac6080dc02eb35f7716189a7af8928e220`，`main.js=813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf`。
+- 部署前 ADB 只读截图 `phase-3.4.73-pre-deploy-adb.png`（348989 bytes，SHA-256 `75e38f7049c7d09ad4272c3d12c73c1182d810587ba177bd176f43f59e5a179e`）：画面仍是「放置奖励」弹窗（45分钟、8.91A、5 个物品），「获得额外奖励」与「确定」按钮清晰可见，与 Phase 3.4.72 结束画面一致。
+- 仅部署更新后的 `resume.js` 一次：`adb push resume.js /storage/emulated/0/botjs/mcp/resume.js`（5680 bytes）；未部署/覆盖其他任何文件，设备 `flow-core.js`/`main.js` 哈希未变。
+- 部署后只读校验：设备 `resume.js` SHA-256 = `51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2`（与 GitHub/本地一致）；`flow-core.js` 仍 `c90b1f4c...28e220`；`main.js` 仍 `813199ea...31fdf`。
+- 部署后运行前只读检查：设备在线；前台仍 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`；ADB 截图 `phase-3.4.73-pre-run-adb.png`（333092 bytes，SHA-256 `e84e13df49eebe17ed34ccbb77c02e71f0e254f15759acb29e17492214560508`）仍是同一「放置奖励」弹窗，按钮状态与预期一致。
+
+### 79.6 唯一一次真机运行结果（同引擎自动授权成功 → R2 通过 → G2 OCR 门禁阻断，0 输入）
+
+- MCP 调用：`engines op=run_file path=/storage/emulated/0/botjs/mcp/resume.js waitForCompletion=true captureConsole=true maxConsoleLines=500 timeoutMs=180000`，仅运行 **1 次**；`isError=False`；返回 `executionId=5`、`scriptExecutionId=5`、`engine=rhino`、`status=finished`、`waited=true`、`durationMs=7985`、`consoleCount=39`、`consoleTruncated=false`。主机记录起止（UTC）`2027-01-02T15:20:01.281Z → 15:20:09.663Z`。原始返回已显式提取并落盘：`phase-3.4.73-resume-console.txt`（完整返回 `content[0].text`）、`phase-3.4.73-mcp-structured.json`（structuredContent），避免 Phase 3.4.72 的日志丢失问题。
+- 设备端 `flow-result.json`：`entry=resume`，`status=SAFETY_GATE_BLOCKED`，`startedAt=2027-01-02T15:20:22.260Z`，`endedAt=2027-01-02T15:20:29.280Z`（约 7.02 秒），已拉取归档（1801 bytes，SHA-256 `48d4fa377b895561f7c12015091f82ed901c2ec5ee6ff65dba5f7a1c01749467`）。
+- 执行顺序与结果（来自真实引擎日志与 `flow-result.json`）：
+  1. **R1 同引擎自动授权成功**：`[RESUME] 步骤 R1: 调用 image.js.ensureScreenCapture() 一次（允许现有 auto.js 自动完成系统截图授权）` → `[IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次` → `[AUTO] 开始自动授权` → `[AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）` → `[AUTO] 请求截屏权限` → `[AUTO] 找到授权按钮: 立即开始` → `[AUTO] 点击结果: true` → `[AUTO] worker 退出` / `worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true` → `[AUTO] 截屏权限请求成功` → `[AUTO] 授权弹窗已消失确认: elapsedMs=298, queries=2, consecutiveNull=2` → `[AUTO] 最终截图权限复查: 已授权且返回有效对象` → `[AUTO] 最终返回: true` → `[IMAGE] 截图权限门禁: 授权后复查通过` → `[RESUME] 截图权限授权与复查通过: ensureScreenCapture() 返回 true`。系统授权弹窗自动处理 **1 次授权流程**（auto 识别并点击「立即开始」1 次，不计入游戏按钮点击/游戏输入）。
+  2. **R2 通过**：`[RESUME] 步骤 R2: 检查前台包名` → `[RESUME] 当前前台包名: com.ninestudio.qycs.cn`。
+  3. **R3/G2 新鲜截图与找色命中**：`[IMAGE] 截图成功` → 保存 `extra-reward-before.png`（设备路径 `/storage/emulated/0/botjs/mcp/.p3465/extra-reward-before.png`，325753 bytes，SHA-256 `eb29744da3c96b9919c1f9fb9734e03218206f844603ead4fae3473cc6d97fb7`）→ 首次只读找色 `找到坐标: (231, 917)` → `续测找到「获得额外奖励」: (231, 917)` → 门禁复核同图只读找色再次命中 `(231, 917)`。
+  4. **G2 OCR 精确门禁阻断（未进入点击）**：`[MAIN] 点击前 OCR [extra-reward-before] count=1 texts=获得颜外奖励,` → `[RESUME] ERROR: 流程未捕获异常: Error: [GATE] OCR 目标文字精确唯一命中失败 [获得额外奖励] matchCount=0 rawTexts=获得颜外奖励,`。`flow-result.json` 记录 `ocr=[{label:"gate-extra-reward-before", region:[100,850,250,120], texts:["获得颜外奖励,"], detectError:null, releaseErrors:[]}]`、`gates=[]`、`clicksBlockedByGate=1`，随后写入结果并结束。
+- **阻断原因**：OCR 对该张新鲜截图按钮区域内文字返回 `获得颜外奖励,`（末尾带一个半角逗号 `,`），而当前 G2 唯一允许文本白名单为 `获得额外奖励` / `获得额外奖动` / `获得颜外奖励`；精确匹配 `获得额外奖励`（含批准别名）未命中（`matchCount=0`），安全门禁按设计在 `inputTools(...)` 之前阻断，**未点击**、未进入 G3。按任务书「OCR 不唯一/门禁失败立即停止，不得放宽白名单、扩大区域、降低门槛或改用模糊匹配，不重试」，本轮停止，未重试。
+- 计数（设备端 `flow-result.json` + 引擎日志）：`enterClickCount=0`、`extraClickCount=0`、`freeClickCount=0`、`inputToolsCallCount=0`、`buttonTools.click=0`、`ADB input=0`、`resume.js 运行=1 次`、`G2 真实点击=0`、`G3=未执行`、`确定=0`、`礼盒=0`、`未知按钮=0`、`第二轮=0`；`screenshotsSaved=1`（`extra-reward-before`）、`ocrDetectCalls=1`、`clicksBlockedByGate=1`；系统授权流程自动处理 **1 次**（系统弹窗按钮点击，不计游戏输入）。
+- 业务状态：`extraPopupConfirmed=false`、`freePostRewardConfirmed=false`、`requiresManualReview=false`；未生成 G2 点击后截图、未进入 G3、未生成 `free-before/free-after-2s` 截图。
+
+### 79.7 执行后设备状态（只读复查）
+
+- 执行后只读检查：前台仍 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`；ADB 截图 `phase-3.4.73-post-run-adb.png`（350380 bytes，SHA-256 `31d38f327ecbbc95a3497bfe50249dd74a9f259f73d6b058723cfa75a944b751`）显示仍为同一「放置奖励」弹窗（45分钟、8.91A、5 个物品、「获得额外奖励」与「确定」可见），无游戏页面跳转、无奖励领取、无重试。
+- 执行后只读核对设备端文件：`resume.js` 保持新哈希 `51d40e65...4d3fff2`，`flow-core.js` 保持 `c90b1f4c...28e220`，`main.js` 保持 `813199ea...31fdf`；设备 `.p3465` 目录当前含 `extra-reward-before.png`（23:20 生成，325753 bytes）与新 `flow-result.json`（1801 bytes），旧 3.4.69 文件未清空。
+
+### 79.8 Phase 3.4.73 归档文件清单与哈希
+
+| 归档文件 | 大小(bytes) | SHA-256 |
+|---|---|---|
+| `evidence/phase-3.4.73-pre-deploy-adb.png` | 348989 | `75e38f7049c7d09ad4272c3d12c73c1182d810587ba177bd176f43f59e5a179e` |
+| `evidence/phase-3.4.73-pre-run-adb.png` | 333092 | `e84e13df49eebe17ed34ccbb77c02e71f0e254f15759acb29e17492214560508` |
+| `evidence/phase-3.4.73-extra-reward-before.png` | 325753 | `eb29744da3c96b9919c1f9fb9734e03218206f844603ead4fae3473cc6d97fb7` |
+| `evidence/phase-3.4.73-flow-result.json` | 1801 | `48d4fa377b895561f7c12015091f82ed901c2ec5ee6ff65dba5f7a1c01749467` |
+| `evidence/phase-3.4.73-resume-console.txt` | 17717 | `8bc13da1b5180f21e8c8ffdf0f393cd7f0c68ca2f738163f41adcb20d6f7b937` |
+| `evidence/phase-3.4.73-mcp-structured.json` | 21766 | `af271ee7f784215c60784e393e8cbda32909235be62bc4be5ec34a95ea63fc61` |
+| `evidence/phase-3.4.73-post-run-adb.png` | 350380 | `31d38f327ecbbc95a3497bfe50249dd74a9f259f73d6b058723cfa75a944b751` |
+
+- 生产代码本阶段最终状态（未再改动）：`resume.js=51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2`、`flow-core.js=c90b1f4cafe190c85070f1328c53a5ac6080dc02eb35f7716189a7af8928e220`、`main.js=f86ca7ca9bc289b0934d3e1fb42ad536160dc6804e489af86d45cd390189ee54`；离线测试适配文件 `tests/phase-3.4.71-resume-g2-g3.js=fd180eaa592d65e02660ad374a3f27f65da664d9852c41766e4aa48b07b5aaf3`（本阶段未再改）。
+- 证据 JSON：revision `3.4.73`，`phase_3473_same_engine_capture_authorization_and_resume_validation` 更新为执行后完整记录（含静态与真机结果、哈希、计数、`commit_sha`/`compare_url` 补齐）；旧 66 个阶段对象逐字段不变（校验 `oldPhases=66 changed=0 newPhaseKeys=67`）。
+- **GitHub 执行归档提交 SHA**：`__ARCHIVE_COMMIT__`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/19d2a7fe5ed44d15c4382c82217350317bc88fba...__ARCHIVE_COMMIT__；Compare（静态 HEAD→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/c1b33fc9849542f461b95bcaf4dcfa6e63b2d64f...__ARCHIVE_COMMIT__。
+- 结论：**Phase 3.4.73 真机续测在同引擎自动授权（R1 通过）、包名检查（R2 通过）、G2 找色与新鲜截图完成后，于 G2 OCR 精确文本门禁处按设计阻断（OCR 返回 `获得颜外奖励,` 带尾逗号，`matchCount=0`），0 真实游戏输入、0 重试、0 第二轮；设备保持原放置奖励弹窗。按任务书立即停止，提交完整证据等待 ChatGPT 独立审核。**
+
 
 

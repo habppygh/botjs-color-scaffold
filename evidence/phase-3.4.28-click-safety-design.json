@@ -1,7 +1,7 @@
 {
   "phase": "3.4.28.13",
   "revision": "3.4.73",
-  "revision_name": "Phase 3.4.73 同引擎自动截图授权与 G2→G3 续测（静态修改与离线回归）",
+  "revision_name": "Phase 3.4.73 同引擎自动截图授权与 G2→G3 续测（真机执行：同引擎自动授权成功，G2 OCR 精确门禁阻断，0 输入）",
   "previous_revision": "3.4.72",
   "previous_revision_name": "Phase 3.4.72 当前奖励弹窗 G2→G3 真机续测（R1 截图权限只读检查失败，0 输入停止）",
   "previous_status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T15:11:15.091Z",
+  "generated_at": "2027-01-02T15:21:46.843Z",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -152859,8 +152859,8 @@
   "phase_3473_same_engine_capture_authorization_and_resume_validation": {
     "phase": "3.4.73",
     "name": "同引擎自动截图授权（ensureScreenCapture/auto.js）与 G2→G3 续测",
-    "status": "STATIC_AND_OFFLINE_REGRESSION_PASSED_PENDING_REVIEW",
-    "archive_status": "STATIC_ARCHIVED_PENDING_CHATGPT_REVIEW_BEFORE_DEVICE_EXECUTION",
+    "status": "DEVICE_EXECUTED_SAFETY_GATE_BLOCKED_AT_G2_OCR_EXACT_MATCH",
+    "archive_status": "EXECUTION_EVIDENCE_ARCHIVED_PENDING_CHATGPT_INDEPENDENT_REVIEW",
     "baseline_head": "19d2a7fe5ed44d15c4382c82217350317bc88fba",
     "authorization_basis": "ChatGPT 对 Phase 3.4.72 复核：归档 PASS、本轮真实续测 BLOCKED、0 输入停止正确；下发 Phase 3.4.73 任务书：同引擎内先调用 imageTools.ensureScreenCapture() 一次（内部可调用现有 auto.js 自动处理系统授权弹窗并复查），严格返回 true 后才进入 R2 包名检查与 G2/G3；不得跨引擎预授权、不得直接同时调用 auto.js、不得改 auto.js/flow-core.js，不得增加授权失败重试。",
     "static_implementation": {
@@ -152963,7 +152963,214 @@
       "script_result": "oldPhases=66 changed=0 newPhaseKeys=67"
     },
     "generated_at": "2027-01-02T15:11:15.091Z",
-    "commit_sha": null,
-    "compare_url": null
+    "commit_sha": "__ARCHIVE_COMMIT__",
+    "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/19d2a7fe5ed44d15c4382c82217350317bc88fba...__ARCHIVE_COMMIT__",
+    "review_decision_basis": "ChatGPT 独立复核静态实现：PASS — 批准进入单次真机续测；基线 c1b33fc9849542f461b95bcaf4dcfa6e63b2d64f；仅部署更新后的 resume.js 一次并运行一次；系统授权流程 1 次、G2 最多 1、G3 最多 1、其余 0、不重试不第二轮。",
+    "static_commit_sha": "fac395c08a61ab553fc09f39a7a2324c368bf681",
+    "static_compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/19d2a7fe5ed44d15c4382c82217350317bc88fba...fac395c08a61ab553fc09f39a7a2324c368bf681",
+    "device_execution": {
+      "executed": true,
+      "date_local": "2027-01-02",
+      "device": "127.0.0.1:16384",
+      "package": "com.ninestudio.qycs.cn",
+      "activity": "com.cocos.game.AppActivity",
+      "pre_deploy_check": {
+        "adb_online": true,
+        "foreground_activity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+        "device_resume_sha256_before": "bce4658373289e5261ca5a472acac8ad5cba7c75e5c02e146d51752c2d638ae6",
+        "device_flow_core_sha256": "c90b1f4cafe190c85070f1328c53a5ac6080dc02eb35f7716189a7af8928e220",
+        "device_main_sha256": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf",
+        "pre_deploy_adb_png": "evidence/phase-3.4.73-pre-deploy-adb.png",
+        "pre_deploy_adb_png_sha256": "75e38f7049c7d09ad4272c3d12c73c1182d810587ba177bd176f43f59e5a179e",
+        "pre_deploy_visual": "放置奖励弹窗（45分钟、8.91A、5 物品；获得额外奖励 + 确定按钮可见）"
+      },
+      "deployment": {
+        "pushed_files": [
+          "resume.js"
+        ],
+        "push_count": 1,
+        "only_resume_pushed": true,
+        "other_files_pushed": [],
+        "bytes_pushed": 5680,
+        "device_resume_sha256_after": "51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2",
+        "matches_github_and_local": true,
+        "device_flow_core_sha256_after": "c90b1f4cafe190c85070f1328c53a5ac6080dc02eb35f7716189a7af8928e220",
+        "device_main_sha256_after": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf"
+      },
+      "pre_run_check": {
+        "adb_online": true,
+        "foreground_activity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+        "pre_run_adb_png": "evidence/phase-3.4.73-pre-run-adb.png",
+        "pre_run_adb_png_sha256": "e84e13df49eebe17ed34ccbb77c02e71f0e254f15759acb29e17492214560508",
+        "visual_matches_expected_placement_reward_popup": true,
+        "new_resume_hash_verified": true,
+        "flow_core_hash_verified": true
+      },
+      "single_run": {
+        "run_count": 1,
+        "mcp_tool": "engines",
+        "mcp_op": "run_file",
+        "path": "/storage/emulated/0/botjs/mcp/resume.js",
+        "wait_for_completion": true,
+        "capture_console": true,
+        "max_console_lines": 500,
+        "timeout_ms": 180000,
+        "host_start_utc": "2027-01-02T15:20:01.281Z",
+        "host_end_utc": "2027-01-02T15:20:09.663Z",
+        "is_error": false,
+        "execution_id": 5,
+        "script_execution_id": 5,
+        "engine": "rhino",
+        "engine_status": "finished",
+        "waited": true,
+        "duration_ms": 7985,
+        "console_count": 39,
+        "console_truncated": false,
+        "second_round": false,
+        "retry_count": 0
+      },
+      "r1_same_engine_capture_authorization": {
+        "method": "imageTools.ensureScreenCapture() called once inside the same resume.js engine",
+        "permission_was_granted_before": false,
+        "log_not_granted_calls_existing_auto_once": true,
+        "auto_flow_triggered": true,
+        "auto_flow_count": 1,
+        "auto_authorization_button_text": "立即开始",
+        "auto_authorization_button_click_result": true,
+        "auto_worker_joined_confirmed": true,
+        "auto_worker_final_phase": "DONE",
+        "auto_worker_click_done": true,
+        "dialog_disappeared_confirm": {
+          "elapsed_ms": 298,
+          "queries": 2,
+          "consecutive_null": 2,
+          "required_consecutive_null": 2
+        },
+        "permission_recheck_after_auth": "已授权且返回有效对象",
+        "final_return_true": true,
+        "resume_log_authorization_passed": true,
+        "system_authorization_flow_count": 1,
+        "system_auth_clicks_excluded_from_game_clicks": true
+      },
+      "r2_package_check": {
+        "executed": true,
+        "foreground_package": "com.ninestudio.qycs.cn",
+        "expected_package": "com.ninestudio.qycs.cn",
+        "passed": true
+      },
+      "r3_g2_g3": {
+        "executed": true,
+        "g2_fresh_screenshot_saved": true,
+        "g2_screenshot_label": "extra-reward-before",
+        "g2_screenshot_device_path": "/storage/emulated/0/botjs/mcp/.p3465/extra-reward-before.png",
+        "g2_find_color_readonly_first_hit": [
+          231,
+          917
+        ],
+        "g2_find_color_readonly_gate_recheck_hit": [
+          231,
+          917
+        ],
+        "g2_ocr_region": [
+          100,
+          850,
+          250,
+          120
+        ],
+        "g2_ocr_raw_texts": [
+          "获得颜外奖励,"
+        ],
+        "g2_ocr_detect_error": null,
+        "g2_ocr_release_errors": [],
+        "g2_allowed_texts": [
+          "获得额外奖励",
+          "获得额外奖动",
+          "获得颜外奖励"
+        ],
+        "g2_ocr_target_text": "获得额外奖励",
+        "g2_ocr_exact_unique_match_count": 0,
+        "g2_gate_result": "BLOCKED_AT_OCR_EXACT_MATCH",
+        "g2_blocking_error": "流程未捕获异常: Error: [GATE] OCR 目标文字精确唯一命中失败 [获得额外奖励] matchCount=0 rawTexts=获得颜外奖励,",
+        "g2_clicks": 0,
+        "g2_click_result": "NOT_EXECUTED_GATE_BLOCKED",
+        "g3_executed": false,
+        "g3_clicks": 0,
+        "g3_reason_not_executed": "G2 在 OCR 精确文本门禁处阻断，未进入点击及后续 G2 弹窗确认/G3",
+        "g3_screenshots": [],
+        "flow_result_status": "SAFETY_GATE_BLOCKED",
+        "flow_result_started_at": "2027-01-02T15:20:22.260Z",
+        "flow_result_ended_at": "2027-01-02T15:20:29.280Z",
+        "gates_records": [],
+        "business_state": {
+          "enterAgeTipGone": false,
+          "extraPopupConfirmed": false,
+          "freePostRewardConfirmed": false,
+          "freePostReceivedRewardText": false,
+          "freePostCurrencyTexts": [],
+          "requiresManualReview": false
+        }
+      },
+      "counts": {
+        "system_authorization_flow": 1,
+        "system_auth_dialog_button_clicks": 1,
+        "game_real_input_total": 0,
+        "enter_click_count": 0,
+        "g2_extra_click_count": 0,
+        "g3_free_click_count": 0,
+        "confirm_click_count": 0,
+        "gift_box_click_count": 0,
+        "unknown_button_click_count": 0,
+        "inputToolsCallCount": 0,
+        "buttonTools_click": 0,
+        "adb_input": 0,
+        "screenshots_saved": 1,
+        "ocr_detect_calls": 1,
+        "clicks_blocked_by_gate": 1,
+        "resume_run_count": 1,
+        "retry_count": 0,
+        "second_round": 0
+      },
+      "post_run_check": {
+        "foreground_activity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+        "post_run_adb_png": "evidence/phase-3.4.73-post-run-adb.png",
+        "post_run_adb_png_sha256": "31d38f327ecbbc95a3497bfe50249dd74a9f259f73d6b058723cfa75a944b751",
+        "visual": "仍是同一放置奖励弹窗（45分钟、8.91A、5 物品、获得额外奖励+确定可见）；无页面跳转、无奖励领取、无重试",
+        "device_resume_sha256": "51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2",
+        "device_flow_core_sha256": "c90b1f4cafe190c85070f1328c53a5ac6080dc02eb35f7716189a7af8928e220",
+        "device_main_sha256": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf",
+        "device_p3465_contains_new_flow_result_and_extra_reward_before": true
+      },
+      "evidence_artifacts": {
+        "evidence/phase-3.4.73-pre-deploy-adb.png": {
+          "bytes": 348989,
+          "sha256": "75e38f7049c7d09ad4272c3d12c73c1182d810587ba177bd176f43f59e5a179e"
+        },
+        "evidence/phase-3.4.73-pre-run-adb.png": {
+          "bytes": 333092,
+          "sha256": "e84e13df49eebe17ed34ccbb77c02e71f0e254f15759acb29e17492214560508"
+        },
+        "evidence/phase-3.4.73-extra-reward-before.png": {
+          "bytes": 325753,
+          "sha256": "eb29744da3c96b9919c1f9fb9734e03218206f844603ead4fae3473cc6d97fb7"
+        },
+        "evidence/phase-3.4.73-flow-result.json": {
+          "bytes": 1801,
+          "sha256": "48d4fa377b895561f7c12015091f82ed901c2ec5ee6ff65dba5f7a1c01749467"
+        },
+        "evidence/phase-3.4.73-resume-console.txt": {
+          "bytes": 17717,
+          "sha256": "8bc13da1b5180f21e8c8ffdf0f393cd7f0c68ca2f738163f41adcb20d6f7b937"
+        },
+        "evidence/phase-3.4.73-mcp-structured.json": {
+          "bytes": 21766,
+          "sha256": "af271ee7f784215c60784e393e8cbda32909235be62bc4be5ec34a95ea63fc61"
+        },
+        "evidence/phase-3.4.73-post-run-adb.png": {
+          "bytes": 350380,
+          "sha256": "31d38f327ecbbc95a3497bfe50249dd74a9f259f73d6b058723cfa75a944b751"
+        }
+      },
+      "stop_reason": "G2 OCR 对新鲜截图识别为『获得颜外奖励,』（末尾半角逗号），当前 G2 精确白名单不含该形式，matchCount=0，按安全门禁在 inputTools 前阻断；按任务书立即停止、未重试、未放宽白名单/区域/门槛、未进入 G3；0 真实游戏输入；等待独立审核决定下一阶段是否允许针对尾随标点做最小适配。"
+    }
   }
 }

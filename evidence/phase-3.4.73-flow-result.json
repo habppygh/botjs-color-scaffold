@@ -1,0 +1,59 @@
+{
+  "entry": "resume",
+  "status": "SAFETY_GATE_BLOCKED",
+  "startedAt": "2027-01-02T15:20:22.260Z",
+  "endedAt": "2027-01-02T15:20:29.280Z",
+  "steps": [
+    "步骤 R1: 调用 image.js.ensureScreenCapture() 一次（允许现有 auto.js 自动完成系统截图授权）",
+    "截图权限授权与复查通过: ensureScreenCapture() 返回 true",
+    "步骤 R2: 检查前台包名",
+    "当前前台包名: com.ninestudio.qycs.cn",
+    "步骤 R3: 续测 G2→G3（不启动游戏、不执行 G1、不等待适龄提示、不做 G2 30 秒等待）",
+    "从当前放置奖励弹窗续测 G2→G3：不启动游戏、不执行 G1、不等待适龄提示、不做 G2 30 秒等待",
+    "续测找到「获得额外奖励」: (231, 917)"
+  ],
+  "screenshots": [
+    {
+      "label": "extra-reward-before",
+      "path": "/storage/emulated/0/botjs/mcp/.p3465/extra-reward-before.png",
+      "saved": true
+    }
+  ],
+  "ocr": [
+    {
+      "label": "gate-extra-reward-before",
+      "region": [
+        100,
+        850,
+        250,
+        120
+      ],
+      "texts": [
+        "获得颜外奖励,"
+      ],
+      "detectError": null,
+      "releaseErrors": []
+    }
+  ],
+  "gates": [],
+  "businessState": {
+    "enterAgeTipGone": false,
+    "extraPopupConfirmed": false,
+    "freePostRewardConfirmed": false,
+    "freePostReceivedRewardText": false,
+    "freePostCurrencyTexts": [],
+    "requiresManualReview": false
+  },
+  "counts": {
+    "enterClickCount": 0,
+    "extraClickCount": 0,
+    "freeClickCount": 0,
+    "screenshotsSaved": 1,
+    "ocrDetectCalls": 1,
+    "inputToolsCallCount": 0,
+    "clicksBlockedByGate": 1
+  },
+  "errors": [
+    "流程未捕获异常: Error: [GATE] OCR 目标文字精确唯一命中失败 [获得额外奖励] matchCount=0 rawTexts=获得颜外奖励,"
+  ]
+}
