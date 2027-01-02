@@ -6163,4 +6163,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - `ocr.js`：前 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 后 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 一致 `true`
 
 - **归档范围**：仅追加报告第70节；证据 JSON 新增 key `phase_3463_public_task_rules_and_reward_entry_research`，顶层 revision 更新 `3.4.63`；旧57个 `phase_*` 对象逐字段不变→新增第58个；七生产文件未改；未提交截图/图片、临时文件、ZIP或无关文件；未连接设备，设备状态保持 Phase 3.4.61 清理后状态。
-- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+- **GitHub 证据提交 SHA**：`1b27f1b7e53cc9b715ecaf0e2a8d37b6e0738430`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/c75e2c987417827d0ee074255ec9805088c69921...1b27f1b7e53cc9b715ecaf0e2a8d37b6e0738430`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
