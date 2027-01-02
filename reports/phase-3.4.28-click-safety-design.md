@@ -4231,5 +4231,5 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 - Git 仅修改本报告（追加第 49 节）与证据 JSON：新增 `phase_3442_claim_panel_crop_ocr_readonly_verification`，历史 38 个 `phase_*` 对象逐字段不变，总 39 个；revision `3.4.42`；七生产文件不变；临时脚本/门禁辅助脚本不提交仓库。
 - 原始证据保存于 `p3442/`：`phase-3442-claim-panel-crop-ocr-readonly.js`、`script-sha-info.txt`、`pre_gate_3442.ps1`、`post_gate_3442.ps1`、`pre-gate-result.json`、`post-gate-result.json`、`engines-list-before.json`、`engines-list-after.json`、`device-source-check-before.txt`、`device-source-check-after.txt`、`run-meta.json`、`run-response-text.txt`、`run-response-full.json`、`structured-result.json`、`claim-panel-crop-3442.png`、`delete-check.txt`。
 - **阶段结论**：原图校验和 SHA-256 通过；唯一一次裁剪 170×130 与唯一一次局部 OCR 返回 3 项原始结果；严格完整匹配仅“任务3”，`强化生命(1/5)` 原始为 `强化生命5)`、`红宝石150` 无完整命中（仅 `150`），最终 `PANEL_OCR_PARTIAL`。裁剪图目视清晰但仅作辅助，不改变 OCR 严格结果。会话/图像回收全部成功，无新截图、零游戏输入零重试，前后门禁 PASS，临时脚本 DELETED_OK，无残留引擎，设备已停止操作。
-- GitHub 证据 Compare：待回填；证据提交 SHA：待回填；最终 HEAD：待回填。
+- GitHub 证据 Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/8d9a643cf63162c1c4df9655d458e42377afa080...378474a57bf111fc7241530de53b7b812b3b805d`；证据提交 SHA：`378474a57bf111fc7241530de53b7b812b3b805d`；本次 Compare/报告回填后最终 HEAD 以仓库最新提交为准（Compare 回填提交不改生产代码）。
 
