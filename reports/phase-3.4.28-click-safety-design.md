@@ -5529,4 +5529,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
   - `ocr.js`：前 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 后 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 一致 `true`
 - **归档范围**：仅追加本报告第63节，并在证据 JSON 新增 key `phase_3456_screen_capture_permission_gate_failure_diagnostic`、更新顶层 revision 元数据至 `3.4.56`；旧50个 `phase_*` 对象逐字段不变 → 新增第51个对象；七生产文件未改；未提交临时脚本、临时日志副本、设备结果原始文件、mock脚本、统计文件或ZIP。JSON包含MCP能力核查、静态门禁、exec33完整结果与24/25条日志、exec32只读恢复的20条补充日志、根因分析、安全计数、清理验证、生产SHA与旧对象完整性校验。
 - **结论边界**：本阶段只诊断授权门禁失败原因，未执行 `captureScreen()`/`buttonTools.find()`，不构成B Helper真实设备新鲜画面验证或生产可靠性结论；生产 auto.js 未修改，3000ms确认预算在无障碍查询慢时失败的风险仍在，等待 ChatGPT 独立复核并裁定下一步。
-- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+- **GitHub 证据提交 SHA**：`67b22816f845153d84fb1d7fcaf7907b87ac1542`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/cf36a2d9024d7522df40b7cb371001f0c9399ca1...67b22816f845153d84fb1d7fcaf7907b87ac1542`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
