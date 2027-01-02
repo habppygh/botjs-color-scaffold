@@ -1,16 +1,16 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.28.14.2",
-  "revision_name": "设备端七文件一致性强制核验与零点击预检复验（门禁通过，G4 未找到按钮安全停止）",
-  "previous_revision": "3.4.28.14.1",
-  "previous_revision_name": "启动后等待时间校准与无点击预检复验（事故）",
-  "previous_status": "BLOCKED_PROCESS_INCIDENT",
+  "revision": "3.4.28.14.2.1",
+  "revision_name": "游戏进度非破坏性恢复诊断与 14.2 结构化证据纠正",
+  "previous_revision": "3.4.28.14.2",
+  "previous_revision_name": "设备端七文件一致性强制核验与零点击预检复验",
+  "previous_status": "NEEDS_CHANGES",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "DEVICE_7FILE_GATE_PASS_ZERO_CLICK_PREFLIGHT_STOPPED_AT_G4_LOGIN_BUTTON_NOT_VISIBLE_AUTH_LOCKED",
+  "status": "EVIDENCE_FIELD_SEMANTICS_CORRECTED_COLD_START_RETURNED_TO_LOGIN_PAGE_ZERO_GAME_INPUT",
   "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
-    "head": "24a1c5f70b4c79dcca8d6e8341f9424186ee53f3",
-    "note": "Phase 3.4.28.14.1 事故记录基线；本阶段先强制核对设备端七文件 SHA-256 与 main.js 锁定状态，门禁通过后仅执行 1 次零点击预检；G4 未命中安全停止，零点击"
+    "head": "9f76fdf70abcde14b45158c02984885e608e292d",
+    "note": "Phase 3.4.28.14.2 NEEDS CHANGES 基线；本阶段仅修正证据字段语义并做一次非破坏性 force-stop + 冷启动诊断，不运行 main.js"
   },
   "scope": {
     "device_script_executed": true,
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T11:38:00+08:00",
+  "generated_at": "2027-01-02T11:43:00+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -4039,15 +4039,34 @@
         "main.js": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
       },
       "all_seven_match": true,
-      "main_js_lock_check": {
+      "gate_pass": true,
+      "note": "首次门禁脚本因正则未锚定行首把 !==/=== 比较误匹配导致 gate_pass=false，仅修正本地 workspace 校验脚本的行首赋值正则后重新只读核验；未修改任何设备文件，全部哈希匹配且锁定检查通过后才执行 run_file；14.2.1 修正：原 raw 字段 realClickOnceAuthorized_true=true/preflightOnly_false=true 是脚本布尔“要求满足”结果名歧义，并非检测到 true/false 赋值；实际赋值计数 corrected_actual_assignment_check 显示 REAL_CLICK_ONCE_AUTHORIZED=false 1 处/true 0 处，PREFLIGHT_ONLY=true 1 处/false 0 处，比较表达式 !== true 仅 1 行不计入赋值。",
+      "original_gate_lock_check_raw_ambiguous": {
         "preflightOnly_true": true,
         "realClickOnceAuthorized_false": true,
         "realClickOnceAuthorized_true": true,
         "inputTools_call_count": 1,
         "preflightOnly_false": true
       },
-      "gate_pass": true,
-      "note": "首次门禁脚本因正则未锚定行首把 !==/=== 比较误匹配导致 gate_pass=false，仅修正本地 workspace 校验脚本的行首赋值正则后重新只读核验；未修改任何设备文件，全部哈希匹配且锁定检查通过后才执行 run_file"
+      "corrected_actual_assignment_check": {
+        "phase": "3.4.28.14.2.1",
+        "device_main_sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_lines": [
+          "let REAL_CLICK_ONCE_AUTHORIZED = false;"
+        ],
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+        "assignment_PREFLIGHT_ONLY_lines": [
+          "let PREFLIGHT_ONLY = true;"
+        ],
+        "assignment_PREFLIGHT_ONLY_true_count": 1,
+        "assignment_PREFLIGHT_ONLY_false_count": 0,
+        "comparison_REAL_CLICK_ONCE_AUTHORIZED_not_equal_true_lines": [
+          "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+        ],
+        "inputTools_call_count": 1,
+        "note": "仅匹配行首 let 实际赋值语句；!== true / === false 属于比较表达式，不计入赋值计数"
+      }
     },
     "device_execution": {
       "run_file_count": 1,
@@ -4153,5 +4172,69 @@
     },
     "historical_evidence_preserved": true,
     "note": "任务书原验收要求 G0–G7 全通过；实际 G4 因游戏处于奖励弹窗未命中，按 fail-closed 停止，零点击，未重试。等待 ChatGPT 决定如何将游戏恢复到登录页后再复验。"
+  },
+  "phase_34281421_non_destructive_recovery_diagnostic": {
+    "phase": "3.4.28.14.2.1",
+    "name": "游戏进度非破坏性恢复诊断与 14.2 结构化证据纠正",
+    "status": "EVIDENCE_FIELD_SEMANTICS_CORRECTED_COLD_START_RETURNED_TO_LOGIN_PAGE_ZERO_GAME_INPUT",
+    "baseline_head": "9f76fdf70abcde14b45158c02984885e608e292d",
+    "evidence_correction": {
+      "raw_script_workspace": "p3428142/device_gate_3428142.ps1",
+      "original_gate_result_workspace": "p3428142/device-gate-result.json",
+      "corrected_check_workspace": "p34281421/lock-check-corrected.json",
+      "original_ambiguous_fields_preserved_in_phase_3428142": true,
+      "corrected_actual_assignment_check": {
+        "phase": "3.4.28.14.2.1",
+        "device_main_sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_lines": [
+          "let REAL_CLICK_ONCE_AUTHORIZED = false;"
+        ],
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+        "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+        "assignment_PREFLIGHT_ONLY_lines": [
+          "let PREFLIGHT_ONLY = true;"
+        ],
+        "assignment_PREFLIGHT_ONLY_true_count": 1,
+        "assignment_PREFLIGHT_ONLY_false_count": 0,
+        "comparison_REAL_CLICK_ONCE_AUTHORIZED_not_equal_true_lines": [
+          "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+        ],
+        "inputTools_call_count": 1,
+        "note": "仅匹配行首 let 实际赋值语句；!== true / === false 属于比较表达式，不计入赋值计数"
+      },
+      "conclusion": "原字段命名歧义已澄清并保留原始输出；设备端 main.js 精确 SHA-256 与锁定赋值核验一致"
+    },
+    "device_diagnostic": {
+      "run_file_count": 0,
+      "main_js_run_count": 0,
+      "game_input_count": 0,
+      "game_click_count": 0,
+      "pm_clear_used": false,
+      "pm_uninstall_used": false,
+      "app_data_cleared": false,
+      "adb_input_used": false,
+      "before": {
+        "top_activity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+        "screenshot_workspace": "p34281421/before-force-stop.png",
+        "visual": "游戏内“放置奖励”弹窗（收集720分钟奖励）"
+      },
+      "operation": {
+        "force_stop_command": "adb shell am force-stop com.ninestudio.qycs.cn",
+        "force_stop_exit_code": 0,
+        "force_stop_count": 1,
+        "cold_start_command": "adb shell am start -n com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+        "cold_start_exit_code": 0,
+        "cold_start_count": 1,
+        "wait_seconds": 30
+      },
+      "after": {
+        "top_activity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+        "screenshot_workspace": "p34281421/after-cold-start.png",
+        "visual": "游戏登录页，含“次神：光之觉醒”标题与绿色“进入游戏”按钮，奖励弹窗已消失"
+      },
+      "conclusion": "非破坏性 force-stop + 冷启动一次后游戏回到登录页，“进入游戏”按钮清晰可见；未清数据、未卸载、未修改账号、未进行任何游戏输入"
+    },
+    "historical_evidence_preserved": true,
+    "note": "本阶段仅诊断与证据修正，不运行 main.js，不将结果写成 14.2 G0–G7 全部通过；等待 ChatGPT 复核并安排重新核实/正式点击。"
   }
 }

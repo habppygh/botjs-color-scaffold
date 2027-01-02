@@ -1,12 +1,12 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.14.2：设备端七文件哈希门禁通过，零点击预检因游戏停留在“放置奖励”弹窗导致 G4 未命中安全停止；历史记录保留）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.14.2.1：证据字段语义已纠正；非破坏性 force-stop + 冷启动后游戏已回到登录页“进入游戏”；无游戏输入、无 run_file；历史记录保留）
 
-- **当前阶段**：Phase 3.4.28.14.2 设备端七文件一致性强制核验与零点击预检复验。
-- **当前基线 HEAD**：`24a1c5f70b4c79dcca8d6e8341f9424186ee53f3`；最终 HEAD 为本次交付提交。
-- **当前阶段状态**：`DEVICE_7FILE_GATE_PASS_ZERO_CLICK_PREFLIGHT_STOPPED_AT_G4_LOGIN_BUTTON_NOT_VISIBLE_AUTH_LOCKED`。
-- **本阶段修改文件（仅 2 个既有文件）**：`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；未改七个生产文件，未新增仓库脚本/ZIP。
-- **强门禁**：工作区脚本 `p3428142/device_gate_3428142.ps1` 只读核对设备端 7 文件 SHA-256 全部匹配，且设备端 `main.js` `REAL_CLICK_ONCE_AUTHORIZED=false`、`PREFLIGHT_ONLY=true`、`inputTools(`=1；门禁 PASS 后才执行。
-- **唯一一次执行**：MCP `run_file` 恰好 1 次，executionId=2、durationMs=32145、status=finished；G0–G3 通过，G4 `found=false` 安全停止；`g8Attempted=false`、`clickCount=0`、`g9Executed=false`、游戏输入 0 次、无重试。
-- **G4 未命中原因**：上阶段意外点击后游戏已推进到“放置奖励”弹窗，当前启动后显示奖励弹窗，登录页“进入游戏”按钮不在画面（工作区 `p3428142/after-run.png`）。等待 ChatGPT 决定如何恢复登录页状态。
+- **当前阶段**：Phase 3.4.28.14.2.1 游戏进度非破坏性恢复诊断与 14.2 结构化证据纠正。
+- **当前基线 HEAD**：`9f76fdf70abcde14b45158c02984885e608e292d`；最终 HEAD 为本次交付提交。
+- **当前阶段状态**：`EVIDENCE_FIELD_SEMANTICS_CORRECTED_COLD_START_RETURNED_TO_LOGIN_PAGE_ZERO_GAME_INPUT`。
+- **修改文件（仅 2 个既有文件）**：`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；未改七个生产文件，未新增仓库脚本/ZIP。
+- **证据纠正**：保留 14.2 原始歧义字段与原始门禁输出；新增精确行首赋值计数：`REAL_CLICK_ONCE_AUTHORIZED=false` 1 处、`=true` 0 处；`PREFLIGHT_ONLY=true` 1 处、`=false` 0 处；`!== true` 仅比较表达式不计入赋值；`inputTools(` 1 处。
+- **恢复诊断**：未清数据/未卸载；仅一次 `am force-stop com.ninestudio.qycs.cn` + 一次 `am start -n com.ninestudio.qycs.cn/com.cocos.game.AppActivity` + 等待 30 秒；冷启动后截图显示登录页“进入游戏”按钮清晰可见，奖励弹窗消失；`run_file` 0 次、游戏输入 0 次。
+- **当前设备端 main.js 仍为锁定版 false（SHA-256 `2b17f196...`）；app.js 为 30 秒版。**
 ---
 
 ## 1. 设计目标与硬边界
@@ -2304,3 +2304,29 @@ Phase 3.4.28.13 静态实现完成，默认预检锁定不变，一次性真实�
 ### 28.4 结论
 
 设备端七文件哈希强制门禁通过，证明设备实际运行的七个生产文件与批准版本逐字节一致、main.js 默认锁定生效；但零点击预检因游戏当前停留在奖励弹窗而在 G4 安全停止，未达到“G0–G7 全通过”验收目标。已冻结后续执行，等待 ChatGPT 复核并下发将游戏恢复登录页后的下一步任务书。
+
+---
+
+## 29. Phase 3.4.28.14.2.1 非破坏性恢复诊断与 14.2 证据字段纠正（零游戏输入，冷启动回到登录页）
+
+### 29.1 14.2 结构化证据纠正
+
+- 保留 Phase 3.4.28.14.2 原始门禁输出及原始布尔字段在 `original_gate_lock_check_raw_ambiguous`，不删除历史。
+- 独立精确检查（工作区 `p34281421/lock-check-corrected.json`）：只匹配行首 `let` 实际赋值语句：
+  - `REAL_CLICK_ONCE_AUTHORIZED` 实际赋值行仅 `let REAL_CLICK_ONCE_AUTHORIZED = false;`（false 1 处、true 0 处）；
+  - `PREFLIGHT_ONLY` 实际赋值行仅 `let PREFLIGHT_ONLY = true;`（true 1 处、false 0 处）；
+  - `if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true)` 是比较表达式，已单独列示且不计入赋值；
+  - `inputTools(` 1 处；设备端 main.js SHA-256 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`。
+- 结论：原 `realClickOnceAuthorized_true:true`/`preflightOnly_false:true` 是脚本“要求满足”布尔字段名歧义，不代表检测到赋值；实际锁定结论以精确 SHA-256 和行首赋值计数为准。
+
+### 29.2 非破坏性设备恢复诊断（不运行 main.js，仅 ADB 诊断）
+
+- **操作前**：ADB 只读截图 `p34281421/before-force-stop.png`；topResumedActivity=`com.ninestudio.qycs.cn/com.cocos.game.AppActivity`；画面为“放置奖励”弹窗。
+- **操作**：仅一次 `adb shell am force-stop com.ninestudio.qycs.cn`（exit 0）；仅一次 `adb shell am start -n com.ninestudio.qycs.cn/com.cocos.game.AppActivity`（exit 0）；等待 30 秒。
+- **操作后**：ADB 只读截图 `p34281421/after-cold-start.png`；topResumedActivity=`com.ninestudio.qycs.cn/com.cocos.game.AppActivity`；画面为游戏登录页，标题“次神：光之觉醒”与绿色“进入游戏”按钮清晰可见，奖励弹窗消失。
+- **边界遵守**：未 `pm clear`、未卸载、未清存储、未改账号登录状态、未用 ADB input、未进行任何游戏点击/滑动/按键、未运行 main.js/其他自动化脚本、未触发截图授权。
+- **计数**：run_file 次数=0、游戏输入次数=0、游戏点击次数=0；仅一次 force-stop 与一次冷启动，无重试。
+
+### 29.3 结论
+
+非破坏性 force-stop 后一次冷启动已使游戏回到登录页，数据未清除、奖励弹窗不再占用画面，登录页“进入游戏”按钮清晰可见。设备端 main.js 仍为默认锁定版本，app.js 30 秒版本。等待 ChatGPT 复核后安排零点击复验/正式单次点击验证；本阶段不写成 14.2 G0–G7 全通过。
