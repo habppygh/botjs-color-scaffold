@@ -4742,4 +4742,4 @@ ocr.release();
 - **结论**：在领取后主界面连续三张新鲜截图（间隔约501ms）中，B/C/D按要求固定顺序共执行9次只读 `buttonTools.find()`，全部完整命中且坐标逐帧完全相同，全部在各自region内，D的`(+1,-3)`锚点偏移稳定复现；脚本状态为 `THREE_FRAME_HELPER_REPEATABILITY_PASS`。本阶段仅只读重复性验证，未点击游戏、未输入、未OCR、未进入奖励流程、未修改任何生产文件。
 - **待审核**：**是**。请 ChatGPT 审核三帧重复性证据；等待下一阶段任务书前不自行执行任何点击/输入/领奖流程，且不把find坐标视为可点击授权。
 - **归档范围**：仅修改本报告追加第54节与证据JSON追加 `phase_3447_post_claim_helper_three_frame_repeatability_validation`；原有41个 `phase_*` 对象逐字段保持不变、总数升为42（归档脚本重载校验 `old_history_equal=True`）；七个生产文件未改；未新增生产/测试脚本到仓库；未打包ZIP；临时脚本已从设备删除并复查 `NOT_FOUND`。
-- GitHub 证据提交 SHA：`PENDING_EVIDENCE_COMMIT_SHA_3447`；Compare：`PENDING_COMPARE_URL_3447`；Compare回填提交只补录本行，不改生产/JSON/报告正文，最终HEAD以仓库最新提交为准。
+- GitHub 证据提交 SHA：`5b9ab9e835e62e631b071dfeced19fb38c8117f4`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/e2f2d3a762b8f0beecbc097038c446aab845920e...5b9ab9e835e62e631b071dfeced19fb38c8117f4`；Compare回填提交只补录本行，不改生产/JSON/报告正文，最终HEAD以仓库最新提交为准。
