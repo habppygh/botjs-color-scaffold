@@ -3682,3 +3682,119 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 - 本阶段按任务书在唯一一次 find 返回 found=false 后立即判定失败并停止；设备已无进一步操作，游戏仍在主界面。
 - 已提交证据并停止，等待 ChatGPT 复核失败结果并决定下一步（例如是否重新采样/更换候选或设计其他只读验证）；本阶段未获任何点击授权。
 - GitHub 归档 Compare：https://github.com/habppygh/botjs-color-scaffold/compare/15d6a701a4c201fd9de1e4fe48fa891e8897d257...2f60ecf6a0d5941c7a1e62eb6dae8c59ddf04bcd 。
+
+## 45. Phase 3.4.40 / 3.4.40.1 主界面“领取奖励”按钮跨帧稳定性采样与离线纠正（首次执行资源生命周期异常如实保留；离线复用三帧 PNG/OCR 得到稳定候选，未 find 未点击）
+
+### 45.1 基线、授权与阶段划分
+
+- **基线 HEAD**：`d7c0c9aa1db9638cf8efcd60d43a6b947fb5572b`（Phase 3.4.39 归档 Compare 回填提交）。
+- **Phase 3.4.40 授权**：最多一次临时脚本；系统截屏授权自动处理；最多连续 3 张主界面截图（每张一次全屏 OCR）并保存 PNG/必要裁剪；跨三帧同绝对位置比较 RGB、统计稳定点/颜色频率/区域边界并排除天空、树木、背景、红点、手形、相邻控件；`parseHelperFormat()` 最多 1 次。禁止 `buttonTools.find()`/`findMultiColors()` 及任何找色、禁止 `buttonTools.click()`/`inputTools()`/ADB input 等任何游戏输入、禁止调参试跑、禁止修改生产代码/锁/无障碍、禁止自动重试。
+- **Phase 3.4.40.1 授权（异常后由 ChatGPT 明确批准）**：仅一次轻量 Rhino 脚本，仅用 `images.read()` 读取设备端 Phase 3.4.40 已保存的三张 PNG，复用已有三帧 OCR 原始结果与 bounds 做离线像素比较；逐张 `images.read(frameN) → 提取 ROI 像素为数字数组 → 立即 recycle → 再读下一张`，禁止同时持有多个原生 Image；最多一次 `imageTools.parseHelperFormat()`；禁止重新截图/OCR、找色、点击/输入、修改生产代码/锁、自动重试。结论三选一：`VALID_STABLE_BUTTON_REGION_FOUND` / `NO_STABLE_BUTTON_REGION` / `INSUFFICIENT_EVIDENCE`。
+
+### 45.2 首次 Phase 3.4.40 真机执行：已保存三帧与 OCR，但脚本资源生命周期异常（原始事实保留，不覆盖）
+
+- **临时脚本**：`phase-3440-claim-reward-stability-sampling.js`，本机 `31181 bytes`，SHA-256 `96158dc0060c8df9c95e7fde1446a3c992269b62ac2c5abd9be485dfca387981`；设备端执行后已删除并核验 `DELETED_OK`，不提交仓库。
+- **MCP 执行**：`engines/run_file` **1 次**，`executionId=16`、`scriptExecutionId=16`、engine `rhino`、`status=finished`（脚本正常收尾并输出结构化错误，不代表分析成功）、`durationMs=33518`、console 33 条未截断、`resultReported=false`、无重试。宿主记录 MCP 调用起止 `2027-01-02T13:10:24.0798047+08:00` 至 `2027-01-02T13:10:57.9442233+08:00`；脚本结构化时间戳为 UTC `2027-01-02T05:10:45.147Z` 至 `05:11:16.556Z`（即东八区 13:10:45.147–13:11:16.556）。宿主记录与设备脚本时钟存在偏移，两套原始值如实保留，不改写、不强行对齐。
+- **授权结果**：脚本入口 `packageBefore=com.ninestudio.qycs.cn`、`activityBefore=com.android.systemui.media.MediaProjectionPermissionActivity`（运行时字段如实记录，与上一阶段同类；随后实际截图为无弹窗游戏主界面）；`permissionResult=true`，`ensureScreenCapture()` 自动授权成功。
+- **三帧截图（均已保存 720×1280，`saveResult=true`，无异常）**：
+
+| 帧 | captureStartedAt (UTC) | 设备端保存路径 | 已拉回工作区文件 | bytes | SHA-256 |
+|---:|---|---|---|---:|---|
+| 1 | 2027-01-02T05:10:48.254Z | `/storage/emulated/0/botjs/mcp/phase3440-stability-frame1.png` | `p3440/frame1.png` | 573669 | `901dfbb19dcfa9de1e9656f09e83400dbb6c0e8e0052fdc89e7869ec1971232e` |
+| 2 | 2027-01-02T05:10:57.328Z | `/storage/emulated/0/botjs/mcp/phase3440-stability-frame2.png` | `p3440/frame2.png` | 584107 | `a2246cfe7fc4d68710c380f6ff1f1ee5f054e4609a1ae691411f534589d2edf0` |
+| 3 | 2027-01-02T05:11:08.254Z | `/storage/emulated/0/botjs/mcp/phase3440-stability-frame3.png` | `p3440/frame3.png` | 554312 | `d1530711c044200761e5d8fd4b34a0c3f6ac875f05635b045e6320274ed6b71a` |
+
+- **三帧全屏 OCR（每帧各 1 次，共 3 次；原始结果数分别 34 / 33 / 32 项）**：三帧均对“领取奖励”**严格唯一命中**（`matchCount=1`、`unique=true`、`targetPassed=true`，原始 OCR 结果无单项 error）：
+
+| 帧 | OCR 原始结果数 | 命中 index | text | confidence | bounds [left,top,right,bottom] |
+|---:|---:|---:|---|---:|---|
+| 1 | 34 | 14 | 领取奖励 | 0.5859375 | [574,124,650,144] |
+| 2 | 33 | 12 | 领取奖励 | 0.60546875 | [574,126,652,144] |
+| 3 | 32 | 12 | 领取奖励 | 0.54296875 | [573,124,651,145] |
+
+- **三帧联合 OCR bounds**：`[573,124,652,145]`；`g1.completed=false`（脚本尚未来得及收尾），但 `allFramesTargetUnique=true`、`failureFrameIndex=null`、`failureReason=null`。
+- **异常原始记录**：脚本把 3 个 `captureScreenOnce()` 返回的原生 Image 同时保存在数组，后续截图使先前平台原生图被回收；随后对 frame1/frame2 做 `images.clip` 上下文裁剪时抛出 `JavaException: java.lang.IllegalStateException: image has been recycled`，主流程也抛出同类异常。结构化 `status` / `finalStatus` 为 `ERROR:JavaException: java.lang.IllegalStateException: image has been recycled`；`errors=["contextCrop frame1: ... image has been recycled","contextCrop frame2: ... image has been recycled","main: ... image has been recycled"]`。因此 `analysis=null`、`candidate.attempted=false`、`candidate.status=NOT_EVALUATED`、`parseHelperFormatCalls=0`。这是**脚本资源生命周期处理错误**，不是找色失败，也不是候选验证失败。
+- **异常时已保存的裁剪图**：仅 frame3 上下文裁剪成功：`/storage/emulated/0/botjs/mcp/phase3440-stability-frame3-context.png`，工作区 `p3440/frame3-context.png`，243×191，53249 bytes，SHA-256 `23df2a981c28b736ad45a28fee8b87341912fb413e6c832c94be06e6497898c7`；`cropsCreated=1`、`cropsRecycled=1`。frame1/frame2 裁剪释放错误如实保留在原始 `release.cropReleaseErrors`。
+- **OCR session 释放**：原始 `ocr.sessionReleaseStatus=RELEASED_OK`，`captureImagesRecycledManually=false`（`captureScreenOnce()` 原图未手动 recycle，遵循生产封装 `image.js` 约定）。
+- **首次执行安全计数（原始）**：临时脚本执行 1（允许 1）；截图采集 3（允许最多 3）；全屏 OCR detect 3（每帧 1，允许最多 3）；`parseHelperFormat` 0（允许最多 1）；`buttonTools.find` 0；`findMultiColors` 0；`buttonTools.click` 0；`inputTools` 0；游戏点击/输入 0；游戏 ADB input 0；自动重试 0；生产代码修改 0；`main.js` 执行 0；force-stop/清数据/卸载/重启/无障碍设置修改均 0。
+
+### 45.3 Phase 3.4.40.1 纠正执行：逐张只读 PNG + 复用已有 OCR（executionId=17）
+
+- **临时脚本**：`phase-3440-1-stability-offline-analysis.js`，本机 `38734 bytes`，SHA-256 `acf31adc796b64fa764ada9c17004df0bfbd6eb59fb85a044fac73719201095b`（推送后设备端 `sha256sum` 同一哈希；执行后已 `rm` 并核验 `DELETED_OK`，不提交仓库）。脚本不 `require ocr.js/button.js`，只 `require image.js`；`EXISTING_OCR_FRAMES` 注入 `executionId=16` 的三帧 OCR 原始结果；逐张 `images.read → 提取 context ROI [477,80,720,271] 的打包 RGB 整数像素数组 → img.recycle() → 再读下一帧`，之后只比较数字数组。`node --check` 通过。
+- **执行前设备端三帧一致性**：ADB `sha256sum` 三张 PNG 分别与上表 SHA-256 完全一致（未被修改/覆盖）；随后才 push 脚本。
+- **MCP 执行**：`engines/run_file` **1 次**，`executionId=17`、`scriptExecutionId=17`、engine `rhino`、`status=finished`、`durationMs=77498`、console 15 条未截断、`resultReported=false`、无重试。宿主记录 MCP 调用起止 `2027-01-02T13:14:50.3976997+08:00` 至 `2027-01-02T13:16:08.3786436+08:00`；脚本结构化时间戳 UTC `2027-01-02T05:15:10.730Z` 至 `05:16:26.544Z`（东八区 13:15:10.730–13:16:26.544）。同样如实保留宿主/设备时钟偏移。
+- **运行时字段**：`packageBefore=com.ninestudio.qycs.cn`、`activityBefore=com.android.systemui.media.MediaProjectionPermissionActivity`；本阶段不申请截屏、不截图、不做 OCR，该字段不影响离线分析，未修改未隐瞒。
+- **读取与释放**：`images.read` 尝试 3 次、成功 3 次、回收成功 3 次；每帧读得 720×1280 并提取 46413 个 ROI 像素；`release.imagesReadRecycledStatus=ALL_THREE_READ_AND_RECYCLED_OK`，`readErrors=[]`、`recycleErrors=[]`；`cropsCreated=0`、`cropsRecycled=0`；`errors=[]`。未同时持有多个原生 Image，未因读取异常重新截图补救（实际无读取异常）。
+- **复用 OCR 严格唯一复核**（`newOcrCalls=0`）：frame0 原始 34 项命中 index=14、bounds `[574,124,650,144]`、confidence `0.5859375`；frame1 原始 33 项命中 index=12、bounds `[574,126,652,144]`、confidence `0.60546875`；frame2 原始 32 项命中 index=12、bounds `[573,124,651,145]`、confidence `0.54296875`；三帧 `matchCount=1`、`unique=true`。`g1.allFramesTargetUniqueFromExistingOcr=true`。
+
+### 45.4 离线跨帧像素稳定性统计（相同绝对坐标，三帧逐通道 maxChannelDiff）
+
+- **比较口径**：`maxChannelDiff = max(max(R)-min(R), max(G)-min(G), max(B)-min(B))`；`stableExact` = 0，`stableLe1` = ≤1，`stableLe2` = ≤2；候选只从三帧稳定像素中选取。区域为固定绝对坐标，不随每帧 OCR 局部 1–2 px 抖动；估计面板是根据 OCR bounds 与视觉观察得到的采样范围，不是精确可点击边界。
+
+| 区域（绝对坐标） | 像素数 | exact=0 | ≤1 | ≤2 稳定 | ≤2 占比 | >20 不稳定 |
+|---|---:|---:|---:|---:|---:|---:|
+| context ROI `[477,80,720,271]`（243×191） | 46413 | 9874 | 10365 | 10685 | 23.02% | 32005 |
+| 估计奖励面板 `[497,98,720,251]`（223×153），排除红点圆与右下角手形 | 28061 | 6511 | 6816 | 6958 | 24.80% | 18579 |
+| context 内、估计面板外的背景（天空/树木等） | 12294 | 2268 | 2336 | 2450 | 19.93% | 9307 |
+| “领取奖励”三帧联合 OCR 文字框 `[573,124,652,145]`（79×21） | 1659 | 1539 | 1587 | 1596 | 96.20% | 15 |
+
+- **排除规则**：红点圆心 `[704,128]`、半径 22 的圆内像素不计入按钮主体；右下角手形提示区域 `x>=600 && y>=212` 排除；context ROI 内但估计面板矩形外区域归为背景。统计显示背景与面板大面积区域三帧不稳定（面板有效区仅 24.80% 稳定 ≤2），而文字框内 96.20% 稳定 ≤2；因此不能按整块面板高频色选点，也不能按单帧最高频色直接选锚点。
+- **文字颜色筛选**：先限定按钮文字/描边暖色像素 `R>=G>=B && R>35 && R-B>=15`（排除偏绿半透明面板底色和冷色背景），再要求三帧 `maxChannelDiff<=2`；文字框内暖色原始像素 1645 个，其中暖色且三帧稳定 ≤2 的像素 1596 个。最终锚点与全部偏移点均来自该集合。
+
+### 45.5 离线生成的稳定候选 Helper（仅生成并通过解析器，尚未 find 验证）
+
+- **最终状态**：`VALID_STABLE_BUTTON_REGION_FOUND`（仅表示离线三帧采样找到稳定按钮文字区域；不代表已通过 `buttonTools.find()` 命中验证，更不授权点击）。
+- **锚点**：`#473323` @ 绝对坐标 `[612,134]`，三帧 `maxChannelDiff=0`。选择理由：位于 OCR 严格唯一命中的“领取奖励”文字框内且为暖色文字/描边；三帧同位置最大通道差 0（≤2）；在通过稳定性筛选的暖色文字像素中该颜色稳定出现次数最多（324 次），并在同色稳定像素中距文字框中心最近。
+- **偏移点（相对锚点 dx/dy → 绝对坐标，三帧颜色均稳定）**：
+
+| # | dx | dy | 绝对坐标 | 三帧值（取自首帧/稳定代表色） | 三帧 maxChannelDiff |
+|---:|---:|---:|---|---|---:|
+| 1 | -20 | -10 | [592,124] | `#4a3727` | 0 |
+| 2 | 20 | -8 | [632,126] | `#463222` | 0 |
+| 3 | -39 | -6 | [573,128] | `#473424` | 1 |
+| 4 | 39 | -5 | [651,129] | `#c0ab5f` | 0 |
+| 5 | 17 | 9 | [629,143] | `#c1ac5f` | 0 |
+| 6 | -20 | 10 | [592,144] | `#463322` | 0 |
+
+- **region 推导**：三帧联合 OCR bounds `[573,124,652,145]` 向四周外扩 left=14、top=12、right=14、bottom=12 → `regionXYWH=[559,112,107,45]`（XYXY `[559,112,666,157]`）。只围绕“领取奖励”文字和描边，不含红点、手形提示、背景或相邻控件；这是候选找色搜索 region，不是按钮完整可点击边界。
+- **threshold**：`10`。依据：全部入选点三帧实测最大通道极差为 0 或 1（均 ≤2）；取 10 为光栅渲染抖动保留余量，同时显著小于文字/深棕描边与绿色底色的色差。该值为初始审核参数，本轮未做任何 find 验证或调参试跑。
+- **候选 Helper 原文（唯一，逐字）**：
+```
+"#473323",[[-20,-10,"#4a3727"],[20,-8,"#463222"],[-39,-6,"#473424"],[39,-5,"#c0ab5f"],[17,9,"#c1ac5f"],[-20,10,"#463322"]],{region:[559,112,107,45],threshold:[10]}
+```
+- **`imageTools.parseHelperFormat()`**：恰好调用 1 次，结果 `ok=true`、`error=null`；解析得到 `firstColor="#473323"`、`colors=[[-20,-10,"#4a3727"],[20,-8,"#463222"],[-39,-6,"#473424"],[39,-5,"#c0ab5f"],[17,9,"#c1ac5f"],[-20,10,"#463322"]]`、`region=[559,112,107,45]`、`threshold=10`（Number）、`meta.format="autojs"`。未调用 `buttonTools.find()` / `findMultiColors()`。
+
+### 45.6 前后门禁、截图与安全计数（两阶段分别列示）
+
+- **门禁（均 PASS，七文件 SHA-256 全程一致且 `main.js` 锁不变）**：
+  - `p3440/pre-gate-3440-result.json`（备份）phase `3.4.40-pre`，generated_at `2027-01-02T13:10:00+08:00`，`gate_pass=true`。
+  - `p3440/post-gate-3440-result.json`（备份）phase `3.4.40-post`，generated_at `2027-01-02T13:11:48+08:00`，`gate_pass=true`。
+  - `p3440/pre-gate-result.json` phase `3.4.40.1-pre`，generated_at `2027-01-02T13:14:31+08:00`，`gate_pass=true`。
+  - `p3440/post-gate-result.json` phase `3.4.40.1-post`，generated_at `2027-01-02T13:16:47+08:00`，`gate_pass=true`。
+  - 四次门禁共同结果：设备端 7 个生产文件 SHA-256 与预期全部匹配（`main.js 2b17f196...`、`app.js b5a9c3b4...`、`auto.js 4087e166...`、`image.js dde0d61c...`、`button.js 3de4a094...`、`input.js 1f6ba564...`、`ocr.js 5af60ad1...`）；`main.js` 锁 `REAL_CLICK_ONCE_AUTHORIZED=false` 1 处/`=true` 0 处、`PREFLIGHT_ONLY=true` 1 处/`=false` 0 处、`inputTools(` 1 处（比较表达式行未计赋值）；ADB `topResumedActivity` 与 `ResumedActivity` 均为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405`；Bot.js 与 AutoJs6 均 Enabled 且 Bound。原始 ADB/无障碍输出：`p3440/adb-top-before.txt`、`adb-top-after.txt`、`dumpsys-accessibility-before.txt`、`dumpsys-accessibility-after.txt`。
+- **只读 ADB 前后截图**：`p3440/pre-ui.png` 720×1280、606097 bytes、SHA-256 `1006ae1b75dc19356378fce7447ef495407b490396dc8b6a79e4f0e7c3e75e3e`；`p3440/post-ui.png` 593463 bytes、SHA-256 `a978d8d9b2c23cbe73355c214ea0f5d425950de39b3572bfab3168cc3b395e5f`；均为主界面、无授权弹窗。
+- **安全计数汇总（两阶段分别，不混算）**：
+
+| 项目 | 3.4.40 首次（exec16） | 3.4.40.1 纠正（exec17） | 允许上限 |
+|---|---:|---:|---|
+| 临时脚本执行 | 1 | 1 | 各 1 |
+| 新截图 | 3 | 0 | 首次最多 3；纠正 0 |
+| 新全屏 OCR detect | 3（每帧 1） | 0 | 首次最多 3；纠正 0 |
+| images.read 尝试 / 成功 / recycle | 0 / 0 / 0 | 3 / 3 / 3 | 纠正最多 3，逐张释放 |
+| parseHelperFormat | 0 | 1 | 首次 0–1；纠正最多 1 |
+| buttonTools.find | 0 | 0 | 0 |
+| findMultiColors / 补测 | 0 | 0 | 0 |
+| buttonTools.click / inputTools / 游戏点击或输入 | 0 / 0 / 0 | 0 / 0 / 0 | 0 |
+| 游戏 ADB input | 0 | 0 | 0 |
+| 自动重试 | 0 | 0 | 0 |
+| 生产代码修改 / main.js 执行 | 0 / 0 | 0 / 0 | 0 |
+| force-stop / 清数据 / 卸载 / 重启 / 无障碍设置修改 | 0 | 0 | 0 |
+
+- **清理与归档范围**：首次临时脚本此前已删除并核验 `DELETED_OK`；3.4.40.1 临时脚本执行后已删除并核验 `DELETED_OK`。两临时脚本均不提交仓库；未提交门禁/辅助脚本。Git 仅修改本报告第 45 节与证据 JSON（新增 `phase_3440_claim_reward_helper_stability_sampling`，revision `3.4.40.1`；历史 34 个 `phase_*` 对象逐字段保持原样，总 35 个）。未修改任何生产文件。
+
+### 45.7 结论、边界与停止状态
+
+- Phase 3.4.40 首次执行：三帧截图与三帧 OCR 均成功并严格唯一命中“领取奖励”，但脚本同时持有多个 `captureScreenOnce()` 原生 Image 导致旧图被平台回收，像素分析未执行，原始异常如实保留；按 3.4.40.1 授权未重新截图/OCR 补救。
+- Phase 3.4.40.1 离线纠正：仅读取设备已保存三张 PNG，3 次读取均成功并逐张释放；复用三帧已有 OCR，确认标题文字框 `[573,124,652,145]` 三帧高度稳定（≤2 稳定占比 96.20%），背景与面板大区域明显不稳定；按暖色文字/描边且三帧稳定规则生成候选 Helper 并通过 `parseHelperFormat()`。
+- **结论状态**：`VALID_STABLE_BUTTON_REGION_FOUND`（仅供审核的离线稳定性候选；未验证 find 命中，不是点击成功声明）。
+- 本阶段全程零 `buttonTools.find()`、零 `findMultiColors()`、零 `buttonTools.click()`、零 `inputTools()`、零游戏输入/ADB input、零重试、零生产代码修改；执行后门禁 PASS，游戏仍为前台主界面。已停止设备操作，等待 ChatGPT 复核离线统计与候选 Helper；未经后续独立授权不会对该候选执行找色或点击。
