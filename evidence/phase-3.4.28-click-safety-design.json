@@ -1,13 +1,13 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.62",
-  "revision_name": "当前游戏截图离线分析与任务路径风险评估：同一张3.4.61原图SHA核验一致；奖励礼盒/任务卡/生命强化三区域裁剪放大；任务完成条件、免费路径、奖励点击无副作用均无法确认；不建议现在批准点击奖励入口",
-  "previous_revision": "3.4.61",
-  "previous_revision_name": "当前游戏主界面任务状态与奖励入口只读审计（executionId 37）：G0-G3通过、单张新鲜截图720x1280 SHA 2f96b986...、单次全屏MLKitOCR 32条完整保留并release；无游戏输入；任务卡为任务3强化生命(1/5)无领取奖励，左上奖励礼盒入口/右侧活动/底部角色激活其余锁定",
-  "previous_status": "READONLY_UI_AUDIT_COMPLETED_PENDING_REVIEW",
+  "revision": "3.4.63",
+  "revision_name": "任务规则公开资料补充核查：官方介绍/TapTap/第三方攻略检索；强化生命(1/5)仅PARTIALLY_SUPPORTED，左上奖励入口功能与点击副作用NOT_FOUND，版本一致性NOT_FOUND；公开资料仍不足以批准奖励入口点击，无设备操作",
+  "previous_revision": "3.4.62",
+  "previous_revision_name": "当前游戏截图离线分析与任务路径风险评估：同一张3.4.61原图SHA核验一致；奖励礼盒/任务卡/生命强化三区域裁剪放大；任务完成条件、免费路径、奖励点击无副作用均无法确认；不建议现在批准点击奖励入口",
+  "previous_status": "OFFLINE_TASK_PATH_RISK_AUDIT_COMPLETED_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "OFFLINE_TASK_PATH_RISK_AUDIT_COMPLETED_PENDING_REVIEW",
-  "verdict_scope": "OFFLINE_ONLY_NO_DEVICE_NO_MCP_NO_OCR_NO_CLICK_SCREENSHOT_SHA_MATCH_AND_RISK_AUDIT_COMPLETED_RECOMMEND_NOT_CLICK_REWARD_NOW",
+  "status": "PUBLIC_RESEARCH_COMPLETED_PENDING_REVIEW",
+  "verdict_scope": "PUBLIC_RESEARCH_ONLY_NO_DEVICE_NO_CLICK_NO_DIRECT_EVIDENCE_REWARD_ENTRY_CLICK_NOT_APPROVED",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
     "note": "Phase 3.4.29 PASS 基线；本阶段仅 ADB 只读观察 60 秒前后状态，不运行任何脚本、不输入、不修改生产代码"
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T17:05:11+08:00",
+  "generated_at": "2027-01-02T17:10:08+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -150723,5 +150723,321 @@
       "update top-level revision metadata to 3.4.62"
     ],
     "generated_at": "2027-01-02T17:05:11+08:00"
+  },
+  "phase_3463_public_task_rules_and_reward_entry_research": {
+    "phase": "3.4.63",
+    "name": "任务规则公开资料补充核查（官方公告/官网/TapTap/第三方攻略检索；强化生命任务仅PARTIALLY_SUPPORTED、奖励入口功能与点击副作用NOT_FOUND、版本一致性NOT_FOUND；纯网络只读，无设备/OCR/点击）",
+    "status": "PUBLIC_RESEARCH_COMPLETED_PENDING_REVIEW",
+    "archive_status": "PUBLIC_RESEARCH_COMPLETED_PENDING_REVIEW",
+    "validation_verdict": "PUBLIC_RESEARCH_COMPLETED_NO_DIRECT_RULE_EVIDENCE_NO_SAFE_REWARD_ENTRY_CLICK_APPROVAL_DEVICE_ACTIONS_ZERO",
+    "baseline_head": "c75e2c987417827d0ee074255ec9805088c69921",
+    "authorization_basis": {
+      "task": "Phase 3.4.63 — 任务规则公开资料补充核查",
+      "allowed": [
+        "公开网络检索/读取官方公告、官方社区、TapTap、其他攻略",
+        "归档报告/证据JSON"
+      ],
+      "prohibited": [
+        "设备连接/MCP/ADB",
+        "Bot.js或Rhino执行",
+        "截图/OCR/点击/任何游戏输入",
+        "修改生产/Helper/游戏数据",
+        "提交图片/临时文件/ZIP/无关文件"
+      ],
+      "compliance": "本轮仅 general_search/web_fetch 与本地文本归档；设备/OCR/点击/游戏输入计数为0；未保存或提交任何截图/图片。"
+    },
+    "public_research": {
+      "scope": "Phase 3.4.63 — 任务规则公开资料补充核查。纯网络只读检索，不连接模拟器、不调用MCP、不运行Bot.js/Rhino、不ADB、不截图、不OCR、不点击、不修改生产/Helper/游戏数据；未批准任何游戏输入。",
+      "search_date": "2027-01-02",
+      "tools_used": [
+        "general_search（多组关键词：强化生命/任务3/右上角任务/奖励礼盒/左上角奖励/TapTap/官方公告/免费路径/版本等）",
+        "web_fetch（官方介绍页、TapTap游戏信息页、TapTap攻略聚合页、TapTap玩家攻略页、PP助手文章）"
+      ],
+      "device_operation_counts": {
+        "deviceConnections": 0,
+        "mcpCalls": 0,
+        "botjsOrRhinoExecutions": 0,
+        "adbCalls": 0,
+        "screenshots": 0,
+        "ocrCalls": 0,
+        "clicks": 0,
+        "gameInputCalls": 0,
+        "productionCodeModifications": 0,
+        "imagesSavedOrCommitted": 0
+      },
+      "sources": [
+        {
+          "id": "S1",
+          "title": "途游游戏官网《次神：光之觉醒》游戏介绍页",
+          "url": "https://www.tuyoo.com/games/cs",
+          "host": "途游游戏（官网）",
+          "publish_time": null,
+          "game_version": null,
+          "credibility": "官方",
+          "accessed": "2027-01-02",
+          "quotes": [
+            "在自动挂机战斗中，小王子能不断获得资源用来强化自己",
+            "领主冲锋、金币矿洞、哥布林村庄、神灯试炼、矿山挖掘，每天都有无限的惊喜与奖励等你来探索！"
+          ],
+          "relevant_findings": "官网介绍页只有泛化宣传（挂机获得资源强化自己、玩法名称），未提供任务系统、强化生命任务计数、奖励领取条件、左上奖励入口说明或可检索规则文档。",
+          "limits": "未找到详细规则页面；不能以官网没有写就证明游戏内不存在相应机制。"
+        },
+        {
+          "id": "S2",
+          "title": "次神:光之觉醒游戏介绍 - TapTap",
+          "url": "https://www.taptap.cn/app/718380/all-info?platform=ios",
+          "host": "TapTap",
+          "publish_time": "2026-12-04（版本更新时间）",
+          "game_version": "17.1.0 (65)（TapTap公开展示的最新版本，非本地设备读取）",
+          "credibility": "平台官方游戏信息页（厂商雪境科技，官网链接指向途游 games/cs）",
+          "accessed": "2027-01-02",
+          "quotes": [
+            "当前版本 17.1.0；更新时间 2026-12-04；Android 正式上线日期 2025-06-30；厂商 雪境科技",
+            "每日有满满的惊喜和丰厚奖励等你来发现和探索"
+          ],
+          "relevant_findings": "提供公开最新版本号与更新时间；未给出任务计数/领取条件/奖励入口规则。",
+          "limits": "本地设备游戏 versionName 未在允许的离线证据中采集，不能用公开页面版本直接断言设备版本一致。"
+        },
+        {
+          "id": "S3",
+          "title": "次神光之觉醒升级顺序指引 属性升级顺序分享_PP助手",
+          "url": "https://wap.pp.cn/news/408137.html",
+          "host": "PP助手（第三方攻略资讯）",
+          "publish_time": "2023-09-26 14:42",
+          "game_version": "未标注版本号（2023年页面）",
+          "credibility": "第三方攻略，非官方；时效性较弱",
+          "accessed": "2027-01-02",
+          "quotes": [
+            "目前在次神光之觉醒里面大家可以关注的特殊属性是有八个的，这些属性大家后期是可以消耗金币来进行升级的，等级越高的时候带来的增益效果自然也是越好的",
+            "然后才是生命以及生命恢复属性……在升级的生命之后大家还可以升级攻击速度",
+            "最后才是连射跟三连射……连射1000级时解锁"
+          ],
+          "embedded_image_observations": [
+            "文章第1张内嵌游戏图可见：右上任务卡文字‘任务3 / 强化生命(1/5) / 红色宝石图标+150’；左侧金币119、红宝石250；生命 Lv.1/100；生命行绿色‘强化’按钮下为金币样图标+7，且带白色手形指针+金色光环叠加；底部导航与当前截图布局不同。",
+            "文章第2张内嵌游戏图可见：‘任务3 / 强化生命(2/5) / 红色宝石150’；生命 Lv.2/110；金币0、红宝石250；强化按钮呈灰化（未见金币费用数字）。",
+            "文章第3张内嵌游戏图可见：‘任务3 / 强化生命(2/5) / 红色宝石150’；金币104、红宝石250；生命 Lv.2/110；生命恢复 Lv.12/14.7；生命强化按钮金币样图标+8。",
+            "文章第4张内嵌游戏图可见：‘任务6 / 强化生命(8/10) / 150’；金币134、红宝石650；其余属性/费用与前图不同。"
+          ],
+          "relevant_findings": "正文明确把生命/生命恢复列为可通过消耗金币升级的属性；内嵌旧版截图出现与当前任务卡逐字相同的‘任务3 / 强化生命(1/5) / 红色宝石150’以及生命Lv.1→Lv.2、进度(1/5)→(2/5)的对应画面，并出现‘强化生命(8/10)’；支持‘强化生命(a/b)’是带进度的任务文本且可能与生命强化等级/次数有关。",
+          "limits": "非官方、2023年旧版；内嵌截图没有版本号、没有时间戳、没有控制变量说明，不能当作严格实验或当前版本规则；并未解释完成条件/领取条件/奖励入口；不能证明每点一次强化必然扣资源或不存在其他免费路径。"
+        },
+        {
+          "id": "S4",
+          "title": "TapTap 玩家攻略《右上角最后任务，380 关卡 恶梦3.10.10》",
+          "url": "https://www.taptap.cn/moment/762349015265182498?group_id=821082",
+          "host": "TapTap 次神:光之觉醒论坛（玩家攻略）",
+          "publish_time": "2026-01-31（页面显示；攻略聚合页更新于2026-04-12）",
+          "game_version": "未标注版本号",
+          "credibility": "玩家攻略/实测笔记，非官方；有截图辅助",
+          "accessed": "2027-01-02",
+          "quotes": [
+            "右上角最后任务，380 关卡 恶梦3.10.10",
+            "战力十几S（1S=1e30？）做完右上角任务。",
+            "378 生命 4.6万；379 恢复 4.6万；380 关卡 恶梦3.10.10"
+          ],
+          "embedded_image_observations": [
+            "攻略内嵌截图右上角任务卡可见‘任务378 / 强化生命(45626/46000) / 红色宝石500’样式（当前/目标数值形式）；另可见任务379/380相关界面文字。"
+          ],
+          "relevant_findings": "直接证明玩家攻略语境下右上角存在任务系统，且任务名可为‘强化生命’，格式为当前值/目标值的数字进度并显示奖励；可作为‘强化生命(a/b)’文本形式的旁证。",
+          "limits": "属于后期任务378，不等于当前早期任务3的精确计数规则；未说明奖励领取条件、点击奖励入口行为、是否消耗资源；版本未标注。"
+        },
+        {
+          "id": "S5",
+          "title": "腾讯新闻《稳居微信小游戏畅销榜Top10，这款放置+RPG的游戏何以做到?》",
+          "url": "https://new.qq.com/rain/a/20230711A09XHY00",
+          "host": "腾讯网（第三方游戏行业分析）",
+          "publish_time": "2023-07-11 23:23",
+          "game_version": "未标注版本号（2023年分析）",
+          "credibility": "第三方媒体分析，非官方",
+          "accessed": "2027-01-02",
+          "quotes": [
+            "这款游戏的核心玩法是通过自动战斗获得金币，消耗金币提升基础属性，加上系统不断给的大量钻石抽取装备/技能/宠物，强化角色数值之后继续战斗。",
+            "在战斗——金币养成——获取任务钻石——抽卡——战斗的核心循环外，还有副本和领地两个外围系统"
+          ],
+          "relevant_findings": "支撑游戏基础属性通常通过金币消耗升级、任务会给予钻石类奖励的总体机制背景。",
+          "limits": "2023年行业分析，不是官方规则；没有专门讲‘强化生命(1/5)’、奖励领取条件或左上奖励礼盒入口。"
+        }
+      ],
+      "question_verdicts": {
+        "Q1_exact_task_rule": {
+          "question": "“强化生命(1/5)”是否有公开说明，明确其计数方式、完成条件和奖励领取条件？",
+          "level": "PARTIALLY_SUPPORTED",
+          "direct_evidence": [
+            "S3（2023第三方攻略）内嵌旧版截图出现逐字相同的‘任务3 / 强化生命(1/5) / 红色宝石150’，后续插图又出现‘强化生命(2/5)’并与生命Lv.1→Lv.2同页展示，另有‘任务6 / 强化生命(8/10)’；正文把生命、生命恢复列为可消耗金币升级的属性。",
+            "S4（2026-01-31 TapTap玩家攻略）内嵌截图出现右上任务卡‘任务378 / 强化生命(45626/46000) / 红色宝石500’形式，说明‘强化生命’可作为右上任务名并使用当前/目标数字进度。"
+          ],
+          "inferred_only": [
+            "可能表示生命强化相关进度（如完成1/5次或达到某阶段1/5）；旧图1/5→2/5伴随生命Lv.1→Lv.2，提示与生命强化操作相关。",
+            "S4后期任务使用数值当前/目标形式，提示‘强化生命(a/b)’可能是数值/进度类计数，但早期1/5具体指强化次数、等级还是其他累计量仍无法从证据确定。"
+          ],
+          "missing": "没有官方或可信资料明确写出计数定义（点一次/升一级/累计属性值）、完成条件、是否自动进入可领取状态、奖励领取是否需要点击任务卡或其他入口。",
+          "version_caveat": "S3为2023年旧版且UI底部导航与当前不同；S4未标版本号且为后期任务378；当前设备版本未采集，不能直接套用。"
+        },
+        "Q2_life_upgrade_cost_and_free_path": {
+          "question": "生命强化是否必然消耗资源？是否存在免费强化或其他不消耗资源的完成路径？",
+          "level": "PARTIALLY_SUPPORTED",
+          "direct_evidence": [
+            "S3正文：‘这些属性大家后期是可以消耗金币来进行升级的’，并把生命、生命恢复列入这些属性。",
+            "S3旧版截图生命行绿色‘强化’按钮带金币样图标+7（与当前画面同外观），其他阶段图标+8；当前画面Phase3.4.61/3.4.62也可见同类图标+7。",
+            "S5行业分析：‘消耗金币提升基础属性’为游戏核心循环之一。"
+          ],
+          "inferred_only": [
+            "生命强化很可能属于金币类资源消耗升级；但‘可能消耗’不能升级为‘每次必然消耗’的当前版本规则。"
+          ],
+          "missing": "没有公开资料证明当前版本每次生命强化必然扣资源、扣哪种资源、是否足够资源、是否有免费次数/广告免费/活动免费/其他不消耗资源的完成路径。公开资料中未检索到免费强化路径（free_path_status=NOT_FOUND），但不能据此断言不存在。",
+          "sub_finding_free_path": "NOT_FOUND（未找到任何公开免费路径说明）",
+          "version_caveat": "S3/S5均为2023年资料；当前版本未确认。"
+        },
+        "Q3_left_gift_reward_entry_function": {
+          "question": "左上“奖励”礼盒入口是否有公开截图、说明或攻略明确指出其功能？",
+          "level": "NOT_FOUND",
+          "direct_evidence": [],
+          "searched_but_not_found": "官方官网/官方TapTap信息页/官方论坛攻略聚合/玩家攻略/第三方攻略与媒体检索，均未找到描述或截图说明当前主界面左上金色礼盒/紫钻图标+‘奖励’文字入口功能的资料。",
+          "non_equivalent_found": [
+            "S3 2023旧版截图中没有当前这个左上金色‘奖励’礼盒入口（至少内嵌截图未见），说明旧版攻略不能直接说明当前新增/改版入口。",
+            "搜到的‘放置奖励’是祝福宝箱下按时长领取红宝石的机制（九游2023-10-02），不是左上礼盒入口。",
+            "搜到的‘飞舞箱子’是战斗随机出现/看广告开启的宝箱（第三方攻略），不是左上“奖励”入口。",
+            "搜到的‘兑换码’/邮箱奖励等也与左上礼盒不是同一入口。"
+          ],
+          "inferred_only": [
+            "仅凭‘奖励’标签与礼盒图标，无法区分奖励总览、任务奖励、活动汇总或其他页面。"
+          ],
+          "missing": "没有公开截图/说明/攻略明确指出其功能。"
+        },
+        "Q4_click_side_effects": {
+          "question": "点击该入口是否只打开页面，还是可能直接领取奖励、消耗资源或改变游戏状态？",
+          "level": "NOT_FOUND",
+          "direct_evidence": [],
+          "inferred_only": [
+            "没有资料说明点击后仅导航；也没有资料证明点击会直接领取/消耗。可能性保持开放，不能用推测批准点击。"
+          ],
+          "missing": "无公开点击行为说明、无实测视频/图文描述、无官方规则文档；因此不能确认安全无副作用。"
+        },
+        "Q5_version_consistency": {
+          "question": "当前版本与公开资料描述的版本是否一致？",
+          "level": "NOT_FOUND",
+          "direct_evidence": [
+            "S2显示TapTap公开展示最新版本 17.1.0 (65)，更新时间2026-12-04。",
+            "S3为2023-09-26页面，内嵌截图底部导航/界面元素与当前Phase3.4.61截图不同（当前有左上金色‘奖励’礼盒，底部为角色/领地/副本/公会/召唤；旧图界面布局与导航不同），且未标版本号。",
+            "S4/S5未标版本号；本地设备游戏versionName未在Phase3.4.61/3.4.62证据中采集，本阶段禁止设备操作无法补查。"
+          ],
+          "inferred_only": [
+            "当前设备很可能为较新版本，但无法确认具体版本号等于S2的17.1.0，也无法确认与任何规则来源版本一致。"
+          ],
+          "missing": "设备当前versionName/versionCode与公开资料对应版本无法在本阶段核对；因此版本一致性无法确认。"
+        }
+      },
+      "direct_vs_inferred_summary": {
+        "DIRECT_PUBLIC_EVIDENCE": [
+          "S3 2023第三方文章文字：包括生命/生命恢复在内的属性可消耗金币升级。",
+          "S3旧版内嵌截图出现‘任务3 / 强化生命(1/5) / 红宝石150’，后续出现‘强化生命(2/5)’及‘任务6 / 强化生命(8/10)’；生命按钮有金币样图标+7/+8。",
+          "S4 2026-01 TapTap玩家攻略截图出现右上任务卡‘任务378 / 强化生命(45626/46000) / 红宝石500’形式。",
+          "S2 TapTap官方信息页展示最新版本17.1.0(65)，更新2026-12-04。",
+          "S1官网仅泛化介绍资源强化/福利，无任务规则细节。"
+        ],
+        "NOT_DIRECT_NO_RULE_FOUND": [
+          "当前早期‘强化生命(1/5)’的精确定义、完成条件与领取条件没有公开说明。",
+          "当前版本生命强化是否每次必然消耗资源、是否存在免费路径没有直接说明；未检索到免费路径。",
+          "左上金色礼盒‘奖励’入口的功能没有任何公开说明或截图证据。",
+          "点击该入口是否只导航/是否直接领取或消耗没有公开说明。",
+          "本地设备当前版本号未采集，无法确认与公开资料版本一致。"
+        ],
+        "INFERENCE_ONLY_NOT_RULE": [
+          "‘强化生命(1/5)’很可能与生命强化操作/进度有关，但不能确认计数单位。",
+          "生命强化很可能消耗金币类资源，但不能据此断言每次必然扣费或不存在免费路径。",
+          "礼盒可能打开某种奖励页面，但功能无法确认，不能假定点击无副作用。"
+        ]
+      },
+      "approval_recommendation": {
+        "approve_single_reward_entry_navigation_click": false,
+        "binary_answer": "否，公开资料仍不足以批准一次奖励入口导航点击。",
+        "reason": "Q3/Q4均为NOT_FOUND：入口功能与点击副作用没有公开证据；Q1/Q2仅PARTIALLY_SUPPORTED且来源为旧版/非官方/版本未确认。不能用2023年旧版生命强化金币消耗证据替代当前版本入口点击安全证明。",
+        "remaining_unknown_risks": [
+          "左上‘奖励’胶囊/礼盒入口具体打开什么界面/功能未知。",
+          "点击是否仅导航、是否可能直接领取奖励、是否改变红点/领取状态、是否触发后端状态或消耗，均未知。",
+          "当前任务3‘强化生命(1/5)’的精确计数对象、完成条件、奖励自动可领还是手动点击未知。",
+          "当前版本生命强化资源正式名称、单次扣费规则、是否存在免费路径未知。",
+          "设备当前游戏版本与公开最新版17.1.0及旧版攻略的对应关系未确认。",
+          "若点击触发二次确认/跳转/动画/资源变化，当前无公开资料可预测；只能由项目负责人明确接受未知风险后另行授权探索点击。"
+        ],
+        "not_authorized": [
+          "点击左上‘奖励’入口",
+          "生命强化",
+          "领取奖励",
+          "点击挑战",
+          "底部导航",
+          "任何资源消耗或游戏状态改变"
+        ]
+      },
+      "conclusion": "公开资料核查完成：未找到当前“强化生命(1/5)”任务精确规则、左上“奖励”礼盒功能或点击副作用的直接证据，也无免费路径资料。存在2023年旧版第三方图文与2026年玩家攻略的间接/部分支持证据，但均不足以安全批准点击入口。公开资料无法替代当前版本游戏内证据；不批准任何游戏输入，交由项目负责人/架构师决定是否接受未知副作用并明确授权一次探索点击。",
+      "generated_at": "2027-01-02T17:10:08+08:00"
+    },
+    "production_files_before_execution": {
+      "main.js": {
+        "bytes": 32356,
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+      },
+      "app.js": {
+        "bytes": 5257,
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      },
+      "auto.js": {
+        "bytes": 23124,
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      },
+      "image.js": {
+        "bytes": 20367,
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+      },
+      "button.js": {
+        "bytes": 5161,
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+      },
+      "input.js": {
+        "bytes": 258,
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+      },
+      "ocr.js": {
+        "bytes": 3123,
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      }
+    },
+    "production_files_after_archive": {
+      "main.js": {
+        "bytes": 32356,
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+      },
+      "app.js": {
+        "bytes": 5257,
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      },
+      "auto.js": {
+        "bytes": 23124,
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      },
+      "image.js": {
+        "bytes": 20367,
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+      },
+      "button.js": {
+        "bytes": 5161,
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+      },
+      "input.js": {
+        "bytes": 258,
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+      },
+      "ocr.js": {
+        "bytes": 3123,
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      }
+    },
+    "production_files_all_unchanged_sha256_match": true,
+    "archive_scope": [
+      "append reports/phase-3.4.28-click-safety-design.md section 70",
+      "add evidence JSON key phase_3463_public_task_rules_and_reward_entry_research",
+      "update top-level revision metadata to 3.4.63"
+    ],
+    "generated_at": "2027-01-02T17:10:08+08:00"
   }
 }
