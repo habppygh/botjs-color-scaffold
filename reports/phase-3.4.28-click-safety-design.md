@@ -3178,3 +3178,160 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 - **操作计数**：游戏输入 **0**、游戏点击 **0**、`inputTools` **0**、`buttonTools.click` **0**、游戏 ADB input **0**；ADB tap 3次全部仅作用于 Android 系统无障碍设置界面；无 force-stop、无清数据、无卸载、无重启、无重新执行游戏流程、无运行 main.js/Phase 3.4.36 采集脚本、无修改生产代码；无失败或异常。
 - **证据归档**：新增 JSON 对象 `phase_34362_accessibility_environment_recovery`；此前 29 个历史阶段对象逐字段保持原样；只修改报告和 JSON 两个既有文件；报告新增本节。
 - **结论**：Phase 3.4.36.2 环境恢复完成：Bot.js 无障碍服务已重新启用并绑定（AutoJs6 保持启用），现有游戏任务已 HOT 切回前台，ADB top 为游戏 AppActivity，恢复后截图确认为游戏主界面且无弹窗，七文件与安全锁前后一致。恢复后已停止设备操作；本阶段仅环境恢复通过，不代表 Phase 3.4.36 只读采集通过。
+
+## 41. Phase 3.4.36.3 主界面只读采集重试（5秒等待 + 第一轮截图/OCR + 60秒被动等待 + 第二轮先截图/OCR/再读取 package/activity，零游戏输入）
+
+### 41.1 阶段定性与结论
+
+- **基线 HEAD**：`79041021c3acaf37823460e654d78be7f7a65226`。
+- **阶段结果**：**采集通过（MAIN_UI_READONLY_RETRY_PASS）**。一次性临时只读脚本执行 **1 次**，无自动重试。
+- **执行摘要**：MCP `engines/run_file`，`executionId=12`、`scriptExecutionId=12`、engine `rhino`、`status=finished`、`durationMs=85147`；console 起止 `2027-01-02T12:32:59.610+08:00` → `2027-01-02T12:34:24.065+08:00`；脚本自带时间戳 start `2027-01-02T04:32:59.672Z`（本地 12:32:59.672）、end `2027-01-02T04:34:24.036Z`（本地 12:34:24.036）。
+- **采集链路**：执行前 package/activity 读取成功（`com.ninestudio.qycs.cn` / `com.cocos.game.AppActivity`）→ `ensureScreenCapture()` 调用一次 auto.js 自动截屏授权（找到“立即开始”、点击返回 true、弹窗消失确认、授权后复查通过）→ 等待 5000ms → 第一张截图保存成功 → 第一轮全屏 OCR 34项 → OCR session 释放 `RELEASED_OK` → `sleep(60000)` 完成 → **严格先**获取第二张截图保存成功 → 第二轮全屏 OCR 33项 → OCR session 释放 `RELEASED_OK` → 最后才分别 try/catch 读取 `currentPackage()` / `currentActivity()` 均成功无异常。
+- **验收边界**：本阶段只读采集主界面；零游戏输入、零点击；未运行 main.js、未修改生产代码或无障碍设置；执行后已停止设备操作，等待 ChatGPT 审核是否进入下一阶段。
+
+### 41.2 执行前后门禁与设备状态
+
+- **前门禁**：`p34363/pre-gate-result.json`，phase `3.4.36.3-pre`，`gate_pass=true`；七文件 SHA-256 全匹配；main.js 锁：`REAL_CLICK_ONCE_AUTHORIZED=false` 1处、`=true` 0处、`PREFLIGHT_ONLY=true` 1处、`=false` 0处、`inputTools(` 1处（比较表达式行 `if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {` 未计赋值）。
+  - 如实说明：首次运行本地前门禁脚本时，因 `dumpsys accessibility` 的 Bound services 显示为 `label=AutoJs6` / `label=Bot.js`，本地匹配规则误写为 `BotJs|org.botjs` 导致 `accessibility_botjs_bound=false` 并输出 `GATE_FAIL_STOP_NO_RUN`；当时未推送/运行任何脚本。仅对本地门禁解析规则改为匹配 `label=Bot.js` 后重跑，前门禁 PASS 后才推送并执行脚本。该过程不涉及设备写操作或游戏输入。
+- **前门禁设备状态**：ADB top `topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}`，`ResumedActivity` 同任务；原始输出 `p34363/adb-top-before.txt`。
+- **前 dumpsys accessibility**（`p34363/dumpsys-accessibility-before.txt`）：Enabled services 含 `org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService` 与 `org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher`；Bound services 含 `Service[label=AutoJs6, ...]` 与 `Service[label=Bot.js, ...]`；Binding services `{}`、Crashed services `{}`。
+- **前 ADB 只读 UI 截图**：`p34363/pre-ui.png`，720×1280，574657 bytes，SHA-256 `a4babf8897c3b4b33e62eb30eb6c217a0ab0ce815d811d9edbe467ee0cc6614f`。
+- **后门禁**：`p34363/post-gate-result.json`，phase `3.4.36.3-post`，`gate_pass=true`；七文件 SHA-256 全匹配且与执行前一致；安全锁前后一致（false 1处/true 0处；PREFLIGHT_ONLY=true 1处/false 0处；`inputTools(` 1处）。
+- **后门禁设备状态**：ADB top 仍为 `ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}`（`p34363/adb-top-after.txt`）。
+- **后 dumpsys accessibility**（`p34363/dumpsys-accessibility-after.txt`）：Bot.js 与 AutoJs6 均仍在 Enabled services 与 Bound services；Binding services `{}`、Crashed services `{}`；未再次出现 Bot.js 服务被关闭或解绑。
+- **后 ADB 只读 UI 截图**：`p34363/post-ui.png`，720×1280，581651 bytes，SHA-256 `a398dbfd091b119cc8eb12c805bc61c0f4574da2c3fe12378b99a78e4f3e27e5`。
+- **等待期间中间采样**：任务书为可选（如能安全采样）；本阶段未采集中间采样的独立 dumpsys（未影响主脚本执行）；执行前后无障碍状态均已完整记录。
+
+### 41.3 第一轮采集（等待 5000ms 后）
+
+- 截图权限：`ensureScreenCapture()` 内部调用 auto.js 一次自动授权；日志含 `[AUTO] 找到授权按钮: 立即开始`、点击结果 true、弹窗消失确认（elapsedMs=1062, queries=2, consecutiveNull=2）、最终截图权限复查通过、返回 true。该自动点击属于已授权的系统截屏权限弹窗处理（auto.js），不是游戏输入。
+- **第一张截图**：`p34363/main-ui-baseline-first.png`（设备端 `/storage/emulated/0/botjs/mcp/main-ui-baseline-34363-first.png`），720×1280，588729 bytes，SHA-256 `ff5c60b4b2b59bcba2221ed4a56f59c7d42830903de2fd9b4fc6591b3cff3843`；`images.save` 返回 true。
+- **目视**：游戏主界面：顶部调试/资源条、头像 VIP1、3.53B、100、普通1-3、角色与骷髅怪物、点击挑战、领取奖励、强化攻击力(5/5)、150、自动开、攻击力153.23、生命100、强化15/7、Lv.5/Lv.1、底部角色/领地/副本/公会/召唤导航；无奖励/升级/系统弹窗。
+- **第一轮 OCR**：全屏原图、无裁剪（cropCreated=false），MLKitOCR session 创建后 detect 全屏一次，共 **34 项**；随后 `release()` 成功，`firstOcrSessionReleaseStatus=RELEASED_OK`。
+- **第一轮弹窗关键词命中**：`放置奖励/额外奖励/获得额外奖励/确定/免费/弹窗/升级` exact 0、contains 0；`奖励` contains 1（`领取奖励`，主界面常驻按钮）、`领取` contains 1（同上）；`点击挑战` exact 1、`自动` exact 1（主界面常驻）。
+- **第一轮 OCR 完整原始结果（34项）**：
+
+| # | text | confidence | bounds [left,top,right,bottom] |
+|---:|---|---:|---|
+| 0 | dX0.0 | 0.49609375 | [93,1,178,22] |
+| 1 | dY:0.0 | 0.3196614682674408 | [206,1,267,21] |
+| 2 | Y0.0 | 0.6142578125 | [392,1,467,27] |
+| 3 | Size: | 0.831250011920929 | [613,2,654,20] |
+| 4 | Prs: | 0.8388671875 | [509,3,545,24] |
+| 5 | 0.0 | 0.8489583134651184 | [552,3,577,24] |
+| 6 | Xv:0.0 | 0.44921875 | [283,4,375,23] |
+| 7 | 1.0 | 0.80859375 | [662,4,686,21] |
+| 8 | P0H | 0.54296875 | [2,6,72,20] |
+| 9 | 3.53B | 0.585156261920929 | [117,19,246,40] |
+| 10 | TO0 | 0.4596354067325592 | [344,20,392,40] |
+| 11 | 普通1-38 | 0.4407552182674408 | [264,82,437,115] |
+| 12 | VIPJ | 0.634765625 | [29,99,84,117] |
+| 13 | 领取奖励 | 0.5625 | [573,124,651,145] |
+| 14 | 强化攻击力E/5) | 0.4084201455116272 | [534,158,691,190] |
+| 15 | 励 | 0.265625 | [139,186,163,204] |
+| 16 | BJ | 0.921875 | [13,190,73,219] |
+| 17 | 150 | 0.5455729365348816 | [615,209,658,227] |
+| 18 | 点击挑战 | 0.80859375 | [317,233,404,254] |
+| 19 | 活动) | 0.5481770634651184 | [634,404,709,430] |
+| 20 | 自动 | 0.890625 | [31,696,82,718] |
+| 21 | 253.23 | 0.8860676884651184 | [283,794,432,825] |
+| 22 | 攻击力 | 0.16796875 | [181,868,264,900] |
+| 23 | 强化 | 0.33984375 | [541,875,596,905] |
+| 24 | 153.23 | 0.7942708134651184 | [182,907,285,937] |
+| 25 | O15 | 0.56640625 | [540,909,595,931] |
+| 26 | Lv.5 | 0.5751953125 | [59,923,103,944] |
+| 27 | 生命 | 0.404296875 | [182,993,238,1022] |
+| 28 | 强化 | 0.1640625 | [541,999,596,1028] |
+| 29 | 100 | 0.6302083134651184 | [182,1030,237,1060] |
+| 30 | 7 | 0.57421875 | [545,1032,589,1053] |
+| 31 | Lv.) | 0.3955078125 | [61,1046,100,1067] |
+| 32 | 角色 | 0.36328125 | [48,1235,103,1259] |
+| 33 | 召唤 | 0.22265625 | [623,1235,674,1258] |
+
+### 41.4 被动等待 60000ms 与第二轮采集
+
+- **被动等待**：第一轮 OCR session 释放完成后调用 `sleep(60000)`（result.waitBetweenMs=60000）；日志 `waited 60000ms after first OCR t=2027-01-02T04:34:17.120Z`；等待期间脚本无游戏操作、无点击、无系统设置修改、无重启、无输入任务。
+- **第二轮严格顺序**：等待结束先 `captureScreenOnce()` → 保存 → 创建第二 OCR session → 全屏 detect → 释放 → 最后才读取 `currentPackage()` / `currentActivity()`；未用任何方式绕过或伪造读取结果。
+- **第二张截图**：`p34363/main-ui-baseline-second.png`（设备端 `/storage/emulated/0/botjs/mcp/main-ui-baseline-34363-second.png`），720×1280，577808 bytes，SHA-256 `dcd8fa2a91c33505338898d0144174370873f9fa007cf10a14400272c23ed722`；`images.save` 返回 true。
+- **目视**：游戏主界面同布局；场地内骷髅消失，出现攻击闪光/受击与飘字 `153.23` 等自动战斗自然变化；无奖励/升级/系统弹窗。
+- **第二轮 OCR**：全屏原图无裁剪，MLKitOCR session 创建后 detect 全屏一次，共 **33 项**；`release()` 成功，`secondOcrSessionReleaseStatus=RELEASED_OK`；cropCreated=false。
+- **第二轮弹窗关键词命中**：`放置奖励/额外奖励/获得额外奖励/确定/免费/弹窗/升级` exact 0、contains 0；`奖励` contains 1（`领取奖励`）、`领取` contains 1（同上）；`点击挑战` exact 1、`自动` exact 1。
+- **第二轮读取无障碍依赖状态**：`currentPackage()` 成功返回 `com.ninestudio.qycs.cn`，`packageAfterError=null`；`currentActivity()` 成功返回 `com.cocos.game.AppActivity`，`activityAfterError=null`；未出现上次“无障碍服务未启动”异常。
+- **第二轮 OCR 完整原始结果（33项）**：
+
+| # | text | confidence | bounds [left,top,right,bottom] |
+|---:|---|---:|---|
+| 0 | 0:0 | 0.4388020932674408 | [237,1,262,21] |
+| 1 | dX:0.0 | 0.4505208432674408 | [90,2,179,23] |
+| 2 | dY: | 0.3151041567325592 | [201,2,230,21] |
+| 3 | Prs: | 0.8876953125 | [509,3,545,24] |
+| 4 | 0.0 | 0.8333333134651184 | [552,3,577,24] |
+| 5 | Size: | 0.8203125 | [613,3,654,20] |
+| 6 | 1.0 | 0.7890625 | [662,4,685,21] |
+| 7 | 01 | 0.404296875 | [7,6,71,21] |
+| 8 | Xv:0.0 | 0.4375 | [284,6,376,23] |
+| 9 | Yw0.0 | 0.5570312738418579 | [399,6,467,23] |
+| 10 | 3.53B | 0.632031261920929 | [117,18,245,41] |
+| 11 | 普通-8 | 0.345703125 | [264,82,441,117] |
+| 12 | VIPU | 0.6376953125 | [21,96,83,117] |
+| 13 | 领取奖励 | 0.5078125 | [573,123,655,147] |
+| 14 | 强化攻击(E5) | 0.3896484375 | [533,159,692,190] |
+| 15 | BJ | 0.9375 | [23,192,65,216] |
+| 16 | 150 | 0.70703125 | [612,206,661,229] |
+| 17 | 点击挑战 | 0.8203125 | [317,233,404,254] |
+| 18 | 活动 | 0.654296875 | [636,404,705,429] |
+| 19 | 153.23 | 0.8248698115348816 | [415,454,519,484] |
+| 20 | 自动 | 0.822265625 | [31,695,82,717] |
+| 21 | K253.23 | 0.7784598469734192 | [284,794,432,826] |
+| 22 | 强化 | 0.296875 | [541,875,596,905] |
+| 23 | 153.23 | 0.7942708134651184 | [182,907,285,937] |
+| 24 | O15 | 0.56640625 | [540,909,595,931] |
+| 25 | Lv.5 | 0.5751953125 | [59,923,103,944] |
+| 26 | 生命 | 0.404296875 | [182,993,238,1022] |
+| 27 | 强化 | 0.1640625 | [541,999,596,1028] |
+| 28 | 100 | 0.6302083134651184 | [182,1030,237,1060] |
+| 29 | 7 | 0.57421875 | [545,1032,589,1053] |
+| 30 | Lv.) | 0.3955078125 | [61,1046,100,1067] |
+| 31 | 角色 | 0.36328125 | [48,1235,103,1259] |
+| 32 | 召唤 | 0.22265625 | [623,1235,674,1258] |
+
+### 41.5 两轮差异分析（只记录观察，不认定脚本输入）
+
+- **尺寸**：两轮均 720×1280，一致。
+- **SHA-256**：first `ff5c60b4...`，second `dcd8fa2a...`，不同；`identical=false`。
+- **RGB MAE**：`15.04068504050926`（约 15.041）。
+- **像素差异比例**：任一通道有差异的像素比例 `0.4210655381944444`（42.11%）；任一通道差值>10 的像素比例 `0.2630034722222222`（26.30%）；maxChannelDiff `255`。
+- **OCR 条目数**：第一轮 34、第二轮 33。
+- **OCR 文本变化**：仅出现在自动战斗动态/OCR 波动处：如 `普通1-38`→`普通-8`、`253.23`→`K253.23`、`强化攻击力E/5)`→`强化攻击(E5)`、`VIPJ`→`VIPU`、`活动)`→`活动`、顶部调试文字如 `dX0.0`→`dX:0.0`、`dY:0.0`→`dY:`、`Y0.0`→`Yw0.0`、`TO0`/`0:0` 等；第二轮额外出现 `153.23` 飘字，第一轮 `攻击力` 独立项第二轮未单独识别。稳定项：`3.53B`、`100`、`150`、`153.23`、`15`（以 `O15` 识别）、`7`、`Lv.5`、`Lv.)`、`生命`、`强化`、`领取奖励`、`点击挑战`、`自动`、`角色`、`召唤` 等。
+- **游戏界面判定**：两轮截图为同一游戏主界面布局，无“放置奖励/额外奖励/获得额外奖励/确定/免费/弹窗”等弹窗；可见变化为自动战斗动画/敌人与飘字变化。按任务书仅记录实际观察，不把自然变化认定为脚本输入，也不宣称游戏内部状态完全不变。
+
+### 41.6 资源释放与异常记录
+
+- 第一 OCR session `RELEASED_OK`；第二 OCR session `RELEASED_OK`；release errors=[]；crop 未创建（cropCreated=false，cropRecycleStatus=NOT_CREATED）；originalCapturesRecycled=false。
+- 脚本 errors=[]；package/activity 前后异常均为 null；auto.js 自动授权无异常；主脚本 `status=MAIN_UI_READONLY_RETRY_DONE`，MCP 返回 `status=finished`、`consoleCount=103`、`consoleTruncated=false`、`resultReported=false`。
+
+### 41.7 安全计数与交付
+
+| 项目 | 数量/状态 |
+|---|---|
+| 游戏输入 | 0 |
+| 游戏点击 | 0 |
+| inputTools | 0 |
+| buttonTools.click | 0 |
+| 游戏 ADB input | 0 |
+| force-stop | 0 |
+| 清数据 | 0 |
+| 卸载 | 0 |
+| 重启 | 0 |
+| 生产代码修改 | 0 |
+| main.js 执行 | 0 |
+| 临时脚本执行 | 1 次（无重试） |
+| 自动重试/补点 | 0 |
+| 无障碍设置修改 | 0（auto.js 仅处理已授权截屏权限弹窗） |
+- 临时脚本 `phase-34363-main-ui-readonly-retry.js` 已从设备删除并核对不存在；未提交脚本、门禁辅助脚本或分析脚本到仓库。
+- 仅修改报告和 JSON 两个既有文件：报告新增本节；JSON 新增对象 `phase_34363_main_ui_readonly_retry`，revision 更新为 `3.4.36.3`，历史 30 个阶段对象逐字段保持原样。
+
+### 41.8 结论与停止状态
+
+- 采集通过：两轮截图均成功且 720×1280；两轮 OCR 均完成（34/33 项）；两个 OCR session 均成功释放；60000ms 等待完成；前后设备状态（ADB top、dumpsys accessibility）与七文件锁完整；零游戏输入/零点击；GitHub 归档待提交后见 Compare。
+- 执行完成后已停止设备操作；等待 ChatGPT 审核，不自行进入下一阶段。

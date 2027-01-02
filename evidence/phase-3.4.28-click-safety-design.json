@@ -1,12 +1,12 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.36.2",
-  "revision_name": "环境恢复（Bot.js 无障碍重新启用 + 现有游戏任务切回前台）",
-  "previous_revision": "3.4.36.1",
-  "previous_revision_name": "主界面只读基线采集环境异常安全停止（零游戏输入证据归档）",
-  "previous_status": "BLOCKED_SAFE_STOP_ZERO_GAME_INPUT_EVIDENCE_ARCHIVED",
+  "revision": "3.4.36.3",
+  "revision_name": "主界面只读采集重试（60秒被动等待与两轮截图/OCR，零游戏输入）",
+  "previous_revision": "3.4.36.2",
+  "previous_revision_name": "环境恢复（Bot.js 无障碍重新启用 + 现有游戏任务切回前台）",
+  "previous_status": "ENVIRONMENT_RECOVERY_PASS",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "ENVIRONMENT_RECOVERY_PASS",
+  "status": "MAIN_UI_READONLY_RETRY_PASS",
   "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T12:27:43+08:00",
+  "generated_at": "2027-01-02T12:35:31+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -11033,5 +11033,1526 @@
       "failure_or_exception": null
     },
     "conclusion": "Phase 3.4.36.2 环境恢复完成：Bot.js 无障碍服务已通过系统设置重新启用，并已在 dumpsys accessibility 中进入 Enabled services 与 Bound services（AutoJs6 保持启用）；现有游戏任务通过正常 Activity 前台切换回到前台（LaunchState HOT，原任务 t405 未重建，未 force-stop/清数据/卸载/重启）；ADB top=com.ninestudio.qycs.cn/com.cocos.game.AppActivity，恢复后游戏主界面截图确认主界面存在且无弹窗；七个生产文件 SHA-256 与锁检查前后一致。恢复后已停止设备操作。本阶段仅为环境恢复通过，不代表 Phase 3.4.36 只读采集通过；未重新执行 Phase 3.4.36 采集脚本，等待后续授权。"
+  },
+  "phase_34363_main_ui_readonly_retry": {
+    "phase": "3.4.36.3",
+    "name": "主界面只读采集重试（等待5000ms→第一轮截图+OCR→被动等待60000ms→先第二轮截图+OCR→再读取package/activity）",
+    "status": "PASS",
+    "verdict": "MAIN_UI_READONLY_RETRY_PASS",
+    "baseline_head": "79041021c3acaf37823460e654d78be7f7a65226",
+    "authorization_scope": {
+      "phase": "3.4.36.3",
+      "one_temporary_readonly_script_run_authorized": true,
+      "auto_js_screenshot_authorization_authorized": true,
+      "captureScreenOnce_authorized": true,
+      "mlkit_ocr_authorized": true,
+      "passive_wait_60000ms_authorized": true,
+      "adb_readonly_queries_authorized": true,
+      "adb_screenshots_authorized": true,
+      "game_input_authorized": false,
+      "game_click_authorized": false,
+      "inputTools_authorized": false,
+      "buttonTools_click_authorized": false,
+      "adb_input_to_game_authorized": false,
+      "force_stop_clear_data_uninstall_restart_authorized": false,
+      "modify_accessibility_settings_authorized": false,
+      "production_code_modification_authorized": false,
+      "run_main_js_authorized": false,
+      "auto_retry_after_failure_authorized": false
+    },
+    "execution": {
+      "tool": "MCP engines/run_file",
+      "execution_id": 12,
+      "script_execution_id": 12,
+      "name": "phase-34363-main-ui-readonly-retry.js",
+      "engine": "rhino",
+      "status": "finished",
+      "duration_ms": 85147,
+      "console_start_ms": 1798864379610,
+      "console_end_ms": 1798864464065,
+      "console_start_local": "2027-01-02T12:32:59.610+08:00",
+      "console_end_local": "2027-01-02T12:34:24.065+08:00",
+      "script_start_utc": "2027-01-02T04:32:59.672Z",
+      "script_end_utc": "2027-01-02T04:34:24.036Z",
+      "script_start_local": "2027-01-02T12:32:59.672+08:00",
+      "script_end_local": "2027-01-02T12:34:24.036+08:00",
+      "temporary_script_execution_count": 1,
+      "auto_retry_performed": false,
+      "temporary_script_deleted_from_device": true,
+      "workspace_script_not_committed": true
+    },
+    "gate": {
+      "pre": {
+        "phase": "3.4.36.3-pre",
+        "generated_at": "2027-01-02T12:32:25.6910410+08:00",
+        "gate_pass": true,
+        "all_seven_match": true,
+        "lock_check": {
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+          "assignment_PREFLIGHT_ONLY_true_count": 1,
+          "assignment_PREFLIGHT_ONLY_false_count": 0,
+          "inputTools_call_count": 1,
+          "comparison_not_equal_lines": [
+            "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+          ]
+        },
+        "top_resumed_activity": "topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}\n  ResumedActivity: ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+        "top_matches_game": true,
+        "accessibility_botjs_enabled": true,
+        "accessibility_autojs_enabled": true,
+        "accessibility_botjs_bound": true,
+        "accessibility_autojs_bound": true
+      },
+      "post": {
+        "phase": "3.4.36.3-post",
+        "generated_at": "2027-01-02T12:34:32.3733011+08:00",
+        "gate_pass": true,
+        "all_seven_match": true,
+        "lock_check": {
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+          "assignment_PREFLIGHT_ONLY_true_count": 1,
+          "assignment_PREFLIGHT_ONLY_false_count": 0,
+          "inputTools_call_count": 1,
+          "comparison_not_equal_lines": [
+            "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+          ]
+        },
+        "top_resumed_activity": "topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}\n  ResumedActivity: ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+        "top_matches_game": true,
+        "accessibility_botjs_enabled": true,
+        "accessibility_autojs_enabled": true,
+        "accessibility_botjs_bound": true,
+        "accessibility_autojs_bound": true
+      },
+      "seven_files_sha256": {
+        "main.js": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+        "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+        "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      },
+      "all_seven_unchanged": true,
+      "gate_scope_note": "前后门禁 PASS 仅表示七文件 SHA-256、main.js 安全锁、前台游戏 Activity 与无障碍启用/绑定状态检查通过。",
+      "note": "首次本地前门禁脚本因 Bound services 显示为 label=Bot.js 而误用 BotJs|org.botjs 匹配导致门禁失败，未推送或运行脚本；修正本地匹配规则后重跑前门禁 PASS，才推送并执行一次脚本。"
+    },
+    "before": {
+      "adb_top_workspace": "p34363/adb-top-before.txt",
+      "adb_top_resumed_activity": "topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}\n  ResumedActivity: ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+      "dumpsys_accessibility_workspace": "p34363/dumpsys-accessibility-before.txt",
+      "accessibility_botjs_enabled": true,
+      "accessibility_botjs_bound": true,
+      "accessibility_autojs_enabled": true,
+      "accessibility_autojs_bound": true,
+      "binding_services_empty": true,
+      "crashed_services_empty": true,
+      "adb_pre_ui": {
+        "workspace": "p34363/pre-ui.png",
+        "width": 720,
+        "height": 1280,
+        "bytes": 574657,
+        "sha256": "a4babf8897c3b4b33e62eb30eb6c217a0ab0ce815d811d9edbe467ee0cc6614f"
+      }
+    },
+    "run": {
+      "package_before": "com.ninestudio.qycs.cn",
+      "activity_before": "com.cocos.game.AppActivity",
+      "package_before_error": null,
+      "activity_before_error": null,
+      "wait_before_first_ms": 5000,
+      "permission_result": true,
+      "first": {
+        "attempted": true,
+        "capture_ok": true,
+        "width": 720,
+        "height": 1280,
+        "device_path": "/storage/emulated/0/botjs/mcp/main-ui-baseline-34363-first.png",
+        "workspace": "p34363/main-ui-baseline-first.png",
+        "bytes": 588729,
+        "sha256": "ff5c60b4b2b59bcba2221ed4a56f59c7d42830903de2fd9b4fc6591b3cff3843",
+        "save_result": true,
+        "error": null
+      },
+      "ocr_first": {
+        "attempted": true,
+        "mode": "full_capture_no_crop",
+        "result_count": 34,
+        "raw_results": [
+          {
+            "index": 0,
+            "text": "dX0.0",
+            "confidence": 0.49609375,
+            "bounds": {
+              "left": 93,
+              "top": 1,
+              "right": 178,
+              "bottom": 22
+            }
+          },
+          {
+            "index": 1,
+            "text": "dY:0.0",
+            "confidence": 0.3196614682674408,
+            "bounds": {
+              "left": 206,
+              "top": 1,
+              "right": 267,
+              "bottom": 21
+            }
+          },
+          {
+            "index": 2,
+            "text": "Y0.0",
+            "confidence": 0.6142578125,
+            "bounds": {
+              "left": 392,
+              "top": 1,
+              "right": 467,
+              "bottom": 27
+            }
+          },
+          {
+            "index": 3,
+            "text": "Size:",
+            "confidence": 0.831250011920929,
+            "bounds": {
+              "left": 613,
+              "top": 2,
+              "right": 654,
+              "bottom": 20
+            }
+          },
+          {
+            "index": 4,
+            "text": "Prs:",
+            "confidence": 0.8388671875,
+            "bounds": {
+              "left": 509,
+              "top": 3,
+              "right": 545,
+              "bottom": 24
+            }
+          },
+          {
+            "index": 5,
+            "text": "0.0",
+            "confidence": 0.8489583134651184,
+            "bounds": {
+              "left": 552,
+              "top": 3,
+              "right": 577,
+              "bottom": 24
+            }
+          },
+          {
+            "index": 6,
+            "text": "Xv:0.0",
+            "confidence": 0.44921875,
+            "bounds": {
+              "left": 283,
+              "top": 4,
+              "right": 375,
+              "bottom": 23
+            }
+          },
+          {
+            "index": 7,
+            "text": "1.0",
+            "confidence": 0.80859375,
+            "bounds": {
+              "left": 662,
+              "top": 4,
+              "right": 686,
+              "bottom": 21
+            }
+          },
+          {
+            "index": 8,
+            "text": "P0H",
+            "confidence": 0.54296875,
+            "bounds": {
+              "left": 2,
+              "top": 6,
+              "right": 72,
+              "bottom": 20
+            }
+          },
+          {
+            "index": 9,
+            "text": "3.53B",
+            "confidence": 0.585156261920929,
+            "bounds": {
+              "left": 117,
+              "top": 19,
+              "right": 246,
+              "bottom": 40
+            }
+          },
+          {
+            "index": 10,
+            "text": "TO0",
+            "confidence": 0.4596354067325592,
+            "bounds": {
+              "left": 344,
+              "top": 20,
+              "right": 392,
+              "bottom": 40
+            }
+          },
+          {
+            "index": 11,
+            "text": "普通1-38",
+            "confidence": 0.4407552182674408,
+            "bounds": {
+              "left": 264,
+              "top": 82,
+              "right": 437,
+              "bottom": 115
+            }
+          },
+          {
+            "index": 12,
+            "text": "VIPJ",
+            "confidence": 0.634765625,
+            "bounds": {
+              "left": 29,
+              "top": 99,
+              "right": 84,
+              "bottom": 117
+            }
+          },
+          {
+            "index": 13,
+            "text": "领取奖励",
+            "confidence": 0.5625,
+            "bounds": {
+              "left": 573,
+              "top": 124,
+              "right": 651,
+              "bottom": 145
+            }
+          },
+          {
+            "index": 14,
+            "text": "强化攻击力E/5)",
+            "confidence": 0.4084201455116272,
+            "bounds": {
+              "left": 534,
+              "top": 158,
+              "right": 691,
+              "bottom": 190
+            }
+          },
+          {
+            "index": 15,
+            "text": "励",
+            "confidence": 0.265625,
+            "bounds": {
+              "left": 139,
+              "top": 186,
+              "right": 163,
+              "bottom": 204
+            }
+          },
+          {
+            "index": 16,
+            "text": "BJ",
+            "confidence": 0.921875,
+            "bounds": {
+              "left": 13,
+              "top": 190,
+              "right": 73,
+              "bottom": 219
+            }
+          },
+          {
+            "index": 17,
+            "text": "150",
+            "confidence": 0.5455729365348816,
+            "bounds": {
+              "left": 615,
+              "top": 209,
+              "right": 658,
+              "bottom": 227
+            }
+          },
+          {
+            "index": 18,
+            "text": "点击挑战",
+            "confidence": 0.80859375,
+            "bounds": {
+              "left": 317,
+              "top": 233,
+              "right": 404,
+              "bottom": 254
+            }
+          },
+          {
+            "index": 19,
+            "text": "活动)",
+            "confidence": 0.5481770634651184,
+            "bounds": {
+              "left": 634,
+              "top": 404,
+              "right": 709,
+              "bottom": 430
+            }
+          },
+          {
+            "index": 20,
+            "text": "自动",
+            "confidence": 0.890625,
+            "bounds": {
+              "left": 31,
+              "top": 696,
+              "right": 82,
+              "bottom": 718
+            }
+          },
+          {
+            "index": 21,
+            "text": "253.23",
+            "confidence": 0.8860676884651184,
+            "bounds": {
+              "left": 283,
+              "top": 794,
+              "right": 432,
+              "bottom": 825
+            }
+          },
+          {
+            "index": 22,
+            "text": "攻击力",
+            "confidence": 0.16796875,
+            "bounds": {
+              "left": 181,
+              "top": 868,
+              "right": 264,
+              "bottom": 900
+            }
+          },
+          {
+            "index": 23,
+            "text": "强化",
+            "confidence": 0.33984375,
+            "bounds": {
+              "left": 541,
+              "top": 875,
+              "right": 596,
+              "bottom": 905
+            }
+          },
+          {
+            "index": 24,
+            "text": "153.23",
+            "confidence": 0.7942708134651184,
+            "bounds": {
+              "left": 182,
+              "top": 907,
+              "right": 285,
+              "bottom": 937
+            }
+          },
+          {
+            "index": 25,
+            "text": "O15",
+            "confidence": 0.56640625,
+            "bounds": {
+              "left": 540,
+              "top": 909,
+              "right": 595,
+              "bottom": 931
+            }
+          },
+          {
+            "index": 26,
+            "text": "Lv.5",
+            "confidence": 0.5751953125,
+            "bounds": {
+              "left": 59,
+              "top": 923,
+              "right": 103,
+              "bottom": 944
+            }
+          },
+          {
+            "index": 27,
+            "text": "生命",
+            "confidence": 0.404296875,
+            "bounds": {
+              "left": 182,
+              "top": 993,
+              "right": 238,
+              "bottom": 1022
+            }
+          },
+          {
+            "index": 28,
+            "text": "强化",
+            "confidence": 0.1640625,
+            "bounds": {
+              "left": 541,
+              "top": 999,
+              "right": 596,
+              "bottom": 1028
+            }
+          },
+          {
+            "index": 29,
+            "text": "100",
+            "confidence": 0.6302083134651184,
+            "bounds": {
+              "left": 182,
+              "top": 1030,
+              "right": 237,
+              "bottom": 1060
+            }
+          },
+          {
+            "index": 30,
+            "text": "7",
+            "confidence": 0.57421875,
+            "bounds": {
+              "left": 545,
+              "top": 1032,
+              "right": 589,
+              "bottom": 1053
+            }
+          },
+          {
+            "index": 31,
+            "text": "Lv.)",
+            "confidence": 0.3955078125,
+            "bounds": {
+              "left": 61,
+              "top": 1046,
+              "right": 100,
+              "bottom": 1067
+            }
+          },
+          {
+            "index": 32,
+            "text": "角色",
+            "confidence": 0.36328125,
+            "bounds": {
+              "left": 48,
+              "top": 1235,
+              "right": 103,
+              "bottom": 1259
+            }
+          },
+          {
+            "index": 33,
+            "text": "召唤",
+            "confidence": 0.22265625,
+            "bounds": {
+              "left": 623,
+              "top": 1235,
+              "right": 674,
+              "bottom": 1258
+            }
+          }
+        ],
+        "possible_dialog_keywords": {
+          "放置奖励": {
+            "exact": [],
+            "contains": []
+          },
+          "额外奖励": {
+            "exact": [],
+            "contains": []
+          },
+          "获得额外奖励": {
+            "exact": [],
+            "contains": []
+          },
+          "确定": {
+            "exact": [],
+            "contains": []
+          },
+          "免费": {
+            "exact": [],
+            "contains": []
+          },
+          "弹窗": {
+            "exact": [],
+            "contains": []
+          },
+          "奖励": {
+            "exact": [],
+            "contains": [
+              {
+                "index": 13,
+                "text": "领取奖励",
+                "confidence": 0.5625,
+                "bounds": {
+                  "left": 573,
+                  "top": 124,
+                  "right": 651,
+                  "bottom": 145
+                }
+              }
+            ]
+          },
+          "升级": {
+            "exact": [],
+            "contains": []
+          },
+          "领取": {
+            "exact": [],
+            "contains": [
+              {
+                "index": 13,
+                "text": "领取奖励",
+                "confidence": 0.5625,
+                "bounds": {
+                  "left": 573,
+                  "top": 124,
+                  "right": 651,
+                  "bottom": 145
+                }
+              }
+            ]
+          },
+          "点击挑战": {
+            "exact": [
+              {
+                "index": 18,
+                "text": "点击挑战",
+                "confidence": 0.80859375,
+                "bounds": {
+                  "left": 317,
+                  "top": 233,
+                  "right": 404,
+                  "bottom": 254
+                }
+              }
+            ],
+            "contains": [
+              {
+                "index": 18,
+                "text": "点击挑战",
+                "confidence": 0.80859375,
+                "bounds": {
+                  "left": 317,
+                  "top": 233,
+                  "right": 404,
+                  "bottom": 254
+                }
+              }
+            ]
+          },
+          "自动": {
+            "exact": [
+              {
+                "index": 20,
+                "text": "自动",
+                "confidence": 0.890625,
+                "bounds": {
+                  "left": 31,
+                  "top": 696,
+                  "right": 82,
+                  "bottom": 718
+                }
+              }
+            ],
+            "contains": [
+              {
+                "index": 20,
+                "text": "自动",
+                "confidence": 0.890625,
+                "bounds": {
+                  "left": 31,
+                  "top": 696,
+                  "right": 82,
+                  "bottom": 718
+                }
+              }
+            ]
+          }
+        },
+        "resource_keywords": {
+          "金币": [],
+          "攻击力": [
+            {
+              "index": 14,
+              "text": "强化攻击力E/5)",
+              "confidence": 0.4084201455116272,
+              "bounds": {
+                "left": 534,
+                "top": 158,
+                "right": 691,
+                "bottom": 190
+              }
+            },
+            {
+              "index": 22,
+              "text": "攻击力",
+              "confidence": 0.16796875,
+              "bounds": {
+                "left": 181,
+                "top": 868,
+                "right": 264,
+                "bottom": 900
+              }
+            }
+          ],
+          "生命": [
+            {
+              "index": 27,
+              "text": "生命",
+              "confidence": 0.404296875,
+              "bounds": {
+                "left": 182,
+                "top": 993,
+                "right": 238,
+                "bottom": 1022
+              }
+            }
+          ],
+          "强化": [
+            {
+              "index": 14,
+              "text": "强化攻击力E/5)",
+              "confidence": 0.4084201455116272,
+              "bounds": {
+                "left": 534,
+                "top": 158,
+                "right": 691,
+                "bottom": 190
+              }
+            },
+            {
+              "index": 23,
+              "text": "强化",
+              "confidence": 0.33984375,
+              "bounds": {
+                "left": 541,
+                "top": 875,
+                "right": 596,
+                "bottom": 905
+              }
+            },
+            {
+              "index": 28,
+              "text": "强化",
+              "confidence": 0.1640625,
+              "bounds": {
+                "left": 541,
+                "top": 999,
+                "right": 596,
+                "bottom": 1028
+              }
+            }
+          ],
+          "A": [],
+          "Lv": [
+            {
+              "index": 26,
+              "text": "Lv.5",
+              "confidence": 0.5751953125,
+              "bounds": {
+                "left": 59,
+                "top": 923,
+                "right": 103,
+                "bottom": 944
+              }
+            },
+            {
+              "index": 31,
+              "text": "Lv.)",
+              "confidence": 0.3955078125,
+              "bounds": {
+                "left": 61,
+                "top": 1046,
+                "right": 100,
+                "bottom": 1067
+              }
+            }
+          ],
+          "级": [],
+          "万": [],
+          "经验": [],
+          "钻石": []
+        },
+        "error": null
+      },
+      "wait_between_ms": 60000,
+      "second": {
+        "attempted": true,
+        "capture_ok": true,
+        "width": 720,
+        "height": 1280,
+        "device_path": "/storage/emulated/0/botjs/mcp/main-ui-baseline-34363-second.png",
+        "workspace": "p34363/main-ui-baseline-second.png",
+        "bytes": 577808,
+        "sha256": "dcd8fa2a91c33505338898d0144174370873f9fa007cf10a14400272c23ed722",
+        "save_result": true,
+        "error": null
+      },
+      "ocr_second": {
+        "attempted": true,
+        "mode": "full_capture_no_crop",
+        "result_count": 33,
+        "raw_results": [
+          {
+            "index": 0,
+            "text": "0:0",
+            "confidence": 0.4388020932674408,
+            "bounds": {
+              "left": 237,
+              "top": 1,
+              "right": 262,
+              "bottom": 21
+            }
+          },
+          {
+            "index": 1,
+            "text": "dX:0.0",
+            "confidence": 0.4505208432674408,
+            "bounds": {
+              "left": 90,
+              "top": 2,
+              "right": 179,
+              "bottom": 23
+            }
+          },
+          {
+            "index": 2,
+            "text": "dY:",
+            "confidence": 0.3151041567325592,
+            "bounds": {
+              "left": 201,
+              "top": 2,
+              "right": 230,
+              "bottom": 21
+            }
+          },
+          {
+            "index": 3,
+            "text": "Prs:",
+            "confidence": 0.8876953125,
+            "bounds": {
+              "left": 509,
+              "top": 3,
+              "right": 545,
+              "bottom": 24
+            }
+          },
+          {
+            "index": 4,
+            "text": "0.0",
+            "confidence": 0.8333333134651184,
+            "bounds": {
+              "left": 552,
+              "top": 3,
+              "right": 577,
+              "bottom": 24
+            }
+          },
+          {
+            "index": 5,
+            "text": "Size:",
+            "confidence": 0.8203125,
+            "bounds": {
+              "left": 613,
+              "top": 3,
+              "right": 654,
+              "bottom": 20
+            }
+          },
+          {
+            "index": 6,
+            "text": "1.0",
+            "confidence": 0.7890625,
+            "bounds": {
+              "left": 662,
+              "top": 4,
+              "right": 685,
+              "bottom": 21
+            }
+          },
+          {
+            "index": 7,
+            "text": "01",
+            "confidence": 0.404296875,
+            "bounds": {
+              "left": 7,
+              "top": 6,
+              "right": 71,
+              "bottom": 21
+            }
+          },
+          {
+            "index": 8,
+            "text": "Xv:0.0",
+            "confidence": 0.4375,
+            "bounds": {
+              "left": 284,
+              "top": 6,
+              "right": 376,
+              "bottom": 23
+            }
+          },
+          {
+            "index": 9,
+            "text": "Yw0.0",
+            "confidence": 0.5570312738418579,
+            "bounds": {
+              "left": 399,
+              "top": 6,
+              "right": 467,
+              "bottom": 23
+            }
+          },
+          {
+            "index": 10,
+            "text": "3.53B",
+            "confidence": 0.632031261920929,
+            "bounds": {
+              "left": 117,
+              "top": 18,
+              "right": 245,
+              "bottom": 41
+            }
+          },
+          {
+            "index": 11,
+            "text": "普通-8",
+            "confidence": 0.345703125,
+            "bounds": {
+              "left": 264,
+              "top": 82,
+              "right": 441,
+              "bottom": 117
+            }
+          },
+          {
+            "index": 12,
+            "text": "VIPU",
+            "confidence": 0.6376953125,
+            "bounds": {
+              "left": 21,
+              "top": 96,
+              "right": 83,
+              "bottom": 117
+            }
+          },
+          {
+            "index": 13,
+            "text": "领取奖励",
+            "confidence": 0.5078125,
+            "bounds": {
+              "left": 573,
+              "top": 123,
+              "right": 655,
+              "bottom": 147
+            }
+          },
+          {
+            "index": 14,
+            "text": "强化攻击(E5)",
+            "confidence": 0.3896484375,
+            "bounds": {
+              "left": 533,
+              "top": 159,
+              "right": 692,
+              "bottom": 190
+            }
+          },
+          {
+            "index": 15,
+            "text": "BJ",
+            "confidence": 0.9375,
+            "bounds": {
+              "left": 23,
+              "top": 192,
+              "right": 65,
+              "bottom": 216
+            }
+          },
+          {
+            "index": 16,
+            "text": "150",
+            "confidence": 0.70703125,
+            "bounds": {
+              "left": 612,
+              "top": 206,
+              "right": 661,
+              "bottom": 229
+            }
+          },
+          {
+            "index": 17,
+            "text": "点击挑战",
+            "confidence": 0.8203125,
+            "bounds": {
+              "left": 317,
+              "top": 233,
+              "right": 404,
+              "bottom": 254
+            }
+          },
+          {
+            "index": 18,
+            "text": "活动",
+            "confidence": 0.654296875,
+            "bounds": {
+              "left": 636,
+              "top": 404,
+              "right": 705,
+              "bottom": 429
+            }
+          },
+          {
+            "index": 19,
+            "text": "153.23",
+            "confidence": 0.8248698115348816,
+            "bounds": {
+              "left": 415,
+              "top": 454,
+              "right": 519,
+              "bottom": 484
+            }
+          },
+          {
+            "index": 20,
+            "text": "自动",
+            "confidence": 0.822265625,
+            "bounds": {
+              "left": 31,
+              "top": 695,
+              "right": 82,
+              "bottom": 717
+            }
+          },
+          {
+            "index": 21,
+            "text": "K253.23",
+            "confidence": 0.7784598469734192,
+            "bounds": {
+              "left": 284,
+              "top": 794,
+              "right": 432,
+              "bottom": 826
+            }
+          },
+          {
+            "index": 22,
+            "text": "强化",
+            "confidence": 0.296875,
+            "bounds": {
+              "left": 541,
+              "top": 875,
+              "right": 596,
+              "bottom": 905
+            }
+          },
+          {
+            "index": 23,
+            "text": "153.23",
+            "confidence": 0.7942708134651184,
+            "bounds": {
+              "left": 182,
+              "top": 907,
+              "right": 285,
+              "bottom": 937
+            }
+          },
+          {
+            "index": 24,
+            "text": "O15",
+            "confidence": 0.56640625,
+            "bounds": {
+              "left": 540,
+              "top": 909,
+              "right": 595,
+              "bottom": 931
+            }
+          },
+          {
+            "index": 25,
+            "text": "Lv.5",
+            "confidence": 0.5751953125,
+            "bounds": {
+              "left": 59,
+              "top": 923,
+              "right": 103,
+              "bottom": 944
+            }
+          },
+          {
+            "index": 26,
+            "text": "生命",
+            "confidence": 0.404296875,
+            "bounds": {
+              "left": 182,
+              "top": 993,
+              "right": 238,
+              "bottom": 1022
+            }
+          },
+          {
+            "index": 27,
+            "text": "强化",
+            "confidence": 0.1640625,
+            "bounds": {
+              "left": 541,
+              "top": 999,
+              "right": 596,
+              "bottom": 1028
+            }
+          },
+          {
+            "index": 28,
+            "text": "100",
+            "confidence": 0.6302083134651184,
+            "bounds": {
+              "left": 182,
+              "top": 1030,
+              "right": 237,
+              "bottom": 1060
+            }
+          },
+          {
+            "index": 29,
+            "text": "7",
+            "confidence": 0.57421875,
+            "bounds": {
+              "left": 545,
+              "top": 1032,
+              "right": 589,
+              "bottom": 1053
+            }
+          },
+          {
+            "index": 30,
+            "text": "Lv.)",
+            "confidence": 0.3955078125,
+            "bounds": {
+              "left": 61,
+              "top": 1046,
+              "right": 100,
+              "bottom": 1067
+            }
+          },
+          {
+            "index": 31,
+            "text": "角色",
+            "confidence": 0.36328125,
+            "bounds": {
+              "left": 48,
+              "top": 1235,
+              "right": 103,
+              "bottom": 1259
+            }
+          },
+          {
+            "index": 32,
+            "text": "召唤",
+            "confidence": 0.22265625,
+            "bounds": {
+              "left": 623,
+              "top": 1235,
+              "right": 674,
+              "bottom": 1258
+            }
+          }
+        ],
+        "possible_dialog_keywords": {
+          "放置奖励": {
+            "exact": [],
+            "contains": []
+          },
+          "额外奖励": {
+            "exact": [],
+            "contains": []
+          },
+          "获得额外奖励": {
+            "exact": [],
+            "contains": []
+          },
+          "确定": {
+            "exact": [],
+            "contains": []
+          },
+          "免费": {
+            "exact": [],
+            "contains": []
+          },
+          "弹窗": {
+            "exact": [],
+            "contains": []
+          },
+          "奖励": {
+            "exact": [],
+            "contains": [
+              {
+                "index": 13,
+                "text": "领取奖励",
+                "confidence": 0.5078125,
+                "bounds": {
+                  "left": 573,
+                  "top": 123,
+                  "right": 655,
+                  "bottom": 147
+                }
+              }
+            ]
+          },
+          "升级": {
+            "exact": [],
+            "contains": []
+          },
+          "领取": {
+            "exact": [],
+            "contains": [
+              {
+                "index": 13,
+                "text": "领取奖励",
+                "confidence": 0.5078125,
+                "bounds": {
+                  "left": 573,
+                  "top": 123,
+                  "right": 655,
+                  "bottom": 147
+                }
+              }
+            ]
+          },
+          "点击挑战": {
+            "exact": [
+              {
+                "index": 17,
+                "text": "点击挑战",
+                "confidence": 0.8203125,
+                "bounds": {
+                  "left": 317,
+                  "top": 233,
+                  "right": 404,
+                  "bottom": 254
+                }
+              }
+            ],
+            "contains": [
+              {
+                "index": 17,
+                "text": "点击挑战",
+                "confidence": 0.8203125,
+                "bounds": {
+                  "left": 317,
+                  "top": 233,
+                  "right": 404,
+                  "bottom": 254
+                }
+              }
+            ]
+          },
+          "自动": {
+            "exact": [
+              {
+                "index": 20,
+                "text": "自动",
+                "confidence": 0.822265625,
+                "bounds": {
+                  "left": 31,
+                  "top": 695,
+                  "right": 82,
+                  "bottom": 717
+                }
+              }
+            ],
+            "contains": [
+              {
+                "index": 20,
+                "text": "自动",
+                "confidence": 0.822265625,
+                "bounds": {
+                  "left": 31,
+                  "top": 695,
+                  "right": 82,
+                  "bottom": 717
+                }
+              }
+            ]
+          }
+        },
+        "resource_keywords": {
+          "金币": [],
+          "攻击力": [],
+          "生命": [
+            {
+              "index": 26,
+              "text": "生命",
+              "confidence": 0.404296875,
+              "bounds": {
+                "left": 182,
+                "top": 993,
+                "right": 238,
+                "bottom": 1022
+              }
+            }
+          ],
+          "强化": [
+            {
+              "index": 14,
+              "text": "强化攻击(E5)",
+              "confidence": 0.3896484375,
+              "bounds": {
+                "left": 533,
+                "top": 159,
+                "right": 692,
+                "bottom": 190
+              }
+            },
+            {
+              "index": 22,
+              "text": "强化",
+              "confidence": 0.296875,
+              "bounds": {
+                "left": 541,
+                "top": 875,
+                "right": 596,
+                "bottom": 905
+              }
+            },
+            {
+              "index": 27,
+              "text": "强化",
+              "confidence": 0.1640625,
+              "bounds": {
+                "left": 541,
+                "top": 999,
+                "right": 596,
+                "bottom": 1028
+              }
+            }
+          ],
+          "A": [],
+          "Lv": [
+            {
+              "index": 25,
+              "text": "Lv.5",
+              "confidence": 0.5751953125,
+              "bounds": {
+                "left": 59,
+                "top": 923,
+                "right": 103,
+                "bottom": 944
+              }
+            },
+            {
+              "index": 30,
+              "text": "Lv.)",
+              "confidence": 0.3955078125,
+              "bounds": {
+                "left": 61,
+                "top": 1046,
+                "right": 100,
+                "bottom": 1067
+              }
+            }
+          ],
+          "级": [],
+          "万": [],
+          "经验": [],
+          "钻石": []
+        },
+        "error": null
+      },
+      "package_after": "com.ninestudio.qycs.cn",
+      "activity_after": "com.cocos.game.AppActivity",
+      "package_after_error": null,
+      "activity_after_error": null,
+      "final_status": "MAIN_UI_READONLY_RETRY_DONE",
+      "errors": [],
+      "source_order_confirmation": "第二轮严格按 captureScreenOnce→保存→OCR→释放OCR session→currentPackage→currentActivity 顺序执行；两者分别 try/catch，无异常。",
+      "ocr_first_session_release_status": "RELEASED_OK",
+      "ocr_second_session_release_status": "RELEASED_OK",
+      "crop_created": false,
+      "crop_recycle_status": "NOT_CREATED",
+      "original_captures_recycled": false,
+      "release_errors": []
+    },
+    "after": {
+      "adb_top_workspace": "p34363/adb-top-after.txt",
+      "adb_top_resumed_activity": "topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}\n  ResumedActivity: ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+      "dumpsys_accessibility_workspace": "p34363/dumpsys-accessibility-after.txt",
+      "accessibility_botjs_enabled": true,
+      "accessibility_botjs_bound": true,
+      "accessibility_autojs_enabled": true,
+      "accessibility_autojs_bound": true,
+      "binding_services_empty": true,
+      "crashed_services_empty": true,
+      "adb_post_ui": {
+        "workspace": "p34363/post-ui.png",
+        "width": 720,
+        "height": 1280,
+        "bytes": 581651,
+        "sha256": "a398dbfd091b119cc8eb12c805bc61c0f4574da2c3fe12378b99a78e4f3e27e5"
+      },
+      "mid_wait_sampling_optional": "未采集（可选，未影响主脚本；前后状态完整）。"
+    },
+    "image_diff_analysis": {
+      "sizes_match": true,
+      "size": [
+        720,
+        1280
+      ],
+      "sha256_first": "ff5c60b4b2b59bcba2221ed4a56f59c7d42830903de2fd9b4fc6591b3cff3843",
+      "sha256_second": "dcd8fa2a91c33505338898d0144174370873f9fa007cf10a14400272c23ed722",
+      "identical": false,
+      "rgb_mae": 15.04068504050926,
+      "changed_pixel_ratio_any_diff": 0.4210655381944444,
+      "changed_pixel_ratio_gt10": 0.2630034722222222,
+      "max_channel_diff": 255,
+      "ocr_first_count": 34,
+      "ocr_second_count": 33,
+      "ocr_only_first": [
+        "253.23",
+        "P0H",
+        "TO0",
+        "VIPJ",
+        "Y0.0",
+        "dX0.0",
+        "dY:0.0",
+        "励",
+        "强化攻击力E/5)",
+        "攻击力",
+        "普通1-38",
+        "活动)"
+      ],
+      "ocr_only_second": [
+        "01",
+        "0:0",
+        "153.23",
+        "K253.23",
+        "VIPU",
+        "Yw0.0",
+        "dX:0.0",
+        "dY:",
+        "强化攻击(E5)",
+        "普通-8",
+        "活动"
+      ],
+      "dialog_keywords_summary": {
+        "first": {
+          "放置奖励": {
+            "exact": 0,
+            "contains": 0
+          },
+          "额外奖励": {
+            "exact": 0,
+            "contains": 0
+          },
+          "获得额外奖励": {
+            "exact": 0,
+            "contains": 0
+          },
+          "确定": {
+            "exact": 0,
+            "contains": 0
+          },
+          "免费": {
+            "exact": 0,
+            "contains": 0
+          },
+          "弹窗": {
+            "exact": 0,
+            "contains": 0
+          },
+          "奖励": {
+            "exact": 0,
+            "contains": 1
+          },
+          "升级": {
+            "exact": 0,
+            "contains": 0
+          },
+          "领取": {
+            "exact": 0,
+            "contains": 1
+          },
+          "点击挑战": {
+            "exact": 1,
+            "contains": 1
+          },
+          "自动": {
+            "exact": 1,
+            "contains": 1
+          }
+        },
+        "second": {
+          "放置奖励": {
+            "exact": 0,
+            "contains": 0
+          },
+          "额外奖励": {
+            "exact": 0,
+            "contains": 0
+          },
+          "获得额外奖励": {
+            "exact": 0,
+            "contains": 0
+          },
+          "确定": {
+            "exact": 0,
+            "contains": 0
+          },
+          "免费": {
+            "exact": 0,
+            "contains": 0
+          },
+          "弹窗": {
+            "exact": 0,
+            "contains": 0
+          },
+          "奖励": {
+            "exact": 0,
+            "contains": 1
+          },
+          "升级": {
+            "exact": 0,
+            "contains": 0
+          },
+          "领取": {
+            "exact": 0,
+            "contains": 1
+          },
+          "点击挑战": {
+            "exact": 1,
+            "contains": 1
+          },
+          "自动": {
+            "exact": 1,
+            "contains": 1
+          }
+        }
+      },
+      "visual_assessment": {
+        "first": "游戏主界面：顶部调试/资源条、头像VIP1、3.53B、100、普通1-3、角色与骷髅怪物、点击挑战、领取奖励、强化攻击力(5/5)、150、自动开、攻击力153.23、生命100、强化15/7、Lv.5/Lv.1、角色/领地/副本/公会/召唤导航；无奖励/升级/系统弹窗。",
+        "second": "游戏主界面：同布局；场地内骷髅消失，出现攻击闪光与敌人受击/飘字153.23等自动战斗画面变化；无奖励/升级/系统弹窗。",
+        "notes": "两次截图尺寸一致、SHA不同；MAE 15.0407、变化像素比例0.4211（阈值>10为0.2630）。OCR仅识别文字/数字/位置随自动战斗略有差异（如普通1-38 vs 普通-8、253.23 vs K253.23、强化攻击力E/5) vs 强化攻击(E5)）；3.53B/100/150/153.23/100/15/7/Lv.5/Lv.1等稳定。区别属于游戏自动运行画面与 OCR 识别波动，仅记录观察，不宣称游戏内部状态未变化，不认定脚本输入。"
+      }
+    },
+    "safety_counts": {
+      "game_input": 0,
+      "game_click": 0,
+      "inputTools": 0,
+      "buttonTools.click": 0,
+      "game_adb_input": 0,
+      "force_stop": 0,
+      "clear_data": 0,
+      "uninstall": 0,
+      "restart": 0,
+      "production_code_modification": 0,
+      "main_js_execution": 0,
+      "temporary_script_execution": 1,
+      "auto_retry_after_failure": 0
+    },
+    "conclusion": "Phase 3.4.36.3 采集通过：一次性临时只读脚本执行一次（executionId=12，durationMs=85147，status=finished）；5000ms等待后第一张截图720×1280、保存成功、OCR 34项并成功释放；sleep(60000)完成后严格先获取第二张截图720×1280、保存成功、OCR 33项并成功释放，再分别读取 currentPackage/currentActivity 均成功无异常（com.ninestudio.qycs.cn/com.cocos.game.AppActivity）；Bot.js 与 AutoJs6 前后均保持启用且绑定；两图均为主界面、无弹窗、OCR无放置奖励/额外奖励/获得额外奖励/确定/免费/弹窗等弹窗关键词；七文件与安全锁前后一致；零游戏输入点击；临时脚本已删除，未提交脚本/辅助代码。"
   }
 }
