@@ -6754,5 +6754,5 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 - 生产代码/测试/README 本阶段未修改；`flow-core.js`、`resume.js` 保持 Phase 3.4.71 哈希（`c90b1f4c...28e220`、`bce46583...d638ae6`）。
 - 证据 JSON：revision 更新为 `3.4.72`，新增 `phase_3472_live_resume_g2_g3_validation`，旧 65 个阶段对象逐字段不变（脚本校验 `oldPhases=65 changed=0`，新阶段对象共 66 个）。
-- **GitHub 证据提交 SHA**：`__FEATURE_COMMIT__`；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/3b7e08191934d31345574b856adf5dc17087ebf7...__FEATURE_COMMIT__。
+- **GitHub 证据提交 SHA**：`73521657efcba2c828c5076081dcac38e5f2d996`；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/3b7e08191934d31345574b856adf5dc17087ebf7...73521657efcba2c828c5076081dcac38e5f2d996。
 
