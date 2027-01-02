@@ -3578,5 +3578,5 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 
 - 本次采样得到两张裁剪图（大区域 306×180、精细区 98×40）、颜色频率与 35 个网格 RGB、5 个文本框关键点 RGB、以及由实际像素读数形成的候选 Helper，并通过 `parseHelperFormat()` 格式解析。
 - 候选锚点为 `#473323`，9 个偏移点颜色与坐标见 43.6；候选未经 `buttonTools.find()` 命中验证，本阶段不测试命中、不点击。
-- GitHub 归档已提交，Compare：https://github.com/habppygh/botjs-color-scaffold/compare/c4e691d6e7311c6a1107876126fb6edc83336ec9...FINAL_HEAD_PENDING。
+- GitHub 归档已提交，Compare：https://github.com/habppygh/botjs-color-scaffold/compare/c4e691d6e7311c6a1107876126fb6edc83336ec9...028b414162337d56c2464b61daae3f3dccf788cb。
 - 已停止设备操作，等待 ChatGPT 审核候选 Helper 及后续只读找色验证任务书。
