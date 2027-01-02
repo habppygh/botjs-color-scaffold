@@ -5422,4 +5422,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
   - `ocr.js`：前 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 后 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 一致 `true`
 - **归档范围**：仅追加本报告第62节，并在证据 JSON 新增 key `phase_3455_b_candidate_live_device_fresh_frame_readonly_validation`、更新顶层 revision 元数据至 `3.4.55`；旧49个 `phase_*` 对象逐字段不变 → 新增第50个对象；七生产文件未改；未提交临时脚本、截图副本、设备结果原始文件、mock脚本、统计文件或ZIP。证据 JSON 保留 static gate、离线mock结果、executionId32启动响应摘要、完整设备结果JSON、权限前后/停止分析、安全计数、清理验证、生产SHA与旧对象完整性校验。
 - **结论边界**：Phase 3.4.55 因截图权限门禁返回 false 在执行前停止，**未验证任何新鲜真实画面**；不构成B候选在真实设备当前UI上的命中、稳定或可靠性结论，不授权真实点击、输入、OCR、领奖、强化、游戏操作、生产集成或重试。等待 ChatGPT 独立复核并决定下一阶段任务书。
-- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+- **GitHub 证据提交 SHA**：`03bb2b9395caf615dc7f0426e5d5921dd2defcd6`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/d285dd2934f15d181d6809074439161dba469b98...03bb2b9395caf615dc7f0426e5d5921dd2defcd6`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
