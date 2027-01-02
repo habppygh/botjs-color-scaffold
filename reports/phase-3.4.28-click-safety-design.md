@@ -1,12 +1,13 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.14.2.2：设备七文件门禁 PASS，登录页零点击预检 G0–G7 全部通过，预检锁阻止 G8/G9，零游戏输入；历史记录保留）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.29 正式 G8 单次真实点击成功：G0–G7 全通过，G8 inputTools(358,928) 返回 true，G9 只读观察完成，界面已从登录页转为“连接游戏中”加载界面，设备/本地 main.js 已恢复锁定 false）
 
-- **当前阶段**：Phase 3.4.28.14.2.2 登录页零点击 G0–G7 复验。
-- **当前基线 HEAD**：`b8498beec6b3a9c7feac4df0a824db33b01c35ef`；最终 HEAD 为本次交付提交。
-- **当前阶段状态**：`PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK_ZERO_INPUT_DEVICE_GATE_PASS`。
-- **修改文件（仅 2 个既有文件）**：`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；未改生产文件，无新增/ZIP。
-- **执行前强门禁**：设备端 7 文件 SHA-256 全部匹配，`main.js` 锁定 `REAL_CLICK_ONCE_AUTHORIZED=false` 唯一、`PREFLIGHT_ONLY=true` 唯一、`inputTools(`=1；门禁 PASS。
-- **唯一一次执行**：MCP `run_file` 恰好 1 次，executionId=3、durationMs=32858、status=finished；G0–G7 全部通过；G4 `found=true, clicked=false, x=358, y=928`；G5 OCR 唯一精确“进入游戏”，boundsScreen=[283,907,436,941]；G6 释放正常；G7 包名复核通过；G7 后默认预检锁返回 `PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK`。
-- **零点击证明**：`g8Attempted=false`、`g8Executed=false`、`clickCount=0`、`gameClickCount=0`、`g9Executed=false`、重试 0；仅系统截图授权由 `auto.js` 自动点击“立即开始”。
+- **当前阶段**：Phase 3.4.29 正式 G8 单次真实点击 + G9 只读观察端到端验证。
+- **当前基线 HEAD**：`8c8359ab8e10bb52e6269d2acb0c4bfb5dc796c1`；最终 HEAD 为本次交付提交。
+- **当前阶段状态**：`FORMAL_G8_SINGLE_CLICK_RETURNED_TRUE_G9_READONLY_OBSERVED_UI_TRANSITION_CONFIRMED_AUTH_RESTORED_FALSE`。
+- **执行前门禁**：设备端七文件 SHA-256 全部匹配锁定基线；临时仅将 `main.js` 的 `REAL_CLICK_ONCE_AUTHORIZED=false` 改为 true（临时 SHA-256 `5a054a49f344a4caaf2750548c3cf0c8a54f9576c8a0c5da7a15dc91ac322bf4`）；`PREFLIGHT_ONLY=true`、`inputTools(`=1；设备端临时哈希一致后才执行。
+- **唯一一次执行**：MCP `run_file` 恰好 1 次，executionId=4、durationMs=41614、status=finished、无异常；G0–G7 全部通过，G4 `found=true, clicked=false, x=358, y=928`；G5 OCR 唯一精确“进入游戏”；G6 释放正常；G7 包名复核通过；G8 唯一一次 `inputTools(358,928)` 返回 `true`；G9 固定等待 5000ms 后只读截图 `CAPTURED_ONCE_NOT_RECYCLED size=720x1280`，postPackage=`com.ninestudio.qycs.cn`。零重试、零补点、无第二次输入。
+- **界面效果确认**：点击前 ADB 截图 `p3429/before-click.png` 为登录页绿色“进入游戏”；点击后 ADB 截图 `p3429/after-click.png` 登录按钮消失，底部出现加载进度条及“连接游戏中,1100......”文字，确认已离开登录页进入游戏连接/加载状态。
+- **安全锁恢复**：执行后立即恢复本地与设备端 `main.js` 为默认锁定版本，双方 SHA-256 均为 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`，`REAL_CLICK_ONCE_AUTHORIZED=false`，`PREFLIGHT_ONLY=true`。
+- **历史记录保留**：未修改任何生产代码作为最终交付，仅报告与 JSON 记录本阶段。
 ---
 
 ## 1. 设计目标与硬边界
@@ -2357,3 +2358,41 @@ Phase 3.4.28.13 静态实现完成，默认预检锁定不变，一次性真实�
 - 执行前后 ADB 只读截图 `p34281422/before-run.png`、`p34281422/after-run.png`；平均绝对 RGB 差 `37.197`，差值>20 像素比例 `0.4891`，`identical=false`；均停留登录页，差异来自背景动画，无点击造成的变化。
 - 执行后设备端 main.js SHA-256 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`、app.js `b5a9c3b4...` 未变。
 - **结论**：G0–G7 全部通过，G8/G9 不可达未执行；游戏输入 0、点击 0、重试 0；达到 14.2.2 验收标准。等待 ChatGPT 复核并下发 Phase 3.4.29 正式 G8 单次点击授权。
+
+---
+
+## 31. Phase 3.4.29 正式 G8 单次真实点击 + G9 只读观察端到端验证（成功）
+
+### 31.1 执行前门禁与临时授权
+
+- **基线 HEAD**：`8c8359ab8e10bb52e6269d2acb0c4bfb5dc796c1`。
+- **设备端七文件锁门禁**：工作区脚本 `p3429/pre_gate_3429.ps1`、结果 `p3429/pre-gate-result.json`；设备端 7 文件 SHA-256 全部匹配（main.js `2b17f196...`、app.js `b5a9c3b4...`、auto/image/button/input/ocr 均批准基线）；`gate_pass=true`。
+- **点击前截图**：ADB 只读截图 `p3429/before-click.png`，topActivity=`com.ninestudio.qycs.cn/com.cocos.game.AppActivity`，登录页绿色“进入游戏”按钮清晰可见。
+- **临时授权**：本地 `main.js` 仅一处 `let REAL_CLICK_ONCE_AUTHORIZED = false;` → `true`，临时 SHA-256 `5a054a49f344a4caaf2750548c3cf0c8a54f9576c8a0c5da7a15dc91ac322bf4`（32355 bytes）；`PREFLIGHT_ONLY=true` 1 处、`inputTools(` 1 处；部署后设备端 main.js SHA-256 与临时版本一致；其余 6 文件未动。
+
+### 31.2 唯一一次设备执行结果（MCP，恰好 1 次）
+
+- **MCP**：`engines op=run_file path=/storage/emulated/0/botjs/mcp/main.js timeoutMs=240000`；status=`finished`、durationMs=`41614`、executionId=`4`、无异常；原始响应 `p3429/main-run-response.json`。
+- **G0 通过**；启动名称成功，等待 30000ms；**G1 通过** package=`com.ninestudio.qycs.cn`、activity=`com.android.systemui.media.MediaProjectionPermissionActivity`。
+- **G2 通过**：`auto.js` 自动找到并点击系统“立即开始”成功，worker 确认退出，弹窗消失 `elapsedMs=482, queries=2`，授权后包名复核通过。
+- **G3 通过**：720×1280。
+- **G4 通过**：本次截图重新找到按钮 `found=true, clicked=false, x=358, y=928, point={"x":358.0,"y":928.0}`。
+- **G5 通过**：OCR 唯一精确命中“进入游戏”，confidence=0.4296875，boundsLocal=[23,17,176,51]，boundsScreen=[283,907,436,941]，几何校验通过。
+- **G6 通过**：裁剪图释放、OCR 会话释放，releaseErrors=[]。
+- **G7 通过**：点击前包名复核 `com.ninestudio.qycs.cn`。
+- **G8 成功且唯一**：`inputTools(358,928)` 调用 1 次，返回 `true`；`g8Attempted=true`、`clickCount=1`、`clickError=null`；无重试、无补点、无换 API。
+- **G9 只读观察完成**：固定等待 5000ms，只读截图 `CAPTURED_ONCE_NOT_RECYCLED size=720x1280`，postPackage=`com.ninestudio.qycs.cn`，postActivity=`com.android.systemui.media.MediaProjectionPermissionActivity`。
+- **最终日志状态**：`CLICK_PHASE_FINISHED_READ_ONLY_OBSERVED`。
+
+### 31.3 点击前后截图对比（用户要求）
+
+- **点击前**：`p3429/before-click.png`，720×1280，游戏登录页，绿色“进入游戏”按钮清晰可见。
+- **点击后**：执行结束并恢复安全锁后立即 ADB 只读截图 `p3429/after-click.png`，720×1280；登录按钮已消失，底部出现加载进度条及“连接游戏中,1100......”文字，确认游戏离开登录页进入连接/加载状态。
+- **像素指标**：平均绝对 RGB 差 `39.247`；差值>20 像素比例 `0.5166`；`identical=false`。
+- **结论**：G8 返回 true 且界面实际发生变化，点击功能验收 PASS；非仅调用成功。
+
+### 31.4 执行后安全锁恢复
+
+- **恢复动作**：无论结果如何，执行结束后立即在本地恢复 `main.js` 为 `REAL_CLICK_ONCE_AUTHORIZED=false` 并覆盖设备端 `/storage/emulated/0/botjs/mcp/main.js`。
+- **核对**：本地与设备端 main.js SHA-256 均为 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`，与锁定基线完全一致；`REAL_CLICK_ONCE_AUTHORIZED=false`、`PREFLIGHT_ONLY=true`、无其他 true 授权赋值。
+- **最终交付**：仅报告与 JSON 发生变化；未改七个生产文件，无新增/ZIP；执行次数=1，G8=1，重试=0，补点=0。
