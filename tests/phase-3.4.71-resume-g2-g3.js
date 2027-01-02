@@ -177,6 +177,9 @@ function makeRuntime(options) {
                 detect: function (crop) {
                     let key = crop.region.join(",");
                     state.events.push("ocrDetect:" + myCall + ":" + key);
+                    if (opts.ocrDetectThrowKey === key) {
+                        throw new Error("mock OCR detect failure @" + key);
+                    }
                     let texts = textsMap[key];
                     if (texts == null) {
                         return [];
@@ -453,6 +456,89 @@ for (let i = 0; i < resumeAllowedTexts.length; i++) {
         assert(rt.state.result.gates[0].ocrText === t, "G2 门禁记录 OCR 应为 " + t);
     });
 }
+
+test("续测 G2 OCR 定向规范化「获得颜外奖励,」：通过并完成 G2→G3，原始与规范化文本均留证", function () {
+    let rt = makeRuntime({ mode: "resume", ocrTextByRegion: makeTexts("获得颜外奖励,") });
+    assert(rt.status === "FLOW_SUCCESS", "应 FLOW_SUCCESS，实际 " + rt.status);
+    assert(rt.state.inputCalls.length === 2, "应 2 次输入，实际 " + rt.state.inputCalls.length);
+    assert(rt.state.result.gates[0].button === "获得额外奖励", "G2 门禁记录按钮应为获得额外奖励");
+    assert(rt.state.result.gates[0].ocrText === "获得颜外奖励", "G2 门禁规范化文本应为 获得颜外奖励");
+    assert(rt.state.result.gates[0].ocrRawText === "获得颜外奖励,", "G2 门禁原始 OCR 应保留为 获得颜外奖励,");
+    assert(rt.state.result.gates[0].ocrScreenBounds.join(",") === "137,897,313,930", "文字框应为按钮内区坐标");
+    let gateOcr = rt.state.result.ocr.filter(function (o) { return o.label === "gate-extra-reward-before"; });
+    assert(gateOcr.length === 1, "应记录 1 条 G2 门禁 OCR 证据");
+    assert(gateOcr[0].texts.length === 1 && gateOcr[0].texts[0] === "获得颜外奖励,", "OCR 证据原始 texts 必须保留 获得颜外奖励,");
+    assert(gateOcr[0].normalizedTexts.length === 1 && gateOcr[0].normalizedTexts[0] === "获得颜外奖励", "OCR 证据应记录规范化 normalizedTexts=获得颜外奖励");
+});
+
+let strictBlockedPunctuationTexts = [
+    "获得颜外奖励，",
+    "获得颜外奖励,,",
+    "获得颜外奖励。",
+    "获得颜外奖励!",
+    "获得颜外奖励！",
+    " 获得颜外奖励",
+    "获得颜外奖励 ",
+    " 获得颜外奖励, ",
+    "获得颜外奖励,。"
+];
+for (let k = 0; k < strictBlockedPunctuationTexts.length; k++) {
+    let ptxt = strictBlockedPunctuationTexts[k];
+    test("续测 G2 OCR 严格阻断未批准标点/空格变体「" + ptxt + "」：0 输入且原样保留", function () {
+        let rt = makeRuntime({ mode: "resume", ocrTextByRegion: makeTexts(ptxt) });
+        assert(rt.status === "SAFETY_GATE_BLOCKED", "应 SAFETY_GATE_BLOCKED，实际 " + rt.status);
+        assert(rt.state.inputCalls.length === 0, "不应有任何输入，实际 " + rt.state.inputCalls.length);
+        assert(rt.state.result.counts.extraClickCount === 0, "extraClickCount 应为 0");
+        assert(rt.state.result.counts.clicksBlockedByGate === 1, "clicksBlockedByGate 应为 1");
+        let gateOcr = rt.state.result.ocr.filter(function (o) { return o.label === "gate-extra-reward-before"; });
+        assert(gateOcr.length === 1 && gateOcr[0].texts[0] === ptxt, "原始 OCR 文本必须原样保留");
+        assert(gateOcr[0].normalizedTexts[0] === ptxt, "未批准变体不得被规范化");
+    });
+}
+
+test("续测 G2 OCR 定向规范化后仍必须唯一命中：目标出现两次（含带逗号）阻断，0 输入", function () {
+    let texts = makeTexts("获得颜外奖励,");
+    texts[EXTRA_KEY] = ["获得颜外奖励,", "获得额外奖励"];
+    let bounds = {
+        "260,890,200,76": [[294, 908, 426, 945]],
+        [EXTRA_KEY]: [[137, 897, 313, 930], [137, 897, 313, 930]],
+        [FREE_KEY]: [[324, 851, 396, 879]]
+    };
+    let rt = makeRuntime({ mode: "resume", ocrTextByRegion: texts, ocrBoundsByRegion: bounds });
+    assert(rt.status === "SAFETY_GATE_BLOCKED", "应 SAFETY_GATE_BLOCKED，实际 " + rt.status);
+    assert(rt.state.inputCalls.length === 0, "唯一命中失败不得输入");
+    assert(rt.state.result.counts.extraClickCount === 0, "extraClickCount 应为 0");
+    let gateOcr = rt.state.result.ocr.filter(function (o) { return o.label === "gate-extra-reward-before"; });
+    assert(gateOcr.length === 1 && gateOcr[0].texts.length === 2, "原始 OCR 证据应保留 2 条结果");
+    assert(gateOcr[0].normalizedTexts[0] === "获得颜外奖励" && gateOcr[0].normalizedTexts[1] === "获得额外奖励", "规范化结果应同时保留两条");
+});
+
+test("续测 G2 OCR 规范化后的文字框越出按钮内区：阻断，0 输入", function () {
+    let bounds = {
+        "260,890,200,76": [[294, 908, 426, 945]],
+        [EXTRA_KEY]: [[137, 897, 340, 930]],
+        [FREE_KEY]: [[324, 851, 396, 879]]
+    };
+    let rt = makeRuntime({ mode: "resume", ocrTextByRegion: makeTexts("获得颜外奖励,"), ocrBoundsByRegion: bounds });
+    assert(rt.status === "SAFETY_GATE_BLOCKED", "应 SAFETY_GATE_BLOCKED，实际 " + rt.status);
+    assert(rt.state.inputCalls.length === 0, "不应有任何输入");
+    assert(rt.state.result.counts.extraClickCount === 0, "extraClickCount 应为 0");
+});
+
+test("续测 OCR 识别异常：阻断，0 输入", function () {
+    let rt = makeRuntime({ mode: "resume", ocrDetectThrowKey: EXTRA_KEY });
+    assert(rt.status === "SAFETY_GATE_BLOCKED", "应 SAFETY_GATE_BLOCKED，实际 " + rt.status);
+    assert(rt.state.inputCalls.length === 0, "不应有任何输入");
+    assert(rt.state.result.counts.clicksBlockedByGate === 1, "clicksBlockedByGate 应为 1");
+});
+
+test("续测 G3 OCR 不套用 G2 定向规范化：「免费,」阻断，仅 G2 1 次输入", function () {
+    let rt = makeRuntime({ mode: "resume", ocrTextByRegion: makeTexts("获得颜外奖励,", "免费,") });
+    assert(rt.status === "SAFETY_GATE_BLOCKED", "应 SAFETY_GATE_BLOCKED，实际 " + rt.status);
+    assert(rt.state.inputCalls.length === 1, "只应发生 G2 的 1 次输入，实际 " + rt.state.inputCalls.length);
+    assert(rt.state.result.counts.extraClickCount === 1, "extraClickCount 应为 1");
+    assert(rt.state.result.counts.freeClickCount === 0, "G3 门禁阻断后 freeClickCount 应为 0");
+});
 
 let resumeBlockedTexts = ["获得额外奖励啊", "额外奖励", "获得颜外奖", "获得额外奖利"];
 for (let j = 0; j < resumeBlockedTexts.length; j++) {

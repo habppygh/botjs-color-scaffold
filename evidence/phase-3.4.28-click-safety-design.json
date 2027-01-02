@@ -1,9 +1,9 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.73",
-  "revision_name": "Phase 3.4.73 同引擎自动截图授权与 G2→G3 续测（真机执行：同引擎自动授权成功，G2 OCR 精确门禁阻断，0 输入）",
-  "previous_revision": "3.4.72",
-  "previous_revision_name": "Phase 3.4.72 当前奖励弹窗 G2→G3 真机续测（R1 截图权限只读检查失败，0 输入停止）",
+  "revision": "3.4.74",
+  "revision_name": "Phase 3.4.74 G2 OCR 尾随标点精确规范化与单次续测（静态修改与离线回归）",
+  "previous_revision": "3.4.73",
+  "previous_revision_name": "Phase 3.4.73 同引擎自动截图授权与 G2→G3 续测（真机执行：同引擎自动授权成功，G2 OCR 精确门禁阻断，0 输入）",
   "previous_status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
   "status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T15:21:46.843Z",
+  "generated_at": "2027-01-02T15:26:46.908Z",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -153172,5 +153172,140 @@
       },
       "stop_reason": "G2 OCR 对新鲜截图识别为『获得颜外奖励,』（末尾半角逗号），当前 G2 精确白名单不含该形式，matchCount=0，按安全门禁在 inputTools 前阻断；按任务书立即停止、未重试、未放宽白名单/区域/门槛、未进入 G3；0 真实游戏输入；等待独立审核决定下一阶段是否允许针对尾随标点做最小适配。"
     }
+  },
+  "phase_3474_g2_ocr_trailing_punctuation_normalization_and_resume_validation": {
+    "phase": "3.4.74",
+    "name": "G2 OCR 尾随标点精确规范化（唯一映射 获得颜外奖励, → 获得颜外奖励）与单次续测",
+    "status": "STATIC_AND_OFFLINE_REGRESSION_PASSED_PENDING_REVIEW",
+    "archive_status": "STATIC_ARCHIVED_PENDING_CHATGPT_REVIEW_BEFORE_DEPLOY_AND_DEVICE_EXECUTION",
+    "baseline_head": "5ca369f32eceb064a6fbe66e85e678c0b72b6a1d",
+    "authorization_basis": "ChatGPT 对 Phase 3.4.73 复核：归档 PASS、真机流程 BLOCKED，阻断是正确安全行为；下发 Phase 3.4.74 任务书，仅允许对已观察到的唯一精确 OCR 变体做定向映射：if (text === \"获得颜外奖励,\") { text = \"获得颜外奖励\"; }，不采用 trim()/正则去标点/模糊匹配/任意标点忽略；当前只批准第一阶段静态修改与离线回归，尚未批准部署或真机执行。",
+    "static_implementation": {
+      "modified_files": [
+        "flow-core.js",
+        "tests/phase-3.4.71-resume-g2-g3.js",
+        "README.md"
+      ],
+      "forbidden_unmodified": [
+        "resume.js",
+        "image.js",
+        "auto.js",
+        "button.js",
+        "input.js",
+        "ocr.js",
+        "main.js"
+      ],
+      "normalization_rule": {
+        "button_scope": "获得额外奖励 (G2 only; not G1 进入游戏, not G3 免费)",
+        "exact_raw_match": "获得颜外奖励,",
+        "normalized_to": "获得颜外奖励",
+        "logic": "if (buttonName === \"获得额外奖励\" && text === \"获得颜外奖励,\") { normalizedText = \"获得颜外奖励\"; }",
+        "generic_trim_or_regex_punctuation_stripping": false,
+        "fuzzy_matching": false,
+        "new_ocr_module_or_config_layer": false
+      },
+      "evidence_preservation": {
+        "flowResult_ocr_raw_field": "texts",
+        "flowResult_ocr_normalized_field": "normalizedTexts",
+        "gate_normalized_field": "ocrText",
+        "gate_raw_field": "ocrRawText",
+        "console_log_prints_raw_and_normalized": true,
+        "raw_never_overwritten": true
+      },
+      "gates_unchanged_after_normalization": {
+        "exact_allowed_texts": [
+          "获得额外奖励",
+          "获得额外奖动",
+          "获得颜外奖励"
+        ],
+        "unique_match_required": "matchCount === 1 (two matches blocked even if one has trailing comma)",
+        "ocr_bounds_inside_original_g2_click_region": [
+          130,
+          883,
+          332,
+          952
+        ],
+        "fresh_screenshot_color_find_readonly_required": true,
+        "screenshot_size_720x1280": true,
+        "ocr_resource_release_required": true,
+        "foreground_package_check_unchanged": true,
+        "click_logic_counts_post_click_confirmation_failure_stop_unchanged": true
+      },
+      "static_audit": {
+        "inputTools_call_sites_total": 1,
+        "inputTools_call_sites_by_file": {
+          "main.js": 0,
+          "flow-core.js": 1,
+          "resume.js": 0
+        },
+        "buttonTools_click_occurrences_total": 0,
+        "const_occurrences_main_flow_core_resume": 0,
+        "var_occurrences_main_flow_core_resume": 0,
+        "first_gen_rhino_syntax": true
+      },
+      "static_files_sha256": {
+        "flow-core.js": "bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09",
+        "tests/phase-3.4.71-resume-g2-g3.js": "27c2a8007b65cd96b9958124500d71be95b1c4b9735aa98cd771c40ff9dcef60",
+        "README.md": "671baeafcce29c798197e318dcdef62cb2388d3e8f181515cbfcbd2542e1f877",
+        "resume.js": "51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2",
+        "main.js": "f86ca7ca9bc289b0934d3e1fb42ad536160dc6804e489af86d45cd390189ee54",
+        "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "button.js": "57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+        "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+        "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      }
+    },
+    "offline_regression": {
+      "adapted_test_file": "tests/phase-3.4.71-resume-g2-g3.js",
+      "adapted_test_result": {
+        "pass": 40,
+        "fail": 0,
+        "summary": "40 PASS / 0 FAIL",
+        "added_tests": 14
+      },
+      "coverage": [
+        "原有三个精确允许文本 获得额外奖励/获得额外奖动/获得颜外奖励 仍通过",
+        "获得颜外奖励, 规范化后通过并完成 G2→G3 FLOW_SUCCESS（2 次输入），ocrText=获得颜外奖励、ocrRawText=获得颜外奖励,、文字框仍为按钮内区；flowResult.ocr 同时保留 texts 原始与 normalizedTexts 规范化",
+        "其他标点/空格变体全部阻断且 0 输入且原样保留：中文逗号、双逗号、句号、半角/全角感叹号、前后空格、逗号加句号组合",
+        "目标出现两次（获得颜外奖励, + 获得额外奖励）唯一性失败阻断、0 输入、原始/规范化各 2 条留证",
+        "规范化文本文字框越出按钮内区阻断、0 输入",
+        "OCR 识别异常阻断、0 输入；文字框越界、找色未命中、门禁复核找色未命中、截图尺寸异常、OCR 资源释放失败继续阻断",
+        "G2 点击失败/抛异常不重试；G2 弹窗未确认不进入 G3；G3 点击失败不重试；G3 未确认不得 FLOW_SUCCESS 且标记人工复核",
+        "G3 OCR 不套用 G2 规范化（免费, 阻断，仅 G2 1 次输入，freeClickCount=0）",
+        "G1→G2→G3 完整流程 main.js FLOW_SUCCESS（3 次输入）不变"
+      ],
+      "old_3_4_70": {
+        "pass": 20,
+        "fail": 0,
+        "summary": "20 PASS / 0 FAIL"
+      },
+      "old_3_4_67": {
+        "pass": 18,
+        "fail": 0,
+        "summary": "18 PASS / 0 FAIL"
+      },
+      "combined_result": {
+        "pass": 78,
+        "fail": 0
+      }
+    },
+    "static_phase_device_state": {
+      "device_execution_done": false,
+      "deployed_updated_flow_core": false,
+      "device_script_run": false,
+      "permission_requested": false,
+      "real_game_input_count": 0,
+      "note": "静态阶段未做任何设备操作；设备保持 Phase 3.4.73 结束状态（游戏前台、放置奖励弹窗；设备 flow-core.js 仍为旧哈希 c90b1f4c...28e220，resume.js 51d40e65...4d3fff2，main.js 813199ea...31fdf）。"
+    },
+    "old_phase_objects_check": {
+      "checked_old_phase_objects": 67,
+      "changed_old_phase_objects": 0,
+      "script_result": "oldPhases=67 changed=0 newPhaseKeys=68"
+    },
+    "generated_at": "2027-01-02T15:26:46.908Z",
+    "commit_sha": null,
+    "compare_url": null
   }
 }

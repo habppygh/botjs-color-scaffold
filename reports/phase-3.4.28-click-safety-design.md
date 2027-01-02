@@ -6855,3 +6855,53 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 
 
+
+---
+
+## 80. Phase 3.4.74 — G2 OCR 尾随标点精确规范化与单次续测（静态阶段）
+
+### 80.1 任务依据与边界
+
+- ChatGPT 对 Phase 3.4.73 真机结果独立复核：**归档 PASS、真机流程 BLOCKED**；确认阻断是正确安全行为（R1 自动授权成功、R2 包名通过、G2 找色两次命中 `(231,917)`，OCR 原始结果为 `获得颜外奖励,`，白名单无该完整字符串，`matchCount=0`，阻断在 `inputTools` 之前；输入/点击/重试/第二轮均为 0；执行后仍为原弹窗）。
+- ChatGPT 下发 Phase 3.4.74「G2 OCR 尾随标点精确规范化与单次续测」任务书：仅允许对已观察到的唯一精确变体做定向规范化，**不采用通用 `trim()`、正则去标点、模糊匹配或任意标点忽略**，唯一映射为 `if (text === "获得颜外奖励,") { text = "获得颜外奖励"; }`；其他 OCR 文本原样保留。当前仅批准第一阶段静态修改与离线回归，尚未批准部署或真机执行。
+- 基线 HEAD：`5ca369f32eceb064a6fbe66e85e678c0b72b6a1d`（GitHub main 当前完整 SHA）。
+- 允许修改：`flow-core.js`、`tests/phase-3.4.71-resume-g2-g3.js`、`README.md`、本报告、证据 JSON；不得修改 `resume.js`、`image.js`、`auto.js`、`button.js`、`input.js`、`ocr.js`、`main.js` 等其他生产文件。
+
+### 80.2 静态代码修改（仅 `flow-core.js` 生产文件）
+
+- 在 `gateButtonByFreshImage` 的 G2 OCR 精确匹配循环内加入唯一、顺序、严格相等的定向映射：仅当 `buttonName === "获得额外奖励"` 且原始 OCR 字符串完整等于 `获得颜外奖励,`（末尾一个半角逗号）时，将匹配用文本规范化为已批准精确别名 `获得颜外奖励`；其余任何文本（包括中文逗号 `，`、双逗号 `,,`、句号 `。`、感叹号 `!`/`！`、前后空格、其他错字）原样保留、不规范化。G1「进入游戏」与 G3「免费」不应用该映射；不新增 OCR 模块、纠错引擎、配置层或抽象。
+- 证据留痕：`flowResult.ocr` 的门禁记录同时写入原始 `texts`（`rawTexts`）与规范化后的 `normalizedTexts`，原始识别结果不覆盖、不丢失；`flowResult.gates` 与门禁返回对象同时记录 `ocrText`（规范化后）与 `ocrRawText`（原始）；点击前 OCR 日志同时打印 `texts=原始` 与 `normalized=规范化`。
+- 规范化之后仍执行全部原有门禁：目标文本精确匹配允许白名单；目标唯一命中（`matched.length === 1`，两个目标命中——即使其中一个带逗号——也阻断）；OCR 文字框完整处于原有 G2 按钮内区 `clickRegion [130,883,332,952]`（规范化文本同样检查）；同一张新鲜截图 `buttonTools.find` 只读找色有效；截图 720×1280 尺寸、OCR 资源释放、前台包名和点击前门禁全部保持原样。G1/G2/G3 点击逻辑、次数限制、点击后 OCR 确认与失败停止行为未改。
+- 静态审计：`flow-core.js` 仍为唯一 1 处 `inputTools(` 调用点，`main.js`/`resume.js` 均 0；三文件 `buttonTools.click` 0、`const` 0、`var` 0。
+
+### 80.3 离线回归（Node vm + mock，不连接设备）
+
+- `tests/phase-3.4.71-resume-g2-g3.js`：**40 PASS / 0 FAIL**（在原 26 项基础上新增 14 项，覆盖任务书全部要求）：
+  - 原有三个精确允许文本 `获得额外奖励`/`获得额外奖动`/`获得颜外奖励` 仍通过；
+  - `获得颜外奖励,` 规范化后通过并完成 G2→G3 `FLOW_SUCCESS`（2 次输入）；门禁记录 `ocrText=获得颜外奖励`、`ocrRawText=获得颜外奖励,`、文字框仍为按钮内区；`flowResult.ocr` 原始 `texts=["获得颜外奖励,"]` 与 `normalizedTexts=["获得颜外奖励"]` 同时保留；
+  - 其他标点/空格变体全部阻断且 0 输入、原样保留：`获得颜外奖励，`、`获得颜外奖励,,`、`获得颜外奖励。`、`获得颜外奖励!`、`获得颜外奖励！`、` 获得颜外奖励`、`获得颜外奖励 `、` 获得颜外奖励, `、`获得颜外奖励,。`；
+  - 多个 OCR 结果中目标出现两次（`获得颜外奖励,` + `获得额外奖励`）→ 唯一性失败阻断、0 输入，原始/规范化各 2 条均留证；
+  - 规范化文本 `获得颜外奖励,` 的文字框越出按钮内区 → 阻断、0 输入；
+  - OCR 识别异常 → 阻断、0 输入；文字框越界、找色未命中、门禁复核找色未命中、截图尺寸异常、OCR 资源释放失败继续阻断；
+  - G2 点击失败/抛异常不重试仅 1 次；G2 弹窗未确认不进入 G3；G3 点击失败不重试；G3 未确认不得 `FLOW_SUCCESS` 且标记人工复核；G3 OCR 不套用 G2 规范化（`免费,` 阻断，仅 G2 1 次输入，`freeClickCount=0`）；G1→G2→G3 完整流程 `FLOW_SUCCESS`（3 次输入）不变。
+- 旧回归：`tests/phase-3.4.70` **20 PASS / 0 FAIL**，`tests/phase-3.4.67` **18 PASS / 0 FAIL**；合计 **78 PASS / 0 FAIL**。
+
+### 80.4 静态阶段文件哈希与状态
+
+| 文件 | 变更 | SHA-256 |
+|---|---|---|
+| `flow-core.js` | 修改（G2 唯一精确映射 + 原始/规范化留证） | `bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09` |
+| `tests/phase-3.4.71-resume-g2-g3.js` | 新增 14 项测试 | `27c2a8007b65cd96b9958124500d71be95b1c4b9735aa98cd771c40ff9dcef60` |
+| `README.md` | 修改 | `671baeafcce29c798197e318dcdef62cb2388d3e8f181515cbfcbd2542e1f877` |
+| `resume.js` | 未改 | `51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2` |
+| `main.js` | 未改 | `f86ca7ca9bc289b0934d3e1fb42ad536160dc6804e489af86d45cd390189ee54` |
+| `image.js` | 未改 | `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` |
+| `button.js` | 未改 | `57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142` |
+| `input.js` | 未改 | `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` |
+| `ocr.js` | 未改 | `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` |
+| `app.js` | 未改 | `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` |
+| `auto.js` | 未改 | `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` |
+
+- 证据 JSON：revision 更新为 `3.4.74`，新增 `phase_3474_g2_ocr_trailing_punctuation_normalization_and_resume_validation`（当前静态阶段记录）；旧 67 个阶段对象逐字段不变（校验 `oldPhases=67 changed=0 newPhaseKeys=68`）。
+- 静态阶段设备状态：未部署 `flow-core.js`、未运行任何设备脚本、未申请截图权限、0 真实输入；设备保持 Phase 3.4.73 结束状态（游戏前台、放置奖励弹窗；设备 `flow-core.js` 仍为旧哈希 `c90b1f4c...28e220`，`resume.js` 为 `51d40e65...4d3fff2`，`main.js` 为 `813199ea...31fdf`）。等待 ChatGPT 独立复核静态阶段后再放行第二阶段单次真机续测。
+- **GitHub 静态提交 SHA**：`__FEATURE_COMMIT__`；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/5ca369f32eceb064a6fbe66e85e678c0b72b6a1d...__FEATURE_COMMIT__。

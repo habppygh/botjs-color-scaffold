@@ -303,6 +303,7 @@ function createFlowCore(options) {
         }
 
         let rawTexts = [];
+        let normalizedTexts = [];
         let matched = [];
 
         for (let i = 0; i < ocrResults.length; i++) {
@@ -310,7 +311,14 @@ function createFlowCore(options) {
             let text = String(item.text);
             rawTexts.push(text);
 
-            if (rule.allowedTexts.indexOf(text) >= 0) {
+            let normalizedText = text;
+            // Phase 3.4.74：仅对 G2 已实测出现的唯一精确变体「获得颜外奖励,」做定向规范化，其余文本原样保留。
+            if (buttonName === "获得额外奖励" && text === "获得颜外奖励,") {
+                normalizedText = "获得颜外奖励";
+            }
+            normalizedTexts.push(normalizedText);
+
+            if (rule.allowedTexts.indexOf(normalizedText) >= 0) {
                 let local = readBoundsLocal(item.bounds);
                 if (local == null) {
                     throw makeGateError("OCR 目标文字框异常 [" + buttonName + "] text=" + text);
@@ -326,17 +334,20 @@ function createFlowCore(options) {
                 }
 
                 matched.push({
-                    text: text,
+                    text: normalizedText,
+                    rawText: text,
                     screenBounds: [screenLeft, screenTop, screenRight, screenBottom]
                 });
             }
         }
 
-        log("[MAIN] 点击前 OCR [" + label + "] count=" + ocrResults.length + " texts=" + rawTexts.join(" | "));
+        log("[MAIN] 点击前 OCR [" + label + "] count=" + ocrResults.length + " texts=" + rawTexts.join(" | ") +
+            " normalized=" + normalizedTexts.join(" | "));
         flowResult.ocr.push({
             label: "gate-" + label,
             region: rule.ocrRegion,
             texts: rawTexts,
+            normalizedTexts: normalizedTexts,
             detectError: null,
             releaseErrors: []
         });
@@ -347,7 +358,7 @@ function createFlowCore(options) {
         }
 
         logStep("安全门禁通过: 按钮=" + buttonName + " 找色=(" + found.x + "," + found.y + ") OCR=" + matched[0].text +
-            " 文字框=" + matched[0].screenBounds.join(","));
+            " rawOCR=" + matched[0].rawText + " 文字框=" + matched[0].screenBounds.join(","));
 
         return {
             buttonName: buttonName,
@@ -355,6 +366,7 @@ function createFlowCore(options) {
             x: found.x,
             y: found.y,
             ocrText: matched[0].text,
+            ocrRawText: matched[0].rawText,
             ocrScreenBounds: matched[0].screenBounds,
             imageWidth: img.getWidth(),
             imageHeight: img.getHeight()
@@ -397,6 +409,7 @@ function createFlowCore(options) {
             x: gate.x,
             y: gate.y,
             ocrText: gate.ocrText,
+            ocrRawText: gate.ocrRawText,
             ocrScreenBounds: gate.ocrScreenBounds,
             imageSize: gate.imageWidth + "x" + gate.imageHeight,
             packageAtClick: packageNow,
