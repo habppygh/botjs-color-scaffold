@@ -4010,3 +4010,130 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 - **阶段结论**：G1–G7 全 PASS；唯一一次 `inputTools(612,134)` 返回 `true`、无异常；固定等待 5 秒后只读观察及点击后截图成功，无重试、无补点、无第二次 OCR/找色/输入。点击后“领取奖励”面板切到“任务3”、红点消失、顶部资源 `100→250`，界面证据支持实际领取成功。前/后门禁 PASS，临时脚本 DELETED_OK，设备已停止操作并保持游戏主界面。
 - GitHub 证据 Compare：https://github.com/habppygh/botjs-color-scaffold/compare/85aad564d1720a212eceb2372c092a99458fa87a...459adf6118b07f9a9428ca20caa6f6dcbf2a111c 。Compare 回填提交为 `ca0d271e998730372d2b56d3f89b4ad08a299f50`；其后仅本报告回填提交，不改生产代码、证据 JSON 与截图，仓库 `main` 最新最终 HEAD 以 GitHub 远端当前提交为准。
 
+
+## 48. Phase 3.4.41 领取奖励后主界面状态只读复核
+
+### 48.1 授权依据与阶段目标
+
+- ChatGPT 对 Phase 3.4.40.3 独立审核结论：未发现需要返工的问题；独立核对 GitHub 报告、JSON、执行日志和截图 SHA-256 一致，确认 G1–G7 全 PASS、唯一一次 `inputTools(612,134)` 返回 `true`、5 秒后只读截图成功、无第二次 OCR/找色/输入；点击前后奖励面板与资源变化支持奖励已实际领取。
+- ChatGPT 批准 **Phase 3.4.41：领取奖励后主界面状态只读复核**，基线 HEAD `9dd440aa6d894fa8c90f7667bcfc3294e20e4a04`。本阶段只读，不授权任何游戏输入、不再次点击、不进入新任务/强化/其他页面。
+- 目标：对领取奖励后的主界面做一次新的只读截图与一次全屏 OCR，严格核对“任务3”“强化生命(1/5)”是否完整识别，记录“250”是否识别及“领取奖励”是否仍出现。
+- 本阶段实际结果：**只读运行与资源释放全部成功；全屏 OCR 唯一严格命中“任务3”；“强化生命(1/5)”“250”未被 OCR 严格完整识别；“领取奖励”未再出现。按任务书严格判定为 `POST_CLAIM_STATE_PARTIAL`，未调整/重跑 OCR，未做任何游戏输入。**
+
+### 48.2 执行前门禁
+
+- `p3441/pre_gate_3441.ps1` / `pre-gate-result.json`，phase `3.4.41-pre`，generated_at `2027-01-02T13:42:13.9294792+08:00`，`gate_pass=true`。
+- 七个生产文件 SHA-256 与基线一致；`main.js` 安全锁 `REAL_CLICK_ONCE_AUTHORIZED=false` 1 处 / `=true` 0 处、`PREFLIGHT_ONLY=true` 1 处 / `=false` 0 处、`inputTools(` 1 处（比较表达式不计赋值）；生产代码未修改。
+- ADB top：`topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}`，游戏前台；Bot.js、AutoJs6 均 Enabled 且 Bound。
+- MCP `engines` `op=list` 执行前返回 `{"count":0,"executions":[]}`，无其他运行中临时脚本（`p3441/engines-list-before.json`）。
+
+### 48.3 临时脚本、静态预算与唯一执行
+
+- 临时脚本（不提交仓库）：`p3441/phase-3441-post-claim-state-readonly.js`，`14819 bytes`，SHA-256 `b3dd1a7d4446cb161e542544376fc70d99a140e01a06e785471008d0a2060f42`；推设备后 `sha256sum` 同哈希，执行前工作区/设备一致。
+- 静态检查 `node --check` 通过；调用预算：`ensureScreenCapture(` 1、`captureScreenOnce(` 1、`ocrTools.create(` 1、`.detect(` 1、`.release(` 1；`inputTools(` 0、`buttonTools` 找色/点击调用 0、`findMultiColors(` 0、`sleep(` 0、`const` 0、`var` 0。脚本只加载 `image.js` 与 `ocr.js`，不加载 input/button 模块，没有游戏输入路径。
+- 唯一一次 MCP `engines/run_file`：`executionId=20`、`scriptExecutionId=20`、`name=phase-3441-post-claim-state-readonly.js`、`engine=rhino`、`status=finished`、`durationMs=5629`、`consoleCount=62`、`consoleTruncated=false`、`resultReported=false`；无重试、无第二次执行。
+- 宿主 MCP 记录 `p3441/run-meta.json`：hostStart `2027-01-02T13:42:29.1575097+08:00`、hostEnd `2027-01-02T13:42:34.9578290+08:00`、宿主 elapsedMs `5796`。脚本结构化时间戳 `timestamps.scriptStart=2027-01-02T05:42:48.353Z`、`scriptEnd=2027-01-02T05:42:53.670Z`（设备时钟偏移按原始值保留）。设备 console 条目 first_ms `1798868568297`、last_ms `1798868573678`；原始响应保存于 `p3441/run-response-text.txt` / `run-response-full.json`，结构化结果保存于 `p3441/structured-result.json`。
+
+### 48.4 只读运行过程与资源状态
+
+| 步骤 | 实际结果 |
+|---|---|
+| 初始包名 | `currentPackage()=com.ninestudio.qycs.cn`，通过 |
+| 初始 Activity（原始字段） | `currentActivity()=com.android.systemui.media.MediaProjectionPermissionActivity` |
+| `ensureScreenCapture()` | 唯一调用 1 次，返回严格 `true`。日志显示未授权→调用 auto.js 自动授权；auto.js 找到并点击系统授权按钮“立即开始”（点击 true）、worker `joined=true/isAlive=false/phase=DONE`、授权弹窗连续两次查询为 null 已消失确认、最终截图权限复查已授权并返回 true。系统授权点击不属于游戏输入。 |
+| 授权后包名/Activity | `currentPackage()=com.ninestudio.qycs.cn`；`currentActivity()=com.cocos.game.AppActivity`（原始字段） |
+| `captureScreenOnce()` | 唯一调用 1 次，截图成功 `720×1280`，`capture.status=PASS`、`saveResult=true`，设备路径 `/storage/emulated/0/botjs/mcp/post-claim-state-readonly-3441.png` |
+| OCR 会话创建 | `ocrTools.create()` 唯一 1 次，`createCalls=1` |
+| 全屏 OCR detect | 对本次完整截图唯一调用 `detect(captured)` 1 次，返回原生数组长度 `32`，`detectCalls=1`、`ocr.status=PASS`、`error=null` |
+| OCR 会话释放 | `release()` 唯一 1 次，`RELEASED_OK`，`release.attempted=true`、`calls=1`、`error=null`；释放失败会导致只读门禁失败，但本轮成功 |
+| 最终包名/Activity（释放后） | `packageAfter=com.ninestudio.qycs.cn`、`activityAfter=com.cocos.game.AppActivity`、`packageStillGame=true`、无异常 |
+| 错误列表 | `errors=[]` |
+
+- 设备临时脚本已删除，`DELETED_OK`；临时脚本未提交仓库。
+
+### 48.5 全屏 OCR 原始结果与严格匹配
+
+**严格匹配规则**：`STRICT_EQUAL_RAW_OCR_TEXT_NO_TRIM_NO_FUZZY_NO_JOIN_NO_CORRECTION`，只对 OCR 原始 `item.text` 做严格完整相等判断，不 trim、不模糊、不拼接、不纠错；未调整 OCR 参数、未重试、未第二次 OCR。完整 32 项原始数组（含每项 `index/text/confidence/bounds`）已原样保存于证据 JSON `phase_3441_post_claim_state_readonly_verification.run.ocr.rawResults` 与 `p3441/structured-result.json`。
+
+| 观察目标 | 要求 | OCR 严格匹配数 | 原始 OCR 实际文本/记录 | 结论 |
+|---|---|---:|---|---|
+| `任务3` | 应能识别 | **1** | index 14：`text="任务3"`，confidence `0.6744791865348816`，bounds `{left:589,top:126,right:638,bottom:144}` | **完整严格命中** |
+| `强化生命(1/5)` | 应能识别 | **0** | 邻近原始项 index 15：`text="强化生命s)"`，confidence `0.642578125`，bounds `{left:548,top:162,right:678,bottom:188}`；与目标字符串不相等 | 未严格识别到完整目标文本，不按近似结果计命中 |
+| `250` | 记录是否识别到 | **0** | 邻近原始项 index 11：`text="2501"`，confidence `0.740234375`，bounds `{left:328,top:21,right:402,bottom:40}`；与 `"250"` 不相等 | 未严格识别到完整 `"250"`（原 OCR 为 `2501`，不自行更正） |
+| `领取奖励` | 记录是否仍然出现 | **0** | 32 项原始结果中无任何 `text==="领取奖励"` 的项 | 不再被 OCR 严格识别到 |
+
+**完整全屏 OCR 原始结果（32 项；表中 confidence 为便于阅读的近似展示值，完整精确值以证据 JSON 为准；bounds 为屏幕坐标 `[left,top,right,bottom]`）**
+
+| # | text | confidence | bounds |
+|---:|---|---:|---|
+| 0 | `dX:0:0` | 0.388021 | [94,2,182,23] |
+| 1 | `dY` | 0.142578 | [209,2,231,23] |
+| 2 | `0:00.0` | 0.432943 | [243,2,373,23] |
+| 3 | `Size:` | 0.863281 | [613,3,654,20] |
+| 4 | `Y0.0` | 0.596679 | [397,5,467,23] |
+| 5 | `1.0` | 0.848958 | [661,5,686,21] |
+| 6 | `P` | 0.777344 | [0,6,18,19] |
+| 7 | `0H` | 0.343750 | [29,6,72,19] |
+| 8 | `Prs:` | 0.880859 | [513,6,545,20] |
+| 9 | `1.0` | 0.929688 | [553,6,577,20] |
+| 10 | `3.62B` | 0.528906 | [117,20,245,39] |
+| 11 | `2501` | 0.740234 | [328,21,402,40] |
+| 12 | `普通-3@` | 0.369531 | [263,80,439,118] |
+| 13 | `VIPI` | 0.612305 | [21,97,83,118] |
+| 14 | `任务3` | 0.674479 | [589,126,638,144] |
+| 15 | `强化生命s)` | 0.642578 | [548,162,678,188] |
+| 16 | `楔励` | 0.421875 | [116,183,172,208] |
+| 17 | `BJ` | 0.927734 | [21,190,75,216] |
+| 18 | `A50` | 0.520833 | [608,205,664,227] |
+| 19 | `点击挑战` | 0.862305 | [311,230,408,255] |
+| 20 | `自动` | 0.822266 | [31,695,82,717] |
+| 21 | `253.23` | 0.855469 | [284,794,433,825] |
+| 22 | `强化` | 0.271484 | [541,875,596,905] |
+| 23 | `153.23` | 0.794271 | [182,907,285,937] |
+| 24 | `O15` | 0.566406 | [540,909,595,931] |
+| 25 | `Lv.5` | 0.379883 | [59,922,103,944] |
+| 26 | `生命` | 0.404297 | [182,993,238,1022] |
+| 27 | `强化` | 0.343750 | [532,999,604,1030] |
+| 28 | `100` | 0.630208 | [182,1030,237,1060] |
+| 29 | `Lv.)` | 0.395508 | [61,1046,100,1067] |
+| 30 | `角色` | 0.363281 | [48,1235,103,1259] |
+| 31 | `召唤` | 0.222656 | [623,1235,674,1258] |
+
+**判定与截图目视辅助**
+
+- 按任务书结果判定：严格识别到 `任务3`，但未同时严格识别 `强化生命(1/5)`，且 `250` 的原始文本是 `2501`、不按 `250` 命中；属于“部分目标文字被严格识别，但未满足完整确认条件”，最终判定 **`POST_CLAIM_STATE_PARTIAL`**。未通过任何游戏输入、第二次 OCR/截图、参数调整或近似匹配补救。
+- 证据边界：拉回的本次截图 `p3441/post-claim-state-readonly-3441.png`，纯路径/文件拉取查看不涉及第二次设备截图或 OCR（`720×1280`，`575065 bytes`，SHA-256 `872bc6c7db086534b50cf78e8bd55b4e74f661477e6bf83713f47be051add9f2`）。直接目视该截图：仍是游戏主界面，右上深色面板可见“任务3 / 强化生命(1/5) / 红宝石150”，顶部第二项资源可见 `250`，原“领取奖励”黄字面板及红点已不在。该目视仅作截图状态辅助说明，**不把 OCR 的 `强化生命s)` / `2501` 改写为严格命中，不把最终状态从 `POST_CLAIM_STATE_PARTIAL` 提升为 `CONFIRMED`**。
+- OCR 原始结果前十项包含顶部调试/指针 overlay 文本（如 `dX:0:0`、`Prs:`、`Size:`），均原样保留，未过滤、未拼接。
+
+### 48.6 后置门禁、清理与安全计数
+
+- `p3441/post_gate_3441.ps1` / `post-gate-result.json`，phase `3.4.41-post`，generated_at `2027-01-02T13:42:54.5443523+08:00`，`gate_pass=true`；七生产文件 SHA-256 与基线一致，安全锁不变；ADB top 仍为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405`；Bot.js/AutoJs6 Enabled+Bound（`p3441/post-gate-output.txt`、`adb-top-after-raw.txt`、`dumpsys-accessibility-after-raw.txt`）。
+- MCP `engines op=list` 执行后 `{"count":0,"executions":[]}`，无残留运行脚本（`p3441/engines-list-after.json`）。
+- 设备临时脚本 `/storage/emulated/0/botjs/mcp/phase-3441-post-claim-state-readonly.js` 已删除，`DELETED_OK`（`p3441/delete-check.txt`）；临时脚本未提交仓库；证据截图拉回保留于 `p3441/post-claim-state-readonly-3441.png`。
+
+| 安全计数项 | 实际 | 上限/要求 |
+|---|---:|---:|
+| 临时脚本执行 | 1 | 1 |
+| `ensureScreenCapture()` | 1 | 1 |
+| `captureScreenOnce()` | 1 | 1 |
+| OCR session 创建 | 1 | 1 |
+| OCR `detect()` | 1 | 1 |
+| OCR session `release()` | 1 | 1，已 `RELEASED_OK` |
+| 游戏输入 / 点击 | 0 | 0 |
+| `inputTools()` | 0 | 0 |
+| `buttonTools.click()` | 0 | 0 |
+| `buttonTools.find()` / `findMultiColors()` | 0 / 0 | 0 |
+| 游戏 ADB input | 0 | 0 |
+| 第二次截图 / OCR / 自动重试 / 手动补救 | 0 | 0 |
+| 执行 main.js / 生产代码修改 | 0 | 0 |
+| force-stop / 清数据 / 卸载 / 重启 / 无障碍设置修改 | 0 | 0 |
+
+- 资源：OCR session `RELEASED_OK`；`captureScreenOnce()` 原图未手动 recycle，遵循生产模块约定。`errors=[]`。
+
+### 48.7 归档范围、结论与停止状态
+
+- Git 仅修改本报告（追加第 48 节）与证据 JSON：新增 `phase_3441_post_claim_state_readonly_verification`，历史 37 个 `phase_*` 对象逐字段不变，总 38 个；revision `3.4.41`；七生产文件不变；临时脚本/门禁辅助脚本不提交仓库。
+- 原始证据保存于 `p3441/`：`phase-3441-post-claim-state-readonly.js`、`script-sha-info.txt`、`pre_gate_3441.ps1`、`post_gate_3441.ps1`、`pre-gate-result.json`、`post-gate-result.json`、`engines-list-before.json`、`engines-list-after.json`、`run-meta.json`、`run-response-text.txt`、`run-response-full.json`、`structured-result.json`、`post-claim-state-readonly-3441.png`、`delete-check.txt`。
+- **阶段结论**：本轮一次只读新鲜截图与一次全屏 OCR 成功，严格唯一命中“任务3”；“强化生命(1/5)”未精确命中（原始 OCR `强化生命s)`）、“250”未精确命中（原始 OCR `2501`）、“领取奖励”严格匹配 0；最终为 `POST_CLAIM_STATE_PARTIAL`。截图目视与领取后界面一致，但严格 OCR 判定不升级、不推断、不重试、不补救。零游戏输入零点击，前后门禁 PASS，OCR session 已释放，临时脚本 DELETED_OK，无残留引擎，设备已停止操作并保持游戏主界面。
+- GitHub 证据 Compare：待回填；证据提交 SHA：待回填；最终 HEAD：待回填。
+
