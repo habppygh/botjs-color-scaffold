@@ -1,13 +1,13 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.60",
-  "revision_name": "主界面领取奖励单次点击执行（executionId 36）：G0-G3通过、G4生产find有效未命中found=false、未点击、OCR0、无点击后截图、无重试；实质BLOCKED_CLAIM_REWARD_FIND_NOT_FOUND；披露临时脚本point-null标签误标缺陷",
-  "previous_revision": "3.4.59",
-  "previous_revision_name": "目标游戏单次启动与前台画面确认：exec35生产app.js launchGame一次成功(name/次神：光之觉醒)，wait 30000ms实际30002ms；启动前org.botjs.app→等待后com.ninestudio.qycs.cn/AppActivity；ensureScreenCapture一次true；单帧720x1280 SHA 9e627fff...；目视为游戏主界面(普通1-3/点击挑战/强化)非领取后奖励面板→STOP_NOT_TARGET；BLOCKED_TARGET_UI_NOT_VISIBLE_PENDING_REVIEW，find0/点击输入0",
-  "previous_status": "BLOCKED_TARGET_UI_NOT_VISIBLE_PENDING_REVIEW",
+  "revision": "3.4.61",
+  "revision_name": "当前游戏主界面任务状态与奖励入口只读审计（executionId 37）：G0-G3通过、单张新鲜截图720x1280 SHA 2f96b986...、单次全屏MLKitOCR 32条完整保留并release；无游戏输入；任务卡为任务3强化生命(1/5)无领取奖励，左上奖励礼盒入口/右侧活动/底部角色激活其余锁定",
+  "previous_revision": "3.4.60",
+  "previous_revision_name": "主界面领取奖励单次点击执行（executionId 36）：G0-G3通过、G4生产find有效未命中found=false、未点击、OCR0、无点击后截图、无重试；实质BLOCKED_CLAIM_REWARD_FIND_NOT_FOUND；披露临时脚本point-null标签误标缺陷",
+  "previous_status": "BLOCKED_CLAIM_REWARD_FIND_NOT_FOUND_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "BLOCKED_CLAIM_REWARD_FIND_NOT_FOUND_PENDING_REVIEW",
-  "verdict_scope": "G0_G3_PASSED_G4_VALID_NOT_FOUND_NO_CLICK_NO_OCR_NO_POST_CAPTURE_NO_RETRY_RAW_SCRIPT_LABEL_DEFECT_DISCLOSED_PENDING_REVIEW",
+  "status": "READONLY_UI_AUDIT_COMPLETED_PENDING_REVIEW",
+  "verdict_scope": "READONLY_UI_AUDIT_COMPLETED_NO_GAME_INPUT_ONE_SCREENSHOT_ONE_FULL_IMAGE_OCR_32_RESULTS_SESSION_RELEASED_PENDING_REVIEW",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
     "note": "Phase 3.4.29 PASS 基线；本阶段仅 ADB 只读观察 60 秒前后状态，不运行任何脚本、不输入、不修改生产代码"
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T16:48:47+08:00",
+  "generated_at": "2027-01-02T16:54:47+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -148235,5 +148235,2119 @@
       "update top-level revision metadata to 3.4.60"
     ],
     "conclusion_boundary": "本阶段唯一设备执行在G4停止：生产buttonTools.find对点击前新鲜主界面截图只读调用1次，返回found=false/clicked=false；未调用OCR、未调用inputTools、无游戏点击、无点击后截图、无重试；同时披露临时脚本因point为null的校验顺序缺陷把有效未命中误标为STOPPED_CAPTURE_OR_RUNTIME_ERROR，实质按任务枚举为BLOCKED_CLAIM_REWARD_FIND_NOT_FOUND。画面显示当前任务卡为“任务3 强化生命(1/5)”，无“领取奖励”标题；下一步是否授权其他导航/按钮需ChatGPT复核裁定，本阶段不得自行点击奖励/强化/挑战。"
+  },
+  "phase_3461_current_game_ui_task_and_reward_entry_readonly_audit": {
+    "phase": "3.4.61",
+    "name": "当前游戏主界面任务状态与奖励入口只读审计（唯一executionId 37：G0-G3通过，单张新鲜截图720x1280 SHA 2f96b986...，同图全屏MLKitOCR 32条完整保留并释放session；无任何游戏输入/find/click/ADB/重试）",
+    "status": "READONLY_UI_AUDIT_COMPLETED",
+    "archive_status": "READONLY_UI_AUDIT_COMPLETED_PENDING_REVIEW",
+    "validation_verdict": "READONLY_UI_AUDIT_COMPLETED_ONE_FRESH_SCREENSHOT_ONE_FULL_IMAGE_OCR_32_RESULTS_SESSION_RELEASED_NO_GAME_INPUT",
+    "baseline_head": "7e4ce198e08fdc9dd457ed337c1e07cdfca72bd4",
+    "authorization_basis": {
+      "task": "Phase 3.4.61 — 当前游戏主界面任务状态与奖励入口只读审计",
+      "baseline_head": "7e4ce198e08fdc9dd457ed337c1e07cdfca72bd4",
+      "allowed": [
+        "一次临时Rhino只读脚本执行",
+        "currentPackage/currentActivity只读",
+        "必要时一次production imageTools.ensureScreenCapture()（auto.js可自动点系统截图授权按钮）",
+        "一次imageTools.captureScreenOnce()",
+        "保存一张新鲜截图交宿主目视",
+        "对同一张截图一次ocrTools.create()+一次ocrSession.detect(capturedImage)",
+        "完整保存识别文本/confidence/bounds",
+        "ocrSession.release一次",
+        "保存结构化审计结果"
+      ],
+      "strictly_forbidden": [
+        "任何游戏输入",
+        "buttonTools.find/click",
+        "inputTools",
+        "ADB input/shell input",
+        "点击左上奖励/右上任务卡/强化/挑战/底部导航",
+        "登录/切换页面/启动其他应用",
+        "游戏内领取/强化/挑战/消费",
+        "第二次截图/第二次OCR",
+        "修改Helper/threshold/region或生产代码",
+        "重试或补测"
+      ],
+      "compliance": "唯一设备执行executionId 37；ensureScreenCapture 1次、captureScreenOnce 1次、OCR create 1次、detect 1次、release 1次；游戏输入/工具点击/找色/ADB/启动切换/页面导航/第二次截图或OCR/修改生产/重试全部0。唯一自动点击是生产auto.js处理系统截图授权弹窗的“立即开始”，非游戏输入。"
+    },
+    "static_gate": {
+      "phase": "3.4.61",
+      "checked_at": "2027-01-02T16:52:48+08:00",
+      "script_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3461\\phase-3461-current-ui-readonly-audit.js",
+      "script_bytes": 23336,
+      "script_sha256": "b8e08ddf5a271b857816d2583f5ae23b5ec3a2cdcdc9038609621909286030f5",
+      "static_counts": {
+        "ensureScreenCaptureCall": 1,
+        "captureScreenOnceCall": 1,
+        "ocrCreateCall": 1,
+        "ocrSessionDetectCall": 1,
+        "ocrSessionReleaseCall": 1,
+        "buttonToolsFindCall": 0,
+        "buttonToolsClickCall": 0,
+        "inputToolsCall": 0,
+        "launchGameCall": 0,
+        "appLaunchCall": 0,
+        "adbLiteral": 0,
+        "templateLiteralBacktick": 0,
+        "arrow": 0,
+        "constKw": 0,
+        "varKw": 0,
+        "mainRequire": 0,
+        "buttonRequire": 0,
+        "inputRequire": 0,
+        "clipCall": 0,
+        "capturedRecycleCall": 0
+      },
+      "expected": {
+        "ensureScreenCaptureCall": 1,
+        "captureScreenOnceCall": 1,
+        "ocrCreateCall": 1,
+        "ocrSessionDetectCall": 1,
+        "ocrSessionReleaseCall": 1,
+        "buttonToolsFindCall": 0,
+        "buttonToolsClickCall": 0,
+        "inputToolsCall": 0,
+        "launchGameCall": 0,
+        "appLaunchCall": 0,
+        "adbLiteral": 0,
+        "templateLiteralBacktick": 0,
+        "arrow": 0,
+        "constKw": 0,
+        "varKw": 0,
+        "mainRequire": 0,
+        "buttonRequire": 0,
+        "inputRequire": 0,
+        "clipCall": 0,
+        "capturedRecycleCall": 0
+      },
+      "all_static_gates_pass": true,
+      "production_files": {
+        "main.js": {
+          "bytes": 32356,
+          "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+          "matches_expected": true
+        },
+        "app.js": {
+          "bytes": 5257,
+          "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+          "matches_expected": true
+        },
+        "auto.js": {
+          "bytes": 23124,
+          "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+          "matches_expected": true
+        },
+        "image.js": {
+          "bytes": 20367,
+          "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+          "matches_expected": true
+        },
+        "button.js": {
+          "bytes": 5161,
+          "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+          "matches_expected": true
+        },
+        "input.js": {
+          "bytes": 258,
+          "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+          "matches_expected": true
+        },
+        "ocr.js": {
+          "bytes": 3123,
+          "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+          "matches_expected": true
+        }
+      },
+      "device_executed": false
+    },
+    "device_execution": {
+      "execution_count_for_3461": 1,
+      "execution_id": 37,
+      "script_execution_id": 37,
+      "name": "mcp_script",
+      "engine": "rhino",
+      "working_directory": "/storage/emulated/0/botjs/mcp",
+      "start_response": {
+        "executionId": 37,
+        "status": "running"
+      },
+      "scriptStart": "2027-01-02T08:53:18.652Z",
+      "scriptEnd": "2027-01-02T08:53:23.995Z",
+      "scriptDurationMs": 5343,
+      "consoleReportedDurationMs": 1835
+    },
+    "current_execution_37_result": {
+      "phase": "3.4.61",
+      "name": "CURRENT_GAME_UI_TASK_AND_REWARD_ENTRY_READONLY_AUDIT",
+      "status": "READONLY_UI_AUDIT_COMPLETED",
+      "finalStatus": "READONLY_UI_AUDIT_COMPLETED",
+      "stopReason": "G0-G3 passed, one full-screen OCR completed and session released; no game input",
+      "engineAbi": "Bot.js Pro 1.0.5 / Rhino first-gen",
+      "executionMode": "ONE_READONLY_DEVICE_EXECUTION_NO_GAME_INPUT_ONE_FRESH_SCREENSHOT_ONE_FULL_IMAGE_OCR",
+      "timestamps": {
+        "scriptStart": "2027-01-02T08:53:18.652Z",
+        "scriptEnd": "2027-01-02T08:53:23.995Z",
+        "scriptStartUnixMs": 1798879998652,
+        "scriptEndUnixMs": 1798880003995
+      },
+      "paths": {
+        "workspace": "/storage/emulated/0/botjs/mcp",
+        "tmpDir": "/storage/emulated/0/botjs/mcp/.p3461_tmp",
+        "screenshotPng": "/storage/emulated/0/botjs/mcp/.p3461_tmp/current-screen.png",
+        "resultJson": "/storage/emulated/0/botjs/mcp/.p3461_tmp/result.json",
+        "resultJsonTmp": "/storage/emulated/0/botjs/mcp/.p3461_tmp/result.tmp"
+      },
+      "target": {
+        "packageName": "com.ninestudio.qycs.cn",
+        "expectedWidth": 720,
+        "expectedHeight": 1280,
+        "ocrImageScope": "full_captured_image_720x1280"
+      },
+      "modules": {
+        "imageLoaded": true,
+        "ocrLoaded": true,
+        "loadMethod": "relative_workspace",
+        "requireErrors": [],
+        "ensureScreenCaptureType": "function",
+        "captureScreenOnceType": "function",
+        "ocrCreateType": "function",
+        "imagesSaveType": "function",
+        "mainJsRequired": false,
+        "buttonModuleRequired": false,
+        "inputModuleRequired": false
+      },
+      "g0": {
+        "status": "PASS",
+        "packageName": "com.ninestudio.qycs.cn",
+        "packageError": null,
+        "activity": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "activityError": null,
+        "passed": true,
+        "error": null
+      },
+      "g1": {
+        "status": "PASS",
+        "ensureScreenCaptureCalls": 1,
+        "ensureReturn": true,
+        "ensureException": null,
+        "error": null
+      },
+      "g2": {
+        "status": "PASS",
+        "packageAfterPermission": "com.ninestudio.qycs.cn",
+        "packageError": null,
+        "activityAfterPermission": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "activityError": null,
+        "passed": true,
+        "error": null
+      },
+      "g3": {
+        "status": "PASS",
+        "captureAttempted": true,
+        "captureCalls": 1,
+        "captureOk": true,
+        "captureStartedAt": "2027-01-02T08:53:20.383Z",
+        "captureStartedUnixMs": 1798880000383,
+        "captureEndedAt": "2027-01-02T08:53:20.385Z",
+        "captureEndedUnixMs": 1798880000385,
+        "captureDurationMs": 2,
+        "imageNonNul": true,
+        "width": 720,
+        "height": 1280,
+        "sizeOk720x1280": true,
+        "saveAttempted": true,
+        "saveResult": true,
+        "saveException": null,
+        "fileBytes": 575174,
+        "fileSha256": "2f96b9864b7d4777dbceb8e5916bf73e962163a90d43d1ff8520b49ef4296079",
+        "capturedImageRecycled": false,
+        "error": null
+      },
+      "ocr": {
+        "status": "PASS",
+        "attempted": true,
+        "createCalls": 1,
+        "createException": null,
+        "detectCalls": 1,
+        "detectException": null,
+        "rawResultType": "array",
+        "rawResultIsArray": true,
+        "rawResultCount": 32,
+        "results": [
+          {
+            "index": 0,
+            "text": "dX:0:0",
+            "confidence": 0.3893229067325592,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 94,
+              "top": 2,
+              "right": 183,
+              "bottom": 23
+            }
+          },
+          {
+            "index": 1,
+            "text": "dY:",
+            "confidence": 0.27734375,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 207,
+              "top": 2,
+              "right": 237,
+              "bottom": 23
+            }
+          },
+          {
+            "index": 2,
+            "text": "0.0v:0:.0",
+            "confidence": 0.4574652910232544,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 244,
+              "top": 2,
+              "right": 374,
+              "bottom": 23
+            }
+          },
+          {
+            "index": 3,
+            "text": "50",
+            "confidence": 0.44140625,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 340,
+              "top": 2,
+              "right": 437,
+              "bottom": 49
+            }
+          },
+          {
+            "index": 4,
+            "text": "Size:",
+            "confidence": 0.8570312261581421,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 613,
+              "top": 4,
+              "right": 654,
+              "bottom": 19
+            }
+          },
+          {
+            "index": 5,
+            "text": "1.0",
+            "confidence": 0.85546875,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 662,
+              "top": 5,
+              "right": 686,
+              "bottom": 19
+            }
+          },
+          {
+            "index": 6,
+            "text": "0.0",
+            "confidence": 0.8658854365348816,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 442,
+              "top": 6,
+              "right": 467,
+              "bottom": 20
+            }
+          },
+          {
+            "index": 7,
+            "text": "Prs:",
+            "confidence": 0.861328125,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 513,
+              "top": 6,
+              "right": 545,
+              "bottom": 20
+            }
+          },
+          {
+            "index": 8,
+            "text": "1.0",
+            "confidence": 0.8619791865348816,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 553,
+              "top": 6,
+              "right": 577,
+              "bottom": 20
+            }
+          },
+          {
+            "index": 9,
+            "text": "3.8TB",
+            "confidence": 0.4632812440395355,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 117,
+              "top": 19,
+              "right": 236,
+              "bottom": 39
+            }
+          },
+          {
+            "index": 10,
+            "text": "普通1-3②",
+            "confidence": 0.40625,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 275,
+              "top": 83,
+              "right": 445,
+              "bottom": 118
+            }
+          },
+          {
+            "index": 11,
+            "text": "VIPI",
+            "confidence": 0.59375,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 29,
+              "top": 99,
+              "right": 85,
+              "bottom": 119
+            }
+          },
+          {
+            "index": 12,
+            "text": "任务3",
+            "confidence": 0.6028645634651184,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 589,
+              "top": 126,
+              "right": 638,
+              "bottom": 144
+            }
+          },
+          {
+            "index": 13,
+            "text": "强化生命5)",
+            "confidence": 0.6966145634651184,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 548,
+              "top": 162,
+              "right": 677,
+              "bottom": 187
+            }
+          },
+          {
+            "index": 14,
+            "text": "励",
+            "confidence": 0.46875,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 137,
+              "top": 185,
+              "right": 164,
+              "bottom": 205
+            }
+          },
+          {
+            "index": 15,
+            "text": "BJ",
+            "confidence": 0.90234375,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 12,
+              "top": 190,
+              "right": 72,
+              "bottom": 219
+            }
+          },
+          {
+            "index": 16,
+            "text": "150",
+            "confidence": 0.8333333134651184,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 615,
+              "top": 206,
+              "right": 665,
+              "bottom": 227
+            }
+          },
+          {
+            "index": 17,
+            "text": "点击挑战",
+            "confidence": 0.8154296875,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 315,
+              "top": 233,
+              "right": 405,
+              "bottom": 254
+            }
+          },
+          {
+            "index": 18,
+            "text": "活动",
+            "confidence": 0.525390625,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 634,
+              "top": 403,
+              "right": 711,
+              "bottom": 430
+            }
+          },
+          {
+            "index": 19,
+            "text": "自动",
+            "confidence": 0.88671875,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 32,
+              "top": 696,
+              "right": 85,
+              "bottom": 718
+            }
+          },
+          {
+            "index": 20,
+            "text": "253.23",
+            "confidence": 0.853515625,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 284,
+              "top": 794,
+              "right": 432,
+              "bottom": 825
+            }
+          },
+          {
+            "index": 21,
+            "text": "攻击力",
+            "confidence": 0.2356770783662796,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 181,
+              "top": 868,
+              "right": 263,
+              "bottom": 900
+            }
+          },
+          {
+            "index": 22,
+            "text": "强化",
+            "confidence": 0.271484375,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 541,
+              "top": 875,
+              "right": 596,
+              "bottom": 905
+            }
+          },
+          {
+            "index": 23,
+            "text": "153.23",
+            "confidence": 0.7942708134651184,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 182,
+              "top": 907,
+              "right": 285,
+              "bottom": 937
+            }
+          },
+          {
+            "index": 24,
+            "text": "O15",
+            "confidence": 0.5013020634651184,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 540,
+              "top": 909,
+              "right": 595,
+              "bottom": 931
+            }
+          },
+          {
+            "index": 25,
+            "text": "Lv.5",
+            "confidence": 0.3798828125,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 59,
+              "top": 922,
+              "right": 103,
+              "bottom": 944
+            }
+          },
+          {
+            "index": 26,
+            "text": "生命",
+            "confidence": 0.404296875,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 182,
+              "top": 993,
+              "right": 238,
+              "bottom": 1022
+            }
+          },
+          {
+            "index": 27,
+            "text": "强化",
+            "confidence": 0.390625,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 541,
+              "top": 998,
+              "right": 596,
+              "bottom": 1028
+            }
+          },
+          {
+            "index": 28,
+            "text": "100",
+            "confidence": 0.6302083134651184,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 182,
+              "top": 1030,
+              "right": 237,
+              "bottom": 1060
+            }
+          },
+          {
+            "index": 29,
+            "text": "Lv.)",
+            "confidence": 0.3955078125,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 61,
+              "top": 1046,
+              "right": 100,
+              "bottom": 1067
+            }
+          },
+          {
+            "index": 30,
+            "text": "角色",
+            "confidence": 0.36328125,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 48,
+              "top": 1235,
+              "right": 103,
+              "bottom": 1259
+            }
+          },
+          {
+            "index": 31,
+            "text": "召唤",
+            "confidence": 0.22265625,
+            "boundsRaw": {
+              "rawType": "object",
+              "left": 623,
+              "top": 1235,
+              "right": 674,
+              "bottom": 1258
+            }
+          }
+        ],
+        "resultsStoredInFull": true,
+        "textPolicy": "exact native item.text converted only by String(); no trim/fuzzy/concatenation/correction",
+        "boundsPolicy": "raw bounds fields preserved as returned by native OCR detect on the full captured image; no transform or offset applied",
+        "releaseAttempted": true,
+        "releaseStatus": "RELEASED_OK",
+        "releaseException": null,
+        "error": null
+      },
+      "counts": {
+        "tempInlineScriptExecutions": 1,
+        "ensureScreenCaptureCalls": 1,
+        "screenshotCaptureCalls": 1,
+        "imagesSaveCalls": 1,
+        "ocrCreateCalls": 1,
+        "ocrDetectCalls": 1,
+        "ocrSessionReleaseCalls": 1,
+        "buttonToolsFindCalls": 0,
+        "buttonToolsClickCalls": 0,
+        "inputToolsCalls": 0,
+        "gameInputCalls": 0,
+        "adbOrShellInputCalls": 0,
+        "gameLaunchOrSwitchCalls": 0,
+        "pageNavigationCalls": 0,
+        "secondScreenshotCalls": 0,
+        "secondOcrCalls": 0,
+        "captureScreenImageRecycleCalls": 0,
+        "productionCodeModified": 0,
+        "helperThresholdRegionModified": 0,
+        "retryOrResupplementCalls": 0
+      },
+      "errors": [],
+      "resultFileWritten": false,
+      "resultWriteError": null
+    },
+    "current_execution_37_console": {
+      "entries_count": 69,
+      "first_id": 2430,
+      "last_id": 2498,
+      "entries": [
+        {
+          "id": 2430,
+          "time": 1798879998647,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "开始运行[mcp_script]",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2431,
+          "time": 1798879998669,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] modules loaded=true method=relative_workspace ensure=function captureOnce=function ocrCreate=function save=function",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2432,
+          "time": 1798879998672,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] G0 package=com.ninestudio.qycs.cn activity=com.android.systemui.media.MediaProjectionPermissionActivity packageError=null activityError=null",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2433,
+          "time": 1798879998672,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] G1 calling ensureScreenCapture() once",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2434,
+          "time": 1798879998673,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2435,
+          "time": 1798879998682,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 开始自动授权",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2436,
+          "time": 1798879998682,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 权限状态预检查: 未授权，进入自动授权流程",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2437,
+          "time": 1798879998722,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）",
+          "thread": "Script-37 Spawn-1 [mcp_script]",
+          "threadName": "Script-37 Spawn-1 [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2438,
+          "time": 1798879999014,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 请求截屏权限",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2439,
+          "time": 1798879999762,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 找到授权按钮: 立即开始",
+          "thread": "Script-37 Spawn-1 [mcp_script]",
+          "threadName": "Script-37 Spawn-1 [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2440,
+          "time": 1798879999763,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 点击结果: true",
+          "thread": "Script-37 Spawn-1 [mcp_script]",
+          "threadName": "Script-37 Spawn-1 [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2441,
+          "time": 1798879999764,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] worker 退出",
+          "thread": "Script-37 Spawn-1 [mcp_script]",
+          "threadName": "Script-37 Spawn-1 [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2442,
+          "time": 1798880000033,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2443,
+          "time": 1798880000034,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 子线程点击状态: true",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2444,
+          "time": 1798880000034,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 截屏权限请求成功",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2445,
+          "time": 1798880000035,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2446,
+          "time": 1798880000196,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=160",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2447,
+          "time": 1798880000377,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] CONFIRM_QUERY: index=2, elapsedMs=310, result=null, consecutiveNull=2, queryCostMs=31",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2448,
+          "time": 1798880000378,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 授权弹窗已消失确认: elapsedMs=342, queries=2, consecutiveNull=2, requiredConsecutiveNull=2",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2449,
+          "time": 1798880000378,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 最终截图权限复查: 已授权且返回有效对象",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2450,
+          "time": 1798880000378,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 最终返回: true",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2451,
+          "time": 1798880000379,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 截图权限门禁: 授权后复查通过",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2452,
+          "time": 1798880000379,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] G1 ensureScreenCapture return=true exception=null",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2453,
+          "time": 1798880000383,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] G2 packageAfterPermission=com.ninestudio.qycs.cn activityAfterPermission=com.android.systemui.media.MediaProjectionPermissionActivity packageError=null activityError=null",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2454,
+          "time": 1798880000384,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 截图成功",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2455,
+          "time": 1798880000385,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] G3 capture nonNull=true durationMs=2 error=null",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2456,
+          "time": 1798880000385,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] G3 size=720x1280 sizeOk=true",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2457,
+          "time": 1798880000644,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] G3 saveResult=true bytes=575174 sha256=2f96b9864b7d4777dbceb8e5916bf73e962163a90d43d1ff8520b49ef4296079 path=/storage/emulated/0/botjs/mcp/.p3461_tmp/current-screen.png",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2458,
+          "time": 1798880003976,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR raw type=array isArray=true",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2459,
+          "time": 1798880003976,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[0] text=\"dX:0:0\" confidence=0.3893229067325592 boundsRaw={\"rawType\":\"object\",\"left\":94,\"top\":2,\"right\":183,\"bottom\":23}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2460,
+          "time": 1798880003977,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[1] text=\"dY:\" confidence=0.27734375 boundsRaw={\"rawType\":\"object\",\"left\":207,\"top\":2,\"right\":237,\"bottom\":23}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2461,
+          "time": 1798880003977,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[2] text=\"0.0v:0:.0\" confidence=0.4574652910232544 boundsRaw={\"rawType\":\"object\",\"left\":244,\"top\":2,\"right\":374,\"bottom\":23}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2462,
+          "time": 1798880003978,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[3] text=\"50\" confidence=0.44140625 boundsRaw={\"rawType\":\"object\",\"left\":340,\"top\":2,\"right\":437,\"bottom\":49}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2463,
+          "time": 1798880003978,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[4] text=\"Size:\" confidence=0.8570312261581421 boundsRaw={\"rawType\":\"object\",\"left\":613,\"top\":4,\"right\":654,\"bottom\":19}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2464,
+          "time": 1798880003980,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[5] text=\"1.0\" confidence=0.85546875 boundsRaw={\"rawType\":\"object\",\"left\":662,\"top\":5,\"right\":686,\"bottom\":19}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2465,
+          "time": 1798880003980,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[6] text=\"0.0\" confidence=0.8658854365348816 boundsRaw={\"rawType\":\"object\",\"left\":442,\"top\":6,\"right\":467,\"bottom\":20}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2466,
+          "time": 1798880003982,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[7] text=\"Prs:\" confidence=0.861328125 boundsRaw={\"rawType\":\"object\",\"left\":513,\"top\":6,\"right\":545,\"bottom\":20}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2467,
+          "time": 1798880003983,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[8] text=\"1.0\" confidence=0.8619791865348816 boundsRaw={\"rawType\":\"object\",\"left\":553,\"top\":6,\"right\":577,\"bottom\":20}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2468,
+          "time": 1798880003984,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[9] text=\"3.8TB\" confidence=0.4632812440395355 boundsRaw={\"rawType\":\"object\",\"left\":117,\"top\":19,\"right\":236,\"bottom\":39}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2469,
+          "time": 1798880003984,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[10] text=\"普通1-3②\" confidence=0.40625 boundsRaw={\"rawType\":\"object\",\"left\":275,\"top\":83,\"right\":445,\"bottom\":118}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2470,
+          "time": 1798880003985,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[11] text=\"VIPI\" confidence=0.59375 boundsRaw={\"rawType\":\"object\",\"left\":29,\"top\":99,\"right\":85,\"bottom\":119}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2471,
+          "time": 1798880003986,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[12] text=\"任务3\" confidence=0.6028645634651184 boundsRaw={\"rawType\":\"object\",\"left\":589,\"top\":126,\"right\":638,\"bottom\":144}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2472,
+          "time": 1798880003986,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[13] text=\"强化生命5)\" confidence=0.6966145634651184 boundsRaw={\"rawType\":\"object\",\"left\":548,\"top\":162,\"right\":677,\"bottom\":187}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2473,
+          "time": 1798880003987,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[14] text=\"励\" confidence=0.46875 boundsRaw={\"rawType\":\"object\",\"left\":137,\"top\":185,\"right\":164,\"bottom\":205}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2474,
+          "time": 1798880003987,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[15] text=\"BJ\" confidence=0.90234375 boundsRaw={\"rawType\":\"object\",\"left\":12,\"top\":190,\"right\":72,\"bottom\":219}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2475,
+          "time": 1798880003987,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[16] text=\"150\" confidence=0.8333333134651184 boundsRaw={\"rawType\":\"object\",\"left\":615,\"top\":206,\"right\":665,\"bottom\":227}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2476,
+          "time": 1798880003988,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[17] text=\"点击挑战\" confidence=0.8154296875 boundsRaw={\"rawType\":\"object\",\"left\":315,\"top\":233,\"right\":405,\"bottom\":254}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2477,
+          "time": 1798880003988,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[18] text=\"活动\" confidence=0.525390625 boundsRaw={\"rawType\":\"object\",\"left\":634,\"top\":403,\"right\":711,\"bottom\":430}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2478,
+          "time": 1798880003989,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[19] text=\"自动\" confidence=0.88671875 boundsRaw={\"rawType\":\"object\",\"left\":32,\"top\":696,\"right\":85,\"bottom\":718}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2479,
+          "time": 1798880003989,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[20] text=\"253.23\" confidence=0.853515625 boundsRaw={\"rawType\":\"object\",\"left\":284,\"top\":794,\"right\":432,\"bottom\":825}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2480,
+          "time": 1798880003989,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[21] text=\"攻击力\" confidence=0.2356770783662796 boundsRaw={\"rawType\":\"object\",\"left\":181,\"top\":868,\"right\":263,\"bottom\":900}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2481,
+          "time": 1798880003990,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[22] text=\"强化\" confidence=0.271484375 boundsRaw={\"rawType\":\"object\",\"left\":541,\"top\":875,\"right\":596,\"bottom\":905}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2482,
+          "time": 1798880003990,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[23] text=\"153.23\" confidence=0.7942708134651184 boundsRaw={\"rawType\":\"object\",\"left\":182,\"top\":907,\"right\":285,\"bottom\":937}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2483,
+          "time": 1798880003991,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[24] text=\"O15\" confidence=0.5013020634651184 boundsRaw={\"rawType\":\"object\",\"left\":540,\"top\":909,\"right\":595,\"bottom\":931}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2484,
+          "time": 1798880003991,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[25] text=\"Lv.5\" confidence=0.3798828125 boundsRaw={\"rawType\":\"object\",\"left\":59,\"top\":922,\"right\":103,\"bottom\":944}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2485,
+          "time": 1798880003991,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[26] text=\"生命\" confidence=0.404296875 boundsRaw={\"rawType\":\"object\",\"left\":182,\"top\":993,\"right\":238,\"bottom\":1022}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2486,
+          "time": 1798880003992,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[27] text=\"强化\" confidence=0.390625 boundsRaw={\"rawType\":\"object\",\"left\":541,\"top\":998,\"right\":596,\"bottom\":1028}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2487,
+          "time": 1798880003993,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[28] text=\"100\" confidence=0.6302083134651184 boundsRaw={\"rawType\":\"object\",\"left\":182,\"top\":1030,\"right\":237,\"bottom\":1060}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2488,
+          "time": 1798880003993,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[29] text=\"Lv.)\" confidence=0.3955078125 boundsRaw={\"rawType\":\"object\",\"left\":61,\"top\":1046,\"right\":100,\"bottom\":1067}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2489,
+          "time": 1798880003994,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[30] text=\"角色\" confidence=0.36328125 boundsRaw={\"rawType\":\"object\",\"left\":48,\"top\":1235,\"right\":103,\"bottom\":1259}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2490,
+          "time": 1798880003994,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR[31] text=\"召唤\" confidence=0.22265625 boundsRaw={\"rawType\":\"object\",\"left\":623,\"top\":1235,\"right\":674,\"bottom\":1258}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2491,
+          "time": 1798880003994,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR completed count=32",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2492,
+          "time": 1798880003995,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] OCR release status=RELEASED_OK",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2493,
+          "time": 1798880003995,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] MARK_STATUS=READONLY_UI_AUDIT_COMPLETED reason=G0-G3 passed, one full-screen OCR completed and session released; no game input",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2494,
+          "time": 1798880003995,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] READONLY_UI_AUDIT_COMPLETED OCR_COUNT=32 RELEASE=RELEASED_OK",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2495,
+          "time": 1798880004014,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] COUNTS={\"tempInlineScriptExecutions\":1,\"ensureScreenCaptureCalls\":1,\"screenshotCaptureCalls\":1,\"imagesSaveCalls\":1,\"ocrCreateCalls\":1,\"ocrDetectCalls\":1,\"ocrSessionReleaseCalls\":1,\"buttonToolsFindCalls\":0,\"buttonToolsClickCalls\":0,\"inputToolsCalls\":0,\"gameInputCalls\":0,\"adbOrShellInputCalls\":0,\"gameLaunchOrSwitchCalls\":0,\"pageNavigationCalls\":0,\"secondScreenshotCalls\":0,\"secondOcrCalls\":0,\"captureScreenImageRecycleCalls\":0,\"productionCodeModified\":0,\"helperThresholdRegionModified\":0,\"retryOrResupplementCalls\":0}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2496,
+          "time": 1798880004018,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] STRUCTURED_RESULT={\"phase\":\"3.4.61\",\"name\":\"CURRENT_GAME_UI_TASK_AND_REWARD_ENTRY_READONLY_AUDIT\",\"status\":\"READONLY_UI_AUDIT_COMPLETED\",\"finalStatus\":\"READONLY_UI_AUDIT_COMPLETED\",\"stopReason\":\"G0-G3 passed, one full-screen OCR completed and session released; no game input\",\"engineAbi\":\"Bot.js Pro 1.0.5 / Rhino first-gen\",\"executionMode\":\"ONE_READONLY_DEVICE_EXECUTION_NO_GAME_INPUT_ONE_FRESH_SCREENSHOT_ONE_FULL_IMAGE_OCR\",\"timestamps\":{\"scriptStart\":\"2027-01-02T08:53:18.652Z\",\"scriptEnd\":\"2027-01-02T08:53:23.995Z\",\"scriptStartUnixMs\":1798879998652,\"scriptEndUnixMs\":1798880003995},\"paths\":{\"workspace\":\"/storage/emulated/0/botjs/mcp\",\"tmpDir\":\"/storage/emulated/0/botjs/mcp/.p3461_tmp\",\"screenshotPng\":\"/storage/emulated/0/botjs/mcp/.p3461_tmp/current-screen.png\",\"resultJson\":\"/storage/emulated/0/botjs/mcp/.p3461_tmp/result.json\",\"resultJsonTmp\":\"/storage/emulated/0/botjs/mcp/.p3461_tmp/result.tmp\"},\"target\":{\"packageName\":\"com.ninestudio.qycs.cn\",\"expectedWidth\":720,\"expectedHeight\":1280,\"ocrImageScope\":\"full_captured_image_720x1280\"},\"modules\":{\"imageLoaded\":true,\"ocrLoaded\":true,\"loadMethod\":\"relative_workspace\",\"requireErrors\":[],\"ensureScreenCaptureType\":\"function\",\"captureScreenOnceType\":\"function\",\"ocrCreateType\":\"function\",\"imagesSaveType\":\"function\",\"mainJsRequired\":false,\"buttonModuleRequired\":false,\"inputModuleRequired\":false},\"g0\":{\"status\":\"PASS\",\"packageName\":\"com.ninestudio.qycs.cn\",\"packageError\":null,\"activity\":\"com.android.systemui.media.MediaProjectionPermissionActivity\",\"activityError\":null,\"passed\":true,\"error\":null},\"g1\":{\"status\":\"PASS\",\"ensureScreenCaptureCalls\":1,\"ensureReturn\":true,\"ensureException\":null,\"error\":null},\"g2\":{\"status\":\"PASS\",\"packageAfterPermission\":\"com.ninestudio.qycs.cn\",\"packageError\":null,\"activityAfterPermission\":\"com.android.systemui.media.MediaProjectionPermissionActivity\",\"activityError\":null,\"passed\":true,\"error\":null},\"g3\":{\"status\":\"PASS\",\"captureAttempted\":true,\"captureCalls\":1,\"captureOk\":true,\"captureStartedAt\":\"2027-01-02T08:53:20.383Z\",\"captureStartedUnixMs\":1798880000383,\"captureEndedAt\":\"2027-01-02T08:53:20.385Z\",\"captureEndedUnixMs\":1798880000385,\"captureDurationMs\":2,\"imageNonNul\":true,\"width\":720,\"height\":1280,\"sizeOk720x1280\":true,\"saveAttempted\":true,\"saveResult\":true,\"saveException\":null,\"fileBytes\":575174,\"fileSha256\":\"2f96b9864b7d4777dbceb8e5916bf73e962163a90d43d1ff8520b49ef4296079\",\"capturedImageRecycled\":false,\"error\":null},\"ocr\":{\"status\":\"PASS\",\"attempted\":true,\"createCalls\":1,\"createException\":null,\"detectCalls\":1,\"detectException\":null,\"rawResultType\":\"array\",\"rawResultIsArray\":true,\"rawResultCount\":32,\"results\":[{\"index\":0,\"text\":\"dX:0:0\",\"confidence\":0.3893229067325592,\"boundsRaw\":{\"rawType\":\"object\",\"left\":94,\"top\":2,\"right\":183,\"bottom\":23}},{\"index\":1,\"text\":\"dY:\",\"confidence\":0.27734375,\"boundsRaw\":{\"rawType\":\"object\",\"left\":207,\"top\":2,\"right\":237,\"bottom\":23}},{\"index\":2,\"text\":\"0.0v:0:.0\",\"confidence\":0.4574652910232544,\"boundsRaw\":{\"rawType\":\"object\",\"left\":244,\"top\":2,\"right\":374,\"bottom\":23}},{\"index\":3,\"text\":\"50\",\"confidence\":0.44140625,\"boundsRaw\":{\"rawType\":\"object\",\"left\":340,\"top\":2,\"right\":437,\"bottom\":49}},{\"index\":4,\"text\":\"Size:\",\"confidence\":0.8570312261581421,\"boundsRaw\":{\"rawType\":\"object\",\"left\":613,\"top\":4,\"right\":654,\"bottom\":19}},{\"index\":5,\"text\":\"1.0\",\"confidence\":0.85546875,\"boundsRaw\":{\"rawType\":\"object\",\"left\":662,\"top\":5,\"right\":686,\"bottom\":19}},{\"index\":6,\"text\":\"0.0\",\"confidence\":0.8658854365348816,\"boundsRaw\":{\"rawType\":\"object\",\"left\":442,\"top\":6,\"right\":467,\"bottom\":20}},{\"index\":7,\"text\":\"Prs:\",\"confidence\":0.861328125,\"boundsRaw\":{\"rawType\":\"object\",\"left\":513,\"top\":6,\"right\":545,\"bottom\":20}},{\"index\":8,\"text\":\"1.0\",\"confidence\":0.8619791865348816,\"boundsRaw\":{\"rawType\":\"object\",\"left\":553,\"top\":6,\"right\":577,\"bottom\":20}},{\"index\":9,\"text\":\"3.8TB\",\"confidence\":0.4632812440395355,\"boundsRaw\":{\"rawType\":\"object\",\"left\":117,\"top\":19,\"right\":236,\"bottom\":39}},{\"index\":10,\"text\":\"普通1-3②\",\"confidence\":0.40625,\"boundsRaw\":{\"rawType\":\"object\",\"left\":275,\"top\":83,\"right\":445,\"bottom\":118}},{\"index\":11,\"text\":\"VIPI\",\"confidence\":0.59375,\"boundsRaw\":{\"rawType\":\"object\",\"left\":29,\"top\":99,\"right\":85,\"bottom\":119}},{\"index\":12,\"text\":\"任务3\",\"confidence\":0.6028645634651184,\"boundsRaw\":{\"rawType\":\"object\",\"left\":589,\"top\":126,\"right\":638,\"bottom\":144}},{\"index\":13,\"text\":\"强化生命5)\",\"confidence\":0.6966145634651184,\"boundsRaw\":{\"rawType\":\"object\",\"left\":548,\"top\":162,\"right\":677,\"bottom\":187}},{\"index\":14,\"text\":\"励\",\"confidence\":0.46875,\"boundsRaw\":{\"rawType\":\"object\",\"left\":137,\"top\":185,\"right\":164,\"bottom\":205}},{\"index\":15,\"text\":\"BJ\",\"confidence\":0.90234375,\"boundsRaw\":{\"rawType\":\"object\",\"left\":12,\"top\":190,\"right\":72,\"bottom\":219}},{\"index\":16,\"text\":\"150\",\"confidence\":0.8333333134651184,\"boundsRaw\":{\"rawType\":\"object\",\"left\":615,\"top\":206,\"right\":665,\"bottom\":227}},{\"index\":17,\"text\":\"点击挑战\",\"confidence\":0.8154296875,\"boundsRaw\":{\"rawType\":\"object\",\"left\":315,\"top\":233,\"right\":405,\"bottom\":254}},{\"index\":18,\"text\":\"活动\",\"confidence\":0.525390625,\"boundsRaw\":{\"rawType\":\"object\",\"left\":634,\"top\":403,\"right\":711,\"bottom\":430}},{\"index\":19,\"text\":\"自动\",\"confidence\":0.88671875,\"boundsRaw\":{\"rawType\":\"object\",\"left\":32,\"top\":696,\"right\":85,\"bottom\":718}},{\"index\":20,\"text\":\"253.23\",\"confidence\":0.853515625,\"boundsRaw\":{\"rawType\":\"object\",\"left\":284,\"top\":794,\"right\":432,\"bottom\":825}},{\"index\":21,\"text\":\"攻击力\",\"confidence\":0.2356770783662796,\"boundsRaw\":{\"rawType\":\"object\",\"left\":181,\"top\":868,\"right\":263,\"bottom\":900}},{\"index\":22,\"text\":\"强化\",\"confidence\":0.271484375,\"boundsRaw\":{\"rawType\":\"object\",\"left\":541,\"top\":875,\"right\":596,\"bottom\":905}},{\"index\":23,\"text\":\"153.23\",\"confidence\":0.7942708134651184,\"boundsRaw\":{\"rawType\":\"object\",\"left\":182,\"top\":907,\"right\":285,\"bottom\":937}},{\"index\":24,\"text\":\"O15\",\"confidence\":0.5013020634651184,\"boundsRaw\":{\"rawType\":\"object\",\"left\":540,\"top\":909,\"right\":595,\"bottom\":931}},{\"index\":25,\"text\":\"Lv.5\",\"confidence\":0.3798828125,\"boundsRaw\":{\"rawType\":\"object\",\"left\":59,\"top\":922,\"right\":103,\"bottom\":944}},{\"index\":26,\"text\":\"生命\",\"confidence\":0.404296875,\"boundsRaw\":{\"rawType\":\"object\",\"left\":182,\"top\":993,\"right\":238,\"bottom\":1022}},{\"index\":27,\"text\":\"强化\",\"confidence\":0.390625,\"boundsRaw\":{\"rawType\":\"object\",\"left\":541,\"top\":998,\"right\":596,\"bottom\":1028}},{\"index\":28,\"text\":\"100\",\"confidence\":0.6302083134651184,\"boundsRaw\":{\"rawType\":\"object\",\"left\":182,\"top\":1030,\"right\":237,\"bottom\":1060}},{\"index\":29,\"text\":\"Lv.)\",\"confidence\":0.3955078125,\"boundsRaw\":{\"rawType\":\"object\",\"left\":61,\"top\":1046,\"right\":100,\"bottom\":1067}},{\"index\":30,\"text\":\"角色\",\"confidence\":0.36328125,\"boundsRaw\":{\"rawType\":\"object\",\"left\":48,\"top\":1235,\"right\":103,\"bottom\":1259}},{\"index\":31,\"text\":\"召唤\",\"confidence\":0.22265625,\"boundsRaw\":{\"rawType\":\"object\",\"left\":623,\"top\":1235,\"right\":674,\"bottom\":1258}}],\"resultsStoredInFull\":true,\"textPolicy\":\"exact native item.text converted only by String(); no trim/fuzzy/concatenation/correction\",\"boundsPolicy\":\"raw bounds fields preserved as returned by native OCR detect on the full captured image; no transform or offset applied\",\"releaseAttempted\":true,\"releaseStatus\":\"RELEASED_OK\",\"releaseException\":null,\"error\":null},\"counts\":{\"tempInlineScriptExecutions\":1,\"ensureScreenCaptureCalls\":1,\"screenshotCaptureCalls\":1,\"imagesSaveCalls\":1,\"ocrCreateCalls\":1,\"ocrDetectCalls\":1,\"ocrSessionReleaseCalls\":1,\"buttonToolsFindCalls\":0,\"buttonToolsClickCalls\":0,\"inputToolsCalls\":0,\"gameInputCalls\":0,\"adbOrShellInputCalls\":0,\"gameLaunchOrSwitchCalls\":0,\"pageNavigationCalls\":0,\"secondScreenshotCalls\":0,\"secondOcrCalls\":0,\"captureScreenImageRecycleCalls\":0,\"productionCodeModified\":0,\"helperThresholdRegionModified\":0,\"retryOrResupplementCalls\":0},\"errors\":[],\"resultFileWritten\":true,\"resultWriteError\":null}",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2497,
+          "time": 1798880004018,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3461] STATUS=READONLY_UI_AUDIT_COMPLETED RESULT_WRITTEN=true ENSURE=1 CAPTURES=1 OCR_CREATE=1 OCR_DETECT=1 OCR_RELEASE=1 GAME_INPUT=0",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        },
+        {
+          "id": 2498,
+          "time": 1798880004019,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "\n------------\n[mcp_script]运行结束，用时5.371000秒",
+          "thread": "Script-37 Main [mcp_script]",
+          "threadName": "Script-37 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 37
+        }
+      ],
+      "complete_console_retained": true,
+      "obtained_via": "MCP console op=tail lines=500 scriptExecutionId=37 level=ALL after completion"
+    },
+    "fresh_screenshot_evidence": {
+      "freshLiveCapture": true,
+      "device_save_path": "/storage/emulated/0/botjs/mcp/.p3461_tmp/current-screen.png",
+      "fileBytes": 575174,
+      "fileSha256": "2f96b9864b7d4777dbceb8e5916bf73e962163a90d43d1ff8520b49ef4296079",
+      "host_decoded_local_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3461\\current-screen.png",
+      "host_local_sha256": "2f96b9864b7d4777dbceb8e5916bf73e962163a90d43d1ff8520b49ef4296079",
+      "bytes_and_sha256_match_device": true,
+      "dimensions": "720x1280",
+      "capturedImageRecycled": false,
+      "device_tmp_deleted_after_pull": true
+    },
+    "ocr_full_raw_evidence": {
+      "image_scope": "full capturedImage 720x1280 passed once to ocrSession.detect(capturedImage); no crop, no transform, no offset applied to bounds",
+      "rawResultType": "array",
+      "rawResultIsArray": true,
+      "rawResultCount": 32,
+      "all_results_stored_in_full": true,
+      "results": [
+        {
+          "index": 0,
+          "text": "dX:0:0",
+          "confidence": 0.3893229067325592,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 94,
+            "top": 2,
+            "right": 183,
+            "bottom": 23
+          }
+        },
+        {
+          "index": 1,
+          "text": "dY:",
+          "confidence": 0.27734375,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 207,
+            "top": 2,
+            "right": 237,
+            "bottom": 23
+          }
+        },
+        {
+          "index": 2,
+          "text": "0.0v:0:.0",
+          "confidence": 0.4574652910232544,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 244,
+            "top": 2,
+            "right": 374,
+            "bottom": 23
+          }
+        },
+        {
+          "index": 3,
+          "text": "50",
+          "confidence": 0.44140625,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 340,
+            "top": 2,
+            "right": 437,
+            "bottom": 49
+          }
+        },
+        {
+          "index": 4,
+          "text": "Size:",
+          "confidence": 0.8570312261581421,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 613,
+            "top": 4,
+            "right": 654,
+            "bottom": 19
+          }
+        },
+        {
+          "index": 5,
+          "text": "1.0",
+          "confidence": 0.85546875,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 662,
+            "top": 5,
+            "right": 686,
+            "bottom": 19
+          }
+        },
+        {
+          "index": 6,
+          "text": "0.0",
+          "confidence": 0.8658854365348816,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 442,
+            "top": 6,
+            "right": 467,
+            "bottom": 20
+          }
+        },
+        {
+          "index": 7,
+          "text": "Prs:",
+          "confidence": 0.861328125,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 513,
+            "top": 6,
+            "right": 545,
+            "bottom": 20
+          }
+        },
+        {
+          "index": 8,
+          "text": "1.0",
+          "confidence": 0.8619791865348816,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 553,
+            "top": 6,
+            "right": 577,
+            "bottom": 20
+          }
+        },
+        {
+          "index": 9,
+          "text": "3.8TB",
+          "confidence": 0.4632812440395355,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 117,
+            "top": 19,
+            "right": 236,
+            "bottom": 39
+          }
+        },
+        {
+          "index": 10,
+          "text": "普通1-3②",
+          "confidence": 0.40625,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 275,
+            "top": 83,
+            "right": 445,
+            "bottom": 118
+          }
+        },
+        {
+          "index": 11,
+          "text": "VIPI",
+          "confidence": 0.59375,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 29,
+            "top": 99,
+            "right": 85,
+            "bottom": 119
+          }
+        },
+        {
+          "index": 12,
+          "text": "任务3",
+          "confidence": 0.6028645634651184,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 589,
+            "top": 126,
+            "right": 638,
+            "bottom": 144
+          }
+        },
+        {
+          "index": 13,
+          "text": "强化生命5)",
+          "confidence": 0.6966145634651184,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 548,
+            "top": 162,
+            "right": 677,
+            "bottom": 187
+          }
+        },
+        {
+          "index": 14,
+          "text": "励",
+          "confidence": 0.46875,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 137,
+            "top": 185,
+            "right": 164,
+            "bottom": 205
+          }
+        },
+        {
+          "index": 15,
+          "text": "BJ",
+          "confidence": 0.90234375,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 12,
+            "top": 190,
+            "right": 72,
+            "bottom": 219
+          }
+        },
+        {
+          "index": 16,
+          "text": "150",
+          "confidence": 0.8333333134651184,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 615,
+            "top": 206,
+            "right": 665,
+            "bottom": 227
+          }
+        },
+        {
+          "index": 17,
+          "text": "点击挑战",
+          "confidence": 0.8154296875,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 315,
+            "top": 233,
+            "right": 405,
+            "bottom": 254
+          }
+        },
+        {
+          "index": 18,
+          "text": "活动",
+          "confidence": 0.525390625,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 634,
+            "top": 403,
+            "right": 711,
+            "bottom": 430
+          }
+        },
+        {
+          "index": 19,
+          "text": "自动",
+          "confidence": 0.88671875,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 32,
+            "top": 696,
+            "right": 85,
+            "bottom": 718
+          }
+        },
+        {
+          "index": 20,
+          "text": "253.23",
+          "confidence": 0.853515625,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 284,
+            "top": 794,
+            "right": 432,
+            "bottom": 825
+          }
+        },
+        {
+          "index": 21,
+          "text": "攻击力",
+          "confidence": 0.2356770783662796,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 181,
+            "top": 868,
+            "right": 263,
+            "bottom": 900
+          }
+        },
+        {
+          "index": 22,
+          "text": "强化",
+          "confidence": 0.271484375,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 541,
+            "top": 875,
+            "right": 596,
+            "bottom": 905
+          }
+        },
+        {
+          "index": 23,
+          "text": "153.23",
+          "confidence": 0.7942708134651184,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 182,
+            "top": 907,
+            "right": 285,
+            "bottom": 937
+          }
+        },
+        {
+          "index": 24,
+          "text": "O15",
+          "confidence": 0.5013020634651184,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 540,
+            "top": 909,
+            "right": 595,
+            "bottom": 931
+          }
+        },
+        {
+          "index": 25,
+          "text": "Lv.5",
+          "confidence": 0.3798828125,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 59,
+            "top": 922,
+            "right": 103,
+            "bottom": 944
+          }
+        },
+        {
+          "index": 26,
+          "text": "生命",
+          "confidence": 0.404296875,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 182,
+            "top": 993,
+            "right": 238,
+            "bottom": 1022
+          }
+        },
+        {
+          "index": 27,
+          "text": "强化",
+          "confidence": 0.390625,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 541,
+            "top": 998,
+            "right": 596,
+            "bottom": 1028
+          }
+        },
+        {
+          "index": 28,
+          "text": "100",
+          "confidence": 0.6302083134651184,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 182,
+            "top": 1030,
+            "right": 237,
+            "bottom": 1060
+          }
+        },
+        {
+          "index": 29,
+          "text": "Lv.)",
+          "confidence": 0.3955078125,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 61,
+            "top": 1046,
+            "right": 100,
+            "bottom": 1067
+          }
+        },
+        {
+          "index": 30,
+          "text": "角色",
+          "confidence": 0.36328125,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 48,
+            "top": 1235,
+            "right": 103,
+            "bottom": 1259
+          }
+        },
+        {
+          "index": 31,
+          "text": "召唤",
+          "confidence": 0.22265625,
+          "boundsRaw": {
+            "rawType": "object",
+            "left": 623,
+            "top": 1235,
+            "right": 674,
+            "bottom": 1258
+          }
+        }
+      ],
+      "coordinating_note": "boundsRaw left/top/right/bottom are raw fields read from native OCR item.bounds on the full screenshot; not converted or offset-added. The host visual approximate boxes are separate and not derived from OCR.",
+      "contains_claim_reward_text": false,
+      "notable_raw_texts": [
+        "任务3",
+        "强化生命5)",
+        "150",
+        "点击挑战",
+        "活动",
+        "角色",
+        "召唤",
+        "励",
+        "3.8TB",
+        "VIPI"
+      ],
+      "ocr_errors_note": "OCR completed normally (array, 32 items). Several small/low-contrast stylized texts recognized incompletely or incorrectly: 强化生命(1/5)→强化生命5); 3.81B→3.8TB; VIP1→VIPI; 奖励只识别到“励”; 金币15→O15; Lv.1→Lv.); 250/领地/副本/公会未被OCR识别。No ‘领取奖励’ in any raw OCR result."
+    },
+    "host_visual_inspection": {
+      "inspected_by": "MainAgent execution side (Sub Agent) via Read on host-decoded current-screen.png after MCP base64 transfer, plus offline crops of same PNG for close inspection only",
+      "host_png_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3461\\current-screen.png",
+      "host_png_bytes": 575174,
+      "host_png_sha256": "2f96b9864b7d4777dbceb8e5916bf73e962163a90d43d1ff8520b49ef4296079",
+      "image_dimensions": "720x1280",
+      "coordinate_note": "Visual approximate boxes below are host's rough reading from the image/offline crops, not OCR-derived coordinates and not used as input. OCR raw bounds are recorded separately without transformation.",
+      "visible_top_resources": {
+        "coin": "3.81B",
+        "redGem": "250",
+        "note": "视觉读取；OCR原始结果把金币识别为 `3.8TB`，且未单独识别出 `250`，以宿主目视与OCR原始结果分开记录。"
+      },
+      "visible_top_left_portrait": "角色头像（戴皇冠）带金色边框与红点提醒；其下/旁边可见 VIP1 标识（OCR识别为 `VIPI`）。",
+      "visible_level_and_challenge": "顶部中央 `普通1-3` 与圆形刷新图标；下方红色面具图标与黑底按钮 `点击挑战`。",
+      "visible_current_task_card": {
+        "position": "右上角圆角深色半透明任务面板，约屏幕 x 489–716, y 95–243（宿主目视估计）",
+        "title": "任务3",
+        "progress": "强化生命(1/5)",
+        "reward": "红色宝石图标 + 150",
+        "claim_reward_header_present": false,
+        "red_dot_present": false,
+        "ocr_related_texts": [
+          "任务3",
+          "强化生命5)",
+          "150"
+        ],
+        "note": "视觉完整文案为“任务3 / 强化生命(1/5) / 红宝石 150”；OCR只识别出“强化生命5)”（遗漏 `(1/`）等，且OCR未返回任何“领取奖励”。"
+      },
+      "visible_left_reward_entry": {
+        "position": "左上偏中，约屏幕 x 108–182, y 135–210（图标及文字整体，宿主目视估计）",
+        "appearance": "金色礼盒/宝箱造型，盒身带紫色菱形宝石、金色缎带与描边，底部覆盖文字“奖励”",
+        "visible_text": "奖励",
+        "ocr_related_text": "OCR仅识别到单个字 `励`，boundsRaw [137,185,164,205]；未识别出完整“奖励”。本轮不点击、不推测其内部功能/页面。"
+      },
+      "visible_activity_entry": {
+        "position": "右侧中部偏上，约屏幕 x 623–707, y 357–436（宿主目视估计）",
+        "appearance": "彩色风车/四叶旋转图标，旁有绿色叶片小标记，底部文字“活动”",
+        "visible_text": "活动",
+        "ocr_bounds": [
+          634,
+          403,
+          711,
+          430
+        ]
+      },
+      "visible_bottom_nav": {
+        "position": "底部约 y 1130–1280",
+        "labels_left_to_right": [
+          "角色",
+          "领地",
+          "副本",
+          "公会",
+          "召唤"
+        ],
+        "state_visual": "最左“角色”图标为金色皇冠、文字高对比并处于高亮底框；其余四项较暗且各带锁图标。底部最左区域上方另有一个红点提醒（约 x 123, y 1156，宿主目视估计）。",
+        "ocr_recognized": [
+          "角色",
+          "召唤"
+        ],
+        "ocr_missed": [
+          "领地",
+          "副本",
+          "公会"
+        ]
+      },
+      "visible_stats": "中段显示交叉剑图标与 253.23；下方攻击力 153.23 / Lv.5 / 绿色强化按钮（金币图标+15）；生命 100 / Lv.1 / 绿色强化按钮（金币图标+7）；底部还露出部分“生命恢复”栏。",
+      "visible_other_entries": [
+        "左上 VIP1 角色头像带红点",
+        "顶部中央普通1-3与刷新图标",
+        "点击挑战按钮",
+        "右侧活动风车入口",
+        "底部角色/领地/副本/公会/召唤导航",
+        "加速/自动开按钮（左侧橙色“自动开”在场上）",
+        "顶部最上方系统指针位置调试条 Pointer location 的 P/dX/dY/Xv/Yv/Prs/Size 文本覆盖画面顶部，OCR前9条包含这些非游戏UI噪声"
+      ],
+      "claim_reward_entry_absent_visual": true,
+      "no_function_inference": "只记录可见标签、位置、视觉形态和周围文字；不点击、不猜测奖励入口功能，不推断任务完成条件/消耗。"
+    },
+    "safety_counts": {
+      "tempInlineScriptExecutions": 1,
+      "ensureScreenCaptureCalls": 1,
+      "screenshotCaptureCalls": 1,
+      "imagesSaveCalls": 1,
+      "ocrCreateCalls": 1,
+      "ocrDetectCalls": 1,
+      "ocrSessionReleaseCalls": 1,
+      "buttonToolsFindCalls": 0,
+      "buttonToolsClickCalls": 0,
+      "inputToolsCalls": 0,
+      "gameInputCalls": 0,
+      "adbOrShellInputCalls": 0,
+      "gameLaunchOrSwitchCalls": 0,
+      "pageNavigationCalls": 0,
+      "secondScreenshotCalls": 0,
+      "secondOcrCalls": 0,
+      "captureScreenImageRecycleCalls": 0,
+      "productionCodeModified": 0,
+      "helperThresholdRegionModified": 0,
+      "retryOrResupplementCalls": 0
+    },
+    "cleanup_evidence": {
+      "device_tmp_dir_created": "/storage/emulated/0/botjs/mcp/.p3461_tmp",
+      "device_files_before_delete": [
+        {
+          "name": "current-screen.png",
+          "bytes": 575174
+        },
+        {
+          "name": "result.json",
+          "bytes": 7828
+        }
+      ],
+      "mcp_files_delete_recursive_result": {
+        "path": ".p3461_tmp",
+        "deleted": true
+      },
+      "post_delete_files_stat": {
+        "path": ".p3461_tmp",
+        "exists": false,
+        "type": "none",
+        "size": 0,
+        "mtime": 0
+      },
+      "post_delete_engines_list": {
+        "count": 0,
+        "executions": []
+      },
+      "host_workspace_png_kept_for_inspection_not_committed": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3461\\current-screen.png",
+      "historical_pngs_touched": false,
+      "production_files_modified": false
+    },
+    "production_files_before_execution": {
+      "main.js": {
+        "bytes": 32356,
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+      },
+      "app.js": {
+        "bytes": 5257,
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      },
+      "auto.js": {
+        "bytes": 23124,
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      },
+      "image.js": {
+        "bytes": 20367,
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+      },
+      "button.js": {
+        "bytes": 5161,
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+      },
+      "input.js": {
+        "bytes": 258,
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+      },
+      "ocr.js": {
+        "bytes": 3123,
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      }
+    },
+    "production_files_after_archive": {
+      "main.js": {
+        "bytes": 32356,
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+      },
+      "app.js": {
+        "bytes": 5257,
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      },
+      "auto.js": {
+        "bytes": 23124,
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      },
+      "image.js": {
+        "bytes": 20367,
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+      },
+      "button.js": {
+        "bytes": 5161,
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+      },
+      "input.js": {
+        "bytes": 258,
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+      },
+      "ocr.js": {
+        "bytes": 3123,
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      }
+    },
+    "production_files_all_unchanged_sha256_match": true,
+    "archive_scope": [
+      "append reports/phase-3.4.28-click-safety-design.md section 68",
+      "add evidence JSON key phase_3461_current_game_ui_task_and_reward_entry_readonly_audit",
+      "update top-level revision metadata to 3.4.61"
+    ],
+    "conclusion_boundary": "只读审计完成：当前主界面右上任务卡视觉为“任务3 / 强化生命(1/5) / 红宝石150”，没有“领取奖励”标题/红点，OCR全量32条中也无“领取奖励”。左上存在带“奖励”文字的紫钻金礼盒入口（约屏幕 x108–182,y135–210，宿主目视估计；OCR仅识别到“励”），右侧存在“活动”风车入口，底部角色激活其余领地/副本/公会/召唤带锁。未点击任何入口，未推测功能/条件/消耗，未改变游戏状态；下一步由ChatGPT依据截图与OCR证据裁定。"
   }
 }

@@ -5829,3 +5829,163 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 - **归档范围**：仅追加本报告第67节，并在证据 JSON 新增 key `phase_3460_claim_reward_single_click_and_post_ui_confirmation`、顶层 revision 更新为 `3.4.60`；旧54个 `phase_*` 对象逐字段不变→新增第55个对象；七生产文件未改；未提交临时脚本、before.png本地副本、日志副本、统计文件或ZIP。
 - **GitHub 证据提交 SHA**：`5f76ea8e53c669bcc09e16bd0b8af7eaa2509980`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/27f297d2aa27198f07e4ff6e9c7823d86ccb694d...5f76ea8e53c669bcc09e16bd0b8af7eaa2509980`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+
+## 68. Phase 3.4.61 — 当前游戏主界面任务状态与奖励入口只读审计
+
+### 68.1 本阶段结论
+
+- **阶段状态：`READONLY_UI_AUDIT_COMPLETED`**。唯一一次设备执行 **executionId 37** 全部只读完成：G0 包名门禁通过；生产 `imageTools.ensureScreenCapture()` 一次返回 true（生产 auto.js 自动处理系统截图授权按钮“立即开始”，非游戏输入）；G2 包名复核通过；G3 一次 `imageTools.captureScreenOnce()` 得到一张新鲜 **720×1280** 截图并保存；对同一张完整截图一次 `ocrTools.create()` + 一次 `ocrSession.detect(capturedImage)` 成功返回数组 **32 条结果**（全部原文/confidence/boundsRaw 保留），`ocrSession.release()` 一次成功；**无任何游戏输入**：`buttonTools.find=0`、`buttonTools.click=0`、`inputTools=0`、`gameInput=0`、ADB/shell input=0、启动/切换/页面导航=0、第二次截图/OCR=0、修改生产/Helper=0、重试=0。
+- **唯一一次设备执行**：`executionId=37`、`scriptExecutionId=37`、name=`mcp_script`、engine=`rhino`、workingDirectory=`/storage/emulated/0/botjs/mcp`（MCP `engines op=run` 内联启动，waitForCompletion=false、captureConsole=true、maxConsoleLines=500）。脚本时间 `2027-01-02T08:53:18.647Z`→约 `08:53:24Z`；控制台结束 trace 用时1.835秒；结束后 `engines.list` count=0。
+- **G0（通过）**：`currentPackage()=com.ninestudio.qycs.cn`，`currentActivity()=com.android.systemui.media.MediaProjectionPermissionActivity`，packageError=null；包名严格等于目标游戏。
+- **G1（通过）**：生产 `imageTools.ensureScreenCapture()` 调用恰好1次，返回 **true**、无异常；生产 auto.js 自动找到授权按钮“立即开始”→点击结果 true→worker干净退出→弹窗消失确认2次查询→最终权限复查GRANTED→门禁授权后复查通过。系统授权按钮自动点击是任务唯一允许的自动点击，不是游戏输入。
+- **G2（通过）**：授权后 `currentPackage()=com.ninestudio.qycs.cn` 严格匹配，`currentActivity()=com.android.systemui.media.MediaProjectionPermissionActivity`（仅诊断，不作为门禁），packageError=null。
+- **G3（通过）**：`imageTools.captureScreenOnce()` 调用1次，返回非空、尺寸 **720×1280**；`images.save()` 1次返回 true，保存 `.p3461_tmp/current-screen.png`，设备文件 **575174 bytes**，SHA-256 **`2f96b9864b7d4777dbceb8e5916bf73e962163a90d43d1ff8520b49ef4296079`**；宿主经 MCP base64 拉回解码到本地 `WS\p3461\current-screen.png`，bytes 与 SHA-256 完全一致。未对 captureScreenOnce 返回原图调用 recycle。
+- **OCR（成功，32条全部保留）**：对同一张完整截图（不裁剪、不变换、不偏移 bounds）`ocrTools.create()` 1次、`ocrSession.detect(capturedImage)` 1次，返回数组长度 **32**，`resultsStoredInFull=true`；`ocrSession.release()` 1次 **RELEASED_OK**。没有返回任何文本等于或包含“领取奖励”的结果。所有 32 条原文、confidence、boundsRaw 见 68.2；没有做 trim/模糊匹配/纠错/拼接。
+- **安全计数**：`tempInlineScriptExecutions=1`、`ensureScreenCaptureCalls=1`、`screenshotCaptureCalls=1`、`imagesSaveCalls=1`、`ocrCreateCalls=1`、`ocrDetectCalls=1`、`ocrSessionReleaseCalls=1`；`buttonToolsFindCalls=0`、`buttonToolsClickCalls=0`、`inputToolsCalls=0`、`gameInputCalls=0`、`adbOrShellInputCalls=0`、`gameLaunchOrSwitchCalls=0`、`pageNavigationCalls=0`、`secondScreenshotCalls=0`、`secondOcrCalls=0`、`captureScreenImageRecycleCalls=0`、`productionCodeModified=0`、`helperThresholdRegionModified=0`、`retryOrResupplementCalls=0`；`errors=[]`。
+
+### 68.2 OCR 全量原始结果（32条，同一张720×1280截图，boundsRaw原样未变换）
+
+| # | text（原文，未trim/未纠错） | confidence | boundsRaw [l,t,r,b] |
+|---:|---|---:|---|
+| 0 | `dX:0:0` | 0.3893229067325592 | `[94,2,183,23]` |
+| 1 | `dY:` | 0.27734375 | `[207,2,237,23]` |
+| 2 | `0.0v:0:.0` | 0.4574652910232544 | `[244,2,374,23]` |
+| 3 | `50` | 0.44140625 | `[340,2,437,49]` |
+| 4 | `Size:` | 0.8570312261581421 | `[613,4,654,19]` |
+| 5 | `1.0` | 0.85546875 | `[662,5,686,19]` |
+| 6 | `0.0` | 0.8658854365348816 | `[442,6,467,20]` |
+| 7 | `Prs:` | 0.861328125 | `[513,6,545,20]` |
+| 8 | `1.0` | 0.8619791865348816 | `[553,6,577,20]` |
+| 9 | `3.8TB` | 0.4632812440395355 | `[117,19,236,39]` |
+| 10 | `普通1-3②` | 0.40625 | `[275,83,445,118]` |
+| 11 | `VIPI` | 0.59375 | `[29,99,85,119]` |
+| 12 | `任务3` | 0.6028645634651184 | `[589,126,638,144]` |
+| 13 | `强化生命5)` | 0.6966145634651184 | `[548,162,677,187]` |
+| 14 | `励` | 0.46875 | `[137,185,164,205]` |
+| 15 | `BJ` | 0.90234375 | `[12,190,72,219]` |
+| 16 | `150` | 0.8333333134651184 | `[615,206,665,227]` |
+| 17 | `点击挑战` | 0.8154296875 | `[315,233,405,254]` |
+| 18 | `活动` | 0.525390625 | `[634,403,711,430]` |
+| 19 | `自动` | 0.88671875 | `[32,696,85,718]` |
+| 20 | `253.23` | 0.853515625 | `[284,794,432,825]` |
+| 21 | `攻击力` | 0.2356770783662796 | `[181,868,263,900]` |
+| 22 | `强化` | 0.271484375 | `[541,875,596,905]` |
+| 23 | `153.23` | 0.7942708134651184 | `[182,907,285,937]` |
+| 24 | `O15` | 0.5013020634651184 | `[540,909,595,931]` |
+| 25 | `Lv.5` | 0.3798828125 | `[59,922,103,944]` |
+| 26 | `生命` | 0.404296875 | `[182,993,238,1022]` |
+| 27 | `强化` | 0.390625 | `[541,998,596,1028]` |
+| 28 | `100` | 0.6302083134651184 | `[182,1030,237,1060]` |
+| 29 | `Lv.)` | 0.3955078125 | `[61,1046,100,1067]` |
+| 30 | `角色` | 0.36328125 | `[48,1235,103,1259]` |
+| 31 | `召唤` | 0.22265625 | `[623,1235,674,1258]` |
+
+- 说明：`boundsRaw` 为原生 OCR item.bounds 的 left/top/right/bottom 原样读取，未做任何坐标平移或拼接；OCR 在小字/描边/低对比度处存在漏识或误识（例如 `强化生命(1/5)` 识别为 `强化生命5)`；金币 `3.81B` 识别为 `3.8TB`；`VIP1` 识别为 `VIPI`；`奖励` 只识别到 `励`；金币15识别为 `O15`；`Lv.1` 识别为 `Lv.)`；`250`、`领地`、`副本`、`公会` 未识别）。前9条主要为顶部系统指针位置调试条（Pointer location）的 P/dX/dY/Xv/Yv/Prs/Size 文本噪声。**所有32条原始结果完整保存在证据对象 `ocr_full_raw_evidence.results`，不只保留匹配关键词。** 本轮未做任何 OCR 匹配业务，只做只读审计。
+
+### 68.3 宿主目视记录（与 OCR 结果分开记录；位置为目视估计，非OCR坐标，未用于输入）
+
+- **顶部资源（目视）**：金币图标旁显示 **`3.81B`**；红色宝石+加号旁显示 **`250`**。顶部左上角色头像（戴皇冠）带红点提醒，下方 `VIP1`。注：OCR 把金币读为 `3.8TB` 且未单独识别出 `250`，以目视与OCR分开记录为准。
+- **关卡/挑战（目视）**：顶部中央 `普通1-3` 与圆形刷新图标；下方红色面具图标与黑底按钮 `点击挑战`。
+- **当前任务卡（右上，目视）**：深色圆角任务面板（约屏幕 x 489–716, y 95–243）。完整文字：**`任务3` / `强化生命(1/5)` / 红色宝石图标 + `150`**。**没有“领取奖励”金色标题，没有右上角红点**。OCR相关原文只有 `任务3`、`强化生命5)`、`150`，与视觉核对一致（OCR把小字漏识为5)）。
+- **左上“奖励”入口（目视）**：位于左上偏中，约屏幕 x 108–182, y 135–210（图标+文字整体，目视估计）。外观：金色礼盒/宝箱造型，盒身有紫色菱形宝石与金色缎带、金色描边，底部覆盖文字 **`奖励`**；旁边左侧有蓝色浮窗“BJ”（非游戏UI）。OCR仅识别出标签中的单字 `励`（boundsRaw [137,185,164,205]），未完整识别“奖励”。**本阶段未点击、未进入、不根据图标推测其功能（无法确认是奖励总览、任务奖励还是其他页面）。**
+- **右侧“活动”入口（目视）**：右侧中部偏上约 x 623–707, y 357–436，彩色风车图标+绿色叶片小标记，底部文字 `活动`；OCR `活动` boundsRaw [634,403,711,430]。
+- **底部导航（目视）**：底部约 y 1130–1280，从左到右为 **`角色`、`领地`、`副本`、`公会`、`召唤`**。视觉上最左 `角色` 为金色皇冠、高亮底框；其余四项较暗且各带锁图标；底部最左区域上方另有红点提醒（约 x 123, y 1156，目视估计）。OCR只识别出 `角色`、`召唤`，未识别出被锁/偏暗的 `领地`、`副本`、`公会`。
+- **中下部数值（目视）**：交叉剑图标 + `253.23`；下方攻击力 `153.23` / `Lv.5` / 绿色强化按钮（金币图标+`15`）；生命 `100` / `Lv.1` / 绿色强化按钮（金币图标+`7`）；最下方还露出部分 `生命恢复` 栏。另有左侧橙色 `自动开` 按钮。
+- **其他可见入口/提醒（目视）**：左上VIP1头像带红点；底部角色区域红点提醒；右侧活动入口；未看到其他“领取/领取奖励”字样。顶部系统 Pointer location 调试条与蓝色“BJ”浮窗属非游戏UI叠加层。
+- **本阶段仅记录可见标签、位置、视觉形态和周围文字；不点击左上奖励宝箱，不推断其功能/任务完成条件/消耗，不改变游戏状态。**
+
+### 68.4 执行37控制台日志（共69条）
+
+```text
+[2430] TRACE 开始运行[mcp_script]
+[2431] DEBUG [P3461] modules loaded=true method=relative_workspace ensure=function captureOnce=function ocrCreate=function save=function
+[2432] DEBUG [P3461] G0 package=com.ninestudio.qycs.cn activity=com.android.systemui.media.MediaProjectionPermissionActivity packageError=null activityError=null
+[2433] DEBUG [P3461] G1 calling ensureScreenCapture() once
+[2434] DEBUG [IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次
+[2435] DEBUG [AUTO] 开始自动授权
+[2436] DEBUG [AUTO] 权限状态预检查: 未授权，进入自动授权流程
+[2437] DEBUG [AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）
+[2438] DEBUG [AUTO] 请求截屏权限
+[2439] DEBUG [AUTO] 找到授权按钮: 立即开始
+[2440] DEBUG [AUTO] 点击结果: true
+[2441] DEBUG [AUTO] worker 退出
+[2442] DEBUG [AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true
+[2443] DEBUG [AUTO] 子线程点击状态: true
+[2444] DEBUG [AUTO] 截屏权限请求成功
+[2445] DEBUG [AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2
+[2446] DEBUG [AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=160
+[2447] DEBUG [AUTO] CONFIRM_QUERY: index=2, elapsedMs=310, result=null, consecutiveNull=2, queryCostMs=31
+[2448] DEBUG [AUTO] 授权弹窗已消失确认: elapsedMs=342, queries=2, consecutiveNull=2, requiredConsecutiveNull=2
+[2449] DEBUG [AUTO] 最终截图权限复查: 已授权且返回有效对象
+[2450] DEBUG [AUTO] 最终返回: true
+[2451] DEBUG [IMAGE] 截图权限门禁: 授权后复查通过
+[2452] DEBUG [P3461] G1 ensureScreenCapture return=true exception=null
+[2453] DEBUG [P3461] G2 packageAfterPermission=com.ninestudio.qycs.cn activityAfterPermission=com.android.systemui.media.MediaProjectionPermissionActivity packageError=null activityError=null
+[2454] DEBUG [IMAGE] 截图成功
+[2455] DEBUG [P3461] G3 capture nonNull=true durationMs=2 error=null
+[2456] DEBUG [P3461] G3 size=720x1280 sizeOk=true
+[2457] DEBUG [P3461] G3 saveResult=true bytes=575174 sha256=2f96b9864b7d4777dbceb8e5916bf73e962163a90d43d1ff8520b49ef4296079 path=/storage/emulated/0/botjs/mcp/.p3461_tmp/current-screen.png
+[2458] DEBUG [P3461] OCR raw type=array isArray=true
+[2459] DEBUG [P3461] OCR[0] text="dX:0:0" confidence=0.3893229067325592 boundsRaw={"rawType":"object","left":94,"top":2,"right":183,"bottom":23}
+[2460] DEBUG [P3461] OCR[1] text="dY:" confidence=0.27734375 boundsRaw={"rawType":"object","left":207,"top":2,"right":237,"bottom":23}
+[2461] DEBUG [P3461] OCR[2] text="0.0v:0:.0" confidence=0.4574652910232544 boundsRaw={"rawType":"object","left":244,"top":2,"right":374,"bottom":23}
+[2462] DEBUG [P3461] OCR[3] text="50" confidence=0.44140625 boundsRaw={"rawType":"object","left":340,"top":2,"right":437,"bottom":49}
+[2463] DEBUG [P3461] OCR[4] text="Size:" confidence=0.8570312261581421 boundsRaw={"rawType":"object","left":613,"top":4,"right":654,"bottom":19}
+[2464] DEBUG [P3461] OCR[5] text="1.0" confidence=0.85546875 boundsRaw={"rawType":"object","left":662,"top":5,"right":686,"bottom":19}
+[2465] DEBUG [P3461] OCR[6] text="0.0" confidence=0.8658854365348816 boundsRaw={"rawType":"object","left":442,"top":6,"right":467,"bottom":20}
+[2466] DEBUG [P3461] OCR[7] text="Prs:" confidence=0.861328125 boundsRaw={"rawType":"object","left":513,"top":6,"right":545,"bottom":20}
+[2467] DEBUG [P3461] OCR[8] text="1.0" confidence=0.8619791865348816 boundsRaw={"rawType":"object","left":553,"top":6,"right":577,"bottom":20}
+[2468] DEBUG [P3461] OCR[9] text="3.8TB" confidence=0.4632812440395355 boundsRaw={"rawType":"object","left":117,"top":19,"right":236,"bottom":39}
+[2469] DEBUG [P3461] OCR[10] text="普通1-3②" confidence=0.40625 boundsRaw={"rawType":"object","left":275,"top":83,"right":445,"bottom":118}
+[2470] DEBUG [P3461] OCR[11] text="VIPI" confidence=0.59375 boundsRaw={"rawType":"object","left":29,"top":99,"right":85,"bottom":119}
+[2471] DEBUG [P3461] OCR[12] text="任务3" confidence=0.6028645634651184 boundsRaw={"rawType":"object","left":589,"top":126,"right":638,"bottom":144}
+[2472] DEBUG [P3461] OCR[13] text="强化生命5)" confidence=0.6966145634651184 boundsRaw={"rawType":"object","left":548,"top":162,"right":677,"bottom":187}
+[2473] DEBUG [P3461] OCR[14] text="励" confidence=0.46875 boundsRaw={"rawType":"object","left":137,"top":185,"right":164,"bottom":205}
+[2474] DEBUG [P3461] OCR[15] text="BJ" confidence=0.90234375 boundsRaw={"rawType":"object","left":12,"top":190,"right":72,"bottom":219}
+[2475] DEBUG [P3461] OCR[16] text="150" confidence=0.8333333134651184 boundsRaw={"rawType":"object","left":615,"top":206,"right":665,"bottom":227}
+[2476] DEBUG [P3461] OCR[17] text="点击挑战" confidence=0.8154296875 boundsRaw={"rawType":"object","left":315,"top":233,"right":405,"bottom":254}
+[2477] DEBUG [P3461] OCR[18] text="活动" confidence=0.525390625 boundsRaw={"rawType":"object","left":634,"top":403,"right":711,"bottom":430}
+[2478] DEBUG [P3461] OCR[19] text="自动" confidence=0.88671875 boundsRaw={"rawType":"object","left":32,"top":696,"right":85,"bottom":718}
+[2479] DEBUG [P3461] OCR[20] text="253.23" confidence=0.853515625 boundsRaw={"rawType":"object","left":284,"top":794,"right":432,"bottom":825}
+[2480] DEBUG [P3461] OCR[21] text="攻击力" confidence=0.2356770783662796 boundsRaw={"rawType":"object","left":181,"top":868,"right":263,"bottom":900}
+[2481] DEBUG [P3461] OCR[22] text="强化" confidence=0.271484375 boundsRaw={"rawType":"object","left":541,"top":875,"right":596,"bottom":905}
+[2482] DEBUG [P3461] OCR[23] text="153.23" confidence=0.7942708134651184 boundsRaw={"rawType":"object","left":182,"top":907,"right":285,"bottom":937}
+[2483] DEBUG [P3461] OCR[24] text="O15" confidence=0.5013020634651184 boundsRaw={"rawType":"object","left":540,"top":909,"right":595,"bottom":931}
+[2484] DEBUG [P3461] OCR[25] text="Lv.5" confidence=0.3798828125 boundsRaw={"rawType":"object","left":59,"top":922,"right":103,"bottom":944}
+[2485] DEBUG [P3461] OCR[26] text="生命" confidence=0.404296875 boundsRaw={"rawType":"object","left":182,"top":993,"right":238,"bottom":1022}
+[2486] DEBUG [P3461] OCR[27] text="强化" confidence=0.390625 boundsRaw={"rawType":"object","left":541,"top":998,"right":596,"bottom":1028}
+[2487] DEBUG [P3461] OCR[28] text="100" confidence=0.6302083134651184 boundsRaw={"rawType":"object","left":182,"top":1030,"right":237,"bottom":1060}
+[2488] DEBUG [P3461] OCR[29] text="Lv.)" confidence=0.3955078125 boundsRaw={"rawType":"object","left":61,"top":1046,"right":100,"bottom":1067}
+[2489] DEBUG [P3461] OCR[30] text="角色" confidence=0.36328125 boundsRaw={"rawType":"object","left":48,"top":1235,"right":103,"bottom":1259}
+[2490] DEBUG [P3461] OCR[31] text="召唤" confidence=0.22265625 boundsRaw={"rawType":"object","left":623,"top":1235,"right":674,"bottom":1258}
+[2491] DEBUG [P3461] OCR completed count=32
+[2492] DEBUG [P3461] OCR release status=RELEASED_OK
+[2493] DEBUG [P3461] MARK_STATUS=READONLY_UI_AUDIT_COMPLETED reason=G0-G3 passed, one full-screen OCR completed and session released; no game input
+[2494] DEBUG [P3461] READONLY_UI_AUDIT_COMPLETED OCR_COUNT=32 RELEASE=RELEASED_OK
+[2495] DEBUG [P3461] COUNTS={"tempInlineScriptExecutions":1,"ensureScreenCaptureCalls":1,"screenshotCaptureCalls":1,"imagesSaveCalls":1,"ocrCreateCalls":1,"ocrDetectCalls":1,"ocrSessionReleaseCalls":1,"buttonToolsFindCalls":0,"buttonToolsClickCalls":0,"inputToolsCalls":0,"gameInputCalls":0,"adbOrShellInputCalls":0,"gameLaunchOrSwitchCalls":0,"pageNavigationCalls":0,"secondScreenshotCalls":0,"secondOcrCalls":0,"captureScreenImageRecycleCalls":0,"productionCodeModified":0,"helperThresholdRegionModified":0,"retryOrResupplementCalls":0}
+[2496] DEBUG [P3461] STRUCTURED_RESULT=<完整JSON见证据对象current_execution_37_console.entries>
+[2497] DEBUG [P3461] STATUS=READONLY_UI_AUDIT_COMPLETED RESULT_WRITTEN=true ENSURE=1 CAPTURES=1 OCR_CREATE=1 OCR_DETECT=1 OCR_RELEASE=1 GAME_INPUT=0
+[2498] TRACE 
+------------
+[mcp_script]运行结束，用时5.371000秒
+```
+
+- 完整69条（含 `STRUCTURED_RESULT` 全文）保存在证据对象 `current_execution_37_console.entries`；由 MCP `console op=tail scriptExecutionId=37 lines=500` 在结束后取得，首条 id=2430（开始运行），末条 id=2498（运行结束，用时1.835秒）。
+
+### 68.5 执行前静态门禁与清理
+
+- 基线 HEAD `7e4ce198e08fdc9dd457ed337c1e07cdfca72bd4`；七生产文件 SHA-256 全部与基线一致；临时脚本 `phase-3461-current-ui-readonly-audit.js` 23336 bytes，SHA-256=`b8e08ddf5a271b857816d2583f5ae23b5ec3a2cdcdc9038609621909286030f5`；`node --check` 退出0；剥离注释后静态计数：`ensureScreenCapture` 1、`captureScreenOnce` 1、`ocrTools.create` 1、`ocrSession.detect` 1、`ocrSession.release` 1、`buttonTools.find` 0、`buttonTools.click` 0、`inputTools` 0、`launchGame` 0、`app.launch*` 0、ADB字面 0、`images.clip` 0、`captured.recycle` 0、`const` 0、`var` 0、箭头 0、模板反引号 0、main.js/button.js/input.js require 0；`all_static_gates_pass=true`。
+- 清理：设备 `.p3461_tmp` 删除前仅含 `current-screen.png`(575174 bytes) 与 `result.json`(7828 bytes)；已通过 MCP `files.delete recursive=true` 删除（`deleted=true`），随后 `files.stat` 返回 `exists=false/type=none/size=0`；`engines op=list` 返回 `count=0, executions=[]`；宿主工作区 `current-screen.png` 仅作本地目视证据不入库（离线放大裁剪图也仅本地核对不入库）。
+
+### 68.6 七个生产文件 SHA-256 前后对照（全部未改）
+
+- `main.js`：前 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 后 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 一致 `true`
+- `app.js`：前 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 后 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 一致 `true`
+- `auto.js`：前 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 后 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 一致 `true`
+- `image.js`：前 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 后 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 一致 `true`
+- `button.js`：前 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 后 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 一致 `true`
+- `input.js`：前 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 后 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 一致 `true`
+- `ocr.js`：前 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 后 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 一致 `true`
+
+- **归档范围**：仅追加本报告第68节，并在证据 JSON 新增 key `phase_3461_current_game_ui_task_and_reward_entry_readonly_audit`、顶层 revision 更新为 `3.4.61`；旧55个 `phase_*` 对象逐字段不变→新增第56个对象；七生产文件未改；未提交临时脚本、current-screen.png本地副本、离线裁剪图、日志副本、统计文件或ZIP。
+- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
