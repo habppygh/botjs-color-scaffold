@@ -2747,6 +2747,9 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 - **资源**：点击前 OCR session `RELEASED_OK`；点击后 OCR session `RELEASED_OK`；未创建 crop，`crop_created=false`、`crop_recycle_status=NOT_CREATED`；`releaseErrors=[]`；两次原始 captureScreenOnce 截图未 recycle。
 - **Phase 3.4.33 历史记录修正**：按任务书仅将 `phase_3433_extra_reward_dialog_readonly_inspection.final_head` 占位文字补正为 `0b89724a627615531493c37214035124120bb5f2`；3.4.33 其他字段未改，其他 24 个历史阶段对象均未修改。
 - **仅修改两个既有文件**：`reports/phase-3.4.28-click-safety-design.md`（新增本节）、`evidence/phase-3.4.28-click-safety-design.json`（新增 `phase_3434_extra_reward_close_button_single_click` 并补正 3.4.33 `final_head`）。
-- **最终 HEAD / Compare**：见本次交付回报（基线 `0b89724`，预期 Compare 仅含上述报告与 JSON）。
+- **Phase 3.4.34 基线 HEAD**：`0b89724a627615531493c37214035124120bb5f2`
+- **Phase 3.4.34 最终 HEAD**：`2031a52d6b41eef655c8dcbe57f3f64a4cc98f77`
+- **Phase 3.4.34 Compare**：https://github.com/habppygh/botjs-color-scaffold/compare/0b89724a627615531493c37214035124120bb5f2...2031a52d6b41eef655c8dcbe57f3f64a4cc98f77
+- **Phase 3.4.34.1 说明**：本次 Phase 3.4.34.1 是元数据修正（补正 JSON `final_head` 与本报告提交元数据），不是新的设备测试；未进行任何设备操作，未修改任何设备执行记录、OCR 原始结果、截图 SHA-256、差异数据、资源释放记录或其他历史证据。
 - **计数**：run_file=1（仅临时脚本）、main.js run_file=0；游戏输入=1、点击=1（授权红色X单次）、重试=0、补点=0、ADB input=0；未点击“免费”。
 - **结论**：Phase 3.4.34 门禁通过；点击前全屏 OCR 40 项命中“额外奖励”“免费”，红色按钮与白色X像素边界与既有定位完全一致；`inputTools(360,982)` 恰好一次返回 `true`；点击后固定等待 5 秒，OCR 49 项命中“放置奖励”“获得额外奖励”“确定”，无“免费”，截图确认已回到“放置奖励”弹窗。等待 ChatGPT 复核并决定下一阶段。

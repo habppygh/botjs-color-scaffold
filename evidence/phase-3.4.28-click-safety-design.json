@@ -5956,7 +5956,7 @@
     "name": "红色 X 关闭按钮单次点击验证",
     "status": "EXTRA_REWARD_CLOSE_CLICK_AND_RETURN_TO_PLACEMENT_REWARD_CONFIRMED",
     "baseline_head": "0b89724a627615531493c37214035124120bb5f2",
-    "final_head": "本阶段报告与证据 JSON 更新随本阶段交付提交入库（提交后最终 HEAD 与 Compare 见交付回报）",
+    "final_head": "2031a52d6b41eef655c8dcbe57f3f64a4cc98f77",
     "compare_expected_files": [
       "reports/phase-3.4.28-click-safety-design.md",
       "evidence/phase-3.4.28-click-safety-design.json"
