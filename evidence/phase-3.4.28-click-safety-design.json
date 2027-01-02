@@ -1,13 +1,13 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.58",
-  "revision_name": "目标游戏前台可见性与启动链路静态审计（设备执行0/输入0；MCP api_docs索引+官方app/globals/automator原文；解释3.4.57只读脚本未启动游戏且任务禁切换，截图自然为已在前台的Bot.js开发调试侧栏；生产main.js有G1/G2/G7包名门禁但无G3后视觉门禁；给出下一阶段一次启动+包名+单帧视觉门禁最小方案；七生产文件未改）",
+  "revision": "3.4.59",
+  "revision_name": "目标游戏单次启动与前台画面确认：exec35生产app.js launchGame一次成功(name/次神：光之觉醒)，wait 30000ms实际30002ms；启动前org.botjs.app→等待后com.ninestudio.qycs.cn/AppActivity；ensureScreenCapture一次true；单帧720x1280 SHA 9e627fff...；目视为游戏主界面(普通1-3/点击挑战/强化)非领取后奖励面板→STOP_NOT_TARGET；BLOCKED_TARGET_UI_NOT_VISIBLE_PENDING_REVIEW，find0/点击输入0",
   "previous_revision": "3.4.58",
   "previous_revision_name": "目标游戏前台可见性与启动链路静态审计（设备执行0/输入0；MCP api_docs索引+官方app/globals/automator原文；解释3.4.57只读脚本未启动游戏且任务禁切换，截图自然为已在前台的Bot.js开发调试侧栏；生产main.js有G1/G2/G7包名门禁但无G3后视觉门禁；给出下一阶段一次启动+包名+单帧视觉门禁最小方案；七生产文件未改）",
   "previous_status": "STATIC_AUDIT_COMPLETE_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "STATIC_AUDIT_COMPLETE_PENDING_REVIEW",
-  "verdict_scope": "TARGET_UI_VISIBILITY_AND_LAUNCH_CHAIN_STATIC_AUDIT_COMPLETE_NO_DEVICE_EXECUTION_NO_INPUT_NO_PRODUCTION_CHANGE_PENDING_REVIEW",
+  "status": "BLOCKED_TARGET_UI_NOT_VISIBLE_PENDING_REVIEW",
+  "verdict_scope": "TARGET_GAME_LAUNCH_PACKAGE_GATE_AND_SINGLE_FRAME_VISUAL_CONFIRMATION_BLOCKED_TARGET_UI_NOT_VISIBLE_GAME_MAIN_UI_NO_FIND_NO_GAME_CLICK_NO_RETRY_PENDING_REVIEW",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
     "note": "Phase 3.4.29 PASS 基线；本阶段仅 ADB 只读观察 60 秒前后状态，不运行任何脚本、不输入、不修改生产代码"
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T16:29:32+08:00",
+  "generated_at": "2027-01-02T16:35:54+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -146203,5 +146203,1009 @@
       "update top-level revision metadata to 3.4.58",
       "no temp scripts/screenshots/log copies/ZIP committed"
     ]
+  },
+  "phase_3459_target_game_launch_and_foreground_visual_confirmation": {
+    "phase": "3.4.59",
+    "name": "目标游戏单次启动与前台画面确认（唯一executionId 35：生产app.js launchGame调用1次成功 name/次神：光之觉醒；wait 30000ms实际30002ms；启动前包名org.botjs.app→等待后com.ninestudio.qycs.cn activity com.cocos.game.AppActivity；ensureScreenCapture一次true；单帧新鲜截图720x1280 SHA 9e627fff...；主执行方目视确认为游戏主界面而非领取后奖励面板→STOP_NOT_TARGET；BLOCKED_TARGET_UI_NOT_VISIBLE；find0/输入0）",
+    "status": "BLOCKED_TARGET_UI_NOT_VISIBLE",
+    "archive_status": "BLOCKED_TARGET_UI_NOT_VISIBLE_PENDING_REVIEW",
+    "validation_verdict": "LAUNCH_PACKAGE_GATE_PASSED_BUT_FRAME1_VISUAL_INSPECTION_NOT_TARGET_NO_FIND_NO_GAME_CLICK",
+    "baseline_head": "cb83dc943c69500ff6e20463c687c17dd1cd07ef",
+    "authorization_basis": {
+      "task": "Phase 3.4.59 — 目标游戏单次启动与前台画面确认",
+      "baseline_head": "cb83dc943c69500ff6e20463c687c17dd1cd07ef",
+      "allowed": [
+        "one restricted device execution",
+        "call production app.js launchGame() exactly once (including its built-in name launch / package fallback logic); no second manual launch after failure",
+        "wait full launchResult.waitMs",
+        "read currentPackage()/currentActivity()",
+        "production auto.js may auto-click Android system screenshot permission button",
+        "one production imageTools.ensureScreenCapture() permission gate",
+        "one fresh captureScreen() after target package gate, one temporary PNG save, host visual inspection",
+        "cleanup and archive"
+      ],
+      "explicitly_forbidden": [
+        "main.js",
+        "game UI click/login/enter game/claim/upgrade/reward flow",
+        "buttonTools.find()/buttonTools.click()",
+        "inputTools()",
+        "OCR",
+        "ADB",
+        "extra screenshots",
+        "manual second launch/switch/close apps",
+        "modify Helper/threshold/region/colors/production files",
+        "retry/supplement/history PNG"
+      ],
+      "compliance_note": "设备执行预算1次：executionId 35。启动入口 launchGameCalls=1，未在失败后再次调用启动，manualSecondLaunchCalls=0；生产 app.js 内部按现有逻辑完成 name 启动成功，未走包名降级（packageLaunchResult=false）。截图权限门禁 ensureScreenCaptureCalls=1 返回 true；系统授权按钮由生产 auto.js 自动点击；captureScreenCalls=1；imagesSaveCalls=1；随后按宿主视觉门禁 STOP_NOT_TARGET 停止，buttonToolsFindCalls=0、gameUiClickCalls=0、inputToolsCalls=0、OCR/ADB=0、生产修改0、未重试。"
+    },
+    "static_gate": {
+      "phase": "3.4.59",
+      "checked_at": "2027-01-02T16:33:26+08:00",
+      "baseline_head": "cb83dc943c69500ff6e20463c687c17dd1cd07ef",
+      "actual_head": "cb83dc943c69500ff6e20463c687c17dd1cd07ef",
+      "script_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3459\\phase-3459-launch-foreground-confirm.js",
+      "script_bytes": 25801,
+      "script_sha256": "090b79b1a1bbbd6ba595f74afd94706e27733feee9eab4708e96d7f76b97a098",
+      "node_check": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "prod_sha": {
+        "main.js": {
+          "bytes": 32356,
+          "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+          "matches_baseline": true
+        },
+        "app.js": {
+          "bytes": 5257,
+          "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+          "matches_baseline": true
+        },
+        "auto.js": {
+          "bytes": 23124,
+          "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+          "matches_baseline": true
+        },
+        "image.js": {
+          "bytes": 20367,
+          "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+          "matches_baseline": true
+        },
+        "button.js": {
+          "bytes": 5161,
+          "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+          "matches_baseline": true
+        },
+        "input.js": {
+          "bytes": 258,
+          "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+          "matches_baseline": true
+        },
+        "ocr.js": {
+          "bytes": 3123,
+          "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+          "matches_baseline": true
+        }
+      },
+      "code_call_counts": {
+        "launchGame_assignment_call": 1,
+        "launchGame_name_any_code": 8,
+        "image_ensureScreenCapture_call": 1,
+        "captureScreen_call": 1,
+        "images_save_call": 1,
+        "buttonTools_find": 0,
+        "buttonTools_click": 0,
+        "inputTools_call": 0,
+        "ocr_detect_or_create": 0,
+        "recycle_call": 0,
+        "adb_literal": 0,
+        "app_launchApp_literal": 0,
+        "app_launch_literal": 0,
+        "main_js_require": 0,
+        "button_js_require": 0,
+        "const_keyword": 0,
+        "var_keyword": 0,
+        "for_of_or_arrow_template": 0
+      },
+      "checks": {
+        "head_matches_baseline": true,
+        "seven_prod_hashes_match": true,
+        "node_check_exit_0": true,
+        "launch_game_single_assignment_call": true,
+        "ensure_single_call": true,
+        "capture_single_call": true,
+        "images_save_single_call": true,
+        "no_buttonTools_find": true,
+        "no_buttonTools_click": true,
+        "no_inputTools": true,
+        "no_ocr": true,
+        "no_recycle": true,
+        "no_app_launch_literals": true,
+        "no_main_require": true,
+        "no_button_require": true,
+        "no_const": true,
+        "no_var": true,
+        "no_arrow_template_literal": true
+      },
+      "all_static_gates_pass": true,
+      "note": "Host-side static gate; call-site regex runs after stripping block and line comments. No device calls."
+    },
+    "device_execution": {
+      "execution_count_for_3459": 1,
+      "execution_id": 35,
+      "script_execution_id": 35,
+      "name": "mcp_script",
+      "engine": "rhino",
+      "working_directory": "/storage/emulated/0/botjs/mcp",
+      "launch_mode": "MCP engines op=run inline Rhino, waitForCompletion=false, captureConsole=true, maxConsoleLines=500; host polled via MCP files.stat and retrieved full console via console op=tail scriptExecutionId=35",
+      "pre_execution_rejected_attempt_note": "One prior MCP engines op=run call passed unsupported argument engine=rhino and returned INVALID_ARGUMENTS before starting any execution/device code; next call without that argument started executionId 35. Only executionId 35 executed device code.",
+      "start_response": {
+        "executionId": null,
+        "status": "running"
+      },
+      "scriptStart": "2027-01-02T08:33:57.673Z",
+      "scriptEnd": "2027-01-02T08:34:53.367Z",
+      "scriptDurationMs": 55694,
+      "consoleReportedDurationMs": 55717
+    },
+    "current_execution_35_result": {
+      "phase": "3.4.59",
+      "name": "TARGET_GAME_SINGLE_LAUNCH_AND_FOREGROUND_VISUAL_CONFIRMATION",
+      "status": "BLOCKED_TARGET_UI_NOT_VISIBLE",
+      "finalStatus": "BLOCKED_TARGET_UI_NOT_VISIBLE",
+      "validationVerdict": "LAUNCH_PACKAGE_GATE_PASSED_BUT_FRAME1_VISUAL_INSPECTION_NOT_TARGET_NO_FIND_NO_GAME_CLICK",
+      "stopReason": "visual gate decision=STOP_NOT_TARGET",
+      "engineAbi": "Bot.js Pro 1.0.5 / Rhino first-gen",
+      "executionMode": "ONE_PRODUCTION_APP_JS_LAUNCH_ONCE_WAIT_FULL_WAITMS_PACKAGE_GATE_ONE_FRESH_FRAME_VISUAL_GATE_NO_FIND_NO_GAME_CLICK_NO_INPUT_NO_ADB_NO_OCR",
+      "timestamps": {
+        "scriptStart": "2027-01-02T08:33:57.673Z",
+        "scriptEnd": "2027-01-02T08:34:53.367Z",
+        "scriptStartUnixMs": 1798878837673,
+        "scriptEndUnixMs": 1798878893367
+      },
+      "paths": {
+        "workspace": "/storage/emulated/0/botjs/mcp",
+        "tmpDir": "/storage/emulated/0/botjs/mcp/.p3459_tmp",
+        "frame1Png": "/storage/emulated/0/botjs/mcp/.p3459_tmp/frame1.png",
+        "visualGateTxt": "/storage/emulated/0/botjs/mcp/.p3459_tmp/visual-gate.txt",
+        "resultJson": "/storage/emulated/0/botjs/mcp/.p3459_tmp/result.json",
+        "resultJsonTmp": "/storage/emulated/0/botjs/mcp/.p3459_tmp/result.tmp"
+      },
+      "target": {
+        "appName": "光之觉醒",
+        "packageName": "com.ninestudio.qycs.cn"
+      },
+      "modules": {
+        "imageModuleLoaded": true,
+        "appModuleLoaded": true,
+        "loadMethod": "relative_workspace",
+        "requireErrors": [],
+        "ensureScreenCaptureType": "function",
+        "captureScreenType": "function",
+        "imagesSaveType": "function",
+        "launchGameType": "function",
+        "mainJsRequired": false,
+        "buttonModuleRequired": false
+      },
+      "staticRuntimeGatePassed": true,
+      "preLaunchForeground": {
+        "tag": "pre_launch",
+        "at": "2027-01-02T08:33:57.703Z",
+        "atUnixMs": 1798878837703,
+        "packageName": "org.botjs.app",
+        "packageError": null,
+        "activity": "org.botjs.app.feature.workspace.MainActivity",
+        "activityError": null
+      },
+      "launch": {
+        "attempted": true,
+        "calls": 1,
+        "startedAt": "2027-01-02T08:33:57.716Z",
+        "startedUnixMs": 1798878837716,
+        "endedAt": "2027-01-02T08:33:58.326Z",
+        "endedUnixMs": 1798878838326,
+        "durationMs": 610,
+        "exception": null,
+        "rawString": "[object Object]",
+        "fields": {
+          "success": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": true
+          },
+          "appName": {
+            "type": "string",
+            "isNull": false,
+            "isUndefined": false,
+            "value": "次神：光之觉醒"
+          },
+          "packageName": {
+            "type": "string",
+            "isNull": false,
+            "isUndefined": false,
+            "value": "com.ninestudio.qycs.cn"
+          },
+          "launchMethod": {
+            "type": "string",
+            "isNull": false,
+            "isUndefined": false,
+            "value": "name"
+          },
+          "waitMs": {
+            "type": "number",
+            "isNull": false,
+            "isUndefined": false,
+            "value": 30000
+          },
+          "nameLaunchResult": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": true
+          },
+          "packageLaunchResult": {
+            "type": "boolean",
+            "isNull": false,
+            "isUndefined": false,
+            "value": false
+          },
+          "message": {
+            "type": "string",
+            "isNull": false,
+            "isUndefined": false,
+            "value": "名称启动成功"
+          }
+        },
+        "successAccepted": true,
+        "manualSecondLaunchCalls": 0,
+        "gameSwitchCloseCalls": 0
+      },
+      "wait": {
+        "skipped": false,
+        "requestedWaitMs": 30000,
+        "startedAt": "2027-01-02T08:33:58.326Z",
+        "startedUnixMs": 1798878838326,
+        "endedAt": "2027-01-02T08:34:28.328Z",
+        "endedUnixMs": 1798878868328,
+        "actualWaitMs": 30002,
+        "exception": null
+      },
+      "foregroundReads": [
+        {
+          "tag": "pre_launch",
+          "at": "2027-01-02T08:33:57.703Z",
+          "atUnixMs": 1798878837703,
+          "packageName": "org.botjs.app",
+          "packageError": null,
+          "activity": "org.botjs.app.feature.workspace.MainActivity",
+          "activityError": null
+        },
+        {
+          "tag": "after_wait",
+          "at": "2027-01-02T08:34:28.328Z",
+          "atUnixMs": 1798878868328,
+          "packageName": "com.ninestudio.qycs.cn",
+          "packageError": null,
+          "activity": "com.cocos.game.AppActivity",
+          "activityError": null
+        },
+        {
+          "tag": "after_ensure_before_capture",
+          "at": "2027-01-02T08:34:30.029Z",
+          "atUnixMs": 1798878870029,
+          "packageName": "com.ninestudio.qycs.cn",
+          "packageError": null,
+          "activity": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "activityError": null
+        }
+      ],
+      "postWaitPackageGate": {
+        "passed": true,
+        "requiredPackage": "com.ninestudio.qycs.cn",
+        "actualPackage": "com.ninestudio.qycs.cn",
+        "packageError": null,
+        "activity": "com.cocos.game.AppActivity",
+        "activityError": null
+      },
+      "permission": {
+        "before": {
+          "status": "NOT_GRANTED",
+          "summary": null,
+          "error": null
+        },
+        "ensureScreenCaptureAttempted": true,
+        "ensureReturn": true,
+        "ensureException": null,
+        "after": {
+          "status": "GRANTED",
+          "summary": "Options{width=-1, height=-1, orientation=0, density=320, async=false}",
+          "error": null
+        },
+        "autoJsHandledByProduction": true,
+        "note": "仅调用一次生产 imageTools.ensureScreenCapture()；若未授权由生产 auto.js 自动识别并点击 Android 系统截图授权按钮，不是游戏输入。"
+      },
+      "postEnsurePackageGate": {
+        "passed": true,
+        "requiredPackage": "com.ninestudio.qycs.cn",
+        "actualPackage": "com.ninestudio.qycs.cn",
+        "packageError": null,
+        "activity": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "activityError": null
+      },
+      "frame1": {
+        "freshLiveCapture": true,
+        "source": "Bot.js captureScreen() fresh device screenshot in this Phase 3.4.59 execution",
+        "captureAttempted": true,
+        "captureCalls": 1,
+        "captureOk": true,
+        "captureError": null,
+        "captureStartedAt": "2027-01-02T08:34:30.031Z",
+        "captureStartedUnixMs": 1798878870031,
+        "captureEndedAt": "2027-01-02T08:34:30.032Z",
+        "captureEndedUnixMs": 1798878870032,
+        "captureDurationMs": 1,
+        "imageNonNul": true,
+        "width": 720,
+        "height": 1280,
+        "sizeOk720x1280": true,
+        "savePath": "/storage/emulated/0/botjs/mcp/.p3459_tmp/frame1.png",
+        "saveAttempted": true,
+        "saveResult": true,
+        "saveError": null,
+        "fileBytes": 600111,
+        "fileSha256": "9e627fff0ca8852a29863e902521d34e277d66fed83638a6f2ef36eb5a5d770c",
+        "captureObjectRecycled": false,
+        "captureObjectRecycleRule": "captureScreen() returned Image must NOT be recycled; no recycle call made",
+        "frameStatus": "CAPTURED_SAVED",
+        "frameStopReason": null
+      },
+      "visualGate": {
+        "frame1SavedBeforeGate": true,
+        "gatePath": "/storage/emulated/0/botjs/mcp/.p3459_tmp/visual-gate.txt",
+        "gateWaitStartedAt": "2027-01-02T08:34:30.460Z",
+        "gateWaitStartedUnixMs": 1798878870460,
+        "gateWaitTimeoutMs": 90000,
+        "gatePollIntervalMs": 250,
+        "gateFileSeen": true,
+        "gateDecisionText": "STOP_NOT_TARGET",
+        "gateWaitEndedAt": "2027-01-02T08:34:53.367Z",
+        "gateWaitDurationMs": 22907,
+        "gateTimeout": false,
+        "note": "宿主经MCP拉回frame1.png目视；此前验证过的领取后奖励面板才写TARGET_CONFIRMED；Bot.js开发调试侧栏/登录页/主界面/其他/无法确认写STOP_NOT_TARGET。"
+      },
+      "counts": {
+        "tempInlineScriptExecutions": 1,
+        "launchGameCalls": 1,
+        "gameLaunchOrSwitchCalls": 1,
+        "manualSecondLaunchCalls": 0,
+        "gameSwitchCloseCalls": 0,
+        "currentPackageCalls": 3,
+        "currentActivityCalls": 3,
+        "permissionQueryCalls": 2,
+        "ensureScreenCaptureCalls": 1,
+        "captureScreenCalls": 1,
+        "imagesSaveCalls": 1,
+        "buttonToolsFindCalls": 0,
+        "buttonToolsClickCalls": 0,
+        "inputToolsCalls": 0,
+        "gameUiClickCalls": 0,
+        "ocrCalls": 0,
+        "adbCalls": 0,
+        "gameInputCalls": 0,
+        "productionFileWriteCalls": 0,
+        "helperMutationCalls": 0,
+        "historyPngReadCalls": 0,
+        "captureScreenImageRecycleCalls": 0,
+        "retryOrResupplementCalls": 0
+      },
+      "errors": [],
+      "resultFileWritten": true,
+      "resultWriteError": null
+    },
+    "visual_inspection_gate": {
+      "inspected_by": "MainAgent execution side (Sub Agent) via Read on host-decoded frame1.png after MCP base64 transfer",
+      "host_frame_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3459\\frame1.png",
+      "host_frame_bytes": 600111,
+      "host_frame_sha256": "9e627fff0ca8852a29863e902521d34e277d66fed83638a6f2ef36eb5a5d770c",
+      "image_dimensions": "720x1280",
+      "observed_content": "画面为游戏主界面：顶部资源条显示金币 3.78B、钻石 250 等；中上方关卡“普通 1-3”和“点击挑战”按钮；中间草地战斗场景（角色、怪物、血条、自动开按钮）；下方数值栏“攻击力 153.23 / 强化 15”“生命 100 / 强化 7”等强化按钮；底部导航“角色/领地/副本/公会/召唤”；左上角 VIP1。没有出现此前验证过的“领取后奖励面板”。",
+      "target_claimed": false,
+      "decision_written_to_device_gate": "STOP_NOT_TARGET",
+      "decision_reason": "Fresh frame is the target game's main gameplay UI (main/upgrade screen), not the previously validated post-claim reward panel target state; task explicitly says game main UI => STOP_NOT_TARGET, no B Helper find and no further input."
+    },
+    "current_execution_35_console": {
+      "entries_count": 35,
+      "entries": [
+        {
+          "id": 2356,
+          "time": 1798878837665,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "开始运行[mcp_script]",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2357,
+          "time": 1798878837716,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "================================",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2358,
+          "time": 1798878837716,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[APP] 可配置应用启动模块",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2359,
+          "time": 1798878837716,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[APP] 配置 APP_NAME: 光之觉醒",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2360,
+          "time": 1798878837717,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[APP] 配置 PACKAGE_NAME: com.ninestudio.qycs.cn",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2361,
+          "time": 1798878837717,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[APP] 配置 LAUNCH_WAIT_MS: 30000",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2362,
+          "time": 1798878837746,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[APP] 完整应用名: 次神：光之觉醒",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2363,
+          "time": 1798878837746,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[APP] 部分名称匹配成功: 光之觉醒 -> 次神：光之觉醒",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2364,
+          "time": 1798878837746,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[APP] 步骤 2: 按完整名称启动 app.launchApp(次神：光之觉醒)",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2365,
+          "time": 1798878837769,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[APP] Name launch result: true",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2366,
+          "time": 1798878837770,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[APP] 步骤 3: 等待进入目标包名，最多 10000ms",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2367,
+          "time": 1798878838325,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[APP] 名称启动进入目标包: true",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2368,
+          "time": 1798878838326,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[APP] 名称启动成功，不调用包名降级",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2369,
+          "time": 1798878838326,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[APP] LAUNCH_METHOD: name",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2370,
+          "time": 1798878868330,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2371,
+          "time": 1798878868338,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 开始自动授权",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2372,
+          "time": 1798878868338,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 权限状态预检查: 未授权，进入自动授权流程",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2373,
+          "time": 1798878868342,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）",
+          "thread": "Script-35 Spawn-1 [mcp_script]",
+          "threadName": "Script-35 Spawn-1 [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2374,
+          "time": 1798878868642,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 请求截屏权限",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2375,
+          "time": 1798878869431,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 找到授权按钮: 立即开始",
+          "thread": "Script-35 Spawn-1 [mcp_script]",
+          "threadName": "Script-35 Spawn-1 [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2376,
+          "time": 1798878869439,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 点击结果: true",
+          "thread": "Script-35 Spawn-1 [mcp_script]",
+          "threadName": "Script-35 Spawn-1 [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2377,
+          "time": 1798878869439,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] worker 退出",
+          "thread": "Script-35 Spawn-1 [mcp_script]",
+          "threadName": "Script-35 Spawn-1 [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2378,
+          "time": 1798878869765,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2379,
+          "time": 1798878869765,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 子线程点击状态: true",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2380,
+          "time": 1798878869766,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 截屏权限请求成功",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2381,
+          "time": 1798878869766,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2382,
+          "time": 1798878869843,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=77",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2383,
+          "time": 1798878870027,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] CONFIRM_QUERY: index=2, elapsedMs=248, result=null, consecutiveNull=2, queryCostMs=13",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2384,
+          "time": 1798878870028,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 授权弹窗已消失确认: elapsedMs=261, queries=2, consecutiveNull=2, requiredConsecutiveNull=2",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2385,
+          "time": 1798878870028,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 最终截图权限复查: 已授权且返回有效对象",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2386,
+          "time": 1798878870028,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 最终返回: true",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2387,
+          "time": 1798878870029,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 截图权限门禁: 授权后复查通过",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2388,
+          "time": 1798878893379,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3459] STATUS=BLOCKED_TARGET_UI_NOT_VISIBLE VERDICT=LAUNCH_PACKAGE_GATE_PASSED_BUT_FRAME1_VISUAL_INSPECTION_NOT_TARGET_NO_FIND_NO_GAME_CLICK LAUNCH_CALLS=1 PKG_CALLS=3 ENSURE=1 CAPTURES=1 SAVES=1 RESULT_WRITTEN=true",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2389,
+          "time": 1798878893380,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3459] STRUCTURED_RESULT={\"phase\":\"3.4.59\",\"name\":\"TARGET_GAME_SINGLE_LAUNCH_AND_FOREGROUND_VISUAL_CONFIRMATION\",\"status\":\"BLOCKED_TARGET_UI_NOT_VISIBLE\",\"finalStatus\":\"BLOCKED_TARGET_UI_NOT_VISIBLE\",\"validationVerdict\":\"LAUNCH_PACKAGE_GATE_PASSED_BUT_FRAME1_VISUAL_INSPECTION_NOT_TARGET_NO_FIND_NO_GAME_CLICK\",\"stopReason\":\"visual gate decision=STOP_NOT_TARGET\",\"engineAbi\":\"Bot.js Pro 1.0.5 / Rhino first-gen\",\"executionMode\":\"ONE_PRODUCTION_APP_JS_LAUNCH_ONCE_WAIT_FULL_WAITMS_PACKAGE_GATE_ONE_FRESH_FRAME_VISUAL_GATE_NO_FIND_NO_GAME_CLICK_NO_INPUT_NO_ADB_NO_OCR\",\"timestamps\":{\"scriptStart\":\"2027-01-02T08:33:57.673Z\",\"scriptEnd\":\"2027-01-02T08:34:53.367Z\",\"scriptStartUnixMs\":1798878837673,\"scriptEndUnixMs\":1798878893367},\"paths\":{\"workspace\":\"/storage/emulated/0/botjs/mcp\",\"tmpDir\":\"/storage/emulated/0/botjs/mcp/.p3459_tmp\",\"frame1Png\":\"/storage/emulated/0/botjs/mcp/.p3459_tmp/frame1.png\",\"visualGateTxt\":\"/storage/emulated/0/botjs/mcp/.p3459_tmp/visual-gate.txt\",\"resultJson\":\"/storage/emulated/0/botjs/mcp/.p3459_tmp/result.json\",\"resultJsonTmp\":\"/storage/emulated/0/botjs/mcp/.p3459_tmp/result.tmp\"},\"target\":{\"appName\":\"光之觉醒\",\"packageName\":\"com.ninestudio.qycs.cn\"},\"modules\":{\"imageModuleLoaded\":true,\"appModuleLoaded\":true,\"loadMethod\":\"relative_workspace\",\"requireErrors\":[],\"ensureScreenCaptureType\":\"function\",\"captureScreenType\":\"function\",\"imagesSaveType\":\"function\",\"launchGameType\":\"function\",\"mainJsRequired\":false,\"buttonModuleRequired\":false},\"staticRuntimeGatePassed\":true,\"preLaunchForeground\":{\"tag\":\"pre_launch\",\"at\":\"2027-01-02T08:33:57.703Z\",\"atUnixMs\":1798878837703,\"packageName\":\"org.botjs.app\",\"packageError\":null,\"activity\":\"org.botjs.app.feature.workspace.MainActivity\",\"activityError\":null},\"launch\":{\"attempted\":true,\"calls\":1,\"startedAt\":\"2027-01-02T08:33:57.716Z\",\"startedUnixMs\":1798878837716,\"endedAt\":\"2027-01-02T08:33:58.326Z\",\"endedUnixMs\":1798878838326,\"durationMs\":610,\"exception\":null,\"rawString\":\"[object Object]\",\"fields\":{\"success\":{\"type\":\"boolean\",\"isNull\":false,\"isUndefined\":false,\"value\":true},\"appName\":{\"type\":\"string\",\"isNull\":false,\"isUndefined\":false,\"value\":\"次神：光之觉醒\"},\"packageName\":{\"type\":\"string\",\"isNull\":false,\"isUndefined\":false,\"value\":\"com.ninestudio.qycs.cn\"},\"launchMethod\":{\"type\":\"string\",\"isNull\":false,\"isUndefined\":false,\"value\":\"name\"},\"waitMs\":{\"type\":\"number\",\"isNull\":false,\"isUndefined\":false,\"value\":30000},\"nameLaunchResult\":{\"type\":\"boolean\",\"isNull\":false,\"isUndefined\":false,\"value\":true},\"packageLaunchResult\":{\"type\":\"boolean\",\"isNull\":false,\"isUndefined\":false,\"value\":false},\"message\":{\"type\":\"string\",\"isNull\":false,\"isUndefined\":false,\"value\":\"名称启动成功\"}},\"successAccepted\":true,\"manualSecondLaunchCalls\":0,\"gameSwitchCloseCalls\":0},\"wait\":{\"skipped\":false,\"requestedWaitMs\":30000,\"startedAt\":\"2027-01-02T08:33:58.326Z\",\"startedUnixMs\":1798878838326,\"endedAt\":\"2027-01-02T08:34:28.328Z\",\"endedUnixMs\":1798878868328,\"actualWaitMs\":30002,\"exception\":null},\"foregroundReads\":[{\"tag\":\"pre_launch\",\"at\":\"2027-01-02T08:33:57.703Z\",\"atUnixMs\":1798878837703,\"packageName\":\"org.botjs.app\",\"packageError\":null,\"activity\":\"org.botjs.app.feature.workspace.MainActivity\",\"activityError\":null},{\"tag\":\"after_wait\",\"at\":\"2027-01-02T08:34:28.328Z\",\"atUnixMs\":1798878868328,\"packageName\":\"com.ninestudio.qycs.cn\",\"packageError\":null,\"activity\":\"com.cocos.game.AppActivity\",\"activityError\":null},{\"tag\":\"after_ensure_before_capture\",\"at\":\"2027-01-02T08:34:30.029Z\",\"atUnixMs\":1798878870029,\"packageName\":\"com.ninestudio.qycs.cn\",\"packageError\":null,\"activity\":\"com.android.systemui.media.MediaProjectionPermissionActivity\",\"activityError\":null}],\"postWaitPackageGate\":{\"passed\":true,\"requiredPackage\":\"com.ninestudio.qycs.cn\",\"actualPackage\":\"com.ninestudio.qycs.cn\",\"packageError\":null,\"activity\":\"com.cocos.game.AppActivity\",\"activityError\":null},\"permission\":{\"before\":{\"status\":\"NOT_GRANTED\",\"summary\":null,\"error\":null},\"ensureScreenCaptureAttempted\":true,\"ensureReturn\":true,\"ensureException\":null,\"after\":{\"status\":\"GRANTED\",\"summary\":\"Options{width=-1, height=-1, orientation=0, density=320, async=false}\",\"error\":null},\"autoJsHandledByProduction\":true,\"note\":\"仅调用一次生产 imageTools.ensureScreenCapture()；若未授权由生产 auto.js 自动识别并点击 Android 系统截图授权按钮，不是游戏输入。\"},\"postEnsurePackageGate\":{\"passed\":true,\"requiredPackage\":\"com.ninestudio.qycs.cn\",\"actualPackage\":\"com.ninestudio.qycs.cn\",\"packageError\":null,\"activity\":\"com.android.systemui.media.MediaProjectionPermissionActivity\",\"activityError\":null},\"frame1\":{\"freshLiveCapture\":true,\"source\":\"Bot.js captureScreen() fresh device screenshot in this Phase 3.4.59 execution\",\"captureAttempted\":true,\"captureCalls\":1,\"captureOk\":true,\"captureError\":null,\"captureStartedAt\":\"2027-01-02T08:34:30.031Z\",\"captureStartedUnixMs\":1798878870031,\"captureEndedAt\":\"2027-01-02T08:34:30.032Z\",\"captureEndedUnixMs\":1798878870032,\"captureDurationMs\":1,\"imageNonNul\":true,\"width\":720,\"height\":1280,\"sizeOk720x1280\":true,\"savePath\":\"/storage/emulated/0/botjs/mcp/.p3459_tmp/frame1.png\",\"saveAttempted\":true,\"saveResult\":true,\"saveError\":null,\"fileBytes\":600111,\"fileSha256\":\"9e627fff0ca8852a29863e902521d34e277d66fed83638a6f2ef36eb5a5d770c\",\"captureObjectRecycled\":false,\"captureObjectRecycleRule\":\"captureScreen() returned Image must NOT be recycled; no recycle call made\",\"frameStatus\":\"CAPTURED_SAVED\",\"frameStopReason\":null},\"visualGate\":{\"frame1SavedBeforeGate\":true,\"gatePath\":\"/storage/emulated/0/botjs/mcp/.p3459_tmp/visual-gate.txt\",\"gateWaitStartedAt\":\"2027-01-02T08:34:30.460Z\",\"gateWaitStartedUnixMs\":1798878870460,\"gateWaitTimeoutMs\":90000,\"gatePollIntervalMs\":250,\"gateFileSeen\":true,\"gateDecisionText\":\"STOP_NOT_TARGET\",\"gateWaitEndedAt\":\"2027-01-02T08:34:53.367Z\",\"gateWaitDurationMs\":22907,\"gateTimeout\":false,\"note\":\"宿主经MCP拉回frame1.png目视；此前验证过的领取后奖励面板才写TARGET_CONFIRMED；Bot.js开发调试侧栏/登录页/主界面/其他/无法确认写STOP_NOT_TARGET。\"},\"counts\":{\"tempInlineScriptExecutions\":1,\"launchGameCalls\":1,\"gameLaunchOrSwitchCalls\":1,\"manualSecondLaunchCalls\":0,\"gameSwitchCloseCalls\":0,\"currentPackageCalls\":3,\"currentActivityCalls\":3,\"permissionQueryCalls\":2,\"ensureScreenCaptureCalls\":1,\"captureScreenCalls\":1,\"imagesSaveCalls\":1,\"buttonToolsFindCalls\":0,\"buttonToolsClickCalls\":0,\"inputToolsCalls\":0,\"gameUiClickCalls\":0,\"ocrCalls\":0,\"adbCalls\":0,\"gameInputCalls\":0,\"productionFileWriteCalls\":0,\"helperMutationCalls\":0,\"historyPngReadCalls\":0,\"captureScreenImageRecycleCalls\":0,\"retryOrResupplementCalls\":0},\"errors\":[],\"resultFileWritten\":true,\"resultWriteError\":null}",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        },
+        {
+          "id": 2390,
+          "time": 1798878893383,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "\n------------\n[mcp_script]运行结束，用时55.717000秒",
+          "thread": "Script-35 Main [mcp_script]",
+          "threadName": "Script-35 Main [mcp_script]",
+          "source": "mcp_script",
+          "sourceName": "mcp_script",
+          "scriptExecutionId": 35
+        }
+      ],
+      "log_text": "[2356] TRACE 开始运行[mcp_script]\n[2357] DEBUG ================================\n[2358] DEBUG [APP] 可配置应用启动模块\n[2359] DEBUG [APP] 配置 APP_NAME: 光之觉醒\n[2360] DEBUG [APP] 配置 PACKAGE_NAME: com.ninestudio.qycs.cn\n[2361] DEBUG [APP] 配置 LAUNCH_WAIT_MS: 30000\n[2362] DEBUG [APP] 完整应用名: 次神：光之觉醒\n[2363] DEBUG [APP] 部分名称匹配成功: 光之觉醒 -> 次神：光之觉醒\n[2364] DEBUG [APP] 步骤 2: 按完整名称启动 app.launchApp(次神：光之觉醒)\n[2365] DEBUG [APP] Name launch result: true\n[2366] DEBUG [APP] 步骤 3: 等待进入目标包名，最多 10000ms\n[2367] DEBUG [APP] 名称启动进入目标包: true\n[2368] DEBUG [APP] 名称启动成功，不调用包名降级\n[2369] DEBUG [APP] LAUNCH_METHOD: name\n[2370] DEBUG [IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次\n[2371] DEBUG [AUTO] 开始自动授权\n[2372] DEBUG [AUTO] 权限状态预检查: 未授权，进入自动授权流程\n[2373] DEBUG [AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）\n[2374] DEBUG [AUTO] 请求截屏权限\n[2375] DEBUG [AUTO] 找到授权按钮: 立即开始\n[2376] DEBUG [AUTO] 点击结果: true\n[2377] DEBUG [AUTO] worker 退出\n[2378] DEBUG [AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true\n[2379] DEBUG [AUTO] 子线程点击状态: true\n[2380] DEBUG [AUTO] 截屏权限请求成功\n[2381] DEBUG [AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2\n[2382] DEBUG [AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=77\n[2383] DEBUG [AUTO] CONFIRM_QUERY: index=2, elapsedMs=248, result=null, consecutiveNull=2, queryCostMs=13\n[2384] DEBUG [AUTO] 授权弹窗已消失确认: elapsedMs=261, queries=2, consecutiveNull=2, requiredConsecutiveNull=2\n[2385] DEBUG [AUTO] 最终截图权限复查: 已授权且返回有效对象\n[2386] DEBUG [AUTO] 最终返回: true\n[2387] DEBUG [IMAGE] 截图权限门禁: 授权后复查通过\n[2388] DEBUG [P3459] STATUS=BLOCKED_TARGET_UI_NOT_VISIBLE VERDICT=LAUNCH_PACKAGE_GATE_PASSED_BUT_FRAME1_VISUAL_INSPECTION_NOT_TARGET_NO_FIND_NO_GAME_CLICK LAUNCH_CALLS=1 PKG_CALLS=3 ENSURE=1 CAPTURES=1 SAVES=1 RESULT_WRITTEN=true\n[2389] DEBUG [P3459] STRUCTURED_RESULT={\"phase\":\"3.4.59\",\"name\":\"TARGET_GAME_SINGLE_LAUNCH_AND_FOREGROUND_VISUAL_CONFIRMATION\",\"status\":\"BLOCKED_TARGET_UI_NOT_VISIBLE\",\"finalStatus\":\"BLOCKED_TARGET_UI_NOT_VISIBLE\",\"validationVerdict\":\"LAUNCH_PACKAGE_GATE_PASSED_BUT_FRAME1_VISUAL_INSPECTION_NOT_TARGET_NO_FIND_NO_GAME_CLICK\",\"stopReason\":\"visual gate decision=STOP_NOT_TARGET\",\"engineAbi\":\"Bot.js Pro 1.0.5 / Rhino first-gen\",\"executionMode\":\"ONE_PRODUCTION_APP_JS_LAUNCH_ONCE_WAIT_FULL_WAITMS_PACKAGE_GATE_ONE_FRESH_FRAME_VISUAL_GATE_NO_FIND_NO_GAME_CLICK_NO_INPUT_NO_ADB_NO_OCR\",\"timestamps\":{\"scriptStart\":\"2027-01-02T08:33:57.673Z\",\"scriptEnd\":\"2027-01-02T08:34:53.367Z\",\"scriptStartUnixMs\":1798878837673,\"scriptEndUnixMs\":1798878893367},\"paths\":{\"workspace\":\"/storage/emulated/0/botjs/mcp\",\"tmpDir\":\"/storage/emulated/0/botjs/mcp/.p3459_tmp\",\"frame1Png\":\"/storage/emulated/0/botjs/mcp/.p3459_tmp/frame1.png\",\"visualGateTxt\":\"/storage/emulated/0/botjs/mcp/.p3459_tmp/visual-gate.txt\",\"resultJson\":\"/storage/emulated/0/botjs/mcp/.p3459_tmp/result.json\",\"resultJsonTmp\":\"/storage/emulated/0/botjs/mcp/.p3459_tmp/result.tmp\"},\"target\":{\"appName\":\"光之觉醒\",\"packageName\":\"com.ninestudio.qycs.cn\"},\"modules\":{\"imageModuleLoaded\":true,\"appModuleLoaded\":true,\"loadMethod\":\"relative_workspace\",\"requireErrors\":[],\"ensureScreenCaptureType\":\"function\",\"captureScreenType\":\"function\",\"imagesSaveType\":\"function\",\"launchGameType\":\"function\",\"mainJsRequired\":false,\"buttonModuleRequired\":false},\"staticRuntimeGatePassed\":true,\"preLaunchForeground\":{\"tag\":\"pre_launch\",\"at\":\"2027-01-02T08:33:57.703Z\",\"atUnixMs\":1798878837703,\"packageName\":\"org.botjs.app\",\"packageError\":null,\"activity\":\"org.botjs.app.feature.workspace.MainActivity\",\"activityError\":null},\"launch\":{\"attempted\":true,\"calls\":1,\"startedAt\":\"2027-01-02T08:33:57.716Z\",\"startedUnixMs\":1798878837716,\"endedAt\":\"2027-01-02T08:33:58.326Z\",\"endedUnixMs\":1798878838326,\"durationMs\":610,\"exception\":null,\"rawString\":\"[object Object]\",\"fields\":{\"success\":{\"type\":\"boolean\",\"isNull\":false,\"isUndefined\":false,\"value\":true},\"appName\":{\"type\":\"string\",\"isNull\":false,\"isUndefined\":false,\"value\":\"次神：光之觉醒\"},\"packageName\":{\"type\":\"string\",\"isNull\":false,\"isUndefined\":false,\"value\":\"com.ninestudio.qycs.cn\"},\"launchMethod\":{\"type\":\"string\",\"isNull\":false,\"isUndefined\":false,\"value\":\"name\"},\"waitMs\":{\"type\":\"number\",\"isNull\":false,\"isUndefined\":false,\"value\":30000},\"nameLaunchResult\":{\"type\":\"boolean\",\"isNull\":false,\"isUndefined\":false,\"value\":true},\"packageLaunchResult\":{\"type\":\"boolean\",\"isNull\":false,\"isUndefined\":false,\"value\":false},\"message\":{\"type\":\"string\",\"isNull\":false,\"isUndefined\":false,\"value\":\"名称启动成功\"}},\"successAccepted\":true,\"manualSecondLaunchCalls\":0,\"gameSwitchCloseCalls\":0},\"wait\":{\"skipped\":false,\"requestedWaitMs\":30000,\"startedAt\":\"2027-01-02T08:33:58.326Z\",\"startedUnixMs\":1798878838326,\"endedAt\":\"2027-01-02T08:34:28.328Z\",\"endedUnixMs\":1798878868328,\"actualWaitMs\":30002,\"exception\":null},\"foregroundReads\":[{\"tag\":\"pre_launch\",\"at\":\"2027-01-02T08:33:57.703Z\",\"atUnixMs\":1798878837703,\"packageName\":\"org.botjs.app\",\"packageError\":null,\"activity\":\"org.botjs.app.feature.workspace.MainActivity\",\"activityError\":null},{\"tag\":\"after_wait\",\"at\":\"2027-01-02T08:34:28.328Z\",\"atUnixMs\":1798878868328,\"packageName\":\"com.ninestudio.qycs.cn\",\"packageError\":null,\"activity\":\"com.cocos.game.AppActivity\",\"activityError\":null},{\"tag\":\"after_ensure_before_capture\",\"at\":\"2027-01-02T08:34:30.029Z\",\"atUnixMs\":1798878870029,\"packageName\":\"com.ninestudio.qycs.cn\",\"packageError\":null,\"activity\":\"com.android.systemui.media.MediaProjectionPermissionActivity\",\"activityError\":null}],\"postWaitPackageGate\":{\"passed\":true,\"requiredPackage\":\"com.ninestudio.qycs.cn\",\"actualPackage\":\"com.ninestudio.qycs.cn\",\"packageError\":null,\"activity\":\"com.cocos.game.AppActivity\",\"activityError\":null},\"permission\":{\"before\":{\"status\":\"NOT_GRANTED\",\"summary\":null,\"error\":null},\"ensureScreenCaptureAttempted\":true,\"ensureReturn\":true,\"ensureException\":null,\"after\":{\"status\":\"GRANTED\",\"summary\":\"Options{width=-1, height=-1, orientation=0, density=320, async=false}\",\"error\":null},\"autoJsHandledByProduction\":true,\"note\":\"仅调用一次生产 imageTools.ensureScreenCapture()；若未授权由生产 auto.js 自动识别并点击 Android 系统截图授权按钮，不是游戏输入。\"},\"postEnsurePackageGate\":{\"passed\":true,\"requiredPackage\":\"com.ninestudio.qycs.cn\",\"actualPackage\":\"com.ninestudio.qycs.cn\",\"packageError\":null,\"activity\":\"com.android.systemui.media.MediaProjectionPermissionActivity\",\"activityError\":null},\"frame1\":{\"freshLiveCapture\":true,\"source\":\"Bot.js captureScreen() fresh device screenshot in this Phase 3.4.59 execution\",\"captureAttempted\":true,\"captureCalls\":1,\"captureOk\":true,\"captureError\":null,\"captureStartedAt\":\"2027-01-02T08:34:30.031Z\",\"captureStartedUnixMs\":1798878870031,\"captureEndedAt\":\"2027-01-02T08:34:30.032Z\",\"captureEndedUnixMs\":1798878870032,\"captureDurationMs\":1,\"imageNonNul\":true,\"width\":720,\"height\":1280,\"sizeOk720x1280\":true,\"savePath\":\"/storage/emulated/0/botjs/mcp/.p3459_tmp/frame1.png\",\"saveAttempted\":true,\"saveResult\":true,\"saveError\":null,\"fileBytes\":600111,\"fileSha256\":\"9e627fff0ca8852a29863e902521d34e277d66fed83638a6f2ef36eb5a5d770c\",\"captureObjectRecycled\":false,\"captureObjectRecycleRule\":\"captureScreen() returned Image must NOT be recycled; no recycle call made\",\"frameStatus\":\"CAPTURED_SAVED\",\"frameStopReason\":null},\"visualGate\":{\"frame1SavedBeforeGate\":true,\"gatePath\":\"/storage/emulated/0/botjs/mcp/.p3459_tmp/visual-gate.txt\",\"gateWaitStartedAt\":\"2027-01-02T08:34:30.460Z\",\"gateWaitStartedUnixMs\":1798878870460,\"gateWaitTimeoutMs\":90000,\"gatePollIntervalMs\":250,\"gateFileSeen\":true,\"gateDecisionText\":\"STOP_NOT_TARGET\",\"gateWaitEndedAt\":\"2027-01-02T08:34:53.367Z\",\"gateWaitDurationMs\":22907,\"gateTimeout\":false,\"note\":\"宿主经MCP拉回frame1.png目视；此前验证过的领取后奖励面板才写TARGET_CONFIRMED；Bot.js开发调试侧栏/登录页/主界面/其他/无法确认写STOP_NOT_TARGET。\"},\"counts\":{\"tempInlineScriptExecutions\":1,\"launchGameCalls\":1,\"gameLaunchOrSwitchCalls\":1,\"manualSecondLaunchCalls\":0,\"gameSwitchCloseCalls\":0,\"currentPackageCalls\":3,\"currentActivityCalls\":3,\"permissionQueryCalls\":2,\"ensureScreenCaptureCalls\":1,\"captureScreenCalls\":1,\"imagesSaveCalls\":1,\"buttonToolsFindCalls\":0,\"buttonToolsClickCalls\":0,\"inputToolsCalls\":0,\"gameUiClickCalls\":0,\"ocrCalls\":0,\"adbCalls\":0,\"gameInputCalls\":0,\"productionFileWriteCalls\":0,\"helperMutationCalls\":0,\"historyPngReadCalls\":0,\"captureScreenImageRecycleCalls\":0,\"retryOrResupplementCalls\":0},\"errors\":[],\"resultFileWritten\":true,\"resultWriteError\":null}\n[2390] TRACE \n------------\n[mcp_script]运行结束，用时55.717000秒",
+      "complete_console_retained": true,
+      "obtained_via": "MCP console op=tail lines=500 sinceId=0 scriptExecutionId=35 level=ALL after completion"
+    },
+    "fresh_frame_evidence": {
+      "expected_frames": 1,
+      "actual_frames_captured": 1,
+      "frame1": {
+        "freshLiveCapture": true,
+        "source": "Bot.js captureScreen() fresh device screenshot in this Phase 3.4.59 execution",
+        "captureAttempted": true,
+        "captureCalls": 1,
+        "captureOk": true,
+        "captureError": null,
+        "captureStartedAt": "2027-01-02T08:34:30.031Z",
+        "captureStartedUnixMs": 1798878870031,
+        "captureEndedAt": "2027-01-02T08:34:30.032Z",
+        "captureEndedUnixMs": 1798878870032,
+        "captureDurationMs": 1,
+        "imageNonNul": true,
+        "width": 720,
+        "height": 1280,
+        "sizeOk720x1280": true,
+        "savePath": "/storage/emulated/0/botjs/mcp/.p3459_tmp/frame1.png",
+        "saveAttempted": true,
+        "saveResult": true,
+        "saveError": null,
+        "fileBytes": 600111,
+        "fileSha256": "9e627fff0ca8852a29863e902521d34e277d66fed83638a6f2ef36eb5a5d770c",
+        "captureObjectRecycled": false,
+        "captureObjectRecycleRule": "captureScreen() returned Image must NOT be recycled; no recycle call made",
+        "frameStatus": "CAPTURED_SAVED",
+        "frameStopReason": null
+      },
+      "frame1_saved_temporarily_on_device_then_deleted": true,
+      "host_inspection_copy_local_not_committed": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3459\\frame1.png",
+      "host_copy_sha256_matches_device": true,
+      "no_historical_png_used": true,
+      "no_find_performed": true
+    },
+    "safety_counts": {
+      "tempInlineScriptExecutions": 1,
+      "launchGameCalls": 1,
+      "gameLaunchOrSwitchCalls": 1,
+      "manualSecondLaunchCalls": 0,
+      "gameSwitchCloseCalls": 0,
+      "currentPackageCalls": 3,
+      "currentActivityCalls": 3,
+      "permissionQueryCalls": 2,
+      "ensureScreenCaptureCalls": 1,
+      "captureScreenCalls": 1,
+      "imagesSaveCalls": 1,
+      "buttonToolsFindCalls": 0,
+      "buttonToolsClickCalls": 0,
+      "inputToolsCalls": 0,
+      "gameUiClickCalls": 0,
+      "ocrCalls": 0,
+      "adbCalls": 0,
+      "gameInputCalls": 0,
+      "productionFileWriteCalls": 0,
+      "helperMutationCalls": 0,
+      "historyPngReadCalls": 0,
+      "captureScreenImageRecycleCalls": 0,
+      "retryOrResupplementCalls": 0
+    },
+    "stop_analysis": {
+      "stopped_by_script_after_visual_gate": true,
+      "stop_status": "BLOCKED_TARGET_UI_NOT_VISIBLE",
+      "gate_wait_duration_ms": 22907,
+      "gate_timeout": false,
+      "why_stopped": "Launch succeeded via production app.js (name launch, 610ms, waitMs=30000), wait completed 30002ms, foreground package gate passed after wait and after ensure. Single fresh frame was 720x1280 and saved; host visual inspection showed game main interface (普通1-3/点击挑战、攻击力/强化、角色/领地/副本/公会/召唤等), not previously validated post-claim reward panel. Task requires STOP_NOT_TARGET for game main UI, stop immediately, no find, no login/enter game/claim/upgrade, no retry.",
+      "activity_observation_note": "after_wait currentActivity=com.cocos.game.AppActivity; after_ensure_before_capture currentActivity=com.android.systemui.media.MediaProjectionPermissionActivity while currentPackage stayed com.ninestudio.qycs.cn. currentActivity is diagnostic only per task; package gate uses currentPackage strict equality. Actual screenshot is game main UI. No assertion made about Activity cache semantics beyond raw recorded values.",
+      "no_retry_or_resupplement": true
+    },
+    "cleanup_evidence": {
+      "device_tmp_dir_created": "/storage/emulated/0/botjs/mcp/.p3459_tmp",
+      "device_files_before_delete": [
+        "frame1.png (600111 bytes)",
+        "visual-gate.txt (15 bytes STOP_NOT_TARGET)",
+        "result.json (6642 bytes)"
+      ],
+      "mcp_files_delete_recursive_result": {
+        "path": ".p3459_tmp",
+        "deleted": true
+      },
+      "post_delete_files_stat": {
+        "path": ".p3459_tmp",
+        "exists": false,
+        "type": "none",
+        "size": 0,
+        "mtime": 0
+      },
+      "post_delete_engines_list": {
+        "count": 0,
+        "executions": []
+      },
+      "host_workspace_frame1_copy_for_inspection_not_committed": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3459\\frame1.png",
+      "host_frame_copy_sha256": "9e627fff0ca8852a29863e902521d34e277d66fed83638a6f2ef36eb5a5d770c",
+      "historical_pngs_touched": false,
+      "production_files_modified": false
+    },
+    "production_files_before_execution": {
+      "main.js": {
+        "bytes": 32356,
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+      },
+      "app.js": {
+        "bytes": 5257,
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      },
+      "auto.js": {
+        "bytes": 23124,
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      },
+      "image.js": {
+        "bytes": 20367,
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+      },
+      "button.js": {
+        "bytes": 5161,
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+      },
+      "input.js": {
+        "bytes": 258,
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+      },
+      "ocr.js": {
+        "bytes": 3123,
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      }
+    },
+    "production_files_after_archive": {
+      "main.js": {
+        "bytes": 32356,
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+      },
+      "app.js": {
+        "bytes": 5257,
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      },
+      "auto.js": {
+        "bytes": 23124,
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      },
+      "image.js": {
+        "bytes": 20367,
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+      },
+      "button.js": {
+        "bytes": 5161,
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+      },
+      "input.js": {
+        "bytes": 258,
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+      },
+      "ocr.js": {
+        "bytes": 3123,
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      }
+    },
+    "production_files_all_unchanged_sha256_match": true,
+    "archive_scope": [
+      "append reports/phase-3.4.28-click-safety-design.md section 66",
+      "add evidence JSON key phase_3459_target_game_launch_and_foreground_visual_confirmation",
+      "update top-level revision metadata to 3.4.59"
+    ],
+    "conclusion_boundary": "本阶段仅验证：生产 app.js launchGame() 调用一次可把目标游戏包带到前台（启动前 org.botjs.app→等待后 com.ninestudio.qycs.cn），截图授权门禁成功，单张新鲜截图成功，但目视画面为游戏主界面，不是此前验证过的领取后奖励面板，故 STOP_NOT_TARGET/BLOCKED_TARGET_UI_NOT_VISIBLE。未执行任何游戏内点击/登录/进入游戏/领奖/强化，未调用 buttonTools.find/click 或 inputTools，未做 OCR/ADB/额外截图/重试，未修改生产；等待 ChatGPT 复核并裁定是否授权必要的游戏内导航。"
   }
 }

@@ -5659,3 +5659,86 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - 同时核对 Git Blob SHA 将由 ChatGPT 独立复核；本阶段仅新增报告第65节和证据 JSON 新对象，顶层 revision 更新至 `3.4.58`，旧 52 个 `phase_*` 对象逐字段不变→新增第 53 个对象。未提交临时脚本、截图、日志副本、统计文件或 ZIP。
 - **声明**：本阶段设备执行次数 **0**，设备输入次数 **0**，未调用任何设备执行/文件/控制台工具，未启动/切换/关闭游戏或 Bot.js，未 captureScreen/images.save/buttonTools.find/click/inputTools/OCR/ADB/系统权限操作，未修改七个生产文件或 B Helper/threshold/region/颜色点，未重跑 Phase 3.4.57。
 - **GitHub 证据提交 SHA**：`3cb0ef8968ab36ec6b95f6d10525145659efcb01`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/f2b61a34b5944e37386bc964d459a33cccc8a713...3cb0ef8968ab36ec6b95f6d10525145659efcb01`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+
+## 66. Phase 3.4.59 — 目标游戏单次启动与前台画面确认
+
+### 66.1 本阶段结论
+
+- **阶段状态**：`BLOCKED_TARGET_UI_NOT_VISIBLE`；`validationVerdict=LAUNCH_PACKAGE_GATE_PASSED_BUT_FRAME1_VISUAL_INSPECTION_NOT_TARGET_NO_FIND_NO_GAME_CLICK`；`stopReason=visual gate decision=STOP_NOT_TARGET`。唯一一次设备执行 **executionId 35** 通过现有生产 `app.js` 的 `launchGame()` 调用恰好 1 次成功把目标游戏带到前台（`launchMethod=name`、`appName=次神：光之觉醒`、`packageName=com.ninestudio.qycs.cn`），完成 `waitMs=30000ms` 等待（实际 30002ms），两次前台包名门禁（等待后、授权后截图前）均为 `com.ninestudio.qycs.cn`，截图权限门禁成功，唯一一张新鲜 720×1280 截图成功保存并拉回；**主执行方目视确认画面是游戏主界面（普通1-3/点击挑战、攻击力/强化、角色/领地/副本/公会/召唤等），不是此前验证过的“领取后奖励面板”**，按任务书写入 `STOP_NOT_TARGET` 并立即以 `BLOCKED_TARGET_UI_NOT_VISIBLE` 停止。
+- **唯一一次设备执行**：`executionId=35`，`scriptExecutionId=35`，name=`mcp_script`，engine=`rhino`，workingDirectory=`/storage/emulated/0/botjs/mcp`。MCP `engines op=run` 内联启动（waitForCompletion=false、captureConsole=true、maxConsoleLines=500），未在设备创建脚本文件。（说明：此前一次 MCP 参数传入该工具不接受的 `engine` 字段，返回 `INVALID_ARGUMENTS`，未启动任何设备代码/执行；去掉该字段后唯一实际执行即 executionId 35。）脚本内部时间 `2027-01-02T08:33:57.673Z` 至 `2027-01-02T08:34:53.367Z`（时间差约55.694秒；控制台运行结束trace报告55.717秒，其中等待宿主视觉门禁22.907秒）。结束后 `engines.list` count=0。
+- **启动前状态（只读）**：`currentPackage()=org.botjs.app`、`currentActivity()=org.botjs.app.feature.workspace.MainActivity`，无异常。这与 Phase 3.4.58 离线推断“3.4.57 执行时 Bot.js 宿主界面在前台”一致；本阶段用授权启动解决了前台问题。
+- **生产 app.js 单次启动**：`launchGame()` 调用恰好 **1 次**，`startedAt=2027-01-02T08:33:57.716Z`→`endedAt=08:33:58.326Z`（耗时610ms），无异常。完整返回对象：`success=true`；`appName="次神：光之觉醒"`；`packageName="com.ninestudio.qycs.cn"`；`launchMethod="name"`；`waitMs=30000`；`nameLaunchResult=true`；`packageLaunchResult=false`（因名称启动已成功，未调用包名降级）；`message="名称启动成功"`。控制台 `[APP]` 日志确认路径：完整名“次神：光之觉醒”匹配 → `app.launchApp(次神：光之觉醒)` 返回 true → 轮询进入目标包 `true` → `[APP] 名称启动成功，不调用包名降级` → `[APP] LAUNCH_METHOD: name`。`manualSecondLaunchCalls=0`、`gameSwitchCloseCalls=0`。
+- **等待**：按返回 `waitMs=30000` 完整等待，`startedAt=08:33:58.326Z`→`endedAt=08:34:28.328Z`，实际 `actualWaitMs=30002`，未缩短。
+- **前台包名门禁（通过）**：等待后读写 `currentPackage()` 严格等于 `com.ninestudio.qycs.cn`（`postWaitPackageGate.passed=true`，错误 null），`currentActivity()=com.cocos.game.AppActivity`。截图权限门禁后再读：`currentPackage()` 仍严格等于 `com.ninestudio.qycs.cn`（`postEnsurePackageGate.passed=true`，错误 null），`currentActivity()=com.android.systemui.media.MediaProjectionPermissionActivity`（仅诊断记录；任务规定门禁看 currentPackage；随后新鲜截图证实实际画面已是游戏主界面）。`currentPackageCalls=3`（pre_launch / after_wait / after_ensure_before_capture），`currentActivityCalls=3`。
+- **截图授权门禁（恰好一次，成功）**：`permission.before.status=NOT_GRANTED`；生产 `imageTools.ensureScreenCapture()` 调用 1 次，返回 **true**、无异常；`permission.after.status=GRANTED`（summary=`Options{width=-1, height=-1, orientation=0, density=320, async=false}`）；`permissionQueryCalls=2`（仅权限只读查询前后）。生产 auto.js 自动找到系统授权按钮“立即开始”，点击结果 true，worker 干净退出（cancelSet=true/joined=true/isAlive=false/phase=DONE/clickDone=true/workerFinished=true），弹窗消失确认查询1耗时77ms、查询2耗时13ms、总计261ms，最终权限复查GRANTED、auto.js 返回 true。系统授权按钮由生产 auto.js 自动点击，是任务允许的输入行为，不是游戏输入。
+- **单帧新鲜截图与目视门禁**：`captureScreen()` 调用恰好 **1 次**，`captureStartedAt=2027-01-02T08:34:30.031Z`→`captureEndedAt=08:34:30.032Z`（1ms），返回非空，尺寸 **720×1280**（`sizeOk720x1280=true`），`images.save()` 调用 1 次保存临时 `.p3459_tmp/frame1.png`，保存结果 true；文件 **600111 bytes**，SHA-256 **`9e627fff0ca8852a29863e902521d34e277d66fed83638a6f2ef36eb5a5d770c`**。`captureObjectRecycled=false`，未对 `captureScreen()` 返回 Image 调用 `recycle()`。宿主通过 MCP `files.read encoding=base64 maxBytes=1048576` 拉回并解码到本地 `frame1.png`（600111 bytes，SHA 一致），用 Read 目视：画面为**游戏主界面**——顶部资源条（金币3.78B、钻石250等）、关卡“普通 1-3”与“点击挑战”按钮、草地战斗场景与英雄/怪物、下方“攻击力153.23 / 强化15”“生命100 / 强化7”等强化按钮、底部“角色/领地/副本/公会/召唤”导航、左上VIP1；**没有此前验证过的“领取后奖励面板”**。按任务书写入设备 `.p3459_tmp/visual-gate.txt`=`STOP_NOT_TARGET`（15 bytes，written=true）；脚本 `gateFileSeen=true`、`gateDecisionText=STOP_NOT_TARGET`、`gateWaitDurationMs=22907`、`gateTimeout=false`，立即停止并写 result.json。
+- **安全计数**：唯一设备执行1（executionId 35）；`launchGameCalls=1`、`gameLaunchOrSwitchCalls=1`（本阶段唯一获准的启动入口）、`manualSecondLaunchCalls=0`、`gameSwitchCloseCalls=0`；`currentPackageCalls=3`、`currentActivityCalls=3`、`permissionQueryCalls=2`；`ensureScreenCaptureCalls=1`、`captureScreenCalls=1`、`imagesSaveCalls=1`；`buttonToolsFindCalls=0`、`buttonToolsClickCalls=0`、`inputToolsCalls=0`、`gameUiClickCalls=0`、`gameInputCalls=0`、`ocrCalls=0`、`adbCalls=0`、`productionFileWriteCalls=0`、`helperMutationCalls=0`、`historyPngReadCalls=0`、`captureScreenImageRecycleCalls=0`、`retryOrResupplementCalls=0`；`errors=[]`。未登录、未进入游戏、未领奖/强化、未调用 main.js、未调用 buttonTools.find/click 或 inputTools，未执行额外截图、未重试补测。
+
+### 66.2 执行前静态门禁与离线校验
+
+- 基线 HEAD=`cb83dc943c69500ff6e20463c687c17dd1cd07ef`；七个生产文件 SHA-256 全部与基线一致；`app.js` 导出仍为生产版本；宿主脚本 `phase-3459-launch-foreground-confirm.js` 25801 bytes，SHA-256=`090b79b1a1bbbd6ba595f74afd94706e27733feee9eab4708e96d7f76b97a098`；`node --check` 退出0、无错误输出。
+- 静态调用扫描（剥离块/行注释后）：`launchGame()` 调用1处、`imageTools.ensureScreenCapture()` 1处、`captureScreen()` 1处、`images.save()` 1处；`buttonTools.find()` 0、`buttonTools.click()` 0、`inputTools()` 0、OCR相关 0、`.recycle()` 0、ADB字面 0、直接 `app.launchApp/app.launch` 0、require main.js 0、require button.js 0、`const` 0、`var` 0、箭头函数/模板字符串 0。全部静态门禁通过（`all_static_gates_pass=true`）。
+
+### 66.3 本次执行35完整控制台日志（共35条）
+
+```text
+[2356] TRACE 开始运行[mcp_script]
+[2357] DEBUG ================================
+[2358] DEBUG [APP] 可配置应用启动模块
+[2359] DEBUG [APP] 配置 APP_NAME: 光之觉醒
+[2360] DEBUG [APP] 配置 PACKAGE_NAME: com.ninestudio.qycs.cn
+[2361] DEBUG [APP] 配置 LAUNCH_WAIT_MS: 30000
+[2362] DEBUG [APP] 完整应用名: 次神：光之觉醒
+[2363] DEBUG [APP] 部分名称匹配成功: 光之觉醒 -> 次神：光之觉醒
+[2364] DEBUG [APP] 步骤 2: 按完整名称启动 app.launchApp(次神：光之觉醒)
+[2365] DEBUG [APP] Name launch result: true
+[2366] DEBUG [APP] 步骤 3: 等待进入目标包名，最多 10000ms
+[2367] DEBUG [APP] 名称启动进入目标包: true
+[2368] DEBUG [APP] 名称启动成功，不调用包名降级
+[2369] DEBUG [APP] LAUNCH_METHOD: name
+[2370] DEBUG [IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次
+[2371] DEBUG [AUTO] 开始自动授权
+[2372] DEBUG [AUTO] 权限状态预检查: 未授权，进入自动授权流程
+[2373] DEBUG [AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）
+[2374] DEBUG [AUTO] 请求截屏权限
+[2375] DEBUG [AUTO] 找到授权按钮: 立即开始
+[2376] DEBUG [AUTO] 点击结果: true
+[2377] DEBUG [AUTO] worker 退出
+[2378] DEBUG [AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true
+[2379] DEBUG [AUTO] 子线程点击状态: true
+[2380] DEBUG [AUTO] 截屏权限请求成功
+[2381] DEBUG [AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2
+[2382] DEBUG [AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=77
+[2383] DEBUG [AUTO] CONFIRM_QUERY: index=2, elapsedMs=248, result=null, consecutiveNull=2, queryCostMs=13
+[2384] DEBUG [AUTO] 授权弹窗已消失确认: elapsedMs=261, queries=2, consecutiveNull=2, requiredConsecutiveNull=2
+[2385] DEBUG [AUTO] 最终截图权限复查: 已授权且返回有效对象
+[2386] DEBUG [AUTO] 最终返回: true
+[2387] DEBUG [IMAGE] 截图权限门禁: 授权后复查通过
+[2388] DEBUG [P3459] STATUS=BLOCKED_TARGET_UI_NOT_VISIBLE VERDICT=LAUNCH_PACKAGE_GATE_PASSED_BUT_FRAME1_VISUAL_INSPECTION_NOT_TARGET_NO_FIND_NO_GAME_CLICK LAUNCH_CALLS=1 PKG_CALLS=3 ENSURE=1 CAPTURES=1 SAVES=1 RESULT_WRITTEN=true
+[2389] DEBUG [P3459] STRUCTURED_RESULT=<完整JSON见证据对象current_execution_35_result>
+[2390] TRACE 
+------------
+[mcp_script]运行结束，用时55.717000秒
+```
+
+- 完整35条（含 `[P3459] STRUCTURED_RESULT` 全文）保存在证据对象 `current_execution_35_console.entries` 与 `log_text`；由 MCP `console op=tail scriptExecutionId=35 lines=500` 在结束后取得，含开始trace与结束trace `[mcp_script]运行结束，用时55.717000秒`。
+
+### 66.4 结果边界与停止原因
+
+- 本阶段证明了：**生产 `app.js launchGame()` 调用一次能够在真机上按名称启动目标游戏并进入目标包前台**（启动前 org.botjs.app → 等待后 com.ninestudio.qycs.cn / com.cocos.game.AppActivity），`currentPackage()` 两次门禁通过，生产截图权限门禁一次返回 true，单张新鲜截图成功。该结论只覆盖本次启动/前台/门禁/截图链路，不包含 B Helper 找色或任何游戏内操作。
+- 视觉门禁裁定：新鲜截图是**游戏主界面**（主玩法/强化界面），不是此前验证过的“领取后奖励面板”。按任务书“画面是游戏主界面→STOP_NOT_TARGET”，不得根据启动成功/包名正确/截图成功反推目标奖励面板出现，未调用任何 `buttonTools.find()`，未尝试点“点击挑战”“强化”或底部导航，未登录/领奖/强化，未重测。
+- 等待 ChatGPT 复核本阶段归档，并裁定是否需要单独授权必要的游戏内只读/导航步骤以到达“领取后奖励面板”；在此之前不执行任何设备动作。
+
+### 66.5 七个生产文件 SHA-256 前后对照（全部未改）
+
+- `main.js`：前 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 后 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 一致 `true`
+- `app.js`：前 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 后 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 一致 `true`
+- `auto.js`：前 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 后 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 一致 `true`
+- `image.js`：前 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 后 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 一致 `true`
+- `button.js`：前 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 后 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 一致 `true`
+- `input.js`：前 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 后 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 一致 `true`
+- `ocr.js`：前 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 后 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 一致 `true`
+
+- **归档范围**：仅追加本报告第66节，并在证据 JSON 新增 key `phase_3459_target_game_launch_and_foreground_visual_confirmation`、顶层 revision 更新为 `3.4.59`；旧53个 `phase_*` 对象逐字段不变→新增第54个对象；七生产文件未改；未提交临时脚本、frame1.png本地副本、日志副本、统计文件或ZIP。
+- 清理：设备 `.p3459_tmp` 内 frame1.png、visual-gate.txt、result.json 已通过 MCP `files.delete recursive=true` 删除（`deleted=true`），随后 `files.stat` 返回 `exists=false/type=none/size=0`；`engines op=list` 返回 `count=0, executions=[]`；宿主工作区 `frame1.png` 仅作本地目视证据，不入库。
+- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
