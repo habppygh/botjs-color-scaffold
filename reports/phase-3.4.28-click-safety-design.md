@@ -5598,3 +5598,64 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - **归档范围**：仅追加本报告第64节，并在证据 JSON 新增 key `phase_3457_b_candidate_live_device_fresh_frame_readonly_validation`、更新顶层 revision 元数据至 `3.4.57`；旧51个 `phase_*` 对象逐字段不变 → 新增第52个对象；七生产文件未改；未提交临时脚本、临时PNG副本、日志副本、mock脚本、统计文件或ZIP。JSON包含静态门禁、executionId34启动/执行时间、完整设备结果、22条授权/停止日志、frame1尺寸/SHA/时间、目视门禁结论、安全计数、清理验证、生产SHA与旧对象完整性校验。
 - **结论边界**：本阶段仅取得1张新鲜截图并因当前画面不是目标领取后奖励面板而在第一帧视觉门禁停止，未执行 `buttonTools.find()`，因此没有B候选在当前目标UI上的命中、漂移或三帧稳定性结论；未进入/切换游戏、未改生产；等待ChatGPT独立复核并决定下一步。
 - **GitHub 证据提交 SHA**：`024d8131c204e2881ffb3ca2d1e2abf78d28c688`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/e20c902da524359d7cd5295aa46a0792cf7e70d4...024d8131c204e2881ffb3ca2d1e2abf78d28c688`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+
+## 65. Phase 3.4.58 — 目标游戏前台可见性与启动链路静态审计
+
+### 65.1 本阶段结论摘要
+
+- **阶段状态**：`STATIC_AUDIT_COMPLETE_PENDING_REVIEW`；`validationVerdict=TARGET_UI_VISIBILITY_AND_LAUNCH_CHAIN_STATIC_AUDIT_COMPLETE_NO_DEVICE_EXECUTION_NO_INPUT_NO_PRODUCTION_CHANGE_PENDING_REVIEW`。本阶段严格仅做静态审计与官方 API 文档核查：**设备执行次数 0、设备输入次数 0、设备 MCP 工具调用 0、captureScreen/images.save/buttonTools.find/click/inputTools/OCR/ADB/系统权限操作均为 0、游戏启动/切换/操作 0、生产文件修改 0、Helper/threshold/region/颜色修改 0**，未重跑 3.4.57，未用历史 PNG 代替设备验证。
+- **核心结论**：Phase 3.4.57 的新鲜截图是 Bot.js 开发调试侧栏，最直接原因是 **3.4.57 为宿主内联只读脚本，没有调用 `app.js`/`main.js` 的生产启动链路，也没有任何启动/切换游戏动作（设备结果 `gameLaunchOrSwitchCalls=0`、`gameInputCalls=0`，仅 `ensureScreenCapture=1`、`captureScreen=1`、`images.save=1`、`buttonTools.find=0`），并且任务书明确禁止启动、切换、关闭或操作游戏**；所以它只能截到执行时本来就在前台的 Bot.js 开发调试侧栏。这不是截图授权失败（3.4.57 `ensureScreenCapture()` 返回 true），也不是 B Helper 命中/失败（find 实际 0 次）。至于更早到底是什么操作把 Bot.js 开发调试侧栏带到前台，3.4.57 没有执行前 `currentPackage()/currentActivity()` 记录，无法从该阶段证据倒推出唯一触发者，保留为推测。
+- **生产启动链路现状**：`app.js` 当前配置目标为「光之觉醒」`com.ninestudio.qycs.cn`、`LAUNCH_WAIT_MS=30000`，先 `app.getAppName(package)` 校验名称包含关系，再 `app.launchApp(fullAppName)`；返回 true 后轮询 `currentPackage()` 最多 10000ms/500ms 严格等于目标包才返回 `success=true/launchMethod=name`；否则降级 `app.launch(PACKAGE_NAME)` 并再等最多 10000ms，仍未确认目标包名则 `success=false`。`main.js` 调用 `launchGame()`，校验返回的 `success===true && packageName===TARGET_PACKAGE` 后 `sleep(30000)`；随后 **G1** `currentPackage()` 必须等于目标包名，否则 `STOPPED_NO_CLICK_PACKAGE_MISMATCH_OR_ERROR`；**G2** `ensureScreenCapture()` 后再复核 `currentPackage()`；**G7** 紧邻点击前再复核 `currentPackage()`；**currentActivity() 仅在 G1/G9 作为诊断日志，不参与门禁**。当前 `main.js` 仍为 `PREFLIGHT_ONLY=true`、`REAL_CLICK_ONCE_AUTHORIZED=false`，G0–G7 通过后只返回 `PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK`，不进入 G8/G9。
+- **代码区分能力边界**：当前代码主要靠 `currentPackage()` 与 `com.ninestudio.qycs.cn` 严格比较来区分目标游戏包和 Bot.js 宿主/其他包名；它没有显式 Bot.js 开发调试侧栏识别、也没有在 G3 截图后/G4 找色前的宿主目视门禁，`currentActivity()` 也不做门禁。按官方原文，`currentPackage()`/`currentActivity()` 都是“最近一次监测到……一般可以认为”的包名/Activity，官方还提示如 `currentPackage()` 不准可尝试 `useUsageStats`（需使用情况统计权限）或 `useShell`（需 root）。因此“包名严格门禁 + 新鲜截图宿主目视门禁”才是后续 B Helper 找色前防止 Bot.js 开发调试侧栏等非目标画面进入找色流程的最小可靠组合，不能靠改用 `currentActivity()` 单独替代视觉确认。
+- **README 滞后提示**：README 第1/3/9节仍描述 Phase 3.3 的“点击进入游戏→OCR→奖励点击”旧完整流程，第9.3还说覆盖 threshold/点击；当前生产 `main.js` 已锁定为 Phase 3.4.28.9 无点击预检锁（`PREFLIGHT_ONLY=true`、`REAL_CLICK_ONCE_AUTHORIZED=false`，不会走到 G8）。README 第5节示例 `LAUNCH_WAIT_MS=20000` 也滞后于 `app.js` 实际值 30000。属文档漂移，本阶段未修改。
+
+### 65.2 读取的文件清单
+
+- 仓库只读文件：`app.js`（146行，5257 bytes，SHA-256 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38`）、`main.js`（959行，32356 bytes，SHA-256 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`）、`auto.js`（664行，23124 bytes，SHA-256 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b`）、`README.md`（643行，30149 bytes）。
+- 只读参考：Phase 3.4.57 本地产物 `device-result.json`、`frame1.png` 及 GitHub 报告第64节/证据 JSON 对象；未触碰或提交任何临时脚本/截图/日志副本。
+- 官方文档只读页面（经 MCP `api_docs` 索引/URL 定位后读取页面原文）：`https://docs.botjs.org/rhino/api/app.html`、`https://docs.botjs.org/rhino/api/globals.html`、`https://docs.botjs.org/rhino/api/auto/automator.html`。
+
+### 65.3 A. 现有启动链路审计（逐项回答）
+
+- **app.js 当前配置**：`APP_NAME = "光之觉醒"`、`PACKAGE_NAME = "com.ninestudio.qycs.cn"`、`LAUNCH_WAIT_MS = 30000`；内部 `NAME_START_CHECK_MS = 10000`、`CHECK_INTERVAL_MS = 500`。
+- **app.js 启动调用与返回值**：先 `app.getAppName(PACKAGE_NAME)` 取完整应用名，空或完整名不包含 `APP_NAME` 时直接 `success=false/launchMethod=none`（fail-closed）。优先 `app.launchApp(fullAppName)`：仅当严格返回 true 且无异常才 `waitForTargetPackage(10000)`，每500ms `currentPackage()`，等于目标包名才返回 `success=true/launchMethod=name`；否则降级 `app.launch(PACKAGE_NAME)`，严格返回 true 时同样等待最多10000ms，返回非 true 时直接看 `currentPackage()===PACKAGE_NAME`，成功返回 `launchMethod=package`；两者均未确认目标包则 `success=false/launchMethod=failed`。`buildResult` 返回 `{success,appName,packageName,launchMethod,waitMs:30000,nameLaunchResult,packageLaunchResult,message}`。
+- **app.js 是否会把游戏切到前台**：其设计意图是经官方 `app.launchApp`/`app.launch` 启动目标应用到前台；但官方契约只约定应用不存在返回 false、否则返回 true，**未承诺返回 true 即已在前台或显示目标画面**，且明确提示 Android 10+ 后台启动可能失效（可尝试后台打开界面/后台弹窗/悬浮窗权限，或用短暂 UI 界面/ADB/root/回桌面点击）。app.js 自身也不信任 `launchApp/launch` 返回值，而是额外用 `currentPackage()` 轮询确认，确认失败即返回失败并允许 main.js `LAUNCH_FAILED`。
+- **main.js 是否在启动后检查前台包名**：**会，且是 fail-closed 多道门禁**：G0 加载并校验模块、调 `launchGame()`，要求 `launchResult.success===true && launchResult.packageName===TARGET_PACKAGE`，随后 `sleep(launchResult.waitMs)=30000ms`；G1 调 `readCurrentPackageSafe()`（`currentPackage()`）并要求严格等于目标包，同时 `currentActivity()` 仅写日志，不等则 `STOPPED_NO_CLICK_PACKAGE_MISMATCH_OR_ERROR`；G2 `ensureScreenCapture()` 一次后再次要求 `currentPackage()` 等于目标包；G7 紧邻点击前再次要求包名等于目标包；G9 只读观察时记录包名与 Activity。当前锁为 `PREFLIGHT_ONLY=true`/`REAL_CLICK_ONCE_AUTHORIZED=false`，G0–G7 全通过即停，G8/G9 不可达；G3 只截图一次、G4 只 `buttonTools.find(beforeImage, ENTER_GAME_HELPER)`、G5 固定裁剪 OCR 一次、G7 包名门禁。
+- **启动成功但截图仍落在 Bot.js 开发调试侧栏的可能路径**：
+  - **生产 main.js 静态路径**：若 Bot.js 开发调试侧栏在启动等待后的 G1 或授权后的 G2 处于前台，`currentPackage()` 不是目标包名，会当场失败停止，不会走到 G3 截图，更不会到 G4 找色。理论上只剩 G2 包名复核之后到 G3 `captureScreenOnce()` 之间外部瞬间切走应用的极窄竞态（代码在两者间没有主动切换，仅同步立即调用），或 `currentPackage()` 返回“最近一次监测到”的包名并非真实顶层窗口导致漏检（官方提示可用 `useUsageStats`/`useShell` 改善准确性）。这些是静态边界说明，不是本阶段实机观察到的生产 main.js 运行结果；无设备执行不能宣称已复现或已排除。
+  - **Phase 3.4.57 实际路径**：该阶段是宿主内联只读验证脚本，明确没有调用 `app.js`/`main.js` 的启动链路，也没有任何 `app.launchApp`/`app.launch` 或切换动作；设备结果只有 `ensureScreenCapture=1`、`captureScreen=1`、`images.save=1`、`gameLaunchOrSwitchCalls=0`、`gameInputCalls=0`、`buttonToolsFindCalls=0`。任务书禁止启动/切换游戏，所以脚本直接抓到的就是执行时已在前台的 Bot.js 开发调试侧栏。**证据**：frame1.png（720×1280、108787 bytes、SHA-256 `18663097fe649936ed54a67c6be557ef43ca9f56f25d80c96ee6708de10a42ba`）目视为 Bot.js 开发调试侧栏（含“开发调试/允许远程调试/MCP 服务/悬浮截图/图色助手/YOLO/AI/Linux 终端/WiFi-无线调试/OTG-USB 调试”等）以及 3.4.57 安全计数。**推测/未证实**：该侧栏在 3.4.57 执行前已位于前台；更早由哪个操作带入前台无执行前包名/Activity记录，无法确定。
+- **当前代码能否可靠区分 Bot.js 宿主界面、游戏界面和其他前台应用**：能按 `currentPackage()` 是否等于 `com.ninestudio.qycs.cn` 区分目标包与其他包（若无障碍与包名读取准确）；但代码没有专门识别 Bot.js 开发调试侧栏的逻辑，没有在 G3 截图后/G4 找色前做视觉门禁，`currentActivity()` 只在 G1/G9 写日志不参与判断，且官方说明包名/Activity 是“最近一次监测到…一般可以认为”。因此对生产路径来说，包名门禁能挡住 G1/G2/G7 时明确在 Bot.js 前台的情况，但不能单凭现有代码保证画面必为目标奖励面板；后续验证必须叠加新鲜截图宿主目视门禁。
+- **auto.js 审计**：`auto.js` 只负责截图权限状态预检查、`requestScreenCapture()`、自动识别并点击系统授权按钮（“允许/立即开始/统一”）、弹窗消失确认和最终权限复查；不含应用启动、`currentPackage/currentActivity`、游戏输入或找色/OCR/点击。3.4.57 的 auto.js 成功日志与该职责一致。
+
+### 65.4 B. 官方 API 文档核查结果及原文依据
+
+- **MCP `api_docs` 查询记录**：`op=index` 返回 Rhino 引擎 77 个模块页；`q=app` 命中 `app` 模块 1 页；`q=currentPackage`/`q=activity`/`q=launch` 在模块索引中返回 0 页（该索引仅按模块标题过滤，不能据此断言 API 不存在）。`op=url` 返回 `app` 模块标题与官方 URL `https://docs.botjs.org/rhino/api/app.html`；`globals` 对应 `https://docs.botjs.org/rhino/api/globals.html`；`auto/automator` 对应 `https://docs.botjs.org/rhino/api/auto/automator.html`。本 MCP 版 `api_docs` 返回索引/URL 元数据而非正文，因此读取上述官方 URL 页面原文并保存摘录，未自行拼装 Android API 或猜测接口。
+- **当前前台应用包名查询 API**：官方 `globals` 页 `currentPackage()`，返回 string。原文：“返回最近一次监测到的正在运行的应用的包名，一般可以认为就是当前正在运行的应用的包名。此函数依赖于无障碍服务，如果服务未启动，则抛出异常并提示用户启动。”来源：`https://docs.botjs.org/rhino/api/globals.html`（更新 2027-01-01）。
+- **当前前台 Activity 查询 API**：官方**有**该 API：`globals` 页 `currentActivity()`，返回 string。原文：“返回最近一次监测到的正在运行的Activity的名称，一般可以认为就是当前正在运行的Activity的名称。此函数依赖于无障碍服务，如果服务未启动，则抛出异常并提示用户启动。”来源同上。main.js 当前只在 G1/G9 调用它写日志，未作为门禁。
+- **app.js 使用的启动 API 及返回值约定**：官方 `app` 页：
+  - `app.launchApp(appName)`：参数 `appName`（string）；“通过应用名称启动应用。如果该名称对应的应用不存在，则返回false; 否则返回true。如果该名称对应多个应用，则只启动其中某一个。该函数也可以作为全局函数使用。”同页注意事项：“高版本 Android（如 Android 10）中，后台启动应用可能会失效，包括 `launchApp`、`requestScreenCapture` 等函数。”并建议短暂 UI 前台启动/ADB/root/回桌面点击等替代。
+  - `app.launch(packageName)`：参数 `packageName`（string）；“通过应用包名启动应用。如果该包名对应的应用不存在，则返回false；否则返回true。该函数也可以作为全局函数使用。”`app.launchPackage(packageName)` 相当于 `app.launch(packageName)`。
+  - `app.getAppName(packageName)`：“获取应用包名对应的已安装的应用的名称。如果该找不到该应用，返回null。”
+  - 来源：`https://docs.botjs.org/rhino/api/app.html`（更新 2026-12-29）。返回值约定均仅为 false=不存在、true=存在/发起启动；**未找到官方承诺“launchApp/launch 返回 true 即已进入前台/已显示目标界面”的契约**。
+- **官方对包名/Activity 准确性的补充**：`auto/automator` 页 `auto.setFlags(flags)` 原文提示：`useUsageStats` “将会以‘使用情况统计’服务的结果来检测当前正在运行的应用包名（需要授予‘查看使用情况统计’权限)。如果觉得currentPackage()返回的结果不太准确，可以尝试用该特性”；`useShell` “将使用shell命令获取当前正在运行的应用的包名、活动名称，但是需要root权限”。来源：`https://docs.botjs.org/rhino/api/auto/automator.html`（更新 2027-01-01）。本阶段未修改任何 flags/权限。
+
+### 65.5 C. 下一阶段最小方案（仅一个，不含新框架）
+
+1. **单独授权一次“目标游戏前台确认”**：下一阶段任务书明确单独授权一次启动：允许调用现有生产 `app.js` 的 `launchGame()` 一次（或按 task 指定等价的 `app.launch(PACKAGE_NAME)` 一次），把目标游戏带到前台；不点击任何游戏 UI、不点登录/进入游戏/领奖、不进行奖励流程、不改生产代码。因为本阶段与 3.4.57 均禁止启动/切换，不另行授权就无法解决前台问题。
+2. **无游戏点击的前台确认**：启动并等待后，读取 `currentPackage()` 要求严格等于 `com.ninestudio.qycs.cn`；可同时读取 `currentActivity()` 只作诊断记录，不单独作为门禁依据。若包名不等于目标包名或读取异常，立即 STOP，不截图进入找色。该检查只读，不点击游戏 UI。
+3. **截图前与找色前的硬视觉门禁**：包名门禁通过后，用一次新鲜 `captureScreen()` 取当前屏（不 recycle），由宿主导入目视确认是否为此前验证过的“领取后奖励面板”。是→写 `TARGET_CONFIRMED`；不是（包括 Bot.js 开发调试侧栏、登录页、主界面、其他界面）或无法确认→写 `STOP_NOT_TARGET` 并立即停止，不调用任何 `buttonTools.find()`。这样可阻止 Bot.js 开发调试侧栏等非目标画面进入找色流程。
+4. **后续 B Helper 只读验证的前置关系**：只有上述“目标游戏启动/前台确认 + 包名门禁 + 单帧视觉 TARGET_CONFIRMED”作为独立前置阶段先 PASS，且 ChatGPT 再次批准后，才在后续阶段对目标奖励面板做每帧一次 `buttonTools.find()` 的三帧只读验证；每帧仍是新鲜截图、只读、不点击、不重试、不补测、不 OCR、不 ADB、不改 Helper/生产。若启动后看到的是登录页/主界面/其他界面，记录实际画面并停止，由 ChatGPT 裁定后续，不自行点 UI。
+
+### 65.6 七个生产文件 SHA-256 前后对照（全部未改）
+
+- `main.js`：前 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 后 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 一致 `true`
+- `app.js`：前 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 后 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 一致 `true`
+- `auto.js`：前 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 后 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 一致 `true`
+- `image.js`：前 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 后 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 一致 `true`
+- `button.js`：前 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 后 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 一致 `true`
+- `input.js`：前 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 后 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 一致 `true`
+- `ocr.js`：前 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 后 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 一致 `true`
+
+- 同时核对 Git Blob SHA 将由 ChatGPT 独立复核；本阶段仅新增报告第65节和证据 JSON 新对象，顶层 revision 更新至 `3.4.58`，旧 52 个 `phase_*` 对象逐字段不变→新增第 53 个对象。未提交临时脚本、截图、日志副本、统计文件或 ZIP。
+- **声明**：本阶段设备执行次数 **0**，设备输入次数 **0**，未调用任何设备执行/文件/控制台工具，未启动/切换/关闭游戏或 Bot.js，未 captureScreen/images.save/buttonTools.find/click/inputTools/OCR/ADB/系统权限操作，未修改七个生产文件或 B Helper/threshold/region/颜色点，未重跑 Phase 3.4.57。
+- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。

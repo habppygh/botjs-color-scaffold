@@ -1,13 +1,13 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.57",
-  "revision_name": "B候选真实设备新鲜画面三帧只读验证：exec34授权门禁成功，捕获frame1 720x1280 SHA186630...；目视发现当前为Bot.js开发调试侧栏非目标奖励面板→STOP_NOT_TARGET，find0/后续帧0，BLOCKED_TARGET_UI_NOT_VISIBLE_PENDING_REVIEW",
-  "previous_revision": "3.4.56",
-  "previous_revision_name": "截图授权门禁失败原因诊断（exec33 ensureScreenCapture返回true并保留完整日志；只读恢复exec32日志确定失败分支=auto.js授权弹窗消失确认超时；无截图/找色/点击输入/OCR/ADB/生产修改）",
-  "previous_status": "SCREEN_CAPTURE_PERMISSION_GATE_FAILURE_DIAGNOSED_PENDING_REVIEW",
+  "revision": "3.4.58",
+  "revision_name": "目标游戏前台可见性与启动链路静态审计（设备执行0/输入0；MCP api_docs索引+官方app/globals/automator原文；解释3.4.57只读脚本未启动游戏且任务禁切换，截图自然为已在前台的Bot.js开发调试侧栏；生产main.js有G1/G2/G7包名门禁但无G3后视觉门禁；给出下一阶段一次启动+包名+单帧视觉门禁最小方案；七生产文件未改）",
+  "previous_revision": "3.4.58",
+  "previous_revision_name": "目标游戏前台可见性与启动链路静态审计（设备执行0/输入0；MCP api_docs索引+官方app/globals/automator原文；解释3.4.57只读脚本未启动游戏且任务禁切换，截图自然为已在前台的Bot.js开发调试侧栏；生产main.js有G1/G2/G7包名门禁但无G3后视觉门禁；给出下一阶段一次启动+包名+单帧视觉门禁最小方案；七生产文件未改）",
+  "previous_status": "STATIC_AUDIT_COMPLETE_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "BLOCKED_TARGET_UI_NOT_VISIBLE_PENDING_REVIEW",
-  "verdict_scope": "B_LIVE_DEVICE_FRESH_THREE_FRAME_READONLY_VALIDATION_BLOCKED_TARGET_UI_NOT_VISIBLE_AFTER_FRAME1_VISUAL_GATE_NO_FIND_NO_GAME_INPUT_NO_RETRY_PENDING_REVIEW",
+  "status": "STATIC_AUDIT_COMPLETE_PENDING_REVIEW",
+  "verdict_scope": "TARGET_UI_VISIBILITY_AND_LAUNCH_CHAIN_STATIC_AUDIT_COMPLETE_NO_DEVICE_EXECUTION_NO_INPUT_NO_PRODUCTION_CHANGE_PENDING_REVIEW",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
     "note": "Phase 3.4.29 PASS 基线；本阶段仅 ADB 只读观察 60 秒前后状态，不运行任何脚本、不输入、不修改生产代码"
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T16:23:38+08:00",
+  "generated_at": "2027-01-02T16:29:32+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -145509,5 +145509,699 @@
       "update top-level revision metadata to 3.4.57"
     ],
     "conclusion_boundary": "本阶段只取得1张新鲜截图并据第一帧视觉门禁立即停止；当前实际设备画面是Bot.js开发调试侧栏，不是领取后奖励面板，因此没有执行任何buttonTools.find，不产生B Helper在当前目标UI上命中/漂移或稳定性结论。未进入/切换游戏，未修改生产；等待ChatGPT独立复核与下一步裁定。"
+  },
+  "phase_3458_target_ui_visibility_and_launch_chain_static_audit": {
+    "phase": "3.4.58",
+    "name": "目标游戏前台可见性与启动链路静态审计（只读；MCP api_docs 官方模块索引/URL与官方页面原文核查；Phase 3.4.57 新鲜截图是Bot.js开发调试侧栏的原因：该只读脚本未调用启动链路且任务禁止切换游戏，直接采集当前已在前台的Bot.js界面；生产 main.js 的启动+前台包名门禁与缺口分析；下一阶段最小方案；设备执行0、输入0）",
+    "status": "STATIC_AUDIT_COMPLETE_PENDING_REVIEW",
+    "archive_status": "STATIC_AUDIT_COMPLETE_PENDING_REVIEW",
+    "validation_verdict": "TARGET_UI_VISIBILITY_AND_LAUNCH_CHAIN_STATIC_AUDIT_COMPLETE_NO_DEVICE_EXECUTION_NO_INPUT_NO_PRODUCTION_CHANGE_PENDING_REVIEW",
+    "baseline_head": "f2b61a34b5944e37386bc964d459a33cccc8a713",
+    "audit_scope": {
+      "device_executions": 0,
+      "device_input_events": 0,
+      "mcp_device_tool_calls": 0,
+      "mcp_api_docs_queries_allowed_and_used": true,
+      "mcp_api_docs_queries": [
+        {
+          "call": "index",
+          "ok": true,
+          "count": 77,
+          "pages": [
+            {
+              "module": "ai/ai",
+              "title": "AI - 模型调用",
+              "url": "https://docs.botjs.org/rhino/api/ai/ai.html"
+            },
+            {
+              "module": "ai/guide",
+              "title": "入门与环境",
+              "url": "https://docs.botjs.org/rhino/api/ai/guide.html"
+            },
+            {
+              "module": "ai/model",
+              "title": "模型下载与转换",
+              "url": "https://docs.botjs.org/rhino/api/ai/model.html"
+            },
+            {
+              "module": "ai/tuning",
+              "title": "模型微调",
+              "url": "https://docs.botjs.org/rhino/api/ai/tuning.html"
+            },
+            {
+              "module": "app",
+              "title": "app - 应用",
+              "url": "https://docs.botjs.org/rhino/api/app.html"
+            },
+            {
+              "module": "auto/assistant",
+              "title": "assistant - 数字助理",
+              "url": "https://docs.botjs.org/rhino/api/auto/assistant.html"
+            },
+            {
+              "module": "auto/automator",
+              "title": "automator - 无障碍",
+              "url": "https://docs.botjs.org/rhino/api/auto/automator.html"
+            },
+            {
+              "module": "auto/introduction",
+              "title": "入门介绍",
+              "url": "https://docs.botjs.org/rhino/api/auto/introduction.html"
+            },
+            {
+              "module": "auto/selector",
+              "title": "选择器",
+              "url": "https://docs.botjs.org/rhino/api/auto/selector.html"
+            },
+            {
+              "module": "auto/selector-mode-comparison",
+              "title": "三种控件模式 API 差异",
+              "url": "https://docs.botjs.org/rhino/api/auto/selector-mode-comparison.html"
+            },
+            {
+              "module": "auto/uiobject",
+              "title": "控件和控件集合",
+              "url": "https://docs.botjs.org/rhino/api/auto/uiobject.html"
+            },
+            {
+              "module": "base64",
+              "title": "Base64 - 编码 / 解码",
+              "url": "https://docs.botjs.org/rhino/api/base64.html"
+            },
+            {
+              "module": "canvas",
+              "title": "canvas - 画布",
+              "url": "https://docs.botjs.org/rhino/api/canvas.html"
+            },
+            {
+              "module": "colors",
+              "title": "colors - 颜色",
+              "url": "https://docs.botjs.org/rhino/api/colors.html"
+            },
+            {
+              "module": "console",
+              "title": "console - 控制台",
+              "url": "https://docs.botjs.org/rhino/api/console.html"
+            },
+            {
+              "module": "coordinatesBasedAutomation",
+              "title": "自动化 - 坐标操作",
+              "url": "https://docs.botjs.org/rhino/api/coordinatesBasedAutomation.html"
+            },
+            {
+              "module": "crypto",
+              "title": "crypto - 加解密与消息摘要",
+              "url": "https://docs.botjs.org/rhino/api/crypto.html"
+            },
+            {
+              "module": "debug",
+              "title": "debug - 调试工具",
+              "url": "https://docs.botjs.org/rhino/api/debug.html"
+            },
+            {
+              "module": "device",
+              "title": "device - 设备",
+              "url": "https://docs.botjs.org/rhino/api/device.html"
+            },
+            {
+              "module": "dialogs",
+              "title": "dialogs - 对话框",
+              "url": "https://docs.botjs.org/rhino/api/dialogs.html"
+            },
+            {
+              "module": "draw",
+              "title": "draw - 绘制",
+              "url": "https://docs.botjs.org/rhino/api/draw.html"
+            },
+            {
+              "module": "engines",
+              "title": "engines - 脚本引擎",
+              "url": "https://docs.botjs.org/rhino/api/engines.html"
+            },
+            {
+              "module": "events",
+              "title": "events - 事件与监听",
+              "url": "https://docs.botjs.org/rhino/api/events.html"
+            },
+            {
+              "module": "excel",
+              "title": "excel - 表格",
+              "url": "https://docs.botjs.org/rhino/api/excel.html"
+            },
+            {
+              "module": "files",
+              "title": "files - 文件系统",
+              "url": "https://docs.botjs.org/rhino/api/files.html"
+            },
+            {
+              "module": "floaty",
+              "title": "floaty - 悬浮窗",
+              "url": "https://docs.botjs.org/rhino/api/floaty.html"
+            },
+            {
+              "module": "globals",
+              "title": "globals - 全局变量与函数",
+              "url": "https://docs.botjs.org/rhino/api/globals.html"
+            },
+            {
+              "module": "hid/esp32ble",
+              "title": "hid.esp32ble - ESP32 蓝牙",
+              "url": "https://docs.botjs.org/rhino/api/hid/esp32ble.html"
+            },
+            {
+              "module": "hid/esp32otg",
+              "title": "hid.esp32otg - ESP32 OTG",
+              "url": "https://docs.botjs.org/rhino/api/hid/esp32otg.html"
+            },
+            {
+              "module": "hid/guide",
+              "title": "HID 键鼠自动化控制指南",
+              "url": "https://docs.botjs.org/rhino/api/hid/guide.html"
+            },
+            {
+              "module": "hid/hid",
+              "title": "hid - ESP32 通用API",
+              "url": "https://docs.botjs.org/rhino/api/hid/hid.html"
+            },
+            {
+              "module": "hid/http",
+              "title": "hid.http - 通用服务端",
+              "url": "https://docs.botjs.org/rhino/api/hid/http.html"
+            },
+            {
+              "module": "hid/multi",
+              "title": "hid.multi - 多模 HID 硬件",
+              "url": "https://docs.botjs.org/rhino/api/hid/multi.html"
+            },
+            {
+              "module": "http",
+              "title": "http - HTTP网络请求",
+              "url": "https://docs.botjs.org/rhino/api/http.html"
+            },
+            {
+              "module": "images",
+              "title": "images - 图片处理",
+              "url": "https://docs.botjs.org/rhino/api/images.html"
+            },
+            {
+              "module": "input",
+              "title": "input - 输入法",
+              "url": "https://docs.botjs.org/rhino/api/input.html"
+            },
+            {
+              "module": "keys",
+              "title": "keys - 按键模拟",
+              "url": "https://docs.botjs.org/rhino/api/keys.html"
+            },
+            {
+              "module": "mail/api",
+              "title": "Mail API",
+              "url": "https://docs.botjs.org/rhino/api/mail/api.html"
+            },
+            {
+              "module": "mail/auth-code",
+              "title": "获取邮箱授权码",
+              "url": "https://docs.botjs.org/rhino/api/mail/auth-code.html"
+            },
+            {
+              "module": "mail/index",
+              "title": "邮箱入门",
+              "url": "https://docs.botjs.org/rhino/api/mail/index.html"
+            },
+            {
+              "module": "media",
+              "title": "media - 多媒体",
+              "url": "https://docs.botjs.org/rhino/api/media.html"
+            },
+            {
+              "module": "modules",
+              "title": "module - 模块",
+              "url": "https://docs.botjs.org/rhino/api/modules.html"
+            },
+            {
+              "module": "mysql",
+              "title": "mysql - 远程数据库",
+              "url": "https://docs.botjs.org/rhino/api/mysql.html"
+            },
+            {
+              "module": "ocr",
+              "title": "ocr - 文字识别",
+              "url": "https://docs.botjs.org/rhino/api/ocr.html"
+            },
+            {
+              "module": "plugins/7zip",
+              "title": "7Zip 压缩插件",
+              "url": "https://docs.botjs.org/rhino/api/plugins/7zip.html"
+            },
+            {
+              "module": "plugins/dev-core",
+              "title": "插件开发指南",
+              "url": "https://docs.botjs.org/rhino/api/plugins/dev-core.html"
+            },
+            {
+              "module": "plugins/ffmpeg",
+              "title": "FFMpeg 插件",
+              "url": "https://docs.botjs.org/rhino/api/plugins/ffmpeg.html"
+            },
+            {
+              "module": "plugins/mlkit",
+              "title": "MLKitOCR 插件",
+              "url": "https://docs.botjs.org/rhino/api/plugins/mlkit.html"
+            },
+            {
+              "module": "plugins/usage",
+              "title": "加载插件",
+              "url": "https://docs.botjs.org/rhino/api/plugins/usage.html"
+            },
+            {
+              "module": "powerManager",
+              "title": "power_manager - 电源管理",
+              "url": "https://docs.botjs.org/rhino/api/powerManager.html"
+            },
+            {
+              "module": "sensors",
+              "title": "sensors - 传感器",
+              "url": "https://docs.botjs.org/rhino/api/sensors.html"
+            },
+            {
+              "module": "settings",
+              "title": "settings - 设置",
+              "url": "https://docs.botjs.org/rhino/api/settings.html"
+            },
+            {
+              "module": "shell",
+              "title": "shell - Shell命令",
+              "url": "https://docs.botjs.org/rhino/api/shell.html"
+            },
+            {
+              "module": "shellHttp",
+              "title": "shellHttp - Shell命令",
+              "url": "https://docs.botjs.org/rhino/api/shellHttp.html"
+            },
+            {
+              "module": "sqlite",
+              "title": "sqlite - 本地数据库",
+              "url": "https://docs.botjs.org/rhino/api/sqlite.html"
+            },
+            {
+              "module": "storages",
+              "title": "storages - 本地存储",
+              "url": "https://docs.botjs.org/rhino/api/storages.html"
+            },
+            {
+              "module": "threads",
+              "title": "threads - 多线程",
+              "url": "https://docs.botjs.org/rhino/api/threads.html"
+            },
+            {
+              "module": "timedTasks",
+              "title": "work_manager - 定时与任务",
+              "url": "https://docs.botjs.org/rhino/api/timedTasks.html"
+            },
+            {
+              "module": "timers",
+              "title": "timers - 定时器",
+              "url": "https://docs.botjs.org/rhino/api/timers.html"
+            },
+            {
+              "module": "ui/advanced",
+              "title": "其他布局与控件",
+              "url": "https://docs.botjs.org/rhino/api/ui/advanced.html"
+            },
+            {
+              "module": "ui/api",
+              "title": "api 文档",
+              "url": "https://docs.botjs.org/rhino/api/ui/api.html"
+            },
+            {
+              "module": "ui/basic",
+              "title": "基础布局与控件",
+              "url": "https://docs.botjs.org/rhino/api/ui/basic.html"
+            },
+            {
+              "module": "ui/customWidget",
+              "title": "自定义控件",
+              "url": "https://docs.botjs.org/rhino/api/ui/customWidget.html"
+            },
+            {
+              "module": "ui/guide",
+              "title": "入门介绍",
+              "url": "https://docs.botjs.org/rhino/api/ui/guide.html"
+            },
+            {
+              "module": "ui/permission-guide",
+              "title": "权限引导",
+              "url": "https://docs.botjs.org/rhino/api/ui/permission-guide.html"
+            },
+            {
+              "module": "ui/sample",
+              "title": "ui 示例项目模板",
+              "url": "https://docs.botjs.org/rhino/api/ui/sample.html"
+            },
+            {
+              "module": "ui/webview",
+              "title": "使用Web编写界面",
+              "url": "https://docs.botjs.org/rhino/api/ui/webview.html"
+            },
+            {
+              "module": "util",
+              "title": "util - 工具",
+              "url": "https://docs.botjs.org/rhino/api/util.html"
+            },
+            {
+              "module": "webSocket",
+              "title": "WebSocket",
+              "url": "https://docs.botjs.org/rhino/api/webSocket.html"
+            },
+            {
+              "module": "yolo/dataset",
+              "title": "数据集",
+              "url": "https://docs.botjs.org/rhino/api/yolo/dataset.html"
+            },
+            {
+              "module": "yolo/env",
+              "title": "环境搭建",
+              "url": "https://docs.botjs.org/rhino/api/yolo/env.html"
+            },
+            {
+              "module": "yolo/export",
+              "title": "模型导出",
+              "url": "https://docs.botjs.org/rhino/api/yolo/export.html"
+            },
+            {
+              "module": "yolo/guide",
+              "title": "入门介绍",
+              "url": "https://docs.botjs.org/rhino/api/yolo/guide.html"
+            },
+            {
+              "module": "yolo/train",
+              "title": "模型训练",
+              "url": "https://docs.botjs.org/rhino/api/yolo/train.html"
+            },
+            {
+              "module": "yolo/yolo",
+              "title": "YOLO - 模型调用",
+              "url": "https://docs.botjs.org/rhino/api/yolo/yolo.html"
+            },
+            {
+              "module": "yolo/yolo-results",
+              "title": "YOLOResults - 推理结果",
+              "url": "https://docs.botjs.org/rhino/api/yolo/yolo-results.html"
+            },
+            {
+              "module": "zip",
+              "title": "zip - 压缩与解压",
+              "url": "https://docs.botjs.org/rhino/api/zip.html"
+            }
+          ]
+        },
+        {
+          "call": "q=app",
+          "ok": true,
+          "count": 1,
+          "pages": [
+            {
+              "module": "app",
+              "title": "app - 应用",
+              "url": "https://docs.botjs.org/rhino/api/app.html"
+            }
+          ]
+        },
+        {
+          "call": "q=currentPackage",
+          "ok": true,
+          "count": 0,
+          "pages": []
+        },
+        {
+          "call": "q=activity",
+          "ok": true,
+          "count": 0,
+          "pages": []
+        },
+        {
+          "call": "q=launch",
+          "ok": true,
+          "count": 0,
+          "pages": []
+        }
+      ],
+      "mcp_api_docs_note": "通过 MCP api_docs 只做文档索引/URL解析（op=index/url），不调用设备执行/文件/控制台工具；随后只读抓取 api_docs 返回的官方 URL 页面原文。",
+      "official_doc_urls_read": [
+        "https://docs.botjs.org/rhino/api/app.html",
+        "https://docs.botjs.org/rhino/api/globals.html",
+        "https://docs.botjs.org/rhino/api/auto/automator.html"
+      ],
+      "official_doc_excerpt_file_local": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3458\\official-doc-excerpts.md",
+      "no_production_code_modified": true,
+      "no_helper_or_threshold_region_changed": true
+    },
+    "files_read": {
+      "repository_files": [
+        {
+          "path": "app.js",
+          "lines": 146,
+          "bytes": 5257,
+          "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+        },
+        {
+          "path": "main.js",
+          "lines": 959,
+          "bytes": 32356,
+          "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+        },
+        {
+          "path": "auto.js",
+          "lines": 664,
+          "bytes": 23124,
+          "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+        },
+        {
+          "path": "README.md",
+          "lines": 643,
+          "bytes": 30149,
+          "sha256": "4b766fc57d838ecc3d03294f14faf4f7c71259eef829f673d8dad2e455ae83bf"
+        }
+      ],
+      "phase_3457_evidence_consulted": [
+        "workspace p3457/device-result.json",
+        "workspace p3457/frame1.png",
+        "GitHub report section 64 and evidence JSON object phase_3457_b_candidate_live_device_fresh_frame_readonly_validation"
+      ]
+    },
+    "A_launch_chain_audit": {
+      "app_js_config": {
+        "APP_NAME": "光之觉醒",
+        "PACKAGE_NAME": "com.ninestudio.qycs.cn",
+        "LAUNCH_WAIT_MS": 30000,
+        "NAME_START_CHECK_MS": 10000,
+        "CHECK_INTERVAL_MS": 500
+      },
+      "app_js_actual_launch_flow": [
+        "app.getAppName(PACKAGE_NAME) 取完整应用名；若为空或完整应用名不包含 APP_NAME，返回 success=false/launchMethod=none（fail-closed，不误启动其他应用）。",
+        "优先 app.launchApp(fullAppName)。仅当返回严格 true 且无异常时，调用 waitForTargetPackage(10000)，每 500ms 用 currentPackage() 严格判断是否等于 com.ninestudio.qycs.cn；等于才返回 success=true/launchMethod=name。",
+        "名称启动返回非 true、抛异常或 10 秒内未进入目标包名，则降级调用 app.launch(PACKAGE_NAME)。若返回严格 true，同样等待最多 10000ms 直至 currentPackage() 等于目标包名；若返回非 true，则直接看当前 currentPackage() 是否等于目标包名。等于才返回 success=true/launchMethod=package。",
+        "两条路径均未确认进入目标包名则返回 success=false/launchMethod=failed。buildResult 返回 {success,appName,packageName,launchMethod,waitMs:LAUNCH_WAIT_MS,nameLaunchResult,packageLaunchResult,message}。"
+      ],
+      "does_app_js_bring_game_to_foreground": "app.js 调用的是官方应用启动 API app.launchApp/fullAppName 或 app.launch(packageName)，设计意图是启动并把目标应用带到前台；但官方契约只承诺应用不存在返回 false 否则返回 true，未承诺返回 true 即位于前台。app.js 自身没有把 launchApp/launch 返回值当作前台成功，而是额外轮询 currentPackage() 作确认。Android 10+ 后台启动可能受系统限制。",
+      "does_main_js_check_foreground_after_launch": true,
+      "main_js_foreground_checks": [
+        "main.js G0 后调用 require('app.js') 的 launchGame()，要求返回对象 success===true 且 packageName===com.ninestudio.qycs.cn；随后 sleep(launchResult.waitMs)=30000ms。",
+        "G1 读取 readCurrentPackageSafe()（currentPackage）并同时读取 currentActivity 仅作诊断日志；要求 package===TARGET_PACKAGE，否则 STOPPED_NO_CLICK_PACKAGE_MISMATCH_OR_ERROR，在授权/截图前停止。",
+        "G2 调用 imageTools.ensureScreenCapture() 恰好一次；随后再次 currentPackage() 必须等于 TARGET_PACKAGE，否则 STOPPED_NO_CLICK_AUTH_OR_PACKAGE_GATE_FAILED。",
+        "G7 紧邻点击前再次 currentPackage() 必须等于 TARGET_PACKAGE，否则 STOPPED_NO_CLICK_FINAL_PACKAGE_GATE_FAILED。",
+        "G9 点击后只读观察再读 currentPackage/currentActivity 并日志记录。",
+        "当前 main.js 固定 PREFLIGHT_ONLY=true 且 REAL_CLICK_ONCE_AUTHORIZED=false，G0-G7 通过后只写 PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK 并返回，不进入 G8/G9；G3 仅 captureScreenOnce 1次，G4 buttonTools.find(beforeImage, ENTER_GAME_HELPER) 只查找，G5 使用固定 OCR 区域与 ocr.js detect，G7 包名门禁。"
+      ],
+      "can_launch_succeed_but_screenshot_be_botjs_dev_sidebar": {
+        "path_in_production_main_js": "按当前 main.js 静态顺序，若 Bot.js 开发调试侧栏在 G1（启动等待后）或 G2 授权后复核时位于前台，currentPackage() 不是目标包名，会在 G1/G2 失败并停止，不会走到 G3 截图、更不会走到 G4 找色。理论上仅存在 G2 包名复核之后、G3 captureScreenOnce 调用前外部突然把 Bot.js 切到前台的极窄竞态（main.js 在两者间仅做同步立即调用，无主动切换代码）；或 currentPackage() 返回值不是真实顶层窗口时可能漏检（官方措辞为“最近一次监测到…一般可以认为”，并提示可尝试 useUsageStats/useShell 提高准确性）。以上是静态边界，不是本阶段观测到的生产 main.js 运行结果。",
+        "path_in_phase_3457": "Phase 3.4.57 是宿主内联只读验证脚本，明确没有调用 app.js 或 main.js 的 launchGame()，也没有任何 launch/切换游戏 API。3.4.57 设备结果计数 gameLaunchOrSwitchCalls=0、gameInputCalls=0；只有 ensureScreenCapture=1、captureScreen=1、images.save=1。脚本直接采集当时屏幕，而任务又明确禁止启动/切换游戏，因此新鲜截图自然就是执行时已在前台的 Bot.js 开发调试侧栏。",
+        "evidence_vs_inference": {
+          "evidence": [
+            "Phase 3.4.57 frame1.png（720×1280，108787 bytes，SHA-256 18663097fe649936ed54a67c6be557ef43ca9f56f25d80c96ee6708de10a42ba）目视为 Bot.js 开发调试侧栏。",
+            "Phase 3.4.57 device-result.json counts.gameLaunchOrSwitchCalls=0、gameInputCalls=0、ensureScreenCaptureCalls=1、captureScreenCalls=1、imagesSaveCalls=1、buttonToolsFindCalls=0。",
+            "Phase 3.4.57 静态扫描确认脚本未调用 app.js/main.js/app.launchApp/app.launch；任务书禁止启动、切换、关闭或操作游戏。",
+            "当前 main.js 代码（G1/G2/G7）确有目标包名严格门禁，app.js 也以 currentPackage() 确认进入目标包名后才返回成功。",
+            "当前 auto.js 只做截图权限检查/请求/系统授权按钮自动点击，不含应用启动或游戏输入，也不调用 currentPackage/currentActivity。"
+          ],
+          "inference_not_proven": [
+            "Bot.js 开发调试侧栏是在 Phase 3.4.57 执行之前就已位于前台（最合理解释，因为该执行没有启动/切换任何应用，且 frame1 直接拍到它）。",
+            "具体是哪一个更早的操作/事件把 Bot.js 开发调试侧栏带到前台，3.4.57 没有执行前 package/activity 记录，无法从该阶段证据倒推出唯一触发者。",
+            "没有证据表明生产 main.js 的启动链路在真机上失效；3.4.57 根本没有走 main.js/生产启动链路。"
+          ]
+        }
+      },
+      "can_current_code_reliably_distinguish_botjs_host_game_and_other_apps": {
+        "answer": "当前代码的运行时区分主要依赖 currentPackage() 与 TARGET_PACKAGE 严格相等：在 G1/G2/G7 这能区分目标包名和 Bot.js 宿主/其他包名；但 main.js 没有显式 Bot.js 包名黑名单、没有在 G3 截图后/G4 找色前插入视觉身份门禁，currentActivity() 只在 G1/G9 写日志而不参与门禁。因而它只能按“包名是否等于目标包名”做主机应用区分，不能仅凭现有代码可靠确认画面一定是游戏内特定奖励面板；官方也说明 currentPackage/currentActivity 是“最近一次监测到…一般可以认为”，不是独立画面证明。",
+        "main_js_currentActivity_usage": "只在 G1（readCurrentActivitySafe）与 G9 调用并写日志，没有 if 判断、没有门禁。",
+        "before_find_gap": "生产 main.js 在 G2/G3 之后到 G4 找色之间没有视觉门禁；若要验证 B Helper 在当前奖励面板的重复性，必须在新鲜截图后、buttonTools.find 之前加入宿主目视门禁（本阶段禁止改生产，仅提出下一阶段最小方案）。"
+      },
+      "readme_findings": [
+        "README 第 4 节说明首次运行 main.js 会自动处理截图授权，授权后继续启动游戏、等待加载、截图；与生产 auto.js/main.js 的主线一致。",
+        "README 存在滞后：第 1 节/第 3 节/第 9 节仍描述 Phase 3.3 完整业务流程（点击进入游戏/OCR/奖励点击），第 9.3 还写会按阈值覆盖和点击；但当前 HEAD main.js 是 Phase 3.4.28.9 的 PREFLIGHT_ONLY=true、REAL_CLICK_ONCE_AUTHORIZED=false 无点击预检锁，不会执行 G8 点击。README 未同步更新。",
+        "README 第 5 节示例 LAUNCH_WAIT_MS=20000，而当前 app.js 实际配置为 30000；仅为文档示例滞后，不是运行时配置。"
+      ]
+    },
+    "B_official_api_docs_audit": {
+      "method": "MCP api_docs op=index/url 解析模块与官方 URL；api_docs 在此 MCP 版本返回索引/URL元数据，不直接返回正文，因此随后只读抓取该官方 URL 页面原文并保存摘录。未猜测 API 名称/参数/返回字段。",
+      "mcp_api_docs_result": {
+        "engine": "rhino",
+        "module_count": 77,
+        "canonical_pages": {
+          "app": "https://docs.botjs.org/rhino/api/app.html",
+          "globals": "https://docs.botjs.org/rhino/api/globals.html",
+          "auto/automator": "https://docs.botjs.org/rhino/api/auto/automator.html"
+        },
+        "index_query_note": "api_docs op=index 的 q 过滤命中模块标题而非 API 符号：q=app→1页(app)；q=currentPackage/activity/launch 均0页，不能据此断言无该 API；globals/app 官方页面明确存在对应函数。"
+      },
+      "foreground_package_api": {
+        "name": "currentPackage()",
+        "module": "globals",
+        "return": "string",
+        "official_quote": "返回最近一次监测到的正在运行的应用的包名，一般可以认为就是当前正在运行的应用的包名。此函数依赖于无障碍服务，如果服务未启动，则抛出异常并提示用户启动。",
+        "source_url": "https://docs.botjs.org/rhino/api/globals.html",
+        "document_updated": "2027-01-01"
+      },
+      "foreground_activity_api": {
+        "available_in_official_docs": true,
+        "name": "currentActivity()",
+        "module": "globals",
+        "return": "string",
+        "official_quote": "返回最近一次监测到的正在运行的Activity的名称，一般可以认为就是当前正在运行的Activity的名称。此函数依赖于无障碍服务，如果服务未启动，则抛出异常并提示用户启动。",
+        "source_url": "https://docs.botjs.org/rhino/api/globals.html",
+        "document_updated": "2027-01-01"
+      },
+      "app_launch_api": {
+        "launchApp": {
+          "name": "app.launchApp(appName)",
+          "param": "appName {string} 应用名称",
+          "return_contract_official_quote": "通过应用名称启动应用。如果该名称对应的应用不存在，则返回false; 否则返回true。如果该名称对应多个应用，则只启动其中某一个。该函数也可以作为全局函数使用。",
+          "background_note_official_quote": "高版本 Android（如 Android 10）中，后台启动应用可能会失效，包括 launchApp、requestScreenCapture 等函数。",
+          "not_guaranteed": "返回值 true 仅表示应用存在/发起启动，官方未约定返回 true 即已进入前台或已显示目标界面。"
+        },
+        "launch": {
+          "name": "app.launch(packageName)",
+          "param": "packageName {string} 应用包名",
+          "return_contract_official_quote": "通过应用包名启动应用。如果该包名对应的应用不存在，则返回false；否则返回true。该函数也可以作为全局函数使用。",
+          "not_guaranteed": "返回值 true 仅表示应用存在/发起启动，官方未约定返回 true 即已进入前台或已显示目标界面。"
+        },
+        "launchPackage": "app.launchPackage(packageName) 相当于 app.launch(packageName)。",
+        "getAppName": "app.getAppName(packageName) 获取应用包名对应的已安装应用名称，找不到返回 null。",
+        "source_url": "https://docs.botjs.org/rhino/api/app.html",
+        "document_updated": "2026-12-29"
+      },
+      "automator_accuracy_note": {
+        "quote": "useUsageStats 使用该特性后，将会以“使用情况统计”服务的结果来检测当前正在运行的应用包名（需要授予“查看使用情况统计”权限)。如果觉得currentPackage()返回的结果不太准确，可以尝试用该特性。useShell …将使用shell命令获取当前正在运行的应用的包名、活动名称，但是需要root权限。",
+        "source_url": "https://docs.botjs.org/rhino/api/auto/automator.html",
+        "document_updated": "2027-01-01"
+      }
+    },
+    "C_minimal_next_stage_proposal": {
+      "only_one_proposal": true,
+      "requires_separate_authorization_to_launch_game": true,
+      "why": "Phase 3.4.57 禁止启动/切换游戏且未走生产启动链路，所以设备前台停在 Bot.js 开发工具栏；要让目标游戏界面可见，必须由下一阶段任务书单独授权一次启动/切前台行为。",
+      "minimal_steps": [
+        "下一阶段仅做一次受控“目标游戏前台确认”只读/启动验证：明确单独授权调用一次现有生产 app.js 的 launchGame()（或等价的一次 app.launch(PACKAGE_NAME) 启动），不点击任何游戏 UI、不进入奖励流程、不改生产代码。",
+        "启动前/后读取 currentPackage()（并读取 currentActivity() 仅记录诊断，不单独作为门禁依据）；启动后先按 app.js/main.js 的等待逻辑等待，再在 fresh capture 前立即要求 currentPackage()===com.ninestudio.qycs.cn。若包名不是目标包名或读取异常，立即 STOP，不截图进入找色。",
+        "在包名门禁通过后调用一次 captureScreen() 取新鲜截图，由宿主导入并目视确认是否为目标“领取后奖励面板”；只有确认目标才写 TARGET_CONFIRMED，否则 STOP_NOT_TARGET 立即停止，不做任何 buttonTools.find。",
+        "把“包名门禁通过 + 新鲜截图宿主目视 TARGET_CONFIRMED”作为后续 B Helper 三帧只读验证的硬前置条件；只有该前置验证单独 PASS 且 ChatGPT 再批准后，才在后续阶段对目标面板执行每帧一次 buttonTools.find，且仍只读、无点击、无 OCR、无 ADB、无重试。",
+        "如启动后可见的是登录页/主界面/其他非领取后奖励面板，记录并停止，不自行点击登录/进入游戏/领奖；是否允许后续手动流程由 ChatGPT 单独裁定。"
+      ],
+      "how_confirm_foreground_without_clicking_game_ui": "使用官方 globals.currentPackage() 只读查询并与 com.ninestudio.qycs.cn 严格比较；可选记录 currentActivity() 作为诊断。二者不改 UI、不点击游戏。官方说明依赖无障碍，异常即停止。",
+      "how_block_non_target_before_find": "在截图前先做 currentPackage 严格目标包名门禁；fresh screenshot 后先宿主目视（Bot.js 开发调试侧栏/其他界面→STOP_NOT_TARGET，目标领取后奖励面板→TARGET_CONFIRMED）；任一失败即结束，buttonTools.find 调用次数为0。",
+      "how_ensure_find_only_after_visual_target_confirmed": "脚本不自行写 TARGET_CONFIRMED；只接受宿主目视后的门禁文件/明确裁定作为进入 buttonTools.find 的唯一开关，并在最终状态中强制记录帧来源与视觉门禁结果。",
+      "not_proposed": [
+        "不新增通用框架/配置中心/状态机/多余模块",
+        "不修改七个生产文件",
+        "不修改 B Helper/threshold/region/颜色/偏移",
+        "本阶段不自行执行设备启动或测试"
+      ]
+    },
+    "production_files_before_audit": {
+      "main.js": {
+        "bytes": 32356,
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+      },
+      "app.js": {
+        "bytes": 5257,
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      },
+      "auto.js": {
+        "bytes": 23124,
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      },
+      "image.js": {
+        "bytes": 20367,
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+      },
+      "button.js": {
+        "bytes": 5161,
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+      },
+      "input.js": {
+        "bytes": 258,
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+      },
+      "ocr.js": {
+        "bytes": 3123,
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      }
+    },
+    "production_files_after_archive": {
+      "main.js": {
+        "bytes": 32356,
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+      },
+      "app.js": {
+        "bytes": 5257,
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      },
+      "auto.js": {
+        "bytes": 23124,
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      },
+      "image.js": {
+        "bytes": 20367,
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+      },
+      "button.js": {
+        "bytes": 5161,
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+      },
+      "input.js": {
+        "bytes": 258,
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+      },
+      "ocr.js": {
+        "bytes": 3123,
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      }
+    },
+    "production_files_all_unchanged_sha256_match": true,
+    "safety_statement": {
+      "device_execution_count": 0,
+      "device_input_count": 0,
+      "device_mcp_files_console_engines_calls": 0,
+      "capture_screen_calls": 0,
+      "images_save_calls": 0,
+      "button_find_calls": 0,
+      "button_click_calls": 0,
+      "input_tools_calls": 0,
+      "ocr_calls": 0,
+      "adb_calls": 0,
+      "system_permission_operations": 0,
+      "game_launch_switch_close_operate_calls": 0,
+      "production_file_modify_calls": 0,
+      "helper_threshold_region_color_changes": 0,
+      "phase_3457_rerun": false,
+      "historical_png_used_as_device_validation": false
+    },
+    "conclusion": "Phase 3.4.57 阻塞的前台原因是明确的流程/任务范围配合：该阶段是自定义只读脚本，不经过 main.js/app.js 启动链路，也没有任何启动/切换动作，而设备当时前台是 Bot.js 开发调试侧栏；不是截图授权失败（ensureScreenCapture=true），也不是 B Helper 失败（find=0）。生产 main.js 本身有 app.js 启动后 currentPackage 目标包名门禁（G1/G2/G7），但 G3→G4 之前无独立视觉门禁；下一阶段应先单独授权一次目标游戏启动+currentPackage门禁+单帧新鲜截图目视确认，确认目标奖励面板后才允许进入后续只读 find，不得跳过视觉门禁。",
+    "archive_scope": [
+      "append reports/phase-3.4.28-click-safety-design.md section 65",
+      "add evidence JSON key phase_3458_target_ui_visibility_and_launch_chain_static_audit",
+      "update top-level revision metadata to 3.4.58",
+      "no temp scripts/screenshots/log copies/ZIP committed"
+    ]
   }
 }
