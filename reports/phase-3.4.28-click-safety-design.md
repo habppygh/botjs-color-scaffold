@@ -7715,3 +7715,120 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 - 证据 JSON：revision `3.4.82`，新增 `phase_3482_final_reward_screen_readonly_and_confirm_risk_assessment`；旧 75 个阶段对象逐字段不变（校验 `oldPhases=75 changed=0 newPhaseKeys=76`）。
 - **GitHub 归档提交 SHA**：`8439706cd755e727d283e6919f6176ba6306b5bf`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/1869e030c2b657a371d829a25ff216d00dd8388a...8439706cd755e727d283e6919f6176ba6306b5bf。
+
+
+## 89. Phase 3.4.84 最终奖励结算「确定」按钮单次受控真实点击与点击后只读观察（1 次授权点击，`CLICK_ONCE_RETURNED_TRUE` + `POST_CLICK_OBSERVATION_COMPLETED`）
+
+### 89.1 授权依据与基线
+
+- **基线 HEAD**：`c20a34c5529d2d8e2de604ab8a667fcc9a66e655`（Phase 3.4.82 回填后的 main）。
+- **授权依据**：Phase 3.4.82 获 ChatGPT 独立复核 PASS 后，ChatGPT 原要求项目负责人明确接受未知风险；项目负责人（用户）在会话中已明确指示“等所有审核过了,然后直接进入实际点击. 做好点击前后图片的截取,对比等工作”，并要求不要中途停下等待再次确认。Sub Agent 向 ChatGPT 转达该风险接受与授权后，ChatGPT 正式下发 **Phase 3.4.84 任务书**，明确授权在所有点击前门禁通过后直接调用一次 `inputTools(359, 1036)`，无需再次等待风险确认。
+- **授权范围**：只允许对最终奖励结算画面绿色「确定」按钮调用一次 `inputTools(359,1036)`；点击后只读截图/OCR/像素对比，不自动点击随后出现的「放置奖励」弹窗或任何其他控件。生产 JS 未修改、未部署；仅通过 MCP `engines op=run` 运行一段一次性内联 Rhino 单点击脚本。
+
+### 89.2 点击前门禁：严格按顺序全部通过
+
+| 顺序 | 门禁 | 实测结果 | 证据 |
+|---:|---|---|---|
+| 1 | ADB 设备在线 | `127.0.0.1:16384	device` | `evidence/phase-3.4.84-adb-devices.txt` |
+| 2 | 前台应用 | `topResumedActivity=ActivityRecord{3c7e683 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t425}` | `evidence/phase-3.4.84-foreground.txt` |
+| 3 | MCP `verify-agent` `engines op=list` | `isError=false`，`{"count":0,"executions":[]}`（检查时间 `2027-01-02T17:10:54.337Z`） | `evidence/phase-3.4.84-mcp-list-raw.json`、`-mcp-list-structured.json` |
+| 4 | 设备九文件 SHA-256 | 9/9 全部匹配 Phase 3.4.82 已验证值（`flow-core.js=57737451...b2cad`、`resume.js=51d40e65...3fff2`、`main.js=813199ea...31fdf`、image/button/input/ocr/auto/app 均一致；检查时间 `2027-01-02T17:11:05.139Z`）；点击后复算九哈希与点击前完全一致 | `evidence/phase-3.4.84-device-hashes-before.txt`、`-device-hashes-after.txt` |
+| 5 | 点击前新鲜 ADB 截图 | `pre-click.png`，720×1280，546389 bytes，SHA-256 `1671f8774499105b6c4fc93c9451412d303ac3204a562fbf5a036b4f93b8a8c1`，`captured_at_utc=2027-01-02T17:11:16.227Z` | `evidence/phase-3.4.84-pre-click.png`、`-pre-click-capture.json` |
+| 6 | 点击前 OCR 门禁 | 精确命中 `收到了奖励` bbox `[279,220,442,256]` 0.7831、`71.28A` `[309,436,411,469]` 0.8557、`确定` `[330,1020,392,1056]` 0.6607；三项与历史坐标逐边差 0 px（容差 10 px），全部通过 | `evidence/phase-3.4.84-pre-click-ocr.json`、`-pre-click-analysis.json` |
+| 7 | 绿色按钮找色/像素与目标点 | 同规则 `g>=180 && g-r>=40 && g-b>=60`，x∈[150,570)、y∈[930,1130)：12162 px，bbox `[256,999,463,1073]`，中心 `(359,1036)`，与历史完全一致；目标点 `(359,1036)` 位于绿色 bbox 内部，通过 | `evidence/phase-3.4.84-pre-click-analysis.json` |
+
+### 89.3 唯一一次真实点击
+
+- 点击脚本 `evidence/phase-3.4.84-click-once-inline.js`：2132 bytes，SHA-256 `95712e4134ee6d9fba4a9826189e452122aa1163bd9ac64a969659471f82ea58`；静态扫描 `inputTools_call_sites=1`、`forbidden_or_loop_hits=0`，`node --check` 通过；脚本先读 `currentPackage()` 复核 `com.ninestudio.qycs.cn`，加载已存在的 `/storage/emulated/0/botjs/mcp/input.js`，只调用一次 `inputTools(clickX, clickY)`（`clickX=359, clickY=1036`），无循环、无重试、无 `buttonTools.click`、无 ADB input。
+- MCP `verify-agent` `engines op=run` 运行 `phase-3.4.84-confirm-once`（**唯一一次** `engines op=run`）：`executionId=9`、`scriptExecutionId=9`、`engine=rhino`、`status=finished`、`durationMs=1273`、`consoleCount=4`、`consoleTruncated=false`、`isError=false`。脚本 `startedAt=2027-01-02T17:13:24.676Z`、`endedAt=2027-01-02T17:13:24.866Z`；原始 console 唯一一条 `[INPUT] 点击坐标: (359, 1036)`（`17:13:24.707Z`）与唯一一条 `[INPUT] 点击结果: true`（`17:13:24.864Z`），以及唯一 `[P3484_RESULT]`：`packageBefore=com.ninestudio.qycs.cn`、`inputCallCount=1`、`clickInvocationCount=1`、`clickReturn=true`、`clickError=null`、`clickAttempted=true`、`requireError=null`、**`status=CLICK_ONCE_RETURNED_TRUE`**。
+- 状态分层记录：`click_status=CLICK_ONCE_RETURNED_TRUE`；`observation_status=POST_CLICK_OBSERVATION_COMPLETED`。`inputTools` 返回 `true` 仅代表唯一一次输入调用返回成功，**不等同于奖励领取成功或没有副作用**。
+
+### 89.4 点击后截图（1/5/10 秒调度）与只读观察
+
+- 截图时序透明记录（`evidence/phase-3.4.84-post-captures.json`）：以 console 点击结果时刻 `t0=1798910004864`（`2027-01-02T17:13:24.864Z`）为基准，分别调度 ADB `screencap -p` 于 `+1001ms`、`+5001ms`、`+10000ms` 发起；由于模拟器慢，ADB 返回完成分别在 `+2988ms`、`+6932ms`、`+12080ms`。文件名 `after-click-1s/5s/10s.png` 表示**调度发起偏移**，不是像素完成时刻；真实完成时刻/延后毫秒均逐张归档。全程只读，无第二次输入。
+
+| 截图 | 调度偏移 | 发起偏移 | 完成偏移 | 完成抓取 UTC | 字节 | SHA-256 |
+|---|---:|---:|---:|---|---:|---|
+| `after-click-1s.png` | +1.0s | +1001ms | +2988ms | `2027-01-02T17:13:27.852Z` | 335949 | `7b205722f95fa6fa88b3bb4493b8a9d8c7948510cf263c6b32a7afdbfbe1f4e8` |
+| `after-click-5s.png` | +5.0s | +5001ms | +6932ms | `2027-01-02T17:13:31.796Z` | 340193 | `d597f0aea6b9870a75f0a3f5a85a4e1a6432d2de650292787aa77be716336118` |
+| `after-click-10s.png` | +10.0s | +10000ms | +12080ms | `2027-01-02T17:13:36.944Z` | 337806 | `5c94429c419222ecf127e5a0a74caeab3d86553bdbe9540f78fb8377290606ab` |
+| `final-state.png` | 补充只读稳定观察 | — | 点击后约 78925ms | `2027-01-02T17:14:43.789Z` | 343663 | `b3e026ca019e14506cd28b1c89d6a7a5dbf45671fee9e50deee044401f48f3f1` |
+
+- **点击前 OCR（29 项）关键文本**：`收到了奖励` `[279,220,442,256]` 0.7831、`71.28A` `[309,436,411,469]` 0.8557、`确定` `[330,1020,392,1056]` 0.6607、`4.73B` `[164,24,245,43]` 0.7987、`250` `[347,25,394,43]` 0.678、`攻击力`/`168.55`、`生命`/`102`。原始完整 JSON/文本表：`evidence/phase-3.4.84-pre-click-ocr.json`、`-pre-click-ocr-table.txt`。
+- **点击后四帧（1s/5s/10s/final-state）OCR**：全部精确出现 `放置奖励`（约 `[294,302,426,339]`，0.7521–0.7992）、`收集45分钟` `[286,359,435,392]`、`8.91A` `[353,433,439,468]`、左侧灰色按钮 `下次额外领奖` `[154,913,311,945]`、右侧绿色按钮 `确定` `[459,895,521,931]`；倒计时分别为 `31分钟`→`30分钟`→`30分钟`→`29分钟`。四帧均**不再出现** `收到了奖励`、`71.28A`。顶部资源 OCR：点击前 `4.73B` `[164,24,245,43]`、`250` `[347,25,394,43]`；点击后四帧 `4.74B`（约 `[164,24,246,43]`）、`250` 位置近似不变；`生命`/`102` 在弹窗下方可见且一致。完整 OCR JSON/文本表：`evidence/phase-3.4.84-after-click-1s-ocr.json` / `-after-click-5s-ocr.json` / `-after-click-10s-ocr.json` / `-final-state-ocr.json` 及各自 `-ocr-table.txt`。
+- **画面目视事实**：点击前为「收到了奖励」结算画面（红色横幅、71.28A、10 件物品、底部绿色确定）。点击后第一帧（抓取完成于 `+2988ms`）起，结算层已不可见，可见主界面背景（`普通1-3`、`点击挑战`、`任务3`、`强化生命(1/5)` 等）之上显示「放置奖励」弹窗：`收集45分钟`、`8.91A`、5 件奖励物品图标（标数 1/2/1/1/1）、左侧灰色 `31/30/30/29分钟 下次额外领奖`、右侧绿色 `确定`。四张点击后截图均保持同一弹窗，**未点击放置奖励弹窗的「确定」或任何其他控件**。
+- **观察解释边界**：能确认的是屏面可见变化——唯一一次真实点击后，最终奖励结算层不再可见并出现放置奖励弹窗、该弹窗右侧绿色确定按钮未点击。不能仅凭截图判定结算层消失的精确毫秒、放置奖励弹窗是原本压在底层被露出还是点击新触发；`4.73B`→`4.74B` 只是可见显示变化，不能直接解释为领取成功/失败或证明其他资源、进度、隐藏状态未变。
+
+### 89.5 点击前后像素对比（完整数据见 `evidence/phase-3.4.84-analysis-3484.json`）
+
+MAE 为 RGB 三通道 0–255 平均绝对差；本阶段变化像素比例定义为任一通道差 `>2` 的像素占比。
+
+**全屏对比**：
+
+- `pre-click` → `after-click-1s`：MAE `53.452`、变化比例 `0.6494`（598490 px）
+- `after-click-1s` → `after-click-5s`：MAE `1.305`、变化比例 `0.0880`（81068 px）
+- `after-click-5s` → `after-click-10s`：MAE `1.387`、变化比例 `0.1356`（124974 px）
+- `after-click-10s` → `final-state`：MAE `2.284`、变化比例 `0.1614`（148760 px）
+- `pre-click` → `final-state`：MAE `53.613`、变化比例 `0.6633`（611260 px）
+
+- 点击前→点击后第一帧大幅变化（MAE `53.452`、变化比例 `0.6494`），对应结算画面切换为放置奖励弹窗。
+- 点击后帧间变化较小（MAE 约 1.3–2.3、变化比例 8.8%–16.1%），主要来自弹窗后动态背景/倒计时数字变化；**弹窗主体区域 ROI `[80,300,620,980]` 稳定度**：
+- `after-click-1s` → `after-click-5s`：MAE `0.584`、变化比例 `0.0057`（2101 px）
+- `after-click-5s` → `after-click-10s`：MAE `0.000`、变化比例 `0.0000`（2 px）
+- `after-click-10s` → `final-state`：MAE `0.117`、变化比例 `0.0016`（584 px）
+- `after-click-1s` → `final-state`：MAE `0.551`、变化比例 `0.0056`（2060 px）
+- **目标按钮 ROI `[256,999,463,1073]`**（点击前 12162 个绿色像素的包围盒）：点击前→任一点击后帧全 ROI 像素几乎全部改变——MAE `96.017`、变化比例 `0.9972`（15557/15600 px）；绿色像素 `12162 → 0`，ROI 平均 RGB `(126.50,195.69,73.10) → (40.57,36.50,31.58)`。证明点击后原「确定」绿色按钮已不再存在于该区域。
+- **新出现的放置奖励弹窗「确定」绿色按钮**（仅只读测量，未点击）：搜索 ROI x∈[350,620]、y∈[850,980]，同规则绿色填充四帧均为 11871 px、bbox `[386,874,593,948]`、中心 `(489,911)`，与 OCR `确定` bbox `[459,895,521,931]` 对应；四帧绿色像素/bbox/中心完全一致。
+- **点击后只读复核**：`foreground-after.txt` 仍为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`；`device-hashes-after.txt` 9/9 与点击前相同；`mcp-list-after.json` 返回 `count=0`，无遗留执行。
+
+### 89.6 计数、禁止行为核对与状态
+
+- **固定计数**：`real_game_input_count = 1`、`inputTools_call_count = 1`、`buttonTools_click_count = 0`、`adb_shell_input_count = 0`、`business_script_run_count = 0`、`deploy_count = 0`、`screenshot_permission_requests = 0`、`new_mcp_pairing_count = 0`。辅助只读：`mcp_engines_list_count = 2`（点击前门禁、点击后复核）、`adb_readonly_screencap_count = 5`（pre-click、1s/5s/10s、final-state）、`ocr_image_count = 5`、`mcp_engines_run_count = 1`、`mcp_engines_run_file_count = 0`。
+- **禁止行为核对**：未点击放置奖励弹窗「确定」，未点击其他游戏控件；除唯一授权 `inputTools(359,1036)` 外无任何游戏输入；未调用 `buttonTools.click()`、`adb shell input`、未运行 `main.js`/`resume.js`/`flow-core.js` 业务流程、未修改或部署任何设备 JS（设备 9 文件前后哈希一致）、未重启游戏/结束进程/清数据/切换场景、未申请截图权限、未新建 MCP 配对客户端（始终使用既有 `verify-agent`）。完整日志 `evidence/phase-3.4.84-execution-log.json`。
+- **最终状态**：`click_status=CLICK_ONCE_RETURNED_TRUE`；`observation_status=POST_CLICK_OBSERVATION_COMPLETED`；`status=POST_CLICK_OBSERVATION_COMPLETED`。设备停留在「放置奖励」弹窗（`收集45分钟`、`8.91A`、5 物品、`29分钟 下次额外领奖`、右侧绿色确定未点），等待 ChatGPT 独立复核。
+
+### 89.7 证据清单与哈希（38 个文件）
+
+| 文件 | 字节 | SHA-256 |
+|---|---:|---|
+| `evidence/phase-3.4.84-adb-devices.txt` | 52 | `aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3` |
+| `evidence/phase-3.4.84-after-click-10s-ocr-table.txt` | 1579 | `76893539c2cdc6eb037732a8d9de9186a711d6ea174a0016e7de88385bd1eaa0` |
+| `evidence/phase-3.4.84-after-click-10s-ocr.json` | 11984 | `a3286a56a22f4111250e3729729efe5a13838f4c79ea60c159a1b6f9edfc853e` |
+| `evidence/phase-3.4.84-after-click-10s.png` | 337806 | `5c94429c419222ecf127e5a0a74caeab3d86553bdbe9540f78fb8377290606ab` |
+| `evidence/phase-3.4.84-after-click-1s-ocr-table.txt` | 1582 | `e93c219af354dee7e9550a8d92c46d617a03394338fcc11ed4a004e3ccdebb41` |
+| `evidence/phase-3.4.84-after-click-1s-ocr.json` | 11985 | `f98291c7c9504997b6973fc7e96c51ea3e0255f0750f868d87fc6be26d95442e` |
+| `evidence/phase-3.4.84-after-click-1s.png` | 335949 | `7b205722f95fa6fa88b3bb4493b8a9d8c7948510cf263c6b32a7afdbfbe1f4e8` |
+| `evidence/phase-3.4.84-after-click-5s-ocr-table.txt` | 1582 | `1221b89708a4f053abf5933ee4dc399cb8e18d2f963e2eeda4f9b3d91a40d2a8` |
+| `evidence/phase-3.4.84-after-click-5s-ocr.json` | 11984 | `8851c8879565f0a2c746883654c3f5172d78599bd0a1cb33018b2597bae575e8` |
+| `evidence/phase-3.4.84-after-click-5s.png` | 340193 | `d597f0aea6b9870a75f0a3f5a85a4e1a6432d2de650292787aa77be716336118` |
+| `evidence/phase-3.4.84-analysis-3484.json` | 25219 | `62b30ba7491138fae92ecbe4fa7dd6cc6d54c6a6cf4cdf3198e08b2f51102774` |
+| `evidence/phase-3.4.84-analyze_pre_3484.py` | 2790 | `2e6c9da8bc892b1453ddbfc6103ce58cd7c4b0072a97786b48c1581a01ee18b5` |
+| `evidence/phase-3.4.84-build_execution_3484.py` | 6378 | `cff98ef978e97fafdf0eabdb9e2b5b1e77c959077c1c877fffcc392c896a2f5f` |
+| `evidence/phase-3.4.84-capture_timed_3484.py` | 2946 | `02e04618da0bc06796f79440b874e8c4a33115f34d9a287fde670e27efbfd529` |
+| `evidence/phase-3.4.84-click-once-inline.js` | 2132 | `95712e4134ee6d9fba4a9826189e452122aa1163bd9ac64a969659471f82ea58` |
+| `evidence/phase-3.4.84-click-script-static-scan.txt` | 169 | `092fc79bdb55df9db8c3c8540403242893ec9364d5d01f36df2501834dfe7707` |
+| `evidence/phase-3.4.84-device-hashes-after.txt` | 954 | `34cabbbe169478887e2fa1a1f5686be6fe4ac74de454d28a6b1c4a35d493ea41` |
+| `evidence/phase-3.4.84-device-hashes-before.txt` | 954 | `34cabbbe169478887e2fa1a1f5686be6fe4ac74de454d28a6b1c4a35d493ea41` |
+| `evidence/phase-3.4.84-execution-log-3484.json` | 19025 | `2b0b6f68eeeb16ef639d3fc5a2a228162abf0724896c79f23929a67387bf6d82` |
+| `evidence/phase-3.4.84-final-state-capture.json` | 373 | `9bc2b1190bf51f1edf5ed1edd7001d6836aa0b783b2e06b290706962b874e478` |
+| `evidence/phase-3.4.84-final-state-ocr-table.txt` | 1633 | `907a2a2b09ceb68494eca2652a50ba33afbd1a879d6b185abf2a1b71649b690f` |
+| `evidence/phase-3.4.84-final-state-ocr.json` | 12381 | `16228454658e1153a3476f7a3468184b04bcf5990eaed2619ae368879f284a25` |
+| `evidence/phase-3.4.84-final-state.png` | 343663 | `b3e026ca019e14506cd28b1c89d6a7a5dbf45671fee9e50deee044401f48f3f1` |
+| `evidence/phase-3.4.84-finalize_3484.py` | 5307 | `cd5ff9f65e68f2111c1ec53c29dff6bd978e0be3924fd05e23841fd082d33f2c` |
+| `evidence/phase-3.4.84-foreground-after.txt` | 106 | `955b908a8f0b1fbc5bddc614caabf2c3856dd6975762fb25bbea70922a61afac` |
+| `evidence/phase-3.4.84-foreground.txt` | 106 | `955b908a8f0b1fbc5bddc614caabf2c3856dd6975762fb25bbea70922a61afac` |
+| `evidence/phase-3.4.84-mcp-invoke-at.txt` | 26 | `ea93132668ab0abff878d705ed92b82199a7bb72ad020525cb8d8776873afb84` |
+| `evidence/phase-3.4.84-mcp-list-after.json` | 41 | `d0c4625e0c55a2e132c9b9be93be8988da2f472390b07f45d785f0dbd759ef3e` |
+| `evidence/phase-3.4.84-mcp-list-raw.json` | 280 | `8534836b8bdc1d9e357b06eaf0efe7e9676c8e152aebda4d971148f4a934d56b` |
+| `evidence/phase-3.4.84-mcp-list-structured.json` | 41 | `d0c4625e0c55a2e132c9b9be93be8988da2f472390b07f45d785f0dbd759ef3e` |
+| `evidence/phase-3.4.84-mcp-run-full.json` | 5327 | `c619389397cf50783691808d039ab3cd2090b1950eeb78ffdb4e27e3ed9ce2d7` |
+| `evidence/phase-3.4.84-mcp-run-structured.json` | 2547 | `3a96c78f7016bca23d1dba21273dc3396a37dc1599d9b2f12ee066f0f4754622` |
+| `evidence/phase-3.4.84-post-captures.json` | 1950 | `c7d33a10448e925658fbe9e993c60c32687e72724102aaeca924ecebf26f7758` |
+| `evidence/phase-3.4.84-pre-click-analysis.json` | 2230 | `78b0af38a9c4e5978f7378fb7ac9d54d09376aacfb500bada6eddec789613e68` |
+| `evidence/phase-3.4.84-pre-click-capture.json` | 371 | `07e7465973e6a1162dd189cfe4d95f0fa774200b2bbaef1f52f2ddb0ca45fd58` |
+| `evidence/phase-3.4.84-pre-click-ocr-table.txt` | 1554 | `44837be84594badac73e6a61a051c3405916286273e0300edd50e50ce3a2621e` |
+| `evidence/phase-3.4.84-pre-click-ocr.json` | 11957 | `2c47a9ae83dc420f796de8f182bf5338ceb6cf8f2e87a40d20d62907499e7ada` |
+| `evidence/phase-3.4.84-pre-click.png` | 546389 | `1671f8774499105b6c4fc93c9451412d303ac3204a562fbf5a036b4f93b8a8c1` |
+
+- 证据 JSON：revision `3.4.84`，新增 `phase_3484_final_confirm_single_authorized_click_and_post_observation`；旧 76 个阶段对象逐项不变（归档后校验）。
+- **GitHub 归档提交 SHA**：待本阶段提交后回填（见证据 JSON 的 `commit_sha` 与 `compare_url`）。

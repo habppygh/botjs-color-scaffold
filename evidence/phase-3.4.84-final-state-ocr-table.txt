@@ -1,0 +1,30 @@
+00 bbox=[100, 2, 168, 25] score=0.7804 text=dX: 0.0
+01 bbox=[303, 2, 372, 25] score=0.7848 text=Xv: 0.0
+02 bbox=[203, 3, 268, 23] score=0.8315 text=dY:0.0
+03 bbox=[408, 2, 471, 22] score=0.8335 text=Yv: 0.0
+04 bbox=[511, 3, 582, 23] score=0.8510 text=Prs: 1.0
+05 bbox=[1, 4, 68, 24] score=0.7606 text=P: 0/1
+06 bbox=[611, 3, 692, 23] score=0.8110 text=Size: 1.0
+07 bbox=[166, 24, 244, 43] score=0.8093 text=4.74B
+08 bbox=[347, 25, 394, 43] score=0.6588 text=250
+09 bbox=[274, 84, 417, 117] score=0.8167 text=普通1-3
+10 bbox=[27, 96, 77, 120] score=0.7714 text=VIP1
+11 bbox=[584, 121, 644, 149] score=0.6490 text=任务3
+12 bbox=[545, 160, 682, 189] score=0.7918 text=强化生命(1/5)
+13 bbox=[112, 181, 177, 209] score=0.6597 text=奖励
+14 bbox=[619, 204, 662, 229] score=0.6684 text=150
+15 bbox=[315, 231, 407, 259] score=0.7486 text=点击挑战
+16 bbox=[293, 301, 425, 338] score=0.7992 text=放置奖励
+17 bbox=[286, 359, 435, 392] score=0.7902 text=收集45分钟
+18 bbox=[551, 407, 622, 434] score=0.7939 text=180/m
+19 bbox=[652, 413, 692, 426] score=0.5700 text=活动
+20 bbox=[353, 433, 439, 468] score=0.8161 text=8.91A
+21 bbox=[39, 696, 67, 722] score=0.5272 text=自云
+22 bbox=[185, 881, 274, 912] score=0.6790 text=29分钟
+23 bbox=[459, 895, 521, 931] score=0.6658 text=确定
+24 bbox=[153, 913, 311, 945] score=0.7987 text=下次额外领奖
+25 bbox=[179, 995, 242, 1026] score=0.6646 text=生命
+26 bbox=[539, 998, 599, 1030] score=0.5690 text=强化
+27 bbox=[180, 1029, 240, 1062] score=0.6438 text=102
+28 bbox=[58, 1044, 105, 1069] score=0.7163 text=Lv.1
+29 bbox=[41, 1233, 106, 1264] score=0.6611 text=角色

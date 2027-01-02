@@ -1,0 +1,77 @@
+{
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "{\"executionId\":9,\"scriptExecutionId\":9,\"name\":\"phase-3.4.84-confirm-once\",\"engine\":\"rhino\",\"workingDirectory\":\"/storage/emulated/0/botjs/mcp\",\"status\":\"finished\",\"waited\":true,\"waitMs\":60000,\"durationMs\":1273,\"resultReported\":false,\"console\":[{\"id\":368,\"time\":1798910004668,\"level\":\"trace\",\"levelName\":\"TRACE\",\"text\":\"开始运行[phase-3.4.84-confirm-once]\",\"thread\":\"Script-9 Main [phase-3.4.84-confirm-once]\",\"threadName\":\"Script-9 Main [phase-3.4.84-confirm-once]\",\"source\":\"phase-3.4.84-confirm-once\",\"sourceName\":\"phase-3.4.84-confirm-once\",\"scriptExecutionId\":9},{\"id\":369,\"time\":1798910004707,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[INPUT] 点击坐标: (359, 1036)\",\"thread\":\"Script-9 Main [phase-3.4.84-confirm-once]\",\"threadName\":\"Script-9 Main [phase-3.4.84-confirm-once]\",\"source\":\"phase-3.4.84-confirm-once\",\"sourceName\":\"phase-3.4.84-confirm-once\",\"scriptExecutionId\":9},{\"id\":370,\"time\":1798910004864,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[INPUT] 点击结果: true\",\"thread\":\"Script-9 Main [phase-3.4.84-confirm-once]\",\"threadName\":\"Script-9 Main [phase-3.4.84-confirm-once]\",\"source\":\"phase-3.4.84-confirm-once\",\"sourceName\":\"phase-3.4.84-confirm-once\",\"scriptExecutionId\":9},{\"id\":371,\"time\":1798910004868,\"level\":\"debug\",\"levelName\":\"DEBUG\",\"text\":\"[P3484_RESULT] {\\\"phase\\\":\\\"3.4.84\\\",\\\"transport\\\":\\\"MCP engines op=run inline Rhino\\\",\\\"targetPackage\\\":\\\"com.ninestudio.qycs.cn\\\",\\\"clickX\\\":359,\\\"clickY\\\":1036,\\\"startedAt\\\":\\\"2027-01-02T17:13:24.676Z\\\",\\\"endedAt\\\":\\\"2027-01-02T17:13:24.866Z\\\",\\\"packageBefore\\\":\\\"com.ninestudio.qycs.cn\\\",\\\"inputModulePath\\\":\\\"/storage/emulated/0/botjs/mcp/input.js\\\",\\\"inputCallCount\\\":1,\\\"clickInvocationCount\\\":1,\\\"clickReturn\\\":true,\\\"clickError\\\":null,\\\"clickAttempted\\\":true,\\\"requireError\\\":null,\\\"status\\\":\\\"CLICK_ONCE_RETURNED_TRUE\\\"}\",\"thread\":\"Script-9 Main [phase-3.4.84-confirm-once]\",\"threadName\":\"Script-9 Main [phase-3.4.84-confirm-once]\",\"source\":\"phase-3.4.84-confirm-once\",\"sourceName\":\"phase-3.4.84-confirm-once\",\"scriptExecutionId\":9}],\"consoleCount\":4,\"consoleTruncated\":false}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "executionId": 9,
+      "scriptExecutionId": 9,
+      "name": "phase-3.4.84-confirm-once",
+      "engine": "rhino",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 1273,
+      "resultReported": false,
+      "console": [
+        {
+          "id": 368,
+          "time": 1798910004668,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "开始运行[phase-3.4.84-confirm-once]",
+          "thread": "Script-9 Main [phase-3.4.84-confirm-once]",
+          "threadName": "Script-9 Main [phase-3.4.84-confirm-once]",
+          "source": "phase-3.4.84-confirm-once",
+          "sourceName": "phase-3.4.84-confirm-once",
+          "scriptExecutionId": 9
+        },
+        {
+          "id": 369,
+          "time": 1798910004707,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[INPUT] 点击坐标: (359, 1036)",
+          "thread": "Script-9 Main [phase-3.4.84-confirm-once]",
+          "threadName": "Script-9 Main [phase-3.4.84-confirm-once]",
+          "source": "phase-3.4.84-confirm-once",
+          "sourceName": "phase-3.4.84-confirm-once",
+          "scriptExecutionId": 9
+        },
+        {
+          "id": 370,
+          "time": 1798910004864,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[INPUT] 点击结果: true",
+          "thread": "Script-9 Main [phase-3.4.84-confirm-once]",
+          "threadName": "Script-9 Main [phase-3.4.84-confirm-once]",
+          "source": "phase-3.4.84-confirm-once",
+          "sourceName": "phase-3.4.84-confirm-once",
+          "scriptExecutionId": 9
+        },
+        {
+          "id": 371,
+          "time": 1798910004868,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3484_RESULT] {\"phase\":\"3.4.84\",\"transport\":\"MCP engines op=run inline Rhino\",\"targetPackage\":\"com.ninestudio.qycs.cn\",\"clickX\":359,\"clickY\":1036,\"startedAt\":\"2027-01-02T17:13:24.676Z\",\"endedAt\":\"2027-01-02T17:13:24.866Z\",\"packageBefore\":\"com.ninestudio.qycs.cn\",\"inputModulePath\":\"/storage/emulated/0/botjs/mcp/input.js\",\"inputCallCount\":1,\"clickInvocationCount\":1,\"clickReturn\":true,\"clickError\":null,\"clickAttempted\":true,\"requireError\":null,\"status\":\"CLICK_ONCE_RETURNED_TRUE\"}",
+          "thread": "Script-9 Main [phase-3.4.84-confirm-once]",
+          "threadName": "Script-9 Main [phase-3.4.84-confirm-once]",
+          "source": "phase-3.4.84-confirm-once",
+          "sourceName": "phase-3.4.84-confirm-once",
+          "scriptExecutionId": 9
+        }
+      ],
+      "consoleCount": 4,
+      "consoleTruncated": false
+    }
+  },
+  "jsonrpc": "2.0"
+}

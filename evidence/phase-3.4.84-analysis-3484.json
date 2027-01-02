@@ -1,0 +1,1255 @@
+{
+  "files": {
+    "pre-click": {
+      "width": 720,
+      "height": 1280,
+      "bytes": 546389,
+      "sha256": "1671f8774499105b6c4fc93c9451412d303ac3204a562fbf5a036b4f93b8a8c1"
+    },
+    "after-click-1s": {
+      "width": 720,
+      "height": 1280,
+      "bytes": 335949,
+      "sha256": "7b205722f95fa6fa88b3bb4493b8a9d8c7948510cf263c6b32a7afdbfbe1f4e8"
+    },
+    "after-click-5s": {
+      "width": 720,
+      "height": 1280,
+      "bytes": 340193,
+      "sha256": "d597f0aea6b9870a75f0a3f5a85a4e1a6432d2de650292787aa77be716336118"
+    },
+    "after-click-10s": {
+      "width": 720,
+      "height": 1280,
+      "bytes": 337806,
+      "sha256": "5c94429c419222ecf127e5a0a74caeab3d86553bdbe9540f78fb8377290606ab"
+    },
+    "final-state": {
+      "width": 720,
+      "height": 1280,
+      "bytes": 343663,
+      "sha256": "b3e026ca019e14506cd28b1c89d6a7a5dbf45671fee9e50deee044401f48f3f1"
+    }
+  },
+  "ocr_summary": {
+    "pre-click": {
+      "count": 29,
+      "elapsedSec": 4.94,
+      "key_texts": [
+        {
+          "text": "4.73B",
+          "bbox": [
+            164,
+            24,
+            245,
+            43
+          ],
+          "score": 0.7987
+        },
+        {
+          "text": "250",
+          "bbox": [
+            347,
+            25,
+            394,
+            43
+          ],
+          "score": 0.678
+        },
+        {
+          "text": "普通1-3",
+          "bbox": [
+            274,
+            84,
+            407,
+            117
+          ],
+          "score": 0.8026
+        },
+        {
+          "text": "收到了奖励",
+          "bbox": [
+            279,
+            220,
+            442,
+            256
+          ],
+          "score": 0.7831
+        },
+        {
+          "text": "71.28A",
+          "bbox": [
+            309,
+            436,
+            411,
+            469
+          ],
+          "score": 0.8557
+        },
+        {
+          "text": "攻击力",
+          "bbox": [
+            180,
+            870,
+            266,
+            901
+          ],
+          "score": 0.748
+        },
+        {
+          "text": "168.55",
+          "bbox": [
+            181,
+            905,
+            286,
+            939
+          ],
+          "score": 0.7863
+        },
+        {
+          "text": "生命",
+          "bbox": [
+            180,
+            992,
+            242,
+            1024
+          ],
+          "score": 0.5005
+        },
+        {
+          "text": "102",
+          "bbox": [
+            180,
+            1028,
+            241,
+            1061
+          ],
+          "score": 0.6534
+        },
+        {
+          "text": "确定",
+          "bbox": [
+            330,
+            1020,
+            392,
+            1056
+          ],
+          "score": 0.6607
+        }
+      ],
+      "countdown_texts": [],
+      "reward_related_substrings": [
+        "奖励",
+        "收到了奖励",
+        "71.28A"
+      ],
+      "all_texts": [
+        "P: 0/1",
+        "dX: 0.0",
+        "Xv: 0.0",
+        "dY: 0.0",
+        "Yv: 0.0",
+        "Prs: 1.0",
+        "Size: 1.0",
+        "4.73B",
+        "250",
+        "普通1-3",
+        "VIP1",
+        "任务3",
+        "强化生命(1/5)",
+        "奖励",
+        "150",
+        "收到了奖励",
+        "71.28A",
+        "BJ",
+        "攻击力",
+        "强化",
+        "168.55",
+        "015",
+        "LV.5",
+        "生命",
+        "强化",
+        "102",
+        "确定",
+        "Lv.1",
+        "角色"
+      ]
+    },
+    "after-click-1s": {
+      "count": 29,
+      "elapsedSec": 4.99,
+      "key_texts": [
+        {
+          "text": "4.74B",
+          "bbox": [
+            164,
+            24,
+            246,
+            43
+          ],
+          "score": 0.7519
+        },
+        {
+          "text": "250",
+          "bbox": [
+            345,
+            20,
+            397,
+            46
+          ],
+          "score": 0.6736
+        },
+        {
+          "text": "点击挑战",
+          "bbox": [
+            309,
+            231,
+            412,
+            259
+          ],
+          "score": 0.7421
+        },
+        {
+          "text": "放置奖励",
+          "bbox": [
+            294,
+            302,
+            426,
+            339
+          ],
+          "score": 0.7533
+        },
+        {
+          "text": "收集45分钟",
+          "bbox": [
+            286,
+            359,
+            435,
+            392
+          ],
+          "score": 0.7976
+        },
+        {
+          "text": "8.91A",
+          "bbox": [
+            353,
+            433,
+            439,
+            468
+          ],
+          "score": 0.826
+        },
+        {
+          "text": "确定",
+          "bbox": [
+            459,
+            895,
+            521,
+            931
+          ],
+          "score": 0.6658
+        },
+        {
+          "text": "下次额外领奖",
+          "bbox": [
+            154,
+            913,
+            311,
+            945
+          ],
+          "score": 0.8546
+        },
+        {
+          "text": "生命",
+          "bbox": [
+            179,
+            995,
+            241,
+            1026
+          ],
+          "score": 0.6654
+        },
+        {
+          "text": "102",
+          "bbox": [
+            180,
+            1029,
+            240,
+            1062
+          ],
+          "score": 0.6438
+        }
+      ],
+      "countdown_texts": [
+        {
+          "text": "31分钟",
+          "score": 0.7778,
+          "bbox": [
+            187,
+            881,
+            271,
+            912
+          ],
+          "polygon": [
+            [
+              187.0,
+              881.0
+            ],
+            [
+              271.0,
+              881.0
+            ],
+            [
+              271.0,
+              912.0
+            ],
+            [
+              187.0,
+              912.0
+            ]
+          ]
+        }
+      ],
+      "reward_related_substrings": [
+        "奖励",
+        "放置奖励",
+        "8.91A"
+      ],
+      "all_texts": [
+        "dX: 0.0",
+        "dY:0.0",
+        "Xv: 0.0",
+        "Yv: 0.0",
+        "Prs: 1.0",
+        "P: 0/1",
+        "Size: 1.0",
+        "4.74B",
+        "250",
+        "普通1-3包",
+        "VIP1",
+        "任务3",
+        "强化生命(1/5)",
+        "奖励",
+        "150",
+        "点击挑战",
+        "放置奖励",
+        "收集45分钟",
+        "180/m",
+        "8.91A",
+        "自云",
+        "31分钟",
+        "确定",
+        "下次额外领奖",
+        "生命",
+        "强化",
+        "102",
+        "Lv.1",
+        "角色"
+      ]
+    },
+    "after-click-5s": {
+      "count": 29,
+      "elapsedSec": 5.84,
+      "key_texts": [
+        {
+          "text": "4.74B",
+          "bbox": [
+            164,
+            24,
+            246,
+            43
+          ],
+          "score": 0.7457
+        },
+        {
+          "text": "250",
+          "bbox": [
+            346,
+            25,
+            395,
+            43
+          ],
+          "score": 0.5727
+        },
+        {
+          "text": "点击挑战",
+          "bbox": [
+            312,
+            229,
+            409,
+            259
+          ],
+          "score": 0.798
+        },
+        {
+          "text": "放置奖励",
+          "bbox": [
+            294,
+            302,
+            426,
+            339
+          ],
+          "score": 0.7533
+        },
+        {
+          "text": "收集45分钟",
+          "bbox": [
+            286,
+            359,
+            435,
+            392
+          ],
+          "score": 0.7976
+        },
+        {
+          "text": "8.91A",
+          "bbox": [
+            353,
+            433,
+            439,
+            468
+          ],
+          "score": 0.8161
+        },
+        {
+          "text": "确定",
+          "bbox": [
+            459,
+            895,
+            521,
+            931
+          ],
+          "score": 0.6658
+        },
+        {
+          "text": "下次额外领奖",
+          "bbox": [
+            153,
+            913,
+            311,
+            945
+          ],
+          "score": 0.7961
+        },
+        {
+          "text": "生命",
+          "bbox": [
+            179,
+            995,
+            242,
+            1026
+          ],
+          "score": 0.6646
+        },
+        {
+          "text": "102",
+          "bbox": [
+            180,
+            1029,
+            240,
+            1062
+          ],
+          "score": 0.6438
+        }
+      ],
+      "countdown_texts": [
+        {
+          "text": "30分钟",
+          "score": 0.7985,
+          "bbox": [
+            184,
+            881,
+            274,
+            912
+          ],
+          "polygon": [
+            [
+              184.0,
+              881.0
+            ],
+            [
+              274.0,
+              881.0
+            ],
+            [
+              274.0,
+              912.0
+            ],
+            [
+              184.0,
+              912.0
+            ]
+          ]
+        }
+      ],
+      "reward_related_substrings": [
+        "奖励",
+        "放置奖励",
+        "8.91A"
+      ],
+      "all_texts": [
+        "dX: 0.0",
+        "Xv: 0.0",
+        "dY:0.0",
+        "Yv: 0.0",
+        "Prs: 1.0",
+        "P: 0/1",
+        "Size: 1.0",
+        "4.74B",
+        "250",
+        "普通1-3包",
+        "VIP1",
+        "任务3",
+        "强化生命(1/5)",
+        "奖励",
+        "150",
+        "点击挑战",
+        "放置奖励",
+        "收集45分钟",
+        "180/m",
+        "8.91A",
+        "自云",
+        "30分钟",
+        "确定",
+        "下次额外领奖",
+        "生命",
+        "强化",
+        "102",
+        "Lv.1",
+        "角色"
+      ]
+    },
+    "after-click-10s": {
+      "count": 29,
+      "elapsedSec": 5.76,
+      "key_texts": [
+        {
+          "text": "4.74B",
+          "bbox": [
+            165,
+            24,
+            245,
+            43
+          ],
+          "score": 0.7325
+        },
+        {
+          "text": "250",
+          "bbox": [
+            347,
+            25,
+            394,
+            43
+          ],
+          "score": 0.6707
+        },
+        {
+          "text": "普通1-3",
+          "bbox": [
+            274,
+            84,
+            432,
+            117
+          ],
+          "score": 0.8054
+        },
+        {
+          "text": "点击挑战",
+          "bbox": [
+            309,
+            231,
+            412,
+            258
+          ],
+          "score": 0.7957
+        },
+        {
+          "text": "放置奖励",
+          "bbox": [
+            294,
+            302,
+            426,
+            339
+          ],
+          "score": 0.7521
+        },
+        {
+          "text": "收集45分钟",
+          "bbox": [
+            286,
+            359,
+            435,
+            392
+          ],
+          "score": 0.7896
+        },
+        {
+          "text": "8.91A",
+          "bbox": [
+            353,
+            433,
+            439,
+            468
+          ],
+          "score": 0.8178
+        },
+        {
+          "text": "确定",
+          "bbox": [
+            459,
+            895,
+            521,
+            931
+          ],
+          "score": 0.666
+        },
+        {
+          "text": "下次额外领奖",
+          "bbox": [
+            153,
+            913,
+            311,
+            945
+          ],
+          "score": 0.7966
+        },
+        {
+          "text": "生命",
+          "bbox": [
+            179,
+            995,
+            241,
+            1026
+          ],
+          "score": 0.6655
+        },
+        {
+          "text": "102",
+          "bbox": [
+            180,
+            1029,
+            240,
+            1062
+          ],
+          "score": 0.6681
+        }
+      ],
+      "countdown_texts": [
+        {
+          "text": "30分钟",
+          "score": 0.7984,
+          "bbox": [
+            184,
+            881,
+            274,
+            912
+          ],
+          "polygon": [
+            [
+              184.0,
+              881.0
+            ],
+            [
+              274.0,
+              881.0
+            ],
+            [
+              274.0,
+              912.0
+            ],
+            [
+              184.0,
+              912.0
+            ]
+          ]
+        }
+      ],
+      "reward_related_substrings": [
+        "奖励",
+        "放置奖励",
+        "8.91A"
+      ],
+      "all_texts": [
+        "dX: 0.0",
+        "Xv: 0.0",
+        "dY:0.0",
+        "Yv: 0.0",
+        "Prs: 1.0",
+        "P: 0/1",
+        "Size: 1.0",
+        "4.74B",
+        "250",
+        "普通1-3",
+        "VIP1",
+        "任务3",
+        "强化生命(1/5)",
+        "奖励",
+        "150",
+        "点击挑战",
+        "放置奖励",
+        "收集45分钟",
+        "180/m",
+        "8.91A",
+        "自云",
+        "30分钟",
+        "确定",
+        "下次额外领奖",
+        "生命",
+        "强化",
+        "102",
+        "LV.1",
+        "角色"
+      ]
+    },
+    "final-state": {
+      "count": 30,
+      "elapsedSec": 4.98,
+      "key_texts": [
+        {
+          "text": "4.74B",
+          "bbox": [
+            166,
+            24,
+            244,
+            43
+          ],
+          "score": 0.8093
+        },
+        {
+          "text": "250",
+          "bbox": [
+            347,
+            25,
+            394,
+            43
+          ],
+          "score": 0.6588
+        },
+        {
+          "text": "普通1-3",
+          "bbox": [
+            274,
+            84,
+            417,
+            117
+          ],
+          "score": 0.8167
+        },
+        {
+          "text": "点击挑战",
+          "bbox": [
+            315,
+            231,
+            407,
+            259
+          ],
+          "score": 0.7486
+        },
+        {
+          "text": "放置奖励",
+          "bbox": [
+            293,
+            301,
+            425,
+            338
+          ],
+          "score": 0.7992
+        },
+        {
+          "text": "收集45分钟",
+          "bbox": [
+            286,
+            359,
+            435,
+            392
+          ],
+          "score": 0.7902
+        },
+        {
+          "text": "8.91A",
+          "bbox": [
+            353,
+            433,
+            439,
+            468
+          ],
+          "score": 0.8161
+        },
+        {
+          "text": "确定",
+          "bbox": [
+            459,
+            895,
+            521,
+            931
+          ],
+          "score": 0.6658
+        },
+        {
+          "text": "下次额外领奖",
+          "bbox": [
+            153,
+            913,
+            311,
+            945
+          ],
+          "score": 0.7987
+        },
+        {
+          "text": "生命",
+          "bbox": [
+            179,
+            995,
+            242,
+            1026
+          ],
+          "score": 0.6646
+        },
+        {
+          "text": "102",
+          "bbox": [
+            180,
+            1029,
+            240,
+            1062
+          ],
+          "score": 0.6438
+        }
+      ],
+      "countdown_texts": [
+        {
+          "text": "29分钟",
+          "score": 0.679,
+          "bbox": [
+            185,
+            881,
+            274,
+            912
+          ],
+          "polygon": [
+            [
+              185.0,
+              881.0
+            ],
+            [
+              274.0,
+              881.0
+            ],
+            [
+              274.0,
+              912.0
+            ],
+            [
+              185.0,
+              912.0
+            ]
+          ]
+        }
+      ],
+      "reward_related_substrings": [
+        "奖励",
+        "放置奖励",
+        "8.91A"
+      ],
+      "all_texts": [
+        "dX: 0.0",
+        "Xv: 0.0",
+        "dY:0.0",
+        "Yv: 0.0",
+        "Prs: 1.0",
+        "P: 0/1",
+        "Size: 1.0",
+        "4.74B",
+        "250",
+        "普通1-3",
+        "VIP1",
+        "任务3",
+        "强化生命(1/5)",
+        "奖励",
+        "150",
+        "点击挑战",
+        "放置奖励",
+        "收集45分钟",
+        "180/m",
+        "活动",
+        "8.91A",
+        "自云",
+        "29分钟",
+        "确定",
+        "下次额外领奖",
+        "生命",
+        "强化",
+        "102",
+        "Lv.1",
+        "角色"
+      ]
+    }
+  },
+  "full_frame_comparisons": [
+    {
+      "a": "pre-click",
+      "b": "after-click-1s",
+      "roi_inclusive": null,
+      "pixels": 921600,
+      "mae_rgb_channels_0_255": 53.452,
+      "changed_pixel_ratio_threshold_gt2_any_channel": 0.6494,
+      "changed_pixels": 598490
+    },
+    {
+      "a": "after-click-1s",
+      "b": "after-click-5s",
+      "roi_inclusive": null,
+      "pixels": 921600,
+      "mae_rgb_channels_0_255": 1.305,
+      "changed_pixel_ratio_threshold_gt2_any_channel": 0.088,
+      "changed_pixels": 81068
+    },
+    {
+      "a": "after-click-5s",
+      "b": "after-click-10s",
+      "roi_inclusive": null,
+      "pixels": 921600,
+      "mae_rgb_channels_0_255": 1.387,
+      "changed_pixel_ratio_threshold_gt2_any_channel": 0.1356,
+      "changed_pixels": 124974
+    },
+    {
+      "a": "after-click-10s",
+      "b": "final-state",
+      "roi_inclusive": null,
+      "pixels": 921600,
+      "mae_rgb_channels_0_255": 2.284,
+      "changed_pixel_ratio_threshold_gt2_any_channel": 0.1614,
+      "changed_pixels": 148760
+    },
+    {
+      "a": "pre-click",
+      "b": "final-state",
+      "roi_inclusive": null,
+      "pixels": 921600,
+      "mae_rgb_channels_0_255": 53.613,
+      "changed_pixel_ratio_threshold_gt2_any_channel": 0.6633,
+      "changed_pixels": 611260
+    }
+  ],
+  "target_button_roi_comparisons": [
+    {
+      "a": "pre-click",
+      "b": "after-click-1s",
+      "roi_inclusive": [
+        256,
+        999,
+        463,
+        1073
+      ],
+      "pixels": 15600,
+      "mae_rgb_channels_0_255": 96.017,
+      "changed_pixel_ratio_threshold_gt2_any_channel": 0.9972,
+      "changed_pixels": 15557
+    },
+    {
+      "a": "pre-click",
+      "b": "after-click-5s",
+      "roi_inclusive": [
+        256,
+        999,
+        463,
+        1073
+      ],
+      "pixels": 15600,
+      "mae_rgb_channels_0_255": 96.017,
+      "changed_pixel_ratio_threshold_gt2_any_channel": 0.9972,
+      "changed_pixels": 15557
+    },
+    {
+      "a": "pre-click",
+      "b": "after-click-10s",
+      "roi_inclusive": [
+        256,
+        999,
+        463,
+        1073
+      ],
+      "pixels": 15600,
+      "mae_rgb_channels_0_255": 96.017,
+      "changed_pixel_ratio_threshold_gt2_any_channel": 0.9972,
+      "changed_pixels": 15557
+    },
+    {
+      "a": "pre-click",
+      "b": "final-state",
+      "roi_inclusive": [
+        256,
+        999,
+        463,
+        1073
+      ],
+      "pixels": 15600,
+      "mae_rgb_channels_0_255": 96.017,
+      "changed_pixel_ratio_threshold_gt2_any_channel": 0.9972,
+      "changed_pixels": 15557
+    }
+  ],
+  "modal_roi_comparisons": [
+    {
+      "a": "after-click-1s",
+      "b": "after-click-5s",
+      "roi_inclusive": [
+        80,
+        300,
+        620,
+        980
+      ],
+      "pixels": 368421,
+      "mae_rgb_channels_0_255": 0.584,
+      "changed_pixel_ratio_threshold_gt2_any_channel": 0.0057,
+      "changed_pixels": 2101
+    },
+    {
+      "a": "after-click-5s",
+      "b": "after-click-10s",
+      "roi_inclusive": [
+        80,
+        300,
+        620,
+        980
+      ],
+      "pixels": 368421,
+      "mae_rgb_channels_0_255": 0.0,
+      "changed_pixel_ratio_threshold_gt2_any_channel": 0.0,
+      "changed_pixels": 2
+    },
+    {
+      "a": "after-click-10s",
+      "b": "final-state",
+      "roi_inclusive": [
+        80,
+        300,
+        620,
+        980
+      ],
+      "pixels": 368421,
+      "mae_rgb_channels_0_255": 0.117,
+      "changed_pixel_ratio_threshold_gt2_any_channel": 0.0016,
+      "changed_pixels": 584
+    },
+    {
+      "a": "after-click-1s",
+      "b": "final-state",
+      "roi_inclusive": [
+        80,
+        300,
+        620,
+        980
+      ],
+      "pixels": 368421,
+      "mae_rgb_channels_0_255": 0.551,
+      "changed_pixel_ratio_threshold_gt2_any_channel": 0.0056,
+      "changed_pixels": 2060
+    }
+  ],
+  "green_region_checks": {
+    "pre-click_target_roi": {
+      "roi_inclusive": [
+        256,
+        999,
+        463,
+        1073
+      ],
+      "rule": "g>=180 && g-r>=40 && g-b>=60",
+      "total_pixels": 15600,
+      "mean_rgb": [
+        126.5,
+        195.69,
+        73.1
+      ],
+      "green_pixels": 12162,
+      "green_bbox_inclusive": [
+        256,
+        999,
+        463,
+        1073
+      ],
+      "green_bbox_center": [
+        359,
+        1036
+      ]
+    },
+    "after-click-1s_target_roi": {
+      "roi_inclusive": [
+        256,
+        999,
+        463,
+        1073
+      ],
+      "rule": "g>=180 && g-r>=40 && g-b>=60",
+      "total_pixels": 15600,
+      "mean_rgb": [
+        40.57,
+        36.5,
+        31.58
+      ],
+      "green_pixels": 0,
+      "green_bbox_inclusive": null,
+      "green_bbox_center": null
+    },
+    "after-click-5s_target_roi": {
+      "roi_inclusive": [
+        256,
+        999,
+        463,
+        1073
+      ],
+      "rule": "g>=180 && g-r>=40 && g-b>=60",
+      "total_pixels": 15600,
+      "mean_rgb": [
+        40.57,
+        36.5,
+        31.58
+      ],
+      "green_pixels": 0,
+      "green_bbox_inclusive": null,
+      "green_bbox_center": null
+    },
+    "after-click-10s_target_roi": {
+      "roi_inclusive": [
+        256,
+        999,
+        463,
+        1073
+      ],
+      "rule": "g>=180 && g-r>=40 && g-b>=60",
+      "total_pixels": 15600,
+      "mean_rgb": [
+        40.57,
+        36.5,
+        31.58
+      ],
+      "green_pixels": 0,
+      "green_bbox_inclusive": null,
+      "green_bbox_center": null
+    },
+    "final-state_target_roi": {
+      "roi_inclusive": [
+        256,
+        999,
+        463,
+        1073
+      ],
+      "rule": "g>=180 && g-r>=40 && g-b>=60",
+      "total_pixels": 15600,
+      "mean_rgb": [
+        40.57,
+        36.5,
+        31.58
+      ],
+      "green_pixels": 0,
+      "green_bbox_inclusive": null,
+      "green_bbox_center": null
+    },
+    "after-click-1s_placement_confirm_search_roi": {
+      "roi_inclusive": [
+        350,
+        850,
+        620,
+        980
+      ],
+      "rule": "g>=180 && g-r>=40 && g-b>=60",
+      "total_pixels": 35501,
+      "mean_rgb": [
+        154.66,
+        179.86,
+        109.71
+      ],
+      "green_pixels": 11871,
+      "green_bbox_inclusive": [
+        386,
+        874,
+        593,
+        948
+      ],
+      "green_bbox_center": [
+        489,
+        911
+      ]
+    },
+    "after-click-5s_placement_confirm_search_roi": {
+      "roi_inclusive": [
+        350,
+        850,
+        620,
+        980
+      ],
+      "rule": "g>=180 && g-r>=40 && g-b>=60",
+      "total_pixels": 35501,
+      "mean_rgb": [
+        154.66,
+        179.86,
+        109.71
+      ],
+      "green_pixels": 11871,
+      "green_bbox_inclusive": [
+        386,
+        874,
+        593,
+        948
+      ],
+      "green_bbox_center": [
+        489,
+        911
+      ]
+    },
+    "after-click-10s_placement_confirm_search_roi": {
+      "roi_inclusive": [
+        350,
+        850,
+        620,
+        980
+      ],
+      "rule": "g>=180 && g-r>=40 && g-b>=60",
+      "total_pixels": 35501,
+      "mean_rgb": [
+        154.66,
+        179.86,
+        109.71
+      ],
+      "green_pixels": 11871,
+      "green_bbox_inclusive": [
+        386,
+        874,
+        593,
+        948
+      ],
+      "green_bbox_center": [
+        489,
+        911
+      ]
+    },
+    "final-state_placement_confirm_search_roi": {
+      "roi_inclusive": [
+        350,
+        850,
+        620,
+        980
+      ],
+      "rule": "g>=180 && g-r>=40 && g-b>=60",
+      "total_pixels": 35501,
+      "mean_rgb": [
+        154.66,
+        179.86,
+        109.71
+      ],
+      "green_pixels": 11871,
+      "green_bbox_inclusive": [
+        386,
+        874,
+        593,
+        948
+      ],
+      "green_bbox_center": [
+        489,
+        911
+      ]
+    }
+  }
+}

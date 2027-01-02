@@ -1,0 +1,29 @@
+00 bbox=[0, 2, 69, 25] score=0.7823 text=P: 0/1
+01 bbox=[100, 2, 168, 25] score=0.8061 text=dX: 0.0
+02 bbox=[303, 2, 372, 25] score=0.7827 text=Xv: 0.0
+03 bbox=[203, 3, 268, 23] score=0.8152 text=dY: 0.0
+04 bbox=[408, 2, 471, 22] score=0.7745 text=Yv: 0.0
+05 bbox=[511, 3, 582, 23] score=0.8501 text=Prs: 1.0
+06 bbox=[611, 3, 692, 23] score=0.8558 text=Size: 1.0
+07 bbox=[164, 24, 245, 43] score=0.7987 text=4.73B
+08 bbox=[347, 25, 394, 43] score=0.6780 text=250
+09 bbox=[274, 84, 407, 117] score=0.8026 text=普通1-3
+10 bbox=[27, 96, 77, 120] score=0.7714 text=VIP1
+11 bbox=[584, 121, 645, 149] score=0.6407 text=任务3
+12 bbox=[545, 162, 681, 188] score=0.7562 text=强化生命(1/5)
+13 bbox=[110, 179, 176, 211] score=0.6655 text=奖励
+14 bbox=[620, 206, 661, 228] score=0.5327 text=150
+15 bbox=[279, 220, 442, 256] score=0.7831 text=收到了奖励
+16 bbox=[309, 436, 411, 469] score=0.8557 text=71.28A
+17 bbox=[681, 664, 713, 689] score=0.6662 text=BJ
+18 bbox=[180, 870, 266, 901] score=0.7480 text=攻击力
+19 bbox=[538, 874, 599, 906] score=0.5510 text=强化
+20 bbox=[181, 905, 286, 939] score=0.7863 text=168.55
+21 bbox=[540, 907, 601, 936] score=0.6069 text=015
+22 bbox=[54, 920, 106, 948] score=0.7365 text=LV.5
+23 bbox=[180, 992, 242, 1024] score=0.5005 text=生命
+24 bbox=[538, 996, 599, 1029] score=0.5290 text=强化
+25 bbox=[180, 1028, 241, 1061] score=0.6534 text=102
+26 bbox=[330, 1020, 392, 1056] score=0.6607 text=确定
+27 bbox=[58, 1044, 105, 1069] score=0.7332 text=Lv.1
+28 bbox=[41, 1233, 106, 1264] score=0.6639 text=角色

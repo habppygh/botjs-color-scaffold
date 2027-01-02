@@ -1,0 +1,134 @@
+{
+  "image": {
+    "width": 720,
+    "height": 1280
+  },
+  "ocr_gate": {
+    "expected": {
+      "收到了奖励": [
+        279,
+        220,
+        442,
+        256
+      ],
+      "71.28A": [
+        309,
+        436,
+        411,
+        469
+      ],
+      "确定": [
+        330,
+        1020,
+        392,
+        1056
+      ]
+    },
+    "results": {
+      "收到了奖励": {
+        "match_count": 1,
+        "score": 0.7831,
+        "bbox": [
+          279,
+          220,
+          442,
+          256
+        ],
+        "expected_bbox": [
+          279,
+          220,
+          442,
+          256
+        ],
+        "max_edge_diff_px": 0,
+        "passed": true
+      },
+      "71.28A": {
+        "match_count": 1,
+        "score": 0.8557,
+        "bbox": [
+          309,
+          436,
+          411,
+          469
+        ],
+        "expected_bbox": [
+          309,
+          436,
+          411,
+          469
+        ],
+        "max_edge_diff_px": 0,
+        "passed": true
+      },
+      "确定": {
+        "match_count": 1,
+        "score": 0.6607,
+        "bbox": [
+          330,
+          1020,
+          392,
+          1056
+        ],
+        "expected_bbox": [
+          330,
+          1020,
+          392,
+          1056
+        ],
+        "max_edge_diff_px": 0,
+        "passed": true
+      }
+    },
+    "passed": true
+  },
+  "pixel_gate": {
+    "roi_inclusive": [
+      150,
+      930,
+      569,
+      1129
+    ],
+    "rule": "g>=180 && g-r>=40 && g-b>=60",
+    "pixels": 12162,
+    "bbox_inclusive": [
+      256,
+      999,
+      463,
+      1073
+    ],
+    "bbox_center": [
+      359,
+      1036
+    ],
+    "expected_bbox_inclusive": [
+      256,
+      999,
+      463,
+      1073
+    ],
+    "expected_center": [
+      359,
+      1036
+    ],
+    "bbox_edge_diffs_px": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "center_diffs_px": [
+      0,
+      0
+    ],
+    "bbox_edge_tolerance_px": 10,
+    "center_tolerance_px": 10,
+    "target_coordinate": [
+      359,
+      1036
+    ],
+    "target_inside_green_bbox": true,
+    "passed": true
+  },
+  "all_passed": true
+}

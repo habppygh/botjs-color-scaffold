@@ -1,0 +1,54 @@
+{
+  "t0_epoch_ms": 1798910004864,
+  "t0_source": "console_click_result_log_time",
+  "captures": [
+    {
+      "name": "after-click-1s.png",
+      "target_offset_ms": 1000,
+      "target_epoch_ms": 1798910005864,
+      "adb_invoked_epoch_ms": 1798910005865,
+      "adb_invoked_at_utc": "2027-01-02T17:13:25.865Z",
+      "captured_at_epoch_ms": 1798910007852,
+      "captured_at_utc": "2027-01-02T17:13:27.852Z",
+      "invoke_elapsed_ms_from_click": 1001,
+      "completion_elapsed_ms_from_click": 2988,
+      "completion_late_by_ms": 1988,
+      "width": 720,
+      "height": 1280,
+      "bytes": 335949,
+      "sha256": "7b205722f95fa6fa88b3bb4493b8a9d8c7948510cf263c6b32a7afdbfbe1f4e8"
+    },
+    {
+      "name": "after-click-5s.png",
+      "target_offset_ms": 5000,
+      "target_epoch_ms": 1798910009864,
+      "adb_invoked_epoch_ms": 1798910009865,
+      "adb_invoked_at_utc": "2027-01-02T17:13:29.865Z",
+      "captured_at_epoch_ms": 1798910011796,
+      "captured_at_utc": "2027-01-02T17:13:31.796Z",
+      "invoke_elapsed_ms_from_click": 5001,
+      "completion_elapsed_ms_from_click": 6932,
+      "completion_late_by_ms": 1932,
+      "width": 720,
+      "height": 1280,
+      "bytes": 340193,
+      "sha256": "d597f0aea6b9870a75f0a3f5a85a4e1a6432d2de650292787aa77be716336118"
+    },
+    {
+      "name": "after-click-10s.png",
+      "target_offset_ms": 10000,
+      "target_epoch_ms": 1798910014864,
+      "adb_invoked_epoch_ms": 1798910014864,
+      "adb_invoked_at_utc": "2027-01-02T17:13:34.864Z",
+      "captured_at_epoch_ms": 1798910016944,
+      "captured_at_utc": "2027-01-02T17:13:36.944Z",
+      "invoke_elapsed_ms_from_click": 10000,
+      "completion_elapsed_ms_from_click": 12080,
+      "completion_late_by_ms": 2080,
+      "width": 720,
+      "height": 1280,
+      "bytes": 337806,
+      "sha256": "5c94429c419222ecf127e5a0a74caeab3d86553bdbe9540f78fb8377290606ab"
+    }
+  ]
+}

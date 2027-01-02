@@ -1,9 +1,9 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.82",
-  "revision_name": "Phase 3.4.82 最终奖励结算画面只读复核与确定按钮风险评估（只读 0 输入，FINAL_REWARD_SCREEN_CONFIRMED）",
-  "previous_revision": "3.4.81",
-  "previous_revision_name": "Phase 3.4.81 部署新版 flow-core.js 并单次续测 G2→G3（2 次受控点击，最终 FLOW_SUCCESS）",
+  "revision": "3.4.84",
+  "revision_name": "Phase 3.4.84 最终奖励结算确定按钮单次受控真实点击与点击后只读观察（CLICK_ONCE_RETURNED_TRUE + POST_CLICK_OBSERVATION_COMPLETED）",
+  "previous_revision": "3.4.82",
+  "previous_revision_name": "Phase 3.4.82 最终奖励结算画面只读复核与确定按钮风险评估（只读 0 输入，FINAL_REWARD_SCREEN_CONFIRMED）",
   "previous_status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
   "status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T17:03:25.404Z",
+  "generated_at": "2027-01-02T17:19:15.972Z",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -157684,5 +157684,992 @@
     "generated_at": "2027-01-02T17:03:25.404Z",
     "commit_sha": "8439706cd755e727d283e6919f6176ba6306b5bf",
     "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/1869e030c2b657a371d829a25ff216d00dd8388a...8439706cd755e727d283e6919f6176ba6306b5bf"
+  },
+  "phase_3484_final_confirm_single_authorized_click_and_post_observation": {
+    "phase": "3.4.84",
+    "name": "最终奖励结算「确定」按钮单次受控真实点击与点击后只读观察",
+    "stage_type": "AUTHORIZED_SINGLE_REAL_CLICK_AND_POST_CLICK_READONLY_OBSERVATION",
+    "status": "POST_CLICK_OBSERVATION_COMPLETED",
+    "click_status": "CLICK_ONCE_RETURNED_TRUE",
+    "observation_status": "POST_CLICK_OBSERVATION_COMPLETED",
+    "verdict": "CLICK_ONCE_RETURNED_TRUE_AND_POST_CLICK_OBSERVATION_COMPLETED",
+    "archive_status": "ARCHIVED_PENDING_CHATGPT_REVIEW_OF_PHASE_3484_REAL_CLICK_AND_OBSERVATION",
+    "baseline_head": "c20a34c5529d2d8e2de604ab8a667fcc9a66e655",
+    "authorization_basis": "Phase 3.4.82 ChatGPT independent review PASS; project owner explicitly accepted unknown risks and instructed to proceed directly to real click after review; Sub Agent relayed this to ChatGPT, which issued Phase 3.4.84 authorizing exactly one inputTools(359,1036) after all pre-click gates pass, followed only by read-only screenshots/OCR/pixel observation and no subsequent control clicks.",
+    "authorized_operation": {
+      "api": "inputTools",
+      "x": 359,
+      "y": 1036,
+      "max_invocations": 1
+    },
+    "allowed_scope": {
+      "production_code_modified": false,
+      "tests_modified": false,
+      "device_js_modified_or_deployed": false,
+      "real_game_input_count": 1,
+      "inputTools_call_count": 1,
+      "authorized_inline_click_script_run_count": 1,
+      "business_script_run_count": 0,
+      "buttonTools_click_count": 0,
+      "adb_shell_input_used": false,
+      "deploy_count": 0,
+      "screenshot_permission_requested": false,
+      "new_mcp_pairing_client_created": false,
+      "mcp_client_name_used": "verify-agent",
+      "mcp_engines_run_count": 1,
+      "mcp_engines_run_file_count": 0,
+      "mcp_engines_list_count": 2,
+      "adb_readonly_screencap_count": 5,
+      "ocr_image_count": 5
+    },
+    "required_count_line": "real_game_input_count = 1 inputTools_call_count = 1 buttonTools_click_count = 0 adb_shell_input_count = 0 business_script_run_count = 0 deploy_count = 0 screenshot_permission_requests = 0 new_mcp_pairing_count = 0",
+    "counts": {
+      "real_game_input_count": 1,
+      "inputTools_call_count": 1,
+      "buttonTools_click_count": 0,
+      "adb_shell_input_count": 0,
+      "business_script_run_count": 0,
+      "deploy_count": 0,
+      "screenshot_permission_requests": 0,
+      "new_mcp_pairing_count": 0,
+      "mcp_engines_run_count": 1,
+      "mcp_engines_run_file_count": 0,
+      "mcp_engines_list_count": 2,
+      "authorized_inline_click_script_run_count": 1,
+      "adb_readonly_screencap_count": 5,
+      "ocr_image_count": 5
+    },
+    "prohibited_actions_check": {
+      "only_authorized_single_inputTools_used": true,
+      "other_game_inputs_used": false,
+      "adb_input_used": false,
+      "buttonTools_click_used": false,
+      "automatic_retry_or_resupplement_used": false,
+      "subsequent_placement_reward_confirm_clicked": false,
+      "other_controls_clicked_after_click": false,
+      "business_script_main_resume_flowcore_run": false,
+      "device_js_modified_or_deployed": false,
+      "game_restarted_or_killed_or_data_cleared_or_scene_changed": false,
+      "screenshot_permission_requested": false,
+      "new_mcp_pairing_client_created": false
+    },
+    "execution_log_evidence": "evidence/phase-3.4.84-execution-log-3484.json",
+    "click_script": {
+      "name": "phase-3.4.84-confirm-once",
+      "transport": "MCP engines op=run inline Rhino",
+      "path_in_workspace": "click-once-inline.js",
+      "bytes": 2132,
+      "sha256": "95712e4134ee6d9fba4a9826189e452122aa1163bd9ac64a969659471f82ea58",
+      "inputTools_call_sites_lexical": 1,
+      "loop_or_retry_hits_lexical": 0,
+      "authorized_coordinate": [
+        359,
+        1036
+      ]
+    },
+    "mcp_click_execution": {
+      "executionId": 9,
+      "scriptExecutionId": 9,
+      "name": "phase-3.4.84-confirm-once",
+      "engine": "rhino",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 60000,
+      "durationMs": 1273,
+      "consoleCount": 4,
+      "consoleTruncated": false
+    },
+    "click_result": {
+      "phase": "3.4.84",
+      "transport": "MCP engines op=run inline Rhino",
+      "targetPackage": "com.ninestudio.qycs.cn",
+      "clickX": 359,
+      "clickY": 1036,
+      "startedAt": "2027-01-02T17:13:24.676Z",
+      "endedAt": "2027-01-02T17:13:24.866Z",
+      "packageBefore": "com.ninestudio.qycs.cn",
+      "inputModulePath": "/storage/emulated/0/botjs/mcp/input.js",
+      "inputCallCount": 1,
+      "clickInvocationCount": 1,
+      "clickReturn": true,
+      "clickError": null,
+      "clickAttempted": true,
+      "requireError": null,
+      "status": "CLICK_ONCE_RETURNED_TRUE"
+    },
+    "pre_click_gates": {
+      "1_adb_device_online": {
+        "passed": true,
+        "value": "127.0.0.1:16384 device"
+      },
+      "2_foreground_activity": {
+        "passed": true,
+        "value": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+        "raw_file": "foreground.txt"
+      },
+      "3_mcp_engines_list_empty": {
+        "passed": true,
+        "value": {
+          "count": 0,
+          "executions": []
+        }
+      },
+      "4_nine_device_js_hashes_match": {
+        "passed": true,
+        "device_hashes_file": "device-hashes-before.txt",
+        "post_click_hashes_unchanged": true
+      },
+      "5_fresh_adb_screenshot": {
+        "passed": true,
+        "captured_at_utc": "2027-01-02T17:11:16.227Z",
+        "width": 720,
+        "height": 1280,
+        "bytes": 546389,
+        "sha256": "1671f8774499105b6c4fc93c9451412d303ac3204a562fbf5a036b4f93b8a8c1"
+      },
+      "6_ocr_texts_and_bounds": {
+        "passed": true,
+        "details": {
+          "收到了奖励": {
+            "match_count": 1,
+            "score": 0.7831,
+            "bbox": [
+              279,
+              220,
+              442,
+              256
+            ],
+            "expected_bbox": [
+              279,
+              220,
+              442,
+              256
+            ],
+            "max_edge_diff_px": 0,
+            "passed": true
+          },
+          "71.28A": {
+            "match_count": 1,
+            "score": 0.8557,
+            "bbox": [
+              309,
+              436,
+              411,
+              469
+            ],
+            "expected_bbox": [
+              309,
+              436,
+              411,
+              469
+            ],
+            "max_edge_diff_px": 0,
+            "passed": true
+          },
+          "确定": {
+            "match_count": 1,
+            "score": 0.6607,
+            "bbox": [
+              330,
+              1020,
+              392,
+              1056
+            ],
+            "expected_bbox": [
+              330,
+              1020,
+              392,
+              1056
+            ],
+            "max_edge_diff_px": 0,
+            "passed": true
+          }
+        }
+      },
+      "7_green_button_pixel_and_target_inside": {
+        "passed": true,
+        "details": {
+          "roi_inclusive": [
+            150,
+            930,
+            569,
+            1129
+          ],
+          "rule": "g>=180 && g-r>=40 && g-b>=60",
+          "pixels": 12162,
+          "bbox_inclusive": [
+            256,
+            999,
+            463,
+            1073
+          ],
+          "bbox_center": [
+            359,
+            1036
+          ],
+          "expected_bbox_inclusive": [
+            256,
+            999,
+            463,
+            1073
+          ],
+          "expected_center": [
+            359,
+            1036
+          ],
+          "bbox_edge_diffs_px": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "center_diffs_px": [
+            0,
+            0
+          ],
+          "bbox_edge_tolerance_px": 10,
+          "center_tolerance_px": 10,
+          "target_coordinate": [
+            359,
+            1036
+          ],
+          "target_inside_green_bbox": true,
+          "passed": true
+        }
+      },
+      "all_passed": true
+    },
+    "post_click_captures": {
+      "t0_epoch_ms": 1798910004864,
+      "t0_source": "console_click_result_log_time",
+      "captures": [
+        {
+          "name": "after-click-1s.png",
+          "target_offset_ms": 1000,
+          "target_epoch_ms": 1798910005864,
+          "adb_invoked_epoch_ms": 1798910005865,
+          "adb_invoked_at_utc": "2027-01-02T17:13:25.865Z",
+          "captured_at_epoch_ms": 1798910007852,
+          "captured_at_utc": "2027-01-02T17:13:27.852Z",
+          "invoke_elapsed_ms_from_click": 1001,
+          "completion_elapsed_ms_from_click": 2988,
+          "completion_late_by_ms": 1988,
+          "width": 720,
+          "height": 1280,
+          "bytes": 335949,
+          "sha256": "7b205722f95fa6fa88b3bb4493b8a9d8c7948510cf263c6b32a7afdbfbe1f4e8"
+        },
+        {
+          "name": "after-click-5s.png",
+          "target_offset_ms": 5000,
+          "target_epoch_ms": 1798910009864,
+          "adb_invoked_epoch_ms": 1798910009865,
+          "adb_invoked_at_utc": "2027-01-02T17:13:29.865Z",
+          "captured_at_epoch_ms": 1798910011796,
+          "captured_at_utc": "2027-01-02T17:13:31.796Z",
+          "invoke_elapsed_ms_from_click": 5001,
+          "completion_elapsed_ms_from_click": 6932,
+          "completion_late_by_ms": 1932,
+          "width": 720,
+          "height": 1280,
+          "bytes": 340193,
+          "sha256": "d597f0aea6b9870a75f0a3f5a85a4e1a6432d2de650292787aa77be716336118"
+        },
+        {
+          "name": "after-click-10s.png",
+          "target_offset_ms": 10000,
+          "target_epoch_ms": 1798910014864,
+          "adb_invoked_epoch_ms": 1798910014864,
+          "adb_invoked_at_utc": "2027-01-02T17:13:34.864Z",
+          "captured_at_epoch_ms": 1798910016944,
+          "captured_at_utc": "2027-01-02T17:13:36.944Z",
+          "invoke_elapsed_ms_from_click": 10000,
+          "completion_elapsed_ms_from_click": 12080,
+          "completion_late_by_ms": 2080,
+          "width": 720,
+          "height": 1280,
+          "bytes": 337806,
+          "sha256": "5c94429c419222ecf127e5a0a74caeab3d86553bdbe9540f78fb8377290606ab"
+        }
+      ]
+    },
+    "final_state_capture": {
+      "ok": true,
+      "path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3484\\final-state.png",
+      "captured_at_utc": "2027-01-02T17:14:43.789Z",
+      "width": 720,
+      "height": 1280,
+      "bytes": 343663,
+      "sha256": "b3e026ca019e14506cd28b1c89d6a7a5dbf45671fee9e50deee044401f48f3f1"
+    },
+    "post_click_readonly_checks": {
+      "foreground_still_target_file": "foreground-after.txt",
+      "device_hashes_after_file": "device-hashes-after.txt",
+      "device_hashes_unchanged": true,
+      "mcp_engines_list_after_file": "mcp-list-after.json",
+      "mcp_engines_list_after_count": 0
+    },
+    "ocr_observations": {
+      "pre_click_ocr_exact": {
+        "收到了奖励": [
+          279,
+          220,
+          442,
+          256
+        ],
+        "71.28A": [
+          309,
+          436,
+          411,
+          469
+        ],
+        "确定": [
+          330,
+          1020,
+          392,
+          1056
+        ],
+        "4.73B": [
+          164,
+          24,
+          245,
+          43
+        ],
+        "250": [
+          347,
+          25,
+          394,
+          43
+        ]
+      },
+      "post_click_ocr_present_all_frames": {
+        "放置奖励": [
+          294,
+          302,
+          426,
+          339
+        ],
+        "收集45分钟": [
+          286,
+          359,
+          435,
+          392
+        ],
+        "8.91A": [
+          353,
+          433,
+          439,
+          468
+        ],
+        "确定": [
+          459,
+          895,
+          521,
+          931
+        ],
+        "下次额外领奖": [
+          154,
+          913,
+          311,
+          945
+        ]
+      },
+      "post_click_ocr_absent_all_frames": [
+        "收到了奖励",
+        "71.28A"
+      ],
+      "post_click_countdown_texts": {
+        "after-click-1s": "31分钟",
+        "after-click-5s": "30分钟",
+        "after-click-10s": "30分钟",
+        "final-state": "29分钟"
+      },
+      "post_click_top_resources_ocr": {
+        "4.74B": [
+          164,
+          24,
+          246,
+          43
+        ],
+        "250": [
+          345,
+          20,
+          397,
+          46
+        ]
+      },
+      "pre_click_top_resources_ocr": {
+        "4.73B": [
+          164,
+          24,
+          245,
+          43
+        ],
+        "250": [
+          347,
+          25,
+          394,
+          43
+        ]
+      },
+      "note": "OCR read 4.73B before and 4.74B after; this is an observed display change only, not evidence of reward credit or absence of side effects."
+    },
+    "full_frame_pixel_comparisons": [
+      {
+        "a": "pre-click",
+        "b": "after-click-1s",
+        "roi_inclusive": null,
+        "pixels": 921600,
+        "mae_rgb_channels_0_255": 53.452,
+        "changed_pixel_ratio_threshold_gt2_any_channel": 0.6494,
+        "changed_pixels": 598490
+      },
+      {
+        "a": "after-click-1s",
+        "b": "after-click-5s",
+        "roi_inclusive": null,
+        "pixels": 921600,
+        "mae_rgb_channels_0_255": 1.305,
+        "changed_pixel_ratio_threshold_gt2_any_channel": 0.088,
+        "changed_pixels": 81068
+      },
+      {
+        "a": "after-click-5s",
+        "b": "after-click-10s",
+        "roi_inclusive": null,
+        "pixels": 921600,
+        "mae_rgb_channels_0_255": 1.387,
+        "changed_pixel_ratio_threshold_gt2_any_channel": 0.1356,
+        "changed_pixels": 124974
+      },
+      {
+        "a": "after-click-10s",
+        "b": "final-state",
+        "roi_inclusive": null,
+        "pixels": 921600,
+        "mae_rgb_channels_0_255": 2.284,
+        "changed_pixel_ratio_threshold_gt2_any_channel": 0.1614,
+        "changed_pixels": 148760
+      },
+      {
+        "a": "pre-click",
+        "b": "final-state",
+        "roi_inclusive": null,
+        "pixels": 921600,
+        "mae_rgb_channels_0_255": 53.613,
+        "changed_pixel_ratio_threshold_gt2_any_channel": 0.6633,
+        "changed_pixels": 611260
+      }
+    ],
+    "target_button_roi_pixel_comparisons": [
+      {
+        "a": "pre-click",
+        "b": "after-click-1s",
+        "roi_inclusive": [
+          256,
+          999,
+          463,
+          1073
+        ],
+        "pixels": 15600,
+        "mae_rgb_channels_0_255": 96.017,
+        "changed_pixel_ratio_threshold_gt2_any_channel": 0.9972,
+        "changed_pixels": 15557
+      },
+      {
+        "a": "pre-click",
+        "b": "after-click-5s",
+        "roi_inclusive": [
+          256,
+          999,
+          463,
+          1073
+        ],
+        "pixels": 15600,
+        "mae_rgb_channels_0_255": 96.017,
+        "changed_pixel_ratio_threshold_gt2_any_channel": 0.9972,
+        "changed_pixels": 15557
+      },
+      {
+        "a": "pre-click",
+        "b": "after-click-10s",
+        "roi_inclusive": [
+          256,
+          999,
+          463,
+          1073
+        ],
+        "pixels": 15600,
+        "mae_rgb_channels_0_255": 96.017,
+        "changed_pixel_ratio_threshold_gt2_any_channel": 0.9972,
+        "changed_pixels": 15557
+      },
+      {
+        "a": "pre-click",
+        "b": "final-state",
+        "roi_inclusive": [
+          256,
+          999,
+          463,
+          1073
+        ],
+        "pixels": 15600,
+        "mae_rgb_channels_0_255": 96.017,
+        "changed_pixel_ratio_threshold_gt2_any_channel": 0.9972,
+        "changed_pixels": 15557
+      }
+    ],
+    "modal_roi_stability_comparisons": [
+      {
+        "a": "after-click-1s",
+        "b": "after-click-5s",
+        "roi_inclusive": [
+          80,
+          300,
+          620,
+          980
+        ],
+        "pixels": 368421,
+        "mae_rgb_channels_0_255": 0.584,
+        "changed_pixel_ratio_threshold_gt2_any_channel": 0.0057,
+        "changed_pixels": 2101
+      },
+      {
+        "a": "after-click-5s",
+        "b": "after-click-10s",
+        "roi_inclusive": [
+          80,
+          300,
+          620,
+          980
+        ],
+        "pixels": 368421,
+        "mae_rgb_channels_0_255": 0.0,
+        "changed_pixel_ratio_threshold_gt2_any_channel": 0.0,
+        "changed_pixels": 2
+      },
+      {
+        "a": "after-click-10s",
+        "b": "final-state",
+        "roi_inclusive": [
+          80,
+          300,
+          620,
+          980
+        ],
+        "pixels": 368421,
+        "mae_rgb_channels_0_255": 0.117,
+        "changed_pixel_ratio_threshold_gt2_any_channel": 0.0016,
+        "changed_pixels": 584
+      },
+      {
+        "a": "after-click-1s",
+        "b": "final-state",
+        "roi_inclusive": [
+          80,
+          300,
+          620,
+          980
+        ],
+        "pixels": 368421,
+        "mae_rgb_channels_0_255": 0.551,
+        "changed_pixel_ratio_threshold_gt2_any_channel": 0.0056,
+        "changed_pixels": 2060
+      }
+    ],
+    "green_region_checks": {
+      "pre-click_target_roi": {
+        "roi_inclusive": [
+          256,
+          999,
+          463,
+          1073
+        ],
+        "rule": "g>=180 && g-r>=40 && g-b>=60",
+        "total_pixels": 15600,
+        "mean_rgb": [
+          126.5,
+          195.69,
+          73.1
+        ],
+        "green_pixels": 12162,
+        "green_bbox_inclusive": [
+          256,
+          999,
+          463,
+          1073
+        ],
+        "green_bbox_center": [
+          359,
+          1036
+        ]
+      },
+      "after-click-1s_target_roi": {
+        "roi_inclusive": [
+          256,
+          999,
+          463,
+          1073
+        ],
+        "rule": "g>=180 && g-r>=40 && g-b>=60",
+        "total_pixels": 15600,
+        "mean_rgb": [
+          40.57,
+          36.5,
+          31.58
+        ],
+        "green_pixels": 0,
+        "green_bbox_inclusive": null,
+        "green_bbox_center": null
+      },
+      "after-click-5s_target_roi": {
+        "roi_inclusive": [
+          256,
+          999,
+          463,
+          1073
+        ],
+        "rule": "g>=180 && g-r>=40 && g-b>=60",
+        "total_pixels": 15600,
+        "mean_rgb": [
+          40.57,
+          36.5,
+          31.58
+        ],
+        "green_pixels": 0,
+        "green_bbox_inclusive": null,
+        "green_bbox_center": null
+      },
+      "after-click-10s_target_roi": {
+        "roi_inclusive": [
+          256,
+          999,
+          463,
+          1073
+        ],
+        "rule": "g>=180 && g-r>=40 && g-b>=60",
+        "total_pixels": 15600,
+        "mean_rgb": [
+          40.57,
+          36.5,
+          31.58
+        ],
+        "green_pixels": 0,
+        "green_bbox_inclusive": null,
+        "green_bbox_center": null
+      },
+      "final-state_target_roi": {
+        "roi_inclusive": [
+          256,
+          999,
+          463,
+          1073
+        ],
+        "rule": "g>=180 && g-r>=40 && g-b>=60",
+        "total_pixels": 15600,
+        "mean_rgb": [
+          40.57,
+          36.5,
+          31.58
+        ],
+        "green_pixels": 0,
+        "green_bbox_inclusive": null,
+        "green_bbox_center": null
+      },
+      "after-click-1s_placement_confirm_search_roi": {
+        "roi_inclusive": [
+          350,
+          850,
+          620,
+          980
+        ],
+        "rule": "g>=180 && g-r>=40 && g-b>=60",
+        "total_pixels": 35501,
+        "mean_rgb": [
+          154.66,
+          179.86,
+          109.71
+        ],
+        "green_pixels": 11871,
+        "green_bbox_inclusive": [
+          386,
+          874,
+          593,
+          948
+        ],
+        "green_bbox_center": [
+          489,
+          911
+        ]
+      },
+      "after-click-5s_placement_confirm_search_roi": {
+        "roi_inclusive": [
+          350,
+          850,
+          620,
+          980
+        ],
+        "rule": "g>=180 && g-r>=40 && g-b>=60",
+        "total_pixels": 35501,
+        "mean_rgb": [
+          154.66,
+          179.86,
+          109.71
+        ],
+        "green_pixels": 11871,
+        "green_bbox_inclusive": [
+          386,
+          874,
+          593,
+          948
+        ],
+        "green_bbox_center": [
+          489,
+          911
+        ]
+      },
+      "after-click-10s_placement_confirm_search_roi": {
+        "roi_inclusive": [
+          350,
+          850,
+          620,
+          980
+        ],
+        "rule": "g>=180 && g-r>=40 && g-b>=60",
+        "total_pixels": 35501,
+        "mean_rgb": [
+          154.66,
+          179.86,
+          109.71
+        ],
+        "green_pixels": 11871,
+        "green_bbox_inclusive": [
+          386,
+          874,
+          593,
+          948
+        ],
+        "green_bbox_center": [
+          489,
+          911
+        ]
+      },
+      "final-state_placement_confirm_search_roi": {
+        "roi_inclusive": [
+          350,
+          850,
+          620,
+          980
+        ],
+        "rule": "g>=180 && g-r>=40 && g-b>=60",
+        "total_pixels": 35501,
+        "mean_rgb": [
+          154.66,
+          179.86,
+          109.71
+        ],
+        "green_pixels": 11871,
+        "green_bbox_inclusive": [
+          386,
+          874,
+          593,
+          948
+        ],
+        "green_bbox_center": [
+          489,
+          911
+        ]
+      }
+    },
+    "screen_change_summary": {
+      "before_click": "最终奖励结算画面：收到了奖励 [279,220,442,256]、71.28A [309,436,411,469]、绿色确定 [256,999,463,1073] center (359,1036) with 12162 green pixels; 4.73B; 250.",
+      "after_click_all_frames": "放置奖励弹窗可见：收集45分钟、8.91A、5 item icons, 下次额外领奖, green 确定 [386,874,593,948] center (489,911) with 11871 green pixels (not clicked); no 收到了奖励/71.28A OCR; top 4.74B and 250.",
+      "countdown_sequence": "after-click-1s 31分钟 -> after-click-5s 30分钟 -> after-click-10s 30分钟 -> final-state 29分钟",
+      "target_region_change": "target button ROI green pixels 12162 -> 0 in every post-click frame; ROI MAE 96.017 vs pre-click, changed ratio 0.9972 (15557/15600 px)."
+    },
+    "evidence_vs_inference": {
+      "confirmed_observations": [
+        "MCP execution id 9 recorded exactly one input coordinate log line (359,1036) and one click result true; inline script reports inputCallCount=1, clickInvocationCount=1, clickReturn=true.",
+        "By the first post-click screenshot completion at +2988ms after click-result time, the final settlement OCR texts 收到了奖励 and 71.28A were absent; all later frames remained without them.",
+        "All four post-click frames show 放置奖励 popup texts 收集45分钟, 8.91A, 下次额外领奖, 确定 and 5 item icons; the green button at [386,874,593,948] was not clicked.",
+        "Target button ROI [256,999,463,1073] green pixels changed from 12162 to 0; full-frame pre vs first post MAE 53.452 and changed ratio 0.6494.",
+        "Device nine production JS hashes before and after are identical; no deployment occurred."
+      ],
+      "not_proven_by_screenshots": [
+        "Click return true alone does not prove reward credit or absence of side effects.",
+        "Exact moment the settlement layer disappeared cannot be derived more precisely than by first completed post-click frame at +2988ms.",
+        "Cannot distinguish from screenshots whether the 放置奖励 popup was already underneath and revealed or newly triggered by click.",
+        "Cannot prove base placement reward was claimed or not claimed, nor that all resources/progress/hidden state remained unchanged. OCR display 4.73B -> 4.74B is observed only and not attributed to reward credit."
+      ]
+    },
+    "final_device_state": "停在「放置奖励」弹窗：收集45分钟、8.91A、5件物品、左侧灰色29分钟下次额外领奖、右侧绿色确定未点击；无其他输入。",
+    "limits": [
+      "Click result true means only the inputTools invocation returned true; it does not prove reward credit or absence of side effects.",
+      "The 1s/5s/10s labels refer to the scheduled ADB screencap invocation offsets from the click-result log time; actual completed capture times were later because the emulator is slow, and are recorded per capture.",
+      "Screenshots show the final settlement layer is no longer visible by the first post-click frame and a 放置奖励 popup is visible with 8.91A and item icons; screenshot evidence alone cannot determine whether the popup was newly triggered or revealed beneath, nor prove base reward claim status or hidden state changes.",
+      "No subsequent button was clicked; the 放置奖励 popup 确定 remained untouched."
+    ],
+    "old_phase_objects_check": {
+      "old_phase_count": 76,
+      "changed": 0,
+      "new_phase_count_after_add": 77
+    },
+    "evidence_artifacts": {
+      "evidence/phase-3.4.84-adb-devices.txt": {
+        "bytes": 52,
+        "sha256": "aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3"
+      },
+      "evidence/phase-3.4.84-after-click-10s-ocr-table.txt": {
+        "bytes": 1579,
+        "sha256": "76893539c2cdc6eb037732a8d9de9186a711d6ea174a0016e7de88385bd1eaa0"
+      },
+      "evidence/phase-3.4.84-after-click-10s-ocr.json": {
+        "bytes": 11984,
+        "sha256": "a3286a56a22f4111250e3729729efe5a13838f4c79ea60c159a1b6f9edfc853e"
+      },
+      "evidence/phase-3.4.84-after-click-10s.png": {
+        "bytes": 337806,
+        "sha256": "5c94429c419222ecf127e5a0a74caeab3d86553bdbe9540f78fb8377290606ab"
+      },
+      "evidence/phase-3.4.84-after-click-1s-ocr-table.txt": {
+        "bytes": 1582,
+        "sha256": "e93c219af354dee7e9550a8d92c46d617a03394338fcc11ed4a004e3ccdebb41"
+      },
+      "evidence/phase-3.4.84-after-click-1s-ocr.json": {
+        "bytes": 11985,
+        "sha256": "f98291c7c9504997b6973fc7e96c51ea3e0255f0750f868d87fc6be26d95442e"
+      },
+      "evidence/phase-3.4.84-after-click-1s.png": {
+        "bytes": 335949,
+        "sha256": "7b205722f95fa6fa88b3bb4493b8a9d8c7948510cf263c6b32a7afdbfbe1f4e8"
+      },
+      "evidence/phase-3.4.84-after-click-5s-ocr-table.txt": {
+        "bytes": 1582,
+        "sha256": "1221b89708a4f053abf5933ee4dc399cb8e18d2f963e2eeda4f9b3d91a40d2a8"
+      },
+      "evidence/phase-3.4.84-after-click-5s-ocr.json": {
+        "bytes": 11984,
+        "sha256": "8851c8879565f0a2c746883654c3f5172d78599bd0a1cb33018b2597bae575e8"
+      },
+      "evidence/phase-3.4.84-after-click-5s.png": {
+        "bytes": 340193,
+        "sha256": "d597f0aea6b9870a75f0a3f5a85a4e1a6432d2de650292787aa77be716336118"
+      },
+      "evidence/phase-3.4.84-analysis-3484.json": {
+        "bytes": 25219,
+        "sha256": "62b30ba7491138fae92ecbe4fa7dd6cc6d54c6a6cf4cdf3198e08b2f51102774"
+      },
+      "evidence/phase-3.4.84-analyze_pre_3484.py": {
+        "bytes": 2790,
+        "sha256": "2e6c9da8bc892b1453ddbfc6103ce58cd7c4b0072a97786b48c1581a01ee18b5"
+      },
+      "evidence/phase-3.4.84-build_execution_3484.py": {
+        "bytes": 6378,
+        "sha256": "cff98ef978e97fafdf0eabdb9e2b5b1e77c959077c1c877fffcc392c896a2f5f"
+      },
+      "evidence/phase-3.4.84-capture_timed_3484.py": {
+        "bytes": 2946,
+        "sha256": "02e04618da0bc06796f79440b874e8c4a33115f34d9a287fde670e27efbfd529"
+      },
+      "evidence/phase-3.4.84-click-once-inline.js": {
+        "bytes": 2132,
+        "sha256": "95712e4134ee6d9fba4a9826189e452122aa1163bd9ac64a969659471f82ea58"
+      },
+      "evidence/phase-3.4.84-click-script-static-scan.txt": {
+        "bytes": 169,
+        "sha256": "092fc79bdb55df9db8c3c8540403242893ec9364d5d01f36df2501834dfe7707"
+      },
+      "evidence/phase-3.4.84-device-hashes-after.txt": {
+        "bytes": 954,
+        "sha256": "34cabbbe169478887e2fa1a1f5686be6fe4ac74de454d28a6b1c4a35d493ea41"
+      },
+      "evidence/phase-3.4.84-device-hashes-before.txt": {
+        "bytes": 954,
+        "sha256": "34cabbbe169478887e2fa1a1f5686be6fe4ac74de454d28a6b1c4a35d493ea41"
+      },
+      "evidence/phase-3.4.84-execution-log-3484.json": {
+        "bytes": 19025,
+        "sha256": "2b0b6f68eeeb16ef639d3fc5a2a228162abf0724896c79f23929a67387bf6d82"
+      },
+      "evidence/phase-3.4.84-final-state-capture.json": {
+        "bytes": 373,
+        "sha256": "9bc2b1190bf51f1edf5ed1edd7001d6836aa0b783b2e06b290706962b874e478"
+      },
+      "evidence/phase-3.4.84-final-state-ocr-table.txt": {
+        "bytes": 1633,
+        "sha256": "907a2a2b09ceb68494eca2652a50ba33afbd1a879d6b185abf2a1b71649b690f"
+      },
+      "evidence/phase-3.4.84-final-state-ocr.json": {
+        "bytes": 12381,
+        "sha256": "16228454658e1153a3476f7a3468184b04bcf5990eaed2619ae368879f284a25"
+      },
+      "evidence/phase-3.4.84-final-state.png": {
+        "bytes": 343663,
+        "sha256": "b3e026ca019e14506cd28b1c89d6a7a5dbf45671fee9e50deee044401f48f3f1"
+      },
+      "evidence/phase-3.4.84-finalize_3484.py": {
+        "bytes": 5307,
+        "sha256": "cd5ff9f65e68f2111c1ec53c29dff6bd978e0be3924fd05e23841fd082d33f2c"
+      },
+      "evidence/phase-3.4.84-foreground-after.txt": {
+        "bytes": 106,
+        "sha256": "955b908a8f0b1fbc5bddc614caabf2c3856dd6975762fb25bbea70922a61afac"
+      },
+      "evidence/phase-3.4.84-foreground.txt": {
+        "bytes": 106,
+        "sha256": "955b908a8f0b1fbc5bddc614caabf2c3856dd6975762fb25bbea70922a61afac"
+      },
+      "evidence/phase-3.4.84-mcp-invoke-at.txt": {
+        "bytes": 26,
+        "sha256": "ea93132668ab0abff878d705ed92b82199a7bb72ad020525cb8d8776873afb84"
+      },
+      "evidence/phase-3.4.84-mcp-list-after.json": {
+        "bytes": 41,
+        "sha256": "d0c4625e0c55a2e132c9b9be93be8988da2f472390b07f45d785f0dbd759ef3e"
+      },
+      "evidence/phase-3.4.84-mcp-list-raw.json": {
+        "bytes": 280,
+        "sha256": "8534836b8bdc1d9e357b06eaf0efe7e9676c8e152aebda4d971148f4a934d56b"
+      },
+      "evidence/phase-3.4.84-mcp-list-structured.json": {
+        "bytes": 41,
+        "sha256": "d0c4625e0c55a2e132c9b9be93be8988da2f472390b07f45d785f0dbd759ef3e"
+      },
+      "evidence/phase-3.4.84-mcp-run-full.json": {
+        "bytes": 5327,
+        "sha256": "c619389397cf50783691808d039ab3cd2090b1950eeb78ffdb4e27e3ed9ce2d7"
+      },
+      "evidence/phase-3.4.84-mcp-run-structured.json": {
+        "bytes": 2547,
+        "sha256": "3a96c78f7016bca23d1dba21273dc3396a37dc1599d9b2f12ee066f0f4754622"
+      },
+      "evidence/phase-3.4.84-post-captures.json": {
+        "bytes": 1950,
+        "sha256": "c7d33a10448e925658fbe9e993c60c32687e72724102aaeca924ecebf26f7758"
+      },
+      "evidence/phase-3.4.84-pre-click-analysis.json": {
+        "bytes": 2230,
+        "sha256": "78b0af38a9c4e5978f7378fb7ac9d54d09376aacfb500bada6eddec789613e68"
+      },
+      "evidence/phase-3.4.84-pre-click-capture.json": {
+        "bytes": 371,
+        "sha256": "07e7465973e6a1162dd189cfe4d95f0fa774200b2bbaef1f52f2ddb0ca45fd58"
+      },
+      "evidence/phase-3.4.84-pre-click-ocr-table.txt": {
+        "bytes": 1554,
+        "sha256": "44837be84594badac73e6a61a051c3405916286273e0300edd50e50ce3a2621e"
+      },
+      "evidence/phase-3.4.84-pre-click-ocr.json": {
+        "bytes": 11957,
+        "sha256": "2c47a9ae83dc420f796de8f182bf5338ceb6cf8f2e87a40d20d62907499e7ada"
+      },
+      "evidence/phase-3.4.84-pre-click.png": {
+        "bytes": 546389,
+        "sha256": "1671f8774499105b6c4fc93c9451412d303ac3204a562fbf5a036b4f93b8a8c1"
+      }
+    },
+    "generated_at": "2027-01-02T17:19:15.972Z",
+    "commit_sha": null,
+    "compare_url": null
   }
 }
