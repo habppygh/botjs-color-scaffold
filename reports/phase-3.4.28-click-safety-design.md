@@ -5077,3 +5077,72 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - **清理**：执行后设备端临时脚本与6张`phase3450-sup-*`副本全部`rm -f`并逐个复查 `NOT_FOUND`（见 `delete-check.txt`）；设备端历史原图未被触碰；工作区保留原始历史截图及内部联系表，不提交仓库。
 - **归档范围**：仅修改本报告追加第57节与证据JSON新增 `phase_3450_b_single_helper_extended_historical_validation`；原44个 `phase_*` 对象逐字段不变→总数45；`revision=3.4.50`；七生产文件未改；未提交临时脚本、临时静态扫描JSON、PNG副本或ZIP；JSON保留8张重新核查元数据、6张有效帧×2=12次完整原始返回、推送校验、门禁、安全计数与清理记录。
 - **GitHub 证据提交 SHA**：`1a81009192cb57041f109747bad8fcfae6d41027`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/e3601b8609eb6de80533de6c763013ab431db335...1a81009192cb57041f109747bad8fcfae6d41027`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+
+---
+
+## 58. Phase 3.4.51 B 候选 OCR 语义历史交叉验证
+
+### 58.1 结论（最终以 ChatGPT 独立复核为准）
+
+- **脚本最终状态**：`finalStatus="OCR_TARGET_TEXT_MISSED"`；`validationVerdict="AT_LEAST_ONE_POSITIVE_SAMPLE_TARGET_TEXT_NOT_COMPLETE_EXACT_IN_SINGLE_OCR_ITEM"`。本阶段为离线只读历史原图 OCR，**不是 PASS**，未授权任何游戏点击/输入/领奖/模板或生产修改。
+- **执行完整性**：22/22 张历史原始完整 PNG 全部 `images.read()` 成功、尺寸 720×1280、全图 `ocrSession.detect(img)` 成功、`img.recycle()` 成功；`ocrSession.create()` 1/1、`release()` 1/1；`ocrDetectCalls=22`、`ocrDetectSuccess=22`、`ocrDetectExceptions=0`；`imagesReadCalls=22`、`imageRecycleCalls=22`；OCR 返回项目 `745/745` 文本/置信度/bounds 可读；`errors=[]`；`all22CompleteAndCountsOk=true`。
+- **正样本（领取后，12张：P1–P11、SP1）**：在固定 ROI `[540,155,150,40]` 内，完整目标文字 `强化生命(1/5)` 精确命中 **0/12**，目标漏检 **12/12**；领取前文字 `强化攻击力(5/5)` 误识别 **0/12**；`anyPositiveCrossStatePreClaimTextHit=false`。所有正样本 ROI 内只有 1 个 OCR 项，返回原文为 `强化生命5)`（P1/P2/P3/P8/SP1）、`强化生命s)`（P4/P5/P6/P7/P9/P10）或 `强化生命E)`（P11），并非完整目标文字；未做字符串规范化、未拼接、未把近似结果宣称为目标命中。
+- **负样本（领取前，10张：N1–N5、SN1–SN5）**：完整领取前文字 `强化攻击力(5/5)` 精确命中 **4/10**（N2、N5、SN1、SN3）；其余 6 张 OCR 返回为 `强化攻击力5/5)`（N1）、`强化攻击6/5)`（N3/SN2）、`强化攻击力(6/5)`（N4/SN4）、`强化攻击力(6/5)`（SN5）等近似/错读文本；完整目标文字 `强化生命(1/5)` 跨状态误识别 **0/10**；`anyNegativeCrossStateTargetTextHit=false`。
+- **跨状态与 B 坐标交叉检查**：`anyCrossStateFalseHit=false`；由于 12/12 正样本均未完整识别目标文字，正样本目标文字 OCR bounds 交叉检查适用数 `0/12`，`bHitInsideAnyTargetOcrBounds` 全为 `null`（`positiveSamplesTargetMissingForBCoordinateCheckCount=12`）；未修改 B Helper/阈值/区域/偏移，未在本阶段重新执行 `buttonTools.find()`。
+- **语义判断**：虽然 OCR 没有任何跨状态误识别（负样本目标文字 0/10），但正样本目标文字完整识别 0/12、负样本领取前文字完整识别 4/10，说明当前第一代 MLKitOCR 全图默认识别返回对 ROI 内小字存在缺字/字形误读，**不满足任务书定义的语义确认 PASS 条件**。按任务书枚举与“原样记录、不拼接、不自动补救”原则，脚本输出 `OCR_TARGET_TEXT_MISSED`；应提交 ChatGPT 复核并由架构层决定下一步（例如是否接受近似识别/调整 ROI/OCR 方案，均须新任务书授权），本阶段不擅自重试或改生产/Helper。
+
+### 58.2 验证集、固定参数与 API 链
+
+- **验证集**：复用 Phase 3.4.49 的 16 张（N1–N5、P1–P11）与 Phase 3.4.50 的 6 张辅助完整帧（SN1–SN5、SP1），共 22 张唯一 SHA（12 正 + 10 负）；`unique_sha_count=22, duplicate_sha_groups=[], duplicates_skipped_count=0`；全为已归档原始完整 PNG、全部 720×1280；未裁剪、未缩放、未重压缩、未修改；**22 张不是 22 个独立设备状态样本**（同执行/同设备状态的连续帧/辅助帧仍存在）。
+- **OCR API 链**：脚本仅 `let ocrTools=require("./ocr.js")`；全局无参数 `ocrTools.create()` 一次；同一张 `images.read()` 得到的 720×1280 `Image` 整幅作为单参数传入 `ocrSession.detect(img)`；最终 `ocrSession.release()` 一次；未传任何 options，未用 `$ocr` PaddleOCR、Node API 或第二代引擎；未 `images.clip`/`images.save`。
+- **ROI 与文字规则**：固定 ROI = `[540,155,150,40]`（x 540..690，y 155..195）；只统计 bounds 与 ROI 有正面积相交的 OCR 项；目标文字为领取后 `强化生命(1/5)`、领取前 `强化攻击力(5/5)`；要求单个 OCR item 原始 `text` 精确相等，不拼接多个项、不做空白/全半角规范化。
+- **静态扫描**：临时脚本 `40542 bytes`，SHA-256 `a08df735ad15704ef5d623f46d8899c5f312c1e0bc24cc76739a2a753e1ed1fa`；`ocrTools.create()` 1、`ocrSession.detect(img)` 1、`ocrSession.release()` 1、`images.read(` 1、`img.recycle(` 1；`buttonTools.find(` 0、`buttonTools.click(` 0、`inputTools(` 0、`captureScreenOnce(` 0、`ensureScreenCapture(` 0、`images.save(` 0、`images.clip(` 0、`findMultiColors(` 0、`detectsMultiColors(` 0、`findImage(` 0、`$ocr` 0、Node API 0；`let=85, const=0, var=0`；`STATIC_CONTRACT_OK=true`。
+
+### 58.3 逐张 OCR 结果（完整 OCR 原始项及 745 项文本/置信度/bounds 已存证据 JSON）
+
+| 序 | 样本 | 类型 | 来源/执行ID | 全图OCR项数 | ROI项数 | ROI OCR原始text/confidence/bounds | 完整目标(强化生命1/5) | 完整领取前(强化攻击力5/5) | 正样本B坐标落入目标OCR bounds |
+|---:|---|---|---|---:|---:|---|---|---|---|
+| 1 | N1 | 负/领取前 | 3.4.49/3.4.40/exec16 | 34 | 1 | `强化攻击力5/5)` (conf 0.512153, bounds [533,159,692,188]) | false | false | N/A(负) |
+| 2 | N2 | 负/领取前 | 3.4.49/3.4.40/exec16 | 33 | 1 | `强化攻击力(5/5)` (conf 0.592969, bounds [534,162,692,187]) | false | true | N/A(负) |
+| 3 | N3 | 负/领取前 | 3.4.49/3.4.40/exec16 | 32 | 1 | `强化攻击6/5)` (conf 0.532227, bounds [534,159,692,190]) | false | false | N/A(负) |
+| 4 | N4 | 负/领取前 | 3.4.49/3.4.40.2/exec18 | 35 | 1 | `强化攻击力(6/5)` (conf 0.412109, bounds [534,159,691,189]) | false | false | N/A(负) |
+| 5 | N5 | 负/领取前 | 3.4.49/3.4.40.3/exec19 | 37 | 1 | `强化攻击力(5/5)` (conf 0.623438, bounds [534,162,692,189]) | false | true | N/A(负) |
+| 6 | SN1 | 负/领取前 | 3.4.50/3.4.40/exec16 | 36 | 1 | `强化攻击力(5/5)` (conf 0.694141, bounds [534,163,692,186]) | false | true | N/A(负) |
+| 7 | SN2 | 负/领取前 | 3.4.50/3.4.40/exec16 | 35 | 1 | `强化攻击6/5)` (conf 0.415527, bounds [534,158,692,189]) | false | false | N/A(负) |
+| 8 | SN3 | 负/领取前 | 3.4.50/3.4.40.2/exec18 | 33 | 1 | `强化攻击力(5/5)` (conf 0.621094, bounds [534,163,691,187]) | false | true | N/A(负) |
+| 9 | SN4 | 负/领取前 | 3.4.50/3.4.40.2/exec18 | 37 | 1 | `强化攻击力(6/5)` (conf 0.496094, bounds [534,160,692,189]) | false | false | N/A(负) |
+| 10 | SN5 | 负/领取前 | 3.4.50/3.4.40.3/exec19 | 33 | 1 | `强化攻击力(6/5)` (conf 0.432422, bounds [533,159,692,188]) | false | false | N/A(负) |
+| 11 | P1 | 正/领取后 | 3.4.49/3.4.40.3/exec19 | 33 | 1 | `强化生命5)` (conf 0.608724, bounds [535,159,686,190]) | false | false | null(无完整目标文字) |
+| 12 | P2 | 正/领取后 | 3.4.49/3.4.45/exec22 | 33 | 1 | `强化生命5)` (conf 0.670573, bounds [548,162,677,187]) | false | false | null(无完整目标文字) |
+| 13 | P3 | 正/领取后 | 3.4.49/3.4.45/exec22 | 35 | 1 | `强化生命5)` (conf 0.653646, bounds [536,160,687,190]) | false | false | null(无完整目标文字) |
+| 14 | P4 | 正/领取后 | 3.4.49/3.4.45/exec22 | 34 | 1 | `强化生命s)` (conf 0.606771, bounds [548,162,677,187]) | false | false | null(无完整目标文字) |
+| 15 | P5 | 正/领取后 | 3.4.49/3.4.46/exec23 | 33 | 1 | `强化生命s)` (conf 0.666016, bounds [548,162,678,187]) | false | false | null(无完整目标文字) |
+| 16 | P6 | 正/领取后 | 3.4.49/3.4.47/exec24 | 35 | 1 | `强化生命s)` (conf 0.684245, bounds [537,160,686,188]) | false | false | null(无完整目标文字) |
+| 17 | P7 | 正/领取后 | 3.4.49/3.4.47/exec24 | 33 | 1 | `强化生命s)` (conf 0.684245, bounds [537,160,686,188]) | false | false | null(无完整目标文字) |
+| 18 | P8 | 正/领取后 | 3.4.49/3.4.47/exec24 | 32 | 1 | `强化生命5)` (conf 0.700521, bounds [548,163,678,187]) | false | false | null(无完整目标文字) |
+| 19 | P9 | 正/领取后 | 3.4.49/3.4.48/exec25 | 33 | 1 | `强化生命s)` (conf 0.660156, bounds [548,163,678,186]) | false | false | null(无完整目标文字) |
+| 20 | P10 | 正/领取后 | 3.4.49/3.4.48/exec25 | 33 | 1 | `强化生命s)` (conf 0.592448, bounds [548,162,677,187]) | false | false | null(无完整目标文字) |
+| 21 | P11 | 正/领取后 | 3.4.49/3.4.48/exec25 | 34 | 1 | `强化生命E)` (conf 0.585286, bounds [535,159,685,189]) | false | false | null(无完整目标文字) |
+| 22 | SP1 | 正/领取后 | 3.4.50/3.4.40.3/exec19 | 32 | 1 | `强化生命5)` (conf 0.686198, bounds [536,159,686,189]) | false | false | null(无完整目标文字) |
+
+- 表中 `null(无完整目标文字)` 表示正样本没有精确目标文字项，按任务书只对目标文字 OCR bounds 做 B 坐标交叉检查，因此不可判定；不是把近似文本当目标 bounds。B 归档命中固定坐标仍为 `(611,176)`（Phase 3.4.49 P1–P11 与 Phase 3.4.50 SP1 均如此；负样本归档 B 均 `found=false`）。
+
+### 58.4 资源释放与安全计数
+
+- OCR 会话：`create` 调用 1/成功 1；`release` 调用 1/成功 1；`detect` 调用 22/成功 22/异常 0。
+- 图片：`images.read` 调用 22/成功 22；`img.recycle` 调用 22/成功 22；`ocrItemsRead=745`、`ocrItemsReadableOk=745`；`errors=[]`。
+- 禁止项均为 0：`buttonToolsFindCalls=0`（本阶段不重验 B）、`buttonToolsClickCalls=0`、`inputToolsCalls=0`、`findMultiColorsDirectCalls=0`、`detectsMultiColorsCalls=0`、`findImageCalls=0`、`imagesSaveCalls=0`、`imagesClipCalls=0`、`ensureScreenCaptureCalls=0`、`captureScreenOnceCalls=0`、`extraScreenshots=0`、`builtinDollarOcrCalls=0`、`nodeApiCalls=0`、`secondGenEngineCalls=0`、`adbInputCalls=0`、`autoRetry=0`、`gameClickOrInput=0`、`imageResizeOrModifyCalls=0`、`productionCodeModified=0`、`mainJsExecuted=0`、`zipCreated=0`。
+- 游戏状态未触碰；未启动/切换/停止游戏，未截图，未 ADB input/点击，未改 7 个生产文件。
+
+### 58.5 设备执行、门禁、清理与编排超时披露
+
+- **有效设备执行**：MCP `run_file` executionId=29（scriptExecutionId=29，engine=rhino，status=finished，durationMs=207933，waited=true，waitMs=290000，consoleCount=27，consoleTruncated=false，resultReported=false），结构化结果从 console `[P3451] STRUCTURED_RESULT=` 完整切出解析；`structured-result.json` 488789 bytes。
+- **执行前后门禁**：`3.4.51-pre` `gate_pass=true`；`3.4.51-post` `gate_pass=true`；七生产文件执行前后 SHA-256 全部匹配预期（main.js `2b17f196...f2bad`、app.js `b5a9c3b4...38d38`、auto.js `4087e166...3bb1b`、image.js `dde0d61c...a04`、button.js `3de4a094...50079`、input.js `1f6ba564...52d8`、ocr.js `5af60ad1...4c42`）；pre/post 均核对 `main.js` 锁 `REAL_CLICK_ONCE_AUTHORIZED=false` 1处/true 0处、`PREFLIGHT_ONLY=true` 1处/false 0处、`inputTools(` 1处，topResumedActivity 仍为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405`，Bot.js 与 AutoJs6 Enabled+Bound；pre 门禁另核对 Bot.js 1.0.5/10005、wm size 720×1280（post脚本复核键不含版本/wm，离线OCR不改变版本/窗口）；MCP `engines op=list` 执行前 `count=0`、执行后 `count=0`。
+- **临时副本与清理**：6 张补充完整帧（SN1–SN5、SP1）从 host 历史原图 `adb push` 为 `phase3451-sup-*` 临时设备副本并逐张核对设备端 bytes/SHA 与归档完全一致（6/6）；临时脚本推送设备端 bytes/SHA 与本地一致（40542 bytes，`a08df735...1ed1fa`）。执行后设备端临时脚本 + 6 张补充副本全部 `rm -f` 并逐个复查 `NOT_FOUND`（7/7，见证据 JSON `delete_check_lines`）；原设备端 16 张历史 PNG 逐张 SHA-256 复核仍与归档一致（16/16 未触碰）。
+- **编排超时披露（不隐瞒）**：首次调用 MCP `run_file` 时参数 `timeoutMs=180000` 短于 22 张全图 MLKitOCR 实际耗时（~200s），外层返回 executionId=28 `status="running", waited=true, waitMs=180000, consoleCount=20, consoleTruncated=false`，只捕获到开始、OCR_SESSION_CREATED 与 N1–N5/SN1–SN5/P1–P8 的样本日志（至 P8），未返回完整 `STRUCTURED_RESULT`；随后只读轮询 `engines op=list` 确认已无运行引擎（`count=0`）。该 executionId=28 为纯离线历史 PNG 读取+OCR、无点击/输入/截图/生产修改；**不是 OCR/图片读取/释放异常，也未用其部分日志作结论**。随后保留 attempt1 证据文件，以 executionId=29、`timeoutMs=300000` 完整执行一次并取得 22/22 完成结果；本报告/JSON 所有最终统计与逐项数据均只来自 executionId=29。此披露供 ChatGPT 复核评估：最终有效执行内 22 张唯一 SHA 各处理一次，但设备上因编排等待超时实际发生过两次离线 OCR 运行（attempt28 未取得最终结构化结果、attempt29 为唯一有效证据执行）。
+
+### 58.6 归档范围与结论
+
+- **归档范围**：仅修改本报告追加第58节与证据 JSON 新增 key `phase_3451_b_candidate_ocr_semantic_historical_cross_validation`；旧 45 个 `phase_*` 对象逐字段不变 → 新总数 46；`revision=3.4.51`；七生产文件未改；未提交临时脚本、静态扫描 JSON、PNG 副本、inventory 临时脚本或 ZIP；证据 JSON 保留 22 张核对清单（bytes/SHA/来源/执行ID）、每张完整 OCR 原始项（共 745 项 text/confidence/bounds/ROI 标记）、逐张文字检查、B 坐标交叉检查、OCR 会话/图片释放计数、安全计数、门禁与清理结果。
+- **边界**：本阶段仅验证历史完整 PNG 的 MLKitOCR 全图返回在固定 ROI 的原样文本是否语义完整；不验证实时 OCR、不验证裁剪图、不证明 B 与 OCR 的语义等价、不修改生产 Helper；`OCR_TARGET_TEXT_MISSED` 不授权点击/输入/领奖/强化/模板集成。
+- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
