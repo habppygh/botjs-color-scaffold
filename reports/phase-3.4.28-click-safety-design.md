@@ -2468,3 +2468,45 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 - 历史核验：新增前已有 22 个 `phase_*` 对象，规范化 SHA-256 `22a26b27a34957c7a146164cbb65433171aa7c98cf6d46626d09b6ed935a14e3`；逐对象比对确认历史阶段对象内容全部未变。
 - **最终 HEAD / Compare**：见本次交付回报（基线 `a19837e`，预期 Compare 仅含上述报告与 JSON 两个文件）。
 - **结论**：Phase 3.4.31 只读 OCR + 多点找色联合验证完成；OCR 命中“放置奖励”，找色找到“获得额外奖励”按钮坐标 `(231,917)`；全程零点击、零游戏输入、零重试，资源释放与安全门禁均正常。等待 ChatGPT 复核后再单独审批真实点击。
+
+
+---
+
+## 34. Phase 3.4.32 获得额外奖励按钮单次真实点击验证（成功，点击后进入“额外奖励”弹窗）
+
+### 34.1 基线与安全门禁
+
+- **基线 HEAD**：`deda929f913a2f12e8f485aedd05b1cd2cea87b9`（Phase 3.4.31 只读联合验证 PASS）。
+- **执行前后门禁**：工作区 `p3432/pre_gate_3432.ps1`、`p3432/post_gate_3432.ps1`；原始结果 `p3432/pre-gate-result.json`、`p3432/post-gate-result.json`，两次均 `gate_pass=true`、七文件 SHA-256 全部匹配；ADB 只读确认执行前 `topResumedActivity=com.ninestudio.qycs.cn/com.cocos.game.AppActivity`。
+- 七文件哈希（前后一致）：main.js `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`；app.js `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38`；auto.js `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b`；image.js `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04`；button.js `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079`；input.js `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8`；ocr.js `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42`。
+- **安全锁**：main.js `REAL_CLICK_ONCE_AUTHORIZED=false` 1 处、`=true` 0 处；`PREFLIGHT_ONLY=true` 1 处、`=false` 0 处；`inputTools(` 1 处；唯一比较表达式 `if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true)` 不计为赋值。未修改任何生产文件；`main.js` run_file=0。
+- **临时 Rhino 脚本**：`/storage/emulated/0/botjs/mcp/phase-3432-reward-single-click.js`（工作区副本 `p3432/phase-3432-reward-single-click.js`）；仅执行一次，执行后已从设备目录删除，未提交 GitHub。
+
+### 34.2 唯一一次执行与点击前目标确认
+
+- **MCP 调用**：`engines op=run_file path=/storage/emulated/0/botjs/mcp/phase-3432-reward-single-click.js timeoutMs=120000`；恰好 1 次；`executionId=6`、`scriptExecutionId=6`、`status=finished`、`durationMs=13145`、无异常；原始响应 `p3432/main-run-response.json`。
+- **点击前流程**：确认 `packageBefore=com.ninestudio.qycs.cn`（脚本内 activity 读数为 `com.android.systemui.media.MediaProjectionPermissionActivity`，ADB dumpsys 显示游戏 `AppActivity` 为 topResumedActivity）→ 被动等待 `5000ms` → `imageTools.ensureScreenCapture()` 返回 `true`（系统截屏授权由现有 `auto.js` 自动点击“立即开始”，属系统授权、不是游戏输入；授权后复查通过）→ `imageTools.captureScreenOnce()` 一次 → 720×1280 → `images.save()` 保存点击前截图 → 同图 OCR → 同图 `buttonTools.find()` → 释放 OCR 资源 → 执行唯一一次点击。
+- **点击前截图**：`p3432/reward-before.png`（设备 `/storage/emulated/0/botjs/mcp/reward-before.png`），720×1280、312348 bytes；原始 captureScreenOnce 图像未 recycle、未修改。画面为“放置奖励”弹窗（收集24分钟、金币4.75A、2件物品，底部左侧青绿色“获得额外奖励”和右侧绿色“确定”）。
+- **OCR 原始结果**：`images.clip(beforeCaptured, 290, 290, 140, 50)` → `ocrTools.create()` → `detect(crop)` 一次，数组长度 1；`text="放置奖励"`、`confidence=0.724609375`、`bounds(local)={left:7,top:16,right:132,bottom:44}`、`boundsScreen={left:297,top:306,right:422,bottom:334}`；关键词命中 `true`（同时包含“放置”“奖励”）。
+- **Helper 原始字符串未修改**：`"#2a3d3e",[[0,1,"#2a3e40"],[-88,-33,"#82fede"],[86,-27,"#48e0c6"],[87,21,"#3ad4b6"],[-98,23,"#3ad4b6"],[-89,9,"#25a8b2"],[-72,33,"#114576"],[-25,29,"#3ad4b6"],[52,38,"#114576"]],{region:[117,859,228,110],threshold:[26]}`。
+- **解析结果**：`firstColor="#2a3d3e"`；`colors=[[0,1,"#2a3e40"],[-88,-33,"#82fede"],[86,-27,"#48e0c6"],[87,21,"#3ad4b6"],[-98,23,"#3ad4b6"],[-89,9,"#25a8b2"],[-72,33,"#114576"],[-25,29,"#3ad4b6"],[52,38,"#114576"]]`；`region=[117,859,228,110]`；`threshold=26`；`meta={"format":"autojs"}`；无解析异常。
+- **找色返回**：`buttonTools.find(beforeCaptured, raw_helper)` 一次只读；`found=true`、`clicked=false`、`x=231`、`y=917`、`point={"x":231.0,"y":917.0}`、无异常；与要求严格相等。坐标对应左侧青绿色“获得额外奖励”按钮，不是右侧“确定”。
+- **资源释放（点击前）**：`crop.recycle()` → `RELEASED_OK`；`ocrSession.release()` → `RELEASED_OK`；`releaseErrors=[]`。
+
+### 34.3 唯一点击授权执行与点击后观察
+
+- **点击目标**：左侧青绿色“获得额外奖励”按钮（约 x=120..341、y=875..960），授权坐标 `(231,917)`。
+- **点击执行**：`clickAttempted` 初始 `false`，发起调用前立即置 `true`；仅调用一次 `inputTools(231, 917)`；`clickCallCount=1`；返回值 `true`；异常 `null`；无重试、无补点、无二次点击、未使用 `buttonTools.click()`、无其他游戏输入、无 ADB input。
+- **点击后观察**：固定被动等待 `5000ms` → `imageTools.captureScreenOnce()` 一次 → 720×1280 → `images.save()` 保存点击后截图；原始 captureScreenOnce 图像未 recycle。
+- **点击后截图**：`p3432/reward-after.png`（设备 `/storage/emulated/0/botjs/mcp/reward-after.png`），720×1280、338161 bytes。
+- **点击后界面实际状态**：已从“放置奖励”弹窗切换为新弹窗 **“额外奖励”**（青绿色标题栏），显示金币 `71.28A`、8 件物品（锤/锣/弩/斧/剑等图标，数量分别为 4/6/12/4/4/5/2/4），下方为青绿色“免费”按钮和底部红色关闭按钮（白色 X）。未点击“免费”或关闭按钮，未做任何后续游戏操作。
+- **前后截图差异**：平均绝对 RGB 差 `MAE=28.072`；差异>20 像素比例 `0.4214`；`identical=false`；界面显著变化，确认点击被游戏响应。
+- **前后台 package/activity**：脚本内前后 `currentPackage()` 均为 `com.ninestudio.qycs.cn`；脚本内 `currentActivity()` 前后均为 `com.android.systemui.media.MediaProjectionPermissionActivity`（截屏授权媒体投影窗口存在期间读数）；执行后 ADB 只读 `dumpsys activity activities` 显示 `topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}`。
+
+### 34.4 历史记录修正与交付
+
+- **Phase 3.4.31 历史记录修正**：按本阶段任务书，仅将 `phase_3431_reward_dialog_ocr_color_readonly_preflight.final_head` 的占位文字补正为 `deda929f913a2f12e8f485aedd05b1cd2cea87b9`；该对象其他字段未变，其他 22 个历史阶段对象均未修改。
+- **仅修改两个既有文件**：`reports/phase-3.4.28-click-safety-design.md`（新增本节）、`evidence/phase-3.4.28-click-safety-design.json`（新增 `phase_3432_reward_extra_button_single_click` 并补正 3.4.31 `final_head`）。
+- **最终 HEAD / Compare**：见本次交付回报（基线 `deda929`，预期 Compare 仅含上述报告与 JSON 两个文件）。
+- **计数**：run_file=1（仅临时脚本）、main.js run_file=0；游戏输入=1、点击=1（授权单次）、重试=0、补点=0；系统截屏授权由 auto.js 处理，不计为游戏输入。
+- **结论**：Phase 3.4.32 安全门禁通过，OCR 命中“放置奖励”，原始 Helper 找色严格命中 `(231,917)` 且 `clicked=false`；授权单次点击 `inputTools(231,917)` 返回 `true`，点击后固定等待 5 秒截图显示已进入“额外奖励”弹窗（金币 71.28A、8 件物品、“免费”按钮、红色关闭按钮）。等待 ChatGPT 复核并决定下一阶段；本阶段通过不自动批准第二次点击。

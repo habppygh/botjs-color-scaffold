@@ -1,12 +1,12 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.31",
-  "revision_name": "放置奖励弹窗 OCR + 多点找色只读联合验证",
-  "previous_revision": "3.4.30",
-  "previous_revision_name": "登录后加载完成状态只读确认",
+  "revision": "3.4.32",
+  "revision_name": "获得额外奖励按钮单次真实点击验证",
+  "previous_revision": "3.4.31",
+  "previous_revision_name": "放置奖励弹窗 OCR + 多点找色只读联合验证",
   "previous_status": "PASS",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "REWARD_DIALOG_OCR_AND_COLOR_READONLY_VERIFIED",
+  "status": "REWARD_EXTRA_BUTTON_SINGLE_CLICK_VERIFIED",
   "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T11:50:38+08:00",
+  "generated_at": "2027-01-02T11:54:36+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -4679,7 +4679,7 @@
     "name": "放置奖励弹窗 OCR + 多点找色只读联合验证",
     "status": "REWARD_DIALOG_OCR_AND_COLOR_READONLY_VERIFIED",
     "baseline_head": "a19837ece5cd8145422d5e409e3f6ee967b6b1d5",
-    "final_head": "本阶段报告与证据 JSON 更新随本阶段交付提交入库（提交后最终 HEAD 与 Compare 见交付回报）",
+    "final_head": "deda929f913a2f12e8f485aedd05b1cd2cea87b9",
     "compare_expected_files": [
       "reports/phase-3.4.28-click-safety-design.md",
       "evidence/phase-3.4.28-click-safety-design.json"
@@ -4945,5 +4945,342 @@
       "note": "仅新增本阶段对象；历史阶段对象内容未改动，顶层 revision 元数据随阶段更新。"
     },
     "note": "Phase 3.4.31 只读联合验证完成：OCR 在 [290,290,140,50] 命中“放置奖励”（confidence 0.724609375）；同一截图多点找色在 [117,859,228,110] threshold 26 找到 (231,917)，对应左侧“获得额外奖励”按钮。全程未点击、无游戏输入、无重试；临时诊断脚本已从设备清理，不提交 GitHub；仅报告与 JSON 两个文件变更。"
+  },
+  "phase_3432_reward_extra_button_single_click": {
+    "phase": "3.4.32",
+    "name": "获得额外奖励按钮单次真实点击验证",
+    "status": "REWARD_EXTRA_BUTTON_SINGLE_CLICK_VERIFIED",
+    "baseline_head": "deda929f913a2f12e8f485aedd05b1cd2cea87b9",
+    "final_head": "本阶段报告与证据 JSON 更新随本阶段交付提交入库（提交后最终 HEAD 与 Compare 见交付回报）",
+    "compare_expected_files": [
+      "reports/phase-3.4.28-click-safety-design.md",
+      "evidence/phase-3.4.28-click-safety-design.json"
+    ],
+    "authorization_scope": {
+      "game_click_authorized": true,
+      "authorized_click_count": 1,
+      "authorized_target_text": "获得额外奖励",
+      "authorized_coordinates": [
+        231,
+        917
+      ],
+      "other_game_input_authorized": false,
+      "production_files_modified": false,
+      "temporary_script_run_count": 1,
+      "main_js_run_file_count": 0,
+      "game_input_count": 1,
+      "game_click_count": 1,
+      "retry_count": 0,
+      "adb_input_used": false,
+      "temporary_script_removed_after_run": true,
+      "temporary_script_committed_to_github": false
+    },
+    "gate": {
+      "pre": {
+        "workspace": "p3432/pre-gate-result.json",
+        "gate_pass": true,
+        "all_seven_match": true,
+        "lock_check": {
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+          "assignment_PREFLIGHT_ONLY_true_count": 1,
+          "assignment_PREFLIGHT_ONLY_false_count": 0,
+          "inputTools_call_count": 1,
+          "comparison_not_equal_lines": [
+            "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+          ]
+        },
+        "foreground_check": {
+          "top_resumed_activity": "ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+          "package": "com.ninestudio.qycs.cn",
+          "pass": true
+        }
+      },
+      "post": {
+        "workspace": "p3432/post-gate-result.json",
+        "gate_pass": true,
+        "all_seven_match": true,
+        "lock_check": {
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_false_count": 1,
+          "assignment_REAL_CLICK_ONCE_AUTHORIZED_true_count": 0,
+          "assignment_PREFLIGHT_ONLY_true_count": 1,
+          "assignment_PREFLIGHT_ONLY_false_count": 0,
+          "inputTools_call_count": 1,
+          "comparison_not_equal_lines": [
+            "    if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {"
+          ]
+        }
+      },
+      "seven_files_sha256_before": {
+        "main.js": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+        "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+        "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      },
+      "seven_files_sha256_after": {
+        "main.js": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+        "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+        "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      },
+      "all_seven_unchanged": true
+    },
+    "execution": {
+      "engine": "rhino",
+      "op": "run_file",
+      "path": "/storage/emulated/0/botjs/mcp/phase-3432-reward-single-click.js",
+      "script_name": "phase-3432-reward-single-click.js",
+      "temp_script_workspace": "p3432/phase-3432-reward-single-click.js",
+      "temp_script_device_removed": true,
+      "temp_script_committed_to_github": false,
+      "executionId": 6,
+      "scriptExecutionId": 6,
+      "durationMs": 13145,
+      "status": "finished",
+      "exception": null,
+      "raw_response_workspace": "p3432/main-run-response.json"
+    },
+    "runtime_sequence": {
+      "wait_before_ms": 5000,
+      "permission_gate": "imageTools.ensureScreenCapture() -> true；系统截屏授权弹窗由现有 auto.js 自动点击“立即开始”（系统授权，不是游戏输入；授权后复查通过）",
+      "before_capture": "imageTools.captureScreenOnce() 一次，720x1280；images.save 保存前截图",
+      "ocr": "images.clip(captured,290,290,140,50) + ocrTools.create() + detect(crop) 一次",
+      "find_color": "同一张前截图上 buttonTools.find(beforeCaptured, raw_helper) 一次只读",
+      "release_before_click": "crop.recycle() 与 ocrSession.release() 均成功、releaseErrors=[]",
+      "click": "严格门禁通过后 inputTools(231,917) 恰好一次；clickReturn=true；无重试、无补点、无二次点击",
+      "wait_after_ms": 5000,
+      "after_capture": "固定等待5000ms后 imageTools.captureScreenOnce() 一次，720x1280；images.save 保存后截图",
+      "final_status": "REWARD_SINGLE_CLICK_DONE_CLICK_RETURNED_TRUE"
+    },
+    "before": {
+      "screenshot_device_path": "/storage/emulated/0/botjs/mcp/reward-before.png",
+      "screenshot_workspace": "p3432/reward-before.png",
+      "size": [
+        720,
+        1280
+      ],
+      "bytes": 312348,
+      "save_result": true,
+      "original_capture_recycled": false,
+      "visual": "点击前为游戏内“放置奖励”弹窗：收集24分钟、金币4.75A、2件物品，底部左侧青绿色“获得额外奖励”按钮与右侧绿色“确定”按钮均可见。原始截图未修改。"
+    },
+    "ocr": {
+      "region_top_left": [
+        290,
+        290
+      ],
+      "region_bottom_right": [
+        430,
+        340
+      ],
+      "images_clip_args": [
+        290,
+        290,
+        140,
+        50
+      ],
+      "crop_origin_screen": [
+        290,
+        290
+      ],
+      "api": "ocrTools.create() -> ocrSession.detect(crop) 一次",
+      "attempted": true,
+      "raw_results": [
+        {
+          "index": 0,
+          "text": "放置奖励",
+          "confidence": 0.724609375,
+          "bounds": {
+            "left": 7,
+            "top": 16,
+            "right": 132,
+            "bottom": 44
+          }
+        }
+      ],
+      "result_count": 1,
+      "bounds_screen": {
+        "left": 297,
+        "top": 306,
+        "right": 422,
+        "bottom": 334
+      },
+      "keyword_hit": true,
+      "matched_keywords": [
+        "放置",
+        "奖励"
+      ],
+      "error": null,
+      "note": "OCR 原样记录，未修改或补全；关键词命中是点击前置门禁之一。"
+    },
+    "helper": {
+      "raw_string": "\"#2a3d3e\",[[0,1,\"#2a3e40\"],[-88,-33,\"#82fede\"],[86,-27,\"#48e0c6\"],[87,21,\"#3ad4b6\"],[-98,23,\"#3ad4b6\"],[-89,9,\"#25a8b2\"],[-72,33,\"#114576\"],[-25,29,\"#3ad4b6\"],[52,38,\"#114576\"]],{region:[117,859,228,110],threshold:[26]}",
+      "parse_api": "imageTools.parseHelperFormat(raw_helper)；buttonTools.find 内部复用同一解析",
+      "parse_error": null,
+      "parsed": {
+        "firstColor": "#2a3d3e",
+        "colors": [
+          [
+            0,
+            1,
+            "#2a3e40"
+          ],
+          [
+            -88,
+            -33,
+            "#82fede"
+          ],
+          [
+            86,
+            -27,
+            "#48e0c6"
+          ],
+          [
+            87,
+            21,
+            "#3ad4b6"
+          ],
+          [
+            -98,
+            23,
+            "#3ad4b6"
+          ],
+          [
+            -89,
+            9,
+            "#25a8b2"
+          ],
+          [
+            -72,
+            33,
+            "#114576"
+          ],
+          [
+            -25,
+            29,
+            "#3ad4b6"
+          ],
+          [
+            52,
+            38,
+            "#114576"
+          ]
+        ],
+        "region": [
+          117,
+          859,
+          228,
+          110
+        ],
+        "threshold": 26,
+        "meta": {
+          "format": "autojs"
+        }
+      }
+    },
+    "find_color": {
+      "api": "buttonTools.find(beforeCaptured, raw_helper) 一次只读，非点击接口",
+      "attempted": true,
+      "found": true,
+      "clicked": false,
+      "x": 231,
+      "y": 917,
+      "point": {
+        "x": 231.0,
+        "y": 917.0
+      },
+      "error": null,
+      "expected_exact": {
+        "found": true,
+        "clicked": false,
+        "x": 231,
+        "y": 917
+      },
+      "exact_match": true,
+      "threshold_log": "原始 threshold: 26, 实际 threshold: 26",
+      "target_visual_confirmation": "坐标 (231,917) 位于左侧青绿色“获得额外奖励”按钮内，不是右侧“确定”按钮。"
+    },
+    "click": {
+      "target_text": "获得额外奖励",
+      "target_visual_description": "左侧青绿色按钮，约 x=120..341、y=875..960",
+      "coordinates": [
+        231,
+        917
+      ],
+      "clickAttempted_initial": false,
+      "clickAttempted_set_true_immediately_before_call": true,
+      "clickAttempted": true,
+      "call_count": 1,
+      "api": "input.js 默认导出（内部 click(x,y)）",
+      "return_value": true,
+      "exception": null,
+      "retry_count": 0,
+      "supplementary_click_count": 0,
+      "other_game_input_count": 0,
+      "note": "仅调用一次；返回 true 后未再次点击或补点。系统截屏授权由 auto.js 自动处理，不属于游戏输入。"
+    },
+    "after": {
+      "screenshot_device_path": "/storage/emulated/0/botjs/mcp/reward-after.png",
+      "screenshot_workspace": "p3432/reward-after.png",
+      "size": [
+        720,
+        1280
+      ],
+      "bytes": 338161,
+      "save_result": true,
+      "original_capture_recycled": false,
+      "visual": "点击后固定等待5000ms的截图：界面已切换为新弹窗“额外奖励”（青绿色标题栏），显示金币71.28A、8件物品（锤/锣/弩/斧/剑等，数量分别为4/6/12/4/4/5/2/4），下方青绿色“免费”按钮与底部红色关闭按钮（白色X）；未点击“免费”或关闭按钮，未做任何后续操作。"
+    },
+    "comparison": {
+      "before_workspace": "p3432/reward-before.png",
+      "after_workspace": "p3432/reward-after.png",
+      "size": [
+        720,
+        1280
+      ],
+      "bytes_before": 312348,
+      "bytes_after": 338161,
+      "mean_abs_diff_rgb": 28.072,
+      "changed_ratio_threshold20": 0.4214,
+      "identical": false,
+      "conclusion": "点击导致界面发生显著变化：从“放置奖励”弹窗切换为“额外奖励”弹窗并显示金币与8件物品及“免费”按钮，确认点击被游戏界面响应。"
+    },
+    "foreground_before": {
+      "package": "com.ninestudio.qycs.cn",
+      "activity": "com.android.systemui.media.MediaProjectionPermissionActivity",
+      "adb_top_resumed_activity": "ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+      "note": "脚本内 currentActivity 在截屏授权流程期间读到 MediaProjectionPermissionActivity；ADB 只读 dumpsys 在执行前确认游戏 AppActivity 为 topResumedActivity。"
+    },
+    "foreground_after": {
+      "package": "com.ninestudio.qycs.cn",
+      "activity": "com.android.systemui.media.MediaProjectionPermissionActivity",
+      "adb_top_resumed_activity": "ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}",
+      "note": "脚本内 currentActivity 在截屏授权媒体投影窗口存在时读到 MediaProjectionPermissionActivity；ADB 只读 dumpsys 在脚本结束后读到游戏 AppActivity 为 topResumedActivity；包名均为 com.ninestudio.qycs.cn。"
+    },
+    "release": {
+      "crop_recycle_status": "RELEASED_OK",
+      "ocr_session_release_status": "RELEASED_OK",
+      "errors": [],
+      "released_before_click": true,
+      "original_captures_recycled": false,
+      "note": "OCR crop 与 OCR session 在点击前释放成功且 errors=[]；点击前后原始 captureScreenOnce 截图按任务书未 recycle。"
+    },
+    "phase_3431_history_correction": {
+      "object": "phase_3431_reward_dialog_ocr_color_readonly_preflight",
+      "field": "final_head",
+      "old_value": "本阶段报告与证据 JSON 更新随本阶段交付提交入库（提交后最终 HEAD 与 Compare 见交付回报）",
+      "new_value": "deda929f913a2f12e8f485aedd05b1cd2cea87b9",
+      "other_fields_changed": false,
+      "other_historical_objects_changed": false,
+      "note": "按 Phase 3.4.32 任务书，仅将 Phase 3.4.31 JSON 对象的 final_head 占位文字补正为本阶段基线 HEAD；该对象其余字段及所有其他历史阶段对象均未修改。"
+    },
+    "historical_evidence_preserved": true,
+    "note": "Phase 3.4.32 完成：点击前 OCR 命中“放置奖励”，原始 Helper 找色找到 (231,917) 且 clicked=false；严格门禁通过后 inputTools(231,917) 恰好调用一次返回 true；固定等待5000ms后截图显示切换为“额外奖励”弹窗（金币71.28A、8件物品、免费按钮、红色X），前后截图 MAE 28.072、差值>20像素比例 0.4214、identical=false；无重试、无补点、无其他游戏输入；临时脚本执行一次后已从设备删除；生产文件与安全锁未变。"
   }
 }
