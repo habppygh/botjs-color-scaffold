@@ -1,0 +1,89 @@
+{
+  "phase": "3.4.82",
+  "baseline_head": "1869e030c2b657a371d829a25ff216d00dd8388a",
+  "mode": "READONLY_FINAL_REWARD_SCREEN_AND_CONFIRM_RISK_ASSESSMENT",
+  "steps_in_strict_order": [
+    {
+      "order": 1,
+      "action": "ADB devices",
+      "result": "127.0.0.1:16384 device online",
+      "evidence": "evidence/phase-3.4.82-adb-devices.txt",
+      "file_mtime_utc": "2027-01-02T16:57:21.9330887Z"
+    },
+    {
+      "order": 2,
+      "action": "dumpsys activity activities foreground query",
+      "result": "topResumedActivity=ActivityRecord{3c7e683 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t425}",
+      "evidence": "evidence/phase-3.4.82-foreground.txt",
+      "file_mtime_utc": "2027-01-02T16:57:22.3758758Z"
+    },
+    {
+      "order": 3,
+      "action": "MCP verify-agent engines op=list",
+      "result": "isError=false, count=0, executions=[]",
+      "evidence": [
+        "evidence/phase-3.4.82-mcp-list-raw.json",
+        "evidence/phase-3.4.82-mcp-list-structured.json"
+      ],
+      "file_mtime_utc": "2027-01-02T16:57:31.9625117Z"
+    },
+    {
+      "order": 4,
+      "action": "adb shell sha256sum on nine device JS files",
+      "result": "all nine hashes match expected values",
+      "evidence": "evidence/phase-3.4.82-device-hashes.txt",
+      "file_mtime_utc": "2027-01-02T16:57:40.7917900Z"
+    },
+    {
+      "order": 5,
+      "action": "one fresh ADB screencap + offline RapidOCR full-screen OCR",
+      "result": "720x1280, 551530 bytes, sha256 62b5c73313ecd75770bbcd016e28ffdf949bda7b360b94277ea31e97e10fb116, captured_at_utc 2027-01-02T16:57:51.802Z; OCR 29 items including exact 收到了奖励 / 71.28A / 确定",
+      "evidence": [
+        "evidence/phase-3.4.82-final-reward-screen.png",
+        "evidence/phase-3.4.82-final-reward-screen-capture.json",
+        "evidence/phase-3.4.82-final-reward-screen-ocr.json",
+        "evidence/phase-3.4.82-final-reward-screen-ocr-table.txt"
+      ]
+    },
+    {
+      "order": 6,
+      "action": "read-only pixel region analysis and historical comparison; offline OCR of archived 3.4.77 screenshots",
+      "result": "confirm green bbox [256,999,463,1073], bbox center (359,1036), pixels 12162 under historical rule g>=180 && g-r>=40 && g-b>=60; historical 3.4.77 measurement identical bbox/center/pixels; comparisons and risk table written",
+      "evidence": [
+        "evidence/phase-3.4.82-comparisons.json",
+        "evidence/phase-3.4.82-history-3477-ocr.json",
+        "evidence/phase-3.4.82-history-index-3477.json",
+        "evidence/phase-3.4.82-risk-assessment.json"
+      ]
+    }
+  ],
+  "counts": {
+    "real_game_input_count": 0,
+    "inputTools_call_count": 0,
+    "buttonTools_click_count": 0,
+    "adb_shell_input_count": 0,
+    "business_script_run_count": 0,
+    "deploy_count": 0,
+    "screenshot_permission_requests": 0,
+    "new_mcp_pairing_count": 0,
+    "mcp_engines_list_calls": 1,
+    "adb_readonly_shell_queries": 3,
+    "adb_readonly_screencaps": 1,
+    "offline_ocr_current_screen_runs": 1,
+    "offline_ocr_history_images": 4,
+    "pixel_analysis_runs": 1
+  },
+  "prohibited_actions_check": {
+    "confirm_button_clicked": false,
+    "other_game_controls_clicked": false,
+    "inputTools_used": false,
+    "buttonTools_click_used": false,
+    "adb_input_used": false,
+    "business_scripts_run": false,
+    "device_js_modified_or_deployed": false,
+    "screenshot_permission_requested": false,
+    "new_mcp_pairing_client_created": false,
+    "game_restarted_or_killed_or_data_cleared_or_scene_changed": false
+  },
+  "final_status": "FINAL_REWARD_SCREEN_CONFIRMED"
+}

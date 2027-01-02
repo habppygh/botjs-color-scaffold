@@ -1,0 +1,165 @@
+{
+  "files": {
+    "3.4.82_current": {
+      "path": "p3482/final-reward-screen.png",
+      "width": 720,
+      "height": 1280,
+      "bytes": 551530,
+      "sha256": "62b5c73313ecd75770bbcd016e28ffdf949bda7b360b94277ea31e97e10fb116"
+    },
+    "3.4.81_final": {
+      "path": "evidence/phase-3.4.81-post-run-final-confirmed.png",
+      "width": 720,
+      "height": 1280,
+      "bytes": 532177,
+      "sha256": "d4a84c605776f4674e81f88ed17474e3abb6da29310703536dd224ff0ba17d7d"
+    },
+    "3.4.77_pre_click": {
+      "path": "evidence/phase-3.4.77-pre-click-adb.png",
+      "width": 720,
+      "height": 1280,
+      "bytes": 530764,
+      "sha256": "02dc14ab8ebf89d1813338b4a291935786ce6b0b12ea9c0dccc5654a6c55f90b"
+    },
+    "3.4.77_after_click_1s": {
+      "path": "evidence/phase-3.4.77-after-click-1s.png",
+      "width": 720,
+      "height": 1280,
+      "bytes": 357772,
+      "sha256": "cb21da56cf957315c05479637160525fca8f3525c5dc62acacad49e4c9dab970"
+    },
+    "3.4.77_after_click_observed": {
+      "path": "evidence/phase-3.4.77-after-click-observed.png",
+      "width": 720,
+      "height": 1280,
+      "bytes": 345062,
+      "sha256": "a3561a97d9f08592fdf78df8fa2e9ce5559ead691317bb4cbe1b700d10464a33"
+    },
+    "3.4.77_final_state": {
+      "path": "evidence/phase-3.4.77-final-state.png",
+      "width": 720,
+      "height": 1280,
+      "bytes": 346359,
+      "sha256": "25ef8f76eaf2cd4dc167fb87e9c3fcfd4225727856893dc84c728f6e7713a1d0"
+    }
+  },
+  "green_confirm_mask": {
+    "3.4.82_current": {
+      "roi_inclusive": [
+        150,
+        930,
+        569,
+        1129
+      ],
+      "rule": "g>=180 && g-r>=40 && g-b>=60",
+      "pixels": 12162,
+      "bbox_inclusive": [
+        256,
+        999,
+        463,
+        1073
+      ],
+      "bbox_center": [
+        359,
+        1036
+      ]
+    },
+    "3.4.81_final": {
+      "roi_inclusive": [
+        150,
+        930,
+        569,
+        1129
+      ],
+      "rule": "g>=180 && g-r>=40 && g-b>=60",
+      "pixels": 12162,
+      "bbox_inclusive": [
+        256,
+        999,
+        463,
+        1073
+      ],
+      "bbox_center": [
+        359,
+        1036
+      ]
+    },
+    "3.4.77_pre_click": {
+      "roi_inclusive": [
+        150,
+        930,
+        569,
+        1129
+      ],
+      "rule": "g>=180 && g-r>=40 && g-b>=60",
+      "pixels": 12162,
+      "bbox_inclusive": [
+        256,
+        999,
+        463,
+        1073
+      ],
+      "bbox_center": [
+        359,
+        1036
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "a": "3.4.81_final",
+      "b": "3.4.82_current",
+      "width": 720,
+      "height": 1280,
+      "mae_rgb_channels_0_255": 4.22,
+      "changed_pixel_ratio_threshold_gt15_any_channel": 0.1882,
+      "changed_pixels": 173413
+    },
+    {
+      "a": "3.4.77_pre_click",
+      "b": "3.4.82_current",
+      "width": 720,
+      "height": 1280,
+      "mae_rgb_channels_0_255": 4.169,
+      "changed_pixel_ratio_threshold_gt15_any_channel": 0.1804,
+      "changed_pixels": 166251
+    },
+    {
+      "a": "3.4.77_pre_click",
+      "b": "3.4.77_after_click_1s",
+      "width": 720,
+      "height": 1280,
+      "mae_rgb_channels_0_255": 53.572,
+      "changed_pixel_ratio_threshold_gt15_any_channel": 0.5736,
+      "changed_pixels": 528673
+    },
+    {
+      "a": "3.4.77_after_click_1s",
+      "b": "3.4.77_after_click_observed",
+      "width": 720,
+      "height": 1280,
+      "mae_rgb_channels_0_255": 1.947,
+      "changed_pixel_ratio_threshold_gt15_any_channel": 0.0882,
+      "changed_pixels": 81275
+    },
+    {
+      "a": "3.4.77_after_click_observed",
+      "b": "3.4.77_final_state",
+      "width": 720,
+      "height": 1280,
+      "mae_rgb_channels_0_255": 1.589,
+      "changed_pixel_ratio_threshold_gt15_any_channel": 0.0702,
+      "changed_pixels": 64699
+    },
+    {
+      "a": "3.4.77_after_click_1s",
+      "b": "3.4.77_final_state",
+      "width": 720,
+      "height": 1280,
+      "mae_rgb_channels_0_255": 2.139,
+      "changed_pixel_ratio_threshold_gt15_any_channel": 0.098,
+      "changed_pixels": 90278
+    }
+  ],
+  "comparisons_note": "MAE 为 RGB 三通道 0-255 平均绝对差；changed 为任一通道差 >15 的像素占比。"
+}

@@ -1,0 +1,108 @@
+{
+  "phase": "3.4.82",
+  "target_button": "最终奖励结算画面绿色「确定」",
+  "current_ocr_confirm_bounds": [
+    330,
+    1020,
+    392,
+    1056
+  ],
+  "current_green_button_bbox_inclusive": [
+    256,
+    999,
+    463,
+    1073
+  ],
+  "current_green_button_bbox_center": [
+    359,
+    1036
+  ],
+  "current_green_button_pixels": 12162,
+  "current_green_button_pixel_rule": "g>=180 && g-r>=40 && g-b>=60 in x150..569 y930..1129",
+  "historical_click": {
+    "phase": "3.4.77",
+    "x": 359,
+    "y": 1036,
+    "inputTools_call_count": 1,
+    "inputTools_return": true,
+    "status": "CLICK_ONCE_RETURNED_TRUE"
+  },
+  "assessment_table": [
+    {
+      "question": "「确定」是否曾被成功点击？",
+      "answer": "YES",
+      "status": "PROVEN_BY_HISTORICAL_ARCHIVE",
+      "evidence": [
+        "evidence/phase-3.4.77-pre-click-adb.png",
+        "evidence/phase-3.4.77-button-measure.txt",
+        "evidence/phase-3.4.77-click-script.txt",
+        "evidence/phase-3.4.77-mcp-run-content.txt",
+        "evidence/phase-3.4.77-after-click-1s.png"
+      ],
+      "basis": "3.4.77 点击脚本唯一调用 inputTools(359,1036)，MCP 原始日志记录 [INPUT] 点击坐标 (359,1036) 与点击结果 true，status=CLICK_ONCE_RETURNED_TRUE；点击前截图为收到了奖励结算画面，绿色确定按钮历史测量 bbox [256,999,463,1073] 中心 (359,1036)；点击后约 1 秒截图结算层消失并显示放置奖励弹窗，证明点击实际生效。"
+    },
+    {
+      "question": "点击后是否关闭了结算画面？",
+      "answer": "YES",
+      "status": "PROVEN_BY_HISTORICAL_ARCHIVE",
+      "evidence": [
+        "evidence/phase-3.4.77-pre-click-adb.png",
+        "evidence/phase-3.4.77-after-click-1s.png",
+        "evidence/phase-3.4.82-comparisons.json"
+      ],
+      "basis": "点击前离线 OCR 含 收到了奖励 [279,220,442,256]、71.28A、确定；点击后 1 秒 OCR 无 收到了奖励/71.28A，转为 放置奖励/收集45分钟/8.91A/30分钟/下次额外领奖/确定；前后像素对比 MAE=53.572，变化比例=0.5736（528673 px）。"
+    },
+    {
+      "question": "点击后是否回到「放置奖励」弹窗？",
+      "answer": "YES",
+      "status": "OBSERVED_IN_HISTORICAL_SCREENSHOTS",
+      "evidence": [
+        "evidence/phase-3.4.77-after-click-1s.png",
+        "evidence/phase-3.4.77-after-click-observed.png",
+        "evidence/phase-3.4.77-final-state.png"
+      ],
+      "basis": "点击后 1 秒、约 26.2 秒及最终截图均显示「放置奖励」弹窗（收集45分钟、8.91A、5 件物品、左侧 30分钟/下次额外领奖、右侧绿色确定）。单凭截图无法区分该弹窗是原本压在结算层下方被露出，还是点击后新触发，但可见结果确为放置奖励弹窗且未再点击其确定。"
+    },
+    {
+      "question": "是否能证明点击只关闭界面？",
+      "answer": "CANNOT_PROVE",
+      "status": "UNKNOWN",
+      "evidence": [
+        "evidence/phase-3.4.77-after-click-1s.png",
+        "evidence/phase-3.4.77-mcp-run-content.txt"
+      ],
+      "basis": "历史档案只证明点击后结算层消失并显示放置奖励弹窗；没有内部状态埋点、服务器回包或对照实验，不能证明没有其他副作用，因此不能证明“只关闭界面”。"
+    },
+    {
+      "question": "是否能证明基础放置奖励已领取或未领取？",
+      "answer": "UNKNOWN",
+      "status": "UNKNOWN",
+      "evidence": [
+        "evidence/phase-3.4.77-after-click-1s.png",
+        "evidence/phase-3.4.77-final-state.png"
+      ],
+      "basis": "点击后放置奖励弹窗仍显示 45分钟/8.91A/5 物品、左侧灰色 30分钟/下次额外领奖、右侧绿色确定；只能确认弹窗处于该显示状态，无法据此证明底层基础放置奖励此前已领取、本次被领取或尚未领取。"
+    },
+    {
+      "question": "是否能证明资源、进度或其他游戏状态没有改变？",
+      "answer": "UNKNOWN",
+      "status": "UNKNOWN",
+      "evidence": [
+        "evidence/phase-3.4.77-pre-click-adb.png",
+        "evidence/phase-3.4.77-after-click-1s.png",
+        "evidence/phase-3.4.81-post-run-final-confirmed.png"
+      ],
+      "basis": "3.4.77 点击前后截图顶部金币肉眼均为约 4.57B、攻击力 168.55、生命 102，但仅有屏幕像素，无法覆盖全部资源/进度/服务器状态；3.4.82 当前截图顶部金币 OCR 为 4.72B，属于 3.4.81 领奖之后、本次未点击的既有状态；不能据此证明点击确定对资源、进度或其他状态无影响。"
+    }
+  ],
+  "overall_risk_conclusion": {
+    "known": "历史一次真实点击成功关闭最终奖励结算画面，并显示放置奖励弹窗；可见点击位置落在当前同一绿色确定按钮 bbox 内。",
+    "unknown": [
+      "是否仅关闭界面",
+      "基础放置奖励领取状态",
+      "全部资源/进度/隐藏状态是否不变",
+      "不同上下文或服务器状态下是否行为一致"
+    ],
+    "recommendation_for_future_decision": "如后续单独授权受控点击，应限定最多一次 inputTools、点击前新鲜截图/OCR/像素确认、点击后 1-2 秒截图对比并只读观察，不自动点击随后出现的放置奖励确定或其他控件；本次仅评估，不授权或执行点击。"
+  }
+}

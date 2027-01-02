@@ -1,9 +1,9 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.81",
-  "revision_name": "Phase 3.4.81 部署新版 flow-core.js 并单次续测 G2→G3（2 次受控点击，最终 FLOW_SUCCESS）",
-  "previous_revision": "3.4.80",
-  "previous_revision_name": "Phase 3.4.80 冷却结束等待与 G2 自动刷新只读确认（只读 0 输入，结论 G2_VISIBLE_AFTER_COOLDOWN）",
+  "revision": "3.4.82",
+  "revision_name": "Phase 3.4.82 最终奖励结算画面只读复核与确定按钮风险评估（只读 0 输入，FINAL_REWARD_SCREEN_CONFIRMED）",
+  "previous_revision": "3.4.81",
+  "previous_revision_name": "Phase 3.4.81 部署新版 flow-core.js 并单次续测 G2→G3（2 次受控点击，最终 FLOW_SUCCESS）",
   "previous_status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
   "status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T16:51:23.833Z",
+  "generated_at": "2027-01-02T17:03:25.404Z",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -157130,5 +157130,559 @@
     "generated_at": "2027-01-02T16:51:23.833Z",
     "commit_sha": "c6bc682ac2216154d4ef59ddf5f3a395f3ec4111",
     "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/bee4ccaa695c0d569eedb82fb749f6ff92d56dcd...c6bc682ac2216154d4ef59ddf5f3a395f3ec4111"
+  },
+  "phase_3482_final_reward_screen_readonly_and_confirm_risk_assessment": {
+    "phase": "3.4.82",
+    "name": "最终奖励结算画面只读复核与「确定」按钮风险评估",
+    "stage_type": "READONLY_FINAL_REWARD_SCREEN_AND_CONFIRM_RISK_ASSESSMENT",
+    "status": "FINAL_REWARD_SCREEN_CONFIRMED",
+    "verdict": "FINAL_REWARD_SCREEN_CONFIRMED",
+    "archive_status": "ARCHIVED_PENDING_CHATGPT_REVIEW_OF_FINAL_REWARD_SCREEN_AND_RISK_ASSESSMENT",
+    "baseline_head": "1869e030c2b657a371d829a25ff216d00dd8388a",
+    "authorization_basis": "ChatGPT 对 Phase 3.4.81 独立复核 PASS（记录 MCP list 与新鲜截图/OCR 在部署后运行前补齐的流程顺序偏差，不否定业务结果），下发 Phase 3.4.82 只读任务书：按 ADB 在线→前台 Activity→MCP verify-agent engines list→设备九文件 SHA-256→一次新鲜 ADB 截图+离线 OCR→仅当画面符合预期时一次只读像素区域分析的严格顺序确认最终奖励结算画面，并只读回溯 Phase 3.4.77 历史点击评估『确定』按钮已知行为与未知风险；本阶段真实游戏输入授权 0 次，禁止点击任何游戏控件、禁止 inputTools/buttonTools.click/ADB input、禁止运行业务脚本、禁止部署/修改设备 JS、禁止申请截图权限或新配对、禁止重启/结束/清数据/切场景。",
+    "allowed_scope": {
+      "production_code_modified": false,
+      "tests_modified": false,
+      "device_js_modified_or_deployed": false,
+      "game_click_count": 0,
+      "adb_shell_input_used": false,
+      "business_script_run_count": 0,
+      "deploy_count": 0,
+      "screenshot_permission_requested": false,
+      "new_mcp_pairing_client_created": false,
+      "mcp_client_name_used": "verify-agent",
+      "mcp_engines_list_used_once": true,
+      "adb_readonly_shell_queries": 3,
+      "adb_readonly_screencap_count": 1,
+      "offline_ocr_current_screen_runs": 1,
+      "offline_ocr_history_images": 4,
+      "pixel_analysis_runs": 1
+    },
+    "required_count_line": "real_game_input_count = 0 inputTools_call_count = 0 buttonTools_click_count = 0 adb_shell_input_count = 0 business_script_run_count = 0 deploy_count = 0 screenshot_permission_requests = 0 new_mcp_pairing_count = 0",
+    "counts": {
+      "real_game_input_count": 0,
+      "inputTools_call_count": 0,
+      "buttonTools_click_count": 0,
+      "adb_shell_input_count": 0,
+      "business_script_run_count": 0,
+      "deploy_count": 0,
+      "screenshot_permission_requests": 0,
+      "new_mcp_pairing_count": 0,
+      "mcp_engines_list_calls": 1,
+      "adb_readonly_shell_queries": 3,
+      "adb_readonly_screencaps": 1,
+      "offline_ocr_current_screen_runs": 1,
+      "offline_ocr_history_images": 4,
+      "pixel_analysis_runs": 1
+    },
+    "prohibited_actions_check": {
+      "confirm_button_clicked": false,
+      "other_game_controls_clicked": false,
+      "inputTools_used": false,
+      "buttonTools_click_used": false,
+      "adb_input_used": false,
+      "business_scripts_run": false,
+      "device_js_modified_or_deployed": false,
+      "screenshot_permission_requested": false,
+      "new_mcp_pairing_client_created": false,
+      "game_restarted_or_killed_or_data_cleared_or_scene_changed": false
+    },
+    "execution_log_evidence": "evidence/phase-3.4.82-execution-log.json",
+    "ordered_readonly_checks": [
+      {
+        "order": 1,
+        "action": "ADB devices",
+        "result": "127.0.0.1:16384 device online",
+        "evidence": "evidence/phase-3.4.82-adb-devices.txt",
+        "file_mtime_utc": "2027-01-02T16:57:21.9330887Z"
+      },
+      {
+        "order": 2,
+        "action": "dumpsys activity activities foreground query",
+        "result": "topResumedActivity=ActivityRecord{3c7e683 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t425}",
+        "evidence": "evidence/phase-3.4.82-foreground.txt",
+        "file_mtime_utc": "2027-01-02T16:57:22.3758758Z"
+      },
+      {
+        "order": 3,
+        "action": "MCP verify-agent engines op=list",
+        "result": "isError=false, count=0, executions=[]",
+        "evidence": [
+          "evidence/phase-3.4.82-mcp-list-raw.json",
+          "evidence/phase-3.4.82-mcp-list-structured.json"
+        ],
+        "file_mtime_utc": "2027-01-02T16:57:31.9625117Z"
+      },
+      {
+        "order": 4,
+        "action": "adb shell sha256sum on nine device JS files",
+        "result": "all nine hashes match expected values",
+        "evidence": "evidence/phase-3.4.82-device-hashes.txt",
+        "file_mtime_utc": "2027-01-02T16:57:40.7917900Z"
+      },
+      {
+        "order": 5,
+        "action": "one fresh ADB screencap + offline RapidOCR full-screen OCR",
+        "result": "720x1280, 551530 bytes, sha256 62b5c73313ecd75770bbcd016e28ffdf949bda7b360b94277ea31e97e10fb116, captured_at_utc 2027-01-02T16:57:51.802Z; OCR 29 items including exact 收到了奖励 / 71.28A / 确定",
+        "evidence": [
+          "evidence/phase-3.4.82-final-reward-screen.png",
+          "evidence/phase-3.4.82-final-reward-screen-capture.json",
+          "evidence/phase-3.4.82-final-reward-screen-ocr.json",
+          "evidence/phase-3.4.82-final-reward-screen-ocr-table.txt"
+        ]
+      },
+      {
+        "order": 6,
+        "action": "read-only pixel region analysis and historical comparison; offline OCR of archived 3.4.77 screenshots",
+        "result": "confirm green bbox [256,999,463,1073], bbox center (359,1036), pixels 12162 under historical rule g>=180 && g-r>=40 && g-b>=60; historical 3.4.77 measurement identical bbox/center/pixels; comparisons and risk table written",
+        "evidence": [
+          "evidence/phase-3.4.82-comparisons.json",
+          "evidence/phase-3.4.82-history-3477-ocr.json",
+          "evidence/phase-3.4.82-history-index-3477.json",
+          "evidence/phase-3.4.82-risk-assessment.json"
+        ]
+      }
+    ],
+    "device_state": {
+      "adb_online": true,
+      "adb_serial": "127.0.0.1:16384",
+      "adb_devices_evidence": "evidence/phase-3.4.82-adb-devices.txt",
+      "foreground_activity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+      "foreground_task": "t425",
+      "foreground_raw": "topResumedActivity=ActivityRecord{3c7e683 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t425}",
+      "foreground_evidence": "evidence/phase-3.4.82-foreground.txt",
+      "mcp_engines_list": {
+        "is_error": false,
+        "count": 0,
+        "executions": []
+      },
+      "mcp_list_evidence": [
+        "evidence/phase-3.4.82-mcp-list-raw.json",
+        "evidence/phase-3.4.82-mcp-list-structured.json"
+      ]
+    },
+    "device_hashes": {
+      "evidence": "evidence/phase-3.4.82-device-hashes.txt",
+      "all_nine_match_expected": true,
+      "sha256": {
+        "flow-core.js": "57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad",
+        "resume.js": "51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2",
+        "main.js": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf",
+        "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "button.js": "57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+        "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      }
+    },
+    "final_screen_capture": {
+      "evidence": "evidence/phase-3.4.82-final-reward-screen.png",
+      "width": 720,
+      "height": 1280,
+      "bytes": 551530,
+      "sha256": "62b5c73313ecd75770bbcd016e28ffdf949bda7b360b94277ea31e97e10fb116",
+      "captured_at_utc": "2027-01-02T16:57:51.802Z",
+      "ocr_engine": "rapidocr_onnxruntime local offline Python",
+      "ocr_count": 29,
+      "ocr_evidence": [
+        "evidence/phase-3.4.82-final-reward-screen-ocr.json",
+        "evidence/phase-3.4.82-final-reward-screen-ocr-table.txt"
+      ],
+      "ocr_key_items": [
+        {
+          "text": "4.72B",
+          "bbox": [
+            170,
+            24,
+            245,
+            43
+          ],
+          "score": 0.6484
+        },
+        {
+          "text": "收到了奖励",
+          "bbox": [
+            279,
+            220,
+            442,
+            256
+          ],
+          "score": 0.7831
+        },
+        {
+          "text": "71.28A",
+          "bbox": [
+            309,
+            436,
+            411,
+            469
+          ],
+          "score": 0.8479
+        },
+        {
+          "text": "攻击力",
+          "bbox": [
+            179,
+            869,
+            266,
+            903
+          ],
+          "score": 0.749
+        },
+        {
+          "text": "168.55",
+          "bbox": [
+            182,
+            907,
+            285,
+            938
+          ],
+          "score": 0.8221
+        },
+        {
+          "text": "生命",
+          "bbox": [
+            180,
+            992,
+            242,
+            1024
+          ],
+          "score": 0.5005
+        },
+        {
+          "text": "102",
+          "bbox": [
+            180,
+            1029,
+            241,
+            1061
+          ],
+          "score": 0.5921
+        },
+        {
+          "text": "确定",
+          "bbox": [
+            330,
+            1020,
+            392,
+            1056
+          ],
+          "score": 0.6614
+        }
+      ],
+      "received_reward_exact_text_found": true,
+      "reward_amount_71_28A_found": true,
+      "confirm_button_text_found": true,
+      "confirm_button_ocr_bounds": [
+        330,
+        1020,
+        392,
+        1056
+      ],
+      "confirm_button_ocr_score": 0.6614,
+      "other_new_popup_or_system_dialog_visible": false,
+      "same_settlement_screen_as_3_4_81": true,
+      "confirm_button_clicked": false
+    },
+    "confirm_button_pixel_analysis": {
+      "evidence": "evidence/phase-3.4.82-comparisons.json",
+      "rule": "g>=180 && g-r>=40 && g-b>=60",
+      "roi_inclusive": [
+        150,
+        930,
+        569,
+        1129
+      ],
+      "green_pixels": 12162,
+      "bbox_inclusive": [
+        256,
+        999,
+        463,
+        1073
+      ],
+      "bbox_center": [
+        359,
+        1036
+      ],
+      "matches_phase_3_4_77_measurement": true,
+      "historical_3_4_77": {
+        "green_pixels": 12162,
+        "bbox_inclusive": [
+          256,
+          999,
+          463,
+          1073
+        ],
+        "center": [
+          359,
+          1036
+        ]
+      }
+    },
+    "screen_pixel_comparisons": [
+      {
+        "a": "3.4.81_final",
+        "b": "3.4.82_current",
+        "width": 720,
+        "height": 1280,
+        "mae_rgb_channels_0_255": 4.22,
+        "changed_pixel_ratio_threshold_gt15_any_channel": 0.1882,
+        "changed_pixels": 173413
+      },
+      {
+        "a": "3.4.77_pre_click",
+        "b": "3.4.82_current",
+        "width": 720,
+        "height": 1280,
+        "mae_rgb_channels_0_255": 4.169,
+        "changed_pixel_ratio_threshold_gt15_any_channel": 0.1804,
+        "changed_pixels": 166251
+      },
+      {
+        "a": "3.4.77_pre_click",
+        "b": "3.4.77_after_click_1s",
+        "width": 720,
+        "height": 1280,
+        "mae_rgb_channels_0_255": 53.572,
+        "changed_pixel_ratio_threshold_gt15_any_channel": 0.5736,
+        "changed_pixels": 528673
+      },
+      {
+        "a": "3.4.77_after_click_1s",
+        "b": "3.4.77_after_click_observed",
+        "width": 720,
+        "height": 1280,
+        "mae_rgb_channels_0_255": 1.947,
+        "changed_pixel_ratio_threshold_gt15_any_channel": 0.0882,
+        "changed_pixels": 81275
+      },
+      {
+        "a": "3.4.77_after_click_observed",
+        "b": "3.4.77_final_state",
+        "width": 720,
+        "height": 1280,
+        "mae_rgb_channels_0_255": 1.589,
+        "changed_pixel_ratio_threshold_gt15_any_channel": 0.0702,
+        "changed_pixels": 64699
+      },
+      {
+        "a": "3.4.77_after_click_1s",
+        "b": "3.4.77_final_state",
+        "width": 720,
+        "height": 1280,
+        "mae_rgb_channels_0_255": 2.139,
+        "changed_pixel_ratio_threshold_gt15_any_channel": 0.098,
+        "changed_pixels": 90278
+      }
+    ],
+    "risk_assessment": {
+      "evidence": "evidence/phase-3.4.82-risk-assessment.json",
+      "history_index_evidence": "evidence/phase-3.4.82-history-index-3477.json",
+      "historical_ocr_evidence": "evidence/phase-3.4.82-history-3477-ocr.json",
+      "historical_click_phase": "3.4.77",
+      "historical_click": {
+        "executionId": 7,
+        "script_name": "phase-3.4.77-confirm-once",
+        "input_call_count": 1,
+        "click_invocation_count": 1,
+        "click_x": 359,
+        "click_y": 1036,
+        "inputTools_return": true,
+        "clickError": null,
+        "status": "CLICK_ONCE_RETURNED_TRUE",
+        "mcp_log_evidence": [
+          "evidence/phase-3.4.77-mcp-run-content.txt",
+          "evidence/phase-3.4.77-mcp-run-structured.json",
+          "evidence/phase-3.4.77-click-script.txt"
+        ]
+      },
+      "historical_observations": {
+        "pre_click_ocr": [
+          "收到了奖励 [279,220,442,256] 0.7785",
+          "71.28A [308,438,410,468] 0.7987",
+          "确定 [330,1020,392,1056] 0.6607"
+        ],
+        "after_1s_ocr": [
+          "放置奖励 [294,302,426,339] 0.7498",
+          "收集45分钟 [286,359,435,392] 0.7886",
+          "8.91A [353,433,439,468] 0.8159",
+          "30分钟 [184,881,274,912] 0.7985",
+          "下次额外领奖 [154,913,311,945] 0.8545",
+          "确定 [459,895,521,931] 0.54",
+          "无 收到了奖励 / 71.28A"
+        ],
+        "after1s_to_final_mae": 2.139,
+        "after1s_to_final_changed_ratio": 0.098,
+        "placement_popup_persisted_without_second_click": true
+      },
+      "assessment_table": [
+        {
+          "question": "「确定」是否曾被成功点击？",
+          "answer": "YES",
+          "status": "PROVEN_BY_HISTORICAL_ARCHIVE",
+          "evidence": [
+            "evidence/phase-3.4.77-pre-click-adb.png",
+            "evidence/phase-3.4.77-button-measure.txt",
+            "evidence/phase-3.4.77-click-script.txt",
+            "evidence/phase-3.4.77-mcp-run-content.txt",
+            "evidence/phase-3.4.77-after-click-1s.png"
+          ],
+          "basis": "3.4.77 点击脚本唯一调用 inputTools(359,1036)，MCP 原始日志记录 [INPUT] 点击坐标 (359,1036) 与点击结果 true，status=CLICK_ONCE_RETURNED_TRUE；点击前截图为收到了奖励结算画面，绿色确定按钮历史测量 bbox [256,999,463,1073] 中心 (359,1036)；点击后约 1 秒截图结算层消失并显示放置奖励弹窗，证明点击实际生效。"
+        },
+        {
+          "question": "点击后是否关闭了结算画面？",
+          "answer": "YES",
+          "status": "PROVEN_BY_HISTORICAL_ARCHIVE",
+          "evidence": [
+            "evidence/phase-3.4.77-pre-click-adb.png",
+            "evidence/phase-3.4.77-after-click-1s.png",
+            "evidence/phase-3.4.82-comparisons.json"
+          ],
+          "basis": "点击前离线 OCR 含 收到了奖励 [279,220,442,256]、71.28A、确定；点击后 1 秒 OCR 无 收到了奖励/71.28A，转为 放置奖励/收集45分钟/8.91A/30分钟/下次额外领奖/确定；前后像素对比 MAE=53.572，变化比例=0.5736（528673 px）。"
+        },
+        {
+          "question": "点击后是否回到「放置奖励」弹窗？",
+          "answer": "YES",
+          "status": "OBSERVED_IN_HISTORICAL_SCREENSHOTS",
+          "evidence": [
+            "evidence/phase-3.4.77-after-click-1s.png",
+            "evidence/phase-3.4.77-after-click-observed.png",
+            "evidence/phase-3.4.77-final-state.png"
+          ],
+          "basis": "点击后 1 秒、约 26.2 秒及最终截图均显示「放置奖励」弹窗（收集45分钟、8.91A、5 件物品、左侧 30分钟/下次额外领奖、右侧绿色确定）。单凭截图无法区分该弹窗是原本压在结算层下方被露出，还是点击后新触发，但可见结果确为放置奖励弹窗且未再点击其确定。"
+        },
+        {
+          "question": "是否能证明点击只关闭界面？",
+          "answer": "CANNOT_PROVE",
+          "status": "UNKNOWN",
+          "evidence": [
+            "evidence/phase-3.4.77-after-click-1s.png",
+            "evidence/phase-3.4.77-mcp-run-content.txt"
+          ],
+          "basis": "历史档案只证明点击后结算层消失并显示放置奖励弹窗；没有内部状态埋点、服务器回包或对照实验，不能证明没有其他副作用，因此不能证明“只关闭界面”。"
+        },
+        {
+          "question": "是否能证明基础放置奖励已领取或未领取？",
+          "answer": "UNKNOWN",
+          "status": "UNKNOWN",
+          "evidence": [
+            "evidence/phase-3.4.77-after-click-1s.png",
+            "evidence/phase-3.4.77-final-state.png"
+          ],
+          "basis": "点击后放置奖励弹窗仍显示 45分钟/8.91A/5 物品、左侧灰色 30分钟/下次额外领奖、右侧绿色确定；只能确认弹窗处于该显示状态，无法据此证明底层基础放置奖励此前已领取、本次被领取或尚未领取。"
+        },
+        {
+          "question": "是否能证明资源、进度或其他游戏状态没有改变？",
+          "answer": "UNKNOWN",
+          "status": "UNKNOWN",
+          "evidence": [
+            "evidence/phase-3.4.77-pre-click-adb.png",
+            "evidence/phase-3.4.77-after-click-1s.png",
+            "evidence/phase-3.4.81-post-run-final-confirmed.png"
+          ],
+          "basis": "3.4.77 点击前后截图顶部金币肉眼均为约 4.57B、攻击力 168.55、生命 102，但仅有屏幕像素，无法覆盖全部资源/进度/服务器状态；3.4.82 当前截图顶部金币 OCR 为 4.72B，属于 3.4.81 领奖之后、本次未点击的既有状态；不能据此证明点击确定对资源、进度或其他状态无影响。"
+        }
+      ],
+      "overall_risk_conclusion": {
+        "known": "历史一次真实点击成功关闭最终奖励结算画面，并显示放置奖励弹窗；可见点击位置落在当前同一绿色确定按钮 bbox 内。",
+        "unknown": [
+          "是否仅关闭界面",
+          "基础放置奖励领取状态",
+          "全部资源/进度/隐藏状态是否不变",
+          "不同上下文或服务器状态下是否行为一致"
+        ],
+        "recommendation_for_future_decision": "如后续单独授权受控点击，应限定最多一次 inputTools、点击前新鲜截图/OCR/像素确认、点击后 1-2 秒截图对比并只读观察，不自动点击随后出现的放置奖励确定或其他控件；本次仅评估，不授权或执行点击。"
+      }
+    },
+    "final_conclusion": {
+      "verdict": "FINAL_REWARD_SCREEN_CONFIRMED",
+      "basis": "ADB 在线、前台目标游戏 Activity、MCP engines list count=0、设备九文件 SHA-256 全部匹配预期；新鲜 ADB 截图 720x1280 + OCR 29 项精确识别 收到了奖励、71.28A、确定 且无其他新弹窗；同规则复测确定绿色按钮 bbox/中心与 3.4.77 一致。",
+      "game_input_during_phase": 0,
+      "clicked_confirm": false,
+      "close_settlement_screen": false,
+      "device_kept_at_final_reward_settlement_screen": true,
+      "awaits_chatgpt_independent_review": true,
+      "risk_unknowns": [
+        "是否仅关闭界面",
+        "基础放置奖励领取状态",
+        "全部资源/进度/隐藏状态是否不变",
+        "不同上下文或服务器状态下行为是否一致"
+      ]
+    },
+    "old_phase_objects_check": {
+      "checked_old_phase_objects": 75,
+      "changed_old_phase_objects": 0,
+      "script_result": "oldPhases=75 changed=0 newPhaseKeys=76"
+    },
+    "evidence_artifacts": {
+      "evidence/phase-3.4.82-adb-devices.txt": {
+        "bytes": 52,
+        "sha256": "aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3"
+      },
+      "evidence/phase-3.4.82-analyze_3482.py": {
+        "bytes": 3350,
+        "sha256": "e5780eb85488eda9aa14faa7b56cb448bfd09a32c9b673451cf386d67022e820"
+      },
+      "evidence/phase-3.4.82-build_docs.py": {
+        "bytes": 11596,
+        "sha256": "b75a6e5c7604ef05ef3ebdc597b02cc049a9207a32c9611e362f5806410ec523"
+      },
+      "evidence/phase-3.4.82-comparisons.json": {
+        "bytes": 4329,
+        "sha256": "66c409142663ed21e642c623584a850e901cb22f70c84d7db5f2d808396d576e"
+      },
+      "evidence/phase-3.4.82-device-hashes.txt": {
+        "bytes": 954,
+        "sha256": "34cabbbe169478887e2fa1a1f5686be6fe4ac74de454d28a6b1c4a35d493ea41"
+      },
+      "evidence/phase-3.4.82-execution-log.json": {
+        "bytes": 3673,
+        "sha256": "1641d0355248f6ce9089e552c8f06e38fda009ea27edfb13f09acdc945c16bb1"
+      },
+      "evidence/phase-3.4.82-final-reward-screen-capture.json": {
+        "bytes": 381,
+        "sha256": "7e8e811943fd11b569ecab9251095169661932b2a64fa6a668fe4e244045b815"
+      },
+      "evidence/phase-3.4.82-final-reward-screen-ocr-console.txt": {
+        "bytes": 1222,
+        "sha256": "f924bd2d279e56c6f023c7b0dc9d1121f31cf6940278081f8e0d5eb25e3742c7"
+      },
+      "evidence/phase-3.4.82-final-reward-screen-ocr-table.txt": {
+        "bytes": 1214,
+        "sha256": "463574c828c87de22474fc81016ed728d9ab8c187678c645e04969facfc2d419"
+      },
+      "evidence/phase-3.4.82-final-reward-screen-ocr.json": {
+        "bytes": 11974,
+        "sha256": "c58f24536b9d05d2dae202689c1ccafc29d4a8d6621a7828861d9c457b6a847e"
+      },
+      "evidence/phase-3.4.82-final-reward-screen.png": {
+        "bytes": 551530,
+        "sha256": "62b5c73313ecd75770bbcd016e28ffdf949bda7b360b94277ea31e97e10fb116"
+      },
+      "evidence/phase-3.4.82-foreground.txt": {
+        "bytes": 106,
+        "sha256": "955b908a8f0b1fbc5bddc614caabf2c3856dd6975762fb25bbea70922a61afac"
+      },
+      "evidence/phase-3.4.82-mcp-list-raw.json": {
+        "bytes": 280,
+        "sha256": "8534836b8bdc1d9e357b06eaf0efe7e9676c8e152aebda4d971148f4a934d56b"
+      },
+      "evidence/phase-3.4.82-mcp-list-structured.json": {
+        "bytes": 41,
+        "sha256": "d0c4625e0c55a2e132c9b9be93be8988da2f472390b07f45d785f0dbd759ef3e"
+      },
+      "evidence/phase-3.4.82-ocr_history_3477.py": {
+        "bytes": 1378,
+        "sha256": "3e82875f17630600d4f83d307d5d2df75daf4145e953ba5a134a52a155e9210c"
+      },
+      "evidence/phase-3.4.82-risk-assessment.json": {
+        "bytes": 5440,
+        "sha256": "9baaaca5499ac8626aea524c11c218b1c74b8df33101754c9a5a35273be8b82c"
+      }
+    },
+    "generated_at": "2027-01-02T17:03:25.404Z",
+    "commit_sha": null,
+    "compare_url": null
   }
 }

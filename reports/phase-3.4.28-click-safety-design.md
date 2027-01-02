@@ -7620,3 +7620,98 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 - 证据 JSON：revision `3.4.81`，新增 `phase_3481_deploy_flow_core_single_resume_g2_g3`；旧 74 个阶段对象逐字段不变（校验 `oldPhases=74 changed=0 newPhaseKeys=75`）。
 - **GitHub 归档提交 SHA**：`c6bc682ac2216154d4ef59ddf5f3a395f3ec4111`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/bee4ccaa695c0d569eedb82fb749f6ff92d56dcd...c6bc682ac2216154d4ef59ddf5f3a395f3ec4111。
+
+## 88. Phase 3.4.82 — 最终奖励结算画面只读复核与「确定」按钮风险评估（只读 0 输入，结论 `FINAL_REWARD_SCREEN_CONFIRMED`）
+
+### 88.1 任务依据与最终结论
+
+- ChatGPT 对 Phase 3.4.81 独立复核 **PASS**（记录 1 项流程顺序偏差：MCP `engines list` 与 G2 新鲜截图/OCR 在部署 `flow-core.js` 后、运行 `resume.js` 前补齐；业务结果与授权计数均通过），并下发 Phase 3.4.82 只读任务书：在基线 `1869e030c2b657a371d829a25ff216d00dd8388a` 上，严格按顺序执行 ADB 在线 → 前台 Activity → MCP `engines list` → 设备九文件 SHA-256 → 一次新鲜 ADB 截图 + 离线 OCR →（如预期）一次只读像素区域分析；确认设备仍停在最终奖励结算画面；只读回溯 Phase 3.4.77 历史点击与后续 Archive，评估「确定」按钮已知行为与未知风险。本阶段**不点击任何游戏控件、不关闭结算画面、不申请截图权限、不运行任何业务脚本、不部署/修改文件**。
+- 最终状态：**`FINAL_REWARD_SCREEN_CONFIRMED`**。设备仍停在「收到了奖励」最终结算画面，精确 OCR 识别「收到了奖励」「71.28A」「确定」；设备九文件哈希全部与预期一致；无其他新弹窗；游戏真实输入 0 次。
+- 固定计数：`real_game_input_count = 0`、`inputTools_call_count = 0`、`buttonTools_click_count = 0`、`adb_shell_input_count = 0`、`business_script_run_count = 0`、`deploy_count = 0`、`screenshot_permission_requests = 0`、`new_mcp_pairing_count = 0`。辅助只读计数：MCP `engines list` 1 次、ADB 只读 shell 查询 3 次（devices / dumpsys / sha256sum）、ADB 只读截图 1 次、当前离线 OCR 1 张、历史归档离线 OCR 4 张、像素分析 1 次。
+
+### 88.2 严格按任务书顺序的只读检查
+
+| 顺序 | 检查项 | 实际结果 | 时间（UTC，文件生成时间） | 归档证据 |
+|---:|---|---|---|---|
+| 1 | `adb devices` | `127.0.0.1:16384	device` 在线 | 2027-01-02T16:57:21.933Z | `evidence/phase-3.4.82-adb-devices.txt`（52B，SHA `aa6193dd...32ebe3`） |
+| 2 | 前台 Activity | `topResumedActivity=ActivityRecord{3c7e683 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t425}` | 2027-01-02T16:57:22.375Z | `evidence/phase-3.4.82-foreground.txt`（106B，SHA `955b908a...1afac`） |
+| 3 | MCP `verify-agent` `engines op=list` | `isError=false`、`structuredContent={"count":0,"executions":[]}` | 2027-01-02T16:57:31.962Z | `evidence/phase-3.4.82-mcp-list-raw.json`（280B，`8534836b...34d56b`）、`-mcp-list-structured.json`（41B，`d0c4625e...9ef3e`） |
+| 4 | 设备端九文件 SHA-256 | 全部严格匹配任务书预期（见下表） | 2027-01-02T16:57:40.791Z | `evidence/phase-3.4.82-device-hashes.txt`（954B，SHA `34cabbbe...493ea41`） |
+| 5 | 一次新鲜 ADB 截图 + 离线 OCR | 720×1280、551530B、SHA-256 `62b5c73313ecd75770bbcd016e28ffdf949bda7b360b94277ea31e97e10fb116`、captured_at_utc `2027-01-02T16:57:51.802Z`；全屏 OCR 29 项，精确识别奖励结算关键项 | 截图元数据 2027-01-02T16:57:51.867Z；OCR 2027-01-02T16:58:09.032Z | `evidence/phase-3.4.82-final-reward-screen.png`、`-final-reward-screen-capture.json`、`-final-reward-screen-ocr.json`、`-final-reward-screen-ocr-console.txt`、`-final-reward-screen-ocr-table.txt` |
+| 6 | 只读像素区域分析 + 历史对照 | 「确定」绿色填充 bbox `[256,999,463,1073]`、12162px、中心 `(359,1036)`，与 3.4.77 历史测量一致；完成历史 OCR/像素对比与风险表 | 2027-01-02T16:58:20Z～16:59:57Z | `evidence/phase-3.4.82-comparisons.json`、`-history-3477-ocr.json`、`-history-index-3477.json`、`-risk-assessment.json`、`-execution-log.json`、分析脚本 |
+
+设备端九文件 SHA-256（与任务书预期逐项匹配）：
+
+| 文件 | SHA-256 |
+|---|---|
+| `flow-core.js` | `57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad` |
+| `resume.js` | `51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2` |
+| `main.js` | `813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf` |
+| `image.js` | `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` |
+| `button.js` | `57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142` |
+| `input.js` | `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` |
+| `ocr.js` | `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` |
+| `auto.js` | `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` |
+| `app.js` | `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` |
+
+### 88.3 最终结算画面只读确认
+
+- **当前原始截图** `evidence/phase-3.4.82-final-reward-screen.png`：720×1280，551530 bytes，SHA-256 `62b5c73313ecd75770bbcd016e28ffdf949bda7b360b94277ea31e97e10fb116`，`captured_at_utc=2027-01-02T16:57:51.802Z`。目视与 Phase 3.4.81 结束时一致：红色横幅「收到了奖励」、金币 71.28A、10 件奖励物品、底部绿色「确定」，无其他新弹窗/系统弹窗/配对弹窗；顶部金币约 4.72B、攻击力 168.55、生命 102。「确定」未被点击，画面未变化。
+- **完整 OCR 29 项**（`evidence/phase-3.4.82-final-reward-screen-ocr.json`，`-final-reward-screen-ocr-table.txt` 全文表）关键项：
+  - `收到了奖励`：bbox `[279,220,442,256]`，confidence `0.7831`（**精确命中**）
+  - `71.28A`：bbox `[309,436,411,469]`，confidence `0.8479`（仍可识别）
+  - `确定`：bbox `[330,1020,392,1056]`，confidence `0.6614`（仍可识别，位于绿色按钮内）
+  - `4.72B`：bbox `[170,24,245,43]`，confidence `0.6484`；`攻击力` `[179,869,266,903]` 0.749、`168.55` `[182,907,285,938]` 0.8221；`生命` `[180,992,242,1024]` 0.5005、`102` `[180,1029,241,1061]` 0.5921；任务卡、强化生命等主界面背景项存在；无「放置奖励」「额外奖励」「免费」等弹窗文本，无新提示。
+- **「确定」按钮像素区域分析**（只读，不改画面）：沿用 Phase 3.4.77 的同一像素规则 `g>=180 && g-r>=40 && g-b>=60`，扫描 x∈[150,570)、y∈[930,1130)：绿色填充 **12162 px**，bbox（含端点）`[256,999,463,1073]`，bbox 中心 **`(359,1036)`**。与 `evidence/phase-3.4.77-button-measure.txt` 的 12162 px / bbox `[256,999,463,1073]` / 中心 `(359,1036)` **完全一致**，证明 3.4.81 结束后的结算按钮几何与 3.4.77 可点击时相同。
+- **画面稳定性与历史对照**（`evidence/phase-3.4.82-comparisons.json`，MAE 为 RGB 三通道 0-255 平均绝对差，变化比例=任一通道差>15 像素占比）：
+  - `3.4.81 最终截图` vs `3.4.82 当前截图`：MAE `4.220`、变化比例 `0.1882`（173413 px）；关键 OCR 文本与按钮 bbox 一致，差异来自动态背景/金币显示等，同一最终结算画面稳定存在。
+  - `3.4.77 点击前截图` vs `3.4.82 当前截图`：MAE `4.169`、变化比例 `0.1804`（166251 px）；同为「收到了奖励」结算布局，说明该结算画面形态可重复观察。
+
+### 88.4 Phase 3.4.77「确定」按钮历史行为只读评估
+
+**历史证据索引**：`evidence/phase-3.4.82-history-index-3477.json` 索引全部 16 个 `evidence/phase-3.4.77-*` 文件（含字节数/SHA-256/角色）并附 Phase 3.4.81 最终截图、OCR 与 flow-result 引用；`evidence/phase-3.4.82-history-3477-ocr.json` 是对 3.4.77 四张归档截图重新做离线 OCR 的对照结果（不改历史证据）。
+
+- **3.4.77 唯一点击记录**（只读引用历史归档，未重新执行）：`evidence/phase-3.4.77-click-script.txt` 显示内联 Rhino 脚本按目标包名 `com.ninestudio.qycs.cn` 检查后唯一调用 `inputTools(359, 1036)`；`evidence/phase-3.4.77-mcp-run-content.txt` / `-structured.json` 记录 `executionId=7`、`name=phase-3.4.77-confirm-once`、`engine=rhino`、`status=finished`、`durationMs=1012`、`inputCallCount=1`、`clickInvocationCount=1`、`clickReturn=true`、`clickError=null`、`status=CLICK_ONCE_RETURNED_TRUE`；原始日志含且仅含一次 `[INPUT] 点击坐标: (359, 1036)`、一次 `[INPUT] 点击结果: true`（`click(359,1036)` 同步返回、未阻塞）。点击前历史测量绿色按钮 bbox `[256,999,463,1073]`、中心 `(359,1036)`；3.4.82 当前同规则复测一致。
+- **3.4.77 点击前后截图与 OCR 对照**：点击前 `evidence/phase-3.4.77-pre-click-adb.png`（720×1280，530764B，SHA `02dc14ab...5f90b`）历史 OCR：`收到了奖励` `[279,220,442,256]` 0.7785、`71.28A` `[308,438,410,468]` 0.7987、`确定` `[330,1020,392,1056]` 0.6607（本次离线复算一致）；点击后 1109ms `evidence/phase-3.4.77-after-click-1s.png`（357772B，SHA `cb21da56...dab970`）OCR 变为 `放置奖励` `[294,302,426,339]` 0.7498、`收集45分钟` `[286,359,435,392]` 0.7886、`8.91A` `[353,433,439,468]` 0.8159、`30分钟` `[184,881,274,912]` 0.7985、`下次额外领奖` `[154,913,311,945]` 0.8545、`确定` `[459,895,521,931]` 0.54；无 `收到了奖励`/`71.28A`。点击前→点击后 1s 像素对比：MAE `53.572`、变化比例 `0.5736`（528673 px），画面发生大幅切换。点击后约 26.188s `phase-3.4.77-after-click-observed.png` 与最终 `phase-3.4.77-final-state.png` 仍为同一放置奖励弹窗：after1s→observed MAE `1.947`、ratio `0.0882`（81275 px）；observed→final MAE `1.589`、ratio `0.0702`（64699 px）；after1s→final MAE `2.139`、ratio `0.0980`（90278 px），无后续点击或状态跳变。
+
+**「确定」按钮风险评估表**（对应 `evidence/phase-3.4.82-risk-assessment.json`）：
+
+| 评估问题 | 结论 | 证据与说明 |
+|---|---|---|
+| 「确定」是否曾被成功点击？ | **是** | 3.4.77 脚本唯一 `inputTools(359,1036)` 返回 `true`（inputCallCount=1、clickInvocationCount=1、status=CLICK_ONCE_RETURNED_TRUE）；MCP 日志唯一坐标/结果 true；点击前截图显示「收到了奖励」与绿色确定，按钮中心历史测量 `(359,1036)`；点击后 1 秒截图结算层消失并显示放置奖励弹窗，证明点击实际生效。 |
+| 点击后是否关闭了结算画面？ | **是** | 点击前 OCR 有 `收到了奖励`、`71.28A`、`确定`；点击后 1 秒 OCR 无上述奖励结算文本，转为放置奖励弹窗文本；前后像素对比 MAE 53.572、变化比例 0.5736（528673 px 变化）。 |
+| 点击后是否回到「放置奖励」弹窗？ | **是（可见屏面结果）** | 点击后 1s、约 26.188s、final-state 三张截图均显示「放置奖励」弹窗：收集45分钟、8.91A、5 件物品、左侧灰色 30分钟/下次额外领奖、右侧绿色确定；单凭截图无法判定该弹窗是原本压在结算层下方被露出还是点击后新触发，但可见结果确为放置奖励弹窗且未再点击其确定。 |
+| 是否能证明点击只关闭界面？ | **不能（UNKNOWN）** | 历史档案只证明结算层关闭并露出/显示放置奖励弹窗；无内部状态埋点、服务器回包或对照实验，不能证明没有其他副作用，故不能把“只关闭界面”写成事实。 |
+| 是否能证明基础放置奖励已领取或未领取？ | **不能（UNKNOWN）** | 点击后放置奖励弹窗仍显示 45分钟/8.91A/5 物品、左侧灰色 30分钟/下次额外领奖、右侧绿色确定未点击；没有证据证明底层基础放置奖励此前已领取、本次已领取或仍未领取，必须标记 UNKNOWN。 |
+| 是否能证明资源、进度或其他游戏状态没有改变？ | **不能（UNKNOWN）** | 3.4.77 前后截图顶部金币肉眼均约 4.57B、攻击力 168.55、生命 102，但截图不能覆盖全部资源/进度/服务器隐藏状态；3.4.82 当前顶部金币 OCR 为 4.72B（属 3.4.81 领奖后、本阶段未点击的既有状态），不能据此证明点击确定无资源/进度副作用。 |
+
+- **风险评估结论**：已知事实是——3.4.77 一次真实点击成功关闭了最终奖励结算画面并显示放置奖励弹窗，点击位置 `(359,1036)` 落在当前同形状同位置绿色「确定」按钮 bbox `[256,999,463,1073]` 内；**未知项**是——是否仅关闭界面、基础放置奖励领取状态、全部资源/进度/隐藏状态是否不变、不同上下文/服务器状态下行为是否一致。若未来获得单独授权做受控点击，建议限定最多一次 `inputTools`、点击前后新鲜截图/OCR/像素对比、点击后短时只读观察且不自动点击随后弹出的「放置奖励」确定或其他控件；本阶段只评估，不点击、不申请授权、不开展试点。
+
+### 88.5 禁止事项核对与计数
+
+- 本阶段未点击最终结算画面「确定」，未点击其他游戏控件；未调用 `inputTools()`、`buttonTools.click()`、`adb shell input`；未运行 `main.js`、`resume.js`、`flow-core.js` 或其他业务脚本；未部署、修改、删除任何设备端 JS；未申请截图权限、未新建 MCP 配对客户端（仅既有 `verify-agent` 的 `engines op=list`）；未重启游戏、结束进程、清理数据或切换游戏场景。
+- **固定计数原文**：`real_game_input_count = 0 inputTools_call_count = 0 buttonTools_click_count = 0 adb_shell_input_count = 0 business_script_run_count = 0 deploy_count = 0 screenshot_permission_requests = 0 new_mcp_pairing_count = 0`。完整顺序日志与禁项核对见 `evidence/phase-3.4.82-execution-log.json`。
+
+### 88.6 证据清单与哈希（16 个文件）
+
+| 文件 | 字节 | SHA-256 |
+|---|---:|---|
+| `evidence/phase-3.4.82-adb-devices.txt` | 52 | `aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3` |
+| `evidence/phase-3.4.82-analyze_3482.py` | 3350 | `e5780eb85488eda9aa14faa7b56cb448bfd09a32c9b673451cf386d67022e820` |
+| `evidence/phase-3.4.82-build_docs.py` | 11596 | `b75a6e5c7604ef05ef3ebdc597b02cc049a9207a32c9611e362f5806410ec523` |
+| `evidence/phase-3.4.82-comparisons.json` | 4329 | `66c409142663ed21e642c623584a850e901cb22f70c84d7db5f2d808396d576e` |
+| `evidence/phase-3.4.82-device-hashes.txt` | 954 | `34cabbbe169478887e2fa1a1f5686be6fe4ac74de454d28a6b1c4a35d493ea41` |
+| `evidence/phase-3.4.82-execution-log.json` | 3673 | `1641d0355248f6ce9089e552c8f06e38fda009ea27edfb13f09acdc945c16bb1` |
+| `evidence/phase-3.4.82-final-reward-screen-capture.json` | 381 | `7e8e811943fd11b569ecab9251095169661932b2a64fa6a668fe4e244045b815` |
+| `evidence/phase-3.4.82-final-reward-screen-ocr-console.txt` | 1222 | `f924bd2d279e56c6f023c7b0dc9d1121f31cf6940278081f8e0d5eb25e3742c7` |
+| `evidence/phase-3.4.82-final-reward-screen-ocr-table.txt` | 1214 | `463574c828c87de22474fc81016ed728d9ab8c187678c645e04969facfc2d419` |
+| `evidence/phase-3.4.82-final-reward-screen-ocr.json` | 11974 | `c58f24536b9d05d2dae202689c1ccafc29d4a8d6621a7828861d9c457b6a847e` |
+| `evidence/phase-3.4.82-final-reward-screen.png` | 551530 | `62b5c73313ecd75770bbcd016e28ffdf949bda7b360b94277ea31e97e10fb116` |
+| `evidence/phase-3.4.82-foreground.txt` | 106 | `955b908a8f0b1fbc5bddc614caabf2c3856dd6975762fb25bbea70922a61afac` |
+| `evidence/phase-3.4.82-mcp-list-raw.json` | 280 | `8534836b8bdc1d9e357b06eaf0efe7e9676c8e152aebda4d971148f4a934d56b` |
+| `evidence/phase-3.4.82-mcp-list-structured.json` | 41 | `d0c4625e0c55a2e132c9b9be93be8988da2f472390b07f45d785f0dbd759ef3e` |
+| `evidence/phase-3.4.82-ocr_history_3477.py` | 1378 | `3e82875f17630600d4f83d307d5d2df75daf4145e953ba5a134a52a155e9210c` |
+| `evidence/phase-3.4.82-risk-assessment.json` | 5440 | `9baaaca5499ac8626aea524c11c218b1c74b8df33101754c9a5a35273be8b82c` |
+
+- 证据 JSON：revision `3.4.82`，新增 `phase_3482_final_reward_screen_readonly_and_confirm_risk_assessment`；旧 75 个阶段对象逐字段不变（校验 `oldPhases=75 changed=0 newPhaseKeys=76`）。
+- **GitHub 归档提交 SHA**：待本阶段提交后回填（见证据 JSON 的 `commit_sha` 与 `compare_url`）。
