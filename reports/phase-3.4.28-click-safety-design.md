@@ -5076,4 +5076,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 - **清理**：执行后设备端临时脚本与6张`phase3450-sup-*`副本全部`rm -f`并逐个复查 `NOT_FOUND`（见 `delete-check.txt`）；设备端历史原图未被触碰；工作区保留原始历史截图及内部联系表，不提交仓库。
 - **归档范围**：仅修改本报告追加第57节与证据JSON新增 `phase_3450_b_single_helper_extended_historical_validation`；原44个 `phase_*` 对象逐字段不变→总数45；`revision=3.4.50`；七生产文件未改；未提交临时脚本、临时静态扫描JSON、PNG副本或ZIP；JSON保留8张重新核查元数据、6张有效帧×2=12次完整原始返回、推送校验、门禁、安全计数与清理记录。
-- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+- **GitHub 证据提交 SHA**：`1a81009192cb57041f109747bad8fcfae6d41027`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/e3601b8609eb6de80533de6c763013ab431db335...1a81009192cb57041f109747bad8fcfae6d41027`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
