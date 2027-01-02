@@ -1,28 +1,28 @@
 {
-  "phase": "3.4.28.11",
-  "revision": "3.4.28.11",
-  "revision_name": "Phase 3.4.28.11 修复后真实设备 G0–G7 无点击复验",
-  "previous_revision": "3.4.28.10.1",
-  "previous_revision_name": "Phase 3.4.28.10.1 结构化预检结果布尔字段修正与静态复核",
+  "phase": "3.4.28.12",
+  "revision": "3.4.28.12",
+  "revision_name": "Phase 3.4.28.12 G8 单次真实点击最终安全门禁静态审计",
+  "previous_revision": "3.4.28.11.1",
+  "previous_revision_name": "Phase 3.4.28.11.1 报告历史阶段措辞校正",
   "previous_status": "PASS",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "PREFLIGHT_ONLY_DEVICE_G0_G7_REVALIDATION_PASSED_STRUCTURED_CLICKED_FALSE_ZERO_CLICK_PENDING_CHATGPT_REVIEW",
+  "status": "G8_SINGLE_CLICK_FINAL_SAFETY_GATE_STATIC_AUDIT_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
   "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
-    "head": "be1a63b3daf0837e888f0cde69f69c40d34f3b23",
-    "note": "Phase 3.4.28.10.1.1 PASS baseline；本阶段不修改生产代码，仅记录设备无点击复验"
+    "head": "62ae54dab55d8a2c7468ee8351c10ff4a0268609",
+    "note": "Phase 3.4.28.11.1 PASS baseline；本阶段仅静态审计，仅修改报告与证据 JSON"
   },
   "scope": {
-    "device_script_executed": true,
-    "device_script_run_count": 1,
-    "adb_commands_executed": true,
-    "adb_scope": "部署修正后的 main.js、核对 7 个生产文件 SHA-256、抓取执行后截图；无 ADB 输入/绕过安全锁",
-    "system_auth_dialog_triggered": true,
-    "system_auth_click_occurred": true,
-    "system_auth_click_actor": "existing auto.js validated auto-grant module (clicked 立即开始)",
-    "device_request_screen_capture_called": true,
-    "device_auto_grant_called": true,
-    "device_capture_screen_called": true,
+    "device_script_executed": false,
+    "device_script_run_count": 0,
+    "adb_commands_executed": false,
+    "adb_scope": "本阶段无 ADB 操作（0 次）",
+    "system_auth_dialog_triggered": false,
+    "system_auth_click_occurred": false,
+    "system_auth_click_actor": "不适用（本阶段未触发系统授权弹窗）",
+    "device_request_screen_capture_called": false,
+    "device_auto_grant_called": false,
+    "device_capture_screen_called": false,
     "game_input_count": 0,
     "game_click_count": 0,
     "production_code_modified": false,
@@ -3568,5 +3568,48 @@
       "[DEBUG] ================================"
     ],
     "post_run_adb_screenshot_workspace_only": "p342811/post-run-adb.png"
+  },
+  "phase_342812_g8_static_audit": {
+    "phase": "3.4.28.12",
+    "baseline_head": "62ae54dab55d8a2c7468ee8351c10ff4a0268609",
+    "status": "G8_SINGLE_CLICK_FINAL_SAFETY_GATE_STATIC_AUDIT_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED",
+    "production_files_sha256": {
+      "main.js": "1faef6a7358264712cd3b0cce98b1044c965fb254dd1c031172058b61ea6d39e",
+      "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+      "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+      "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+      "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+      "app.js": "185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099"
+    },
+    "findings": {
+      "preflight_only_true_count": 1,
+      "preflight_only_false_count": 0,
+      "bypass_paths": 0,
+      "inputTools_call_count": 1,
+      "inputTools_line": 860,
+      "preflight_return_line": 849,
+      "inputTools_after_preflight_return": true,
+      "click_call_count": 0,
+      "buttonTools_click_count": 0,
+      "buttonTools_find_count": 1,
+      "ocr_detect_count": 1,
+      "g9_post_click_read_only": true,
+      "reward_ocr_or_click_path": false,
+      "click_retry_or_loop": false,
+      "auto_js_worker_lifecycle": "SEARCHING/CLICKING/DONE/CANCELLED + unified cleanup cancel->join(0)->isAlive fail-closed",
+      "auto_js_blocking_click_risk": "if btn.click blocks in CLICKING, join(0) may wait indefinitely; fail-closed returns false only when termination confirmed; noted for final real-click approval review"
+    },
+    "static_checks": {
+      "const_count": 0,
+      "var_count": 0,
+      "json_parse": "PASS",
+      "git_diff_check": "PASS"
+    },
+    "device_execution_count": 0,
+    "game_input_count": 0,
+    "game_click_count": 0,
+    "real_click_authorized": false,
+    "note": "仅静态审计，不授予真实点击权限；历史设备证据保留不改"
   }
 }

@@ -1,11 +1,11 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.11 修复后真实设备 G0–G7 无点击复验完成，默认 PREFLIGHT_ONLY=true，真实游戏点击继续禁止；历史 Phase 3.4.28.1–3.4.28.10.1 记录完整保留）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.28.12 G8 单次真实点击最终安全门禁静态审计完成，PREFLIGHT_ONLY=true，真实点击继续禁止；历史 Phase 3.4.28.1–3.4.28.11.1 记录完整保留）
 
-- **当前阶段**：Phase 3.4.28.11 修复后真实设备 G0–G7 无点击复验（G0–G7 全部通过，结构化 `findColor.clicked=false` 修复验证生效）。
-- **当前基线 HEAD**：`be1a63b3daf0837e888f0cde69f69c40d34f3b23`（Phase 3.4.28.10.1.1 元数据校正 PASS）；最终 HEAD 为本次报告/证据提交。
-- **当前阶段状态**：`PREFLIGHT_ONLY_DEVICE_G0_G7_REVALIDATION_PASSED_STRUCTURED_CLICKED_FALSE_ZERO_CLICK_PENDING_CHATGPT_REVIEW`。
-- **本阶段修改文件（仅 2 个既有文件，无新增）**：`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；生产代码 7 文件未变；未创建 ZIP。
-- **本阶段执行记录**：MCP 仅执行 `main.js` 1 次（executionId=22，durationMs=28166），G0–G7 全部通过，系统授权弹窗由现有 `auto.js` 自动点击“立即开始”处理；`realClickAuthorized=false`、`gameClickCount=0`、G8/G9 未执行、inputTools 0、游戏输入/点击 0。
-- **真实点击授权**：**未获授权且当前明确禁止真实游戏点击**；等待 ChatGPT 独立复核 GitHub。
+- **当前阶段**：Phase 3.4.28.12 G8 单次真实点击最终安全门禁静态审计（仅静态，无设备操作）。
+- **当前基线 HEAD**：`62ae54dab55d8a2c7468ee8351c10ff4a0268609`；最终 HEAD 为本次报告/证据提交。
+- **当前阶段状态**：`G8_SINGLE_CLICK_FINAL_SAFETY_GATE_STATIC_AUDIT_COMPLETED_PENDING_CHATGPT_REVIEW_REAL_CLICK_PROHIBITED`。
+- **本阶段修改文件（仅 2 个既有文件，无新增）**：`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；生产代码 7 文件未修改；未创建 ZIP。
+- **关键审计结论**：`PREFLIGHT_ONLY = true` 唯一且无绕过；`inputTools(clickX, clickY)` 是唯一词法调用点（line 860，位于预检 return line 849 之后）；G0–G7 条件、G9 只读行为与 auto.js 线程清理机制均符合设计；零设备操作。
+- **真实点击授权**：**未获授权且当前明确禁止真实游戏点击**；等待 ChatGPT 独立复核。
 ---
 
 ## 1. 设计目标与硬边界
@@ -2111,3 +2111,41 @@ function cleanupWorker() {
 [DEBUG] ================================
 ```
 - **零点击结论**：设备执行 1 次；游戏内输入 0、点击 0、G8/G9 未执行、inputTools 调用 0；执行后 ADB 截图已保存于工作区 `p342811/post-run-adb.png`；真实点击继续禁止。**结论：PASS（待 ChatGPT 独立复核 GitHub）**。
+
+---
+
+## 24. Phase 3.4.28.12 G8 单次真实点击最终安全门禁静态审计（仅静态审计）
+
+### 24.1 基线与修改范围
+
+- **基线 HEAD**：`62ae54dab55d8a2c7468ee8351c10ff4a0268609`（Phase 3.4.28.11.1 历史措辞校正 PASS）；**最终 HEAD**：本次报告与证据 JSON 更新随本阶段交付提交入库（见交付回报）。
+- **阶段性质**：仅静态审计；只修改 `reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json` 两个既有文件；未修改任何生产代码、未新增测试脚本/ZIP。
+- **零设备操作声明**：设备脚本执行 0、ADB 操作 0、未启动游戏、未触发系统授权、未调用 `input.js`/`inputTools`、游戏输入 0、游戏点击 0；`PREFLIGHT_ONLY=true` 保持不变，真实点击继续禁止。
+
+### 24.2 7 个生产文件 SHA-256（只读核对）
+
+| 文件 | SHA-256 |
+|---|---|
+| `main.js` | `1faef6a7358264712cd3b0cce98b1044c965fb254dd1c031172058b61ea6d39e` |
+| `image.js` | `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` |
+| `ocr.js` | `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` |
+| `button.js` | `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` |
+| `input.js` | `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` |
+| `auto.js` | `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` |
+| `app.js` | `185d67b554eaf5fa8a2fff4c45d00b5da7186bde689920a2fe652d5d2e20e099` |
+
+### 24.3 G8 点击路径逐项审计结论
+
+1. **PREFLIGHT_ONLY 安全锁**：`main.js` 顶部 `PREFLIGHT_ONLY = true` 唯一赋值 1 处，`PREFLIGHT_ONLY = false` 0 处；无环境变量、参数或外部配置读取路径（`process.`/`getEnv`/`environment` 计数 0）；G0 `validateStaticConfig()` 强制校验 `PREFLIGHT_ONLY === true && PREFLIGHT_MODE_NAME === "PREFLIGHT_ONLY"`，不满足即返回 `STOPPED_NO_CLICK_CONFIG_INVALID`。
+2. **唯一调用点**：`main.js` 全文 `inputTools(` 仅 1 处调用，位于第 860 行 `clickResult = inputTools(clickX, clickY)`；G7 预检安全锁分支在第 849 行 `return "PREFLIGHT_ONLY_G0_G7_PASSED_NO_CLICK"` 先返回，故默认状态不可能到达第 860 行。`main.js` 中 `click(` 调用 0 处、`buttonTools.click(` 调用 0 处；`button.js` 内部组合点击仅属历史导出，`main.js` 进入游戏路径仅调用 `buttonTools.find` 1 次。
+3. **G0–G7 前置条件链**：G0 静态配置校验 → G1 当前包名严格等于 `com.ninestudio.qycs.cn` → G2 `ensureScreenCapture()` 恰好 1 次并复查包名 → G3 `captureScreenOnce()` 一次且尺寸严格 720×1280 → G4 `buttonTools.find(beforeImage, ENTER_GAME_HELPER)` 一次、无 options、threshold=26，要求 `found===true`、`clicked===false`、坐标为有限整数且在屏幕范围及按钮内区 `[256,887,464,964]` → G5 OCR 裁剪一次、`ocrTools.create()` 一次、`detect(crop)` 无参一次，遍历所有结果要求 `text === "进入游戏"` 恰好 1 条、局部 bounds 在裁剪图范围且宽高>0、屏幕坐标完整落入按钮内区 → G6 `finally` 释放 crop 与 OCR session 且 `releaseErrors.length>0` 即阻断 → G7 紧邻点击前再次 `currentPackage()` 严格匹配。任一失败立即 return，不点击。
+4. **坐标新鲜性与唯一性**：`clickX/clickY` 仅来自本次 G4 `enterResult.x/y` 经有限整数、屏幕边界与按钮内区校验后的结果；不存在历史坐标、OCR 中心反推或第二次 `buttonTools.find`（`buttonTools.find(` 计数 1）。
+5. **G2 授权线程生命周期（当前 auto.js）**：单锁保护 `SEARCHING / CLICKING / DONE / CANCELLED` 状态机；worker 取消标志与阶段互斥；所有退出路径统一 `cleanupWorker()` 执行 `cancel=true → join(0) → isAlive()` 并记录 `cancelSet/joined/isAlive/phase/clickDone/workerFinished`；worker 异常、线程创建异常、句柄异常均在 cleanup/fail-closed 路径确认终止；主线程在 worker 已进入 `CLICKING` 时通过 `join(0)` 等待点击结束，若无法确认终止返回 false；Phase 3.4.28.6/3.4.28.11 真实设备日志印证当前实现 worker 已确认退出且点击“立即开始”成功。**风险注明**：若真实系统按钮 `btn.click()` 长时间阻塞且 `join(0)` 永久等待，当前实现只能 fail-closed 等待而不返回成功；该风险需在真实点击授权前的最终裁定中明确处理策略。
+6. **G9 点击后行为**：固定 `sleep(5000)` 后仅只读 `currentPackage()`、`currentActivity()`、最多一次 `captureScreenOnce()` 观察截图，不 recycle、不触发 OCR、不调用任何点击、无奖励流程与循环轮询；`main.js` 仅 1 处 `sleep(CLICK_POST_WAIT_MS)` 与启动等待另一处 sleep。
+7. **证据/文档核对**：当前报告顶部与第 23 节状态一致；Phase 3.4.28.10 原始结构化 `clicked=true` 错误历史记录保留未改；Phase 3.4.28.11 修复后 G4 原始与结构化 `clicked=false` 一致；未将静态审计冒充设备验证结果。
+
+### 24.4 静态检查结果与结论
+
+- `main.js`：`inputTools(` 调用 1 处、`click(` 0、`buttonTools.click(` 0、`buttonTools.find(` 1、`.detect(` 1、`PREFLIGHT_ONLY = false` 0、`if (PREFLIGHT_ONLY === true)` 1、`const` 0、`var` 0。
+- 7 个生产文件 SHA-256 与基线一致；`git diff --check` 通过；JSON 可解析。
+- **结论**：静态审计未发现绕过预检锁、第二点击点、坐标污染、失败重试或 G9 二次输入路径；G8 仍为唯一词法调用点且被 `PREFLIGHT_ONLY=true` 锁定。**本阶段不授予真实点击权限；等待 ChatGPT 独立复核 GitHub 后决定是否批准一次真实游戏点击。**
