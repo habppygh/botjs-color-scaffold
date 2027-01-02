@@ -1,0 +1,31 @@
+{
+  "entry": "resume",
+  "status": "SCREEN_CAPTURE_PERMISSION_FAILED",
+  "startedAt": "2027-01-02T14:59:18.913Z",
+  "endedAt": "2027-01-02T14:59:18.990Z",
+  "steps": [
+    "步骤 R1: 只读检查截图权限已经可用（不主动发起授权）",
+    "截图权限不可用: status=NOT_GRANTED，停止且不发起授权"
+  ],
+  "screenshots": [],
+  "ocr": [],
+  "gates": [],
+  "businessState": {
+    "enterAgeTipGone": false,
+    "extraPopupConfirmed": false,
+    "freePostRewardConfirmed": false,
+    "freePostReceivedRewardText": false,
+    "freePostCurrencyTexts": [],
+    "requiresManualReview": false
+  },
+  "counts": {
+    "enterClickCount": 0,
+    "extraClickCount": 0,
+    "freeClickCount": 0,
+    "screenshotsSaved": 0,
+    "ocrDetectCalls": 0,
+    "inputToolsCallCount": 0,
+    "clicksBlockedByGate": 0
+  },
+  "errors": []
+}

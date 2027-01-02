@@ -6699,3 +6699,60 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 **证据 JSON**：revision 更新为 `3.4.71`，新增 `phase_3471_resume_g2_g3_entry_and_offline_validation`，旧 64 个阶段对象逐字段不变（脚本校验 `oldPhases=64 changed=0`，新阶段对象共 65 个）。
 
 **GitHub 证据提交 SHA**：`1001b1bbdc8cde66be25a443b2c56142a2498e81`；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/a810958c081254084388dba17d56ca9b2410307a...1001b1bbdc8cde66be25a443b2c56142a2498e81。
+
+---
+
+## 78. Phase 3.4.72 — 当前奖励弹窗 G2→G3 真机续测（R1 截图权限只读检查失败，0 输入停止）
+
+### 78.1 授权依据与执行前门禁
+
+- ChatGPT 对 Phase 3.4.71 独立复核 **PASS**，批准进入 Phase 3.4.72 真机续测，授权严格限定：`flow-core.js` 部署 1 次、`resume.js` 部署 1 次、`resume.js` 运行 1 次、G2「获得额外奖励」最多 1 次、G3「免费」最多 1 次；G1「进入游戏」0、确定 0、左上礼盒 0、其他未知按钮 0、ADB input 0；本阶段授权在一次 `resume.js` 执行结束后耗尽，无论成功失败不得自行开始第二轮。
+- 基线 HEAD：`3b7e08191934d31345574b856adf5dc17087ebf7`。
+- 部署前只读核对：
+  - 设备 `127.0.0.1:16384` 在线；`topResumedActivity=com.ninestudio.qycs.cn/com.cocos.game.AppActivity`。
+  - 设备端既有 7 个生产文件哈希与归档一致：`main.js=813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf`、`image.js=dde0d61c...a0d338a04`、`button.js=57f94e06...dd8142`、`ocr.js=5af60ad1...f464c42`、`input.js=1f6ba564...2b52d8`、`app.js=b5a9c3b4...7938d38`、`auto.js=4087e166...bb3bb1b`。
+  - 本地仓库 HEAD 为 `3b7e0819...`；本地 `flow-core.js` SHA-256 `c90b1f4cafe190c85070f1328c53a5ac6080dc02eb35f7716189a7af8928e220`、`resume.js` SHA-256 `bce4658373289e5261ca5a472acac8ad5cba7c75e5c02e146d51752c2d638ae6`，与 GitHub 最终 HEAD 一致。
+  - 执行前只读 ADB 截图 `phase-3.4.72-pre-run-current-adb.png`（341211 bytes，SHA-256 `cd9fb8fd0ace1c648d13d5b59e668c8ad539dae0dfa9ccc25f986f8b2a8598a7`）确认仍为预期「放置奖励」弹窗（45分钟、8.91A、5物品，底部「获得额外奖励」按钮清晰可见 + 绿色「确定」），游戏在前台。
+
+### 78.2 部署与设备端核验（仅两个授权文件，各 1 次）
+
+- `adb push D:\botjs\rhino\flow-core.js /storage/emulated/0/botjs/mcp/flow-core.js`（1 file pushed，23062 bytes）。
+- `adb push D:\botjs\rhino\resume.js /storage/emulated/0/botjs/mcp/resume.js`（1 file pushed，6134 bytes）。
+- 部署后设备端 SHA-256 复核：`flow-core.js=c90b1f4cafe190c85070f1328c53a5ac6080dc02eb35f7716189a7af8928e220`、`resume.js=bce4658373289e5261ca5a472acac8ad5cba7c75e5c02e146d51752c2d638ae6`，与本地/GitHub 完全一致；设备端 `main.js` 仍为 `813199ea...31fdf`，未覆盖、未修改；未部署其他文件。
+
+### 78.3 单次执行结果（resume.js 仅运行 1 次）
+
+- MCP `engines op=run_file path=/storage/emulated/0/botjs/mcp/resume.js waitForCompletion=true captureConsole=true maxConsoleLines=500 timeoutMs=180000`，executionId=1，`isError=false`；仅执行 1 次，未执行第二轮。
+- `resume.js` 在 **R1 只读截图权限检查** 立即停止：`$images.getScreenCaptureOptions()` 返回 `null`，判定 `status=NOT_GRANTED`；未发起新授权、未加载/调用 `auto.js` 或 `image.js.ensureScreenCapture()`，未进入 R2 包名检查与 R3 G2/G3，也未调用任何输入 API。
+- 设备端 `.p3465/flow-result.json`（已拉取归档 `phase-3.4.72-flow-result.json`，838 bytes，SHA-256 `e5da68eaa90fcf4795bad79dc1cde1600a3dd981fe86fa409e4d0c04e4b155a6`）：
+  - `entry="resume"`，`status="SCREEN_CAPTURE_PERMISSION_FAILED"`；
+  - `startedAt="2027-01-02T14:59:18.913Z"`，`endedAt="2027-01-02T14:59:18.990Z"`（约 77ms）；
+  - `steps=["步骤 R1: 只读检查截图权限已经可用（不主动发起授权）","截图权限不可用: status=NOT_GRANTED，停止且不发起授权"]`；
+  - `screenshots=[]`、`ocr=[]`、`gates=[]`；
+  - `counts={enterClickCount:0, extraClickCount:0, freeClickCount:0, screenshotsSaved:0, ocrDetectCalls:0, inputToolsCallCount:0, clicksBlockedByGate:0}`；`errors=[]`；`businessState` 全部为 false / 空数组。
+- 执行日志说明：本次 MCP 调用返回 `isError=false`；由于本地 PowerShell 对 `Mcp-Tool` 返回对象直接表格化，未把 `result.content` 逐行 console 文本单独落盘，仅保留调用记录与设备端 `flow-result.json` 完整结构；`resume.js` 在 R1 即停止，没有 OCR/点击/截图阶段日志。此点如实披露。
+- 输入预算实际值：进入游戏 0、获得额外奖励 0、免费 0、确定 0、左上礼盒 0、其他未知按钮 0、ADB input 0、`buttonTools.click` 0、真实游戏输入总计 **0 次**；`resume.js` 执行 1 次后授权耗尽，已停止，未重试、未绕过权限、未换授权方式。
+
+### 78.4 执行后设备状态
+
+- 只读 ADB 检查：设备仍在线，`topResumedActivity=com.ninestudio.qycs.cn/com.cocos.game.AppActivity`，游戏仍在前台。
+- 执行后只读 ADB 截图 `phase-3.4.72-post-run-current-adb.png`（341668 bytes，SHA-256 `b7773a6f75b9eaaad9bf8c4378479a3602c81218606f165731cb09248e745d02`）确认仍停在「放置奖励」弹窗（45分钟、8.91A、5物品，「获得额外奖励」+「确定」），与执行前画面一致；未点击任何按钮、未启动/重启游戏、未改变游戏状态。
+- 设备端已部署 `flow-core.js`、`resume.js`（哈希与 GitHub 一致），`main.js` 仍为旧基线 `813199ea...31fdf`。
+
+### 78.5 结论与下一步建议
+
+- 本次失败是**执行环境截图权限未授予**，不是门禁代码错误：`resume.js` 按 Phase 3.4.72 任务书要求只读检查并 fail-closed，0 输入、0 点击、业务状态未确认，当前设备仍保留放置奖励弹窗。
+- 现象与 Phase 3.4.68 首次冷启动运行类似（新 engine 首次运行 `getScreenCaptureOptions()` 返回 `null`）；后续需由主 Agent 决定是否授权在续测前通过既有 `image.js.ensureScreenCapture()`/`auto.js` 自动完成系统截屏授权（`auto.js` 会自动点击「立即开始/允许」），授权成功后再单独运行 `resume.js` 一次。本阶段未自行授权、未运行第二轮，等待 ChatGPT 独立复核与 Phase 3.4.73 任务书。
+
+### 78.6 归档文件与 SHA-256
+
+| 文件 | 变更/来源 | 大小(bytes) | SHA-256 |
+|---|---|---:|---|
+| `evidence/phase-3.4.72-pre-run-current-adb.png` | 执行前只读 ADB 截图 | 341211 | `cd9fb8fd0ace1c648d13d5b59e668c8ad539dae0dfa9ccc25f986f8b2a8598a7` |
+| `evidence/phase-3.4.72-flow-result.json` | resume.js 设备端 flow-result.json 拉取 | 838 | `e5da68eaa90fcf4795bad79dc1cde1600a3dd981fe86fa409e4d0c04e4b155a6` |
+| `evidence/phase-3.4.72-post-run-current-adb.png` | 执行后只读 ADB 截图 | 341668 | `b7773a6f75b9eaaad9bf8c4378479a3602c81218606f165731cb09248e745d02` |
+
+- 生产代码/测试/README 本阶段未修改；`flow-core.js`、`resume.js` 保持 Phase 3.4.71 哈希（`c90b1f4c...28e220`、`bce46583...d638ae6`）。
+- 证据 JSON：revision 更新为 `3.4.72`，新增 `phase_3472_live_resume_g2_g3_validation`，旧 65 个阶段对象逐字段不变（脚本校验 `oldPhases=65 changed=0`，新阶段对象共 66 个）。
+- **GitHub 证据提交 SHA**：`__FEATURE_COMMIT__`；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/3b7e08191934d31345574b856adf5dc17087ebf7...__FEATURE_COMMIT__。
+

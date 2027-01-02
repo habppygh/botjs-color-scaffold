@@ -1,9 +1,9 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.71",
-  "revision_name": "Phase 3.4.71 安全续测入口 resume.js 与共享核心 flow-core.js（静态实现与离线验证）",
-  "previous_revision": "3.4.70",
-  "previous_revision_name": "Phase 3.4.70 G2 慢加载等待窗口修复与 OCR 已知变体精确白名单（静态修改与离线回归）",
+  "revision": "3.4.72",
+  "revision_name": "Phase 3.4.72 当前奖励弹窗 G2→G3 真机续测（R1 截图权限只读检查失败，0 输入停止）",
+  "previous_revision": "3.4.71",
+  "previous_revision_name": "Phase 3.4.71 安全续测入口 resume.js 与共享核心 flow-core.js（静态实现与离线验证）",
   "previous_status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
   "status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T14:50:38.760Z",
+  "generated_at": "2027-01-02T15:01:19.731Z",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -152705,5 +152705,155 @@
     "generated_at": "2027-01-02T14:50:38.760Z",
     "commit_sha": "1001b1bbdc8cde66be25a443b2c56142a2498e81",
     "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/a810958c081254084388dba17d56ca9b2410307a...1001b1bbdc8cde66be25a443b2c56142a2498e81"
+  },
+  "phase_3472_live_resume_g2_g3_validation": {
+    "phase": "3.4.72",
+    "name": "当前奖励弹窗 G2→G3 真机续测（resume.js 单次执行）",
+    "status": "SCREEN_CAPTURE_PERMISSION_FAILED_ZERO_INPUT_STOPPED",
+    "archive_status": "ARCHIVED_PENDING_CHATGPT_REVIEW",
+    "baseline_head": "3b7e08191934d31345574b856adf5dc17087ebf7",
+    "authorization_basis": "ChatGPT 对 Phase 3.4.71 独立复核 PASS，批准 Phase 3.4.72 真机续测：允许部署 flow-core.js 1 次、resume.js 1 次、运行 resume.js 1 次，G2「获得额外奖励」最多 1 次、G3「免费」最多 1 次；禁止 G1/确定/礼盒/未知按钮/ADB input；一次 resume.js 执行结束授权耗尽，不得自行第二轮；权限只读检查失败必须停止，不主动绕过或更换授权方式。",
+    "precheck": {
+      "adb_online": true,
+      "device_serial": "127.0.0.1:16384",
+      "top_resumed_activity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+      "local_head": "3b7e08191934d31345574b856adf5dc17087ebf7",
+      "local_flow_core_js_sha256": "c90b1f4cafe190c85070f1328c53a5ac6080dc02eb35f7716189a7af8928e220",
+      "local_resume_js_sha256": "bce4658373289e5261ca5a472acac8ad5cba7c75e5c02e146d51752c2d638ae6",
+      "device_existing_production_hashes": {
+        "main.js": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf",
+        "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "button.js": "57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142",
+        "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+        "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      },
+      "pre_run_screenshot": {
+        "file": "evidence/phase-3.4.72-pre-run-current-adb.png",
+        "bytes": 341211,
+        "sha256": "cd9fb8fd0ace1c648d13d5b59e668c8ad539dae0dfa9ccc25f986f8b2a8598a7",
+        "visual": "放置奖励弹窗：收集45分钟、8.91A、5件物品、青色「获得额外奖励」+绿色「确定」按钮清晰可见"
+      }
+    },
+    "deployment": {
+      "flow_core_js": {
+        "source": "D:\\botjs\\rhino\\flow-core.js",
+        "target": "/storage/emulated/0/botjs/mcp/flow-core.js",
+        "push_count": 1,
+        "pushed_bytes": 23062,
+        "device_sha256_after_push": "c90b1f4cafe190c85070f1328c53a5ac6080dc02eb35f7716189a7af8928e220",
+        "matches_github": true
+      },
+      "resume_js": {
+        "source": "D:\\botjs\\rhino\\resume.js",
+        "target": "/storage/emulated/0/botjs/mcp/resume.js",
+        "push_count": 1,
+        "pushed_bytes": 6134,
+        "device_sha256_after_push": "bce4658373289e5261ca5a472acac8ad5cba7c75e5c02e146d51752c2d638ae6",
+        "matches_github": true
+      },
+      "main_js_overwritten": false,
+      "main_js_device_sha256_after_push": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf",
+      "other_files_deployed": false
+    },
+    "execution": {
+      "mcp_tool": "engines",
+      "op": "run_file",
+      "path": "/storage/emulated/0/botjs/mcp/resume.js",
+      "waitForCompletion": true,
+      "captureConsole": true,
+      "maxConsoleLines": 500,
+      "timeoutMs": 180000,
+      "execution_id": 1,
+      "run_count": 1,
+      "is_error": false,
+      "status": "SCREEN_CAPTURE_PERMISSION_FAILED",
+      "entry": "resume",
+      "started_at": "2027-01-02T14:59:18.913Z",
+      "ended_at": "2027-01-02T14:59:18.990Z",
+      "duration_ms_approx": 77,
+      "steps": [
+        "步骤 R1: 只读检查截图权限已经可用（不主动发起授权）",
+        "截图权限不可用: status=NOT_GRANTED，停止且不发起授权"
+      ],
+      "failed_at": "R1_screen_capture_permission_readonly_check",
+      "permission_query": "$images.getScreenCaptureOptions() returned null -> status=NOT_GRANTED",
+      "active_authorization_started": false,
+      "auto_js_called": false,
+      "ensure_screen_capture_called": false,
+      "package_check_reached": false,
+      "g2_reached": false,
+      "g3_reached": false,
+      "console_capture_note": "MCP 调用 isError=false；本地 PowerShell 对 Mcp-Tool 返回对象直接表格化，未将 result.content 逐行 console 文本单独落盘；resume.js 在 R1 即停止，无 OCR/点击/截图日志；设备端 resume.js finally 写入的 flow-result.json 已完整拉取归档。",
+      "flow_result": {
+        "file": "evidence/phase-3.4.72-flow-result.json",
+        "bytes": 838,
+        "sha256": "e5da68eaa90fcf4795bad79dc1cde1600a3dd981fe86fa409e4d0c04e4b155a6",
+        "screenshots": [],
+        "ocr": [],
+        "gates": [],
+        "counts": {
+          "enterClickCount": 0,
+          "extraClickCount": 0,
+          "freeClickCount": 0,
+          "screenshotsSaved": 0,
+          "ocrDetectCalls": 0,
+          "inputToolsCallCount": 0,
+          "clicksBlockedByGate": 0
+        },
+        "errors": [],
+        "business_state_all_unconfirmed": true
+      }
+    },
+    "click_and_input_accounting": {
+      "enter_game_clicks": 0,
+      "extra_reward_clicks": 0,
+      "free_clicks": 0,
+      "confirm_clicks": 0,
+      "top_left_gift_clicks": 0,
+      "unknown_button_clicks": 0,
+      "adb_input_count": 0,
+      "button_tools_click_count": 0,
+      "input_tools_call_count": 0,
+      "real_game_input_total": 0,
+      "resume_run_count": 1,
+      "retry_count": 0,
+      "second_round_started": false
+    },
+    "post_run_device_state": {
+      "adb_online": true,
+      "top_resumed_activity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+      "screenshot_file": "evidence/phase-3.4.72-post-run-current-adb.png",
+      "screenshot_bytes": 341668,
+      "screenshot_sha256": "b7773a6f75b9eaaad9bf8c4378479a3602c81218606f165731cb09248e745d02",
+      "visual": "仍停在放置奖励弹窗（45分钟、8.91A、5物品、获得额外奖励+确定），与执行前画面一致",
+      "game_restarted": false,
+      "device_main_js_unchanged": true,
+      "device_flow_core_and_resume_deployed": true
+    },
+    "conclusion": "本次失败原因是新 engine 中截图权限只读检查返回 null(NOT_GRANTED)，resume.js 按任务书要求 fail-closed 在 R1 停止；未发起授权、未绕过门禁、未换授权方式、0 输入、0 点击，设备仍停在放置奖励弹窗。后续需由主 Agent 决定是否授权在续测前经既有 image.js.ensureScreenCapture()/auto.js 自动完成系统截屏授权，再单独运行 resume.js 一次。",
+    "modified_files_sha256": {
+      "README.md": "1d737d2bfd21a6bd298cdad84990f6436a3f9031851fa797c57dfc9fd4300aea"
+    },
+    "unchanged_production_files_sha256": {
+      "main.js": "f86ca7ca9bc289b0934d3e1fb42ad536160dc6804e489af86d45cd390189ee54",
+      "flow-core.js": "c90b1f4cafe190c85070f1328c53a5ac6080dc02eb35f7716189a7af8928e220",
+      "resume.js": "bce4658373289e5261ca5a472acac8ad5cba7c75e5c02e146d51752c2d638ae6",
+      "button.js": "57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142",
+      "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+      "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+      "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+      "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+    },
+    "old_phase_objects_check": {
+      "checked_old_phase_objects": 65,
+      "changed_old_phase_objects": 0,
+      "script_result": "oldPhases=65 changed=0 newPhaseKeys=66"
+    },
+    "generated_at": "2027-01-02T15:01:19.731Z",
+    "commit_sha": null,
+    "compare_url": null
   }
 }
