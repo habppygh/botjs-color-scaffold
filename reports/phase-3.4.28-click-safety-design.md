@@ -3013,3 +3013,118 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 - **只新增 JSON 对象**：`phase_34351_placement_reward_confirm_single_click`；此前 27 个历史阶段对象（含 `phase_3435_placement_reward_confirm_preclick_stop`）逐字段保持原样，未修改。
 - **只修改两个既有文件**：`reports/phase-3.4.28-click-safety-design.md`（新增本节）、`evidence/phase-3.4.28-click-safety-design.json`（新增上述对象并更新 revision 为 `3.4.35.1`）。
 - **结论**：Phase 3.4.35.1 点击前 OCR 46 项，`放置奖励` 唯一精确命中、`获得额外奖励` 精确命中、`-确定` 经前导非中文剥离规范化后 `确定` 唯一精确命中；绿色像素 bbox `[386,873,594,950]` 完全包含 OCR bounds `[452,897,522,923]`；由本次 OCR bounds 计算出 `[487,910]` 并在门禁通过后仅调用一次 `inputTools(487,910)` 返回 `true`，无重试无补点；等待 5 秒后截图确认“放置奖励”弹窗已关闭并回到游戏主界面，点击后 OCR 44 项无“放置奖励/确定/获得额外奖励/免费”及异常关键词命中；MAE 71.751、变化比例 0.8709、identical=false；前后 OCR session 均 `RELEASED_OK`、crop 未创建、临时脚本已删除、前后七文件哈希与安全锁均通过。
+
+## 39. Phase 3.4.36 / 3.4.36.1 主界面只读基线采集环境异常安全停止（BLOCKED，零游戏输入，证据归档）
+
+### 39.1 阶段定性与裁定
+
+- **阶段目标（Phase 3.4.36）**：在当前游戏主界面执行只读基线采集：等待5秒，由现有 auto.js 自动处理系统截图授权，获取一张新截图并全屏 OCR 一次；被动等待60秒后再获取第二张截图并全屏 OCR 一次；读取 package/activity；不授权任何游戏输入。
+- **实际结果**：**BLOCKED（安全停止有效，采集未完成）**。第一轮只读采集成功；第一轮 OCR 后被动等待60秒，再次调用 `currentPackage()` 读取前台时抛出 `JavaException: 无障碍服务未启动`，脚本在第二张截图前停止；第二张截图与第二轮 OCR 均未执行。
+- **基线 HEAD**：`4d815d72236aacac4ad649000e245f52b293c326`。
+- **Phase 3.4.36.1 性质**：本阶段（3.4.36.1）仅为异常零点击证据归档，**仅修改报告和 JSON 两个文件，没有任何设备操作**；不恢复环境、不重跑脚本、不修改生产代码。
+- **不能判 PASS 的原因**：原定两轮只读采集未完成，第二轮未执行；只能作为 BLOCKED 异常证据归档。不得把第一轮成功写成整个阶段成功，也不得把未执行的第二轮写成通过。
+
+### 39.2 执行前门禁与执行前界面
+
+- **前门禁**：`p3436/pre-gate-result.json`，phase `3.4.36-pre`，`gate_pass=true`；七个生产文件 SHA-256 全部匹配：main.js `2b17f196...`、app.js `b5a9c3b4...`、auto.js `4087e166...`、image.js `dde0d61c...`、button.js `3de4a094...`、input.js `1f6ba564...`、ocr.js `5af60ad1...`。
+- **安全锁（前/后一致）**：main.js `REAL_CLICK_ONCE_AUTHORIZED=false` 1处、`=true` 0处；`PREFLIGHT_ONLY=true` 1处、`=false` 0处；`inputTools(` 1处；唯一比较表达式 `if (PREFLIGHT_ONLY === true && REAL_CLICK_ONCE_AUTHORIZED !== true) {` 不计为赋值。
+- **执行前 ADB 只读前台**：`topResumedActivity=ActivityRecord{c0e65e8 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t405}`。
+- **执行前 ADB 截图**：`p3436/pre-ui.png`，720×1280，555514 bytes，SHA-256 `4c51f5bcc3db32ae538d8b5ba0bc2696f375bbb0aea50d00f68fba42ae9cb5ab`；目视为游戏主界面（草地与角色、“点击挑战”、“强化攻击力(5/5)”、“领取奖励”、“自动开”、攻击力153.23/生命100面板、底部角色导航）；无奖励/升级弹窗，无系统弹窗。
+- **临时脚本**：`/storage/emulated/0/botjs/mcp/phase-3436-main-ui-baseline-readonly.js`（工作区 `p3436/phase-3436-main-ui-baseline-readonly.js`），只读，不 require input.js；仅运行一次，执行后已删除（`adb shell ls` 返回 No such file or directory），未提交 GitHub。
+
+### 39.3 唯一一次执行与前门禁事实
+
+- **MCP**：`engines op=run_file`，`executionId=11`、`scriptExecutionId=11`、`durationMs=70009`、`status=finished`（MCP 状态 finished，但**脚本异常结束**）；脚本内部 `finalStatus=ERROR:JavaException: com.stardust.autojs.runtime.exception.ScriptException: 无障碍服务未启动`。
+- **执行起止时间**：开始 `2027-01-02T12:19:39.479+08:00`，结束 `2027-01-02T12:20:49.266+08:00`（由 MCP console 首末条 time 换算）；原始响应 `p3436/main-run-response.json`。
+- **进入时脚本读数**：`packageBefore=com.ninestudio.qycs.cn`；`activityBefore=com.android.systemui.media.MediaProjectionPermissionActivity`（脚本内读数；执行前 ADB `dumpsys activity` 的 topResumedActivity 实际为游戏 `com.cocos.game.AppActivity`，两者分别原样记录）。脚本仅校验包名为目标游戏后继续。
+- **等待与授权**：`sleep(5000)`；`imageTools.ensureScreenCapture()` 返回 `true`（现有 auto.js 自动处理系统截图授权，未要求用户手动点击；系统授权不是游戏输入）。
+
+### 39.4 第一轮只读采集（成功）
+
+- **第一张截图**：`imageTools.captureScreenOnce()` 一次，720×1280，`saveResult=true`；设备路径 `/storage/emulated/0/botjs/mcp/main-ui-baseline-3436-first.png`，拉回工作区 `p3436/main-ui-baseline-first.png`；567939 bytes，SHA-256 `1c50bf5e633cf829ec3d2d23597948eb407a302514ca4efaf9e4fe6434802777`；原始截图未手动 recycle。
+- **第一张截图目视**：游戏主界面：草地与角色、顶部“点击挑战”“强化攻击力(5/5)”“领取奖励”、左上“自动开”、下方攻击力153.23/生命100面板、底部角色/召唤导航；无“放置奖励/额外奖励/确定/免费”等弹窗，无系统弹窗。
+- **第一轮全屏 OCR**：对本次新截图执行一次全屏原图 OCR（无裁剪），返回 **44 项**。
+- **第一轮 OCR 关键词检查**：
+  - “放置奖励” exact=0、contains=0；
+  - “确定” exact=0、contains=0；
+  - “获得额外奖励” exact=0、contains=0；
+  - “额外奖励” exact=0、contains=0；
+  - “免费” exact=0、contains=0；
+  - “弹窗” exact=0、contains=0；
+  - “升级” exact=0、contains=0；
+  - “点击挑战” exact=1； “自动” exact=1；
+  - 包含“奖励”的命中为 `领取奖励`（索引21），包含“领取”的命中同样为 `领取奖励`；这是主界面常驻入口文字，不构成奖励弹窗命中；未出现“放置奖励/确定/额外奖励/免费”等弹窗关键词。
+- **第一轮 OCR 可见界面元素与数值（仅原始 OCR 读数）**：`领取奖励`（索引21，bounds [574,123,658,144]）、`150`（索引27）、`点击挑战`（索引28）、`活动`（索引29）、`自动`（索引30）、`253.23`（索引31）、`攻击力`（索引32，bounds [181,868,264,900]）、`强化`（索引33）、`153.23`（索引34，bounds [182,907,285,937]）、`15`（索引35）、`Lv.5`（索引36）、`生命`（索引37）、`强化`（索引38）、`100`（索引39，bounds [182,1030,237,1060]）、`7`（索引40）、`Lv.)`（索引41，OCR 原始噪声文本原样记录）、`角色`（索引42）、`召唤`（索引43）。未 OCR 到金币/钻石/经验等资源词；仅记录读数，不臆断未标注语义。
+- **第一轮 OCR session 释放**：`firstOcrSessionReleaseStatus=RELEASED_OK`；`releaseErrors=[]`；`cropCreated=false`；`cropRecycleStatus=NOT_CREATED`。
+
+### 39.5 第一轮全屏 OCR 完整原始结果（44 项）
+
+| 索引 | 原始 text | confidence | bounds [left,top,right,bottom] |
+| --- | --- | --- | --- |
+| 0 | `dY:` | `0.5052083134651184` | `[203,3,231,24]` |
+| 1 | `0.0` | `0.7890625` | `[239,3,264,24]` |
+| 2 | `Xv:` | `0.65625` | `[305,3,334,24]` |
+| 3 | `0.0` | `0.7708333134651184` | `[341,3,366,24]` |
+| 4 | `Yv:` | `0.4609375` | `[396,3,440,25]` |
+| 5 | `0.0` | `0.6549479365348816` | `[437,3,473,25]` |
+| 6 | `P` | `0.6796875` | `[0,4,19,18]` |
+| 7 | `A` | `0.2109375` | `[30,4,61,18]` |
+| 8 | `dX:` | `0.6158854365348816` | `[90,4,135,25]` |
+| 9 | `0.0` | `0.8190104365348816` | `[138,4,163,25]` |
+| 10 | `Prs:` | `0.8984375` | `[513,6,545,20]` |
+| 11 | `1.0` | `0.875` | `[553,6,577,20]` |
+| 12 | `Size:` | `0.8453124761581421` | `[614,6,655,20]` |
+| 13 | `1.0` | `0.8880208134651184` | `[663,6,687,20]` |
+| 14 | `运行中` | `0.8177083134651184` | `[176,32,237,56]` |
+| 15 | `MCP` | `0.8893229365348816` | `[106,34,156,57]` |
+| 16 | `BJ` | `0.91796875` | `[645,62,697,92]` |
+| 17 | `DL12:19:39.254` | `0.7703682780265808` | `[264,93,436,122]` |
+| 18 | `VIP` | `0.7174479365348816` | `[29,99,62,114]` |
+| 19 | `ViB` | `0.1002604141831398` | `[89,100,149,122]` |
+| 20 | `engines` | `0.8515625` | `[158,102,232,125]` |
+| 21 | `领取奖励` | `0.7080078125` | `[574,123,658,144]` |
+| 22 | `/iB` | `0.1354166716337204` | `[88,135,150,158]` |
+| 23 | `engines` | `0.8900669813156128` | `[158,137,232,159]` |
+| 24 | `12:12:39.150` | `0.8629557490348816` | `[321,138,432,152]` |
+| 25 | `VSRengines` | `0.649218738079071` | `[88,169,232,191]` |
+| 26 | `12:06:12.934` | `0.9326171875` | `[320,170,430,186]` |
+| 27 | `150` | `0.84375` | `[624,209,658,225]` |
+| 28 | `点击挑战` | `0.822265625` | `[316,232,403,253]` |
+| 29 | `活动` | `0.3984375` | `[633,404,713,429]` |
+| 30 | `自动` | `0.88671875` | `[32,696,85,718]` |
+| 31 | `253.23` | `0.8958333134651184` | `[283,794,432,826]` |
+| 32 | `攻击力` | `0.16796875` | `[181,868,264,900]` |
+| 33 | `强化` | `0.33984375` | `[541,875,596,905]` |
+| 34 | `153.23` | `0.7942708134651184` | `[182,907,285,937]` |
+| 35 | `15` | `0.728515625` | `[540,909,595,931]` |
+| 36 | `Lv.5` | `0.3798828125` | `[59,922,103,944]` |
+| 37 | `生命` | `0.404296875` | `[182,993,238,1022]` |
+| 38 | `强化` | `0.1640625` | `[541,999,596,1028]` |
+| 39 | `100` | `0.6302083134651184` | `[182,1030,237,1060]` |
+| 40 | `7` | `0.57421875` | `[545,1032,589,1053]` |
+| 41 | `Lv.)` | `0.3955078125` | `[61,1046,100,1067]` |
+| 42 | `角色` | `0.36328125` | `[48,1235,103,1259]` |
+| 43 | `召唤` | `0.22265625` | `[623,1235,674,1258]` |
+
+### 39.6 被动等待与第二轮异常（未执行）
+
+- **被动等待**：第一轮 OCR session 释放后执行 `sleep(60000)`；等待期间脚本未执行任何输入或界面操作。
+- **异常**：等待60秒结束后，脚本在获取第二张截图前读取前台状态时，调用 `currentPackage()` 抛出 `JavaException: com.stardust.autojs.runtime.exception.ScriptException: 无障碍服务未启动`；`snapshotAfterWait60BeforeSecondCapture` 的 package/activity 均为 `null`（异常导致未取得读数）。
+- **第二轮结果**：`second_capture=NOT_EXECUTED`（attempted=false、captureOk=false、saveResult=null）；`second_ocr=NOT_EXECUTED`（attempted=false、resultCount=0、rawResults=[]）；`secondOcrSessionReleaseStatus=NOT_CREATED`；`cropCreated=false`。没有第二张截图、没有第二轮 OCR、没有 60 秒前后界面/资源/自动弹窗对比数据（不得虚构）。
+
+### 39.7 后置只读诊断（Phase 3.4.36 执行后、归档前）
+
+- **ADB 只读 topResumedActivity**：`ActivityRecord{e67b9c7 u0 com.android.settings/.Settings$AccessibilitySettingsActivity t415}`（工作区保存 `p3436/adb-top-after-error.txt`）。
+- **ADB 只读截图**：`p3436/post-error-adb.png`，720×1280，94277 bytes，SHA-256 `ecb1e02d07de680a82a40caec386219a3c4852a90e71892289eead8ba4824011`；目视为 Android“无障碍”设置页：AutoJs6 **已开启**、Bot.js **已关闭**、Lawnchair 已关闭。
+- **dumpsys accessibility 只读诊断**（`p3436/dumpsys-accessibility-after-error.txt`）：Enabled services / Bound services 仅含 AutoJs6；**Bot.js 不在启用/绑定列表**。
+- **时间线事实**：第一张截图（约12:19:44，OCR 文字中可见时间12:19:39.254）仍为游戏主界面；约60秒等待期间/之后前台为系统无障碍设置页且 Bot.js 无障碍服务已关闭；后置只读诊断确认该状态。
+- **根因**：**未确定（UNDETERMINED）**。只能确认服务在等待期间失效或被关闭，不能确认是谁、什么机制导致关闭；不归因于 `sleep(60000)`，也不认定为 Bot.js 自身故障。未做任何恢复操作，保留现场。
+
+### 39.8 安全结果、门禁与归档
+
+- **零游戏输入计数**：游戏输入 **0**、点击 **0**、`inputTools` **0**、`buttonTools.click` **0**、ADB input **0**；无 force-stop、无清数据、无卸载、无重启、无重新进入游戏、无修改系统设置；未进行任何环境恢复尝试。
+- **资源释放**：第一轮 OCR session `RELEASED_OK`；第二轮 session `NOT_CREATED`；`cropCreated=false`、`cropRecycleStatus=NOT_CREATED`；`originalCapturesRecycled=false`；`errors=[]`。
+- **后门禁**：`p3436/post-gate-result.json`，phase `3.4.36-post`，`gate_pass=true`；七个生产文件 SHA-256 全部匹配（与执行前一致）；main.js 安全锁检查同前；但 `gate_pass=true` 只代表七文件与安全锁检查通过，不代表采集完成或 PASS。
+- **只新增 JSON 对象**：`phase_3436_main_ui_readonly_baseline`（`status=BLOCKED`）；此前 28 个历史阶段对象逐字段保持原样，未修改。
+- **只修改两个既有文件**：`reports/phase-3.4.28-click-safety-design.md`（新增本节）、`evidence/phase-3.4.28-click-safety-design.json`（新增上述对象并更新 revision 为 `3.4.36.1`）。
+- **结论**：Phase 3.4.36 按只读边界执行，第一轮截图/OCR成功，等待60秒后因 Bot.js 无障碍服务失效/关闭导致读取前台异常而安全停止，第二轮未执行；全程零游戏输入、零点击、零系统设置修改，现场保留；裁定 **BLOCKED**，等待 Phase 3.4.36.2 环境恢复授权。
