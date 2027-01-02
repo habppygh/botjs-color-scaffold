@@ -1,11 +1,11 @@
 /**
  * resume.js
  * Bot.js 第一代 Rhino
- * Phase 3.4.71 专用续测入口：当前设备已停在放置奖励弹窗时，仅续做 G2「获得额外奖励」→ G3「免费」。
+ * Phase 3.4.73 专用续测入口：当前设备已停在放置奖励弹窗时，仅续做 G2「获得额外奖励」→ G3「免费」。
  *
  * 明确禁止（本文件不执行，也不回退到完整流程）：
  *   - 不加载 app.js、不触发起始游戏启动函数，不启动/重启游戏；
- *   - 不调用 image.js 的授权封装、不加载 auto 授权模块，不发起截图授权；
+ *   - R1 仅调用 image.js.ensureScreenCapture() 一次（内部未授权时可调用 auto.js 自动处理系统截图授权弹窗），不直接加载/调用 auto.js，不增加授权失败重试；
  *   - 不查找/点击「进入游戏」，不执行 G1；
  *   - 不等待「适龄提示」，不执行 G2 的 30 秒慢加载等待；
  *   - 不自动回退到 main.js 完整流程。
@@ -70,29 +70,6 @@ function logError(message, e) {
     log("[RESUME] ERROR: " + text);
 }
 
-// 只读查询截图权限是否已经可用：不调用 requestScreenCapture，不调用 auto.js，不弹系统授权。
-function queryScreenCapturePermissionReadOnly() {
-    try {
-        if (typeof $images === "undefined" || $images == null || typeof $images.getScreenCaptureOptions !== "function") {
-            return { status: "API_UNAVAILABLE", granted: false, error: null };
-        }
-
-        let options = $images.getScreenCaptureOptions();
-
-        if (options === null) {
-            return { status: "NOT_GRANTED", granted: false, error: null };
-        }
-
-        if (options !== null && typeof options === "object" && !Array.isArray(options)) {
-            return { status: "GRANTED", granted: true, error: null };
-        }
-
-        return { status: "INVALID_RETURN", granted: false, error: null };
-    } catch (eQuery) {
-        return { status: "QUERY_EXCEPTION", granted: false, error: eQuery };
-    }
-}
-
 function runResume() {
     imageTools = require("image.js");
     buttonTools = require("button.js");
@@ -121,14 +98,21 @@ function runResume() {
     });
 
     try {
-        logStep("步骤 R1: 只读检查截图权限已经可用（不主动发起授权）");
-        let permission = queryScreenCapturePermissionReadOnly();
-        if (permission.granted !== true) {
-            logStep("截图权限不可用: status=" + permission.status + "，停止且不发起授权");
+        logStep("步骤 R1: 调用 image.js.ensureScreenCapture() 一次（允许现有 auto.js 自动完成系统截图授权）");
+        let permissionGranted = false;
+        let permissionError = null;
+        try {
+            permissionGranted = imageTools.ensureScreenCapture();
+        } catch (ePermission) {
+            permissionError = ePermission;
+        }
+        if (permissionError != null || permissionGranted !== true) {
+            logError("截图权限授权或复查失败: returned=" + permissionGranted, permissionError);
+            logStep("截图权限不可用: ensureScreenCapture 未返回 true，停止且不截图/不输入");
             flowResult.status = "SCREEN_CAPTURE_PERMISSION_FAILED";
             return flowResult.status;
         }
-        logStep("截图权限只读检查通过: " + permission.status);
+        logStep("截图权限授权与复查通过: ensureScreenCapture() 返回 true");
 
         logStep("步骤 R2: 检查前台包名");
         let packageNow = null;

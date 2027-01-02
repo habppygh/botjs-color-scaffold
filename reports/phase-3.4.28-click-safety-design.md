@@ -6756,3 +6756,57 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - 证据 JSON：revision 更新为 `3.4.72`，新增 `phase_3472_live_resume_g2_g3_validation`，旧 65 个阶段对象逐字段不变（脚本校验 `oldPhases=65 changed=0`，新阶段对象共 66 个）。
 - **GitHub 证据提交 SHA**：`73521657efcba2c828c5076081dcac38e5f2d996`；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/3b7e08191934d31345574b856adf5dc17087ebf7...73521657efcba2c828c5076081dcac38e5f2d996。
 
+---
+
+## 79. Phase 3.4.73 — 同引擎自动截图授权与 G2→G3 续测
+
+### 79.1 任务依据与边界
+
+- ChatGPT 对 Phase 3.4.72 独立复核：归档 PASS、本轮真实续测 BLOCKED、0 输入停止行为正确；下发 Phase 3.4.73「同引擎自动截图授权与 G2→G3 续测」任务书。任务书明确：截图权限不能假定跨脚本引擎共享，必须**在同一次 `resume.js` 引擎执行内**先调用 `imageTools.ensureScreenCapture()` 一次完成授权与复查，再进入 R2 包名检查和 G2/G3；不得独立引擎预授权后另起 `resume.js`，不得同时直接调用 `ensureScreenCapture()` 与 `auto.js`，不得修改 `auto.js` 授权线程/弹窗匹配/超时，不得改 G2/G3 按钮门禁，不得增加授权失败重试。
+- 基线 HEAD：`19d2a7fe5ed44d15c4382c82217350317bc88fba`。
+- 允许修改：`resume.js`、`tests/phase-3.4.71-resume-g2-g3.js`（必要测试适配）、`README.md`、本报告、证据 JSON；`flow-core.js`、`image.js`、`auto.js`、`button.js`、`input.js`、`ocr.js`、`main.js` 不得修改。
+- 本步骤只做静态修改与离线回归，不运行设备脚本、不申请系统权限、不产生真实输入；提交后停止等待 ChatGPT 独立复核，复核通过后才部署更新后的 `resume.js` 并执行一次真机续测。
+
+### 79.2 静态代码修改（仅 `resume.js`）
+
+- R1 权限处理从 Phase 3.4.71/3.4.72 的「只读 `$images.getScreenCaptureOptions()` 查询」改为：
+  1. 加载现有 `image.js`；
+  2. 调用一次 `imageTools.ensureScreenCapture()`；允许其在未授权时内部调用现有 `auto.js` 自动处理系统截图授权弹窗并复查权限；
+  3. 返回值必须严格为 `true`（`=== true`），否则（返回 false、`"true"`、`1`、抛异常等）记录错误并设置 `SCREEN_CAPTURE_PERMISSION_FAILED`，不重试、不截图、不输入、不进入 R2；
+  4. 只有 `ensureScreenCapture()` 返回 `true` 后才进入 R2 `currentPackage() === "com.ninestudio.qycs.cn"` 检查；
+  5. R2 通过后才调用原有 `flowCore.runExtraRewardAndFree(false)` 执行 G2/G3。
+- 删除原 `queryScreenCapturePermissionReadOnly()` 函数及 `$images.getScreenCaptureOptions()` 直接调用；`resume.js` 不直接 `require("auto.js")`，不直接调用 `auto.js`；未修改 `flow-core.js`、`image.js`、`auto.js`、`button.js`、`input.js`、`ocr.js`、`main.js`。
+- 静态审计：`main.js` `inputTools(` 0、`flow-core.js` 1、`resume.js` 0（合计 1）；三文件 `buttonTools.click` 均 0、`const` 均 0、`var` 均 0；`resume.js` 中 `imageTools.ensureScreenCapture(` 恰好 1 处。
+
+### 79.3 离线回归（Node vm + mock，不连接设备）
+
+- 修改 `tests/phase-3.4.71-resume-g2-g3.js` 适配新的 R1 授权语义，使用真实 `resume.js` + `flow-core.js` + `main.js` 生产源码：**26 PASS / 0 FAIL**。
+  - 覆盖：权限已存在时 `ensureScreenCapture()` 返回 true 且不触发 mock auto 授权，随后 R2→G2→G3 `FLOW_SUCCESS`（2 次游戏输入、4 张新鲜截图、2 次 sleep(2000)、0 次 sleep(1000)）；
+  - 权限不存在时 `ensureScreenCapture()` 内部自动授权成功（mock auto 调用 1 次）后进入 R2 并完成 G2/G3；
+  - `ensureScreenCapture()` 返回 false（模拟授权失败）、抛异常、返回非 true（`"true"`、`1`）均 `SCREEN_CAPTURE_PERMISSION_FAILED`，仅调用 1 次、不进入 R2、0 截图、0 输入、无重试；
+  - 包名错误（R1 通过后 R2 `PACKAGE_MISMATCH`）在截图前停止、0 输入；
+  - G2 未命中单次即停 0 输入、G2 门禁复核找色未命中阻断、G2 点击失败/异常不重试仅 1 次、G2 弹窗未确认不进入 G3 免费点击 0、G3 点击失败不重试总输入 2 次、G3 未确认不得 `FLOW_SUCCESS` 且标记人工复核；
+  - OCR 三个精确文本允许、近似文本/文字框越界/资源释放失败/截图尺寸异常均阻断；唯一 `inputTools(` 入口与 0 `buttonTools.click` 不变。
+- 旧回归：`phase-3.4.70` **20 PASS / 0 FAIL**，`phase-3.4.67` **18 PASS / 0 FAIL**；合计 **64 PASS / 0 FAIL**。
+
+### 79.4 静态阶段文件哈希
+
+| 文件 | 变更 | SHA-256 |
+|---|---|---|
+| `resume.js` | 修改（R1 改为同引擎 `ensureScreenCapture()`） | `51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2` |
+| `tests/phase-3.4.71-resume-g2-g3.js` | 最小测试适配 | `fd180eaa592d65e02660ad374a3f27f65da664d9852c41766e4aa48b07b5aaf3` |
+| `README.md` | 修改 | `1165087b75da17fbe25cb58685ad9d22e8b1fd32cc3870249c218593363bb202` |
+| `flow-core.js` | 未改 | `c90b1f4cafe190c85070f1328c53a5ac6080dc02eb35f7716189a7af8928e220` |
+| `main.js` | 未改 | `f86ca7ca9bc289b0934d3e1fb42ad536160dc6804e489af86d45cd390189ee54` |
+| `button.js` | 未改 | `57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142` |
+| `image.js` | 未改 | `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` |
+| `input.js` | 未改 | `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` |
+| `ocr.js` | 未改 | `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` |
+| `app.js` | 未改 | `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` |
+| `auto.js` | 未改 | `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` |
+
+- 证据 JSON：revision 更新为 `3.4.73`，新增 `phase_3473_same_engine_capture_authorization_and_resume_validation`（当前静态阶段记录），旧 66 个阶段对象逐字段不变（脚本校验 `oldPhases=66 changed=0`，新阶段对象共 67 个）。
+- 静态阶段设备状态：未部署新 `resume.js`、未运行任何设备脚本、未申请系统权限、0 真实输入；设备保留 Phase 3.4.72 结束状态（游戏前台、放置奖励弹窗、设备端 `resume.js` 仍为旧哈希 `bce46583...d638ae6`、`flow-core.js` 为 `c90b1f4c...28e220`、`main.js` 为 `813199ea...31fdf`）。
+- **GitHub 静态提交 SHA**：`__FEATURE_COMMIT__`；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/19d2a7fe5ed44d15c4382c82217350317bc88fba...__FEATURE_COMMIT__。
+
+

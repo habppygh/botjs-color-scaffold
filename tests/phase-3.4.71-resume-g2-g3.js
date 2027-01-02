@@ -54,8 +54,8 @@ function makeRuntime(options) {
         ocrReleaseCalls: 0,
         cropRecycleCalls: 0,
         packageCalls: 0,
-        permissionQueries: 0,
         ensureScreenCaptureCalls: 0,
+        autoAuthCalls: 0,
         launchCalls: 0,
         shotCounter: 0,
         result: null
@@ -94,6 +94,34 @@ function makeRuntime(options) {
         ensureScreenCapture: function () {
             state.ensureScreenCaptureCalls++;
             state.events.push("ensureScreenCapture");
+
+            if (opts.ensureThrows === true) {
+                throw new Error("mock ensureScreenCapture exception");
+            }
+
+            if (opts.ensureBehavior === "not_granted_fail") {
+                return false;
+            }
+
+            if (opts.ensureBehavior === "auto_fail") {
+                state.autoAuthCalls++;
+                state.events.push("autoAuthScreenCaptureDialog");
+                return false;
+            }
+
+            if (opts.ensureBehavior === "return_truthy_non_true") {
+                return "true";
+            }
+
+            if (opts.ensureBehavior === "return_one") {
+                return 1;
+            }
+
+            if (opts.ensureBehavior === "auto_success") {
+                state.autoAuthCalls++;
+                state.events.push("autoAuthScreenCaptureDialog");
+            }
+
             return true;
         },
         captureScreenOnce: function () {
@@ -278,34 +306,6 @@ function makeRuntime(options) {
         java: javaStub
     };
 
-    if (opts.screenCaptureApiMissing === true) {
-        sandbox.$images = undefined;
-    } else if (opts.screenCaptureThrows === true) {
-        sandbox.$images = {
-            getScreenCaptureOptions: function () {
-                state.permissionQueries++;
-                throw new Error("mock permission query failure");
-            }
-        };
-    } else if (opts.screenCaptureInvalid === true) {
-        sandbox.$images = {
-            getScreenCaptureOptions: function () {
-                state.permissionQueries++;
-                return "INVALID";
-            }
-        };
-    } else if (mode === "resume") {
-        let defaultOptions = { width: 720, height: 1280, type: "mock" };
-        let optionsToReturn = opts.screenCaptureOptions !== undefined ? opts.screenCaptureOptions : defaultOptions;
-        sandbox.$images = {
-            getScreenCaptureOptions: function () {
-                state.permissionQueries++;
-                state.events.push("getScreenCaptureOptions");
-                return optionsToReturn;
-            }
-        };
-    }
-
     let context = vm.createContext(sandbox);
     let coreModule = { exports: {} };
     sandbox.module = coreModule;
@@ -372,7 +372,8 @@ test("静态：全部生产代码只有一处 inputTools 调用入口且不存�
     assert(productionSource.indexOf("buttonTools.click") < 0, "生产代码不应出现 buttonTools.click");
     assert(resumeSource.indexOf("require(\"app.js\")") < 0, "resume.js 不应 require app.js");
     assert(resumeSource.indexOf("require(\"auto.js\")") < 0, "resume.js 不应 require auto.js");
-    assert(resumeSource.indexOf("ensureScreenCapture") < 0, "resume.js 不应调用 ensureScreenCapture");
+    let ensureMatches = resumeSource.match(/imageTools\.ensureScreenCapture\s*\(/g) || [];
+    assert(ensureMatches.length === 1, "resume.js 必须恰好有 1 处 imageTools.ensureScreenCapture() 调用，实际 " + ensureMatches.length);
 });
 
 test("完整流程 main.js 仍执行 G1→G2→G3，共享核心后行为保持 FLOW_SUCCESS", function () {
@@ -388,11 +389,12 @@ test("完整流程 main.js 仍执行 G1→G2→G3，共享核心后行为保持 
     assert(rt.state.result.counts.inputToolsCallCount === 3, "inputToolsCallCount 应为 3");
 });
 
-test("续测 resume.js：不调用 launchGame/ensureScreenCapture/G1，仅 G2→G3 各一次并 FLOW_SUCCESS", function () {
+test("续测 resume.js：权限已存在时 ensureScreenCapture 返回 true 不触发 auto 授权，不调用 launchGame/G1，仅 G2→G3 各一次并 FLOW_SUCCESS", function () {
     let rt = makeRuntime({ mode: "resume" });
     assert(rt.status === "FLOW_SUCCESS", "续测应 FLOW_SUCCESS，实际 " + rt.status);
     assert(rt.state.launchCalls === 0, "续测不得调用 launchGame，实际 " + rt.state.launchCalls);
-    assert(rt.state.ensureScreenCaptureCalls === 0, "续测不得调用 ensureScreenCapture，实际 " + rt.state.ensureScreenCaptureCalls);
+    assert(rt.state.ensureScreenCaptureCalls === 1, "续测应调用 ensureScreenCapture 恰好 1 次，实际 " + rt.state.ensureScreenCaptureCalls);
+    assert(rt.state.autoAuthCalls === 0, "权限已存在时不得触发 auto 授权流程，实际 " + rt.state.autoAuthCalls);
     assert(rt.state.requireNames.indexOf("app.js") < 0, "续测不得 require app.js");
     assert(rt.state.requireNames.indexOf("auto.js") < 0, "续测不得 require auto.js");
     assert((rt.state.findCounts["进入游戏"] || 0) === 0, "续测不得查找进入游戏");
@@ -407,12 +409,38 @@ test("续测 resume.js：不调用 launchGame/ensureScreenCapture/G1，仅 G2→
     assert(rt.state.result.businessState.extraPopupConfirmed === true, "应确认额外奖励弹窗");
     assert(rt.state.result.businessState.freePostRewardConfirmed === true, "应确认收到了奖励");
     assert(rt.state.result.businessState.requiresManualReview === false, "不应标记人工复核");
-    assert(rt.state.permissionQueries === 1, "应只读查询截图权限 1 次");
+    let firstPackageIdx = -1;
+    let firstCaptureIdx = -1;
+    for (let i = 0; i < rt.state.events.length; i++) {
+        if (firstPackageIdx < 0 && rt.state.events[i].indexOf("package:") === 0) firstPackageIdx = i;
+        if (firstCaptureIdx < 0 && rt.state.events[i].indexOf("capture:") === 0) firstCaptureIdx = i;
+    }
+    assert(rt.state.events.indexOf("ensureScreenCapture") >= 0 && rt.state.events.indexOf("ensureScreenCapture") < firstPackageIdx, "R1 权限处理必须先于 R2 包名检查");
+    assert(firstPackageIdx >= 0 && firstPackageIdx < firstCaptureIdx, "R2 包名检查必须先于任何截图/G2");
     assert(countSleepsOf(rt.state, 1000) === 0, "续测不得执行 G2 30 秒等待或其它 1000ms 轮询 sleep");
     assert(countSleepsOf(rt.state, 2000) === 2, "续测应只有 G2/G3 点击后各 1 次 sleep(2000)");
     assert(rt.state.shotCounter === 4, "应 4 次新鲜截图（G2 查找、G2 点击后、G3 查找、G3 点击后），实际 " + rt.state.shotCounter);
     assert(rt.state.events.indexOf("UNEXPECTED_buttonTools_click") < 0, "不得调用 buttonTools.click");
     assert(rt.state.result.entry === "resume", "结果 entry 应为 resume");
+});
+
+test("同引擎权限不存在但 ensureScreenCapture 内部自动授权成功：auto 流程 1 次后进入 R2 并完成 G2→G3", function () {
+    let rt = makeRuntime({ mode: "resume", ensureBehavior: "auto_success" });
+    assert(rt.status === "FLOW_SUCCESS", "应 FLOW_SUCCESS，实际 " + rt.status);
+    assert(rt.state.ensureScreenCaptureCalls === 1, "ensureScreenCapture 应调用 1 次");
+    assert(rt.state.autoAuthCalls === 1, "auto 系统授权流程应触发 1 次");
+    assert(rt.state.inputCalls.length === 2, "游戏输入应仅 G2/G3 各 1 次共 2 次，实际 " + rt.state.inputCalls.length);
+    assert(rt.state.result.counts.enterClickCount === 0, "不得执行 G1");
+    let idxEnsure = rt.state.events.indexOf("ensureScreenCapture");
+    let idxAuto = rt.state.events.indexOf("autoAuthScreenCaptureDialog");
+    let firstPackageIdx = -1;
+    let firstCaptureIdx = -1;
+    for (let i = 0; i < rt.state.events.length; i++) {
+        if (firstPackageIdx < 0 && rt.state.events[i].indexOf("package:") === 0) firstPackageIdx = i;
+        if (firstCaptureIdx < 0 && rt.state.events[i].indexOf("capture:") === 0) firstCaptureIdx = i;
+    }
+    assert(idxEnsure >= 0 && idxAuto > idxEnsure && firstPackageIdx > idxAuto, "自动授权成功后必须先完成 R1 复查再进入 R2");
+    assert(firstPackageIdx >= 0 && firstPackageIdx < firstCaptureIdx, "R2 包名检查必须先于 G2 截图");
 });
 
 let resumeAllowedTexts = ["获得额外奖励", "获得额外奖动", "获得颜外奖励"];
@@ -481,44 +509,45 @@ test("续测 G2 门禁复核找色未命中：阻断，0 输入", function () {
     assert(rt.state.result.counts.extraClickCount === 0, "extraClickCount 应为 0");
 });
 
-test("续测前台包名错误：PACKAGE_MISMATCH，0 输入，不查询截图后继续", function () {
+test("续测前台包名错误：R1 ensureScreenCapture 已通过但 R2 PACKAGE_MISMATCH，0 输入", function () {
     let rt = makeRuntime({ mode: "resume", packageSequence: ["com.other.app"] });
     assert(rt.status === "PACKAGE_MISMATCH", "应 PACKAGE_MISMATCH，实际 " + rt.status);
     assert(rt.state.inputCalls.length === 0, "不应有任何输入");
     assert(rt.state.shotCounter === 0, "包名错误应在截图前停止");
-    assert(rt.state.permissionQueries === 1, "应已做只读权限检查");
+    assert(rt.state.ensureScreenCaptureCalls === 1, "应先完成 R1 ensureScreenCapture 1 次");
+    assert(rt.state.packageCalls === 1, "R2 应检查包名 1 次");
 });
 
-test("续测截图权限未授权：只读检查拒绝并停止，不发起授权、不截图、0 输入", function () {
-    let rt = makeRuntime({ mode: "resume", screenCaptureOptions: null });
+test("续测 ensureScreenCapture 自动授权失败返回 false：0 输入、0 截图、不进入 R2", function () {
+    let rt = makeRuntime({ mode: "resume", ensureBehavior: "auto_fail" });
     assert(rt.status === "SCREEN_CAPTURE_PERMISSION_FAILED", "应 SCREEN_CAPTURE_PERMISSION_FAILED，实际 " + rt.status);
-    assert(rt.state.permissionQueries === 1, "应只读查询 1 次");
-    assert(rt.state.ensureScreenCaptureCalls === 0, "不得调用 ensureScreenCapture/auto.js");
+    assert(rt.state.ensureScreenCaptureCalls === 1, "ensureScreenCapture 应只调用 1 次，不重试");
+    assert(rt.state.autoAuthCalls === 1, "auto 系统授权流程应只尝试 1 次");
+    assert(rt.state.packageCalls === 0, "权限失败不得进入 R2 包名检查");
     assert(rt.state.shotCounter === 0, "不得截图");
     assert(rt.state.inputCalls.length === 0, "不应有任何输入");
-    assert(rt.state.packageCalls === 0, "权限失败应在包名/截图前停止");
 });
 
-test("续测截图权限 API 缺失：fail-closed，不发起授权、0 输入", function () {
-    let rt = makeRuntime({ mode: "resume", screenCaptureApiMissing: true });
+test("续测 ensureScreenCapture 抛异常：fail-closed，仅 1 次调用、0 输入、不进入 R2", function () {
+    let rt = makeRuntime({ mode: "resume", ensureThrows: true });
     assert(rt.status === "SCREEN_CAPTURE_PERMISSION_FAILED", "应 SCREEN_CAPTURE_PERMISSION_FAILED，实际 " + rt.status);
-    assert(rt.state.ensureScreenCaptureCalls === 0, "不得调用 ensureScreenCapture");
+    assert(rt.state.ensureScreenCaptureCalls === 1, "ensureScreenCapture 应只调用 1 次，不重试");
+    assert(rt.state.packageCalls === 0, "异常后不得进入 R2");
+    assert(rt.state.shotCounter === 0, "不得截图");
     assert(rt.state.inputCalls.length === 0, "不应有任何输入");
+    assert(rt.state.result.errors.length === 1, "应记录 1 条授权异常");
 });
 
-test("续测截图权限查询异常：fail-closed，不发起授权、0 输入", function () {
-    let rt = makeRuntime({ mode: "resume", screenCaptureThrows: true });
-    assert(rt.status === "SCREEN_CAPTURE_PERMISSION_FAILED", "应 SCREEN_CAPTURE_PERMISSION_FAILED，实际 " + rt.status);
-    assert(rt.state.permissionQueries === 1, "应记录一次查询异常");
-    assert(rt.state.ensureScreenCaptureCalls === 0, "不得调用 ensureScreenCapture");
-    assert(rt.state.inputCalls.length === 0, "不应有任何输入");
-});
-
-test("续测截图权限 API 返回非法类型：fail-closed，不发起授权、0 输入", function () {
-    let rt = makeRuntime({ mode: "resume", screenCaptureInvalid: true });
-    assert(rt.status === "SCREEN_CAPTURE_PERMISSION_FAILED", "应 SCREEN_CAPTURE_PERMISSION_FAILED，实际 " + rt.status);
-    assert(rt.state.ensureScreenCaptureCalls === 0, "不得调用 ensureScreenCapture");
-    assert(rt.state.inputCalls.length === 0, "不应有任何输入");
+test("续测 ensureScreenCapture 返回非 true（'true' / 1）：fail-closed，0 输入、不进入 R2", function () {
+    let behaviors = ["return_truthy_non_true", "return_one"];
+    for (let i = 0; i < behaviors.length; i++) {
+        let rt = makeRuntime({ mode: "resume", ensureBehavior: behaviors[i] });
+        assert(rt.status === "SCREEN_CAPTURE_PERMISSION_FAILED", behaviors[i] + " 应 SCREEN_CAPTURE_PERMISSION_FAILED，实际 " + rt.status);
+        assert(rt.state.ensureScreenCaptureCalls === 1, "ensureScreenCapture 应只调用 1 次");
+        assert(rt.state.packageCalls === 0, "返回非 true 不得进入 R2");
+        assert(rt.state.shotCounter === 0, "不得截图");
+        assert(rt.state.inputCalls.length === 0, "不应有任何输入");
+    }
 });
 
 test("续测 G2 OCR 资源释放失败：阻断，0 输入", function () {
