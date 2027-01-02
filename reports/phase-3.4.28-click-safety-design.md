@@ -4233,3 +4233,90 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 - **阶段结论**：原图校验和 SHA-256 通过；唯一一次裁剪 170×130 与唯一一次局部 OCR 返回 3 项原始结果；严格完整匹配仅“任务3”，`强化生命(1/5)` 原始为 `强化生命5)`、`红宝石150` 无完整命中（仅 `150`），最终 `PANEL_OCR_PARTIAL`。裁剪图目视清晰但仅作辅助，不改变 OCR 严格结果。会话/图像回收全部成功，无新截图、零游戏输入零重试，前后门禁 PASS，临时脚本 DELETED_OK，无残留引擎，设备已停止操作。
 - GitHub 证据 Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/8d9a643cf63162c1c4df9655d458e42377afa080...378474a57bf111fc7241530de53b7b812b3b805d`；证据提交 SHA：`378474a57bf111fc7241530de53b7b812b3b805d`；本次 Compare/报告回填后最终 HEAD 以仓库最新提交为准（Compare 回填提交不改生产代码）。
 
+
+## 50. Phase 3.4.43 MLKitOCR 官方 API 能力静态核查
+
+### 50.1 阶段边界与核查方式
+
+- 依据 ChatGPT 任务书：基线 HEAD `fdc71599fdedc26166e09196be640dbbc42dd94d`；仅静态核查 Bot.js 官方文档，回答 MLKitOCR 是否存在官方识别参数、是否值得进一步实验；不试验猜测 API。
+- 操作边界：**设备操作 0**（未调用 ADB、`engines.run_file`、任何设备脚本、截图、图像读取、裁剪、OCR、找色、点击或输入），未修改生产代码，未修改证据 JSON，未新增代码/测试脚本/辅助模块。仅通过 Bot.js MCP `api_docs` 只读查询文档索引/映射，并 GET 官方文档页面读取正文；归档仅在本报告追加本节。
+- 执行日期：2027-01-02（CST）。官方页面所示更新日期：MLKit 插件页及 `$ocr` 页均显示 1/1/2027。
+
+### 50.2 MCP `api_docs` 查询记录
+
+| MCP `api_docs` 调用参数 | 官方文档返回 |
+|---|---|
+| `op=index engine=rhino q=ocr` | `count=2`：`ocr - 文字识别`（`https://docs.botjs.org/rhino/api/ocr.html`）、`plugins/mlkit - MLKitOCR 插件`（`https://docs.botjs.org/rhino/api/plugins/mlkit.html`） |
+| `op=index engine=rhino q=mlkit` | `count=1`：仅 `plugins/mlkit - MLKitOCR 插件`，URL `https://docs.botjs.org/rhino/api/plugins/mlkit.html` |
+| `op=index engine=rhino q=plugins` | `count=5`：7zip、dev-core、ffmpeg、mlkit、usage；OCR 相关仍仅 `plugins/mlkit` |
+| `op=url engine=rhino module=plugins/mlkit` | 返回模块 `plugins/mlkit`、标题 `MLKitOCR 插件`、官方 URL；MCP 该 op 仅返回元数据与链接，正文需读取该官方 URL |
+| `op=for engine=rhino tool=ocr` | 映射到 `prefix=ocr` 的 `ocr` 模块页 `https://docs.botjs.org/rhino/api/ocr.html`；**不是** `plugins/mlkit` 页 |
+| `op=for engine=rhino tool=images` | 映射到 `images` 模块页（与本阶段 MLKitOCR 核查无关） |
+
+- 官方页面正文读取来源：`https://docs.botjs.org/rhino/api/plugins/mlkit.html` 与 `https://docs.botjs.org/rhino/api/ocr.html`（官方 `api_docs` 返回的同一 URL）。
+- **关键区分**：`ocr.html` 开头明确说明 `$ocr` 是内置模块、基于 **PaddleOCR**，并提示 Android 12+ 兼容性/64 位限制，随后“推荐方案”给出 MLKitOCR 插件的加载示例。因此 `ocr.html` 中详细列出的 `$ocr.create([options])` / `$ocr.detect(image[, options])` 参数属于内置 `$ocr`（PaddleOCR），**不能当作 `new MLKitOCR()` 插件的官方 API 契约**。
+
+### 50.3 MLKitOCR 插件页官方可确认内容（`plugins/mlkit.html`）
+
+页面内容很短（官方标注 253 字），仅有插件信息、APK 下载提示与一段使用示例，没有独立的 API 参数表或 OCRResult 字段表。
+
+官方示例可确认的调用链：
+
+```js
+// 官方面向 Rhino 的示例原文结构
+let MLKitOCR = $plugins.load('org.autojs.autojspro.plugin.mlkit.ocr');
+let ocr = new MLKitOCR();
+let capture = captureScreen();
+let result = ocr.detect(capture);
+console.log(result);
+ocr.release();
+```
+
+| 能力/API | MLKitOCR 插件官方页能确认的事实 | 官方未明确说明的部分（只能标“未证实”） |
+|---|---|---|
+| 插件加载 | `$plugins.load('org.autojs.autojspro.plugin.mlkit.ocr')` 返回可 `new` 的构造器 | 无其他加载参数说明 |
+| 构造 `new MLKitOCR()` | 官方示例使用**无参构造**成功建立实例 | 构造参数是否存在、支持哪些选项：**未证实**（页面没有定义任何构造参数） |
+| `ocr.detect(capture)` | 官方示例使用单参数 `detect(image)`，传入截图对象；返回 `result` 并 `console.log(result)` | `detect` 是否支持第二参数或其他识别选项：**未证实** |
+| 语言/识别模式/精度/文字方向配置 | 页面未提及任何相关配置 | 是否存在这些官方参数：**未证实** |
+| 区域识别 | 页面未提及 region 或裁剪/区域参数 | MLKitOCR 是否支持区域识别及其参数形式：**未证实** |
+| 返回对象字段 | 示例只打印/记录 `result`，未列出字段契约 | `text`、`confidence`、`bounds` 是否为 MLKitOCR 官方稳定字段：**插件页未证实**（当前设备实测可见这些字段，属运行态证据而非本文档契约） |
+| 模型选择/识别质量配置/其他能力 | 页面只标注“基于谷歌MLKit，识别速度超过绝大部分OCR”，未给出可配置项 | 模型、精度档位、阈值、语言等可配置能力：**未证实** |
+| 生命周期 `release()` | 官方示例在循环识别结束后调用 `ocr.release()` | 释放幂等性、释放后调用 detect 行为、是否可重复创建等细节：**未证实**；当前 `ocr.js` 按“会话结束调用一次 release、释放后拒绝 detect”封装 |
+
+- 结论：**官方 MLKitOCR 插件页只确认 `$plugins.load(pkg)`、`new MLKitOCR()`（无参示例）、`ocr.detect(image)`（单参示例）、`ocr.release()`（结束后释放）这条最小调用链。** 对任何构造参数、`detect` 选项或识别配置，官方插件页均无文档，不能记为“不支持”，只能记为“未证实”。
+
+### 50.4 内置 `$ocr`（PaddleOCR）文档参数 —— 仅作对照，不可移植为 MLKitOCR 依据
+
+`ocr.html` 确实记载了较丰富的参数，但它们全部属于 **`$ocr` 内置 PaddleOCR**，不是 `org.autojs.autojspro.plugin.mlkit.ocr` 插件：
+
+| 内置 `$ocr` 官方 API | 官方参数（仅 `$ocr` 适用） |
+|---|---|
+| `$ocr.create([options])` | `models`（`slim` / 默认 `default` / 自定义模型绝对路径）、`labelsFile`（默认 `null`，配合 models）、`cpuPowerMode`（`LITE_POWER_HIGH` 默认 / `LOW` / `FULL` / `NO_BIND` / `RAND_HIGH` / `RAND_LOW`）、`parallelThreads`（默认 4）、`useOpenCL`（默认 false） |
+| `OCR.detect(image[, options])` | `max`（识别文本数量上限，默认 1000）、`detectRotation`（是否检测旋转，默认 false）、`region`（数组：两元素 `[left, top]` 表示左上角到图片右下角；四元素 `[left, top, width, height]`；官方标注 9.3 新增） |
+| `OCRResult` | `text`、`confidence`（[0,1]）、`bounds`（Rect，可用 `centerX()/centerY()`）、`rotation`（仅 `detectRotation:true` 有效）、`rotationConfidence`、`javaObject`、`clickCenter()` |
+| `OCR.release()` | 不再使用时调用释放资源；官方称默认程序退出时自动释放，建议不用时及时释放 |
+
+- 任务书边界：**不得根据其他 OCR 框架的 API 推测 MLKitOCR 支持相同参数，也不得因为内置 `$ocr` 有这些参数就试调用 `new MLKitOCR({...})` 或 `ocr.detect(img, {region...})`。** 目前没有官方文档依据表明 MLKitOCR 支持 `region`、`max`、`detectRotation`、`models`、`parallelThreads`、语言/精度等上述选项。
+- 当前 `ocr.js` 的实际封装与官方 MLKit 示例一致：只调用 `$plugins.load(PLUGIN_PACKAGE)`、`new MLKitOCR()`（无参）、`nativeOcr.detect(img)`（单参，无 options）、`target.release()`（一次且幂等保护），不直接调用 `$ocr`，不自动降级，不传未经证实的 options。**保持现状是符合现有官方文档的。**
+
+### 50.5 对本次两个 OCR 识别差异的原因分析
+
+| 观察 | 实际输入与 OCR 输出 | 原因判断 | 官方 MLKitOCR 参数能否改善 |
+|---|---|---|---|
+| 强化生命行 | 视觉/原图：`强化生命(1/5)`；全屏 OCR 原始：`强化生命s)`；局部裁剪 OCR 原始：`强化生命5)`，裁剪图 170×130 清晰，OCR 返回的局部 bounds `[19,55,149,77]` 覆盖整行（行宽 130px），说明检测到了该行而非漏检整块。 | 属于**模型对字符/标点组合的识别精度与分词误差**：括号、斜杠、数字 `1` 等小字符在描边字/游戏字体下被吞掉或误识成 `s`/`5`/`)`。不是裁剪区域没包含目标，也不是 OCR 没有返回这一行；同一清晰裁剪在原参数下识别成 `强化生命5)` 更支持是模型字符级识别上限/混淆。 | 官方 MLKitOCR 插件页未记载任何语言、识别模式、精度、模型、方向、阈值或区域参数，**没有有官方文档依据的 MLKitOCR 参数可调**。若未来要尝试放大/灰度/对比度等，属于**输入图像预处理算法实验**（改变图像而非 MLKit OCR 官方参数），需另立任务书和授权，本阶段不作为结论承诺效果。 |
+| 红宝石 150 | 输入裁剪中“红宝石”是红色宝石**图标**，旁边是白色文字 `150`；OCR 原始仅 `150`，无任何含“红宝石”文字项。 | 属于**图标与文字分离**：OCR 只能识别图中实际存在的文字字形，不能把图标语义转成语料文本；期望串 `红宝石150` 把 UI 图标语义与数字文本拼在一起，不是 OCR 漏识别了“红宝石”三个字。 | **任何 OCR API 参数都不可能把图标变成“红宝石”文字输出**（即使假设某 OCR 支持区域/精度配置也未证实，也不会改变图标不含文字这一事实）。要命中只能改业务语义/UI 结构解析，不能靠 OCR 参数；本阶段不建议为它加 OCR 抽象层。 |
+
+- 两项差异均不是“未做局部 OCR/未裁剪到”的问题：Phase 3.4.42 已证实裁剪区域正确且清晰，局部 OCR 成功返回整行，只是严格文本不等于目标。`强化生命(1/5)` 属于模型字符级精度；`红宝石150` 属于图标非文字，二者都不在官方 MLKitOCR 可配置参数范围内。
+
+### 50.6 是否存在值得进一步验证的官方参数与建议
+
+- **官方 MLKitOCR 文档没有列出任何可调的构造参数或 `detect` 选项**，因此**不存在值得依据官方文档进入“参数试调用”实验的项目**。不应尝试 `new MLKitOCR({...})`、`ocr.detect(img, options)`、`region` 等猜测用法；也不应把内置 `$ocr`（PaddleOCR）的参数移植过来。
+- 建议：**维持当前实现**——继续只使用官方 MLKit 示例确认的 `new MLKitOCR()`、`detect(img)` 单参、`release()`；不增加 OCR 抽象层、不新增预设参数模块、不改生产代码。
+- 业务侧（如需后续处理奖励状态）：`强化生命(1/5)` 的严格 OCR 结果不稳定是模型上限；`红宝石150` 的“红宝石”是图标而非文字。继续用严格 OCR 命中决定点击会持续得到 `PANEL_OCR_PARTIAL`；若产品流程要求推进，应由主 Agent 决定是否改用游戏 UI 语义/稳定图像特征/其他已授权方案，而不是继续猜 OCR 参数或重复截图 OCR。
+- 本阶段结论：**仅静态文档核查；MLKitOCR 官方无已记录识别参数；不建议新增 OCR 参数实验或抽象层；设备保持冻结，任务状态维持 `PANEL_OCR_PARTIAL_PENDING_REVIEW`（未修改 JSON）。**
+
+### 50.7 归档范围与停止状态
+
+- Git 仅修改既有报告文件 `reports/phase-3.4.28-click-safety-design.md`（追加第 50 节），不修改证据 JSON、不修改七个生产文件、不提交临时/辅助文件。
+- 本阶段设备操作 0、MCP 设备脚本执行 0、截图/图像读取/裁剪/OCR 0、点击/输入 0；仅只读 MCP `api_docs` 静态查询与官方页面 GET。
+- GitHub Compare/提交 SHA：待回填。
