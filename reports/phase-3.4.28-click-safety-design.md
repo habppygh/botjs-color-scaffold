@@ -6807,6 +6807,6 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 - 证据 JSON：revision 更新为 `3.4.73`，新增 `phase_3473_same_engine_capture_authorization_and_resume_validation`（当前静态阶段记录），旧 66 个阶段对象逐字段不变（脚本校验 `oldPhases=66 changed=0`，新阶段对象共 67 个）。
 - 静态阶段设备状态：未部署新 `resume.js`、未运行任何设备脚本、未申请系统权限、0 真实输入；设备保留 Phase 3.4.72 结束状态（游戏前台、放置奖励弹窗、设备端 `resume.js` 仍为旧哈希 `bce46583...d638ae6`、`flow-core.js` 为 `c90b1f4c...28e220`、`main.js` 为 `813199ea...31fdf`）。
-- **GitHub 静态提交 SHA**：`__FEATURE_COMMIT__`；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/19d2a7fe5ed44d15c4382c82217350317bc88fba...__FEATURE_COMMIT__。
+- **GitHub 静态提交 SHA**：`fac395c08a61ab553fc09f39a7a2324c368bf681`；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/19d2a7fe5ed44d15c4382c82217350317bc88fba...fac395c08a61ab553fc09f39a7a2324c368bf681。
 
 
