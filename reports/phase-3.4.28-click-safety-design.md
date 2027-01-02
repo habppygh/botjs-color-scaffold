@@ -7619,4 +7619,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 | `evidence/phase-3.4.81-pre-run.png` | 345373 | `0ea14e80d693f771a8307f176f8c3318a2949dbcc63895075e844321727846e1` |
 
 - 证据 JSON：revision `3.4.81`，新增 `phase_3481_deploy_flow_core_single_resume_g2_g3`；旧 74 个阶段对象逐字段不变（校验 `oldPhases=74 changed=0 newPhaseKeys=75`）。
-- **GitHub 归档提交 SHA**：待本阶段提交后回填（见证据 JSON 的 `commit_sha` 与 `compare_url`）。
+- **GitHub 归档提交 SHA**：`c6bc682ac2216154d4ef59ddf5f3a395f3ec4111`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/bee4ccaa695c0d569eedb82fb749f6ff92d56dcd...c6bc682ac2216154d4ef59ddf5f3a395f3ec4111。
