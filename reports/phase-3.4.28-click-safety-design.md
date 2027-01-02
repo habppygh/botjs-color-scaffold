@@ -3681,4 +3681,4 @@ Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳�
 
 - 本阶段按任务书在唯一一次 find 返回 found=false 后立即判定失败并停止；设备已无进一步操作，游戏仍在主界面。
 - 已提交证据并停止，等待 ChatGPT 复核失败结果并决定下一步（例如是否重新采样/更换候选或设计其他只读验证）；本阶段未获任何点击授权。
-- GitHub 归档 Compare：https://github.com/habppygh/botjs-color-scaffold/compare/15d6a701a4c201fd9de1e4fe48fa891e8897d257...FINAL_HEAD_PENDING 。
+- GitHub 归档 Compare：https://github.com/habppygh/botjs-color-scaffold/compare/15d6a701a4c201fd9de1e4fe48fa891e8897d257...2f60ecf6a0d5941c7a1e62eb6dae8c59ddf04bcd 。
