@@ -645,6 +645,12 @@ Phase 3.4.66 真机结果：`FLOW_SUCCESS`，`enterClickCount=1`、`extraClickCo
 - 点击前后前台 Activity 均为 AppActivity(t425)，设备端 `input.js/flow-core.js/resume.js/main.js` 哈希逐字节未变（`flow-core.js` 仍为旧版 `bf23bec3...1923d09`，Phase 3.4.75 新 `577374...b2cad` 仍未部署）；MCP `engines op=list` 点击后 `count=0,executions=[]`。计数：真实游戏输入 1/1、`input.js` 1/1、第一代 `click` 1/1、`adb shell input` 0、`main.js`/`resume.js`/`flow-core.js` 业务运行 0、部署 0、重试/补点/第二次点击 0、截图权限申请 0、新 MCP 配对客户端 0（全程使用已配对 `verify-agent`）。
 - 归档：16 个 `evidence/phase-3.4.77-*` 证据、报告第 83 节、证据 JSON revision `3.4.77`（新增 `phase_3477_settlement_confirm_single_click`，旧 70 个阶段对象逐字段不变）；**当前设备停在「放置奖励」弹窗（45分钟/8.91A/5件物品），是 Phase 3.4.78 部署新 `flow-core.js` 并运行一次 `resume.js` 的稳定起始状态。**
 
+**Phase 3.4.78 部署 Phase 3.4.75 `flow-core.js` 并单次 `resume.js` 端到端续测（BLOCKED：起始画面门禁未通过，未部署/未运行/0 输入）：**
+
+- ChatGPT 复核 Phase 3.4.77 PASS（指出点击后截图时序偏差但无伪造；观察时序偏差不改变唯一点击 PASS）并下发 Phase 3.4.78。任务书要求先只读确认当前「放置奖励」弹窗存在 G2 目标按钮「获得额外奖励」，否则必须 BLOCKED，不得把绿色「确定」当 G2 目标、不得点击「确定」。
+- 2027-01-02 只读门禁：ADB `127.0.0.1:16384` 在线；前台 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`（t425）；新鲜 ADB 截图 `evidence/phase-3.4.78-pre-check.png` 720×1280、346939 bytes、SHA-256 `8377dec5...9882e37`；画面为游戏主界面上的「放置奖励」弹窗（收集45分钟、8.91A、180/m、5 件物品 1/2/1/1/1），底部只有灰色「24分钟 下次额外领奖」和绿色「确定」，**没有「获得额外奖励」按钮/文字，也无其他 G2 目标**。MCP `engines op=list`（verify-agent）`isError=false, count=0, executions=[]`；设备端 `flow-core.js=bf23bec3...1923d09` 仍旧版，`resume.js=51d40e65...4d3fff2`、`main.js=813199ea...31fdf`、`image.js/button.js/input.js/ocr.js/auto.js/app.js` 均与仓库已审核哈希一致（原始哈希 `evidence/phase-3.4.78-device-hashes-before.txt`）。
+- 按任务书判定 **BLOCKED**：未部署 Phase 3.4.75 新 `flow-core.js`（`577374...b2cad` 仍未上设备）、未运行 `resume.js`/`main.js`、未申请截图权限、未点击任何按钮、未执行 `adb shell input`；0 真实输入、0 部署。设备保持「放置奖励」弹窗未动。证据 5 个 `evidence/phase-3.4.78-*`、报告第 84 节、证据 JSON revision `3.4.78`（新增 `phase_3478_start_gate_blocked_no_g2_target`，旧 71 个阶段对象不变）。
+
 ---
 
 ## 10. 常见失败情况和排查

@@ -1,9 +1,9 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.77",
-  "revision_name": "Phase 3.4.77 当前结算画面「确定」单次受控点击（真机 PASS，真实游戏输入 1 次，已返回放置奖励弹窗）",
-  "previous_revision": "3.4.76",
-  "previous_revision_name": "Phase 3.4.76 当前结算画面只读核验与恢复入口准备（只读设备核验，设备仍在收到了奖励结算画面，0 真实输入）",
+  "revision": "3.4.78",
+  "revision_name": "Phase 3.4.78 部署 Phase 3.4.75 flow-core.js 并单次 resume.js 续测（BLOCKED：起始画面无 G2 目标，未部署未运行 0 输入）",
+  "previous_revision": "3.4.77",
+  "previous_revision_name": "Phase 3.4.77 当前结算画面「确定」单次受控点击（真机 PASS，真实游戏输入 1 次，已返回放置奖励弹窗）",
   "previous_status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
   "status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T16:01:41.653Z",
+  "generated_at": "2027-01-02T16:07:12.328Z",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -154364,5 +154364,172 @@
     "generated_at": "2027-01-02T16:01:41.653Z",
     "commit_sha": "b4a79d96254371f554d6978f54a9b11359345be1",
     "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/d4d9768cd9bd99667fb8390ca7da62241a267a5d...b4a79d96254371f554d6978f54a9b11359345be1"
+  },
+  "phase_3478_start_gate_blocked_no_g2_target": {
+    "phase": "3.4.78",
+    "name": "部署 Phase 3.4.75 flow-core.js 与单次 resume.js 端到端续测（起始只读门禁阶段）",
+    "status": "BLOCKED",
+    "verdict": "BLOCKED",
+    "blocked_reason": "START_SCREEN_GATE_FAILED_NO_G2_TARGET_VISIBLE",
+    "archive_status": "ARCHIVED_PENDING_CHATGPT_REVIEW_OF_BLOCKED_START_GATE",
+    "baseline_head": "b13f1572c8228eacc57e23199efaffa364946861",
+    "authorization_basis": "ChatGPT 对 Phase 3.4.77 独立复核 PASS，并下发 Phase 3.4.78 任务书：执行前必须先只读确认当前「放置奖励」弹窗上 G2 目标「获得额外奖励」按钮及文字确实可见；若画面上只有「确定」或灰色「30分钟 下次额外领奖」而没有 G2 目标，必须停止设备执行、保留截图和证据、报告 BLOCKED，不得把绿色「确定」当 G2 目标，不得点击「确定」尝试进入下一界面；只有前置门禁通过才允许部署 flow-core.js 并执行一次 resume.js。",
+    "allowed_scope": {
+      "code_modified": false,
+      "production_code_modified": false,
+      "tests_modified": false,
+      "deploy_authorized_after_gate_pass": true,
+      "deploy_performed": false,
+      "resume_authorized_after_gate_pass": true,
+      "resume_run_count": 0,
+      "main_js_run_count": 0,
+      "flow_core_internal_call_count": 0,
+      "screenshot_permission_requested": false,
+      "game_click_count": 0,
+      "adb_shell_input_used": false,
+      "new_mcp_pairing_client_created": false,
+      "mcp_client_name_used": "verify-agent",
+      "adb_screencap_readonly_used": true,
+      "mcp_engines_list_used": true
+    },
+    "start_screen_gate": {
+      "device_online": true,
+      "adb_devices_serial": "127.0.0.1:16384",
+      "foreground_activity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+      "foreground_task": "t425",
+      "foreground_raw": "topResumedActivity=ActivityRecord{3c7e683 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t425}",
+      "mcp_engines_before": {
+        "is_error": false,
+        "count": 0,
+        "executions": []
+      },
+      "fresh_screenshot": {
+        "evidence_file": "evidence/phase-3.4.78-pre-check.png",
+        "width": 720,
+        "height": 1280,
+        "bytes": 346939,
+        "sha256": "8377dec53bb958a94211809b93423c2cb8f902cfcda7facd891a636790882e37"
+      },
+      "visual_observation": {
+        "main_interface_background": true,
+        "popup_title": "放置奖励",
+        "popup_collect_duration": "收集45分钟",
+        "popup_currency": "8.91A",
+        "popup_rate": "180/m",
+        "popup_item_count": 5,
+        "popup_item_quantities": [
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "popup_bottom_buttons_visible": [
+          "24分钟 下次额外领奖(灰色)",
+          "确定(绿色)"
+        ],
+        "g2_target_texts_expected": [
+          "获得额外奖励",
+          "获得额外奖动",
+          "获得颜外奖励"
+        ],
+        "g2_target_visible": false,
+        "g2_target_button_visible": false,
+        "g2_target_ocr_or_text_found": false,
+        "other_g2_candidate_visible": false,
+        "system_or_pairing_dialog_visible": false,
+        "conclusion": "当前弹窗没有 G2「获得额外奖励」目标按钮/文字；仅灰色「24分钟 下次额外领奖」和绿色「确定」，不可将其视为 G2 目标，也不得点击「确定」尝试进入下一界面。"
+      },
+      "gate_passed": false,
+      "gate_blocked": true
+    },
+    "device_script_hashes_before": {
+      "flow-core.js": "bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09",
+      "resume.js": "51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2",
+      "main.js": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf",
+      "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+      "button.js": "57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142",
+      "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+      "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+      "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+      "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+    },
+    "device_script_hashes_expected_unchanged": true,
+    "deployment": {
+      "performed": false,
+      "skipped_reason": "START_SCREEN_GATE_FAILED_NO_G2_TARGET_VISIBLE",
+      "target_file": "flow-core.js",
+      "target_sha256_not_deployed": "57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad",
+      "device_flow_core_remains": "bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09"
+    },
+    "resume_execution": {
+      "performed": false,
+      "execution_count": 0,
+      "execution_id": null,
+      "skipped_reason": "START_SCREEN_GATE_FAILED_NO_G2_TARGET_VISIBLE"
+    },
+    "counts": {
+      "real_game_input_count": 0,
+      "inputToolsCallCount": 0,
+      "buttonTools_click": 0,
+      "adb_shell_input": 0,
+      "deploy_count": 0,
+      "resume_js_run_count": 0,
+      "main_js_run_count": 0,
+      "flow_core_business_run_count": 0,
+      "screenshot_permission_requests": 0,
+      "mcp_engines_list_calls": 1,
+      "adb_readonly_screencaps": 1,
+      "clicks_confirm_count": 0,
+      "clicks_cooldown_button_count": 0,
+      "clicks_any_game_button_count": 0
+    },
+    "evidence_artifacts": {
+      "evidence/phase-3.4.78-adb-devices.txt": {
+        "bytes": 52,
+        "sha256": "aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3"
+      },
+      "evidence/phase-3.4.78-foreground.txt": {
+        "bytes": 110,
+        "sha256": "6410725fcda0aa8c3dae4a6b7875d71a8ea4ef409222f871ad3574f2b4094c1f"
+      },
+      "evidence/phase-3.4.78-device-hashes-before.txt": {
+        "bytes": 954,
+        "sha256": "da336ab445abd5fbdaba443fb72decd22be543511212360c622a33c77b827482"
+      },
+      "evidence/phase-3.4.78-pre-check.png": {
+        "bytes": 346939,
+        "sha256": "8377dec53bb958a94211809b93423c2cb8f902cfcda7facd891a636790882e37"
+      },
+      "evidence/phase-3.4.78-mcp-list-before.json": {
+        "bytes": 278,
+        "sha256": "f19a50828e9966e351e99fbcc71a231f5439ec2f40a5684d00d6208f5f9295fc"
+      }
+    },
+    "final_device_state": {
+      "foreground_activity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+      "foreground_task": "t425",
+      "visual": "游戏主界面上的「放置奖励」弹窗：收集45分钟、8.91A、180/m、5 件物品数量 1/2/1/1/1，底部灰色「24分钟 下次额外领奖」与绿色「确定」；两按钮均未点击",
+      "device_flow_core": "bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09",
+      "device_scripts_modified": false,
+      "running_engines_count": 0
+    },
+    "completion_criteria": {
+      "deploy_hash_correct": false,
+      "resume_single_execution": false,
+      "g2_gate_passed": false,
+      "g3_gate_passed": false,
+      "verdict": "BLOCKED",
+      "blocked_at": "START_SCREEN_GATE_BEFORE_DEPLOY"
+    },
+    "next_needed_task": "需要 ChatGPT 针对当前「放置奖励」弹窗（仅灰色「24分钟 下次额外领奖」与绿色「确定」，无 G2「获得额外奖励」目标）另行下发恢复/进入 G2 画面任务书；本阶段严格未点击任何按钮、未部署、未运行 resume.js。",
+    "old_phase_objects_check": {
+      "checked_old_phase_objects": 71,
+      "changed_old_phase_objects": 0,
+      "script_result": "oldPhases=71 changed=0 newPhaseKeys=72"
+    },
+    "generated_at": "2027-01-02T16:07:12.328Z",
+    "commit_sha": null,
+    "compare_url": null
   }
 }

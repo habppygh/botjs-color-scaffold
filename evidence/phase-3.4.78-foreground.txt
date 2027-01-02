@@ -1,0 +1,3 @@
+
+    topResumedActivity=ActivityRecord{3c7e683 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t425}
+

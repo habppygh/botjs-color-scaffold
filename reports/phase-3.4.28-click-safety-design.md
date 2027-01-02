@@ -7138,3 +7138,44 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - 设备最终状态：`com.ninestudio.qycs.cn/com.cocos.game.AppActivity` 前台，停在「放置奖励」弹窗（未点击其中任何按钮）；`flow-core.js` 仍为旧版 `bf23bec3...1923d09`，**Phase 3.4.75 新 `flow-core.js`（`577374...b2cad`）尚未部署**；无运行中脚本引擎。等待 ChatGPT 独立复核并下发 Phase 3.4.78「部署 Phase 3.4.75 新 `flow-core.js` + 一次 `resume.js` 端到端续测」任务书。
 - 证据 JSON：revision `3.4.77`，新增 `phase_3477_settlement_confirm_single_click`；旧 70 个阶段对象逐字段不变（校验 `oldPhases=70 changed=0 newPhaseKeys=71`）。
 - **GitHub 归档提交 SHA**：`b4a79d96254371f554d6978f54a9b11359345be1`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/d4d9768cd9bd99667fb8390ca7da62241a267a5d...b4a79d96254371f554d6978f54a9b11359345be1。
+
+## 84. Phase 3.4.78 — 部署 Phase 3.4.75 flow-core.js 与单次 resume.js 端到端续测（BLOCKED：起始画面门禁未通过，未部署、未运行、0 输入）
+
+### 84.1 任务依据与起始画面门禁
+
+- ChatGPT 对 Phase 3.4.77 独立复核 **PASS**，并下发 Phase 3.4.78 任务书：先执行只读前置门禁，确认当前「放置奖励」弹窗上 **G2 目标「获得额外奖励」按钮及文字确实可见**；只有该门禁通过才允许部署新 `flow-core.js` 并执行一次 `resume.js`。任务书明确强调：**“当前『放置奖励』弹窗的绿色『确定』不是 G2『获得额外奖励』的同义按钮。执行方不得误点它。只有真正找到并通过 OCR 精确门禁的 G2 目标，才允许继续流程。”** 若无法确认 G2 目标，必须停止设备执行、保留截图和证据、报告 BLOCKED，不得点击「确定」尝试进入下一界面。
+- 基线 HEAD：`b13f1572c8228eacc57e23199efaffa364946861`；本阶段未修改任何生产代码或测试文件。
+
+### 84.2 执行前只读门禁结果（全部原始证据已保存）
+
+| 门禁项 | 实际结果 |
+|---|---|
+| 已配对 MCP 客户端 | `verify-agent`（未创建新客户端） |
+| `adb devices` | `127.0.0.1:16384	device`（`evidence/phase-3.4.78-adb-devices.txt`，52 bytes，SHA-256 `aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3`） |
+| 前台 Activity | `topResumedActivity=ActivityRecord{3c7e683 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t425}`（`evidence/phase-3.4.78-foreground.txt`，110 bytes，SHA-256 `6410725fcda0aa8c3dae4a6b7875d71a8ea4ef409222f871ad3574f2b4094c1f`） |
+| 本轮新鲜 ADB 截图 | `evidence/phase-3.4.78-pre-check.png`，尺寸 720×1280，346939 bytes，SHA-256 `8377dec53bb958a94211809b93423c2cb8f902cfcda7facd891a636790882e37` |
+| 当前画面只读识别 | 游戏正常主界面（背景可见 普通1-3、点击挑战、任务3 强化生命(1/5)、生命 102、攻击力 168.55、强化 7 等）上显示**「放置奖励」弹窗**：标题「放置奖励」、「收集45分钟」、金币 8.91A、速率 180/m、5 件物品数量依次 1/2/1/1/1，底部仅有两个按钮——左侧灰色「**24分钟 下次额外领奖**」（倒计时相比 Phase 3.4.77 记录时已减少）、右侧绿色「**确定**」 |
+| G2 目标「获得额外奖励」是否可见 | **不可见**。本轮新鲜截图弹窗底部只有「24分钟 下次额外领奖」和「确定」，无「获得额外奖励」「获得额外奖动」「获得颜外奖励」任何按钮或文字，也无礼盒/奖励入口等其他可操作 G2 目标；画面无系统弹窗/配对弹窗遮挡 |
+| MCP `engines op=list` | `isError=false`、`structuredContent={"count":0,"executions":[]}`（`evidence/phase-3.4.78-mcp-list-before.json`，278 bytes，SHA-256 `f19a50828e9966e351e99fbcc71a231f5439ec2f40a5684d00d6208f5f9295fc`） |
+| 设备端生产文件哈希（本次只读记录，部署前） | `flow-core.js=bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09`（仍为 Phase 3.4.74 旧版）；`resume.js=51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2`；`main.js=813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf`；`image.js=dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04`；`button.js=57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142`；`input.js=1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8`；`ocr.js=5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42`；`auto.js=4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b`；`app.js=b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38`（`evidence/phase-3.4.78-device-hashes-before.txt`，954 bytes，SHA-256 `da336ab445abd5fbdaba443fb72decd22be543511212360c622a33c77b827482`） |
+
+### 84.3 判定与未执行动作
+
+- **Phase 3.4.78 判定：BLOCKED（起始画面门禁未通过，未确认到 G2 目标按钮/文字）。** 按任务书第 2 节与第 8 节：发现画面上只有「确定」或「24分钟 下次额外领奖」、没有 G2「获得额外奖励」时，立即停止本阶段设备执行，不得点击「确定」尝试进入下一界面。
+- 因此**未部署** Phase 3.4.75 新 `flow-core.js`（目标 SHA-256 `57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad` 仍未上设备）；**未运行** `resume.js` 或 `main.js`；未调用任何流程函数；未申请截图权限；未点击任何按钮；未执行 `adb shell input`。
+- 真实游戏输入 **0**；`inputTools` 调用 **0**；`buttonTools.click` **0**；`resume.js` 运行 **0**；`main.js` 运行 **0**；部署 **0**；MCP 仅做 `engines op=list` 只读查询（verify-agent）与一次 ADB 只读截图；未修改任何设备文件。
+- 最终设备状态：`com.ninestudio.qycs.cn/com.cocos.game.AppActivity`（t425）前台，仍停在「放置奖励」弹窗（24分钟 下次额外领奖 / 确定 均未点击）；设备端 `flow-core.js` 仍为旧版 `bf23bec3...1923d09`；MCP 无运行中引擎。
+
+### 84.4 证据清单与哈希
+
+| 文件 | 大小(bytes) | SHA-256 |
+|---|---:|---|
+| `evidence/phase-3.4.78-adb-devices.txt` | 52 | `aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3` |
+| `evidence/phase-3.4.78-foreground.txt` | 110 | `6410725fcda0aa8c3dae4a6b7875d71a8ea4ef409222f871ad3574f2b4094c1f` |
+| `evidence/phase-3.4.78-device-hashes-before.txt` | 954 | `da336ab445abd5fbdaba443fb72decd22be543511212360c622a33c77b827482` |
+| `evidence/phase-3.4.78-pre-check.png` | 346939 | `8377dec53bb958a94211809b93423c2cb8f902cfcda7facd891a636790882e37` |
+| `evidence/phase-3.4.78-mcp-list-before.json` | 278 | `f19a50828e9966e351e99fbcc71a231f5439ec2f40a5684d00d6208f5f9295fc` |
+
+- 证据 JSON：revision `3.4.78`，新增 `phase_3478_start_gate_blocked_no_g2_target`；旧 71 个阶段对象逐字段不变（校验 `oldPhases=71 changed=0 newPhaseKeys=72`）。
+- **GitHub 归档提交 SHA**：`__ARCHIVE_COMMIT__`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/b13f1572c8228eacc57e23199efaffa364946861...__ARCHIVE_COMMIT__。
+- 后续需要 ChatGPT 针对当前「放置奖励」弹窗（仅灰色「24分钟 下次额外领奖」与绿色「确定」，无 G2 目标）单独下发恢复/进入 G2 画面任务书；本阶段严格未点击任何按钮。
