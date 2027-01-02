@@ -1,13 +1,13 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.51",
-  "revision_name": "B候选OCR语义历史交叉验证（22张完整历史PNG=12正P1-P11+SP1/10负N1-N5+SN1-SN5；全图MLKitOCR固定ROI原样文本精确匹配；正目标完整0/12、负领取前完整4/10、跨状态误识别0；OCR_TARGET_TEXT_MISSED，零点击零输入零find零截图，待复核）",
-  "previous_revision": "3.4.50",
-  "previous_revision_name": "B单特征候选扩展历史样本验证（6张补充历史完整帧=5负SN1-SN5+1正SP1，每张同一Image固定2次只读find：B正向+B→C负向Control共12次；B新增正1/1命中(611,176)、新增负5/5未命中、Control全未命中；2张裁剪图排除；PASS，零点击零输入零OCR零截图零第三Helper）",
-  "previous_status": "B_CANDIDATE_EXTENDED_HISTORICAL_VALIDATION_PASS_PENDING_REVIEW",
+  "revision": "3.4.52",
+  "revision_name": "B候选像素采样点原始RGB分布离线审计（22张历史完整PNG=12正+10负；B Helper原文读取；6采样点=锚点(611,176)+5偏移；正样本72/72精确255,255,255、负样本0/60白且每点组内固定；6/6点明显分离/无完整RGB重叠但每组6点向量仅1种、组内零离散；仅离线分析完成，不构成生产可靠性）",
+  "previous_revision": "3.4.51",
+  "previous_revision_name": "B候选OCR语义历史交叉验证（22张完整历史PNG=12正P1-P11+SP1/10负N1-N5+SN1-SN5；全图MLKitOCR固定ROI原样文本精确匹配；正目标完整0/12、负领取前完整4/10、跨状态误识别0；OCR_TARGET_TEXT_MISSED，零点击零输入零find零截图，待复核）",
+  "previous_status": "OCR_TARGET_TEXT_MISSED_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "OCR_TARGET_TEXT_MISSED_PENDING_REVIEW",
-  "verdict_scope": "OFFLINE_HISTORICAL_PNG_OCR_SEMANTIC_VALIDATION_NO_GAME_CLICK_NO_INPUT_NO_FIND_NO_CAPTURE_NO_PRODUCTION_CHANGE_PENDING_REVIEW",
+  "status": "B_RGB_DISTRIBUTION_ANALYSIS_COMPLETE_PENDING_REVIEW",
+  "verdict_scope": "OFFLINE_HISTORICAL_PNG_RAW_RGB_AUDIT_ONLY_NO_DEVICE_NO_ADB_NO_SCRIPT_NO_OCR_NO_CLICK_NO_PRODUCTION_CHANGE_PENDING_REVIEW",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
     "note": "Phase 3.4.29 PASS 基线；本阶段仅 ADB 只读观察 60 秒前后状态，不运行任何脚本、不输入、不修改生产代码"
@@ -106396,5 +106396,6780 @@
     },
     "boundary": "仅离线读取22张已归档历史完整PNG并执行第一代MLKitOCR全图 detect，仅分析固定ROI相交OCR项；零点击/零输入/零buttonTools.find/零截图/零裁剪/零保存/零自动重试/零生产代码修改/零Helper修改/零ZIP。OCR_TARGET_TEXT_MISSED 不授权任何游戏点击/领奖/强化/模板集成；等待ChatGPT独立复核与下一阶段任务书。",
     "conclusion": "Phase 3.4.51 离线执行完成：22/22历史完整PNG均成功读取、全图OCR、回收，OCR会话创建/释放各1次，745/745 OCR项文本/置信度/bounds可读，errors=[]，全部安全禁止项计数0。正样本12/12完整目标文字强化生命(1/5)精确命中0/12（全部为近似错读），负样本10/10完整领取前文字强化攻击力(5/5)精确命中4/10，负样本目标文字跨状态误识别0/10，跨状态误识别总体false；B坐标与目标OCR bounds交叉检查因目标未完整识别适用0/12。脚本输出 finalStatus=OCR_TARGET_TEXT_MISSED、validationVerdict=AT_LEAST_ONE_POSITIVE_SAMPLE_TARGET_TEXT_NOT_COMPLETE_EXACT_IN_SINGLE_OCR_ITEM。门禁前后PASS、7生产文件哈希不变、临时脚本与6张补充副本已删除7/7 NOT_FOUND、原16张设备历史PNG哈希未变、MCP engines清理count=0。已透明披露首次timeoutMs=180000编排等待超时attempt28，最终有效证据为executionId=29。等待ChatGPT独立复核裁定下一步；PASS/本阶段均不授权游戏点击输入领奖或生产修改。"
+  },
+  "phase_3452_b_candidate_raw_rgb_distribution_audit": {
+    "phase": "3.4.52",
+    "name": "B候选像素采样点原始RGB分布离线审计（22张历史完整PNG，B Helper原始字符串从基线Git证据读取，固定锚点611,176+5偏移，Python/Pillow原始RGB读取与分组统计；B_RGB_DISTRIBUTION_ANALYSIS_COMPLETE，不构成生产可靠性）",
+    "status": "B_RGB_DISTRIBUTION_ANALYSIS_COMPLETE",
+    "analysis_verdict": "ALL_6_B_SAMPLE_POINTS_SHOW_CLEAR_FIXED_COORDINATE_COLOR_SEPARATION_IN_22_HISTORICAL_PNG_BUT_WITH_ZERO_WITHIN_CLASS_DISPERSION_AND_CORRELATED_SAMPLES_NOT_PRODUCTION_RELIABILITY",
+    "baseline_head": "065fb4425a80a9fd7d96d72be908ece5ea56e703",
+    "authorization_basis": "ChatGPT Phase 3.4.51独立审核归档PASS/OCR语义NEEDS_CHANGES后下发Phase 3.4.52任务书：仅离线读取22张历史PNG并用Python/Pillow审计B Helper原始RGB采样点；禁止设备/ADB/脚本/OCR/点击/输入/截图/修改Helper或生产；只追加报告第59节与证据JSON新phase对象。",
+    "helper_source": {
+      "read_from_git_commit": "065fb4425a80a9fd7d96d72be908ece5ea56e703",
+      "git_path": "evidence/phase-3.4.28-click-safety-design.json",
+      "source_phase_key": "phase_3450_b_single_helper_extended_historical_validation",
+      "source_field": "helper_definitions_two_fixed[0]",
+      "callId": "B_positive_B",
+      "helperGroup": "B",
+      "helperLabel": "强化生命文字",
+      "polarity": "positive",
+      "source_description": "Phase3.4.47 B positive archived original verbatim",
+      "helperRaw": "\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}",
+      "helperRaw_sha256": "9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60",
+      "parsed_anchor_color_hex": "#ffffff",
+      "parsed_offset_count": 5,
+      "parsed_region": [
+        540,
+        155,
+        150,
+        40
+      ],
+      "parsed_threshold": [
+        10
+      ],
+      "archive_verbatim_checks_at_3_4_50": {
+        "HELPER_B": true,
+        "HELPER_B_NEG_C": true
+      },
+      "parse_note": "偏移点按归档helperRaw原样正则解析；锚点为首个颜色参数对应偏移[0,0]；未改写Helper、threshold、region、offset。"
+    },
+    "sampling_method": {
+      "image_library": "Python Pillow 13.0.0",
+      "raw_pixel_read": "Image.open(PNG).load(); im.getpixel((x,y)) 直接读取原始PNG像素RGBA，取前3通道R,G,B；未convert/未修改/未保存图片。",
+      "reference_anchor_coordinate": [
+        611,
+        176
+      ],
+      "positive_anchor_basis": "12/12正样本归档B find命中坐标均为(611,176)，作为正样本锚点。",
+      "negative_anchor_basis": "10/10负样本归档B found=false无命中坐标；为在相同屏幕基准比较，统一定位到固定屏幕参考坐标(611,176)并使用相同5个偏移。该坐标对负样本只是对齐参考点，不是B命中，不重新执行findMultiColors。",
+      "sample_point_derivation": "锚点[611,176]+归档B偏移[0,0]/[8,-1]/[7,-6]/[8,2]/[-3,0]/[11,-2]；共6点/张×22=132像素采样。",
+      "statistics": "按正样本12张、负样本10张分组；每通道记录min/max/range/mean/总体标准差(population std, ddof=0)/样本标准差(sample std)/按样本顺序原值；保留每点完整RGB列表与逐图原始像素。",
+      "threshold_algorithm_boundary": "只与期望色#ffffff做原始RGB精确相等统计及区间重叠描述；未拟合、未推导或声称Bot.js threshold算法等价于任何RGB距离公式；未将本审计宣称为findMultiColors实际运行结果。"
+    },
+    "sample_points": [
+      {
+        "index": 0,
+        "name": "anchor_0_0",
+        "kind": "anchor",
+        "offset": [
+          0,
+          0
+        ],
+        "expected_hex": "#ffffff",
+        "expected_rgb": [
+          255,
+          255,
+          255
+        ],
+        "coord": [
+          611,
+          176
+        ]
+      },
+      {
+        "index": 1,
+        "name": "offset_8_-1",
+        "kind": "offset",
+        "offset": [
+          8,
+          -1
+        ],
+        "expected_hex": "#ffffff",
+        "expected_rgb": [
+          255,
+          255,
+          255
+        ],
+        "coord": [
+          619,
+          175
+        ]
+      },
+      {
+        "index": 2,
+        "name": "offset_7_-6",
+        "kind": "offset",
+        "offset": [
+          7,
+          -6
+        ],
+        "expected_hex": "#ffffff",
+        "expected_rgb": [
+          255,
+          255,
+          255
+        ],
+        "coord": [
+          618,
+          170
+        ]
+      },
+      {
+        "index": 3,
+        "name": "offset_8_2",
+        "kind": "offset",
+        "offset": [
+          8,
+          2
+        ],
+        "expected_hex": "#ffffff",
+        "expected_rgb": [
+          255,
+          255,
+          255
+        ],
+        "coord": [
+          619,
+          178
+        ]
+      },
+      {
+        "index": 4,
+        "name": "offset_-3_0",
+        "kind": "offset",
+        "offset": [
+          -3,
+          0
+        ],
+        "expected_hex": "#ffffff",
+        "expected_rgb": [
+          255,
+          255,
+          255
+        ],
+        "coord": [
+          608,
+          176
+        ]
+      },
+      {
+        "index": 5,
+        "name": "offset_11_-2",
+        "kind": "offset",
+        "offset": [
+          11,
+          -2
+        ],
+        "expected_hex": "#ffffff",
+        "expected_rgb": [
+          255,
+          255,
+          255
+        ],
+        "coord": [
+          622,
+          174
+        ]
+      }
+    ],
+    "input_inventory": {
+      "total_expected": 22,
+      "positive_count": 12,
+      "negative_count": 10,
+      "unique_sha_count": 22,
+      "duplicate_sha_groups": [],
+      "all_reverified_bytes_sha_720x1280": true,
+      "all_host_files_reverified": true,
+      "all_source_png_unchanged": true,
+      "not_22_independent_device_state_samples": true,
+      "rows_summary": [
+        {
+          "id": "N1",
+          "validation_order": 1,
+          "sample_type": "negative_pre_claim",
+          "source_stage": "3.4.40",
+          "execution_id": 16,
+          "host_rel": "p3440/frame1.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3440\\frame1.png",
+          "bytes": 573669,
+          "sha256": "901dfbb19dcfa9de1e9656f09e83400dbb6c0e8e0052fdc89e7869ec1971232e",
+          "expected_bytes": 573669,
+          "expected_sha256": "901dfbb19dcfa9de1e9656f09e83400dbb6c0e8e0052fdc89e7869ec1971232e",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "N2",
+          "validation_order": 2,
+          "sample_type": "negative_pre_claim",
+          "source_stage": "3.4.40",
+          "execution_id": 16,
+          "host_rel": "p3440/frame2.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3440\\frame2.png",
+          "bytes": 584107,
+          "sha256": "a2246cfe7fc4d68710c380f6ff1f1ee5f054e4609a1ae691411f534589d2edf0",
+          "expected_bytes": 584107,
+          "expected_sha256": "a2246cfe7fc4d68710c380f6ff1f1ee5f054e4609a1ae691411f534589d2edf0",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "N3",
+          "validation_order": 3,
+          "sample_type": "negative_pre_claim",
+          "source_stage": "3.4.40",
+          "execution_id": 16,
+          "host_rel": "p3440/frame3.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3440\\frame3.png",
+          "bytes": 554312,
+          "sha256": "d1530711c044200761e5d8fd4b34a0c3f6ac875f05635b045e6320274ed6b71a",
+          "expected_bytes": 554312,
+          "expected_sha256": "d1530711c044200761e5d8fd4b34a0c3f6ac875f05635b045e6320274ed6b71a",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "N4",
+          "validation_order": 4,
+          "sample_type": "negative_pre_claim",
+          "source_stage": "3.4.40.2",
+          "execution_id": 18,
+          "host_rel": "p34402/main-ui-claim-reward-helper-find-34402.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34402\\main-ui-claim-reward-helper-find-34402.png",
+          "bytes": 573318,
+          "sha256": "9c56af27502d6496f4e7a4bef662231a08cafc75bbaa1a6a1c16ec57e0c71603",
+          "expected_bytes": 573318,
+          "expected_sha256": "9c56af27502d6496f4e7a4bef662231a08cafc75bbaa1a6a1c16ec57e0c71603",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "N5",
+          "validation_order": 5,
+          "sample_type": "negative_pre_claim",
+          "source_stage": "3.4.40.3",
+          "execution_id": 19,
+          "host_rel": "p34403/before.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34403\\before.png",
+          "bytes": 586816,
+          "sha256": "45fc91cb45662bc8159a02372d3da4464df3f211b79d15cee12349cf67d64810",
+          "expected_bytes": 586816,
+          "expected_sha256": "45fc91cb45662bc8159a02372d3da4464df3f211b79d15cee12349cf67d64810",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "SN1",
+          "validation_order": 6,
+          "sample_type": "negative_pre_claim",
+          "source_stage": "3.4.40",
+          "execution_id": 16,
+          "host_rel": "p3440/pre-ui.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3440\\pre-ui.png",
+          "bytes": 606097,
+          "sha256": "1006ae1b75dc19356378fce7447ef495407b490396dc8b6a79e4f0e7c3e75e3e",
+          "expected_bytes": 606097,
+          "expected_sha256": "1006ae1b75dc19356378fce7447ef495407b490396dc8b6a79e4f0e7c3e75e3e",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "SN2",
+          "validation_order": 7,
+          "sample_type": "negative_pre_claim",
+          "source_stage": "3.4.40",
+          "execution_id": 16,
+          "host_rel": "p3440/post-ui.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3440\\post-ui.png",
+          "bytes": 593463,
+          "sha256": "a978d8d9b2c23cbe73355c214ea0f5d425950de39b3572bfab3168cc3b395e5f",
+          "expected_bytes": 593463,
+          "expected_sha256": "a978d8d9b2c23cbe73355c214ea0f5d425950de39b3572bfab3168cc3b395e5f",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "SN3",
+          "validation_order": 8,
+          "sample_type": "negative_pre_claim",
+          "source_stage": "3.4.40.2",
+          "execution_id": 18,
+          "host_rel": "p34402/pre-ui.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34402\\pre-ui.png",
+          "bytes": 558404,
+          "sha256": "2fe00786957990a9c9c6bea0a726c42090c3a75eada435da60eb77dcee23e508",
+          "expected_bytes": 558404,
+          "expected_sha256": "2fe00786957990a9c9c6bea0a726c42090c3a75eada435da60eb77dcee23e508",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "SN4",
+          "validation_order": 9,
+          "sample_type": "negative_pre_claim",
+          "source_stage": "3.4.40.2",
+          "execution_id": 18,
+          "host_rel": "p34402/post-ui.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34402\\post-ui.png",
+          "bytes": 587440,
+          "sha256": "b2d1e456d4ca944c3c8ea15d7bddd9f46c408d7c2e4dcdea8b2e0ea78dca2d1b",
+          "expected_bytes": 587440,
+          "expected_sha256": "b2d1e456d4ca944c3c8ea15d7bddd9f46c408d7c2e4dcdea8b2e0ea78dca2d1b",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "SN5",
+          "validation_order": 10,
+          "sample_type": "negative_pre_claim",
+          "source_stage": "3.4.40.3",
+          "execution_id": 19,
+          "host_rel": "p34403/pre-ui.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34403\\pre-ui.png",
+          "bytes": 581580,
+          "sha256": "d081f922ffe0d29eeb4ceb05e2e70aacc99c8201363a14a5b9b819ae920d9a25",
+          "expected_bytes": 581580,
+          "expected_sha256": "d081f922ffe0d29eeb4ceb05e2e70aacc99c8201363a14a5b9b819ae920d9a25",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "P1",
+          "validation_order": 11,
+          "sample_type": "positive_post_claim",
+          "source_stage": "3.4.40.3",
+          "execution_id": 19,
+          "host_rel": "p34403/after.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34403\\after.png",
+          "bytes": 584239,
+          "sha256": "8feb8d9ed9b407dc731d70a6b2d1d558ec6732afa0620a0c09eebfddfde51d6c",
+          "expected_bytes": 584239,
+          "expected_sha256": "8feb8d9ed9b407dc731d70a6b2d1d558ec6732afa0620a0c09eebfddfde51d6c",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "P2",
+          "validation_order": 12,
+          "sample_type": "positive_post_claim",
+          "source_stage": "3.4.45",
+          "execution_id": 22,
+          "host_rel": "p3445/post-claim-three-frame-3445-frame1.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3445\\post-claim-three-frame-3445-frame1.png",
+          "bytes": 592755,
+          "sha256": "08d012ca93abf5192de00fcb041916e70b13dd133ad21eb3a37ae6664ba6b495",
+          "expected_bytes": 592755,
+          "expected_sha256": "08d012ca93abf5192de00fcb041916e70b13dd133ad21eb3a37ae6664ba6b495",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "P3",
+          "validation_order": 13,
+          "sample_type": "positive_post_claim",
+          "source_stage": "3.4.45",
+          "execution_id": 22,
+          "host_rel": "p3445/post-claim-three-frame-3445-frame2.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3445\\post-claim-three-frame-3445-frame2.png",
+          "bytes": 604680,
+          "sha256": "6a589ad655e7cb0d3229ac3142c77e8e02690a01ab3d573a2583f35fd7b56808",
+          "expected_bytes": 604680,
+          "expected_sha256": "6a589ad655e7cb0d3229ac3142c77e8e02690a01ab3d573a2583f35fd7b56808",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "P4",
+          "validation_order": 14,
+          "sample_type": "positive_post_claim",
+          "source_stage": "3.4.45",
+          "execution_id": 22,
+          "host_rel": "p3445/post-claim-three-frame-3445-frame3.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3445\\post-claim-three-frame-3445-frame3.png",
+          "bytes": 578685,
+          "sha256": "9a42d6c73b2501e22e1316e379881a01e738439e20a1a7f355e40cb565052ec1",
+          "expected_bytes": 578685,
+          "expected_sha256": "9a42d6c73b2501e22e1316e379881a01e738439e20a1a7f355e40cb565052ec1",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "P5",
+          "validation_order": 15,
+          "sample_type": "positive_post_claim",
+          "source_stage": "3.4.46",
+          "execution_id": 23,
+          "host_rel": "p3446/post-claim-helper-discrimination-3446.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3446\\post-claim-helper-discrimination-3446.png",
+          "bytes": 613642,
+          "sha256": "fbff72e3b84d2275a13a18a9de4ba459e1596d1112f7d1c2705c858d97e7d8e6",
+          "expected_bytes": 613642,
+          "expected_sha256": "fbff72e3b84d2275a13a18a9de4ba459e1596d1112f7d1c2705c858d97e7d8e6",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "P6",
+          "validation_order": 16,
+          "sample_type": "positive_post_claim",
+          "source_stage": "3.4.47",
+          "execution_id": 24,
+          "host_rel": "p3447/post-claim-helper-repeatability-3447-frame1.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3447\\post-claim-helper-repeatability-3447-frame1.png",
+          "bytes": 612010,
+          "sha256": "f316b16e664cdf1d08bca4baef4f044ac2944058fcda28fce8733443c0569b8e",
+          "expected_bytes": 612010,
+          "expected_sha256": "f316b16e664cdf1d08bca4baef4f044ac2944058fcda28fce8733443c0569b8e",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "P7",
+          "validation_order": 17,
+          "sample_type": "positive_post_claim",
+          "source_stage": "3.4.47",
+          "execution_id": 24,
+          "host_rel": "p3447/post-claim-helper-repeatability-3447-frame2.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3447\\post-claim-helper-repeatability-3447-frame2.png",
+          "bytes": 586704,
+          "sha256": "d07f30bb122cd8b27f318a8f7d58888b5242c167b9849b64cc19445ba56adc9f",
+          "expected_bytes": 586704,
+          "expected_sha256": "d07f30bb122cd8b27f318a8f7d58888b5242c167b9849b64cc19445ba56adc9f",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "P8",
+          "validation_order": 18,
+          "sample_type": "positive_post_claim",
+          "source_stage": "3.4.47",
+          "execution_id": 24,
+          "host_rel": "p3447/post-claim-helper-repeatability-3447-frame3.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3447\\post-claim-helper-repeatability-3447-frame3.png",
+          "bytes": 604815,
+          "sha256": "1889f249fc48b44d30f2f1c989fa6cac1af1b4414041ccc0888468703b445a79",
+          "expected_bytes": 604815,
+          "expected_sha256": "1889f249fc48b44d30f2f1c989fa6cac1af1b4414041ccc0888468703b445a79",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "P9",
+          "validation_order": 19,
+          "sample_type": "positive_post_claim",
+          "source_stage": "3.4.48",
+          "execution_id": 25,
+          "host_rel": "p3448/post-claim-helper-posneg-repeatability-3448-frame1.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3448\\post-claim-helper-posneg-repeatability-3448-frame1.png",
+          "bytes": 584826,
+          "sha256": "4b9d080331885f12c67c05b176fde86a0126fb142b601a53b7f4a673b76406f8",
+          "expected_bytes": 584826,
+          "expected_sha256": "4b9d080331885f12c67c05b176fde86a0126fb142b601a53b7f4a673b76406f8",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "P10",
+          "validation_order": 20,
+          "sample_type": "positive_post_claim",
+          "source_stage": "3.4.48",
+          "execution_id": 25,
+          "host_rel": "p3448/post-claim-helper-posneg-repeatability-3448-frame2.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3448\\post-claim-helper-posneg-repeatability-3448-frame2.png",
+          "bytes": 582316,
+          "sha256": "86bdc3d0586134e794fd52d68f6b5a8a91fe600ede58435827df3ff69a72cf45",
+          "expected_bytes": 582316,
+          "expected_sha256": "86bdc3d0586134e794fd52d68f6b5a8a91fe600ede58435827df3ff69a72cf45",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "P11",
+          "validation_order": 21,
+          "sample_type": "positive_post_claim",
+          "source_stage": "3.4.48",
+          "execution_id": 25,
+          "host_rel": "p3448/post-claim-helper-posneg-repeatability-3448-frame3.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3448\\post-claim-helper-posneg-repeatability-3448-frame3.png",
+          "bytes": 582312,
+          "sha256": "579b75dc444dbe506960aa66361ec954bbfc7b1ad8fb6e90bdf307a88f14e70b",
+          "expected_bytes": 582312,
+          "expected_sha256": "579b75dc444dbe506960aa66361ec954bbfc7b1ad8fb6e90bdf307a88f14e70b",
+          "expected_width": 720,
+          "expected_height": 1280
+        },
+        {
+          "id": "SP1",
+          "validation_order": 22,
+          "sample_type": "positive_post_claim",
+          "source_stage": "3.4.40.3",
+          "execution_id": 19,
+          "host_rel": "p34403/post-ui.png",
+          "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34403\\post-ui.png",
+          "bytes": 567453,
+          "sha256": "15a2cf06e02227147c7c23d389bc4ecf613a819b7c9d2bc7570b4fb785455fa8",
+          "expected_bytes": 567453,
+          "expected_sha256": "15a2cf06e02227147c7c23d389bc4ecf613a819b7c9d2bc7570b4fb785455fa8",
+          "expected_width": 720,
+          "expected_height": 1280
+        }
+      ]
+    },
+    "samples": [
+      {
+        "id": "N1",
+        "validation_order": 1,
+        "sample_type": "negative_pre_claim",
+        "source_stage": "3.4.40",
+        "execution_id": 16,
+        "host_rel": "p3440/frame1.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3440\\frame1.png",
+        "bytes": 573669,
+        "sha256": "901dfbb19dcfa9de1e9656f09e83400dbb6c0e8e0052fdc89e7869ec1971232e",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null,
+          "source": "Phase3.4.49 N1-N5 / Phase3.4.50 SN1-SN5 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "fixed_screen_alignment_reference_611_176_not_a_B_hit_because_archived_found_false",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              190,
+              169,
+              94,
+              255
+            ],
+            "raw_rgb": [
+              190,
+              169,
+              94
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              71,
+              51,
+              35,
+              255
+            ],
+            "raw_rgb": [
+              71,
+              51,
+              35
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              86,
+              66,
+              42,
+              255
+            ],
+            "raw_rgb": [
+              86,
+              66,
+              42
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              234,
+              126,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              234,
+              126
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          }
+        ]
+      },
+      {
+        "id": "N2",
+        "validation_order": 2,
+        "sample_type": "negative_pre_claim",
+        "source_stage": "3.4.40",
+        "execution_id": 16,
+        "host_rel": "p3440/frame2.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3440\\frame2.png",
+        "bytes": 584107,
+        "sha256": "a2246cfe7fc4d68710c380f6ff1f1ee5f054e4609a1ae691411f534589d2edf0",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null,
+          "source": "Phase3.4.49 N1-N5 / Phase3.4.50 SN1-SN5 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "fixed_screen_alignment_reference_611_176_not_a_B_hit_because_archived_found_false",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              190,
+              169,
+              94,
+              255
+            ],
+            "raw_rgb": [
+              190,
+              169,
+              94
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              71,
+              51,
+              35,
+              255
+            ],
+            "raw_rgb": [
+              71,
+              51,
+              35
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              86,
+              66,
+              42,
+              255
+            ],
+            "raw_rgb": [
+              86,
+              66,
+              42
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              234,
+              126,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              234,
+              126
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          }
+        ]
+      },
+      {
+        "id": "N3",
+        "validation_order": 3,
+        "sample_type": "negative_pre_claim",
+        "source_stage": "3.4.40",
+        "execution_id": 16,
+        "host_rel": "p3440/frame3.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3440\\frame3.png",
+        "bytes": 554312,
+        "sha256": "d1530711c044200761e5d8fd4b34a0c3f6ac875f05635b045e6320274ed6b71a",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null,
+          "source": "Phase3.4.49 N1-N5 / Phase3.4.50 SN1-SN5 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "fixed_screen_alignment_reference_611_176_not_a_B_hit_because_archived_found_false",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              190,
+              169,
+              94,
+              255
+            ],
+            "raw_rgb": [
+              190,
+              169,
+              94
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              71,
+              51,
+              35,
+              255
+            ],
+            "raw_rgb": [
+              71,
+              51,
+              35
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              86,
+              66,
+              42,
+              255
+            ],
+            "raw_rgb": [
+              86,
+              66,
+              42
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              234,
+              126,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              234,
+              126
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          }
+        ]
+      },
+      {
+        "id": "N4",
+        "validation_order": 4,
+        "sample_type": "negative_pre_claim",
+        "source_stage": "3.4.40.2",
+        "execution_id": 18,
+        "host_rel": "p34402/main-ui-claim-reward-helper-find-34402.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34402\\main-ui-claim-reward-helper-find-34402.png",
+        "bytes": 573318,
+        "sha256": "9c56af27502d6496f4e7a4bef662231a08cafc75bbaa1a6a1c16ec57e0c71603",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null,
+          "source": "Phase3.4.49 N1-N5 / Phase3.4.50 SN1-SN5 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "fixed_screen_alignment_reference_611_176_not_a_B_hit_because_archived_found_false",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              190,
+              169,
+              94,
+              255
+            ],
+            "raw_rgb": [
+              190,
+              169,
+              94
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              71,
+              51,
+              35,
+              255
+            ],
+            "raw_rgb": [
+              71,
+              51,
+              35
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              86,
+              66,
+              42,
+              255
+            ],
+            "raw_rgb": [
+              86,
+              66,
+              42
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              234,
+              126,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              234,
+              126
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          }
+        ]
+      },
+      {
+        "id": "N5",
+        "validation_order": 5,
+        "sample_type": "negative_pre_claim",
+        "source_stage": "3.4.40.3",
+        "execution_id": 19,
+        "host_rel": "p34403/before.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34403\\before.png",
+        "bytes": 586816,
+        "sha256": "45fc91cb45662bc8159a02372d3da4464df3f211b79d15cee12349cf67d64810",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null,
+          "source": "Phase3.4.49 N1-N5 / Phase3.4.50 SN1-SN5 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "fixed_screen_alignment_reference_611_176_not_a_B_hit_because_archived_found_false",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              190,
+              169,
+              94,
+              255
+            ],
+            "raw_rgb": [
+              190,
+              169,
+              94
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              71,
+              51,
+              35,
+              255
+            ],
+            "raw_rgb": [
+              71,
+              51,
+              35
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              86,
+              66,
+              42,
+              255
+            ],
+            "raw_rgb": [
+              86,
+              66,
+              42
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              234,
+              126,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              234,
+              126
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          }
+        ]
+      },
+      {
+        "id": "SN1",
+        "validation_order": 6,
+        "sample_type": "negative_pre_claim",
+        "source_stage": "3.4.40",
+        "execution_id": 16,
+        "host_rel": "p3440/pre-ui.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3440\\pre-ui.png",
+        "bytes": 606097,
+        "sha256": "1006ae1b75dc19356378fce7447ef495407b490396dc8b6a79e4f0e7c3e75e3e",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null,
+          "source": "Phase3.4.49 N1-N5 / Phase3.4.50 SN1-SN5 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "fixed_screen_alignment_reference_611_176_not_a_B_hit_because_archived_found_false",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              190,
+              169,
+              94,
+              255
+            ],
+            "raw_rgb": [
+              190,
+              169,
+              94
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              71,
+              51,
+              35,
+              255
+            ],
+            "raw_rgb": [
+              71,
+              51,
+              35
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              86,
+              66,
+              42,
+              255
+            ],
+            "raw_rgb": [
+              86,
+              66,
+              42
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              234,
+              126,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              234,
+              126
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          }
+        ]
+      },
+      {
+        "id": "SN2",
+        "validation_order": 7,
+        "sample_type": "negative_pre_claim",
+        "source_stage": "3.4.40",
+        "execution_id": 16,
+        "host_rel": "p3440/post-ui.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3440\\post-ui.png",
+        "bytes": 593463,
+        "sha256": "a978d8d9b2c23cbe73355c214ea0f5d425950de39b3572bfab3168cc3b395e5f",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null,
+          "source": "Phase3.4.49 N1-N5 / Phase3.4.50 SN1-SN5 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "fixed_screen_alignment_reference_611_176_not_a_B_hit_because_archived_found_false",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              190,
+              169,
+              94,
+              255
+            ],
+            "raw_rgb": [
+              190,
+              169,
+              94
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              71,
+              51,
+              35,
+              255
+            ],
+            "raw_rgb": [
+              71,
+              51,
+              35
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              86,
+              66,
+              42,
+              255
+            ],
+            "raw_rgb": [
+              86,
+              66,
+              42
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              234,
+              126,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              234,
+              126
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          }
+        ]
+      },
+      {
+        "id": "SN3",
+        "validation_order": 8,
+        "sample_type": "negative_pre_claim",
+        "source_stage": "3.4.40.2",
+        "execution_id": 18,
+        "host_rel": "p34402/pre-ui.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34402\\pre-ui.png",
+        "bytes": 558404,
+        "sha256": "2fe00786957990a9c9c6bea0a726c42090c3a75eada435da60eb77dcee23e508",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null,
+          "source": "Phase3.4.49 N1-N5 / Phase3.4.50 SN1-SN5 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "fixed_screen_alignment_reference_611_176_not_a_B_hit_because_archived_found_false",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              190,
+              169,
+              94,
+              255
+            ],
+            "raw_rgb": [
+              190,
+              169,
+              94
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              71,
+              51,
+              35,
+              255
+            ],
+            "raw_rgb": [
+              71,
+              51,
+              35
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              86,
+              66,
+              42,
+              255
+            ],
+            "raw_rgb": [
+              86,
+              66,
+              42
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              234,
+              126,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              234,
+              126
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          }
+        ]
+      },
+      {
+        "id": "SN4",
+        "validation_order": 9,
+        "sample_type": "negative_pre_claim",
+        "source_stage": "3.4.40.2",
+        "execution_id": 18,
+        "host_rel": "p34402/post-ui.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34402\\post-ui.png",
+        "bytes": 587440,
+        "sha256": "b2d1e456d4ca944c3c8ea15d7bddd9f46c408d7c2e4dcdea8b2e0ea78dca2d1b",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null,
+          "source": "Phase3.4.49 N1-N5 / Phase3.4.50 SN1-SN5 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "fixed_screen_alignment_reference_611_176_not_a_B_hit_because_archived_found_false",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              190,
+              169,
+              94,
+              255
+            ],
+            "raw_rgb": [
+              190,
+              169,
+              94
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              71,
+              51,
+              35,
+              255
+            ],
+            "raw_rgb": [
+              71,
+              51,
+              35
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              86,
+              66,
+              42,
+              255
+            ],
+            "raw_rgb": [
+              86,
+              66,
+              42
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              234,
+              126,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              234,
+              126
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          }
+        ]
+      },
+      {
+        "id": "SN5",
+        "validation_order": 10,
+        "sample_type": "negative_pre_claim",
+        "source_stage": "3.4.40.3",
+        "execution_id": 19,
+        "host_rel": "p34403/pre-ui.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34403\\pre-ui.png",
+        "bytes": 581580,
+        "sha256": "d081f922ffe0d29eeb4ceb05e2e70aacc99c8201363a14a5b9b819ae920d9a25",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": false,
+          "clicked": false,
+          "x": null,
+          "y": null,
+          "source": "Phase3.4.49 N1-N5 / Phase3.4.50 SN1-SN5 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "fixed_screen_alignment_reference_611_176_not_a_B_hit_because_archived_found_false",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              190,
+              169,
+              94,
+              255
+            ],
+            "raw_rgb": [
+              190,
+              169,
+              94
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              71,
+              51,
+              35,
+              255
+            ],
+            "raw_rgb": [
+              71,
+              51,
+              35
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              86,
+              66,
+              42,
+              255
+            ],
+            "raw_rgb": [
+              86,
+              66,
+              42
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              98,
+              78,
+              48,
+              255
+            ],
+            "raw_rgb": [
+              98,
+              78,
+              48
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              234,
+              126,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              234,
+              126
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": false
+          }
+        ]
+      },
+      {
+        "id": "P1",
+        "validation_order": 11,
+        "sample_type": "positive_post_claim",
+        "source_stage": "3.4.40.3",
+        "execution_id": 19,
+        "host_rel": "p34403/after.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34403\\after.png",
+        "bytes": 584239,
+        "sha256": "8feb8d9ed9b407dc731d70a6b2d1d558ec6732afa0620a0c09eebfddfde51d6c",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176,
+          "source": "Phase3.4.49 P1-P11 / Phase3.4.50 SP1 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "archived_B_find_hit_611_176",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          }
+        ]
+      },
+      {
+        "id": "P2",
+        "validation_order": 12,
+        "sample_type": "positive_post_claim",
+        "source_stage": "3.4.45",
+        "execution_id": 22,
+        "host_rel": "p3445/post-claim-three-frame-3445-frame1.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3445\\post-claim-three-frame-3445-frame1.png",
+        "bytes": 592755,
+        "sha256": "08d012ca93abf5192de00fcb041916e70b13dd133ad21eb3a37ae6664ba6b495",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176,
+          "source": "Phase3.4.49 P1-P11 / Phase3.4.50 SP1 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "archived_B_find_hit_611_176",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          }
+        ]
+      },
+      {
+        "id": "P3",
+        "validation_order": 13,
+        "sample_type": "positive_post_claim",
+        "source_stage": "3.4.45",
+        "execution_id": 22,
+        "host_rel": "p3445/post-claim-three-frame-3445-frame2.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3445\\post-claim-three-frame-3445-frame2.png",
+        "bytes": 604680,
+        "sha256": "6a589ad655e7cb0d3229ac3142c77e8e02690a01ab3d573a2583f35fd7b56808",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176,
+          "source": "Phase3.4.49 P1-P11 / Phase3.4.50 SP1 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "archived_B_find_hit_611_176",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          }
+        ]
+      },
+      {
+        "id": "P4",
+        "validation_order": 14,
+        "sample_type": "positive_post_claim",
+        "source_stage": "3.4.45",
+        "execution_id": 22,
+        "host_rel": "p3445/post-claim-three-frame-3445-frame3.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3445\\post-claim-three-frame-3445-frame3.png",
+        "bytes": 578685,
+        "sha256": "9a42d6c73b2501e22e1316e379881a01e738439e20a1a7f355e40cb565052ec1",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176,
+          "source": "Phase3.4.49 P1-P11 / Phase3.4.50 SP1 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "archived_B_find_hit_611_176",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          }
+        ]
+      },
+      {
+        "id": "P5",
+        "validation_order": 15,
+        "sample_type": "positive_post_claim",
+        "source_stage": "3.4.46",
+        "execution_id": 23,
+        "host_rel": "p3446/post-claim-helper-discrimination-3446.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3446\\post-claim-helper-discrimination-3446.png",
+        "bytes": 613642,
+        "sha256": "fbff72e3b84d2275a13a18a9de4ba459e1596d1112f7d1c2705c858d97e7d8e6",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176,
+          "source": "Phase3.4.49 P1-P11 / Phase3.4.50 SP1 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "archived_B_find_hit_611_176",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          }
+        ]
+      },
+      {
+        "id": "P6",
+        "validation_order": 16,
+        "sample_type": "positive_post_claim",
+        "source_stage": "3.4.47",
+        "execution_id": 24,
+        "host_rel": "p3447/post-claim-helper-repeatability-3447-frame1.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3447\\post-claim-helper-repeatability-3447-frame1.png",
+        "bytes": 612010,
+        "sha256": "f316b16e664cdf1d08bca4baef4f044ac2944058fcda28fce8733443c0569b8e",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176,
+          "source": "Phase3.4.49 P1-P11 / Phase3.4.50 SP1 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "archived_B_find_hit_611_176",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          }
+        ]
+      },
+      {
+        "id": "P7",
+        "validation_order": 17,
+        "sample_type": "positive_post_claim",
+        "source_stage": "3.4.47",
+        "execution_id": 24,
+        "host_rel": "p3447/post-claim-helper-repeatability-3447-frame2.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3447\\post-claim-helper-repeatability-3447-frame2.png",
+        "bytes": 586704,
+        "sha256": "d07f30bb122cd8b27f318a8f7d58888b5242c167b9849b64cc19445ba56adc9f",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176,
+          "source": "Phase3.4.49 P1-P11 / Phase3.4.50 SP1 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "archived_B_find_hit_611_176",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          }
+        ]
+      },
+      {
+        "id": "P8",
+        "validation_order": 18,
+        "sample_type": "positive_post_claim",
+        "source_stage": "3.4.47",
+        "execution_id": 24,
+        "host_rel": "p3447/post-claim-helper-repeatability-3447-frame3.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3447\\post-claim-helper-repeatability-3447-frame3.png",
+        "bytes": 604815,
+        "sha256": "1889f249fc48b44d30f2f1c989fa6cac1af1b4414041ccc0888468703b445a79",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176,
+          "source": "Phase3.4.49 P1-P11 / Phase3.4.50 SP1 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "archived_B_find_hit_611_176",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          }
+        ]
+      },
+      {
+        "id": "P9",
+        "validation_order": 19,
+        "sample_type": "positive_post_claim",
+        "source_stage": "3.4.48",
+        "execution_id": 25,
+        "host_rel": "p3448/post-claim-helper-posneg-repeatability-3448-frame1.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3448\\post-claim-helper-posneg-repeatability-3448-frame1.png",
+        "bytes": 584826,
+        "sha256": "4b9d080331885f12c67c05b176fde86a0126fb142b601a53b7f4a673b76406f8",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176,
+          "source": "Phase3.4.49 P1-P11 / Phase3.4.50 SP1 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "archived_B_find_hit_611_176",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          }
+        ]
+      },
+      {
+        "id": "P10",
+        "validation_order": 20,
+        "sample_type": "positive_post_claim",
+        "source_stage": "3.4.48",
+        "execution_id": 25,
+        "host_rel": "p3448/post-claim-helper-posneg-repeatability-3448-frame2.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3448\\post-claim-helper-posneg-repeatability-3448-frame2.png",
+        "bytes": 582316,
+        "sha256": "86bdc3d0586134e794fd52d68f6b5a8a91fe600ede58435827df3ff69a72cf45",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176,
+          "source": "Phase3.4.49 P1-P11 / Phase3.4.50 SP1 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "archived_B_find_hit_611_176",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          }
+        ]
+      },
+      {
+        "id": "P11",
+        "validation_order": 21,
+        "sample_type": "positive_post_claim",
+        "source_stage": "3.4.48",
+        "execution_id": 25,
+        "host_rel": "p3448/post-claim-helper-posneg-repeatability-3448-frame3.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p3448\\post-claim-helper-posneg-repeatability-3448-frame3.png",
+        "bytes": 582312,
+        "sha256": "579b75dc444dbe506960aa66361ec954bbfc7b1ad8fb6e90bdf307a88f14e70b",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176,
+          "source": "Phase3.4.49 P1-P11 / Phase3.4.50 SP1 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "archived_B_find_hit_611_176",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          }
+        ]
+      },
+      {
+        "id": "SP1",
+        "validation_order": 22,
+        "sample_type": "positive_post_claim",
+        "source_stage": "3.4.40.3",
+        "execution_id": 19,
+        "host_rel": "p34403/post-ui.png",
+        "host_path": "C:\\Users\\946955300\\AppData\\Local\\Doubao\\User Data\\Profile 3\\.doubao\\agent_mode\\workspace\\.sessions\\38462653371094530\\agents\\m_0cwrAFpirDF\\p34403\\post-ui.png",
+        "bytes": 567453,
+        "sha256": "15a2cf06e02227147c7c23d389bc4ecf613a819b7c9d2bc7570b4fb785455fa8",
+        "width": 720,
+        "height": 1280,
+        "png_format": "PNG",
+        "pillow_mode": "RGBA",
+        "archived_b_result": {
+          "found": true,
+          "clicked": false,
+          "x": 611,
+          "y": 176,
+          "source": "Phase3.4.49 P1-P11 / Phase3.4.50 SP1 previously archived buttonTools.find; not rerun this phase"
+        },
+        "reference_anchor_coord": [
+          611,
+          176
+        ],
+        "reference_anchor_basis": "archived_B_find_hit_611_176",
+        "pixel_samples": [
+          {
+            "point_index": 0,
+            "point_name": "anchor_0_0",
+            "offset": [
+              0,
+              0
+            ],
+            "coord": [
+              611,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 1,
+            "point_name": "offset_8_-1",
+            "offset": [
+              8,
+              -1
+            ],
+            "coord": [
+              619,
+              175
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 2,
+            "point_name": "offset_7_-6",
+            "offset": [
+              7,
+              -6
+            ],
+            "coord": [
+              618,
+              170
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 3,
+            "point_name": "offset_8_2",
+            "offset": [
+              8,
+              2
+            ],
+            "coord": [
+              619,
+              178
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 4,
+            "point_name": "offset_-3_0",
+            "offset": [
+              -3,
+              0
+            ],
+            "coord": [
+              608,
+              176
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          },
+          {
+            "point_index": 5,
+            "point_name": "offset_11_-2",
+            "offset": [
+              11,
+              -2
+            ],
+            "coord": [
+              622,
+              174
+            ],
+            "expected_hex": "#ffffff",
+            "expected_rgb": [
+              255,
+              255,
+              255
+            ],
+            "raw_png_pixel_rgba": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "raw_rgb": [
+              255,
+              255,
+              255
+            ],
+            "alpha": 255,
+            "exact_expected_rgb": true
+          }
+        ]
+      }
+    ],
+    "point_stats": [
+      {
+        "point_index": 0,
+        "point_name": "anchor_0_0",
+        "kind": "anchor",
+        "offset": [
+          0,
+          0
+        ],
+        "coord": [
+          611,
+          176
+        ],
+        "expected_hex": "#ffffff",
+        "expected_rgb": [
+          255,
+          255,
+          255
+        ],
+        "positive_count": 12,
+        "negative_count": 10,
+        "positive_stats": {
+          "r": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "g": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "b": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "rgb_tuples_unique": [
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "exact_expected_rgb_count": 12,
+          "exact_expected_rgb_ratio": 1.0
+        },
+        "negative_stats": {
+          "r": {
+            "min": 98,
+            "max": 98,
+            "range": 0,
+            "mean": 98.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              98,
+              98,
+              98,
+              98,
+              98,
+              98,
+              98,
+              98,
+              98,
+              98
+            ]
+          },
+          "g": {
+            "min": 78,
+            "max": 78,
+            "range": 0,
+            "mean": 78.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              78,
+              78,
+              78,
+              78,
+              78,
+              78,
+              78,
+              78,
+              78,
+              78
+            ]
+          },
+          "b": {
+            "min": 48,
+            "max": 48,
+            "range": 0,
+            "mean": 48.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48
+            ]
+          },
+          "rgb_tuples_unique": [
+            [
+              98,
+              78,
+              48
+            ]
+          ],
+          "exact_expected_rgb_count": 0,
+          "exact_expected_rgb_ratio": 0.0
+        },
+        "overlap_and_difference": {
+          "exact_rgb_tuple_overlap": [],
+          "expected_rgb_present_in_positive": true,
+          "expected_rgb_present_in_negative": false,
+          "exact_expected_rgb_overlap": false,
+          "channel_interval_overlap": {
+            "r": {
+              "overlap": false,
+              "interval": null,
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                98,
+                98
+              ]
+            },
+            "g": {
+              "overlap": false,
+              "interval": null,
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                78,
+                78
+              ]
+            },
+            "b": {
+              "overlap": false,
+              "interval": null,
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                48,
+                48
+              ]
+            }
+          },
+          "any_channel_interval_overlap": false,
+          "all_channels_interval_overlap": false,
+          "descriptive_clear_distribution_difference": true,
+          "descriptive_rule_note": "描述性判据仅用于本报告：正样本期望色比例=1.0且负样本期望色比例=0.0且完整RGB三元组集合无交集；该判据不是Bot.js threshold算法，也不用于宣称findMultiColors运行结果。"
+        }
+      },
+      {
+        "point_index": 1,
+        "point_name": "offset_8_-1",
+        "kind": "offset",
+        "offset": [
+          8,
+          -1
+        ],
+        "coord": [
+          619,
+          175
+        ],
+        "expected_hex": "#ffffff",
+        "expected_rgb": [
+          255,
+          255,
+          255
+        ],
+        "positive_count": 12,
+        "negative_count": 10,
+        "positive_stats": {
+          "r": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "g": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "b": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "rgb_tuples_unique": [
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "exact_expected_rgb_count": 12,
+          "exact_expected_rgb_ratio": 1.0
+        },
+        "negative_stats": {
+          "r": {
+            "min": 190,
+            "max": 190,
+            "range": 0,
+            "mean": 190.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              190,
+              190,
+              190,
+              190,
+              190,
+              190,
+              190,
+              190,
+              190,
+              190
+            ]
+          },
+          "g": {
+            "min": 169,
+            "max": 169,
+            "range": 0,
+            "mean": 169.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              169,
+              169,
+              169,
+              169,
+              169,
+              169,
+              169,
+              169,
+              169,
+              169
+            ]
+          },
+          "b": {
+            "min": 94,
+            "max": 94,
+            "range": 0,
+            "mean": 94.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94,
+              94
+            ]
+          },
+          "rgb_tuples_unique": [
+            [
+              190,
+              169,
+              94
+            ]
+          ],
+          "exact_expected_rgb_count": 0,
+          "exact_expected_rgb_ratio": 0.0
+        },
+        "overlap_and_difference": {
+          "exact_rgb_tuple_overlap": [],
+          "expected_rgb_present_in_positive": true,
+          "expected_rgb_present_in_negative": false,
+          "exact_expected_rgb_overlap": false,
+          "channel_interval_overlap": {
+            "r": {
+              "overlap": false,
+              "interval": null,
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                190,
+                190
+              ]
+            },
+            "g": {
+              "overlap": false,
+              "interval": null,
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                169,
+                169
+              ]
+            },
+            "b": {
+              "overlap": false,
+              "interval": null,
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                94,
+                94
+              ]
+            }
+          },
+          "any_channel_interval_overlap": false,
+          "all_channels_interval_overlap": false,
+          "descriptive_clear_distribution_difference": true,
+          "descriptive_rule_note": "描述性判据仅用于本报告：正样本期望色比例=1.0且负样本期望色比例=0.0且完整RGB三元组集合无交集；该判据不是Bot.js threshold算法，也不用于宣称findMultiColors运行结果。"
+        }
+      },
+      {
+        "point_index": 2,
+        "point_name": "offset_7_-6",
+        "kind": "offset",
+        "offset": [
+          7,
+          -6
+        ],
+        "coord": [
+          618,
+          170
+        ],
+        "expected_hex": "#ffffff",
+        "expected_rgb": [
+          255,
+          255,
+          255
+        ],
+        "positive_count": 12,
+        "negative_count": 10,
+        "positive_stats": {
+          "r": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "g": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "b": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "rgb_tuples_unique": [
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "exact_expected_rgb_count": 12,
+          "exact_expected_rgb_ratio": 1.0
+        },
+        "negative_stats": {
+          "r": {
+            "min": 71,
+            "max": 71,
+            "range": 0,
+            "mean": 71.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              71,
+              71,
+              71,
+              71,
+              71,
+              71,
+              71,
+              71,
+              71,
+              71
+            ]
+          },
+          "g": {
+            "min": 51,
+            "max": 51,
+            "range": 0,
+            "mean": 51.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              51,
+              51,
+              51,
+              51,
+              51,
+              51,
+              51,
+              51,
+              51,
+              51
+            ]
+          },
+          "b": {
+            "min": 35,
+            "max": 35,
+            "range": 0,
+            "mean": 35.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              35,
+              35,
+              35,
+              35,
+              35,
+              35,
+              35,
+              35,
+              35,
+              35
+            ]
+          },
+          "rgb_tuples_unique": [
+            [
+              71,
+              51,
+              35
+            ]
+          ],
+          "exact_expected_rgb_count": 0,
+          "exact_expected_rgb_ratio": 0.0
+        },
+        "overlap_and_difference": {
+          "exact_rgb_tuple_overlap": [],
+          "expected_rgb_present_in_positive": true,
+          "expected_rgb_present_in_negative": false,
+          "exact_expected_rgb_overlap": false,
+          "channel_interval_overlap": {
+            "r": {
+              "overlap": false,
+              "interval": null,
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                71,
+                71
+              ]
+            },
+            "g": {
+              "overlap": false,
+              "interval": null,
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                51,
+                51
+              ]
+            },
+            "b": {
+              "overlap": false,
+              "interval": null,
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                35,
+                35
+              ]
+            }
+          },
+          "any_channel_interval_overlap": false,
+          "all_channels_interval_overlap": false,
+          "descriptive_clear_distribution_difference": true,
+          "descriptive_rule_note": "描述性判据仅用于本报告：正样本期望色比例=1.0且负样本期望色比例=0.0且完整RGB三元组集合无交集；该判据不是Bot.js threshold算法，也不用于宣称findMultiColors运行结果。"
+        }
+      },
+      {
+        "point_index": 3,
+        "point_name": "offset_8_2",
+        "kind": "offset",
+        "offset": [
+          8,
+          2
+        ],
+        "coord": [
+          619,
+          178
+        ],
+        "expected_hex": "#ffffff",
+        "expected_rgb": [
+          255,
+          255,
+          255
+        ],
+        "positive_count": 12,
+        "negative_count": 10,
+        "positive_stats": {
+          "r": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "g": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "b": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "rgb_tuples_unique": [
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "exact_expected_rgb_count": 12,
+          "exact_expected_rgb_ratio": 1.0
+        },
+        "negative_stats": {
+          "r": {
+            "min": 86,
+            "max": 86,
+            "range": 0,
+            "mean": 86.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              86,
+              86,
+              86,
+              86,
+              86,
+              86,
+              86,
+              86,
+              86,
+              86
+            ]
+          },
+          "g": {
+            "min": 66,
+            "max": 66,
+            "range": 0,
+            "mean": 66.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              66,
+              66,
+              66,
+              66,
+              66,
+              66,
+              66,
+              66,
+              66,
+              66
+            ]
+          },
+          "b": {
+            "min": 42,
+            "max": 42,
+            "range": 0,
+            "mean": 42.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              42,
+              42,
+              42,
+              42,
+              42,
+              42,
+              42,
+              42,
+              42,
+              42
+            ]
+          },
+          "rgb_tuples_unique": [
+            [
+              86,
+              66,
+              42
+            ]
+          ],
+          "exact_expected_rgb_count": 0,
+          "exact_expected_rgb_ratio": 0.0
+        },
+        "overlap_and_difference": {
+          "exact_rgb_tuple_overlap": [],
+          "expected_rgb_present_in_positive": true,
+          "expected_rgb_present_in_negative": false,
+          "exact_expected_rgb_overlap": false,
+          "channel_interval_overlap": {
+            "r": {
+              "overlap": false,
+              "interval": null,
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                86,
+                86
+              ]
+            },
+            "g": {
+              "overlap": false,
+              "interval": null,
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                66,
+                66
+              ]
+            },
+            "b": {
+              "overlap": false,
+              "interval": null,
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                42,
+                42
+              ]
+            }
+          },
+          "any_channel_interval_overlap": false,
+          "all_channels_interval_overlap": false,
+          "descriptive_clear_distribution_difference": true,
+          "descriptive_rule_note": "描述性判据仅用于本报告：正样本期望色比例=1.0且负样本期望色比例=0.0且完整RGB三元组集合无交集；该判据不是Bot.js threshold算法，也不用于宣称findMultiColors运行结果。"
+        }
+      },
+      {
+        "point_index": 4,
+        "point_name": "offset_-3_0",
+        "kind": "offset",
+        "offset": [
+          -3,
+          0
+        ],
+        "coord": [
+          608,
+          176
+        ],
+        "expected_hex": "#ffffff",
+        "expected_rgb": [
+          255,
+          255,
+          255
+        ],
+        "positive_count": 12,
+        "negative_count": 10,
+        "positive_stats": {
+          "r": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "g": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "b": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "rgb_tuples_unique": [
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "exact_expected_rgb_count": 12,
+          "exact_expected_rgb_ratio": 1.0
+        },
+        "negative_stats": {
+          "r": {
+            "min": 98,
+            "max": 98,
+            "range": 0,
+            "mean": 98.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              98,
+              98,
+              98,
+              98,
+              98,
+              98,
+              98,
+              98,
+              98,
+              98
+            ]
+          },
+          "g": {
+            "min": 78,
+            "max": 78,
+            "range": 0,
+            "mean": 78.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              78,
+              78,
+              78,
+              78,
+              78,
+              78,
+              78,
+              78,
+              78,
+              78
+            ]
+          },
+          "b": {
+            "min": 48,
+            "max": 48,
+            "range": 0,
+            "mean": 48.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48,
+              48
+            ]
+          },
+          "rgb_tuples_unique": [
+            [
+              98,
+              78,
+              48
+            ]
+          ],
+          "exact_expected_rgb_count": 0,
+          "exact_expected_rgb_ratio": 0.0
+        },
+        "overlap_and_difference": {
+          "exact_rgb_tuple_overlap": [],
+          "expected_rgb_present_in_positive": true,
+          "expected_rgb_present_in_negative": false,
+          "exact_expected_rgb_overlap": false,
+          "channel_interval_overlap": {
+            "r": {
+              "overlap": false,
+              "interval": null,
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                98,
+                98
+              ]
+            },
+            "g": {
+              "overlap": false,
+              "interval": null,
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                78,
+                78
+              ]
+            },
+            "b": {
+              "overlap": false,
+              "interval": null,
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                48,
+                48
+              ]
+            }
+          },
+          "any_channel_interval_overlap": false,
+          "all_channels_interval_overlap": false,
+          "descriptive_clear_distribution_difference": true,
+          "descriptive_rule_note": "描述性判据仅用于本报告：正样本期望色比例=1.0且负样本期望色比例=0.0且完整RGB三元组集合无交集；该判据不是Bot.js threshold算法，也不用于宣称findMultiColors运行结果。"
+        }
+      },
+      {
+        "point_index": 5,
+        "point_name": "offset_11_-2",
+        "kind": "offset",
+        "offset": [
+          11,
+          -2
+        ],
+        "coord": [
+          622,
+          174
+        ],
+        "expected_hex": "#ffffff",
+        "expected_rgb": [
+          255,
+          255,
+          255
+        ],
+        "positive_count": 12,
+        "negative_count": 10,
+        "positive_stats": {
+          "r": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "g": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "b": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "rgb_tuples_unique": [
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "exact_expected_rgb_count": 12,
+          "exact_expected_rgb_ratio": 1.0
+        },
+        "negative_stats": {
+          "r": {
+            "min": 255,
+            "max": 255,
+            "range": 0,
+            "mean": 255.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ]
+          },
+          "g": {
+            "min": 234,
+            "max": 234,
+            "range": 0,
+            "mean": 234.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              234,
+              234,
+              234,
+              234,
+              234,
+              234,
+              234,
+              234,
+              234,
+              234
+            ]
+          },
+          "b": {
+            "min": 126,
+            "max": 126,
+            "range": 0,
+            "mean": 126.0,
+            "population_std": 0.0,
+            "sample_std": 0.0,
+            "values_in_sample_order": [
+              126,
+              126,
+              126,
+              126,
+              126,
+              126,
+              126,
+              126,
+              126,
+              126
+            ]
+          },
+          "rgb_tuples_unique": [
+            [
+              255,
+              234,
+              126
+            ]
+          ],
+          "exact_expected_rgb_count": 0,
+          "exact_expected_rgb_ratio": 0.0
+        },
+        "overlap_and_difference": {
+          "exact_rgb_tuple_overlap": [],
+          "expected_rgb_present_in_positive": true,
+          "expected_rgb_present_in_negative": false,
+          "exact_expected_rgb_overlap": false,
+          "channel_interval_overlap": {
+            "r": {
+              "overlap": true,
+              "interval": [
+                255,
+                255
+              ],
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                255,
+                255
+              ]
+            },
+            "g": {
+              "overlap": false,
+              "interval": null,
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                234,
+                234
+              ]
+            },
+            "b": {
+              "overlap": false,
+              "interval": null,
+              "positive_interval": [
+                255,
+                255
+              ],
+              "negative_interval": [
+                126,
+                126
+              ]
+            }
+          },
+          "any_channel_interval_overlap": true,
+          "all_channels_interval_overlap": false,
+          "descriptive_clear_distribution_difference": true,
+          "descriptive_rule_note": "描述性判据仅用于本报告：正样本期望色比例=1.0且负样本期望色比例=0.0且完整RGB三元组集合无交集；该判据不是Bot.js threshold算法，也不用于宣称findMultiColors运行结果。"
+        }
+      }
+    ],
+    "aggregate_findings": {
+      "total_image_reads_for_phase": 22,
+      "total_pixel_samples": 132,
+      "positive_pixels_exact_ffffff_count": 72,
+      "positive_pixels_total": 72,
+      "positive_pixels_exact_ffffff_ratio": 1.0,
+      "negative_pixels_exact_ffffff_count": 0,
+      "negative_pixels_total": 60,
+      "negative_pixels_exact_ffffff_ratio": 0.0,
+      "positive_unique_six_point_rgb_vectors_count": 1,
+      "negative_unique_six_point_rgb_vectors_count": 1,
+      "positive_within_class_six_point_vector_identical": true,
+      "negative_within_class_six_point_vector_identical": true,
+      "positive_unique_vector": [
+        [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ]
+        ]
+      ],
+      "negative_unique_vector": [
+        [
+          [
+            98,
+            78,
+            48
+          ],
+          [
+            190,
+            169,
+            94
+          ],
+          [
+            71,
+            51,
+            35
+          ],
+          [
+            86,
+            66,
+            42
+          ],
+          [
+            98,
+            78,
+            48
+          ],
+          [
+            255,
+            234,
+            126
+          ]
+        ]
+      ],
+      "points_with_clear_descriptive_difference_count": 6,
+      "points_with_exact_expected_rgb_overlap_count": 0,
+      "points_with_any_exact_rgb_tuple_overlap_count": 0,
+      "points_with_any_channel_interval_overlap_count": 1,
+      "points_with_any_channel_interval_overlap_names": [
+        "offset_11_-2"
+      ],
+      "technical_answers": {
+        "q1_what_color_each_point_sampled": "正样本12张在6个点全部为(255,255,255)；负样本10张在6个点分别为：anchor(611,176)=(98,78,48)、offset(8,-1)@(619,175)=(190,169,94)、offset(7,-6)@(618,170)=(71,51,35)、offset(8,2)@(619,178)=(86,66,42)、offset(-3,0)@(608,176)=(98,78,48)、offset(11,-2)@(622,174)=(255,234,126)。",
+        "q2_which_points_stable_in_12_positives": "6/6采样点在12/12正样本中均为精确(255,255,255)，各通道min=max=255、range=0、std=0；无单点例外。",
+        "q3_which_points_overlap_with_positives_in_10_negatives": "6/6采样点负样本均无任何(255,255,255)完整RGB命中；完整RGB三元组集合与正样本无交集。仅offset(11,-2)@(622,174)在R单通道出现负样本255与正样本255的通道区间重叠，但G=234、B=126与正样本255不同，不构成完整RGB重叠。",
+        "q4_single_point_or_combination": "在这22张固定对齐坐标样本上，anchor与5个偏移点6/6全部同向完全分离（正12/12白、负10/10非白），没有哪个偏移点唯一承担区分性；仅就固定坐标像素而言anchor单点已呈现分离。实际findMultiColors会按Helper组合与搜索机制执行，本审计未重跑/未模拟threshold，不能据此断言实际find层面的区分只来自单点或多点组合。",
+        "q5_any_point_is_generic_text_background_or_ui": "负样本6点颜色均非白且组内固定，非跨正负状态共有的通用白色UI/背景像素；例如(622,174)负样本为亮黄(255,234,126)，其余为深棕/暗金/中黄褐色。仅凭单像素RGB不能证明其具体属于文字笔画、抗锯齿边缘、图标或背景，需要图像上下文/更多像素区域才能语义确认；本阶段不作超出RGB数据的断言。",
+        "q6_correlation_and_stability_inflation": "22张虽SHA/bytes各异（22个唯一SHA），但采样到的6点RGB向量在12正样本中只有1种完全相同向量、在10负样本中只有1种完全相同向量；组内各通道标准差0、极差0。说明这22张在所审计的6个像素上没有任何独立颜色变异；若来自同设备状态/同渲染字体/连续帧，按22个独立样本计算稳定性会夸大统计独立性。本报告只陈述22张历史PNG的观测，不把它们当22个独立状态样本。",
+        "q7_is_B_worth_continuing_and_unproven": "值得继续保留B作为唯一候选做离线探索：在当前22张历史图的固定坐标上6点RGB均与期望白完全一致且负样本均非白，无明显颜色重叠。但无法证明：跨设备/跨分辨率/UI改版稳定性、不同字体/抗锯齿/动态背景鲁棒性、Bot.js threshold真实匹配算法等价性、全ROI唯一性或生产级假阳/假阴率；现有样本组内颜色零离散且可能同源相关，不构成生产可靠性。不得升级为B_RELIABLE/B_PRODUCTION_READY，不授权点击/输入/OCR/领奖/生产集成。"
+      }
+    },
+    "production_files_before_analysis": {
+      "main.js": {
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+        "bytes": 32356,
+        "matches_expected": true
+      },
+      "app.js": {
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+        "bytes": 5257,
+        "matches_expected": true
+      },
+      "auto.js": {
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "bytes": 23124,
+        "matches_expected": true
+      },
+      "image.js": {
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "bytes": 20367,
+        "matches_expected": true
+      },
+      "button.js": {
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "bytes": 5161,
+        "matches_expected": true
+      },
+      "input.js": {
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "bytes": 258,
+        "matches_expected": true
+      },
+      "ocr.js": {
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+        "bytes": 3123,
+        "matches_expected": true
+      }
+    },
+    "safety_counts": {
+      "botjs_executed": 0,
+      "rhino_executed": 0,
+      "autojs_executed": 0,
+      "device_connections": 0,
+      "adb_commands": 0,
+      "screenshots": 0,
+      "clicks": 0,
+      "inputs": 0,
+      "game_actions_claim_or_upgrade": 0,
+      "buttonTools_find_calls": 0,
+      "buttonTools_click_calls": 0,
+      "inputTools_calls": 0,
+      "ocr_calls": 0,
+      "helper_modified": 0,
+      "threshold_modified": 0,
+      "region_or_offset_modified": 0,
+      "threshold_algorithm_claimed_equivalent": 0,
+      "production_files_modified": 0,
+      "png_copies_committed": 0,
+      "temp_scripts_committed": 0,
+      "temp_stats_files_committed": 0,
+      "zip_created": 0,
+      "python_pillow_image_opens": 22,
+      "pixel_samples_read": 132,
+      "git_show_evidence_reads": 1
+    },
+    "errors": [],
+    "archive_status": "B_RGB_DISTRIBUTION_ANALYSIS_COMPLETE_PENDING_REVIEW",
+    "production_files_after_archive": {
+      "main.js": {
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+        "bytes": 32356,
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "app.js": {
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+        "bytes": 5257,
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "auto.js": {
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "bytes": 23124,
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "image.js": {
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "bytes": 20367,
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "button.js": {
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "bytes": 5161,
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "input.js": {
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "bytes": 258,
+        "matches_expected": true,
+        "unchanged_from_before": true
+      },
+      "ocr.js": {
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42",
+        "bytes": 3123,
+        "matches_expected": true,
+        "unchanged_from_before": true
+      }
+    },
+    "production_files_all_unchanged_sha256_match": true,
+    "archive_scope": [
+      "append reports/phase-3.4.28-click-safety-design.md section 59",
+      "add evidence JSON key phase_3452_b_candidate_raw_rgb_distribution_audit",
+      "update top-level revision metadata to 3.4.52"
+    ],
+    "json_archive_integrity": {
+      "old_phase_object_count": 46,
+      "old_phase_objects_all_field_equal_after_reload": true,
+      "new_phase_object_count": 47,
+      "new_key": "phase_3452_b_candidate_raw_rgb_distribution_audit",
+      "revision_before": "3.4.51",
+      "revision_after": "3.4.52",
+      "new_samples_count": 22,
+      "new_pixel_sample_count": 132,
+      "new_point_stats_count": 6,
+      "production_files_after_archive_all_unchanged": true,
+      "status_enum_allowed_only": true
+    }
   }
 }
