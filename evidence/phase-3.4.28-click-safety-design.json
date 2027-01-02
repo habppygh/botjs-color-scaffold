@@ -1,13 +1,13 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.55",
-  "revision_name": "B候选真实设备新鲜画面只读验证（三帧）阻塞：第1次执行ensureScreenCapture返回false，before=NOT_GRANTED/after=GRANTED，capture 0/find 0/点击输入OCR ADB游戏操作0；BLOCKED_SCREEN_CAPTURE_PERMISSION_PENDING_REVIEW",
-  "previous_revision": "3.4.54",
-  "previous_revision_name": "B Helper历史PNG的Bot.js Rhino原生查找链验证（22张历史原始PNG；MCP传输6张缺失原图并暂存解码；每张恰好1次buttonTools.find共22次返回22、异常0、clicked=true 0；正样本12/12 found=true(611,176)、负样本10/10 found=false；与历史归档及3.4.53离线结果22/22同向；仅查找链验证非生产可靠性）",
-  "previous_status": "B_RHINO_NATIVE_FIND_MATCHED_HISTORICAL_RESULTS_PENDING_REVIEW",
+  "revision": "3.4.56",
+  "revision_name": "截图授权门禁失败原因诊断（exec33 ensureScreenCapture返回true并保留完整日志；只读恢复exec32日志确定失败分支=auto.js授权弹窗消失确认超时；无截图/找色/点击输入/OCR/ADB/生产修改）",
+  "previous_revision": "3.4.55",
+  "previous_revision_name": "B候选真实设备新鲜画面只读验证（三帧）阻塞：第1次执行ensureScreenCapture返回false，before=NOT_GRANTED/after=GRANTED，capture 0/find 0/点击输入OCR ADB游戏操作0；BLOCKED_SCREEN_CAPTURE_PERMISSION_PENDING_REVIEW",
+  "previous_status": "BLOCKED_SCREEN_CAPTURE_PERMISSION_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "BLOCKED_SCREEN_CAPTURE_PERMISSION_PENDING_REVIEW",
-  "verdict_scope": "B_LIVE_DEVICE_FRESH_THREE_FRAME_READONLY_VALIDATION_BLOCKED_BY_PRODUCTION_SCREEN_CAPTURE_PERMISSION_GATE_NO_CAPTURE_NO_FIND_NO_GAME_INPUT_NO_RETRY_PENDING_REVIEW",
+  "status": "SCREEN_CAPTURE_PERMISSION_GATE_FAILURE_DIAGNOSED_PENDING_REVIEW",
+  "verdict_scope": "SCREEN_CAPTURE_PERMISSION_GATE_DIAGNOSTIC_COMPLETE_ROOT_CAUSE_DIALOG_GONE_CONFIRMATION_TIMEOUT_NO_CAPTURE_NO_FIND_NO_GAME_INPUT_NO_PRODUCTION_CHANGE_PENDING_REVIEW",
   "baseline": {
     "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
     "note": "Phase 3.4.29 PASS 基线；本阶段仅 ADB 只读观察 60 秒前后状态，不运行任何脚本、不输入、不修改生产代码"
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T16:08:50+08:00",
+  "generated_at": "2027-01-02T16:15:22+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -143456,5 +143456,1252 @@
       "update top-level revision metadata to 3.4.55"
     ],
     "conclusion_boundary": "本阶段未取得任何新鲜截图、未执行buttonTools.find、未目视确认当前目标UI，因此不产生关于B Helper在新新鲜真实画面上的命中/漂移结论。阻塞原因为生产权限门禁ensureScreenCapture()在本次单次调用返回false。严格按任务书停止，未修复重跑，等待ChatGPT独立复核与下一阶段任务书；不授权真实点击、输入、OCR、领奖、强化、游戏操作或生产修改。"
+  },
+  "phase_3456_screen_capture_permission_gate_failure_diagnostic": {
+    "phase": "3.4.56",
+    "name": "截图授权门禁失败原因诊断（唯一一次设备诊断exec33：ensureScreenCapture调用1次返回true、3373ms；补充只读恢复exec32完整日志，确定3.4.55失败分支为auto.js授权弹窗消失确认超时：单次查询耗时8305ms>3000ms、只得到1次null<2；无截图/找色/点击/输入/OCR/ADB/游戏操作/生产修改）",
+    "status": "SCREEN_CAPTURE_PERMISSION_GATE_FAILURE_DIAGNOSED_AUTO_DIALOG_CONFIRMATION_TIMEOUT",
+    "archive_status": "SCREEN_CAPTURE_PERMISSION_GATE_FAILURE_DIAGNOSED_PENDING_REVIEW",
+    "validation_verdict": "CURRENT_EXECUTION_33_ENSURE_RETURNED_TRUE_WITH_COMPLETE_LOGS; PRIOR_EXECUTION_32_FAILURE_BRANCH_DIALOG_GONE_CONFIRMATION_TIMEOUT",
+    "baseline_head": "cf36a2d9024d7522df40b7cb371001f0c9399ca1",
+    "authorization_basis": {
+      "task": "Phase 3.4.56 — 截图授权门禁失败原因诊断",
+      "baseline_head": "cf36a2d9024d7522df40b7cb371001f0c9399ca1",
+      "allowed": [
+        "static review of image.js and auto.js",
+        "query MCP api_docs/mcp_docs/tools schema for engines.run synchronous wait/result/console log retrieval",
+        "read-only console op=tail retrieval",
+        "one inline Rhino diagnostic execution calling production imageTools.ensureScreenCapture exactly once",
+        "temporary result.json in device MCP workspace and cleanup"
+      ],
+      "explicitly_forbidden": [
+        "captureScreen(), images.save()",
+        "buttonTools.find(), buttonTools.click()",
+        "inputTools(), coordinate click/swipe/key",
+        "OCR",
+        "ADB",
+        "launch/switch/close/operate game",
+        "modify auto.js, image.js or any production file",
+        "modify B Helper/threshold/region/colors/offsets",
+        "second ensureScreenCapture call, repair-and-rerun, retry or second device execution"
+      ],
+      "compliance_note": "设备执行预算严格1次：executionId 33，脚本调用ensureScreenCapture恰好1次；所有禁止行为计数0；未修复重跑；仅只读检索了Phase 3.4.55 executionId 32的既有console日志作为失败分支补充证据。"
+    },
+    "mcp_docs_capability_check": {
+      "engines_schema": {
+        "waitForCompletion_default": true,
+        "captureConsole_default": true,
+        "maxConsoleLines_max": 500,
+        "timeoutMs_max": 300000,
+        "source": "MCP tools/list schema for engines"
+      },
+      "console_schema": {
+        "ops": [
+          "tail",
+          "log",
+          "clear",
+          "show",
+          "config_get",
+          "config_set"
+        ],
+        "tail_params": [
+          "lines",
+          "sinceId",
+          "scriptExecutionId",
+          "level"
+        ],
+        "source": "MCP tools/list schema for console"
+      },
+      "console_tail_retrieval_test": {
+        "tool": "console op=tail",
+        "scriptExecutionId": 32,
+        "lines": 500,
+        "sinceId": 0,
+        "level": "ALL",
+        "returned_entries": 20,
+        "verified": true,
+        "note": "Read-only recovery of Phase 3.4.55 executionId 32 logs confirmed full [IMAGE]/[AUTO] logs are retrievable by scriptExecutionId."
+      },
+      "conclusion": "MCP schema documents synchronous waitForCompletion default true with returned console, and dedicated console op=tail supports scriptExecutionId; live read-only tail test returned 20 entries for executionId 32. Complete log acquisition capability confirmed before new device execution."
+    },
+    "static_gate": {
+      "phase": "3.4.56",
+      "baseline_head": "cf36a2d9024d7522df40b7cb371001f0c9399ca1",
+      "mcp_docs_capability_check": {
+        "engines_schema": {
+          "waitForCompletion_default": true,
+          "captureConsole_default": true,
+          "maxConsoleLines_max": 500,
+          "timeoutMs_max": 300000,
+          "source": "MCP tools/list schema for engines"
+        },
+        "console_schema": {
+          "ops": [
+            "tail",
+            "log",
+            "clear",
+            "show",
+            "config_get",
+            "config_set"
+          ],
+          "tail_params": [
+            "lines",
+            "sinceId",
+            "scriptExecutionId",
+            "level"
+          ],
+          "source": "MCP tools/list schema for console"
+        },
+        "console_tail_retrieval_test": {
+          "tool": "console op=tail",
+          "scriptExecutionId": 32,
+          "lines": 500,
+          "sinceId": 0,
+          "level": "ALL",
+          "returned_entries": 20,
+          "verified": true,
+          "note": "Read-only recovery of Phase 3.4.55 executionId 32 logs confirmed full [IMAGE]/[AUTO] logs are retrievable by scriptExecutionId."
+        },
+        "conclusion": "MCP schema documents synchronous waitForCompletion default true with returned console, and dedicated console op=tail supports scriptExecutionId; live read-only tail test returned 20 entries for executionId 32. Complete log acquisition capability confirmed before new device execution."
+      },
+      "script_static_scan": {
+        "ensureScreenCapture_calls": 1,
+        "captureScreen_calls": 0,
+        "images_save_calls": 0,
+        "buttonTools_find_calls": 0,
+        "buttonTools_click_calls": 0,
+        "inputTools_calls": 0,
+        "ocr_calls": 0,
+        "adb_command_calls": 0,
+        "production_write_patterns": 0,
+        "loop_keywords_in_code": 0,
+        "script_sha256": "eb6450ce4289f6deb172eca2bc8b5b0def2bac67f0443e4ba2b8f8fe7aaba8fe",
+        "script_bytes": 5882
+      },
+      "production_files_baseline_sha256": {
+        "main.js": {
+          "bytes": 32356,
+          "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+        },
+        "app.js": {
+          "bytes": 5257,
+          "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+        },
+        "auto.js": {
+          "bytes": 23124,
+          "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+        },
+        "image.js": {
+          "bytes": 20367,
+          "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+        },
+        "button.js": {
+          "bytes": 5161,
+          "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+        },
+        "input.js": {
+          "bytes": 258,
+          "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+        },
+        "ocr.js": {
+          "bytes": 3123,
+          "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+        }
+      },
+      "production_files_match_expected": true,
+      "all_static_gates_pass": true,
+      "generated_at": "2027-01-02T16:13:38+08:00"
+    },
+    "device_execution": {
+      "execution_count_for_3456": 1,
+      "execution_id": 33,
+      "name": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+      "engine": "rhino",
+      "working_directory": "/storage/emulated/0/botjs/mcp",
+      "waitForCompletion": true,
+      "waited": true,
+      "status": "finished",
+      "mcp_reported_durationMs": 3832,
+      "mcp_consoleCount": 24,
+      "mcp_consoleTruncated": false,
+      "resultReported": false,
+      "inline_source_used": true,
+      "device_script_file_created": false,
+      "timeoutMs": 90000,
+      "captureConsole": true,
+      "maxConsoleLines": 500,
+      "host_mcp_elapsed_ms": 4042
+    },
+    "current_execution_33_result": {
+      "phase": "3.4.56",
+      "name": "SCREEN_CAPTURE_PERMISSION_GATE_FAILURE_DIAGNOSTIC",
+      "scope": "ONE_SHOT_PRODUCTION_IMAGE_TOOLS_ENSURE_SCREEN_CAPTURE_DIAGNOSTIC_NO_CAPTURE_NO_FIND_NO_INPUT",
+      "status": "ENSURE_SCREEN_CAPTURE_RETURNED_TRUE",
+      "completed": true,
+      "timestamps": {
+        "scriptStart": "2027-01-02T08:14:20.349Z",
+        "scriptStartUnixMs": 1798877660349,
+        "scriptEnd": "2027-01-02T08:14:23.741Z",
+        "scriptEndUnixMs": 1798877663741
+      },
+      "engineInfo": {
+        "cwd": "/storage/emulated/0/botjs/mcp",
+        "toString": "ScriptEngine@84ea00e{id=33,source='phase-3.4.56-screen-capture-permission-gate-diagnostic',cwd='/storage/emulated/0/botjs/mcp'}",
+        "queryError": null
+      },
+      "paths": {
+        "tmpDir": "/storage/emulated/0/botjs/mcp/.p3456_tmp",
+        "resultJson": "/storage/emulated/0/botjs/mcp/.p3456_tmp/result.json"
+      },
+      "moduleLoad": {
+        "attempted": true,
+        "ok": true,
+        "error": null,
+        "moduleType": "object",
+        "ensureScreenCaptureType": "function"
+      },
+      "permission": {
+        "before": {
+          "status": "NOT_GRANTED",
+          "summary": null,
+          "error": null
+        },
+        "after": {
+          "status": "GRANTED",
+          "summary": "Options{width=-1, height=-1, orientation=0, density=320, async=false}",
+          "error": null
+        }
+      },
+      "ensure": {
+        "ensureScreenCaptureCalled": true,
+        "ensureReturn": true,
+        "ensureException": null,
+        "ensureDurationMs": 3373
+      },
+      "counts": {
+        "ensureScreenCaptureCalls": 1,
+        "captureScreenCalls": 0,
+        "imagesSaveCalls": 0,
+        "buttonToolsFindCalls": 0,
+        "buttonToolsClickCalls": 0,
+        "inputToolsCalls": 0,
+        "ocrCalls": 0,
+        "adbCalls": 0,
+        "gameInputCalls": 0,
+        "gameLaunchOrSwitchCalls": 0,
+        "productionFileWriteCalls": 0,
+        "helperMutationCalls": 0,
+        "retryOrSecondExecutionCalls": 0
+      },
+      "errors": [],
+      "resultFileWritten": true,
+      "resultWriteError": null
+    },
+    "current_execution_33_console": {
+      "run_response_entries_count": 24,
+      "console_tail_entries_count": 25,
+      "run_response_entries": [
+        {
+          "id": 2309,
+          "time": 1798877660347,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "开始运行[phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2310,
+          "time": 1798877660350,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3456] START engineCwd=/storage/emulated/0/botjs/mcp engine=ScriptEngine@84ea00e{id=33,source='phase-3.4.56-screen-capture-permission-gate-diagnostic',cwd='/storage/emulated/0/botjs/mcp'}",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2311,
+          "time": 1798877660350,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3456] BEFORE_PERMISSION={\"status\":\"NOT_GRANTED\",\"summary\":null,\"error\":null}",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2312,
+          "time": 1798877660368,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2313,
+          "time": 1798877660392,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 开始自动授权",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2314,
+          "time": 1798877660392,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 权限状态预检查: 未授权，进入自动授权流程",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2315,
+          "time": 1798877660397,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）",
+          "thread": "Script-33 Spawn-1 [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Spawn-1 [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2316,
+          "time": 1798877660697,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 请求截屏权限",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2317,
+          "time": 1798877661435,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 找到授权按钮: 立即开始",
+          "thread": "Script-33 Spawn-1 [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Spawn-1 [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2318,
+          "time": 1798877661455,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 点击结果: true",
+          "thread": "Script-33 Spawn-1 [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Spawn-1 [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2319,
+          "time": 1798877661461,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] worker 退出",
+          "thread": "Script-33 Spawn-1 [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Spawn-1 [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2320,
+          "time": 1798877661782,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2321,
+          "time": 1798877661783,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 子线程点击状态: true",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2322,
+          "time": 1798877661783,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 截屏权限请求成功",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2323,
+          "time": 1798877661783,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2324,
+          "time": 1798877663473,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=1690",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2325,
+          "time": 1798877663739,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] CONFIRM_QUERY: index=2, elapsedMs=1914, result=null, consecutiveNull=2, queryCostMs=42",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2326,
+          "time": 1798877663740,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 授权弹窗已消失确认: elapsedMs=1956, queries=2, consecutiveNull=2, requiredConsecutiveNull=2",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2327,
+          "time": 1798877663740,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 最终截图权限复查: 已授权且返回有效对象",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2328,
+          "time": 1798877663740,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 最终返回: true",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2329,
+          "time": 1798877663741,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 截图权限门禁: 授权后复查通过",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2330,
+          "time": 1798877663741,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3456] ENSURE_RETURN=true exception=null durationMs=3373",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2331,
+          "time": 1798877663741,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3456] AFTER_PERMISSION={\"status\":\"GRANTED\",\"summary\":\"Options{width=-1, height=-1, orientation=0, density=320, async=false}\",\"error\":null}",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2332,
+          "time": 1798877663772,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3456] RESULT_WRITTEN path=/storage/emulated/0/botjs/mcp/.p3456_tmp/result.json status=ENSURE_SCREEN_CAPTURE_RETURNED_TRUE completed=true ensureReturn=true durationMs=3373",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        }
+      ],
+      "console_tail_entries": [
+        {
+          "id": 2309,
+          "time": 1798877660347,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "开始运行[phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2310,
+          "time": 1798877660350,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3456] START engineCwd=/storage/emulated/0/botjs/mcp engine=ScriptEngine@84ea00e{id=33,source='phase-3.4.56-screen-capture-permission-gate-diagnostic',cwd='/storage/emulated/0/botjs/mcp'}",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2311,
+          "time": 1798877660350,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3456] BEFORE_PERMISSION={\"status\":\"NOT_GRANTED\",\"summary\":null,\"error\":null}",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2312,
+          "time": 1798877660368,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2313,
+          "time": 1798877660392,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 开始自动授权",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2314,
+          "time": 1798877660392,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 权限状态预检查: 未授权，进入自动授权流程",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2315,
+          "time": 1798877660397,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）",
+          "thread": "Script-33 Spawn-1 [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Spawn-1 [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2316,
+          "time": 1798877660697,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 请求截屏权限",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2317,
+          "time": 1798877661435,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 找到授权按钮: 立即开始",
+          "thread": "Script-33 Spawn-1 [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Spawn-1 [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2318,
+          "time": 1798877661455,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 点击结果: true",
+          "thread": "Script-33 Spawn-1 [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Spawn-1 [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2319,
+          "time": 1798877661461,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] worker 退出",
+          "thread": "Script-33 Spawn-1 [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Spawn-1 [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2320,
+          "time": 1798877661782,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2321,
+          "time": 1798877661783,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 子线程点击状态: true",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2322,
+          "time": 1798877661783,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 截屏权限请求成功",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2323,
+          "time": 1798877661783,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2324,
+          "time": 1798877663473,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=1690",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2325,
+          "time": 1798877663739,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] CONFIRM_QUERY: index=2, elapsedMs=1914, result=null, consecutiveNull=2, queryCostMs=42",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2326,
+          "time": 1798877663740,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 授权弹窗已消失确认: elapsedMs=1956, queries=2, consecutiveNull=2, requiredConsecutiveNull=2",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2327,
+          "time": 1798877663740,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 最终截图权限复查: 已授权且返回有效对象",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2328,
+          "time": 1798877663740,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 最终返回: true",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2329,
+          "time": 1798877663741,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 截图权限门禁: 授权后复查通过",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2330,
+          "time": 1798877663741,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3456] ENSURE_RETURN=true exception=null durationMs=3373",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2331,
+          "time": 1798877663741,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3456] AFTER_PERMISSION={\"status\":\"GRANTED\",\"summary\":\"Options{width=-1, height=-1, orientation=0, density=320, async=false}\",\"error\":null}",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2332,
+          "time": 1798877663772,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3456] RESULT_WRITTEN path=/storage/emulated/0/botjs/mcp/.p3456_tmp/result.json status=ENSURE_SCREEN_CAPTURE_RETURNED_TRUE completed=true ensureReturn=true durationMs=3373",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        },
+        {
+          "id": 2333,
+          "time": 1798877663775,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "\n------------\n[phase-3.4.56-screen-capture-permission-gate-diagnostic]运行结束，用时3.427000秒",
+          "thread": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "threadName": "Script-33 Main [phase-3.4.56-screen-capture-permission-gate-diagnostic]",
+          "source": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "sourceName": "phase-3.4.56-screen-capture-permission-gate-diagnostic",
+          "scriptExecutionId": 33
+        }
+      ],
+      "tail_has_final_trace_line": true,
+      "all_image_auto_and_p3456_lines_in_run_response": true,
+      "log_text_from_run_response": "[2309] TRACE 开始运行[phase-3.4.56-screen-capture-permission-gate-diagnostic]\n[2310] DEBUG [P3456] START engineCwd=/storage/emulated/0/botjs/mcp engine=ScriptEngine@84ea00e{id=33,source='phase-3.4.56-screen-capture-permission-gate-diagnostic',cwd='/storage/emulated/0/botjs/mcp'}\n[2311] DEBUG [P3456] BEFORE_PERMISSION={\"status\":\"NOT_GRANTED\",\"summary\":null,\"error\":null}\n[2312] DEBUG [IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次\n[2313] DEBUG [AUTO] 开始自动授权\n[2314] DEBUG [AUTO] 权限状态预检查: 未授权，进入自动授权流程\n[2315] DEBUG [AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）\n[2316] DEBUG [AUTO] 请求截屏权限\n[2317] DEBUG [AUTO] 找到授权按钮: 立即开始\n[2318] DEBUG [AUTO] 点击结果: true\n[2319] DEBUG [AUTO] worker 退出\n[2320] DEBUG [AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true\n[2321] DEBUG [AUTO] 子线程点击状态: true\n[2322] DEBUG [AUTO] 截屏权限请求成功\n[2323] DEBUG [AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2\n[2324] DEBUG [AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=1690\n[2325] DEBUG [AUTO] CONFIRM_QUERY: index=2, elapsedMs=1914, result=null, consecutiveNull=2, queryCostMs=42\n[2326] DEBUG [AUTO] 授权弹窗已消失确认: elapsedMs=1956, queries=2, consecutiveNull=2, requiredConsecutiveNull=2\n[2327] DEBUG [AUTO] 最终截图权限复查: 已授权且返回有效对象\n[2328] DEBUG [AUTO] 最终返回: true\n[2329] DEBUG [IMAGE] 截图权限门禁: 授权后复查通过\n[2330] DEBUG [P3456] ENSURE_RETURN=true exception=null durationMs=3373\n[2331] DEBUG [P3456] AFTER_PERMISSION={\"status\":\"GRANTED\",\"summary\":\"Options{width=-1, height=-1, orientation=0, density=320, async=false}\",\"error\":null}\n[2332] DEBUG [P3456] RESULT_WRITTEN path=/storage/emulated/0/botjs/mcp/.p3456_tmp/result.json status=ENSURE_SCREEN_CAPTURE_RETURNED_TRUE completed=true ensureReturn=true durationMs=3373"
+    },
+    "supplementary_previous_execution_32_log_recovery": {
+      "source_phase": "3.4.55",
+      "device_execution_in_3456": false,
+      "method": "read-only MCP console op=tail lines=500 sinceId=0 scriptExecutionId=32 level=ALL; performed while verifying MCP log acquisition capability before 3.4.56 device run",
+      "entries_count": 20,
+      "entries": [
+        {
+          "id": 2289,
+          "time": 1798877227269,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "开始运行[phase-3.4.55-b-live-fresh-frame-readonly]",
+          "thread": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2290,
+          "time": 1798877227331,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次",
+          "thread": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2291,
+          "time": 1798877227344,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 开始自动授权",
+          "thread": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2292,
+          "time": 1798877227345,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 权限状态预检查: 未授权，进入自动授权流程",
+          "thread": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2293,
+          "time": 1798877227347,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）",
+          "thread": "Script-32 Spawn-1 [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Spawn-1 [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2294,
+          "time": 1798877227649,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 请求截屏权限",
+          "thread": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2295,
+          "time": 1798877228193,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 找到授权按钮: 立即开始",
+          "thread": "Script-32 Spawn-1 [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Spawn-1 [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2296,
+          "time": 1798877228198,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 点击结果: true",
+          "thread": "Script-32 Spawn-1 [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Spawn-1 [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2297,
+          "time": 1798877228198,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] worker 退出",
+          "thread": "Script-32 Spawn-1 [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Spawn-1 [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2298,
+          "time": 1798877228485,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true",
+          "thread": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2299,
+          "time": 1798877228485,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 子线程点击状态: true",
+          "thread": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2300,
+          "time": 1798877228485,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 截屏权限请求成功",
+          "thread": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2301,
+          "time": 1798877228486,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2",
+          "thread": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2302,
+          "time": 1798877236791,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=8305",
+          "thread": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2303,
+          "time": 1798877236792,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] ERROR: 授权弹窗消失确认超时: elapsedMs=8306, queries=1, consecutiveNull=1, finalReturn=false",
+          "thread": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2304,
+          "time": 1798877236792,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[AUTO] 最终返回: false",
+          "thread": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2305,
+          "time": 1798877236792,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[IMAGE] ERROR: auto.js 返回非 true: false",
+          "thread": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2306,
+          "time": 1798877236901,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3455] STATUS=BLOCKED_SCREEN_CAPTURE_PERMISSION VERDICT=ENSURE_SCREEN_CAPTURE_RETURNED_FALSE_NO_CAPTURE_NO_FIND RESULT_WRITTEN=true FRAMES=0 CAPTURE_CALLS=0 FIND_CALLS=0",
+          "thread": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2307,
+          "time": 1798877236902,
+          "level": "debug",
+          "levelName": "DEBUG",
+          "text": "[P3455] STRUCTURED_RESULT={\"phase\":\"3.4.55\",\"name\":\"B_CANDIDATE_LIVE_DEVICE_FRESH_THREE_FRAME_READONLY_VALIDATION\",\"status\":\"BLOCKED_SCREEN_CAPTURE_PERMISSION\",\"finalStatus\":\"BLOCKED_SCREEN_CAPTURE_PERMISSION\",\"validationVerdict\":\"ENSURE_SCREEN_CAPTURE_RETURNED_FALSE_NO_CAPTURE_NO_FIND\",\"stopReason\":\"ensureScreenCapture returned false; before=NOT_GRANTED; after=GRANTED\",\"engineAbi\":\"Bot.js Pro 1.0.5 / Rhino first-gen\",\"executionMode\":\"LIVE_DEVICE_FRESH_CAPTURE_3_FRAMES_PRODUCTION_BUTTON_FIND_ONCE_EACH_NO_CLICK_NO_INPUT_NO_ADB_NO_OCR\",\"timestamps\":{\"scriptStart\":\"2027-01-02T08:07:07.280Z\",\"scriptEnd\":\"2027-01-02T08:07:16.793Z\",\"scriptStartUnixMs\":1798877227280,\"scriptEndUnixMs\":1798877236793},\"paths\":{\"workspace\":\"/storage/emulated/0/botjs/mcp\",\"tmpDir\":\"/storage/emulated/0/botjs/mcp/.p3455_tmp\",\"frame1Png\":\"/storage/emulated/0/botjs/mcp/.p3455_tmp/frame1.png\",\"frame2Png\":\"/storage/emulated/0/botjs/mcp/.p3455_tmp/frame2.png\",\"frame3Png\":\"/storage/emulated/0/botjs/mcp/.p3455_tmp/frame3.png\",\"visualGateTxt\":\"/storage/emulated/0/botjs/mcp/.p3455_tmp/visual-gate.txt\",\"resultJson\":\"/storage/emulated/0/botjs/mcp/.p3455_tmp/result.json\",\"resultJsonTmp\":\"/storage/emulated/0/botjs/mcp/.p3455_tmp/result.tmp\"},\"helper\":{\"raw\":\"\\\"#ffffff\\\",[[8,-1,\\\"#ffffff\\\"],[7,-6,\\\"#ffffff\\\"],[8,2,\\\"#ffffff\\\"],[-3,0,\\\"#ffffff\\\"],[11,-2,\\\"#ffffff\\\"]],{region:[540,155,150,40],threshold:[10]}\",\"expectedSha256\":\"9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60\",\"sha256Before\":\"9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60\",\"sha256After\":\"9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60\",\"unchanged\":true,\"parsedConfig\":{\"firstColor\":\"#ffffff\",\"colors\":[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],\"region\":[540,155,150,40],\"threshold\":10,\"meta\":{\"format\":\"autojs\"}},\"parsedConfigMatchesExpected\":true,\"parseError\":null},\"modules\":{\"buttonModuleLoaded\":true,\"imageModuleLoaded\":true,\"loadMethod\":\"relative_workspace\",\"requireErrors\":[],\"buttonFindType\":\"function\",\"ensureScreenCaptureType\":\"function\",\"parseHelperFormatType\":\"function\",\"captureScreenType\":\"function\",\"imagesSaveType\":\"function\"},\"staticRuntimeGatePassed\":true,\"permission\":{\"before\":{\"status\":\"NOT_GRANTED\",\"summary\":null,\"error\":null},\"ensureScreenCaptureAttempted\":true,\"ensureReturn\":false,\"ensureException\":null,\"after\":{\"status\":\"GRANTED\",\"summary\":\"Options{width=-1, height=-1, orientation=0, density=320, async=false}\",\"error\":null},\"autoJsHandledByProduction\":true,\"systemAuthButtonClickObservedInConsole\":null,\"note\":\"ensureScreenCapture为生产现有权限门禁；若未授权由生产auto.js自动识别并点击系统授权按钮，不是游戏输入。\"},\"visualGate\":{\"frame1SavedBeforeGate\":null,\"gatePath\":\"/storage/emulated/0/botjs/mcp/.p3455_tmp/visual-gate.txt\",\"gateWaitStartedAt\":null,\"gateWaitStartedUnixMs\":null,\"gateWaitTimeoutMs\":90000,\"gatePollIntervalMs\":250,\"gateFileSeen\":null,\"gateDecisionText\":null,\"gateWaitEndedAt\":null,\"gateWaitDurationMs\":null,\"gateTimeout\":null,\"note\":\"宿主导入frame1.png目视确认此前验证过的目标状态后才写TARGET_CONFIRMED；否则写STOP_NOT_TARGET。\"},\"frames\":[],\"summary\":{\"expectedCaptures\":3,\"actualCaptureScreenCalls\":0,\"expectedFinds\":3,\"actualButtonToolsFindCalls\":0,\"framesCaptured\":0,\"framesSaved\":0,\"framesMatchedExpected\":0,\"foundTrueCount\":0,\"foundAt611_176ClickedFalseCount\":0,\"clickedTrueCount\":0,\"frame2ToFrame3CaptureGapMs\":null,\"allThreeMatched\":false},\"counts\":{\"tempInlineScriptExecutions\":1,\"ensureScreenCaptureCalls\":1,\"captureScreenCalls\":0,\"imagesSaveCalls\":0,\"buttonToolsFindCalls\":0,\"buttonToolsFindReturns\":0,\"buttonToolsFindExceptions\":0,\"buttonToolsClickCalls\":0,\"inputToolsCalls\":0,\"ocrCalls\":0,\"adbCalls\":0,\"gameInputCalls\":0,\"gameLaunchOrSwitchCalls\":0,\"productionFileWriteCalls\":0,\"helperMutationCalls\":0,\"historyPngReadCalls\":0,\"captureScreenImageRecycleCalls\":0,\"unexpectedClickedTrue\":0,\"retryOrResupplementCalls\":0},\"errors\":[],\"resultFileWritten\":true,\"resultWriteError\":null}",
+          "thread": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        },
+        {
+          "id": 2308,
+          "time": 1798877236912,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "\n------------\n[phase-3.4.55-b-live-fresh-frame-readonly]运行结束，用时9.642000秒",
+          "thread": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "threadName": "Script-32 Main [phase-3.4.55-b-live-fresh-frame-readonly]",
+          "source": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "sourceName": "phase-3.4.55-b-live-fresh-frame-readonly",
+          "scriptExecutionId": 32
+        }
+      ],
+      "log_text": "[2289] TRACE 开始运行[phase-3.4.55-b-live-fresh-frame-readonly]\n[2290] DEBUG [IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次\n[2291] DEBUG [AUTO] 开始自动授权\n[2292] DEBUG [AUTO] 权限状态预检查: 未授权，进入自动授权流程\n[2293] DEBUG [AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）\n[2294] DEBUG [AUTO] 请求截屏权限\n[2295] DEBUG [AUTO] 找到授权按钮: 立即开始\n[2296] DEBUG [AUTO] 点击结果: true\n[2297] DEBUG [AUTO] worker 退出\n[2298] DEBUG [AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true\n[2299] DEBUG [AUTO] 子线程点击状态: true\n[2300] DEBUG [AUTO] 截屏权限请求成功\n[2301] DEBUG [AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2\n[2302] DEBUG [AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=8305\n[2303] DEBUG [AUTO] ERROR: 授权弹窗消失确认超时: elapsedMs=8306, queries=1, consecutiveNull=1, finalReturn=false\n[2304] DEBUG [AUTO] 最终返回: false\n[2305] DEBUG [IMAGE] ERROR: auto.js 返回非 true: false\n[2306] DEBUG [P3455] STATUS=BLOCKED_SCREEN_CAPTURE_PERMISSION VERDICT=ENSURE_SCREEN_CAPTURE_RETURNED_FALSE_NO_CAPTURE_NO_FIND RESULT_WRITTEN=true FRAMES=0 CAPTURE_CALLS=0 FIND_CALLS=0\n[2307] DEBUG [P3455] STRUCTURED_RESULT={\"phase\":\"3.4.55\",\"name\":\"B_CANDIDATE_LIVE_DEVICE_FRESH_THREE_FRAME_READONLY_VALIDATION\",\"status\":\"BLOCKED_SCREEN_CAPTURE_PERMISSION\",\"finalStatus\":\"BLOCKED_SCREEN_CAPTURE_PERMISSION\",\"validationVerdict\":\"ENSURE_SCREEN_CAPTURE_RETURNED_FALSE_NO_CAPTURE_NO_FIND\",\"stopReason\":\"ensureScreenCapture returned false; before=NOT_GRANTED; after=GRANTED\",\"engineAbi\":\"Bot.js Pro 1.0.5 / Rhino first-gen\",\"executionMode\":\"LIVE_DEVICE_FRESH_CAPTURE_3_FRAMES_PRODUCTION_BUTTON_FIND_ONCE_EACH_NO_CLICK_NO_INPUT_NO_ADB_NO_OCR\",\"timestamps\":{\"scriptStart\":\"2027-01-02T08:07:07.280Z\",\"scriptEnd\":\"2027-01-02T08:07:16.793Z\",\"scriptStartUnixMs\":1798877227280,\"scriptEndUnixMs\":1798877236793},\"paths\":{\"workspace\":\"/storage/emulated/0/botjs/mcp\",\"tmpDir\":\"/storage/emulated/0/botjs/mcp/.p3455_tmp\",\"frame1Png\":\"/storage/emulated/0/botjs/mcp/.p3455_tmp/frame1.png\",\"frame2Png\":\"/storage/emulated/0/botjs/mcp/.p3455_tmp/frame2.png\",\"frame3Png\":\"/storage/emulated/0/botjs/mcp/.p3455_tmp/frame3.png\",\"visualGateTxt\":\"/storage/emulated/0/botjs/mcp/.p3455_tmp/visual-gate.txt\",\"resultJson\":\"/storage/emulated/0/botjs/mcp/.p3455_tmp/result.json\",\"resultJsonTmp\":\"/storage/emulated/0/botjs/mcp/.p3455_tmp/result.tmp\"},\"helper\":{\"raw\":\"\\\"#ffffff\\\",[[8,-1,\\\"#ffffff\\\"],[7,-6,\\\"#ffffff\\\"],[8,2,\\\"#ffffff\\\"],[-3,0,\\\"#ffffff\\\"],[11,-2,\\\"#ffffff\\\"]],{region:[540,155,150,40],threshold:[10]}\",\"expectedSha256\":\"9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60\",\"sha256Before\":\"9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60\",\"sha256After\":\"9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60\",\"unchanged\":true,\"parsedConfig\":{\"firstColor\":\"#ffffff\",\"colors\":[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],\"region\":[540,155,150,40],\"threshold\":10,\"meta\":{\"format\":\"autojs\"}},\"parsedConfigMatchesExpected\":true,\"parseError\":null},\"modules\":{\"buttonModuleLoaded\":true,\"imageModuleLoaded\":true,\"loadMethod\":\"relative_workspace\",\"requireErrors\":[],\"buttonFindType\":\"function\",\"ensureScreenCaptureType\":\"function\",\"parseHelperFormatType\":\"function\",\"captureScreenType\":\"function\",\"imagesSaveType\":\"function\"},\"staticRuntimeGatePassed\":true,\"permission\":{\"before\":{\"status\":\"NOT_GRANTED\",\"summary\":null,\"error\":null},\"ensureScreenCaptureAttempted\":true,\"ensureReturn\":false,\"ensureException\":null,\"after\":{\"status\":\"GRANTED\",\"summary\":\"Options{width=-1, height=-1, orientation=0, density=320, async=false}\",\"error\":null},\"autoJsHandledByProduction\":true,\"systemAuthButtonClickObservedInConsole\":null,\"note\":\"ensureScreenCapture为生产现有权限门禁；若未授权由生产auto.js自动识别并点击系统授权按钮，不是游戏输入。\"},\"visualGate\":{\"frame1SavedBeforeGate\":null,\"gatePath\":\"/storage/emulated/0/botjs/mcp/.p3455_tmp/visual-gate.txt\",\"gateWaitStartedAt\":null,\"gateWaitStartedUnixMs\":null,\"gateWaitTimeoutMs\":90000,\"gatePollIntervalMs\":250,\"gateFileSeen\":null,\"gateDecisionText\":null,\"gateWaitEndedAt\":null,\"gateWaitDurationMs\":null,\"gateTimeout\":null,\"note\":\"宿主导入frame1.png目视确认此前验证过的目标状态后才写TARGET_CONFIRMED；否则写STOP_NOT_TARGET。\"},\"frames\":[],\"summary\":{\"expectedCaptures\":3,\"actualCaptureScreenCalls\":0,\"expectedFinds\":3,\"actualButtonToolsFindCalls\":0,\"framesCaptured\":0,\"framesSaved\":0,\"framesMatchedExpected\":0,\"foundTrueCount\":0,\"foundAt611_176ClickedFalseCount\":0,\"clickedTrueCount\":0,\"frame2ToFrame3CaptureGapMs\":null,\"allThreeMatched\":false},\"counts\":{\"tempInlineScriptExecutions\":1,\"ensureScreenCaptureCalls\":1,\"captureScreenCalls\":0,\"imagesSaveCalls\":0,\"buttonToolsFindCalls\":0,\"buttonToolsFindReturns\":0,\"buttonToolsFindExceptions\":0,\"buttonToolsClickCalls\":0,\"inputToolsCalls\":0,\"ocrCalls\":0,\"adbCalls\":0,\"gameInputCalls\":0,\"gameLaunchOrSwitchCalls\":0,\"productionFileWriteCalls\":0,\"helperMutationCalls\":0,\"historyPngReadCalls\":0,\"captureScreenImageRecycleCalls\":0,\"unexpectedClickedTrue\":0,\"retryOrResupplementCalls\":0},\"errors\":[],\"resultFileWritten\":true,\"resultWriteError\":null}\n[2308] TRACE \n------------\n[phase-3.4.55-b-live-fresh-frame-readonly]运行结束，用时9.642000秒",
+      "failure_branch_evidence": {
+        "authorization_request_and_click_succeeded": true,
+        "worker_terminated_cleanly": true,
+        "worker_state": "cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true",
+        "dialog_gone_confirmation_start": "maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2",
+        "confirm_query_1": "elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=8305",
+        "confirm_timeout_log": "[AUTO] ERROR: 授权弹窗消失确认超时: elapsedMs=8306, queries=1, consecutiveNull=1, finalReturn=false",
+        "auto_final_return": "false",
+        "image_gate_log": "[IMAGE] ERROR: auto.js 返回非 true: false",
+        "classified_failure_branch": "授权弹窗消失确认超时"
+      }
+    },
+    "root_cause_analysis": {
+      "diagnosed_failure_branch": "授权弹窗消失确认超时（auto.js waitForAuthDialogGone 返回 false）",
+      "direct_evidence": [
+        "executionId 32 console: [AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2",
+        "executionId 32 console: [AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=8305",
+        "executionId 32 console: [AUTO] ERROR: 授权弹窗消失确认超时: elapsedMs=8306, queries=1, consecutiveNull=1, finalReturn=false",
+        "executionId 32 console: [AUTO] 最终返回: false",
+        "executionId 32 console: [IMAGE] ERROR: auto.js 返回非 true: false"
+      ],
+      "mechanism": "生产auto.js在成功请求截屏权限、找到并点击系统授权按钮'立即开始'、worker干净退出后，进入waitForAuthDialogGone()。第一次 textMatches(/允许|立即开始|统一/).findOnce() 无障碍查询耗时8305ms；虽然进入查询前elapsedMs=0，但返回后Date.now()-confirmStart已达8306ms，超过CONFIRM_TIMEOUT_MS=3000，循环在检查第二次null前退出；consecutiveNull只有1，小于CONFIRM_REQUIRED_NULL_COUNT=2，因此dialogGone=false，auto.js最终返回false，imageTools.ensureScreenCapture()随之返回false。",
+      "current_execution_33_comparison": "同一生产流程在executionId 33中：查询1耗时1690ms null consecutiveNull=1，查询2 elapsedMs=1914ms耗时42ms null consecutiveNull=2，1956ms内确认弹窗消失（<=3000ms），最终权限GRANTED，auto.js返回true，ensureScreenCapture返回true（总耗时3373ms）。",
+      "excluded_causes_for_execution_32": [
+        "auto.js加载失败或导出函数异常：日志正常进入auto.js并返回false，未有加载异常",
+        "worker创建或句柄检查失败：日志显示worker启动并确认退出",
+        "worker在请求前退出：requestScreenCapture成功且找到/点击按钮",
+        "requestScreenCapture返回非true或异常：日志显示截屏权限请求成功",
+        "worker终止确认失败：cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true",
+        "授权按钮未找到或点击失败：找到'立即开始'，点击结果true",
+        "最终权限复查失败：execution 33 proves final check can pass; execution 32 did not reach final permission recheck because dialogGone returned false first",
+        "其他未归类异常：有明确ERROR日志指向授权弹窗消失确认超时"
+      ],
+      "uncertainty_and_limitations": "单次诊断execution 33未复现false（返回true），但结合execution 32完整日志可确定历史失败分支；8305ms无障碍查询耗时波动原因未在本阶段进一步测量。未修改生产auto.js/image.js，稳健性风险留给架构师裁定。",
+      "production_modified": false
+    },
+    "safety_counts_current_execution_33": {
+      "ensureScreenCaptureCalls": 1,
+      "captureScreenCalls": 0,
+      "imagesSaveCalls": 0,
+      "buttonToolsFindCalls": 0,
+      "buttonToolsClickCalls": 0,
+      "inputToolsCalls": 0,
+      "ocrCalls": 0,
+      "adbCalls": 0,
+      "gameInputCalls": 0,
+      "gameLaunchOrSwitchCalls": 0,
+      "productionFileWriteCalls": 0,
+      "helperMutationCalls": 0,
+      "retryOrSecondExecutionCalls": 0
+    },
+    "safety_counts_summary": {
+      "phase_3456_device_executions": 1,
+      "ensureScreenCapture_calls": 1,
+      "captureScreen_calls": 0,
+      "images_save_calls": 0,
+      "buttonTools_find_calls": 0,
+      "buttonTools_click_calls": 0,
+      "inputTools_calls": 0,
+      "ocr_calls": 0,
+      "adb_calls": 0,
+      "game_input_calls": 0,
+      "game_launch_or_switch_calls": 0,
+      "production_file_write_calls": 0,
+      "helper_mutation_calls": 0,
+      "retry_or_second_execution_calls": 0,
+      "system_auth_button_auto_click_by_production_auto_js_observed_in_console": true,
+      "note": "唯一输入行为是生产auto.js自动点击Android系统截屏授权按钮'立即开始'（日志[点击结果: true]），属于任务允许的系统授权操作，不是游戏输入。"
+    },
+    "cleanup_evidence": {
+      "device_tmp_dir_created": "/storage/emulated/0/botjs/mcp/.p3456_tmp",
+      "files_present_before_delete": [
+        "result.json"
+      ],
+      "mcp_files_delete_recursive_result": {
+        "path": ".p3456_tmp",
+        "deleted": true
+      },
+      "post_delete_files_stat": {
+        "path": ".p3456_tmp",
+        "exists": false,
+        "type": "none",
+        "size": 0,
+        "mtime": 0
+      },
+      "post_delete_engines_list": {
+        "count": 0,
+        "executions": []
+      },
+      "historical_pngs_touched": false,
+      "production_files_modified": false
+    },
+    "production_files_before_execution": {
+      "main.js": {
+        "bytes": 32356,
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+      },
+      "app.js": {
+        "bytes": 5257,
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      },
+      "auto.js": {
+        "bytes": 23124,
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      },
+      "image.js": {
+        "bytes": 20367,
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+      },
+      "button.js": {
+        "bytes": 5161,
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+      },
+      "input.js": {
+        "bytes": 258,
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+      },
+      "ocr.js": {
+        "bytes": 3123,
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      }
+    },
+    "production_files_after_archive": {
+      "main.js": {
+        "bytes": 32356,
+        "sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad"
+      },
+      "app.js": {
+        "bytes": 5257,
+        "sha256": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38"
+      },
+      "auto.js": {
+        "bytes": 23124,
+        "sha256": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b"
+      },
+      "image.js": {
+        "bytes": 20367,
+        "sha256": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04"
+      },
+      "button.js": {
+        "bytes": 5161,
+        "sha256": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079"
+      },
+      "input.js": {
+        "bytes": 258,
+        "sha256": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8"
+      },
+      "ocr.js": {
+        "bytes": 3123,
+        "sha256": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      }
+    },
+    "production_files_all_unchanged_sha256_match": true,
+    "archive_scope": [
+      "append reports/phase-3.4.28-click-safety-design.md section 63",
+      "add evidence JSON key phase_3456_screen_capture_permission_gate_failure_diagnostic",
+      "update top-level revision metadata to 3.4.56"
+    ],
+    "conclusion_boundary": "本阶段仅诊断截图授权门禁；当前exec33 ensureScreenCapture返回true，历史exec32失败分支已由完整日志确定为授权弹窗消失确认超时。未执行captureScreen或buttonTools.find，因此仍无任何真实设备新鲜画面上的B Helper命中/漂移证据；未修改生产代码；等待ChatGPT独立复核并裁定下一阶段。"
   }
 }

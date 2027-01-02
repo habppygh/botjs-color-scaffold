@@ -5423,3 +5423,110 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - **归档范围**：仅追加本报告第62节，并在证据 JSON 新增 key `phase_3455_b_candidate_live_device_fresh_frame_readonly_validation`、更新顶层 revision 元数据至 `3.4.55`；旧49个 `phase_*` 对象逐字段不变 → 新增第50个对象；七生产文件未改；未提交临时脚本、截图副本、设备结果原始文件、mock脚本、统计文件或ZIP。证据 JSON 保留 static gate、离线mock结果、executionId32启动响应摘要、完整设备结果JSON、权限前后/停止分析、安全计数、清理验证、生产SHA与旧对象完整性校验。
 - **结论边界**：Phase 3.4.55 因截图权限门禁返回 false 在执行前停止，**未验证任何新鲜真实画面**；不构成B候选在真实设备当前UI上的命中、稳定或可靠性结论，不授权真实点击、输入、OCR、领奖、强化、游戏操作、生产集成或重试。等待 ChatGPT 独立复核并决定下一阶段任务书。
 - **GitHub 证据提交 SHA**：`03bb2b9395caf615dc7f0426e5d5921dd2defcd6`；Compare：`https://github.com/habppygh/botjs-color-scaffold/compare/d285dd2934f15d181d6809074439161dba469b98...03bb2b9395caf615dc7f0426e5d5921dd2defcd6`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
+
+## 63. Phase 3.4.56 — 截图授权门禁失败原因诊断
+
+### 63.1 本阶段结论
+
+- **诊断完成**：唯一一次设备诊断执行 **executionId 33** 中，生产 `imageTools.ensureScreenCapture()` 被调用恰好1次，返回 **true**、无异常、耗时 **3373ms**；调用前权限 `NOT_GRANTED`，调用后 `GRANTED`。通过 MCP 同步等待与 `console op=tail` 取得完整 `[IMAGE]`/`[AUTO]` 日志（同步返回24条，tail含运行结束trace共25条；`consoleTruncated=false`）。
+- **Phase 3.4.55 失败分支已由完整日志确定**：本阶段核查 MCP 日志能力时，只读调用 `console op=tail scriptExecutionId=32` 成功恢复 Phase 3.4.55 executionId 32 的20条完整日志（不构成新设备执行）。日志直接证明 3.4.55 的 `ensureScreenCapture()=false` 属于 **auto.js「授权弹窗消失确认超时」** 分支，不是权限申请失败、不是授权按钮没找到/点击失败、不是worker终止失败、也不是auto.js加载失败。
+- **故障机制**：exec32 中生产 auto.js 已成功请求权限、找到并点击系统授权按钮 `立即开始`（`点击结果: true`）、worker 干净退出（`cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true`）；随后进入 `waitForAuthDialogGone()`（`maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2`）。第一次 `textMatches(...).findOnce()` 查询耗时 **8305ms**；进入查询前 `elapsedMs=0`，返回后已 `elapsedMs=8306ms` 超过3000ms；循环在第二次确认前退出，`consecutiveNull=1` 小于要求的2，`dialogGone=false`，auto.js 输出 `ERROR: 授权弹窗消失确认超时 ... finalReturn=false`，image.js 输出 `ERROR: auto.js 返回非 true: false`，`ensureScreenCapture()` 返回false。
+- **exec33 对照**：同一生产流程本次查询1耗时1690ms（null，consecutiveNull=1），查询2在 `elapsedMs=1914ms` 耗时42ms（null，consecutiveNull=2），总确认 `elapsedMs=1956ms <= 3000ms`，弹窗消失确认通过；最终权限复查 GRANTED，auto.js 返回true，`ensureScreenCapture()` 返回true。说明门禁流程本身可成功，但授权弹窗消失确认受无障碍查询耗时波动影响，3000ms固定确认预算在查询慢时会被单次查询直接耗尽。
+- **未修改生产**：本阶段仅诊断，未修改 `auto.js`/`image.js` 或任何生产文件；未执行截图、找色、点击、输入、OCR、ADB、游戏操作。B候选仍无真实新鲜画面命中/漂移证据。
+
+### 63.2 MCP 同步等待与日志能力核查（执行前）
+
+- **api_docs/mcp_docs 查询结果**：MCP `api_docs` 定位 engines 官方页面；MCP `mcp_docs` 与 `tools/list` 返回的 `engines` schema明确：`waitForCompletion` 默认 **true**、`captureConsole` 默认 **true**、`maxConsoleLines` 最大500、`timeoutMs` 最大300000；`op=run` 为内联 Rhino；`console` 工具提供 `op=tail`，参数含 `lines`、`sinceId`、`scriptExecutionId`、`level`。`api_docs`/`mcp_docs` 未提供额外隐藏机制，能力确认以真实 schema 与只读 tail 实测为准。
+- **日志获取实测**：Phase 3.4.56 设备执行前，只读调用 `console op=tail lines=500 sinceId=0 scriptExecutionId=32 level=ALL` 成功返回 **20** 条既有执行日志；新诊断执行 `engines op=run waitForCompletion=true captureConsole=true maxConsoleLines=500 timeoutMs=90000` 同步返回 `status=finished, waited=true, durationMs=3832, consoleCount=24, consoleTruncated=false`；随后 tail `scriptExecutionId=33` 返回25条（含末尾trace运行结束行）。完整日志可用性在设备执行前已确认。
+
+### 63.3 执行前静态门禁（PASS）
+
+- **生产代码与基线**：`image.js`/`auto.js` 与基线 SHA-256 一致（七生产文件全部匹配，见63.6）。`ensureScreenCapture()` 为未授权时 require/调用生产 auto.js 一次、仅 auto 严格 true 且复查 GRANTED 才返回 true；`auto.js` 导出的授权流程含权限请求、worker状态机、弹窗消失确认与最终权限复查。
+- **诊断脚本静态扫描**：宿主脚本 `phase-3456-permission-gate-diagnostic.js`，5882 bytes，SHA-256=`eb6450ce4289f6deb172eca2bc8b5b0def2bac67f0443e4ba2b8f8fe7aaba8fe`，`node --check` 退出0；剥离注释/字符串后实际调用：`imageTools.ensureScreenCapture()` **1处**；`captureScreen()` 0、`images.save()` 0、`buttonTools.find()` 0、`buttonTools.click()` 0、`inputTools()` 0、OCR 0、ADB 0、循环关键字0；无自动重试/重复授权路径/生产写入模式。离线 Node vm mock（不碰设备）验证 ensure 返回 false/true 两分支均写出正确 result 且 ensure 调用恰好1次，通过。
+- **未使用上一轮后台立即返回方式**：本阶段采用同步 `waitForCompletion=true` 并直接取得完整控制台；脚本源码内联上传，不在设备创建临时脚本文件。
+
+### 63.4 唯一一次设备诊断执行（executionId 33）
+
+- **执行元数据**：`engines op=run` 同步执行内联脚本 `phase-3.4.56-screen-capture-permission-gate-diagnostic`，engine=`rhino`，workingDirectory=`/storage/emulated/0/botjs/mcp`，MCP返回 `status=finished, durationMs=3832, consoleCount=24, consoleTruncated=false`；宿主MCP请求耗时约4042ms。脚本内部记录开始/结束时间（UTC，见JSON `current_execution_33_result.timestamps`），`engineInfo.cwd=/storage/emulated/0/botjs/mcp`。
+- **门禁调用**：`permission.before.status=NOT_GRANTED`；调用 `imageTools.ensureScreenCapture()` **恰好1次**，`ensureReturn=true`，`ensureException=null`，`ensureDurationMs=3373`；`permission.after.status=GRANTED`，summary=`Options{width=-1, height=-1, orientation=0, density=320, async=false}`。脚本结果文件 `.p3456_tmp/result.json` 写入成功，status=`ENSURE_SCREEN_CAPTURE_RETURNED_TRUE`，completed=true。
+- **安全计数**：device executions=1；ensureScreenCaptureCalls=1；captureScreenCalls=0、imagesSaveCalls=0、buttonToolsFindCalls=0、buttonToolsClickCalls=0、inputToolsCalls=0、ocrCalls=0、adbCalls=0、gameInputCalls=0、gameLaunchOrSwitchCalls=0、productionFileWriteCalls=0、helperMutationCalls=0、retryOrSecondExecutionCalls=0。唯一输入行为是生产 auto.js 自动点击 Android 系统授权按钮 `立即开始`（日志 `[AUTO] 点击结果: true`），属任务允许的系统授权操作，不是游戏输入。
+
+#### 63.4.1 本次执行33完整日志（同步返回24条；[IMAGE]/[AUTO]/[P3456]全部保留）
+
+```text
+[2309] TRACE 开始运行[phase-3.4.56-screen-capture-permission-gate-diagnostic]
+[2310] DEBUG [P3456] START engineCwd=/storage/emulated/0/botjs/mcp engine=ScriptEngine@84ea00e{id=33,source='phase-3.4.56-screen-capture-permission-gate-diagnostic',cwd='/storage/emulated/0/botjs/mcp'}
+[2311] DEBUG [P3456] BEFORE_PERMISSION={"status":"NOT_GRANTED","summary":null,"error":null}
+[2312] DEBUG [IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次
+[2313] DEBUG [AUTO] 开始自动授权
+[2314] DEBUG [AUTO] 权限状态预检查: 未授权，进入自动授权流程
+[2315] DEBUG [AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）
+[2316] DEBUG [AUTO] 请求截屏权限
+[2317] DEBUG [AUTO] 找到授权按钮: 立即开始
+[2318] DEBUG [AUTO] 点击结果: true
+[2319] DEBUG [AUTO] worker 退出
+[2320] DEBUG [AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true
+[2321] DEBUG [AUTO] 子线程点击状态: true
+[2322] DEBUG [AUTO] 截屏权限请求成功
+[2323] DEBUG [AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2
+[2324] DEBUG [AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=1690
+[2325] DEBUG [AUTO] CONFIRM_QUERY: index=2, elapsedMs=1914, result=null, consecutiveNull=2, queryCostMs=42
+[2326] DEBUG [AUTO] 授权弹窗已消失确认: elapsedMs=1956, queries=2, consecutiveNull=2, requiredConsecutiveNull=2
+[2327] DEBUG [AUTO] 最终截图权限复查: 已授权且返回有效对象
+[2328] DEBUG [AUTO] 最终返回: true
+[2329] DEBUG [IMAGE] 截图权限门禁: 授权后复查通过
+[2330] DEBUG [P3456] ENSURE_RETURN=true exception=null durationMs=3373
+[2331] DEBUG [P3456] AFTER_PERMISSION={"status":"GRANTED","summary":"Options{width=-1, height=-1, orientation=0, density=320, async=false}","error":null}
+[2332] DEBUG [P3456] RESULT_WRITTEN path=/storage/emulated/0/botjs/mcp/.p3456_tmp/result.json status=ENSURE_SCREEN_CAPTURE_RETURNED_TRUE completed=true ensureReturn=true durationMs=3373
+```
+
+- `console op=tail scriptExecutionId=33` 额外包含末尾 trace `运行结束，用时3.427000秒`；核心日志与同步返回24条逐条一致。
+
+### 63.5 补充证据：只读恢复 Phase 3.4.55 exec32 完整日志与失败判定
+
+- **来源与性质**：为验证 MCP 日志能力，本阶段执行前只读查询 `console op=tail scriptExecutionId=32`，返回20条 Phase 3.4.55 既有日志（id 2289–2308）。这 **不是** Phase 3.4.56 的新设备执行，也不改变3.4.55当时归档的阻塞事实；它补齐了3.4.55因启动后立即返回未能保存的 `[AUTO]` 内部日志。
+- **完整日志**：
+
+```text
+[2289] TRACE 开始运行[phase-3.4.55-b-live-fresh-frame-readonly]
+[2290] DEBUG [IMAGE] 截图权限门禁: 未授权，调用 auto.js 一次
+[2291] DEBUG [AUTO] 开始自动授权
+[2292] DEBUG [AUTO] 权限状态预检查: 未授权，进入自动授权流程
+[2293] DEBUG [AUTO] 等待系统授权按钮（最多 20000ms，pollMs=100）
+[2294] DEBUG [AUTO] 请求截屏权限
+[2295] DEBUG [AUTO] 找到授权按钮: 立即开始
+[2296] DEBUG [AUTO] 点击结果: true
+[2297] DEBUG [AUTO] worker 退出
+[2298] DEBUG [AUTO] worker 已确认退出: cancelSet=true, joined=true, isAlive=false, phase=DONE, clickDone=true, workerFinished=true
+[2299] DEBUG [AUTO] 子线程点击状态: true
+[2300] DEBUG [AUTO] 截屏权限请求成功
+[2301] DEBUG [AUTO] 授权弹窗消失确认开始: maxWaitMs=3000, intervalMs=150, requiredConsecutiveNull=2
+[2302] DEBUG [AUTO] CONFIRM_QUERY: index=1, elapsedMs=0, result=null, consecutiveNull=1, queryCostMs=8305
+[2303] DEBUG [AUTO] ERROR: 授权弹窗消失确认超时: elapsedMs=8306, queries=1, consecutiveNull=1, finalReturn=false
+[2304] DEBUG [AUTO] 最终返回: false
+[2305] DEBUG [IMAGE] ERROR: auto.js 返回非 true: false
+[2306] DEBUG [P3455] STATUS=BLOCKED_SCREEN_CAPTURE_PERMISSION VERDICT=ENSURE_SCREEN_CAPTURE_RETURNED_FALSE_NO_CAPTURE_NO_FIND RESULT_WRITTEN=true FRAMES=0 CAPTURE_CALLS=0 FIND_CALLS=0
+[2307] DEBUG [P3455] STRUCTURED_RESULT={"phase":"3.4.55","name":"B_CANDIDATE_LIVE_DEVICE_FRESH_THREE_FRAME_READONLY_VALIDATION","status":"BLOCKED_SCREEN_CAPTURE_PERMISSION","finalStatus":"BLOCKED_SCREEN_CAPTURE_PERMISSION","validationVerdict":"ENSURE_SCREEN_CAPTURE_RETURNED_FALSE_NO_CAPTURE_NO_FIND","stopReason":"ensureScreenCapture returned false; before=NOT_GRANTED; after=GRANTED","engineAbi":"Bot.js Pro 1.0.5 / Rhino first-gen","executionMode":"LIVE_DEVICE_FRESH_CAPTURE_3_FRAMES_PRODUCTION_BUTTON_FIND_ONCE_EACH_NO_CLICK_NO_INPUT_NO_ADB_NO_OCR","timestamps":{"scriptStart":"2027-01-02T08:07:07.280Z","scriptEnd":"2027-01-02T08:07:16.793Z","scriptStartUnixMs":1798877227280,"scriptEndUnixMs":1798877236793},"paths":{"workspace":"/storage/emulated/0/botjs/mcp","tmpDir":"/storage/emulated/0/botjs/mcp/.p3455_tmp","frame1Png":"/storage/emulated/0/botjs/mcp/.p3455_tmp/frame1.png","frame2Png":"/storage/emulated/0/botjs/mcp/.p3455_tmp/frame2.png","frame3Png":"/storage/emulated/0/botjs/mcp/.p3455_tmp/frame3.png","visualGateTxt":"/storage/emulated/0/botjs/mcp/.p3455_tmp/visual-gate.txt","resultJson":"/storage/emulated/0/botjs/mcp/.p3455_tmp/result.json","resultJsonTmp":"/storage/emulated/0/botjs/mcp/.p3455_tmp/result.tmp"},"helper":{"raw":"\"#ffffff\",[[8,-1,\"#ffffff\"],[7,-6,\"#ffffff\"],[8,2,\"#ffffff\"],[-3,0,\"#ffffff\"],[11,-2,\"#ffffff\"]],{region:[540,155,150,40],threshold:[10]}","expectedSha256":"9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60","sha256Before":"9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60","sha256After":"9757611c1a9c058271504063c29e17952a4bf9bc43f4999c5742071f46599f60","unchanged":true,"parsedConfig":{"firstColor":"#ffffff","colors":[[8,-1,"#ffffff"],[7,-6,"#ffffff"],[8,2,"#ffffff"],[-3,0,"#ffffff"],[11,-2,"#ffffff"]],"region":[540,155,150,40],"threshold":10,"meta":{"format":"autojs"}},"parsedConfigMatchesExpected":true,"parseError":null},"modules":{"buttonModuleLoaded":true,"imageModuleLoaded":true,"loadMethod":"relative_workspace","requireErrors":[],"buttonFindType":"function","ensureScreenCaptureType":"function","parseHelperFormatType":"function","captureScreenType":"function","imagesSaveType":"function"},"staticRuntimeGatePassed":true,"permission":{"before":{"status":"NOT_GRANTED","summary":null,"error":null},"ensureScreenCaptureAttempted":true,"ensureReturn":false,"ensureException":null,"after":{"status":"GRANTED","summary":"Options{width=-1, height=-1, orientation=0, density=320, async=false}","error":null},"autoJsHandledByProduction":true,"systemAuthButtonClickObservedInConsole":null,"note":"ensureScreenCapture为生产现有权限门禁；若未授权由生产auto.js自动识别并点击系统授权按钮，不是游戏输入。"},"visualGate":{"frame1SavedBeforeGate":null,"gatePath":"/storage/emulated/0/botjs/mcp/.p3455_tmp/visual-gate.txt","gateWaitStartedAt":null,"gateWaitStartedUnixMs":null,"gateWaitTimeoutMs":90000,"gatePollIntervalMs":250,"gateFileSeen":null,"gateDecisionText":null,"gateWaitEndedAt":null,"gateWaitDurationMs":null,"gateTimeout":null,"note":"宿主导入frame1.png目视确认此前验证过的目标状态后才写TARGET_CONFIRMED；否则写STOP_NOT_TARGET。"},"frames":[],"summary":{"expectedCaptures":3,"actualCaptureScreenCalls":0,"expectedFinds":3,"actualButtonToolsFindCalls":0,"framesCaptured":0,"framesSaved":0,"framesMatchedExpected":0,"foundTrueCount":0,"foundAt611_176ClickedFalseCount":0,"clickedTrueCount":0,"frame2ToFrame3CaptureGapMs":null,"allThreeMatched":false},"counts":{"tempInlineScriptExecutions":1,"ensureScreenCaptureCalls":1,"captureScreenCalls":0,"imagesSaveCalls":0,"buttonToolsFindCalls":0,"buttonToolsFindReturns":0,"buttonToolsFindExceptions":0,"buttonToolsClickCalls":0,"inputToolsCalls":0,"ocrCalls":0,"adbCalls":0,"gameInputCalls":0,"gameLaunchOrSwitchCalls":0,"productionFileWriteCalls":0,"helperMutationCalls":0,"historyPngReadCalls":0,"captureScreenImageRecycleCalls":0,"unexpectedClickedTrue":0,"retryOrResupplementCalls":0},"errors":[],"resultFileWritten":true,"resultWriteError":null}
+[2308] TRACE 
+------------
+[phase-3.4.55-b-live-fresh-frame-readonly]运行结束，用时9.642000秒
+```
+
+- **失败分支证据链**：exec32 的 `[AUTO] 截屏权限请求成功`、`子线程点击状态: true`、worker退出确认全部成功；失败只发生在 `waitForAuthDialogGone()`：查询1 `queryCostMs=8305`，导致返回时 `elapsedMs=8306 > maxWaitMs=3000`，仅获得 `consecutiveNull=1`（要求2），直接记录 `授权弹窗消失确认超时 ... finalReturn=false`。随后 image.js `auto.js 返回非 true: false`，`ensureScreenCapture()` 返回false。按任务书失败原因分类，归入 **授权弹窗消失确认超时**。
+- **对照**：exec33 同一确认流程两次查询耗时1690ms/42ms、1956ms内得到2次null，因此通过；说明差异来自无障碍查询耗时波动与3000ms确认预算的交互。未对慢查询的根因做进一步设备测量，也未修改生产代码。
+
+### 63.6 清理、生产文件哈希与归档范围
+
+- **清理**：设备 `.p3456_tmp` 内仅有 `result.json`；MCP `files.delete recursive=true` 返回 `deleted=true`；随后 `files.stat` 返回 `exists=false`；`engines op=list` 返回 `count=0, executions=[]`。未创建设备临时脚本文件；未触碰历史PNG/游戏/生产文件。
+- **七个生产文件执行/归档前后SHA-256**（全部与基线一致，Git Blob SHA预期复核由ChatGPT独立执行）：
+
+  - `main.js`：前 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 后 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad` / 一致 `true`
+  - `app.js`：前 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 后 `b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38` / 一致 `true`
+  - `auto.js`：前 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 后 `4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b` / 一致 `true`
+  - `image.js`：前 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 后 `dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04` / 一致 `true`
+  - `button.js`：前 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 后 `3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079` / 一致 `true`
+  - `input.js`：前 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 后 `1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8` / 一致 `true`
+  - `ocr.js`：前 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 后 `5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42` / 一致 `true`
+- **归档范围**：仅追加本报告第63节，并在证据 JSON 新增 key `phase_3456_screen_capture_permission_gate_failure_diagnostic`、更新顶层 revision 元数据至 `3.4.56`；旧50个 `phase_*` 对象逐字段不变 → 新增第51个对象；七生产文件未改；未提交临时脚本、临时日志副本、设备结果原始文件、mock脚本、统计文件或ZIP。JSON包含MCP能力核查、静态门禁、exec33完整结果与24/25条日志、exec32只读恢复的20条补充日志、根因分析、安全计数、清理验证、生产SHA与旧对象完整性校验。
+- **结论边界**：本阶段只诊断授权门禁失败原因，未执行 `captureScreen()`/`buttonTools.find()`，不构成B Helper真实设备新鲜画面验证或生产可靠性结论；生产 auto.js 未修改，3000ms确认预算在无障碍查询慢时失败的风险仍在，等待 ChatGPT 独立复核并裁定下一步。
+- **GitHub 证据提交 SHA**：`__EVIDENCE_COMMIT_SHA__`；Compare：`__COMPARE_URL__`；Compare 回填提交只补录本行，不改生产/JSON/报告正文，最终 HEAD 以仓库最新提交为准。
