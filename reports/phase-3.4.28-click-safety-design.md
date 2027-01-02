@@ -1,13 +1,11 @@
-# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.29 正式 G8 单次真实点击成功：G0–G7 全通过，G8 inputTools(358,928) 返回 true，G9 只读观察完成，界面已从登录页转为“连接游戏中”加载界面，设备/本地 main.js 已恢复锁定 false）
+# Phase 3.4.28 — 进入游戏按钮单次点击前安全门禁设计（当前 Phase 3.4.30 只读观察完成：正式点击后已稳定进入游戏内“放置奖励”弹窗，60 秒前后界面一致；零输入零点击，设备七文件未变且 main.js 锁定 false）
 
-- **当前阶段**：Phase 3.4.29 正式 G8 单次真实点击 + G9 只读观察端到端验证。
-- **当前基线 HEAD**：`8c8359ab8e10bb52e6269d2acb0c4bfb5dc796c1`；最终 HEAD 为本次交付提交。
-- **当前阶段状态**：`FORMAL_G8_SINGLE_CLICK_RETURNED_TRUE_G9_READONLY_OBSERVED_UI_TRANSITION_CONFIRMED_AUTH_RESTORED_FALSE`。
-- **执行前门禁**：设备端七文件 SHA-256 全部匹配锁定基线；临时仅将 `main.js` 的 `REAL_CLICK_ONCE_AUTHORIZED=false` 改为 true（临时 SHA-256 `5a054a49f344a4caaf2750548c3cf0c8a54f9576c8a0c5da7a15dc91ac322bf4`）；`PREFLIGHT_ONLY=true`、`inputTools(`=1；设备端临时哈希一致后才执行。
-- **唯一一次执行**：MCP `run_file` 恰好 1 次，executionId=4、durationMs=41614、status=finished、无异常；G0–G7 全部通过，G4 `found=true, clicked=false, x=358, y=928`；G5 OCR 唯一精确“进入游戏”；G6 释放正常；G7 包名复核通过；G8 唯一一次 `inputTools(358,928)` 返回 `true`；G9 固定等待 5000ms 后只读截图 `CAPTURED_ONCE_NOT_RECYCLED size=720x1280`，postPackage=`com.ninestudio.qycs.cn`。零重试、零补点、无第二次输入。
-- **界面效果确认**：点击前 ADB 截图 `p3429/before-click.png` 为登录页绿色“进入游戏”；点击后 ADB 截图 `p3429/after-click.png` 登录按钮消失，底部出现加载进度条及“连接游戏中,1100......”文字，确认已离开登录页进入游戏连接/加载状态。
-- **安全锁恢复**：执行后立即恢复本地与设备端 `main.js` 为默认锁定版本，双方 SHA-256 均为 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`，`REAL_CLICK_ONCE_AUTHORIZED=false`，`PREFLIGHT_ONLY=true`。
-- **历史记录保留**：未修改任何生产代码作为最终交付，仅报告与 JSON 记录本阶段。
+- **当前阶段**：Phase 3.4.30 登录后加载完成状态只读确认。
+- **当前基线 HEAD**：`b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e`；最终 HEAD 为本次交付提交。
+- **当前阶段状态**：`POST_LOGIN_STATE_CONFIRMED_STABLE_IN_GAME_REWARD_DIALOG_ZERO_INPUT_LOCKED`。
+- **修改文件（仅 2 个既有文件）**：`reports/phase-3.4.28-click-safety-design.md`、`evidence/phase-3.4.28-click-safety-design.json`；未改生产代码，无新增/ZIP。
+- **只读观察**：`run_file`=0、游戏输入=0、点击=0、重试=0；被动等待 60 秒；前后 topActivity 均为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`；当前已稳定进入游戏内“放置奖励”弹窗（收集24分钟，含“获得额外奖励/确定”按钮），不是登录页也不是加载中。
+- **安全锁**：设备七文件 SHA-256 均未变化；`main.js` 保持 `REAL_CLICK_ONCE_AUTHORIZED=false`（1 处）、`=true` 0 处、`PREFLIGHT_ONLY=true` 1 处。
 ---
 
 ## 1. 设计目标与硬边界
@@ -2396,3 +2394,27 @@ Phase 3.4.28.13 静态实现完成，默认预检锁定不变，一次性真实�
 - **恢复动作**：无论结果如何，执行结束后立即在本地恢复 `main.js` 为 `REAL_CLICK_ONCE_AUTHORIZED=false` 并覆盖设备端 `/storage/emulated/0/botjs/mcp/main.js`。
 - **核对**：本地与设备端 main.js SHA-256 均为 `2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad`，与锁定基线完全一致；`REAL_CLICK_ONCE_AUTHORIZED=false`、`PREFLIGHT_ONLY=true`、无其他 true 授权赋值。
 - **最终交付**：仅报告与 JSON 发生变化；未改七个生产文件，无新增/ZIP；执行次数=1，G8=1，重试=0，补点=0。
+
+---
+
+## 32. Phase 3.4.30 登录后加载完成状态只读确认（已稳定进入游戏内“放置奖励”弹窗，零输入）
+
+### 32.1 只读观察结果
+
+- **基线 HEAD**：`b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e`。
+- **操作**：仅 ADB 只读获取当前前台 package/activity、ADB 只读截图 `p3430/before-observation.png`；被动等待 60 秒；再次只读获取 package/activity 与截图 `p3430/after-observation.png`；核对设备端七文件 SHA-256 与 main.js 锁定状态。未运行 `engines.run_file`、未启动/停止游戏、未清数据、未使用 ADB input、无任何游戏输入。
+- **前后 topActivity**：均为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`。
+- **截图尺寸**：720×1280；被动等待时长 60 秒。
+- **点击后状态**：Phase 3.4.29 点击“进入游戏”后已稳定进入游戏内界面，当前停留在“放置奖励”弹窗（收集 24 分钟，金币 4.75A，2 件物品，底部“获得额外奖励”“确定”按钮）。
+- **60 秒后状态**：仍为同一“放置奖励”弹窗，金币/物品/布局一致，界面稳定无明显变化；不是登录页，也不是加载中。
+- **截图对比**：平均绝对 RGB 差 `1.477`；差值>20 像素比例 `0.0487`；`identical=false`。
+
+### 32.2 安全锁与计数
+
+- 设备端 7 文件 SHA-256 全部与基线一致（main.js `2b17f196...`、app.js `b5a9c3b4...`、auto/image/button/input/ocr 均未变）。
+- 设备端 main.js：`REAL_CLICK_ONCE_AUTHORIZED=false` 1 处、`=true` 0 处；`PREFLIGHT_ONLY=true` 1 处、`=false` 0 处。
+- `run_file`=0、游戏输入=0、点击=0、重试=0。
+
+### 32.3 结论
+
+Phase 3.4.29 正式单次点击后游戏已离开登录页并加载完成，稳定进入游戏内“放置奖励”弹窗；本阶段只读确认完成，未推进任何游戏操作。等待下一步最小功能验证任务书（例如针对“放置奖励”弹窗的 OCR/多点找色验证）。

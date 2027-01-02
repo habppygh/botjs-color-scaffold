@@ -1,16 +1,16 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.29",
-  "revision_name": "正式 G8 单次真实点击 + G9 只读观察端到端验证（成功进入连接加载界面，锁已恢复）",
-  "previous_revision": "3.4.28.14.2.2",
-  "previous_revision_name": "登录页零点击 G0–G7 复验",
+  "revision": "3.4.30",
+  "revision_name": "登录后加载完成状态只读确认（已进入稳定游戏内“放置奖励”弹窗，零输入）",
+  "previous_revision": "3.4.29",
+  "previous_revision_name": "正式 G8 单次点击 + G9 只读观察",
   "previous_status": "PASS",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
-  "status": "FORMAL_G8_SINGLE_CLICK_RETURNED_TRUE_G9_READONLY_OBSERVED_UI_TRANSITION_CONFIRMED_AUTH_RESTORED_FALSE",
+  "status": "POST_LOGIN_STATE_CONFIRMED_STABLE_IN_GAME_REWARD_DIALOG_ZERO_INPUT_LOCKED",
   "verdict_scope": "PREFLIGHT_ONLY_STATIC_IMPLEMENTATION_REAL_CLICK_PROHIBITED_PENDING_CHATGPT_REVIEW",
   "baseline": {
-    "head": "8c8359ab8e10bb52e6269d2acb0c4bfb5dc796c1",
-    "note": "Phase 3.4.28.14.2.2 PASS 基线；本阶段按 ChatGPT Phase 3.4.29 正式授权执行一次 G8 单次点击 + G9 只读观察，执行后已恢复设备端与本地 main.js 默认锁定 false"
+    "head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
+    "note": "Phase 3.4.29 PASS 基线；本阶段仅 ADB 只读观察 60 秒前后状态，不运行任何脚本、不输入、不修改生产代码"
   },
   "scope": {
     "device_script_executed": true,
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T11:46:00+08:00",
+  "generated_at": "2027-01-02T11:49:00+08:00",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -4601,5 +4601,77 @@
     },
     "historical_evidence_preserved": true,
     "note": "正式授权下 G0–G7 全部通过，G8 恰好调用一次 inputTools(358,928) 返回 true，G9 固定等待 5000ms 后只读观察完成；执行后已立即恢复设备端与本地 main.js 锁定 false 并核对 SHA-256。"
+  },
+  "phase_3430_readonly_post_login_state_observation": {
+    "phase": "3.4.30",
+    "name": "登录后加载完成状态只读确认",
+    "status": "POST_LOGIN_STATE_CONFIRMED_STABLE_IN_GAME_REWARD_DIALOG_ZERO_INPUT_LOCKED",
+    "baseline_head": "b2e255b0e5fef08fe5090ff8f3dbab3b4b2c8f6e",
+    "observation": {
+      "run_file_count": 0,
+      "game_input_count": 0,
+      "game_click_count": 0,
+      "retry_count": 0,
+      "adb_input_used": false,
+      "wait_seconds": 60,
+      "wait_mode": "被动等待，无任何操作",
+      "before": {
+        "top_activity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+        "workspace": "p3430/before-observation.png",
+        "size": [
+          720,
+          1280
+        ],
+        "visual": "已进入游戏内界面，覆盖“放置奖励”弹窗（收集24分钟，奖励含金币4.75A及2件物品，底部“获得额外奖励”“确定”按钮）"
+      },
+      "after": {
+        "top_activity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+        "workspace": "p3430/after-observation.png",
+        "size": [
+          720,
+          1280
+        ],
+        "visual": "60秒后仍为同一游戏内“放置奖励”弹窗，界面稳定无明显变化，金币/物品/布局一致"
+      },
+      "comparison": {
+        "before_workspace": "p3430/before-observation.png",
+        "after_workspace": "p3430/after-observation.png",
+        "size": [
+          720,
+          1280
+        ],
+        "mean_abs_diff_rgb": 1.477,
+        "changed_ratio_threshold20": 0.0487,
+        "identical": false,
+        "before_visual": "已进入游戏内界面，覆盖“放置奖励”弹窗（收集24分钟，奖励含金币4.75A及2件物品，底部“获得额外奖励”“确定”按钮）",
+        "after_visual": "60秒后仍为同一游戏内“放置奖励”弹窗，界面稳定无明显变化，金币/物品/布局一致",
+        "conclusion": "Phase 3.4.29 点击“进入游戏”后已稳定进入游戏内界面，当前停留在“放置奖励”弹窗；不是登录页也不是加载中"
+      },
+      "stable_game_ui_reached": true,
+      "login_page": false,
+      "loading_state": false,
+      "current_ui": "游戏内“放置奖励”弹窗（收集24分钟奖励，含获得额外奖励/确定按钮）"
+    },
+    "safety_lock_check": {
+      "device_main_js_sha256": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+      "lock_check": {
+        "false": 1,
+        "true": 0,
+        "preflightTrue": 1,
+        "preflightFalse": 0
+      },
+      "seven_files_hashes": {
+        "main.js": "2b17f196ac7a8308ecd8fd105776d57ac9e82a138f2d1c93807c5a0bc96f2bad",
+        "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+        "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "button.js": "3de4a094a34384f0e291517a75f8466a383badae480f3226d66aa158feb50079",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      },
+      "all_seven_unchanged": true
+    },
+    "historical_evidence_preserved": true,
+    "note": "只读观察完成：Phase 3.4.29 点击后游戏已稳定进入游戏内界面并停留在“放置奖励”弹窗；run_file=0、游戏输入=0、点击=0、重试=0；设备七文件未变且 main.js 保持默认锁定 false。"
   }
 }
