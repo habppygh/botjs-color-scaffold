@@ -1,0 +1,64 @@
+{
+  "executionId": 7,
+  "scriptExecutionId": 7,
+  "name": "phase-3.4.77-confirm-once",
+  "engine": "rhino",
+  "workingDirectory": "/storage/emulated/0/botjs/mcp",
+  "status": "finished",
+  "waited": true,
+  "waitMs": 30000,
+  "durationMs": 1012,
+  "resultReported": false,
+  "console": [
+    {
+      "id": 292,
+      "time": 1798905543116,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "开始运行[phase-3.4.77-confirm-once]",
+      "thread": "Script-7 Main [phase-3.4.77-confirm-once]",
+      "threadName": "Script-7 Main [phase-3.4.77-confirm-once]",
+      "source": "phase-3.4.77-confirm-once",
+      "sourceName": "phase-3.4.77-confirm-once",
+      "scriptExecutionId": 7
+    },
+    {
+      "id": 293,
+      "time": 1798905543168,
+      "level": "debug",
+      "levelName": "DEBUG",
+      "text": "[INPUT] 点击坐标: (359, 1036)",
+      "thread": "Script-7 Main [phase-3.4.77-confirm-once]",
+      "threadName": "Script-7 Main [phase-3.4.77-confirm-once]",
+      "source": "phase-3.4.77-confirm-once",
+      "sourceName": "phase-3.4.77-confirm-once",
+      "scriptExecutionId": 7
+    },
+    {
+      "id": 294,
+      "time": 1798905543323,
+      "level": "debug",
+      "levelName": "DEBUG",
+      "text": "[INPUT] 点击结果: true",
+      "thread": "Script-7 Main [phase-3.4.77-confirm-once]",
+      "threadName": "Script-7 Main [phase-3.4.77-confirm-once]",
+      "source": "phase-3.4.77-confirm-once",
+      "sourceName": "phase-3.4.77-confirm-once",
+      "scriptExecutionId": 7
+    },
+    {
+      "id": 295,
+      "time": 1798905543326,
+      "level": "debug",
+      "levelName": "DEBUG",
+      "text": "[P3477_RESULT] {\"phase\":\"3.4.77\",\"transport\":\"MCP engines op=run inline Rhino\",\"targetPackage\":\"com.ninestudio.qycs.cn\",\"clickX\":359,\"clickY\":1036,\"startedAt\":\"2027-01-02T15:59:03.122Z\",\"endedAt\":\"2027-01-02T15:59:03.324Z\",\"packageBefore\":\"com.ninestudio.qycs.cn\",\"inputModulePath\":\"/storage/emulated/0/botjs/mcp/input.js\",\"inputCallCount\":1,\"clickInvocationCount\":1,\"clickReturn\":true,\"clickError\":null,\"status\":\"CLICK_ONCE_RETURNED_TRUE\",\"requireErrors\":[]}",
+      "thread": "Script-7 Main [phase-3.4.77-confirm-once]",
+      "threadName": "Script-7 Main [phase-3.4.77-confirm-once]",
+      "source": "phase-3.4.77-confirm-once",
+      "sourceName": "phase-3.4.77-confirm-once",
+      "scriptExecutionId": 7
+    }
+  ],
+  "consoleCount": 4,
+  "consoleTruncated": false
+}

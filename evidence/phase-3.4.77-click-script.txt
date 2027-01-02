@@ -1,0 +1,69 @@
+(function () {
+    let targetPackage = "com.ninestudio.qycs.cn";
+    let clickX = 359;
+    let clickY = 1036;
+    let out = {
+        phase: "3.4.77",
+        transport: "MCP engines op=run inline Rhino",
+        targetPackage: targetPackage,
+        clickX: clickX,
+        clickY: clickY,
+        startedAt: new Date().toISOString(),
+        endedAt: null,
+        packageBefore: null,
+        inputModulePath: null,
+        inputCallCount: 0,
+        clickInvocationCount: 0,
+        clickReturn: null,
+        clickError: null,
+        status: "STARTED"
+    };
+    try {
+        let pkg = currentPackage();
+        out.packageBefore = pkg;
+        if (pkg !== targetPackage) {
+            out.status = "PACKAGE_MISMATCH_NO_CLICK";
+        } else {
+            let inputTools = null;
+            let requireErrors = [];
+            let candidates = ["/storage/emulated/0/botjs/mcp/input.js", "input.js", "./input.js"];
+            for (let i = 0; i < candidates.length; i++) {
+                if (inputTools == null) {
+                    try {
+                        let loaded = require(candidates[i]);
+                        if (typeof loaded === "function") {
+                            inputTools = loaded;
+                            out.inputModulePath = candidates[i];
+                        }
+                    } catch (eReq) {
+                        requireErrors.push(candidates[i] + ": " + String(eReq));
+                    }
+                }
+            }
+            out.requireErrors = requireErrors;
+            if (inputTools == null) {
+                out.status = "INPUT_MODULE_NOT_AVAILABLE_NO_CLICK";
+            } else {
+                out.inputCallCount = 1;
+                out.clickInvocationCount = 1;
+                try {
+                    out.clickReturn = inputTools(clickX, clickY);
+                    if (out.clickReturn === true) {
+                        out.status = "CLICK_ONCE_RETURNED_TRUE";
+                    } else {
+                        out.status = "CLICK_ONCE_RETURNED_NON_TRUE";
+                    }
+                } catch (eClick) {
+                    out.clickError = String(eClick);
+                    out.status = "CLICK_ONCE_THREW";
+                }
+            }
+        }
+    } catch (eOuter) {
+        out.outerError = String(eOuter);
+        out.status = "SCRIPT_ERROR";
+    }
+    out.endedAt = new Date().toISOString();
+    log("[P3477_RESULT] " + JSON.stringify(out));
+    return out;
+})();

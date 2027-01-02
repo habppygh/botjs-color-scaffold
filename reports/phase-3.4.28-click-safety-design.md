@@ -7067,3 +7067,74 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - 证据 JSON：revision `3.4.76`，新增 `phase_3476_current_settlement_readonly_verification`；旧 69 个阶段对象逐字段不变（校验 `oldPhases=69 changed=0 newPhaseKeys=70`）。
 - **GitHub 归档提交 SHA**：`4d07c9a26c8425e198251a600788d104fb48a566`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/fd7dcb7be43e8b081762617e6c35222193853566...4d07c9a26c8425e198251a600788d104fb48a566。
 - 结论：**Phase 3.4.76 只读核验完成：设备仍处「收到了奖励」结算画面（71.28A、10 件物品、底部「确定」可见），设备端三文件哈希未变且未部署 Phase 3.4.75 新 `flow-core.js`；0 真实输入。等待 ChatGPT 独立复核并下发 Phase 3.4.77「确定」单次受控点击任务书。**
+
+## 83. Phase 3.4.77 — 当前结算画面「确定」单次受控点击（PASS，真实游戏输入 1 次，已返回放置奖励弹窗起始界面）
+
+### 83.1 任务依据与授权边界
+
+- ChatGPT 对 Phase 3.4.76 独立复核 **PASS**，并下发 Phase 3.4.77 任务书：仅授权对当前结算画面底部绿色「确定」按钮执行**最多一次**受控点击；不得点击第二次、不得点击其他任何游戏按钮、不得执行 `adb shell input`、不得运行 `main.js`/`resume.js`/`flow-core.js`、不得部署任何 JS 文件、不得申请截图权限、不得创建新的 MCP 配对客户端。点击后只读观察，确认返回预期界面即停。
+- 基线 HEAD：`d4d9768cd9bd99667fb8390ca7da62241a267a5d`；本阶段未修改任何生产代码或测试文件（仅归档报告、README、证据 JSON 和证据文件）。
+
+### 83.2 点击前只读复核（全部通过后才调用唯一一次输入）
+
+| 检查项 | 结果 |
+|---|---|
+| `adb devices` | `127.0.0.1:16384	device` |
+| 前台 Activity | `topResumedActivity=ActivityRecord{3c7e683 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t425}` |
+| 点击前最新 ADB 截图 | `evidence/phase-3.4.77-pre-click-adb.png`，尺寸 **720×1280**，530764 bytes，SHA-256 `02dc14ab8ebf89d1813338b4a291935786ce6b0b12ea9c0dccc5654a6c55f90b` |
+| 人工目视确认画面 | 显示「收到了奖励」、结算金额 **71.28A**、10 件奖励物品（铁镐×6、鸡腿×5、弩×5、斧头×10、木棒×4、小刀×3、巨剑×3、法杖×5、锤子×5、叉子×4）、底部绿色「确定」按钮清晰可见；无配对弹窗、系统弹窗或其他遮挡覆盖按钮 |
+| 「确定」绿色填充实测边界 | 像素条件 `g>=180 && g-r>=40 && g-b>=60` 在 x∈[150,570)、y∈[930,1130) 扫描：绿色填充像素 12162 个，bbox 左上 `(256,999)`、右下 `(463,1073)`（含端点），按钮内部中心坐标 **`(359,1036)`**；详见 `evidence/phase-3.4.77-button-measure.txt` |
+| 设备端文件哈希（点击前） | `input.js=1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8`；`flow-core.js=bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09`（仍为 Phase 3.4.74 版本，未部署新 `flow-core.js`）；`resume.js=51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2`；`main.js=813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf` |
+
+### 83.3 唯一一次真实输入（通过项目现有 `input.js`，内联 Rhino，无 JS 文件部署）
+
+- 传输方式：`MCP engines op=run` 内联第一代 Rhino；name=`phase-3.4.77-confirm-once`；engine=`rhino`；workingDirectory=`/storage/emulated/0/botjs/mcp`；executionId=`7`、scriptExecutionId=`7`；`status=finished`、`durationMs=1012`、`consoleCount=4`、`consoleTruncated=false`、`isError=false`。**未调用 `run_file`，未向设备部署任何 JS 文件**；执行脚本全文作为证据保存为 `evidence/phase-3.4.77-click-script.txt`（属于仓库归档文本证据，不是设备部署）。
+- 脚本只做必要的前置包名检查、一次输入调用和结果记录：`currentPackage()` 返回 `com.ninestudio.qycs.cn`，加载已核验哈希的设备端项目模块 `/storage/emulated/0/botjs/mcp/input.js`，调用 `inputTools(359, 1036)` **恰好一次**；`inputCallCount=1`、`clickInvocationCount=1`、`clickReturn=true`、`clickError=null`、`requireErrors=[]`、`status=CLICK_ONCE_RETURNED_TRUE`。
+- MCP 原始控制台记录（`evidence/phase-3.4.77-mcp-run-raw.txt`、`phase-3.4.77-mcp-run-structured.json`、`phase-3.4.77-mcp-run-content.txt`）：
+  - `[INPUT] 点击坐标: (359, 1036)`（一次）
+  - `[INPUT] 点击结果: true`（一次）
+  - `[P3477_RESULT]` JSON：`packageBefore=com.ninestudio.qycs.cn`、`inputModulePath=/storage/emulated/0/botjs/mcp/input.js`、`inputCallCount=1`、`clickInvocationCount=1`、`clickReturn=true`、`clickError=null`、`status=CLICK_ONCE_RETURNED_TRUE`
+- 时间（UTC）：点击脚本 startedAt `2027-01-02T15:59:03.122Z`，endedAt `2027-01-02T15:59:03.324Z`；input.js 日志时间 `1798905543168`（点击坐标）至 `1798905543323`（点击结果 true），底层 `click(359,1036)` 同步返回 `true`（约 155ms，未出现阻塞/超时）。
+- 点击预算：**真实游戏输入 1 次**（上限 1）、`input.js` 调用 1 次（上限 1）、官方第一代 `click(x,y)` 调用 1 次（上限 1）、重试 0、补点 0、第二次点击 0。未继续执行任何 MCP 点击调用。
+
+### 83.4 点击后只读观察（无任何后续输入）
+
+- 点击后第 1 次 ADB 截图：`evidence/phase-3.4.77-after-click-1s.png`，捕获 UTC `2027-01-02T15:59:04.433Z`（距脚本 endedAt 约 **1109ms**），357772 bytes，SHA-256 `cb21da56cf957315c05479637160525fca8f3525c5dc62acacad49e4c9dab970`。在该次 MCP 返回解析后立即采集，实际早于任务书建议的 2 秒；如实记录实际 elapsed=1109ms，不伪造成 2 秒整。
+- 点击后第 2 次（≥2 秒观察窗口）ADB 截图：`evidence/phase-3.4.77-after-click-observed.png`，捕获 UTC `2027-01-02T15:59:29.512Z`（距脚本 endedAt 约 **26188ms**），345062 bytes，SHA-256 `a3561a97d9f08592fdf78df8fa2e9ce5559ead691317bb4cbe1b700d10464a33`。因工具调用间隔长于 1 秒，未做每秒轮询；两张截图画面一致，无需继续轮询。
+- 点击后最终状态只读截图：`evidence/phase-3.4.77-final-state.png`，346359 bytes，SHA-256 `25ef8f76eaf2cd4dc167fb87e9c3fcfd4225727856893dc84c728f6e7713a1d0`；画面仍为同一「放置奖励」弹窗，无变化。
+- 目视确认（第 1 张点击后截图已显示，第 2 张与最终截图重复确认）：
+  - 「收到了奖励」结算弹窗已消失，底部原「确定」按钮不再存在；
+  - 返回游戏正常主界面（背景可见「普通 1-3」「点击挑战」「任务3 强化生命(1/5)」、生命 102、攻击力 168.55、强化 7 等主界面 HUD），其上显示**「放置奖励」弹窗**：标题「放置奖励」、「收集45分钟」、金币 **8.91A**、速率 180/m、5 件物品（数量依次 1、2、1、1、1）、底部左侧灰色「30分钟 下次额外领奖」与右侧绿色「确定」；
+  - 未点击「放置奖励」弹窗的任何按钮；无未知画面/无系统弹窗/无配对弹窗。
+- 前台 Activity（点击后及最终）：`topResumedActivity=ActivityRecord{3c7e683 u0 com.ninestudio.qycs.cn/com.cocos.game.AppActivity t425}`，全程未变。
+- MCP `engines op=list`（点击后）：`isError=false`、`structuredContent={"count":0,"executions":[]}`，无残留运行中引擎（`evidence/phase-3.4.77-mcp-engines-list-after.json`）。
+- 设备端文件哈希（点击后）：与点击前逐字节一致；`input.js=1f6ba564...b52d8`、`flow-core.js=bf23bec3...1923d09`、`resume.js=51d40e65...4d3fff2`、`main.js=813199ea...31fdf`；未部署修改。`adb devices` 前后均为 `127.0.0.1:16384 device`。
+- 任务书计数核对：真实游戏输入 **1/1**；`input.js` 调用 **1/1**；第一代 `click(x,y)` **1/1**；`adb shell input` **0**；`main.js`/`resume.js`/`flow-core.js` 业务运行 **0**；代码部署 **0**；第二次点击/补点/重试 **0**；截图权限申请 **0**；新 MCP 配对客户端 **0**（所有 MCP 调用均使用既有已配对 `verify-agent`）。
+
+### 83.5 证据清单与哈希
+
+| 文件 | 大小(bytes) | SHA-256 |
+|---|---:|---|
+| `evidence/phase-3.4.77-adb-devices-before.txt` | 52 | `aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3` |
+| `evidence/phase-3.4.77-adb-devices-after.txt` | 52 | `aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3` |
+| `evidence/phase-3.4.77-foreground-before.txt` | 110 | `6410725fcda0aa8c3dae4a6b7875d71a8ea4ef409222f871ad3574f2b4094c1f` |
+| `evidence/phase-3.4.77-foreground-after.txt` | 110 | `6410725fcda0aa8c3dae4a6b7875d71a8ea4ef409222f871ad3574f2b4094c1f` |
+| `evidence/phase-3.4.77-device-hashes-before.txt` | 428 | `bb677e3ea027b6c02392f353e5fd13d80ac6241ba7321eb2954fec2aa0b6b27d` |
+| `evidence/phase-3.4.77-device-hashes-after.txt` | 428 | `bb677e3ea027b6c02392f353e5fd13d80ac6241ba7321eb2954fec2aa0b6b27d` |
+| `evidence/phase-3.4.77-pre-click-adb.png` | 530764 | `02dc14ab8ebf89d1813338b4a291935786ce6b0b12ea9c0dccc5654a6c55f90b` |
+| `evidence/phase-3.4.77-after-click-1s.png` | 357772 | `cb21da56cf957315c05479637160525fca8f3525c5dc62acacad49e4c9dab970` |
+| `evidence/phase-3.4.77-after-click-observed.png` | 345062 | `a3561a97d9f08592fdf78df8fa2e9ce5559ead691317bb4cbe1b700d10464a33` |
+| `evidence/phase-3.4.77-final-state.png` | 346359 | `25ef8f76eaf2cd4dc167fb87e9c3fcfd4225727856893dc84c728f6e7713a1d0` |
+| `evidence/phase-3.4.77-button-measure.txt` | 72 | `a02e3e84a21dfc0e6bfe4e3bdba210d986d0b93cfc09c74736825eeb7f49e420` |
+| `evidence/phase-3.4.77-click-script.txt` | 2472 | `2e7d92192774a9176d5b718775d844e1820e60a3da3bf7d2eed78b711ef5a311` |
+| `evidence/phase-3.4.77-mcp-run-raw.txt` | 4488 | `f00b4ccee07edec2469b0e4be007f7b949fad32aea37fda7584b708fb55ef8f3` |
+| `evidence/phase-3.4.77-mcp-run-structured.json` | 2520 | `8b21d93493c69ae92aa11eb10d3e25e6040f96b182bf899e734a5f30c3fc0ff1` |
+| `evidence/phase-3.4.77-mcp-run-content.txt` | 2041 | `877ca26aa6541d508ddd1ebf86b19c3b1446774b189419555d33a89e8f2182ce` |
+| `evidence/phase-3.4.77-mcp-engines-list-after.json` | 278 | `f19a50828e9966e351e99fbcc71a231f5439ec2f40a5684d00d6208f5f9295fc` |
+
+### 83.6 结论与当前设备状态
+
+- **Phase 3.4.77 判定：PASS**。唯一点击执行一次（`input.js(359,1036)` 返回 `true`，`click()` 同步返回、无异常/无重试），结算画面消失并返回游戏主界面+「放置奖励」弹窗（45分钟、8.91A、5件物品、底部绿色「确定」），与 Phase 3.4.78 所需稳定起始状态一致。证据完整，输入计数符合限制。
+- 设备最终状态：`com.ninestudio.qycs.cn/com.cocos.game.AppActivity` 前台，停在「放置奖励」弹窗（未点击其中任何按钮）；`flow-core.js` 仍为旧版 `bf23bec3...1923d09`，**Phase 3.4.75 新 `flow-core.js`（`577374...b2cad`）尚未部署**；无运行中脚本引擎。等待 ChatGPT 独立复核并下发 Phase 3.4.78「部署 Phase 3.4.75 新 `flow-core.js` + 一次 `resume.js` 端到端续测」任务书。
+- 证据 JSON：revision `3.4.77`，新增 `phase_3477_settlement_confirm_single_click`；旧 70 个阶段对象逐字段不变（校验 `oldPhases=70 changed=0 newPhaseKeys=71`）。
+- **GitHub 归档提交 SHA**：`__ARCHIVE_COMMIT__`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/d4d9768cd9bd99667fb8390ca7da62241a267a5d...__ARCHIVE_COMMIT__。

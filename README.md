@@ -637,6 +637,14 @@ Phase 3.4.66 真机结果：`FLOW_SUCCESS`，`enterClickCount=1`、`extraClickCo
 - 意外插曲：首次 MCP initialize 使用新客户端名 `phase-3476-readonly` 触发 Bot.js「配对请求」弹窗并占据前台（未点允许/拒绝），原始错误与截图已留证；随后用已配对客户端完成只读列表，并用 `adb shell am start -n com.ninestudio.qycs.cn/com.cocos.game.AppActivity` 将既有游戏 task 带回前台（输出 `Activity not started, its current task has been brought to the front`），未重启游戏、未使用 `adb shell input`、无任何点击。恢复后前台与结算画面核对一致。
 - 本阶段真实游戏输入 0、`inputTools` 0、`buttonTools.click` 0、`adb shell input` 0、`resume.js`/`main.js` 运行 0、部署 0、截图权限申请 0；证据 15 个文件归档 `evidence/phase-3.4.76-*`，报告第 82 节与证据 JSON `phase_3476_current_settlement_readonly_verification` 已更新。
 
+**Phase 3.4.77 当前结算画面「确定」单次受控点击（真机 PASS，真实游戏输入 1 次）：**
+
+- ChatGPT 复核 Phase 3.4.76 PASS 并下发 Phase 3.4.77，最多一次真实输入。点击前只读确认：ADB `127.0.0.1:16384` 在线；前台 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`（t425）；最新 ADB 截图 `evidence/phase-3.4.77-pre-click-adb.png` 为 720×1280、SHA-256 `02dc14ab...55f90b`；仍显示「收到了奖励」、71.28A、10 件奖励物品（各数量与 Phase 3.4.76 一致）、底部绿色「确定」清晰可见且无弹窗遮挡。
+- 按钮边界从该新鲜截图实测：绿色填充 bbox `[256,999,463,1073]`、中心 `(359,1036)`。通过 MCP `engines op=run` 内联第一代 Rhino 执行 `phase-3.4.77-confirm-once`（未部署任何 JS 文件，未调用 run_file/主流程），脚本仅做 `currentPackage()` 检查 → `require("/storage/emulated/0/botjs/mcp/input.js")`（设备端 input.js 哈希 `1f6ba564...b52d8`）→ **恰好一次** `inputTools(359,1036)` → 记录结果。MCP：executionId=7、status=finished、durationMs=1012、consoleCount=4、consoleTruncated=false、isError=false；控制台仅一条 `[INPUT] 点击坐标: (359, 1036)` 与一条 `[INPUT] 点击结果: true`，脚本结果 `inputCallCount=1`、`clickInvocationCount=1`、`clickReturn=true`、`clickError=null`、`requireErrors=[]`、`status=CLICK_ONCE_RETURNED_TRUE`。
+- 点击后只读 ADB 截图（实际捕获时间为实际耗时，不伪造 2 秒整）：`evidence/phase-3.4.77-after-click-1s.png`（距脚本 endedAt 约 1109ms，357772 bytes，SHA-256 `cb21da56...dab970`）和 `evidence/phase-3.4.77-after-click-observed.png`（距 endedAt 约 26188ms，345062 bytes，SHA-256 `a3561a97...464a33`）；`evidence/phase-3.4.77-final-state.png`（346359 bytes，SHA-256 `25ef8f76...13a1d0`）。目视确认「收到了奖励」结算弹窗消失，返回游戏主界面并出现「放置奖励」弹窗：收集45分钟、金币 8.91A、速率 180/m、5 件物品数量 1/2/1/1/1、底部灰色「30分钟 下次额外领奖」与绿色「确定」。未点击该弹窗任何按钮。
+- 点击前后前台 Activity 均为 AppActivity(t425)，设备端 `input.js/flow-core.js/resume.js/main.js` 哈希逐字节未变（`flow-core.js` 仍为旧版 `bf23bec3...1923d09`，Phase 3.4.75 新 `577374...b2cad` 仍未部署）；MCP `engines op=list` 点击后 `count=0,executions=[]`。计数：真实游戏输入 1/1、`input.js` 1/1、第一代 `click` 1/1、`adb shell input` 0、`main.js`/`resume.js`/`flow-core.js` 业务运行 0、部署 0、重试/补点/第二次点击 0、截图权限申请 0、新 MCP 配对客户端 0（全程使用已配对 `verify-agent`）。
+- 归档：16 个 `evidence/phase-3.4.77-*` 证据、报告第 83 节、证据 JSON revision `3.4.77`（新增 `phase_3477_settlement_confirm_single_click`，旧 70 个阶段对象逐字段不变）；**当前设备停在「放置奖励」弹窗（45分钟/8.91A/5件物品），是 Phase 3.4.78 部署新 `flow-core.js` 并运行一次 `resume.js` 的稳定起始状态。**
+
 ---
 
 ## 10. 常见失败情况和排查

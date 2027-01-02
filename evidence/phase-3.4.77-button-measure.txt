@@ -1,0 +1,1 @@
+size 720 1280 green_pixels 12162 bbox 256 999 463 1073 center 359 1036
