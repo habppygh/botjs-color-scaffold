@@ -1,9 +1,9 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.75",
-  "revision_name": "Phase 3.4.75 G3 奖励结果延迟确认窗口改造与离线回归（静态阶段：点击后最多 30 秒多帧只读观察，含首次 2 秒；94 PASS / 0 FAIL；未操作设备）",
-  "previous_revision": "3.4.74",
-  "previous_revision_name": "Phase 3.4.74 G2 OCR 尾随标点精确规范化与单次续测（真机执行：G2/G3 各点击 1 次成功，G3 后 2 秒 OCR 未确认转人工复核，执行后画面显示收到了奖励）",
+  "revision": "3.4.76",
+  "revision_name": "Phase 3.4.76 当前结算画面只读核验与恢复入口准备（只读设备核验，设备仍在收到了奖励结算画面，0 真实输入）",
+  "previous_revision": "3.4.75",
+  "previous_revision_name": "Phase 3.4.75 G3 奖励结果延迟确认窗口改造与离线回归（静态阶段：点击后最多 30 秒多帧只读观察，含首次 2 秒；94 PASS / 0 FAIL；未操作设备）",
   "previous_status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
   "status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
@@ -3331,7 +3331,7 @@
     },
     "device_observation_not_in_chatgpt_report": "MemTotal=4034848 kB, MemUsed=1986456 kB, MemFree=2048392 kB, MemAvailable=2367052 kB; host-side CPU sampling not included in ChatGPT conclusion"
   },
-  "generated_at": "2027-01-02T15:45:41.316Z",
+  "generated_at": "2027-01-02T15:51:00.896Z",
   "phase_3428101_structured_field_fix": {
     "phase": "3.4.28.10.1",
     "baseline_head": "3ee7551ef5628245109d7be64760029873b88a62",
@@ -153846,5 +153846,204 @@
     "generated_at": "2027-01-02T15:45:41.316Z",
     "commit_sha": "51ae2f0f2abfff3b8d8e2ea67ca1d72db9f5f3a2",
     "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/a4b4b72f851638e5f222652ba9c62f25c4ebac92...51ae2f0f2abfff3b8d8e2ea67ca1d72db9f5f3a2"
+  },
+  "phase_3476_current_settlement_readonly_verification": {
+    "phase": "3.4.76",
+    "name": "当前结算画面只读核验与恢复入口准备",
+    "status": "READONLY_DEVICE_VERIFICATION_PASSED_GAME_FOREGROUND_RECOVERED_ZERO_REAL_INPUT",
+    "archive_status": "ARCHIVED_PENDING_CHATGPT_INDEPENDENT_REVIEW_BEFORE_PHASE_3477_CONFIRM_CLICK_AUTHORIZATION",
+    "baseline_head": "fd7dcb7be43e8b081762617e6c35222193853566",
+    "authorization_basis": "ChatGPT 对 Phase 3.4.75 静态复核 PASS，并下发 Phase 3.4.76 任务书：仅批准当前结算画面只读设备核验，不批准任何游戏输入；不点击确定、不点击任何游戏内按钮、不执行 adb shell input、不运行 resume.js/main.js、不部署、不申请截图权限、不重新领取奖励、不切换游戏状态、不启动新游戏流程。Phase 3.4.77 的「确定」单次受控点击本轮未授权。",
+    "allowed_scope": {
+      "code_modified": false,
+      "production_code_modified": false,
+      "tests_modified": false,
+      "deploy_performed": false,
+      "device_script_run": false,
+      "screenshot_permission_requested": false,
+      "click_confirm": false,
+      "click_any_game_button": false,
+      "adb_shell_input_used": false,
+      "adb_screencap_readonly_used": true,
+      "mcp_engines_list_readonly_used": true
+    },
+    "readonly_verification": {
+      "adb_device_online": true,
+      "adb_devices_serial": "127.0.0.1:16384",
+      "adb_devices_before_after_identical": true,
+      "foreground_activity_before": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+      "foreground_activity_before_task": "t425",
+      "foreground_activity_after_recovery": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+      "foreground_activity_after_recovery_task": "t425",
+      "adb_screenshot_before": {
+        "path": "evidence/phase-3.4.76-before.png",
+        "bytes": 547023,
+        "sha256": "3ce34e53efaa9c6a34f2e00ed531bc17f385d02d6b91ec6e64511b1a88f88482",
+        "observed_text_title": "收到了奖励",
+        "observed_currency": "71.28A",
+        "observed_items": [
+          "铁镐×6",
+          "鸡腿×5",
+          "弩×5",
+          "斧头×10",
+          "木棒×4",
+          "小刀×3",
+          "巨剑×3",
+          "法杖×5",
+          "锤子×5",
+          "叉子×4"
+        ],
+        "observed_confirm_button_visible": true,
+        "observed_background_hud": "顶部金币 4.58B、生命 102、强化 15、攻击力 168.55、任务3 强化生命1/5"
+      },
+      "device_script_hashes_before": {
+        "flow-core.js": "bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09",
+        "resume.js": "51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2",
+        "main.js": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf"
+      },
+      "device_script_hashes_after": {
+        "flow-core.js": "bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09",
+        "resume.js": "51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2",
+        "main.js": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf"
+      },
+      "device_script_hashes_unchanged": true,
+      "phase_3475_new_flow_core_deployed": false,
+      "phase_3475_new_flow_core_sha256_not_on_device": "57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad",
+      "device_flow_core_remains_phase_3474_version": "bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09"
+    },
+    "mcp_readonly_record": {
+      "successful_client_name": "verify-agent",
+      "tool": "engines",
+      "op": "list",
+      "is_error": false,
+      "structured_content": {
+        "count": 0,
+        "executions": []
+      },
+      "no_device_script_executed": true
+    },
+    "incident_disclosure": {
+      "occurred": true,
+      "description": "首次 MCP initialize 使用新客户端名 phase-3476-readonly，Bot.js 要求配对确认（PAIRING_REQUIRED），设备前台切到 org.botjs.app/.feature.devtools.mcp.ui.pairing.PairingConfirmActivity 并显示「配对请求」弹窗；未点击允许或拒绝任何按钮。",
+      "pairing_error_code": "PAIRING_REQUIRED",
+      "pairing_prompt_client": "phase-3476-readonly",
+      "pairing_prompt_buttons_clicked": false,
+      "foreground_before_recovery": "org.botjs.app/.feature.devtools.mcp.ui.pairing.PairingConfirmActivity",
+      "screenshot_after_pairing_prompt": {
+        "path": "evidence/phase-3.4.76-after-pairing-prompt.png",
+        "bytes": 209859,
+        "sha256": "0504c115765801e908e937824a6a7251a97433869f0820fd7702cf31f4810d12"
+      },
+      "recovery_action": "仅执行 adb shell am start -n com.ninestudio.qycs.cn/com.cocos.game.AppActivity，把已存在的游戏 task 带回前台；原始输出 Activity not started, its current task has been brought to the front。未重启游戏、未使用 adb shell input、未点击任何按钮。",
+      "recovery_output_file": "evidence/phase-3.4.76-recover-am-start.txt",
+      "recovery_succeeded": true,
+      "recovered_foreground_activity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+      "recovered_screenshot": {
+        "path": "evidence/phase-3.4.76-recovered.png",
+        "bytes": 541900,
+        "sha256": "82944b96c58abaef19ce1504e8e7bdf3868e468d5c6e9f765b7cc2fba52eb260",
+        "observed_same_settlement_screen": true,
+        "observed_title": "收到了奖励",
+        "observed_currency": "71.28A",
+        "observed_same_10_items_same_quantities": true,
+        "observed_confirm_button_visible": true,
+        "observed_top_currency": "4.58B",
+        "observed_life": 102,
+        "observed_upgrade": 15
+      }
+    },
+    "counts": {
+      "real_game_input_count": 0,
+      "inputToolsCallCount": 0,
+      "buttonTools_click": 0,
+      "adb_shell_input": 0,
+      "resume_js_run_count": 0,
+      "main_js_run_count": 0,
+      "deploy_count": 0,
+      "screenshot_permission_requests": 0,
+      "game_script_screenshots": 0,
+      "adb_readonly_screenshots": 3,
+      "mcp_engines_list_calls": 2,
+      "confirm_clicks": 0
+    },
+    "evidence_artifacts": {
+      "evidence/phase-3.4.76-adb-devices-before.txt": {
+        "bytes": 52,
+        "sha256": "aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3"
+      },
+      "evidence/phase-3.4.76-adb-devices-after.txt": {
+        "bytes": 52,
+        "sha256": "aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3"
+      },
+      "evidence/phase-3.4.76-foreground-before.txt": {
+        "bytes": 208,
+        "sha256": "728a62f5b03be6643e09128f32a274076697775f9f7d5897794c65046e808dcb"
+      },
+      "evidence/phase-3.4.76-foreground-after-pairing.txt": {
+        "bytes": 248,
+        "sha256": "fe6ef7149b46e803859e2de535ffc597f6df0745c5be3ee4db8b27836f8382d7"
+      },
+      "evidence/phase-3.4.76-foreground-recovered.txt": {
+        "bytes": 208,
+        "sha256": "728a62f5b03be6643e09128f32a274076697775f9f7d5897794c65046e808dcb"
+      },
+      "evidence/phase-3.4.76-device-hashes-before.txt": {
+        "bytes": 322,
+        "sha256": "b218b235fc74f19c9d5f3151e9718fc3958bbb043d247ddd0368fed07f2dc780"
+      },
+      "evidence/phase-3.4.76-device-hashes-after.txt": {
+        "bytes": 322,
+        "sha256": "b218b235fc74f19c9d5f3151e9718fc3958bbb043d247ddd0368fed07f2dc780"
+      },
+      "evidence/phase-3.4.76-before.png": {
+        "bytes": 547023,
+        "sha256": "3ce34e53efaa9c6a34f2e00ed531bc17f385d02d6b91ec6e64511b1a88f88482"
+      },
+      "evidence/phase-3.4.76-after-pairing-prompt.png": {
+        "bytes": 209859,
+        "sha256": "0504c115765801e908e937824a6a7251a97433869f0820fd7702cf31f4810d12"
+      },
+      "evidence/phase-3.4.76-recovered.png": {
+        "bytes": 541900,
+        "sha256": "82944b96c58abaef19ce1504e8e7bdf3868e468d5c6e9f765b7cc2fba52eb260"
+      },
+      "evidence/phase-3.4.76-recover-am-start.txt": {
+        "bytes": 155,
+        "sha256": "3dd28dda0583e27076f1db8297be6468271918048a9c636ecf0367e143fea098"
+      },
+      "evidence/phase-3.4.76-mcp-list-full.json": {
+        "bytes": 278,
+        "sha256": "13c1c7251efe80e8c58d36b17930dc55fdfa3963df0411b3c530f2435ada7a58"
+      },
+      "evidence/phase-3.4.76-mcp-list-structured.json": {
+        "bytes": 39,
+        "sha256": "4c54b295613629efa506273a3044fa5b33ddc69aa6df884939830dc00ddee1f3"
+      },
+      "evidence/phase-3.4.76-mcp-list-content.txt": {
+        "bytes": 27,
+        "sha256": "79c6717c7b27aaa727c1eb27a000b99e111f002c1360f4a8af9f83312b156210"
+      },
+      "evidence/phase-3.4.76-mcp-pairing-attempt-error.json": {
+        "bytes": 433,
+        "sha256": "ac8ce1c9c50ed9eab92df97c8bfc844cf6bdc302ce112efd548b07a9650dbd03"
+      }
+    },
+    "final_device_state": {
+      "foreground_activity": "com.ninestudio.qycs.cn/com.cocos.game.AppActivity",
+      "visual": "仍为「收到了奖励」结算画面（71.28A、10 件同数量物品、底部「确定」可见），确定未点击",
+      "device_scripts": {
+        "flow-core.js": "bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09",
+        "resume.js": "51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2",
+        "main.js": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf"
+      }
+    },
+    "old_phase_objects_check": {
+      "checked_old_phase_objects": 69,
+      "changed_old_phase_objects": 0,
+      "script_result": "oldPhases=69 changed=0 newPhaseKeys=70"
+    },
+    "generated_at": "2027-01-02T15:51:00.896Z",
+    "commit_sha": null,
+    "compare_url": null
   }
 }

@@ -630,6 +630,13 @@ Phase 3.4.66 真机结果：`FLOW_SUCCESS`，`enterClickCount=1`、`extraClickCo
 - 离线回归（Node vm + 虚拟时钟，不碰设备）：`tests/phase-3.4.71-resume-g2-g3.js` 新增 16 项，变更为 **56 PASS / 0 FAIL**；旧 `phase-3.4.70` **20 PASS / 0 FAIL**、旧 `phase-3.4.67` **18 PASS / 0 FAIL**；合计 **94 PASS / 0 FAIL**。覆盖 2/3/10/30 秒精确确认成功、30 秒超时人工复核、近似文本不得成功、detect 异常/ session 释放失败/裁剪图释放失败立即转人工、多帧全新截图与逐帧释放资源、观察期间 0 输入、G3 仍只点 1 次、慢 OCR 仍受 30 秒墙钟约束、G2 确认逻辑与 OCR 规范化保持不变。测试文件哈希 `2c3b011ea68f420516dc35b6b2a7dff4e15c6d44ec4588e6aa4ddb05875209cb`，`flow-core.js` 哈希 `57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad`。
 - 本阶段为纯静态阶段：未连接 ADB、未部署任何文件、未运行 `resume.js`/`main.js`、未申请截图权限、0 真实输入；设备仍保持 Phase 3.4.74 结束状态（停在「收到了奖励」结算画面，「确定」未点击），等待 ChatGPT 独立复核静态阶段后再决定设备阶段。
 
+**Phase 3.4.76 当前结算画面只读核验（只读设备核验，0 真实输入）：**
+
+- 2027-01-02 只读核验：ADB `127.0.0.1:16384` 在线；执行前/恢复后前台均为 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`；ADB 截图 `evidence/phase-3.4.76-before.png` / `phase-3.4.76-recovered.png` 显示游戏仍停在「收到了奖励」结算画面（71.28A、10 件物品、底部绿色「确定」可见），未点击「确定」。
+- 设备端文件哈希未变：`flow-core.js=bf23bec3...1923d09`（仍是 Phase 3.4.74 版本，未部署 Phase 3.4.75 新 `flow-core.js`）、`resume.js=51d40e65...4d3fff2`、`main.js=813199ea...31fdf`。MCP `engines op=list`（已配对客户端 `verify-agent`）返回 `isError=false`、`structuredContent={count:0,executions:[]}`，未运行任何游戏脚本。
+- 意外插曲：首次 MCP initialize 使用新客户端名 `phase-3476-readonly` 触发 Bot.js「配对请求」弹窗并占据前台（未点允许/拒绝），原始错误与截图已留证；随后用已配对客户端完成只读列表，并用 `adb shell am start -n com.ninestudio.qycs.cn/com.cocos.game.AppActivity` 将既有游戏 task 带回前台（输出 `Activity not started, its current task has been brought to the front`），未重启游戏、未使用 `adb shell input`、无任何点击。恢复后前台与结算画面核对一致。
+- 本阶段真实游戏输入 0、`inputTools` 0、`buttonTools.click` 0、`adb shell input` 0、`resume.js`/`main.js` 运行 0、部署 0、截图权限申请 0；证据 15 个文件归档 `evidence/phase-3.4.76-*`，报告第 82 节与证据 JSON `phase_3476_current_settlement_readonly_verification` 已更新。
+
 ---
 
 ## 10. 常见失败情况和排查

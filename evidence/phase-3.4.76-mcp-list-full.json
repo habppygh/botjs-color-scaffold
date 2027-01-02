@@ -1,0 +1,17 @@
+{
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "text": "{\"count\":0,\"executions\":[]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "count": 0,
+      "executions": []
+    }
+  },
+  "jsonrpc": "2.0"
+}

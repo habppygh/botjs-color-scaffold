@@ -1,0 +1,16 @@
+{
+  "jsonrpc": "2.0",
+  "error": {
+    "code": -32002,
+    "message": "PAIRING_REQUIRED: confirm \"phase-3476-readonly\" in the Bot.js app within 59 s, then retry",
+    "data": {
+      "code": "PAIRING_REQUIRED",
+      "fingerprint": "761e52a3ace8bd12b1616213",
+      "client": "phase-3476-readonly",
+      "addressClass": "loopback",
+      "expiresAt": 1798905010886,
+      "firstRequest": true
+    }
+  },
+  "id": 1
+}

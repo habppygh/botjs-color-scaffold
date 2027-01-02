@@ -7014,3 +7014,56 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 - 静态阶段设备状态：未连接 ADB、未部署任何文件、未运行任何设备脚本、未申请截图权限、0 真实输入；设备保持 Phase 3.4.74 结束状态（游戏前台停在「收到了奖励」结算画面，有「确定」未点击；设备 `flow-core.js` 仍为 `bf23bec3...1923d09`，未部署本阶段新版本）。
 - **GitHub 静态提交 SHA**：`51ae2f0f2abfff3b8d8e2ea67ca1d72db9f5f3a2`；Compare（基线→静态提交）：https://github.com/habppygh/botjs-color-scaffold/compare/a4b4b72f851638e5f222652ba9c62f25c4ebac92...51ae2f0f2abfff3b8d8e2ea67ca1d72db9f5f3a2。
 - 结论：**Phase 3.4.75 仅完成静态修改与离线回归（94 PASS / 0 FAIL），未做任何设备操作；等待 ChatGPT 独立复核静态阶段后再决定是否批准设备阶段与当前结算画面的处理方式。**
+
+## 82. Phase 3.4.76 — 当前结算画面只读核验与恢复入口准备（只读设备核验，0 真实输入）
+
+### 82.1 任务依据与边界
+
+- ChatGPT 对 Phase 3.4.75 静态复核 **PASS**，并下发 Phase 3.4.76 任务书：只读确认设备是否仍处于 Phase 3.4.74 留下的「收到了奖励」结算画面、核对设备文件版本并提交原始证据；不修改代码、不部署、不运行任何游戏脚本、不点击「确定」或任何游戏内按钮、不执行 `adb shell input`、不申请截图权限、不重新领取奖励、不切换游戏状态、不启动新游戏流程。后续 Phase 3.4.77 才单独授权处理「确定」，本轮未授权。
+- 基线 HEAD：`fd7dcb7be43e8b081762617e6c35222193853566`；本阶段未修改任何生产代码与测试文件。
+
+### 82.2 只读核验结果（2027-01-02）
+
+| 项目 | 结果 |
+|---|---|
+| `adb devices`（执行前） | `127.0.0.1:16384	device` |
+| 执行前前台 Activity | `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`（game task `t425`） |
+| 执行前 ADB 截图 | `evidence/phase-3.4.76-before.png`，547023 bytes，SHA-256 `3ce34e53efaa9c6a34f2e00ed531bc17f385d02d6b91ec6e64511b1a88f88482` |
+| 设备端 `flow-core.js` | `bf23bec361d77f18f28b8d3fad880f5cb8c261b551a89ba327cd587f71923d09`（仍为 Phase 3.4.74 版本，**未部署** Phase 3.4.75 新哈希 `57737451565db67ee0be87281c426746c13c1c4329b8354d5fe83a44914b2cad`） |
+| 设备端 `resume.js` | `51d40e65edee091de24af46b31fa02139483720cc1ca61d995b7b4c8a4d3fff2` |
+| 设备端 `main.js` | `813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf` |
+| 执行后 `adb devices` / 三个设备文件哈希 | 与执行前逐字节一致（文本文件 SHA-256 相同） |
+
+- 截图人工观察（`before.png`）：游戏仍停在奖励结算画面，红色横幅文字「收到了奖励」，金币 **71.28A**，10 件物品数量依次为 铁镐×6、鸡腿×5、弩×5、斧头×10、木棒×4、小刀×3、巨剑×3、法杖×5、锤子×5、叉子×4，底部绿色「确定」按钮可见；背景隐约可见主界面（顶部金币 4.58B、生命 102、强化 15、攻击力 168.55、任务3 强化生命1/5 等）。**未点击「确定」，结算画面完整保留。**
+
+### 82.3 MCP 只读记录与意外插曲（如实披露）
+
+- 按要求提交 MCP 原始结构化记录：使用既有已配对客户端名 `verify-agent` 调用 `engines op=list`，返回 `isError=false`，`structuredContent={"count":0,"executions":[]}`（当前无运行中引擎，未执行任何设备脚本）。原始文件：`evidence/phase-3.4.76-mcp-list-full.json`、`phase-3.4.76-mcp-list-structured.json`、`phase-3.4.76-mcp-list-content.txt`。
+- **意外插曲**：第一次 MCP initialize 使用了新客户端名 `phase-3476-readonly`，Bot.js 端要求配对确认（`PAIRING_REQUIRED`），设备前台切到 `org.botjs.app/.feature.devtools.mcp.ui.pairing.PairingConfirmActivity` 并显示「配对请求」弹窗；**未点击「允许」或「拒绝」任何按钮**。错误原始返回已保留：`evidence/phase-3.4.76-mcp-pairing-attempt-error.json`；当时 ADB 截图：`evidence/phase-3.4.76-after-pairing-prompt.png`（209859 bytes，SHA-256 `0504c115765801e908e937824a6a7251a97433869f0820fd7702cf31f4810d12`）；前台原始输出：`evidence/phase-3.4.76-foreground-after-pairing.txt`。
+- 随后改用已配对的 `verify-agent` 完成只读 `engines op=list`，并通过 `adb shell am start -n com.ninestudio.qycs.cn/com.cocos.game.AppActivity` 把**已存在的游戏 task 带回前台**（原始输出：`Activity not started, its current task has been brought to the front`，见 `evidence/phase-3.4.76-recover-am-start.txt`）。该操作没有启动新流程、没有重启游戏、没有 `adb shell input`、没有任何点击。
+- 恢复后只读复核：前台回到 `com.ninestudio.qycs.cn/com.cocos.game.AppActivity`（仍 task `t425`）；截图 `evidence/phase-3.4.76-recovered.png`（541900 bytes，SHA-256 `82944b96c58abaef19ce1504e8e7bdf3868e468d5c6e9f765b7cc2fba52eb260`）仍显示「收到了奖励」、71.28A、同 10 件同数量物品、底部「确定」按钮；顶部金币仍 4.58B、生命 102、强化 15。设备端三个脚本哈希复核未变。
+- 结论：**核验结束时设备游戏前台已恢复并保持 Phase 3.4.74 留下的奖励结算画面；本阶段真实游戏输入 0 次、`inputTools` 调用 0 次、`buttonTools.click` 0 次、`adb shell input` 0 次、`resume.js`/`main.js` 运行 0 次、部署 0 次、截图权限申请 0 次、游戏脚本截图 0 次（仅 ADB screencap 只读截图）。**
+
+### 82.4 证据清单与哈希
+
+| 文件 | 大小(bytes) | SHA-256 |
+|---|---:|---|
+| `evidence/phase-3.4.76-adb-devices-before.txt` | 52 | `aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3` |
+| `evidence/phase-3.4.76-adb-devices-after.txt` | 52 | `aa6193ddde47a1697b765721e463cc9a70b4021a44926f92253ff8e7ee32ebe3` |
+| `evidence/phase-3.4.76-foreground-before.txt` | 208 | `728a62f5b03be6643e09128f32a274076697775f9f7d5897794c65046e808dcb` |
+| `evidence/phase-3.4.76-foreground-after-pairing.txt` | 248 | `fe6ef7149b46e803859e2de535ffc597f6df0745c5be3ee4db8b27836f8382d7` |
+| `evidence/phase-3.4.76-foreground-recovered.txt` | 208 | `728a62f5b03be6643e09128f32a274076697775f9f7d5897794c65046e808dcb` |
+| `evidence/phase-3.4.76-device-hashes-before.txt` | 322 | `b218b235fc74f19c9d5f3151e9718fc3958bbb043d247ddd0368fed07f2dc780` |
+| `evidence/phase-3.4.76-device-hashes-after.txt` | 322 | `b218b235fc74f19c9d5f3151e9718fc3958bbb043d247ddd0368fed07f2dc780` |
+| `evidence/phase-3.4.76-before.png` | 547023 | `3ce34e53efaa9c6a34f2e00ed531bc17f385d02d6b91ec6e64511b1a88f88482` |
+| `evidence/phase-3.4.76-after-pairing-prompt.png` | 209859 | `0504c115765801e908e937824a6a7251a97433869f0820fd7702cf31f4810d12` |
+| `evidence/phase-3.4.76-recovered.png` | 541900 | `82944b96c58abaef19ce1504e8e7bdf3868e468d5c6e9f765b7cc2fba52eb260` |
+| `evidence/phase-3.4.76-recover-am-start.txt` | 155 | `3dd28dda0583e27076f1db8297be6468271918048a9c636ecf0367e143fea098` |
+| `evidence/phase-3.4.76-mcp-list-full.json` | 278 | `13c1c7251efe80e8c58d36b17930dc55fdfa3963df0411b3c530f2435ada7a58` |
+| `evidence/phase-3.4.76-mcp-list-structured.json` | 39 | `4c54b295613629efa506273a3044fa5b33ddc69aa6df884939830dc00ddee1f3` |
+| `evidence/phase-3.4.76-mcp-list-content.txt` | 27 | `79c6717c7b27aaa727c1eb27a000b99e111f002c1360f4a8af9f83312b156210` |
+| `evidence/phase-3.4.76-mcp-pairing-attempt-error.json` | 433 | `ac8ce1c9c50ed9eab92df97c8bfc844cf6bdc302ce112efd548b07a9650dbd03` |
+
+- 证据 JSON：revision `3.4.76`，新增 `phase_3476_current_settlement_readonly_verification`；旧 69 个阶段对象逐字段不变（校验 `oldPhases=69 changed=0 newPhaseKeys=70`）。
+- **GitHub 归档提交 SHA**：`__ARCHIVE_COMMIT__`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/fd7dcb7be43e8b081762617e6c35222193853566...__ARCHIVE_COMMIT__。
+- 结论：**Phase 3.4.76 只读核验完成：设备仍处「收到了奖励」结算画面（71.28A、10 件物品、底部「确定」可见），设备端三文件哈希未变且未部署 Phase 3.4.75 新 `flow-core.js`；0 真实输入。等待 ChatGPT 独立复核并下发 Phase 3.4.77「确定」单次受控点击任务书。**

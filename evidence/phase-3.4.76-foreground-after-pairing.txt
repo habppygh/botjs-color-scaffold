@@ -1,0 +1,2 @@
+    topResumedActivity=ActivityRecord{59106c6 u0 org.botjs.app/.feature.devtools.mcp.ui.pairing.PairingConfirmActivity t424}
+  ResumedActivity: ActivityRecord{59106c6 u0 org.botjs.app/.feature.devtools.mcp.ui.pairing.PairingConfirmActivity t424}
