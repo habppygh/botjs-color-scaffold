@@ -7356,4 +7356,4 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 
 - 证据 JSON：revision `3.4.79`，新增 `phase_3479_readonly_g2_entry_investigation`；旧 72 个阶段对象逐字段不变（校验 `oldPhases=72 changed=0 newPhaseKeys=73`）。
 - 历史 3.4.35.1 两张原图原存于旧工作区 `p34351/`，此前未归档进仓库；本阶段只读复制并核对哈希与报告 38.7 一致，原文件未修改。
-- **GitHub 归档提交 SHA**：待提交后回填。
+- **GitHub 归档提交 SHA**：`87bfe3283eebd2ce983407195b7a3c9d99226bf1`；Compare（基线→归档）：https://github.com/habppygh/botjs-color-scaffold/compare/e3bd13aecedac2f45a437754455351a8a62832ad...87bfe3283eebd2ce983407195b7a3c9d99226bf1。
