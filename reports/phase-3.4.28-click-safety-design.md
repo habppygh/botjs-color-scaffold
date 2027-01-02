@@ -6521,3 +6521,62 @@ B/C/D 正向 Helper 逐字沿用 Phase 3.4.47 归档原文，未修改颜色/偏
 | `phase-3.4.68-attempt1-permission-failed-flow-result.json` | 695 | `bae38118cfec49c64473f697a917186b5e146965b81641791a57543762ca03c5` |
 
 **GitHub 证据提交 SHA**：d85376b433c06326b65dbf1beacd80e3cf10f5ba；Compare：https://github.com/habppygh/botjs-color-scaffold/compare/c2b80db453e4e55b76a58edca9426d35ee9eccfc...d85376b433c06326b65dbf1beacd80e3cf10f5ba。
+---
+
+## 75. Phase 3.4.69 — 放置奖励冷却结束后的三按钮真机续测（加载窗口导致 G2 再次停止）
+
+### 75.1 等待、环境恢复与执行前检查
+
+- 前置基线：Phase 3.4.68 最终已推送 HEAD `8c42e57119c906064c729dd965cd79b5e614b3c4`，ChatGPT 复核裁定「归档 PASS、G1 真机门禁 PASS、G2 BLOCKED」，要求等待 43 分钟冷却结束后再执行 Phase 3.4.69。
+- Phase 3.4.68 领取完成时间约 `2027-01-02T13:44:52.956Z`（本地 21:44:52），当时显示「43分钟 下次额外领奖」。本阶段从 22:00:57 开始等待，期间未执行任何游戏点击或 ADB input。
+- **等待中环境事件**：22:04:45 检查发现 ADB `device not found`；`MuMuManager.exe info -v 0` 显示实例 0 `is_process_started=false`、`is_android_started=false`（模拟器 VM 停止）。未点击游戏；仅使用 `MuMuManager.exe control -v 0 launch` 重启模拟器、`adb connect 127.0.0.1:16384` 重连、`adb forward tcp:19637 tcp:19637` 恢复 MCP 端口转发。
+- 重启后通过 `app.js` 只读启动游戏（无 `inputTools`、无点击），等待约 2 分钟加载到登录画面。22:27:52 只读 ADB 截图 `phase-3.4.69-pre-flow-login.png`（SHA-256 `ea1b4606c0506935cd05a51e111987b323e59ed032ad83ed3898b13d52de6a7c`）显示干净登录页（进入游戏/适龄提示/自动修复），无未知弹窗。
+- 因模拟器重启关闭了原冷却弹窗，无法直接读取倒计时文字；按墙钟已等待 44 分钟（超过原显示 43 分钟）且停后截图实际出现「获得额外奖励」按钮，确认冷却已自然结束。
+- 执行前检查：Git HEAD = `8c42e57119c906064c729dd965cd79b5e614b3c4`；设备端 7 个生产文件 SHA-256 与本地完全一致（`main.js=813199ea...31fdf`）；MuMu Android 12、720×1280、Bot.js Pro 1.0.5、第一代 Rhino；目标包名 `com.ninestudio.qycs.cn`。旧输出目录 `.p3465` 归档为 `.p3465-archive-3468` 并新建空 `.p3465`。本阶段未修改任何生产代码。
+
+### 75.2 真机主执行（executionId=1）
+
+- 运行方式：MCP `engines op=run_file` 执行设备端哈希核验过的 `/storage/emulated/0/botjs/mcp/main.js`；`durationMs=87316`，`status=finished`，`flowStatus=EXTRA_REWARD_NOT_FOUND`。
+- 时间：`2027-01-02T14:28:50.465Z` → `2027-01-02T14:30:16.202Z`。
+- 截图权限：auto.js 自动找到并点击系统授权「立即开始」，worker 确认退出，弹窗消失确认与最终复查通过。
+
+**G1「进入游戏」（PASS，与 3.4.68 一致）：**
+
+- 点击前截图 `phase-3.4.69-enter-before.png`，720×1280，SHA-256 `911f0f16b397884378cdb500a0319d4361832ddd3081135dc6c530b24fde14bf`。
+- `buttonTools.find` 离线复核：`found=true, clicked=false, x=357, y=928, point={"x":357.0,"y":928.0}`。
+- OCR：文字 `进入游戏`，`confidence=0.517578125`，局部 bounds `[23,17,176,51]`，屏幕 bounds `[283,907,436,941]`，在按钮内区；`detectError=null`、`releaseErrors=[]`。
+- 点击前包名 `com.ninestudio.qycs.cn`；`inputTools(357,928)` 仅调用 1 次，返回 `true`、`error=null`；`enterClickCount=1`。
+- 点击后 2 秒截图 `phase-3.4.69-enter-after-2s.png`（SHA-256 `1a8dfae3dc004c4a6b4699c10b38be6eb6dbd0c892e4ffff1dfb7117997c81d6`）显示连接中进度画面。
+
+**适龄提示轮询（本轮虚拟机明显更慢）：**
+
+- 点击后等满 5000ms 再每秒轮询：`#1–#31 visible=true`，`#32 visible=false`，保存 `phase-3.4.69-age-tip-gone.png`（SHA-256 `bd0988b385e6f11d726144490c1081b7443b386065d196642121a1ab12ae9626`）。本轮加载时间显著长于 3.4.68（当时 #5 消失）。
+
+**G2「获得额外奖励」（查找窗口内未命中，按规则停止）：**
+
+- 首次查找 + 3 次每秒只读重试，共 4 次全部未命中；`extraClickCount=0`、`freeClickCount=0`；未执行 OCR/门禁点击；未点击任何未知按钮；未执行第二轮。
+- `phase-3.4.69-extra-reward-not-found.png`（SHA-256 `7ec9b6e05e40857245d967a96d32f94c561038d007bf39b746f13deda73e37e2`）显示此时主界面仍是加载中的黑屏骨架/攻击力面板，放置奖励弹窗尚未渲染，因此 `buttonTools.find` 未命中。
+- 停止后只读 ADB 截图 `phase-3.4.69-post-run-current-adb.png`（SHA-256 `21eb56ba9693a31e9798da169346aadce16d06375d57557221813ebddc181a24`）显示：**放置奖励弹窗已出现**（收集45分钟、8.91A、5 件物品），左下是青色「获得额外奖励」按钮，右下是绿色「确定」按钮。证明冷却已结束、按钮实际存在，阻塞原因是虚拟机慢加载导致按钮出现在 4 秒查找窗口之后。
+- 对停后截图做离线复核：`buttonTools.find(img, "获得额外奖励")` 返回 `found=true, clicked=false, x=231, y=917, point={"x":231.0,"y":917.0}`。
+- **新 OCR 变体发现**：对停后截图按当前门禁裁剪区 `[100,850,250,120]` 离线 OCR，识别为 `获得颜外奖励`，`confidence=0.4698660671710968`，屏幕 bounds `[141,895,316,924]`。该文本**不在**当前 `BUTTON_RULES["获得额外奖励"].allowedTexts`（仅「获得额外奖励」「获得额外奖动」）。若下一阶段延长等待后进入门禁，当前 OCR 门禁会 fail-closed 阻断，需要主 Agent 明确处理策略（批准该已知变体别名或优化裁剪/识别）。
+- `flow-result.json`：`status=EXTRA_REWARD_NOT_FOUND`，`counts={enterClickCount:1, extraClickCount:0, freeClickCount:0, inputToolsCallCount:1, ocrDetectCalls:1, screenshotsSaved:4, clicksBlockedByGate:0}`，`businessState.enterAgeTipGone=true`，其余 false，`requiresManualReview=false`，`errors=[]`。
+
+### 75.3 安全合规与结论
+
+- 本阶段真实游戏点击：进入游戏 1 次、获得额外奖励 0 次、免费 0 次，总计 **1 次**；`buttonTools.click()` 0 次；ADB input 0 次；未点击「确定」/关闭/其他入口；未点击左上角礼盒。
+- 冷却已自然结束，问题已定位为：**虚拟机慢载下，适龄提示消失后主界面仍需时间加载出放置奖励弹窗，而现有 main.js 只做首次 + 3 次每秒重试（4 秒窗口），窗口太短**；此外停后画面上「获得额外奖励」被 OCR 识为「获得颜外奖励」，现有白名单会阻断。
+- 按任务书停止，未修改生产代码、未补点、未执行第二轮；等待 ChatGPT / 主 Agent 复核并决定下一阶段（延长加载等待/重试窗口、明确 OCR 新变体策略）。
+
+### 75.4 归档文件与哈希
+
+| 文件 | 大小(bytes) | SHA-256 |
+|---|---:|---|
+| `phase-3.4.69-pre-flow-login.png` | 1117411 | `ea1b4606c0506935cd05a51e111987b323e59ed032ad83ed3898b13d52de6a7c` |
+| `phase-3.4.69-enter-before.png` | 1102493 | `911f0f16b397884378cdb500a0319d4361832ddd3081135dc6c530b24fde14bf` |
+| `phase-3.4.69-enter-after-2s.png` | 1145075 | `1a8dfae3dc004c4a6b4699c10b38be6eb6dbd0c892e4ffff1dfb7117997c81d6` |
+| `phase-3.4.69-age-tip-gone.png` | 164528 | `bd0988b385e6f11d726144490c1081b7443b386065d196642121a1ab12ae9626` |
+| `phase-3.4.69-extra-reward-not-found.png` | 254588 | `7ec9b6e05e40857245d967a96d32f94c561038d007bf39b746f13deda73e37e2` |
+| `phase-3.4.69-post-run-current-adb.png` | 328666 | `21eb56ba9693a31e9798da169346aadce16d06375d57557221813ebddc181a24` |
+| `phase-3.4.69-flow-result.json` | 3967 | `c7a8b14b65de971d204cab1a5044b73018af23cd4e02ab92f65bdff7b4e24026` |
+
+**GitHub 证据提交 SHA**：PENDING_COMMIT_SHA；Compare：PENDING_COMPARE_URL。

@@ -1,9 +1,9 @@
 {
   "phase": "3.4.28.13",
-  "revision": "3.4.68",
-  "revision_name": "Phase 3.4.68 三按钮安全门禁恢复后首次真机端到端验证（G1通过，G2因冷却按钮未出现停止）",
-  "previous_revision": "3.4.67",
-  "previous_revision_name": "Phase 3.4.67 三按钮实战流程安全门禁恢复与历史截图离线回归",
+  "revision": "3.4.69",
+  "revision_name": "Phase 3.4.69 放置奖励冷却结束后三按钮真机续测（加载窗口导致 G2 再次停止）",
+  "previous_revision": "3.4.68",
+  "previous_revision_name": "Phase 3.4.68 三按钮安全门禁恢复后首次真机端到端验证（G1通过，G2因冷却按钮未出现停止）",
   "previous_status": "INSTALLED_GAME_VERSION_READONLY_AUDIT_COMPLETED_PENDING_REVIEW",
   "name": "进入游戏按钮单次点击链路无点击预检安全锁（Phase 3.4.28.9 静态实现）",
   "status": "EXTRA_REWARD_NAMED_BUTTONS_E2E_LIVE_FLOW_SUCCESS",
@@ -152214,5 +152214,214 @@
     "generated_at": "2027-01-02T13:45:59.333Z",
     "commit_sha": "d85376b433c06326b65dbf1beacd80e3cf10f5ba",
     "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/c2b80db453e4e55b76a58edca9426d35ee9eccfc...d85376b433c06326b65dbf1beacd80e3cf10f5ba"
+  },
+  "phase_3469_cooldown_expired_three_button_live_validation": {
+    "phase": "3.4.69",
+    "name": "放置奖励冷却结束后的三按钮真机续测（冷却已结束但主界面加载慢导致 G2 查找窗口内未出现，按规则停止）",
+    "status": "LIVE_DEVICE_PARTIAL_STOPPED_AT_G2_EXTRA_REWARD_NOT_FOUND",
+    "archive_status": "ARCHIVED_PENDING_CHATGPT_REVIEW",
+    "verdict": "冷却已自然结束：停后 ADB 截图显示放置奖励弹窗重新出现青色「获得额外奖励」按钮（离线 find found=true x=231 y=917 clicked=false）。正式流程 executionId=1 完成 G1 进入游戏门禁并通过唯一输入1次；适龄提示轮询 #1-#31 visible=true、#32 visible=false；但随后「获得额外奖励」首次+3次重试均发生在主界面仍黑屏加载的窗口内，全部未命中并保存 extra-reward-not-found.png，按任务书停止，extra/free 点击0次，未执行第二轮。另发现停后截图门禁 OCR 对新按钮识别为「获得颜外奖励」，不在当前允许列表，下一阶段需要处理该已知 OCR 变体或裁剪策略。",
+    "authorization_basis": "ChatGPT Phase 3.4.69 任务书（冷却结束后三按钮真机续测）+ 用户总体明确要求审核通过后直接进入实际点击并做好点击前后截图对比；本阶段未修改任何生产代码",
+    "baseline_head": "8c42e57119c906064c729dd965cd79b5e614b3c4",
+    "device": {
+      "adb": "C:\\Program Files\\Netease\\MuMu\\nx_main\\adb.exe",
+      "serial": "127.0.0.1:16384",
+      "android_release": "12",
+      "screen": "720x1280",
+      "botjs_version": "1.0.5",
+      "autojs_version": "6.8.1",
+      "engine": "Bot.js Pro 1.0.5 / Rhino first-gen",
+      "package": "com.ninestudio.qycs.cn",
+      "activity": "com.cocos.game.AppActivity"
+    },
+    "cooldown_wait_and_environment_recovery": {
+      "previous_claim_finished_at": "2027-01-02T13:44:52.956Z",
+      "cooldown_displayed_minutes": 43,
+      "wait_started_local": "2027-01-02T22:00:57+08:00",
+      "formal_run_start_local": "2027-01-02T22:28:50+08:00",
+      "waited_wall_clock_minutes": 44,
+      "emulator_restart_event": "等待期间 22:04:45 检查发现 ADB device not found；MuMuManager info 显示实例 0 is_process_started=false/is_android_started=false。使用 MuMuManager.exe control -v 0 launch 重启模拟器，ADB connect 127.0.0.1:16384 恢复连接，并执行 adb forward tcp:19637 tcp:19637 恢复 MCP 端口转发。",
+      "read_only_check_after_restart": "通过 app.js 只读启动游戏（无 inputTools/无点击），等待约2分钟后到登录页；22:27:52 只读 ADB 截图 phase-3.4.69-pre-flow-login.png 显示干净登录页（进入游戏/适龄提示/自动修复），无未知弹窗。重启导致原冷却弹窗关闭，无法直接读取倒计时文本；通过已等待超过原显示43分钟且停后截图出现「获得额外奖励」确认冷却结束。",
+      "clicks_during_wait": 0,
+      "adb_input_during_wait": 0
+    },
+    "preflight_checks": {
+      "git_head": "8c42e57119c906064c729dd965cd79b5e614b3c4",
+      "git_head_matches_baseline": true,
+      "device_files_sha256_verified": {
+        "main.js": "813199ea4d12ea63a151b0c4fd68ae65442825a1be3d9c0eccd902fd78131fdf",
+        "button.js": "57f94e06aae450f53c9bfc7756af8dad84a83d2e7a6bf69ba62eedb7e2dd8142",
+        "app.js": "b5a9c3b4c0a681f5c256f185082918ea4eb4eb3e1182318fb70dfe02b7938d38",
+        "auto.js": "4087e16649a5702298be7888538a2d3d946a420cd920bc11f03e2f080eb3bb1b",
+        "image.js": "dde0d61c82d5386410486a8d6d7531f31a1ca97c2ac876d1ce8d821a0d338a04",
+        "input.js": "1f6ba5647db90f2aed9b56152f597a872ca207daa53a04d522012c549c2b52d8",
+        "ocr.js": "5af60ad1fdf254f1a949823067bcce1dc1fc507995b9cd54b5135919df464c42"
+      },
+      "all_device_files_match_local": true,
+      "previous_output_dir_archived_as": "/storage/emulated/0/botjs/mcp/.p3465-archive-3468",
+      "new_output_dir": "/storage/emulated/0/botjs/mcp/.p3465"
+    },
+    "live_device_result": {
+      "executionId": 1,
+      "status": "finished",
+      "durationMs": 87316,
+      "flowStatus": "EXTRA_REWARD_NOT_FOUND",
+      "startedAt": "2027-01-02T14:28:50.465Z",
+      "endedAt": "2027-01-02T14:30:16.202Z",
+      "screen_capture_auth": "auto.js 自动授权成功：找到并点击「立即开始」，worker 确认退出，弹窗消失确认与最终截图权限复查通过",
+      "counts": {
+        "enterClickCount": 1,
+        "extraClickCount": 0,
+        "freeClickCount": 0,
+        "inputToolsCallCount": 1,
+        "ocrDetectCalls": 1,
+        "screenshotsSaved": 4,
+        "clicksBlockedByGate": 0
+      },
+      "businessState": {
+        "enterAgeTipGone": true,
+        "extraPopupConfirmed": false,
+        "freePostRewardConfirmed": false,
+        "freePostReceivedRewardText": false,
+        "freePostCurrencyTexts": [],
+        "requiresManualReview": false
+      },
+      "g1_enter_game_gate": {
+        "result": "PASS",
+        "screenshot": "evidence/phase-3.4.69-enter-before.png",
+        "screenshot_size": "720x1280",
+        "screenshot_sha256": "911f0f16b397884378cdb500a0319d4361832ddd3081135dc6c530b24fde14bf",
+        "find_full_result": {
+          "found": true,
+          "clicked": false,
+          "x": 357,
+          "y": 928,
+          "point": "{\"x\":357.0,\"y\":928.0}"
+        },
+        "ocr_text": "进入游戏",
+        "ocr_confidence": 0.517578125,
+        "ocr_local_bounds": [
+          23,
+          17,
+          176,
+          51
+        ],
+        "ocr_screen_bounds": [
+          283,
+          907,
+          436,
+          941
+        ],
+        "ocr_region": [
+          260,
+          890,
+          200,
+          76
+        ],
+        "ocr_detect_error": null,
+        "ocr_release_errors": [],
+        "package_at_click": "com.ninestudio.qycs.cn",
+        "input_call": {
+          "count": 1,
+          "x": 357,
+          "y": 928,
+          "result": true,
+          "error": null
+        },
+        "post_click_2s_screenshot": "evidence/phase-3.4.69-enter-after-2s.png",
+        "post_click_2s_sha256": "1a8dfae3dc004c4a6b4699c10b38be6eb6dbd0c892e4ffff1dfb7117997c81d6",
+        "post_click_observation": "点击后 2 秒截图显示连接中进度画面（与 Phase 3.4.68 一致），点击生效"
+      },
+      "age_tip_polling": {
+        "delay_after_enter_ms": 5000,
+        "visible_poll_results": {
+          "from": 1,
+          "to": 31
+        },
+        "gone_poll_index": 32,
+        "age_tip_gone_screenshot": "evidence/phase-3.4.69-age-tip-gone.png",
+        "age_tip_gone_sha256": "bd0988b385e6f11d726144490c1081b7443b386065d196642121a1ab12ae9626",
+        "observation": "本轮虚拟机加载明显更慢，适龄提示蓝色背景一直可见到第31次轮询，第32次才判定消失；说明当前 VM 负载下主界面从登录到可用耗时显著增加"
+      },
+      "g2_extra_reward": {
+        "result": "STOPPED_BUTTON_NOT_FOUND_DURING_LOADING_WINDOW",
+        "find_attempts": "首次查找 + 3 次每秒只读重试，共 4 次，均未找到",
+        "find_found_count": 0,
+        "extra_click_count": 0,
+        "ocr_or_gate_called": false,
+        "screenshot_not_found": "evidence/phase-3.4.69-extra-reward-not-found.png",
+        "screenshot_not_found_sha256": "7ec9b6e05e40857245d967a96d32f94c561038d007bf39b746f13deda73e37e2",
+        "observation_during_failure": "extra-reward-not-found.png 画面仍是主界面加载中的黑屏骨架/攻击力强化面板状态，放置奖励弹窗尚未渲染出来，因此 buttonTools.find 连续未命中",
+        "post_run_adb_screenshot": "evidence/phase-3.4.69-post-run-current-adb.png",
+        "post_run_adb_sha256": "21eb56ba9693a31e9798da169346aadce16d06375d57557221813ebddc181a24",
+        "post_run_observation": "脚本停止后 ADB 只读截图显示放置奖励弹窗已出现：收集45分钟、8.91A、5件物品，左下是青色「获得额外奖励」按钮，右下是绿色「确定」按钮；证明43分钟冷却已结束，按钮实际可点击，阻塞是等待/重试窗口太短而非按钮缺失或模板故障",
+        "post_run_offline_find": {
+          "found": true,
+          "clicked": false,
+          "x": 231,
+          "y": 917,
+          "point": "{\"x\":231.0,\"y\":917.0}"
+        },
+        "post_run_offline_ocr": {
+          "region_xywh": [
+            100,
+            850,
+            250,
+            120
+          ],
+          "text": "获得颜外奖励",
+          "confidence": 0.4698660671710968,
+          "screen_bounds": [
+            141,
+            895,
+            316,
+            924
+          ],
+          "allowed_list_contains": false,
+          "note": "这是停后截图上离线 OCR 的实测新变体：MLKitOCR 把「额」识成「颜」。当前 BUTTON_RULES 只允许「获得额外奖励」/「获得额外奖动」，若真机进入门禁阶段会被 OCR 门禁 fail-closed 阻断；下一阶段需主 Agent 决定是扩展单一已知别名/优化裁剪，还是临时在任务书确认。"
+        }
+      },
+      "g3_free": {
+        "result": "NOT_REACHED",
+        "free_click_count": 0,
+        "reason": "G2 在加载窗口内未找到按钮，按任务书停止"
+      },
+      "flow_result_file": "evidence/phase-3.4.69-flow-result.json",
+      "flow_result_sha256": "c7a8b14b65de971d204cab1a5044b73018af23cd4e02ab92f65bdff7b4e24026"
+    },
+    "safety_compliance": {
+      "production_code_modified_in_phase_3469": false,
+      "button_js_helper_modified": false,
+      "button_tools_click_calls": 0,
+      "adb_input_calls": 0,
+      "game_buttons_clicked": {
+        "进入游戏": 1,
+        "获得额外奖励": 0,
+        "免费": 0
+      },
+      "other_game_buttons_clicked": 0,
+      "second_full_flow_run": false,
+      "click_retry_or_fallback": false,
+      "stopped_after_g2_not_found": true
+    },
+    "artifacts": {
+      "evidence/phase-3.4.69-pre-flow-login.png": "ea1b4606c0506935cd05a51e111987b323e59ed032ad83ed3898b13d52de6a7c",
+      "evidence/phase-3.4.69-enter-before.png": "911f0f16b397884378cdb500a0319d4361832ddd3081135dc6c530b24fde14bf",
+      "evidence/phase-3.4.69-enter-after-2s.png": "1a8dfae3dc004c4a6b4699c10b38be6eb6dbd0c892e4ffff1dfb7117997c81d6",
+      "evidence/phase-3.4.69-age-tip-gone.png": "bd0988b385e6f11d726144490c1081b7443b386065d196642121a1ab12ae9626",
+      "evidence/phase-3.4.69-extra-reward-not-found.png": "7ec9b6e05e40857245d967a96d32f94c561038d007bf39b746f13deda73e37e2",
+      "evidence/phase-3.4.69-post-run-current-adb.png": "21eb56ba9693a31e9798da169346aadce16d06375d57557221813ebddc181a24",
+      "evidence/phase-3.4.69-flow-result.json": "c7a8b14b65de971d204cab1a5044b73018af23cd4e02ab92f65bdff7b4e24026"
+    },
+    "known_findings_and_next_decision": [
+      "冷却已结束，获得额外奖励按钮在停后截图确实出现且离线 find 命中 (231,917)。",
+      "当前 main.js 在适龄提示消失后立即做首次查找+3次每秒重试；虚拟机慢载时主界面仍黑屏，弹窗晚于这4秒窗口出现，导致本轮按规则停止。",
+      "停后截图上 OCR 把「获得额外奖励」识成「获得颜外奖励」，当前白名单未包含该变体；即使延长等待，门禁 OCR 仍可能阻断，需要主 Agent 明确如何处理。",
+      "按任务书未修改生产代码、未点击成功后的按钮、未执行第二轮；下一步应等待 ChatGPT/主 Agent 审核并给出 Phase 3.4.70 任务书（例如增加加载后等待/重试窗口并明确 OCR 变体策略）。"
+    ],
+    "device_game_click_count": 1,
+    "device_real_input_calls": 1,
+    "adb_input_calls": 0,
+    "generated_at": "2027-01-02T14:32:01.849Z"
   }
 }
