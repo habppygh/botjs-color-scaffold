@@ -152211,6 +152211,8 @@
     "device_game_click_count": 1,
     "device_real_input_calls": 1,
     "adb_input_calls": 0,
-    "generated_at": "2027-01-02T13:45:59.333Z"
+    "generated_at": "2027-01-02T13:45:59.333Z",
+    "commit_sha": "d85376b433c06326b65dbf1beacd80e3cf10f5ba",
+    "compare_url": "https://github.com/habppygh/botjs-color-scaffold/compare/c2b80db453e4e55b76a58edca9426d35ee9eccfc...d85376b433c06326b65dbf1beacd80e3cf10f5ba"
   }
 }
